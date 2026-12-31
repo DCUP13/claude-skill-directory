@@ -1,0 +1,505 @@
+{
+  "synthetic_products": [
+    {
+      "id": "cisco_cloud_control",
+      "display_name": "Cisco Cloud Control",
+      "status": "active",
+      "category": "agentic_ops",
+      "subcategory": "cloud_control",
+      "description": "Cisco Cloud Control AgenticOps platform readiness workflow for Cloud Control Studio, AI Canvas, Cisco Data Fabric, MCP connectors, domain telemetry, and governed agent observability.",
+      "value_proposition": "Route Cloud Control adoption through reviewable Splunk and Cisco child-skill handoffs without treating the platform as a Splunkbase app or confusing it with Cisco Security Cloud Control.",
+      "aliases": [
+        "Cloud Control",
+        "Cisco Cloud Control"
+      ],
+      "keywords": [
+        "agenticops",
+        "agentic operations",
+        "ai canvas",
+        "cloud control studio",
+        "agent builder",
+        "app builder",
+        "data fabric",
+        "mcp",
+        "ai defense",
+        "splunk ai agent monitoring"
+      ],
+      "learn_more_url": "https://www.cisco.com/site/us/en/solutions/artificial-intelligence/agentic-ops/cisco-cloud-control/index.html"
+    },
+    {
+      "id": "cisco_data_fabric",
+      "display_name": "Cisco Data Fabric",
+      "status": "active",
+      "category": "observability",
+      "subcategory": "data_platform",
+      "description": "Cisco Data Fabric architecture readiness and orchestration across Splunk data management, federation, storage/catalog, context, AI activation, governance, and cross-domain experience layers.",
+      "value_proposition": "Produce a lifecycle-aware, source-backed coverage and gap report, then delegate only supported work to the owning Splunk and Cisco skills without inventing a standalone Data Fabric product or API.",
+      "aliases": [
+        "Cisco Data Fabric",
+        "Data Fabric",
+        "CDF",
+        "Splunk Machine Data Lake",
+        "Machine Data Lake",
+        "Splunk Data Catalog",
+        "Splunk Catalog",
+        "Data Catalog",
+        "Federated Analytics",
+        "AI-powered Data Management"
+      ],
+      "keywords": [
+        "machine data",
+        "machine data lake",
+        "data catalog",
+        "data management",
+        "edge processor",
+        "ingest processor",
+        "SPL2",
+        "federated search",
+        "Amazon Security Lake",
+        "AI Toolkit",
+        "Agent Builder",
+        "MCP Server",
+        "Cisco Time Series Model",
+        "AI-ready data"
+      ],
+      "learn_more_url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2025/m09/cisco-data-fabric-transforms-machine-data-into-ai-ready-intelligence.html"
+    },
+    {
+      "id": "cisco_asa_ftd_syslog",
+      "display_name": "Cisco ASA / FTD Syslog (Splunk_TA_cisco-asa)",
+      "status": "active",
+      "category": "security",
+      "subcategory": "network_security",
+      "description": "Cisco ASA and Secure Firewall Threat Defense syslog onboarding through the Splunk Add-on for Cisco ASA, with explicit external syslog receiver ownership and cisco:asa source typing.",
+      "value_proposition": "Route ASA and FTD syslog through the dedicated parser, collection handoff, CIM-readiness, and validation workflow instead of treating syslog as a Cisco Security Cloud API input.",
+      "addon": "Splunk_TA_cisco-asa",
+      "addon_uid": "1620",
+      "addon_label": "Splunk Add-on for Cisco ASA",
+      "aliases": [
+        "ASA",
+        "FTD",
+        "Cisco ASA",
+        "Cisco FTD",
+        "Cisco Firepower Threat Defense",
+        "Cisco ASA syslog",
+        "ASA syslog",
+        "Cisco FTD syslog",
+        "FTD syslog",
+        "Cisco Secure Firewall syslog",
+        "Secure Firewall syslog",
+        "Cisco ASA TA",
+        "ASA TA",
+        "Splunk_TA_cisco-asa"
+      ],
+      "keywords": [
+        "syslog",
+        "cisco:asa",
+        "SC4S",
+        "Splunk Add-on for Cisco ASA"
+      ],
+      "sourcetypes": [
+        "cisco:asa"
+      ],
+      "learn_more_url": "https://splunkbase.splunk.com/app/1620"
+    }
+  ],
+  "products": {
+    "cisco_data_fabric": {
+      "automation_state": "partial",
+      "route_type": "workflow_handoff",
+      "primary_skill": "cisco-data-fabric-setup",
+      "workflow_scripts": [
+        "skills/cisco-data-fabric-setup/scripts/setup.sh",
+        "skills/cisco-data-fabric-setup/scripts/validate.sh"
+      ],
+      "template_paths": [
+        "skills/cisco-data-fabric-setup/template.example"
+      ],
+      "handoff": "Render lifecycle-aware Cisco Data Fabric feature, product, federation, catalog, storage, AI, governance, and cross-domain coverage with cisco-data-fabric-setup; delegate supported child plans only after reviewing stage and entitlement evidence.",
+      "notes": "Synthetic architecture route. Cisco Data Fabric is powered by Splunk and is not a standalone package, API, entitlement, Machine Data Lake, Cloud Control, or AI Canvas product."
+    },
+    "cisco_cloud_control": {
+      "automation_state": "partial",
+      "route_type": "workflow_handoff",
+      "primary_skill": "cisco-cloud-control-setup",
+      "workflow_scripts": [
+        "skills/cisco-cloud-control-setup/scripts/setup.sh",
+        "skills/cisco-cloud-control-setup/scripts/validate.sh"
+      ],
+      "template_paths": [
+        "skills/cisco-cloud-control-setup/template.example"
+      ],
+      "handoff": "Render Cisco Cloud Control adoption, AI Canvas, Cloud Control Studio, MCP, agent observability, Observability content, and domain-readiness handoffs with cisco-cloud-control-setup; delegate the underlying Cisco Data Fabric architecture to cisco-data-fabric-setup. Cloud Control Studio and AI Canvas remain UI/CA handoffs until stable public APIs are available.",
+      "notes": "Synthetic local workflow product. Distinct from Cisco Security Cloud Control / CDO, which remains cisco_security_cloud_control."
+    },
+    "cisco_ai_defense": {
+      "route_type": "security_cloud_product",
+      "product_key": "ai_defense"
+    },
+    "cisco_duo": {
+      "route_type": "security_cloud_product",
+      "product_key": "duo"
+    },
+    "cisco_etd": {
+      "route_type": "security_cloud_product",
+      "product_key": "email_threat_defense"
+    },
+    "cisco_xdr": {
+      "route_type": "security_cloud_product",
+      "product_key": "xdr"
+    },
+    "cisco_identity_intelligence": {
+      "route_type": "security_cloud_variant",
+      "variant_key": "variant",
+      "variants": {
+        "webhook": "cii_webhook",
+        "aws_s3": "cii_aws_s3"
+      },
+      "notes": "Choose the Cisco Identity Intelligence ingestion mode with --set variant webhook or --set variant aws_s3."
+    },
+    "cisco_isovalent": {
+      "route_type": "security_cloud_product",
+      "product_key": "isovalent"
+    },
+    "cisco_isovalent_edge_processor": {
+      "route_type": "security_cloud_product",
+      "product_key": "isovalent_edge_processor"
+    },
+    "cisco_multicloud_defense": {
+      "route_type": "security_cloud_product",
+      "product_key": "multicloud_defense"
+    },
+    "cisco_nvm": {
+      "route_type": "security_cloud_product",
+      "product_key": "secure_client_nvm",
+      "notes": "This route uses the reviewed Cisco Security Cloud secure_client_nvm workflow. It does not install CESA 4221/2992, which are Cisco-published but listed as not supported. CESA collector and historical-dashboard migration, licensing, and sourcetype equivalence require separate review; publisher identity does not establish support."
+    },
+    "cisco_secure_endpoint": {
+      "route_type": "security_cloud_product",
+      "product_key": "secure_endpoint"
+    },
+    "cisco_secure_firewall": {
+      "display_name": "Cisco Secure Firewall API / eStreamer (CiscoSecurityCloud)",
+      "aliases_add": [
+        "Cisco Secure Firewall (FTD/eStreamer/ASA)",
+        "ASA",
+        "FTD",
+        "Cisco FTD",
+        "Cisco Secure Firewall",
+        "Secure Firewall",
+        "Cisco Secure Firewall API",
+        "Secure Firewall API",
+        "FMC API",
+        "FTD API",
+        "Cisco FTD API",
+        "Cisco Secure Firewall eStreamer",
+        "Secure Firewall eStreamer",
+        "FTD eStreamer",
+        "Cisco FTD eStreamer"
+      ],
+      "keywords_add": [
+        "api collection",
+        "estreamer collection"
+      ],
+      "sourcetypes_override": [
+        "cisco:sfw:estreamer",
+        "cisco:sfw:policy"
+      ],
+      "route_type": "security_cloud_variant",
+      "variant_key": "variant",
+      "variants": {
+        "api": "secure_firewall_api",
+        "estreamer": "secure_firewall_estreamer"
+      },
+      "notes": "Cisco Security Cloud owns Secure Firewall API and eStreamer collection. ASA/FTD syslog and Splunk_TA_cisco-asa requests route separately through cisco_asa_ftd_syslog and cisco-asa-ta-setup."
+    },
+    "cisco_asa_ftd_syslog": {
+      "automation_state": "partial",
+      "route_type": "asa_ta",
+      "notes": "Dedicated ASA/FTD syslog route. Install Splunk_TA_cisco-asa, render the selected SC4S/syslog receiver handoff, and require cisco:asa event evidence before completion."
+    },
+    "cisco_secure_malware_analytics": {
+      "route_type": "security_cloud_product",
+      "product_key": "secure_malware_analytics"
+    },
+    "cisco_secure_network_analytics": {
+      "route_type": "security_cloud_product",
+      "product_key": "secure_network_analytics"
+    },
+    "cisco_secure_workload": {
+      "route_type": "security_cloud_product",
+      "product_key": "secure_workload"
+    },
+    "cisco_vulnerability_intelligence": {
+      "route_type": "security_cloud_product",
+      "product_key": "vulnerability_intelligence"
+    },
+    "cisco_evm": {
+      "route_type": "app_install_only",
+      "install_apps": [
+        "CiscoSecurityCloud"
+      ],
+      "notes": "Cisco Security Cloud ships EVM knowledge objects and dashboards, but EVM telemetry is not configured through a CiscoSecurityCloud modular input in this repo. Install/validate Cisco Security Cloud here, then feed EVM sourcetypes through the supported upstream EVM pipeline."
+    },
+    "cisco_secure_cloud_analytics": {
+      "route_type": "app_install_only",
+      "install_apps": [
+        "CiscoSecurityCloud"
+      ],
+      "notes": "Cisco Security Cloud includes the Security Cloud Analytics knowledge surface, but this repo does not configure a standalone SCA modular input. Install/validate Cisco Security Cloud here, then feed SCA telemetry through the supported upstream SCA/XDR pipeline."
+    },
+    "cisco_cucm": {
+      "automation_state": "partial",
+      "route_type": "collaboration",
+      "coverage_status": "partial",
+      "collection_executable_status": "handoff_only",
+      "handoff": "Render the collaboration packet for separate CUCM syslog, CDR, and CMR paths; no SC4S apply, child apply, or device mutation is generated.",
+      "notes": "CUCM remains partial. The collaboration router independently gates syslog, CDR, CMR, and AXL-enrichment evidence."
+    },
+    "cisco_expressway": {
+      "automation_state": "partial",
+      "route_type": "collaboration",
+      "coverage_status": "partial",
+      "collection_executable_status": "handoff_only",
+      "handoff": "Render Expressway UDP/TLS device and cisco:tvcs plans; TLS listener/certificate readiness stays an explicit unresolved SC4S handoff gap.",
+      "notes": "Expressway remains partial and render-only; the pinned SC4S parser/test resolve the human-documentation source-type typo to cisco:tvcs."
+    },
+    "cisco_meeting_management": {
+      "automation_state": "partial",
+      "route_type": "collaboration",
+      "coverage_status": "partial",
+      "collection_executable_status": "handoff_only",
+      "handoff": "Render independent Meeting Management system and audit syslog paths with deterministic SC4S classification; no live configuration is claimed.",
+      "notes": "Meeting Management remains partial. System and audit enablement/evidence are independent and retain TLS 1.2, five-server, and 8192-byte receiver boundaries."
+    },
+    "cisco_meeting_server": {
+      "automation_state": "partial",
+      "route_type": "collaboration",
+      "coverage_status": "partial",
+      "collection_executable_status": "handoff_only",
+      "handoff": "Render CMS TCP/optional-TLS syslog classification while preserving the external XML CDR receiver as an explicit implementation gap.",
+      "notes": "Meeting Server remains partial; no XML CDR receiver, live collection, or completion is claimed."
+    },
+    "cisco_broadworks": {
+      "automation_state": "unsupported_roadmap",
+      "route_type": "gap_handoff",
+      "coverage_status": "unsupported_roadmap",
+      "collection_executable_status": "gap",
+      "handoff_targets": [
+        "https://developer.cisco.com/docs/broadworks/getting-started/"
+      ],
+      "handoff": "Render documentation and evidence-gap guidance only; no BroadWorks collector, parser, source type, TA, or executable collection route is claimed.",
+      "manual_gap_reason": "BroadWorks remains unsupported_roadmap with a primary vendor-interface handoff and an explicit collection-executable gap."
+    },
+    "cisco_collab_hardware": {
+      "automation_state": "unsupported_roadmap",
+      "route_type": "gap_handoff",
+      "coverage_status": "unsupported_roadmap",
+      "collection_executable_status": "gap",
+      "handoff_targets": [
+        "cisco-webex-setup",
+        "cisco-thousandeyes-setup"
+      ],
+      "handoff": "Render distinct Webex xAPI and ThousandEyes-on-RoomOS evidence handoffs only; no RoomOS Splunk parser or collector is claimed.",
+      "manual_gap_reason": "RoomOS collaboration hardware remains unsupported_roadmap with distinct Webex and ThousandEyes capability handoffs and no executable collection route."
+    },
+    "cisco_imc": {
+      "automation_state": "partial",
+      "route_type": "workflow_handoff",
+      "primary_skill": "splunk-connect-for-snmp-setup",
+      "companion_skills": [
+        "splunk-connect-for-syslog-setup"
+      ],
+      "workflow_scripts": [
+        "skills/splunk-connect-for-snmp-setup/scripts/setup.sh",
+        "skills/splunk-connect-for-snmp-setup/scripts/validate.sh",
+        "skills/splunk-connect-for-syslog-setup/scripts/setup.sh",
+        "skills/splunk-connect-for-syslog-setup/scripts/validate.sh"
+      ],
+      "handoff": "Render or apply SC4SNMP assets for IMC SNMP polling and use SC4S for syslog where needed, then validate cisco:infraops events.",
+      "notes": "IMC coverage is collector-oriented rather than a dedicated Splunk app. Start with SC4SNMP for SNMPv3 polling and pair with SC4S for syslog forwarding."
+    },
+    "cisco_appomni": {
+      "automation_state": "no_plans_available",
+      "manual_gap_reason": "This product is marked under_development in the pinned SCAN catalog and has no verified Splunk app, sourcetype, or local setup workflow in this repo yet."
+    },
+    "cisco_radware": {
+      "automation_state": "no_plans_available",
+      "manual_gap_reason": "This product is marked under_development in the pinned SCAN catalog and has no verified Splunk app, sourcetype, or local setup workflow in this repo yet."
+    },
+    "cisco_hyperflex": {
+      "automation_state": "partial",
+      "route_type": "intersight",
+      "notes": "HyperFlex coverage is routed through the Cisco Intersight Add-on because the repo's Intersight workflow covers UCS and HyperFlex inventory, alarms, and metrics from the Intersight management plane."
+    },
+    "cisco_iosxr_platforms": {
+      "automation_state": "partial",
+      "route_type": "workflow_handoff",
+      "primary_skill": "splunk-observability-cisco-nexus-integration",
+      "workflow_scripts": [
+        "skills/splunk-observability-cisco-nexus-integration/scripts/setup.sh",
+        "skills/splunk-observability-cisco-nexus-integration/scripts/validate.sh"
+      ],
+      "handoff": "Use the Splunk Observability Cisco Nexus/cisco_os receiver workflow for IOS-XR system and interface metrics. This is metrics-only coverage, not a Splunk Platform TA for IOS-XR syslog or model-driven telemetry.",
+      "notes": "The local cisco_os receiver skill explicitly supports IOS-XR devices, so the product router should expose it as a partial Observability handoff instead of leaving IOS-XR as an unrouted roadmap item."
+    },
+    "cisco_secure_access": {
+      "route_type": "secure_access"
+    },
+    "cisco_cloudlock": {
+      "route_type": "secure_access",
+      "extra_required_non_secret_keys": [
+        "cloudlock_name",
+        "cloudlock_url",
+        "cloudlock_start_date"
+      ],
+      "extra_optional_non_secret_keys": [
+        "cloudlock_show_incident_details",
+        "cloudlock_show_ueba"
+      ],
+      "extra_secret_keys": [
+        "cloudlock_token"
+      ],
+      "notes": "Cloudlock dashboards need the Cloudlock-specific settings in addition to the base Secure Access org account."
+    },
+    "cisco_umbrella": {
+      "route_type": "secure_access"
+    },
+    "cisco_umbrella_investigate": {
+      "route_type": "secure_access"
+    },
+    "cisco_intersight": {
+      "route_type": "intersight"
+    },
+    "cisco_meraki": {
+      "route_type": "meraki",
+      "install_companion_app": true,
+      "notes": "This repo prefers the dedicated Meraki TA and can also apply the Enterprise Networking companion dashboards used by the SCAN catalog."
+    },
+    "cisco_thousandeyes": {
+      "route_type": "thousandeyes"
+    },
+    "cisco_esa": {
+      "route_type": "secure_email_web_gateway",
+      "notes": "First-class Cisco ESA setup: installs the Splunk-supported ESA add-on, creates the email index, aligns Cisco_ESA_Index, and hands off SC4S/file-monitor collection without inventing device API inputs."
+    },
+    "cisco_talos": {
+      "route_type": "talos_intelligence",
+      "notes": "First-class Cisco Talos Intelligence setup for supported Splunk Enterprise Security Cloud deployments; validates service-account readiness, alert actions, capability mapping, and default-disabled threatlist state."
+    },
+    "cisco_ucs": {
+      "route_type": "ucs_ta",
+      "notes": "First-class Cisco UCS TA setup: installs the Splunk-supported UCS add-on, creates the cisco_ucs index, configures UCS Manager server records, default templates, and cisco_ucs_task inputs."
+    },
+    "cisco_wsa": {
+      "route_type": "secure_email_web_gateway",
+      "notes": "First-class Cisco WSA setup: installs the Splunk-supported WSA add-on, creates the netproxy index, aligns Cisco_WSA_Index, and hands off SC4S/file-monitor collection without inventing device API inputs."
+    },
+    "cisco_webex": {
+      "route_type": "webex",
+      "notes": "First-class Webex setup: installs the Webex Add-on plus Webex App dashboards, configures OAuth accounts, default indexes/macros, and all packaged Webex REST input families."
+    },
+    "cisco_webex_contact_center": {
+      "route_type": "webex",
+      "notes": "Routed to the Webex setup skill because the current Webex Add-on package includes Webex Contact Center Search inputs and the Webex App includes Contact Center dashboards."
+    },
+    "cisco_webex_control_hub": {
+      "route_type": "webex",
+      "notes": "Routed to the Webex setup skill because Control Hub audit, meeting, quality, calling, and generic Webex API coverage lives in the Webex Add-on/App package pair."
+    },
+    "cisco_spaces": {
+      "route_type": "spaces"
+    },
+    "cisco_appdynamics": {
+      "route_type": "appdynamics"
+    },
+    "cisco_cyber_vision": {
+      "route_type": "catalyst_stack",
+      "account_type": "cybervision",
+      "notes": "This route configures the Cyber Vision input in reviewed TA 7538 with companion 7539. It does not install or configure separately published Cyber Vision packages 5748/5747 (Cisco Systems publisher, developer-supported). Those require an independent package/placement/license review; their add-on and app advertise different Splunk version ranges. Do not enable both collectors against the same source without deduplication and sourcetype review."
+    },
+    "cisco_catalyst_center": {
+      "route_type": "catalyst_stack",
+      "account_type": "catalyst_center"
+    },
+    "cisco_ise": {
+      "route_type": "catalyst_stack",
+      "account_type": "ise",
+      "notes": "This route owns Cisco Enterprise Networking TA 7538 ISE API/syslog onboarding, not the separately Splunk-developed Cisco ISE TA 1915. Package 1915 needs its own input/parser and CIM review before installation; do not run overlapping parsers or duplicate collection without a migration plan."
+    },
+    "cisco_catalyst_sdwan": {
+      "route_type": "catalyst_stack",
+      "account_type": "sdwan"
+    },
+    "cisco_access_points": {
+      "route_type": "catalyst_stack",
+      "account_type": "catalyst_center",
+      "notes": "Access Points dashboards depend on Catalyst Center telemetry rather than a separate AP-only collector."
+    },
+    "cisco_asr": {
+      "route_type": "catalyst_stack",
+      "account_type": "catalyst_center",
+      "notes": "ASR dashboards depend on Catalyst Center telemetry in the current repo automation."
+    },
+    "cisco_crs": {
+      "route_type": "catalyst_stack",
+      "account_type": "catalyst_center",
+      "notes": "CRS dashboards depend on Catalyst Center telemetry in the current repo automation."
+    },
+    "cisco_catalyst_switches": {
+      "route_type": "catalyst_stack",
+      "account_type": "catalyst_center",
+      "notes": "Catalyst Switch dashboards depend on Catalyst Center telemetry rather than a switch-only collector."
+    },
+    "cisco_isr": {
+      "route_type": "catalyst_stack",
+      "account_type": "catalyst_center",
+      "notes": "ISR dashboards depend on Catalyst Center telemetry in the current repo automation."
+    },
+    "cisco_wlc": {
+      "route_type": "catalyst_stack",
+      "account_type": "catalyst_center",
+      "notes": "WLC dashboards depend on Catalyst Center telemetry rather than a standalone WLC collector."
+    },
+    "cisco_nexus": {
+      "route_type": "dc_networking",
+      "account_type": "nexus9k"
+    },
+    "cisco_aci": {
+      "route_type": "dc_networking",
+      "account_type": "aci"
+    },
+    "cisco_nexus_dashboard": {
+      "route_type": "dc_networking",
+      "account_type": "nd"
+    },
+    "cisco_crosswork_assurance": {
+      "automation_state": "partial",
+      "route_type": "workflow_handoff",
+      "primary_skill": "splunk-hec-service-setup",
+      "workflow_scripts": [
+        "skills/splunk-hec-service-setup/scripts/setup.sh",
+        "skills/splunk-hec-service-setup/scripts/validate.sh"
+      ],
+      "template_paths": [
+        "skills/splunk-hec-service-setup/template.example"
+      ],
+      "handoff": "Render a dedicated Splunk Enterprise HEC input for cisco:crossworkassurance. Follow skills/cisco-product-setup/reference.md to configure alert policies in Crosswork and verify a matching event.",
+      "notes": "Alert export only. No TA or ITSI content is installed. Direct worker export to Splunk Cloud is unavailable."
+    },
+    "cisco_mds_switches": {
+      "automation_state": "partial",
+      "route_type": "workflow_handoff",
+      "primary_skill": "cisco-dc-networking-setup",
+      "handoff": "Follow skills/cisco-dc-networking-setup/reference.md to stage a separately reviewed MDS SAN input for Splunkbase 7777. Verify fresh events and the mds_san_command_center dashboard before acceptance.",
+      "notes": "The pinned DC Networking 1.2.2 workflow cannot configure MDS SAN. Do not substitute an ACI, Nexus 9K or Nexus Dashboard account."
+    },
+    "cisco_nexus_hyperfabric": {
+      "automation_state": "partial",
+      "route_type": "workflow_handoff",
+      "primary_skill": "cisco-dc-networking-setup",
+      "handoff": "Follow skills/cisco-dc-networking-setup/reference.md to stage a separately reviewed Nexus Hyperfabric input for Splunkbase 7777. Verify fresh events and the nexus_hyperfabric_command_center dashboard before acceptance.",
+      "notes": "The pinned DC Networking 1.2.2 workflow cannot configure Nexus Hyperfabric. Do not substitute an ACI, Nexus 9K or Nexus Dashboard account."
+    }
+  }
+}

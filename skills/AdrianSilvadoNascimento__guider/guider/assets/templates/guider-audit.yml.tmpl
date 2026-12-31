@@ -1,0 +1,96 @@
+# guider-audit.yml.tmpl — filled by `/guider init` Phase 5, only if the user
+# opted into CI automation during Phase 3 (see `references/ci-automation.md`
+# for the full explanation and `references/init-flow.md` step 9 for how to
+# fill this). Standalone use of `/guider audit`/`/guider fix` etc. inside a
+# Claude Code session needs NONE of this file — it's an optional add-on, not
+# a prerequisite.
+#
+# How it loads guider: this workflow installs the guider skill straight from
+# npm into the checked-out workspace's `.claude/skills/` directory, then
+# `claude-code-action` discovers it there automatically (project skills are
+# picked up from `.claude/skills/`). No plugin marketplace, no extra auth for
+# the skill itself — it's the same public CLI + release asset anyone installs
+# with (`npx @adrianfsf/guider skills install guider`).
+#
+# Filling checklist (see ci-automation.md for detail on each):
+#   - Keep exactly ONE of the two `with:` auth lines below; delete the other.
+#   - Delete the `allowed_bots` line entirely if this repo has no bot-opened
+#     PRs (the common case) — don't leave it commented out.
+#   - Set `--model` to the interview's answer, or leave the line out entirely
+#     to take whatever claude-code-action defaults to.
+#   - Write the result to this project's own workflow directory (usually
+#     `.github/workflows/`, confirm rather than assume) and delete this
+#     header comment once filled.
+name: Guider audit (advisory)
+
+# Runs the `guider` skill's /guider audit against just this PR's diff and posts
+# the findings as a comment. Advisory only — `contents: read` (no write) means
+# this job physically cannot push a commit or edit a file, so it can never block
+# or alter the PR; it only reports.
+#
+# Requires (set up once, by a repo admin — not done by this workflow):
+#   Secrets and variables > Actions > New repository secret > the ONE secret
+#   matching whichever auth line is kept below (ANTHROPIC_API_KEY or
+#   CLAUDE_CODE_OAUTH_TOKEN).
+
+on:
+  pull_request:
+    types: [opened, synchronize]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: guider-audit-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  guider-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      # Install the guider skill into this workspace so claude-code-action
+      # discovers it under .claude/skills/guider. Pin the version (e.g.
+      # @adrianfsf/guider@1.2.0) instead of @latest for reproducible CI.
+      - name: Install the guider skill
+        run: npx -y @adrianfsf/guider@latest skills install guider --project
+
+      - uses: anthropics/claude-code-action@v1
+        with:
+          # Pick ONE of the two auth lines below (delete the other):
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          # claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+
+          # Only needed if PRs in this repo are sometimes opened by a bot
+          # account — without it, claude-code-action refuses to run on PRs
+          # opened by a non-human actor ("Workflow initiated by non-human
+          # actor"). Name it explicitly (never "*", which trusts any bot):
+          # allowed_bots: "{{BOT_NAME}}[bot]"
+
+          prompt: |
+            Run the guider skill's audit (/guider audit), scoped ONLY to the
+            files changed in this pull request — diff this branch against the
+            PR base branch (${{ github.event.pull_request.base.ref }}); do not
+            audit the rest of the repository.
+
+            Post the findings report as a single PR comment on
+            ${{ github.repository }}#${{ github.event.pull_request.number }}.
+
+            Advisory only: do NOT run /guider fix, do NOT edit any files, do NOT
+            create commits — you have no write access to contents anyway. If the
+            audit finds nothing, post a short comment saying so instead of
+            staying silent.
+          # This is a diff-scoped convention check — matching a PR's changes
+          # against already-documented rules, not open-ended architectural
+          # reasoning. Runs on every PR, so a lighter/cheaper model tier
+          # usually does the job at a fraction of the cost; only pick a
+          # stronger one if this project's audits need deeper judgment.
+          # Delete the line entirely to take claude-code-action's default.
+          claude_args: |
+            --max-turns 50
+            --model {{MODEL}}

@@ -1,0 +1,15 @@
+{
+  "name": "@cursor-skill/poteto-mode-tools",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.5.0",
+  "scripts": {
+    "test": "bun --no-env-file test watch-pr worktree-audit",
+    "test:seat": "bun --no-env-file test claude-seat-check.test.mjs",
+    "typecheck": "tsc --project watch-pr/tsconfig.json --noEmit --strict"
+  },
+  "devDependencies": {
+    "bun-types": "latest",
+    "typescript": "latest"
+  }
+}

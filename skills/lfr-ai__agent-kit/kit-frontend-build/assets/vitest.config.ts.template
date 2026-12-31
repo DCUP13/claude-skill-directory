@@ -1,0 +1,68 @@
+// vitest.config.ts
+// Two projects: pure logic in Node (fast, no DOM by accident) and components in
+// a DOM emulator. Both inherit aliases and plugins from vite.config.ts.
+// Test design, providers, and MSW setup are covered by kit-frontend-testing.
+import { defineConfig, mergeConfig } from "vitest/config";
+import viteConfig from "./vite.config";
+
+// Doubles the 5 s Node default to give DOM tests headroom on shared CI.
+const TEST_TIMEOUT_MS = 10_000;
+// Coverage floors; a run below any of them fails.
+const COVERAGE_LINES = 80;
+const COVERAGE_BRANCHES = 75;
+
+export default mergeConfig(
+  viteConfig,
+  defineConfig({
+    test: {
+      // restoreMocks restores vi.spyOn spies; unstubGlobals/unstubEnvs restore
+      // vi.stubGlobal/vi.stubEnv overrides. Ordinary vi.fn() history persists.
+      restoreMocks: true,
+      unstubGlobals: true,
+      unstubEnvs: true,
+      testTimeout: TEST_TIMEOUT_MS,
+      // Deterministic output across machines.
+      env: { TZ: "UTC" },
+      projects: [
+        {
+          extends: true,
+          test: {
+            name: "unit",
+            // The build-policy contract test sits next to vite.config.ts.
+            include: ["src/**/*.test.ts", "vite.config.test.ts"],
+          },
+        },
+        {
+          extends: true,
+          test: {
+            name: "dom",
+            // Prefer jsdom for fidelity; happy-dom is faster when its gaps do not matter.
+            environment: "jsdom",
+            include: ["src/**/*.test.tsx"],
+            // Adds matchers and cleanup; kit-frontend-testing owns the file.
+            setupFiles: ["./src/test/setup.ts"],
+          },
+        },
+      ],
+      coverage: {
+        // Listing sources also reports files that no test imports.
+        include: ["src/**/*.{ts,tsx}"],
+        // Harnesses, Storybook examples, and declarations are not executable app logic.
+        exclude: [
+          "src/**/*.test.{ts,tsx}",
+          "src/**/*.stories.tsx",
+          "src/test/**",
+          "src/**/*.d.ts",
+        ],
+        // Console summary plus lcov for CI and editor coverage tools.
+        reporter: ["text-summary", "lcov"],
+        thresholds: {
+          lines: COVERAGE_LINES,
+          statements: COVERAGE_LINES,
+          functions: COVERAGE_LINES,
+          branches: COVERAGE_BRANCHES,
+        },
+      },
+    },
+  }),
+);

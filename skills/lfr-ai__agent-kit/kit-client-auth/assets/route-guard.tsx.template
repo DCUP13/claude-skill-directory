@@ -1,0 +1,87 @@
+// src/app/auth/route-guard.tsx
+// Route-level access checks for TanStack Router, plus role-aware UI. Both are
+// navigation aids: hidden buttons and guarded routes do not authorize anything,
+// and the API must reject every request the UI would not offer.
+// The plain signed-in check (the "authenticated" layout's beforeLoad) and
+// safeReturnTo live in the kit-routing templates; this file adds role checks
+// and session feedback.
+import { redirect, type ParsedLocation } from "@tanstack/react-router";
+import type { ReactElement, ReactNode } from "react";
+import { safeReturnTo } from "@/app/search-params";
+import { ApiError } from "@/shared/api/http-client";
+import { useAuth, type User } from "./auth-provider";
+
+const HTTP_FORBIDDEN = 403;
+
+type GuardArgs = Readonly<{
+  location: ParsedLocation;
+  abortController: AbortController;
+}>;
+
+/**
+ * beforeLoad guard: redirects anonymous users to sign-in and renders the route
+ * error component with 403 when the user lacks every listed role. Runs before
+ * loaders and render, so protected content never flashes. The returned user is
+ * merged into the route context.
+ *
+ *   createRoute({ ..., beforeLoad: requireAnyRole(source.loadUser, ["admin"]) })
+ */
+export function requireAnyRole(
+  loadUser: (signal: AbortSignal) => Promise<User | null>,
+  roles: readonly string[],
+) {
+  return async ({ location, abortController }: GuardArgs): Promise<{ user: User }> => {
+    const user = await loadUser(abortController.signal);
+    if (user === null) {
+      throw redirect({
+        to: "/sign-in",
+        search: { returnTo: safeReturnTo(location.href) },
+      });
+    }
+    if (!roles.some((role) => user.roles.includes(role))) {
+      throw new ApiError(
+        HTTP_FORBIDDEN,
+        "forbidden",
+        "You do not have access to this page.",
+      );
+    }
+    return { user };
+  };
+}
+
+export type AuthorizedProps = Readonly<{
+  anyOf: readonly string[];
+  children: ReactNode;
+  /** Optional explanation instead of hiding the action entirely. */
+  fallback?: ReactNode;
+}>;
+
+/** Shows children only for matching roles. Display convenience, not security. */
+export function Authorized({
+  anyOf,
+  children,
+  fallback = null,
+}: AuthorizedProps): ReactElement {
+  const { hasRole } = useAuth();
+  return <>{anyOf.some((role) => hasRole(role)) ? children : fallback}</>;
+}
+
+/** Announces an expired session and offers to sign in again without losing the page. */
+export function SessionExpiredNotice(): ReactElement | null {
+  const { state, signIn } = useAuth();
+  if (state.status !== "signed-out" || state.reason !== "expired") {
+    return null;
+  }
+  const here = safeReturnTo(window.location.pathname + window.location.search);
+  return (
+    <div role="alert">
+      <p>
+        Your session has ended. Sign in again to continue; unsaved changes on this page
+        are kept.
+      </p>
+      <button type="button" onClick={() => signIn(here)}>
+        Sign in again
+      </button>
+    </div>
+  );
+}

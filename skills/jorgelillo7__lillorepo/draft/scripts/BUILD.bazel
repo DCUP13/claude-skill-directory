@@ -1,0 +1,64 @@
+load("@rules_python//python:defs.bzl", "py_binary", "py_library", "py_test")
+
+# The draft skill's analysis scripts are not shipped in any image — they run
+# from a laptop, once a year. They are tested anyway because they produce the
+# decisions, and a wrong number here looks exactly like a right one: the
+# availability metric shipped inverted and survived a season undetected.
+# The scripts are a library the tests depend on, not sources of the test
+# itself: Bazel does not instrument a test target's own files.
+py_library(
+    name = "draft_skill_lib",
+    srcs = glob(["*.py"]),
+)
+
+# `bazel run` targets, one per script: the hermetic interpreter and the lock's
+# packages, the same ones production runs. A laptop's own Python drifts — its
+# requests 2.28 / urllib3 1.26 got a 403 from Oráculo that the lock's
+# versions do not.
+_RUN_DEPS = [
+    ":draft_skill_lib",
+    "//core:firestore",
+    "//packages/biwenger_tools:jp_sdk",
+    "//packages/biwenger_tools:oraculo_sdk",
+    "//packages/biwenger_tools/api:api_lib",
+    "@pypi//python_dotenv",
+    "@pypi//requests",
+]
+
+[
+    py_binary(
+        name = script,
+        srcs = [script + ".py"],
+        main = script + ".py",
+        deps = _RUN_DEPS,
+    )
+    for script in [
+        "archetypes",
+        "availability_report",
+        "board",
+        "draft_ranking",
+        "fetch_real_points",
+        "mock_draft",
+        "risers",
+        "tiers",
+    ]
+]
+
+py_test(
+    name = "draft_skill_tests",
+    timeout = "short",
+    main = "tests/main.py",
+    srcs = glob(["tests/*.py"]),
+    deps = [
+        ":draft_skill_lib",
+        "//core:firestore",
+        "//packages/biwenger_tools:jp_sdk",
+        # The composition rule lives in the api's pure engine. The skill
+        # imports it rather than restating it: two copies of "what is a legal
+        # squad" is exactly how the docs came to describe a rule the code
+        # no longer implemented.
+        "//packages/biwenger_tools/api:api_lib",
+        "@pypi//pytest",
+        "@pypi//requests",
+    ],
+)

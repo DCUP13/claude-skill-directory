@@ -1,0 +1,48 @@
+// src/app/route-focus.tsx
+// After client-side navigation, set the document title from the deepest route's
+// staticData.title and move focus to the page heading so assistive technology
+// users hear where they are. Search-param changes (filters) do not move focus.
+import { useMatches, useRouterState } from "@tanstack/react-router";
+import { useEffect, useRef } from "react";
+
+export function RouteFocus({ appName }: Readonly<{ appName: string }>): null {
+  // The resolved location changes only after the new page has loaded, so the
+  // heading queried below belongs to the destination, not the previous page.
+  const pathname = useRouterState({
+    select: (state) => state.resolvedLocation?.pathname,
+  });
+  const title = useMatches({
+    select: (matches) =>
+      matches
+        .map((match) => match.staticData.title)
+        .findLast((value) => value !== undefined),
+  });
+  const previousPathname = useRef(pathname);
+
+  useEffect(() => {
+    document.title = title ? `${title} | ${appName}` : appName;
+  }, [title, appName]);
+
+  useEffect(() => {
+    if (pathname === undefined || previousPathname.current === pathname) {
+      return;
+    }
+    const isFirstLoad = previousPathname.current === undefined;
+    previousPathname.current = pathname;
+    if (isFirstLoad) {
+      // Initial load: the browser already starts at the top of the document.
+      return;
+    }
+    const heading = document.querySelector<HTMLElement>("main h1");
+    const target = heading ?? document.getElementById("main");
+    if (target === null) {
+      return;
+    }
+    if (!target.hasAttribute("tabindex")) {
+      target.setAttribute("tabindex", "-1");
+    }
+    target.focus();
+  }, [pathname]);
+
+  return null;
+}

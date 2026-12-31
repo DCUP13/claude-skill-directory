@@ -1,0 +1,12 @@
+{
+  "name": "site-target",
+  "sources": [
+    {
+      "origin": "built-in",
+      "skill": "site-playbooks-target (managed)",
+      "files": [
+        "SKILL.md"
+      ]
+    }
+  ]
+}

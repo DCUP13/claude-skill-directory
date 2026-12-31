@@ -1,0 +1,44 @@
+---
+name: startup-runtracker
+description: Set up, resume and wrap up work on the Run Tracker project on whichever PC I'm on (Windows or Linux). Use when I say "set up this PC", "get me started", "where was I", "what's next", "pick up work", "wrap up" or "I'm switching PCs" in the run-tracker repo.
+---
+
+# Run Tracker: setup, pick up, wrap up
+
+Solo project, several PCs (Windows 11 and a Linux home PC, Docker Desktop on all of them). `CLAUDE.md` (already loaded) has the commands and hard rules, the `issue-pr-workflow` skill the issue/PR rules; `context.md` has the background and decisions, so read it when the task needs the why. Issues live on GitHub (`gh issue list`), not in a file.
+
+## Set up this PC
+1. `git status` and `git branch --show-current`. If this is a fresh clone, `git fetch --all`.
+2. Run `npm run doctor` (needs `npm install` first if `node_modules` is missing; do that, it is safe).
+3. For every ✗ the doctor prints, fix what you can without asking (`npm install`); `gh auth login` needs me, so tell me the command. For things only I can do, give me the OS-specific step from the doctor's hint and wait:
+   - installing Android Studio, enabling USB debugging on the phone, plugging it in, a Linux udev rule
+   - Docker is only needed from Map planning; don't push me to fix it earlier.
+4. Before the first `npm run android:run` on a PC, the doctor's "Debug keystore" line must show the same SHA256 as my other PCs (#76). If it is missing, tell me to copy `~/.android/debug.keystore` from the PC the phone was last installed from (never into the repo); do not run `android:run` first, because Gradle would create a new key.
+5. Android items are only needed to run on the phone. Web work (`npm run dev`) needs only the "Required" group.
+6. Finish by running the checks: `npm run type-check`, `npm run lint`, `npm run format:check`, `npm run test:unit`. Report what passed. Say plainly if the phone run was not verified.
+
+Never install system software or change global config on my behalf without asking.
+
+## Pick up work
+Show me, briefly:
+- current branch and whether it is ahead/behind its remote
+- uncommitted changes
+- open PRs (`gh pr list`) and which are stacked on which (check each PR's base branch). Merge order matters for stacked PRs.
+- issues with the `decision` label that are still open
+- the next open issue by the Project board's Priority field (P0 first, see `CLAUDE.md`), skipping `blocked` ones and ones that depend on an undecided `decision` issue
+
+Then ask which issue to take. Don't start coding until I pick one.
+
+## Starting an issue
+Follow the `issue-pr-workflow` skill.
+
+## Wrap up / switching PCs
+1. Everything committed and pushed? Show `git status` and unpushed commits; commit and push only if I ask.
+2. List open PRs and what each is waiting for.
+3. Note anything unverified (especially "not tried on the phone") in the PR description or the issue, so it is visible from the other PC.
+4. If a decision was made in conversation, record it the way the `issue-pr-workflow` skill says (comment on the `decision` issue, then one line in `context.md` on a `docs/` branch).
+
+## Gotchas
+- A signature-mismatch error on `android:run` (INSTALL_FAILED_UPDATE_INCOMPATIBLE) means this PC's debug key differs from the one on the phone. Stop: uninstalling wipes the saved runs. Export what I want to keep (GPX share) first.
+- Git Bash on Windows rewrites `branch:path` arguments; use `MSYS_NO_PATHCONV=1` for `git show branch:file`.
+- Background GPS and keep-awake can only be verified on the real phone, never in the browser.

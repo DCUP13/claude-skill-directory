@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+LEGACY_SKILL="galileo-agent-control-setup"
+CANONICAL_SKILL="splunk-agent-observability-agent-control-setup"
+CANONICAL_SCRIPT="skills/${CANONICAL_SKILL}/scripts/setup.sh"
+
+usage() {
+    cat <<EOF
+DEPRECATED ALIAS: ${LEGACY_SKILL} (help-only compatibility alias; replaced_by ${CANONICAL_SKILL})
+
+This skill is deprecated and replaced by ${CANONICAL_SKILL}.
+Use the canonical script instead:
+  bash ${CANONICAL_SCRIPT} --help
+EOF
+}
+
+case "${1:-}" in
+    -h|--help)
+        usage
+        exit 0
+        ;;
+    *)
+        printf "ERROR: %s is a deprecated help-only compatibility alias (replaced_by '%s'). Use %s instead.\n" \
+            "${LEGACY_SKILL}" "${CANONICAL_SKILL}" "${CANONICAL_SCRIPT}" >&2
+        exit 2
+        ;;
+esac

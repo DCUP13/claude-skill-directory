@@ -1,0 +1,4 @@
+interface:
+  display_name: "Maintain Agent Guidance"
+  short_description: "Author, audit, and refactor Agent guidance"
+  default_prompt: "Use $workflow-maintain-agent-guidance to audit, create, update, or refactor Agent guidance, including standalone Agent references, Skills, project Agent instructions, and Agent system or workflow prompts (excluding media-generation prompts)."

@@ -1,0 +1,524 @@
+"""Bounded, resumable approval workflow built with LangGraph.
+
+Copy to ``workflows/approval_graph.py``. Requires ``langgraph>=1.0``. Flow:
+
+    START -> validate -> draft -> review (human interrupt) -> apply -> END
+                  |                    |
+                  +-> END (invalid)    +-> END (rejected)
+
+Design rules applied here:
+
+- State is a small ``TypedDict``; only ``history`` has a reducer (append).
+- Dependencies are injected ports; nodes never import provider SDKs.
+- ``draft`` and ``apply`` retry only ``TransientError``, with bounded attempts.
+- The model call has its own timeout; the run has a recursion limit.
+- ``review`` is pure before ``interrupt()`` because that code re-runs on resume.
+- ``apply`` uses a stable idempotency key, so retries and replays are safe.
+- Callers use ``ApprovalWorkflow``, which hides LangGraph types behind a
+  small status contract and validates resume input before resuming.
+"""
+
+import asyncio
+import logging
+import operator
+from collections.abc import AsyncIterator, Mapping
+from dataclasses import dataclass
+from typing import Annotated, Final, TypedDict
+
+from langchain_core.runnables import RunnableConfig
+from langgraph.checkpoint.base import BaseCheckpointSaver
+from langgraph.errors import GraphRecursionError
+from langgraph.graph import END, START, StateGraph
+from langgraph.graph.state import CompiledStateGraph
+from langgraph.types import Command, RetryPolicy, interrupt
+
+from workflows.ports import (
+    ActionGateway,
+    DraftModel,
+    IncompatibleCheckpointError,
+    InvalidDecisionError,
+    PermanentError,
+    ReviewDecision,
+    TransientError,
+    WorkflowError,
+)
+
+logger = logging.getLogger(__name__)
+
+STATE_SCHEMA_VERSION: Final[int] = 2
+MAX_REQUEST_CHARS: Final[int] = 4000
+MAX_DRAFT_CHARS: Final[int] = 8000
+
+_LEGACY_STATE_SCHEMA_VERSION = 1
+_RESUMABLE_SCHEMA_VERSIONS = (_LEGACY_STATE_SCHEMA_VERSION, STATE_SCHEMA_VERSION)
+_DEFAULT_MODEL_TIMEOUT_SECONDS = 30.0
+_DEFAULT_MAX_ATTEMPTS = 3
+_DEFAULT_INITIAL_RETRY_INTERVAL_SECONDS = 0.5
+_DEFAULT_RECURSION_LIMIT_STEPS = 12
+_RETRY_BACKOFF_FACTOR = 2.0
+_MAX_RETRY_INTERVAL_SECONDS = 10.0
+
+
+class ApprovalState(TypedDict):
+    """Checkpointed workflow state; keep it small and JSON-friendly.
+
+    Bump ``STATE_SCHEMA_VERSION`` whenever a key is added, removed or changes
+    meaning, and decide how existing threads migrate or are rejected. Version 2
+    stores ``None`` for an absent ``draft_model``, ``prompt_version``,
+    ``reviewer``, ``receipt_id`` or ``error``; version 1 threads stored ``""``
+    and still resume.
+    """
+
+    schema_version: int
+    request_id: str
+    request: str
+    status: str
+    draft: str
+    draft_model: str | None
+    prompt_version: str | None
+    final_text: str
+    reviewer: str | None
+    receipt_id: str | None
+    error: str | None
+    history: Annotated[list[str], operator.add]
+
+
+@dataclass(frozen=True, kw_only=True, slots=True)
+class GraphSettings:
+    """Execution bounds for the workflow.
+
+    Attributes:
+        model_timeout_s: Timeout for one model call attempt.
+        max_attempts: Attempts per retried node, including the first.
+        initial_interval_s: First retry delay; doubles per attempt.
+        jitter: Randomize retry delays to avoid synchronized retries.
+        recursion_limit: Maximum super-steps per invocation.
+    """
+
+    model_timeout_s: float = _DEFAULT_MODEL_TIMEOUT_SECONDS
+    max_attempts: int = _DEFAULT_MAX_ATTEMPTS
+    initial_interval_s: float = _DEFAULT_INITIAL_RETRY_INTERVAL_SECONDS
+    jitter: bool = True
+    recursion_limit: int = _DEFAULT_RECURSION_LIMIT_STEPS
+
+    def retry_policy(self) -> RetryPolicy:
+        """Return the node retry policy; only transient failures retry."""
+        return RetryPolicy(
+            max_attempts=self.max_attempts,
+            initial_interval=self.initial_interval_s,
+            backoff_factor=_RETRY_BACKOFF_FACTOR,
+            max_interval=_MAX_RETRY_INTERVAL_SECONDS,
+            jitter=self.jitter,
+            retry_on=TransientError,
+        )
+
+
+def initial_state(*, request_id: str, request: str) -> ApprovalState:
+    """Build the complete initial state so every key is always present.
+
+    Args:
+        request_id (str): Stable caller identifier; also the thread identity.
+        request (str): User request text.
+
+    Returns:
+        A fully populated state.
+    """
+    return ApprovalState(
+        schema_version=STATE_SCHEMA_VERSION,
+        request_id=request_id,
+        request=request,
+        status="received",
+        draft="",
+        draft_model=None,
+        prompt_version=None,
+        final_text="",
+        reviewer=None,
+        receipt_id=None,
+        error=None,
+        history=[],
+    )
+
+
+def parse_decision(raw: object) -> ReviewDecision:
+    """Validate a resume payload; raise ``InvalidDecisionError`` when malformed.
+
+    The untrusted payload is the value supplied with ``Command(resume=...)``.
+    """
+    if not isinstance(raw, Mapping):
+        raise InvalidDecisionError("decision must be an object")
+    fields = {str(key): value for key, value in raw.items()}
+    allowed = {"action", "reviewer", "edited_text", "note"}
+    if set(fields) - allowed:
+        raise InvalidDecisionError(
+            f"unexpected fields: {sorted(set(fields) - allowed)}"
+        )
+    if not all(value is None or isinstance(value, str) for value in fields.values()):
+        raise InvalidDecisionError("decision values must be strings")
+    action, reviewer = fields.get("action"), fields.get("reviewer")
+    if not isinstance(action, str) or not isinstance(reviewer, str):
+        raise InvalidDecisionError("action and reviewer are required")
+    edited, note = fields.get("edited_text"), fields.get("note")
+    return ReviewDecision(
+        action=action,
+        reviewer=reviewer,
+        edited_text=edited if isinstance(edited, str) else None,
+        note=note if isinstance(note, str) else None,
+    )
+
+
+def validate(state: ApprovalState) -> dict[str, object]:
+    """Reject empty or oversized requests before any model call.
+
+    The partial state has ``status`` and a one-entry ``history`` list; invalid
+    input also adds an ``error`` message.
+    """
+    text = state["request"].strip()
+    if not text or len(text) > MAX_REQUEST_CHARS:
+        return {
+            "status": "invalid",
+            "error": f"request must be 1..{MAX_REQUEST_CHARS} characters",
+            "history": ["validate:invalid"],
+        }
+    return {"status": "received", "history": ["validate:ok"]}
+
+
+def review(state: ApprovalState) -> dict[str, object]:
+    """Pause for a human decision, then record it.
+
+    Code before ``interrupt()`` runs again on resume, so it must stay free of
+    side effects; the decision is validated after resuming. The partial state
+    has ``status``, ``reviewer`` and a one-entry ``history`` list; approval or
+    editing adds ``final_text`` and rejection omits it.
+    """
+    raw = interrupt(
+        {
+            "request_id": state["request_id"],
+            "draft": state["draft"],
+            "actions": ["approve", "reject", "edit"],
+        }
+    )
+    decision = parse_decision(raw)
+    if decision.action == "reject":
+        return {
+            "status": "rejected",
+            "reviewer": decision.reviewer,
+            "history": ["review:reject"],
+        }
+    final = decision.edited_text if decision.action == "edit" else state["draft"]
+    return {
+        "status": "approved",
+        "final_text": final or state["draft"],
+        "reviewer": decision.reviewer,
+        "history": [f"review:{decision.action}"],
+    }
+
+
+def after_validate(state: ApprovalState) -> str:
+    """Route valid requests to drafting and end invalid ones."""
+    return "draft" if state["status"] == "received" else END
+
+
+def after_review(state: ApprovalState) -> str:
+    """Route approved drafts to the side effect and end everything else."""
+    return "apply" if state["status"] == "approved" else END
+
+
+class BoundaryNodes:
+    """Nodes that call injected ports; plain methods so they test directly."""
+
+    def __init__(
+        self, *, model: DraftModel, gateway: ActionGateway, settings: GraphSettings
+    ) -> None:
+        """Bind ports and bounds.
+
+        Args:
+            model (DraftModel): Port that drafts the proposed action.
+            gateway (ActionGateway): Port that applies the approved action idempotently.
+            settings (GraphSettings): Execution bounds.
+        """
+        self._model = model
+        self._gateway = gateway
+        self._settings = settings
+
+    async def draft(self, state: ApprovalState) -> dict[str, object]:
+        """Ask the model for a proposal under a per-attempt timeout.
+
+        The partial state holds ``status="drafted"``, trimmed ``draft`` text,
+        ``draft_model``, ``prompt_version`` and ``history=["draft:ok"]``. A timeout
+        raises ``TransientError`` and an unusable draft ``PermanentError``.
+        """
+        try:
+            async with asyncio.timeout(self._settings.model_timeout_s):
+                proposal = await self._model.draft(request=state["request"])
+        except TimeoutError as error:
+            raise TransientError("model call timed out") from error
+        text = proposal.text.strip()
+        if not text or len(text) > MAX_DRAFT_CHARS:
+            raise PermanentError("model returned an unusable draft")
+        return {
+            "status": "drafted",
+            "draft": text,
+            "draft_model": proposal.model,
+            "prompt_version": proposal.prompt_version,
+            "history": ["draft:ok"],
+        }
+
+    async def apply(self, state: ApprovalState) -> dict[str, object]:
+        """Apply the approved text under a stable idempotency key.
+
+        The partial state holds ``status="applied"``, the gateway's ``receipt_id``
+        and ``history=["apply:ok"]``.
+        """
+        receipt = await self._gateway.apply(
+            idempotency_key=f"{state['request_id']}:apply", text=state["final_text"]
+        )
+        return {
+            "status": "applied",
+            "receipt_id": receipt.receipt_id,
+            "history": ["apply:ok"],
+        }
+
+
+def build_graph(
+    *,
+    model: DraftModel,
+    gateway: ActionGateway,
+    checkpointer: BaseCheckpointSaver,
+    settings: GraphSettings | None = None,
+) -> CompiledStateGraph:
+    """Assemble and compile the approval graph.
+
+    Args:
+        model (DraftModel): Port that drafts the proposed action.
+        gateway (ActionGateway): Port that applies the approved action idempotently.
+        checkpointer (BaseCheckpointSaver): Durable saver in production;
+            ``InMemorySaver`` in tests.
+        settings (GraphSettings | None): Execution bounds; defaults to
+            ``GraphSettings()``.
+
+    Returns:
+        The compiled graph.
+    """
+    active = settings or GraphSettings()
+    nodes = BoundaryNodes(model=model, gateway=gateway, settings=active)
+    builder = StateGraph(ApprovalState)
+    builder.add_node("validate", validate)
+    builder.add_node("draft", nodes.draft, retry_policy=active.retry_policy())
+    builder.add_node("review", review)
+    builder.add_node("apply", nodes.apply, retry_policy=active.retry_policy())
+    builder.add_edge(START, "validate")
+    builder.add_conditional_edges("validate", after_validate, ["draft", END])
+    builder.add_edge("draft", "review")
+    builder.add_conditional_edges("review", after_review, ["apply", END])
+    builder.add_edge("apply", END)
+    return builder.compile(checkpointer=checkpointer)
+
+
+@dataclass(frozen=True, kw_only=True, slots=True)
+class WorkflowStatus:
+    """Framework-free outcome returned to callers.
+
+    Attributes:
+        request_id: Caller identifier.
+        status: ``awaiting_review``, ``applied``, ``rejected``, ``invalid`` or
+            ``failed``.
+        draft: Draft shown to the reviewer, when awaiting review.
+        receipt_id: Downstream receipt, when applied.
+        error: Safe error category, when invalid or failed.
+        retryable: True when calling the same operation again may succeed.
+    """
+
+    request_id: str
+    status: str
+    draft: str | None = None
+    receipt_id: str | None = None
+    error: str | None = None
+    retryable: bool = False
+
+
+class ApprovalWorkflow:
+    """Application-facing facade over the compiled graph."""
+
+    def __init__(
+        self, graph: CompiledStateGraph, *, settings: GraphSettings | None = None
+    ) -> None:
+        """Wrap a compiled graph.
+
+        Args:
+            graph (CompiledStateGraph): Result of ``build_graph``.
+            settings (GraphSettings | None): Must match the settings used to build the
+                graph.
+        """
+        self._graph = graph
+        self._settings = settings or GraphSettings()
+
+    def _config(self, request_id: str) -> RunnableConfig:
+        """Thread identity and step limit for one request."""
+        return {
+            "configurable": {"thread_id": f"approval:{request_id}"},
+            "recursion_limit": self._settings.recursion_limit,
+        }
+
+    async def start(self, *, request_id: str, request: str) -> WorkflowStatus:
+        """Start a request, or report the existing thread's status.
+
+        Starting twice with the same id never re-runs completed nodes. If an
+        earlier run failed part-way (for example retries were exhausted), the
+        pending node runs again from the last checkpoint.
+
+        Args:
+            request_id (str): Stable caller identifier.
+            request (str): User request text.
+
+        Returns:
+            The current status.
+        """
+        config = self._config(request_id)
+        snapshot = await self._graph.aget_state(config)
+        if snapshot.values:
+            if snapshot.next and "review" not in snapshot.next:
+                return await self._run(request_id, None)
+            return self._from_snapshot(request_id, snapshot.values, snapshot.next)
+        return await self._run(
+            request_id, initial_state(request_id=request_id, request=request)
+        )
+
+    async def resume(
+        self, *, request_id: str, decision: Mapping[str, object]
+    ) -> WorkflowStatus:
+        """Resume a thread that is waiting for review.
+
+        A malformed decision propagates ``InvalidDecisionError`` from
+        ``parse_decision``; the thread stays paused and can be resumed again.
+
+        Args:
+            request_id (str): Identifier used at start.
+            decision (Mapping[str, object]): Untrusted reviewer payload.
+
+        Returns:
+            The status after the decision is applied.
+
+        Raises:
+            WorkflowError: If the thread is unknown or not awaiting review.
+            IncompatibleCheckpointError: If the thread uses a schema this code cannot
+                resume.
+        """
+        snapshot = await self._graph.aget_state(self._config(request_id))
+        if not snapshot.values:
+            raise WorkflowError(f"unknown request {request_id}")
+        if snapshot.values.get("schema_version") not in _RESUMABLE_SCHEMA_VERSIONS:
+            raise IncompatibleCheckpointError(
+                f"request {request_id} uses another schema"
+            )
+        if "review" not in snapshot.next:
+            raise WorkflowError(f"request {request_id} is not awaiting review")
+        parse_decision(decision)
+        return await self._run(request_id, Command(resume=dict(decision)))
+
+    async def stream_progress(
+        self, *, request_id: str, request: str
+    ) -> AsyncIterator[str]:
+        """Start a request and yield node names as they complete.
+
+        Yields only node names, never state, so the stream is safe to forward
+        to clients and logs.
+
+        Args:
+            request_id (str): Stable caller identifier.
+            request (str): User request text.
+
+        Yields:
+            Node names, then ``__interrupt__`` if the run paused for review.
+        """
+        async for update in self._graph.astream(
+            initial_state(request_id=request_id, request=request),
+            self._config(request_id),
+            stream_mode="updates",
+        ):
+            for node in update:
+                yield str(node)
+
+    async def _run(
+        self, request_id: str, payload: ApprovalState | Command | None
+    ) -> WorkflowStatus:
+        """Invoke the graph and translate outcomes and failures.
+
+        Args:
+            request_id (str): Caller identifier used to select the checkpoint thread.
+            payload (ApprovalState | Command | None): Initial state, a review
+                resume command, or None to retry from the last checkpoint.
+        """
+        try:
+            result = await self._graph.ainvoke(payload, self._config(request_id))
+        except PermanentError:
+            logger.warning(
+                "workflow.permanent_failure", extra={"request_id": request_id}
+            )
+            return WorkflowStatus(
+                request_id=request_id, status="failed", error="rejected by dependency"
+            )
+        except TransientError:
+            logger.warning(
+                "workflow.retries_exhausted", extra={"request_id": request_id}
+            )
+            return WorkflowStatus(
+                request_id=request_id,
+                status="failed",
+                error="dependency unavailable",
+                retryable=True,
+            )
+        except GraphRecursionError:
+            logger.exception("workflow.step_limit", extra={"request_id": request_id})
+            return WorkflowStatus(
+                request_id=request_id, status="failed", error="step limit reached"
+            )
+        pending = result.get("__interrupt__")
+        if pending:
+            return WorkflowStatus(
+                request_id=request_id,
+                status="awaiting_review",
+                draft=str(result.get("draft", "")),
+            )
+        return self._from_snapshot(request_id, result, ())
+
+    @staticmethod
+    def _from_snapshot(
+        request_id: str, values: Mapping[str, object], upcoming: tuple[str, ...]
+    ) -> WorkflowStatus:
+        """Map persisted state to a caller-facing status.
+
+        Args:
+            request_id (str): Caller identifier attached to the returned status.
+            values (Mapping[str, object]): Checkpoint or invocation state holding
+                status, draft, receipt and error fields; a version 1 checkpoint
+                stores ``""`` for no error.
+            upcoming (tuple[str, ...]): Pending node names; a pending review
+                takes precedence over the stored status.
+        """
+        if "review" in upcoming:
+            return WorkflowStatus(
+                request_id=request_id,
+                status="awaiting_review",
+                draft=str(values.get("draft", "")),
+            )
+        status = str(values.get("status", "failed"))
+        if status == "applied":
+            receipt_id = values.get("receipt_id")
+            return WorkflowStatus(
+                request_id=request_id,
+                status=status,
+                receipt_id=None if receipt_id is None else str(receipt_id),
+            )
+        if status in {"rejected", "invalid"}:
+            error = values.get("error")
+            return WorkflowStatus(
+                request_id=request_id,
+                status=status,
+                error=None if error is None else (str(error) or None),
+            )
+        return WorkflowStatus(
+            request_id=request_id,
+            status="failed",
+            error="incomplete run",
+            retryable=True,
+        )

@@ -1,0 +1,1482 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>SlideForge Canvas · 蓝图可视化标注画布</title>
+<style>
+  :root {
+    --canvas-bg: #f5f5f7;
+    --surface: rgba(255, 255, 255, 0.90);
+    --surface-solid: #ffffff;
+    --surface-subtle: #f5f5f7;
+    --surface-track: #ececf1;
+    --hairline: rgba(0, 0, 0, 0.065);
+    --hairline-strong: #e2e2e8;
+    --ink: #1d1d1f;
+    --ink-2: #48484c;
+    --muted: #86868b;
+    --accent: #e11d48;
+    --orange: #f97316;
+    --blue: #2563eb;
+    --green: #16a34a;
+    --green-soft: #ecfdf5;
+    --shadow-bar: 0 4px 24px rgba(0, 0, 0, 0.045), 0 0 0 1px rgba(0, 0, 0, 0.055);
+    --shadow-float: 0 12px 38px rgba(0, 0, 0, 0.06), 0 0 0 1px rgba(0, 0, 0, 0.055);
+    --shadow-slide: 0 22px 64px rgba(0, 0, 0, 0.09), 0 3px 12px rgba(0, 0, 0, 0.04), 0 0 0 1px rgba(0, 0, 0, 0.055);
+  }
+  * { box-sizing: border-box; user-select: none; -webkit-font-smoothing: antialiased; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+    background: radial-gradient(ellipse at 48% 46%, #ffffff 0%, #f5f5f7 62%, #eeeef2 100%);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  }
+  input, textarea, select { user-select: text; font-family: inherit; outline: none; }
+
+  /* Full-Bleed Airy Apple Layout */
+  .app {
+    display: flex; flex-direction: column; width: 100vw; height: 100vh;
+    padding: 14px 18px 16px 18px; gap: 14px;
+  }
+
+  /* 1. Top Floating Translucent Header Bar */
+  .topbar {
+    height: 54px; flex-shrink: 0;
+    background: var(--surface); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+    border-radius: 16px; box-shadow: var(--shadow-bar);
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+    padding: 0 14px 0 16px; gap: 12px; z-index: 20;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .brand-mark {
+    width: 28px; height: 28px; border-radius: 8px;
+    background: linear-gradient(135deg, #1d1d1f 0%, #3a3a40 100%);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.16);
+  }
+  .brand-mark svg { width: 15px; height: 15px; stroke: #fff; fill: none; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+  .brand-name { font-size: 15px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); white-space: nowrap; }
+  .session-pill {
+    padding: 4px 11px; border-radius: 999px; background: #f0f0f4; color: var(--ink-2);
+    font-size: 12px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 200px;
+  }
+
+  /* Apple Segmented Slide Control */
+  .segmented {
+    display: inline-flex; align-items: center; background: var(--surface-track);
+    padding: 3px; border-radius: 12px; gap: 2px; max-width: 38vw; overflow-x: auto;
+  }
+  .segmented::-webkit-scrollbar { display: none; }
+  .seg-tab {
+    border: none; background: transparent; color: var(--ink-2);
+    padding: 6px 14px; border-radius: 9px; font-size: 12.5px; font-weight: 500;
+    cursor: pointer; white-space: nowrap; transition: all .18s ease;
+  }
+  .seg-tab:hover { color: var(--ink); }
+  .seg-tab.active {
+    background: var(--surface-solid); color: var(--ink); font-weight: 600;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08), 0 0 0 0.5px rgba(0, 0, 0, 0.04);
+  }
+
+  /* Top Right Controls */
+  .top-actions { display: flex; align-items: center; justify-content: flex-end; gap: 7px; flex-shrink: 0; }
+  .pill-ctl {
+    height: 32px; padding: 0 11px; border-radius: 9px;
+    border: 1px solid var(--hairline-strong); background: var(--surface-solid);
+    color: var(--ink); font-size: 12px; font-weight: 500; white-space: nowrap; flex-shrink: 0;
+    display: inline-flex; align-items: center; gap: 5px; cursor: pointer; transition: .15s;
+  }
+  .pill-ctl:hover { background: #f7f7fa; border-color: #d2d2da; }
+  .pill-ctl.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .zoom-group {
+    display: inline-flex; align-items: center; height: 32px;
+    background: #f5f5f8; border: 1px solid var(--hairline-strong); border-radius: 9px; overflow: hidden;
+  }
+  .zoom-btn {
+    border: none; background: transparent; color: var(--ink-2); width: 26px; height: 100%;
+    cursor: pointer; font-size: 14px; display: flex; align-items: center; justify-content: center;
+  }
+  .zoom-btn:hover { background: rgba(0,0,0,0.04); color: var(--ink); }
+  #zoomLabel { font-size: 12px; font-weight: 600; color: var(--ink); min-width: 40px; text-align: center; }
+  .icon-btn {
+    width: 32px; height: 32px; border-radius: 9px; border: 1px solid transparent;
+    background: transparent; color: var(--ink-2); cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; transition: .15s;
+  }
+  .icon-btn:hover { background: #f0f0f5; color: var(--ink); }
+  .icon-btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* Main Workspace */
+  .workspace {
+    flex: 1; min-height: 0; position: relative;
+    display: grid; grid-template-columns: 62px 1fr 312px; gap: 16px; align-items: stretch;
+  }
+
+  /* 2. Left Floating Vertical Tool Capsule */
+  .dock-col { display: flex; align-items: center; justify-content: center; position: relative; z-index: 120; }
+  .dock {
+    position: relative; z-index: 120;
+    width: 54px; background: var(--surface); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+    border-radius: 28px; box-shadow: var(--shadow-float);
+    padding: 10px 6px; display: flex; flex-direction: column; align-items: center; gap: 6px;
+  }
+  .tool-btn {
+    width: 40px; height: 40px; border-radius: 13px; border: none;
+    background: transparent; color: #3a3a3c; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; transition: all .16s ease;
+  }
+  .tool-btn svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .tool-btn:hover { background: #f0f0f5; color: var(--ink); }
+  .tool-btn.active {
+    background: var(--ink); color: #ffffff;
+    box-shadow: 0 5px 14px rgba(29, 29, 31, 0.22);
+  }
+  .tool-btn::after {
+    content: attr(data-tip);
+    position: absolute; left: 52px; top: 50%; transform: translateY(-50%) translateX(-4px);
+    background: rgba(29, 29, 31, 0.92); color: #fff; font-size: 11.5px; font-weight: 500;
+    padding: 5px 10px; border-radius: 8px; white-space: nowrap; pointer-events: none;
+    opacity: 0; transition: all .15s ease; box-shadow: 0 6px 18px rgba(0,0,0,0.16); z-index: 60;
+  }
+  .tool-btn:hover::after { opacity: 1; transform: translateY(-50%) translateX(0); }
+  .dock-sep { width: 24px; height: 1px; background: var(--hairline-strong); margin: 3px 0; }
+
+  /* 3. Center Hero Slide Stage */
+  .stage-col {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    min-width: 0; min-height: 0; position: relative; z-index: 1;
+  }
+  .stage-wrap {
+    flex: 1; width: 100%; min-height: 0; overflow: auto;
+    display: flex; align-items: center; justify-content: center; padding: 14px 12px 46px 12px;
+  }
+  .canvas-frame {
+    position: relative; border-radius: 14px; overflow: hidden;
+    background: #ffffff; box-shadow: var(--shadow-slide); flex-shrink: 0;
+  }
+  #stageCanvas { display: block; cursor: crosshair; }
+
+  /* Bottom Whisper-Quiet Status Pill */
+  .stage-pill {
+    position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%);
+    padding: 6px 16px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(16px);
+    border: 1px solid rgba(0, 0, 0, 0.055); box-shadow: 0 4px 16px rgba(0,0,0,0.045);
+    font-size: 12px; color: var(--muted); font-weight: 500; letter-spacing: 0.01em;
+    display: flex; align-items: center; gap: 10px; pointer-events: none; white-space: nowrap;
+  }
+
+  /* Before / After Compare Curtain */
+  .compare-overlay { position: absolute; inset: 0; pointer-events: none; display: none; }
+  .compare-overlay.show { display: block; pointer-events: auto; }
+  .compare-before { position: absolute; inset: 0; overflow: hidden; }
+  .compare-before img { width: 100%; height: 100%; object-fit: fill; display: block; }
+  .compare-divider {
+    position: absolute; top: 0; bottom: 0; width: 2.5px; background: var(--ink);
+    box-shadow: 0 0 12px rgba(0,0,0,0.28); cursor: ew-resize;
+  }
+  .compare-handle {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    width: 34px; height: 34px; border-radius: 50%; background: #ffffff; color: var(--ink);
+    border: 1px solid rgba(0,0,0,0.12); font-weight: 700; font-size: 13px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+  }
+  .compare-badge {
+    position: absolute; top: 14px; padding: 5px 11px; border-radius: 999px;
+    background: rgba(255,255,255,0.92); color: var(--ink); font-size: 11.5px; font-weight: 600;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.12); backdrop-filter: blur(8px);
+  }
+
+  /* 4. Right Floating Airy Inspector Card */
+  .inspector {
+    background: var(--surface); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+    border-radius: 20px; box-shadow: var(--shadow-float);
+    display: flex; flex-direction: column; overflow: hidden; min-height: 0;
+  }
+  .insp-scroll {
+    flex: 1; overflow-y: auto; padding: 16px 16px 12px 16px;
+    display: flex; flex-direction: column; gap: 15px;
+  }
+  .insp-scroll::-webkit-scrollbar { width: 5px; }
+  .insp-scroll::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.12); border-radius: 99px; }
+
+  .sec-title {
+    font-size: 13px; font-weight: 700; color: var(--ink); margin: 0 0 9px 0;
+    display: flex; align-items: center; justify-content: space-between; letter-spacing: -0.01em;
+  }
+  .sec-sub { font-size: 11px; color: var(--muted); font-weight: 500; }
+  .sec-divider { height: 1px; background: #eeeef2; margin: 1px 0; }
+
+  /* Color Swatches */
+  .swatch-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 10px; }
+  .swatch {
+    width: 26px; height: 26px; border-radius: 50%; cursor: pointer;
+    border: 1.5px solid rgba(0,0,0,0.10); transition: transform .15s, box-shadow .15s; flex-shrink: 0;
+  }
+  .swatch:hover { transform: scale(1.1); }
+  .swatch.active { box-shadow: 0 0 0 2px #fff, 0 0 0 3.8px var(--ink); }
+  .color-native {
+    width: 26px; height: 26px; border-radius: 50%; border: 1.5px dashed #c8c8d0;
+    padding: 0; background: transparent; cursor: pointer; overflow: hidden;
+  }
+
+  .prop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .prop-chip {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    background: #f5f5f8; border: 1px solid #eaeaf0; border-radius: 10px; padding: 5px 9px;
+  }
+  .prop-chip label { font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .prop-chip input, .prop-chip select {
+    border: none; background: transparent; color: var(--ink); font-size: 12.5px; font-weight: 600;
+    text-align: right; width: 58px; padding: 0;
+  }
+  .prop-chip select { cursor: pointer; width: auto; }
+
+  .toggle-row {
+    margin-top: 9px; display: flex; align-items: center; justify-content: space-between;
+    font-size: 12px; color: var(--ink-2); padding: 6px 10px;
+    background: #f7f7fa; border: 1px solid #ececf2; border-radius: 10px; cursor: pointer;
+  }
+  .toggle-row input { accent-color: var(--ink); width: 15px; height: 15px; cursor: pointer; }
+
+  .contextual-box {
+    margin-top: 9px; background: #f7f7fa; border: 1px solid #eaeaf0;
+    border-radius: 10px; padding: 8px 10px; display: none;
+  }
+  .contextual-box input[type="text"] {
+    width: 100%; border: 1px solid #e2e2e8; background: #fff; color: var(--ink);
+    border-radius: 8px; padding: 6px 9px; font-size: 12.5px; margin-top: 5px;
+  }
+
+  /* Annotation / Layer Cards */
+  .layer-list { display: flex; flex-direction: column; gap: 8px; }
+  .empty-hint {
+    background: #f8f8fb; border: 1px dashed #dcdce4; border-radius: 12px;
+    padding: 12px; font-size: 11.5px; color: var(--muted); line-height: 1.58;
+  }
+  .layer-card {
+    background: #f9f9fc; border: 1px solid #eaeaef; border-radius: 14px;
+    padding: 10px 11px; display: flex; flex-direction: column; gap: 7px;
+    cursor: pointer; transition: .15s;
+  }
+  .layer-card.selected { background: #ffffff; border-color: var(--ink); box-shadow: 0 4px 14px rgba(0,0,0,0.06); }
+  .layer-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .pin-dot {
+    width: 20px; height: 20px; border-radius: 50%; background: var(--accent); color: #fff;
+    font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .pin-dot.px { background: var(--green); }
+  .layer-name { font-size: 12.5px; font-weight: 600; color: var(--ink); }
+  .layer-del {
+    border: none; background: transparent; color: #a1a1aa; cursor: pointer;
+    width: 22px; height: 22px; border-radius: 6px; font-size: 13px;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .layer-del:hover { background: #fee2e2; color: var(--accent); }
+  .layer-note {
+    width: 100%; border: 1px solid #e5e5ec; background: #ffffff; color: var(--ink);
+    border-radius: 9px; padding: 7px 9px; font-size: 12px; line-height: 1.45;
+    resize: vertical; min-height: 42px; transition: border-color .15s;
+  }
+  .layer-note:focus { border-color: var(--ink); }
+
+  .global-note {
+    width: 100%; border: 1px solid #e8e8ee; background: #f8f8fb; color: var(--ink);
+    border-radius: 10px; padding: 8px 10px; font-size: 12px; min-height: 44px; resize: vertical;
+  }
+  .global-note:focus { background: #fff; border-color: var(--ink); }
+
+  /* Version History Rows */
+  .ver-list { display: flex; flex-direction: column; gap: 6px; }
+  .ver-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    background: #f7f7fa; border-radius: 10px; padding: 7px 10px; font-size: 11.5px; color: var(--ink-2);
+  }
+  .ver-tag {
+    padding: 2px 7px; border-radius: 6px; background: #ffffff; border: 1px solid #e6e6ec;
+    font-size: 10.5px; color: var(--muted); font-weight: 600; white-space: nowrap;
+  }
+  .ver-rb {
+    padding: 3px 8px; border-radius: 7px; border: 1px solid #dcdce4; background: #ffffff;
+    color: var(--ink); font-size: 11px; font-weight: 600; cursor: pointer; white-space: nowrap;
+  }
+  .ver-rb:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .ok-dot {
+    width: 16px; height: 16px; border-radius: 50%; background: #34c759; color: #fff;
+    font-size: 10px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center;
+  }
+
+  /* Bottom-Right Hero Apple Action Footer */
+  .action-footer {
+    padding: 13px 16px 15px 16px; border-top: 1px solid #eeeef2;
+    background: rgba(255, 255, 255, 0.86);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .btn-copy-hero {
+    width: 100%; height: 46px; border: none; border-radius: 13px; cursor: pointer;
+    background: linear-gradient(180deg, #27272b 0%, #141416 100%);
+    color: #ffffff; font-size: 13.5px; font-weight: 600; letter-spacing: 0.01em;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    box-shadow: 0 8px 22px rgba(29, 29, 31, 0.18); transition: all .18s ease;
+  }
+  .btn-copy-hero:hover {
+    background: linear-gradient(180deg, #323238 0%, #1d1d1f 100%);
+    transform: translateY(-1px); box-shadow: 0 10px 26px rgba(29,29,31,0.24);
+  }
+  .btn-copy-hero:active { transform: translateY(0); }
+  .btn-copy-hero.copied {
+    background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+    box-shadow: 0 8px 22px rgba(22, 163, 74, 0.28);
+  }
+  .btn-copy-hero svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  .copy-hint {
+    font-size: 11px; color: var(--muted); text-align: center; margin-top: -2px;
+  }
+  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .btn-frost {
+    height: 34px; border-radius: 10px; border: 1px solid var(--hairline-strong);
+    background: #ffffff; color: var(--ink); font-size: 12px; font-weight: 600;
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+    cursor: pointer; transition: .15s;
+  }
+  .btn-frost:hover { background: #f5f5f8; border-color: #d0d0d8; }
+  .util-links {
+    display: flex; align-items: center; justify-content: space-between; padding: 0 4px;
+  }
+  .util-link {
+    border: none; background: transparent; color: var(--muted); font-size: 11.5px; font-weight: 500;
+    cursor: pointer; padding: 3px 4px; border-radius: 6px; transition: .15s;
+  }
+  .util-link:hover { color: var(--ink); background: #f2f2f6; }
+
+  /* Floating Toast & Busy Glass Overlay */
+  .toast {
+    position: fixed; top: 76px; left: 50%; transform: translateX(-50%);
+    background: rgba(29, 29, 31, 0.94); backdrop-filter: blur(14px); color: #ffffff;
+    padding: 9px 20px; border-radius: 999px; font-size: 12.5px; font-weight: 500;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.20); z-index: 999; display: none; white-space: nowrap;
+  }
+  .busy-mask {
+    position: fixed; inset: 0; background: rgba(245, 245, 247, 0.72); backdrop-filter: blur(12px);
+    display: none; align-items: center; justify-content: center; z-index: 998;
+  }
+  .busy-mask.show { display: flex; }
+  .busy-card {
+    background: rgba(255,255,255,0.96); border: 1px solid rgba(0,0,0,0.06);
+    border-radius: 22px; padding: 28px 36px; box-shadow: 0 24px 60px rgba(0,0,0,0.12);
+    display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center;
+  }
+  .spinner {
+    width: 34px; height: 34px; border: 3px solid #ececf1;
+    border-top-color: var(--ink); border-radius: 50%; animation: spin .85s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- 1. Top Floating Translucent Header Bar -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6M9 13h4M9 17h6"/></svg>
+      </div>
+      <span class="brand-name">SlideForge Canvas</span>
+      <span class="session-pill" id="sessionBadge">载入中...</span>
+    </div>
+
+    <div class="segmented" id="slidePills"></div>
+
+    <div class="top-actions">
+      <div class="zoom-group">
+        <button class="zoom-btn" id="btnZoomOut" title="缩小">−</button>
+        <span id="zoomLabel">100%</span>
+        <button class="zoom-btn" id="btnZoomIn" title="放大">+</button>
+      </div>
+      <button class="pill-ctl" id="btnZoomFit">适配</button>
+      <button class="icon-btn" id="btnUndo" title="撤销 (Ctrl+Z)">
+        <svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
+      </button>
+      <button class="icon-btn" id="btnRedo" title="重做 (Ctrl+Y)">
+        <svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></svg>
+      </button>
+      <button class="pill-ctl" id="btnCompare">前后对比</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <!-- 2. Left Floating Vertical Tool Capsule -->
+    <div class="dock-col">
+      <aside class="dock" id="toolDock">
+        <button class="tool-btn active" data-tool="box" data-tip="框选批注 ①②③ (B)">
+          <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2.5" stroke-dasharray="3.2 2.2"/></svg>
+        </button>
+        <button class="tool-btn" data-tool="brush" data-tip="自由画笔涂改 (P)">
+          <svg viewBox="0 0 24 24"><path d="M12 19l7-7 2.5 2.5-7 7-2.5-2.5z"/><path d="M17.5 13.5L16 6.5 3.5 3.5l3 12.5 7 1.5"/></svg>
+        </button>
+        <button class="tool-btn" data-tool="arrow" data-tip="指引箭头 (A)">
+          <svg viewBox="0 0 24 24"><line x1="6" y1="18" x2="18" y2="6"/><polyline points="10 6 18 6 18 14"/></svg>
+        </button>
+        <button class="tool-btn" data-tool="text" data-tip="直接贴字 (T)">
+          <svg viewBox="0 0 24 24"><polyline points="5 7 5 4.5 19 4.5 19 7"/><line x1="12" y1="4.5" x2="12" y2="19.5"/><line x1="8.5" y1="19.5" x2="15.5" y2="19.5"/></svg>
+        </button>
+        <button class="tool-btn" data-tool="image" data-tip="插入真实截图/贴图 (M)">
+          <svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="8.8" cy="9.5" r="1.4"/><path d="M20.5 15.5l-4.8-4.8L6 19.5"/></svg>
+        </button>
+        <div class="dock-sep"></div>
+        <button class="tool-btn" data-tool="eyedropper" data-tip="吸管取色 (I)">
+          <svg viewBox="0 0 24 24"><path d="M3 21l4.5-1 11.5-11.5-3.5-3.5L4 16.5 3 21z"/><path d="M14 5l5 5"/></svg>
+        </button>
+        <button class="tool-btn" data-tool="cover" data-tip="同色遮盖块 (E · 盖字直修)">
+          <svg viewBox="0 0 24 24"><path d="M20 20H7L3 16a2 2 0 0 1 0-2.8l9.2-9.2a2 2 0 0 1 2.8 0l5.6 5.6a2 2 0 0 1 0 2.8L13 20"/><line x1="9" y1="10" x2="15" y2="16"/></svg>
+        </button>
+        <div class="dock-sep"></div>
+        <button class="tool-btn" id="btnClear" data-tip="清空当前画布涂改" style="color:#a1a1aa;">
+          <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+        </button>
+        <input type="file" id="imgFileInput" accept="image/*" style="display:none" />
+      </aside>
+    </div>
+
+    <!-- 3. Center Hero Slide Stage -->
+    <main class="stage-col">
+      <div class="stage-wrap" id="stageWrap">
+        <div class="canvas-frame" id="canvasFrame">
+          <canvas id="stageCanvas"></canvas>
+          <div class="compare-overlay" id="compareOverlay">
+            <div class="compare-before" id="compareBefore" style="width:50%;">
+              <img id="compareBeforeImg" alt="Before" />
+            </div>
+            <div class="compare-divider" id="compareDivider" style="left:50%;">
+              <div class="compare-handle">⇄</div>
+            </div>
+            <span class="compare-badge" style="left:14px;">修前（上一版）</span>
+            <span class="compare-badge" style="right:14px;background:rgba(29,29,31,0.88);color:#fff;">当前蓝图</span>
+          </div>
+        </div>
+      </div>
+      <div class="stage-pill">
+        <span id="resInfo">蓝图画布就绪 · 框选 / 画笔标注后右下角一键复制</span>
+        <span id="coordInfo" style="color:#a1a1aa;"></span>
+      </div>
+    </main>
+
+    <!-- 4. Right Floating Airy Inspector Card -->
+    <aside class="inspector">
+      <div class="insp-scroll">
+        <!-- Style Properties -->
+        <section>
+          <div class="sec-title">
+            <span>画笔与标注样式</span>
+            <span class="sec-sub" id="toolModeTag">框选批注</span>
+          </div>
+          <div class="swatch-row">
+            <div class="swatch active" style="background:#e11d48" data-color="#e11d48" title="醒目红"></div>
+            <div class="swatch" style="background:#f97316" data-color="#f97316" title="亮橙"></div>
+            <div class="swatch" style="background:#2563eb" data-color="#2563eb" title="高亮蓝"></div>
+            <div class="swatch" style="background:#16a34a" data-color="#16a34a" title="翡翠绿"></div>
+            <div class="swatch" style="background:#1d1d1f" data-color="#1d1d1f" title="深炭黑"></div>
+            <div class="swatch" style="background:#ffffff" data-color="#ffffff" title="纯白"></div>
+            <input type="color" id="propColor" class="color-native" value="#e11d48" title="自定义取色" />
+          </div>
+          <div class="prop-grid">
+            <div class="prop-chip">
+              <label>线宽</label>
+              <input type="number" id="propStroke" value="6" min="2" max="28" />
+            </div>
+            <div class="prop-chip">
+              <label>字号</label>
+              <input type="number" id="propFontSize" value="36" min="14" max="200" />
+            </div>
+            <div class="prop-chip">
+              <label>字重</label>
+              <select id="propFontWeight">
+                <option value="400">常规</option>
+                <option value="500">中等</option>
+                <option value="700" selected>加粗</option>
+              </select>
+            </div>
+            <div class="prop-chip">
+              <label>圆角</label>
+              <input type="number" id="propRadius" value="8" min="0" max="60" />
+            </div>
+          </div>
+          <label class="toggle-row" title="复制给 Agent 时，把右侧填写的简短批注文字直接叠画在红框旁，Agent 读图更准">
+            <span>复制图上同步印出批注文字</span>
+            <input type="checkbox" id="chkBurnNotes" checked />
+          </label>
+          <div class="contextual-box" id="textEditBox">
+            <span style="font-size:11.5px;color:var(--muted);font-weight:600;">当前贴字内容（实时更新）</span>
+            <input type="text" id="propTextValue" placeholder="输入清晰标准中文..." />
+          </div>
+        </section>
+
+        <div class="sec-divider"></div>
+
+        <!-- Annotations & Patch Layers -->
+        <section>
+          <div class="sec-title">
+            <span>涂改与批注 (<span id="layerCount">0</span>)</span>
+            <span class="sec-sub">点选可拖拽调整</span>
+          </div>
+          <div class="layer-list" id="layerList">
+            <div class="empty-hint">
+              用左侧 <strong>框选 (B)</strong> 或 <strong>画笔 (P)</strong> 直接圈出要改的地方，写句简短批注，再点右下角<strong>「复制涂改图给 Agent」</strong>，回到对话框 <kbd>Ctrl+V</kbd> 粘贴即可！
+            </div>
+          </div>
+          <div style="margin-top:10px;">
+            <textarea class="global-note" id="globalNote" placeholder="可选 · 整页补充说明（如：未圈选区域保持不变）"></textarea>
+          </div>
+        </section>
+
+        <div class="sec-divider"></div>
+
+        <!-- Version History -->
+        <section>
+          <div class="sec-title">
+            <span style="display:inline-flex;align-items:center;gap:6px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+              版本历史
+            </span>
+            <span class="sec-sub" id="verCount">0 次精修</span>
+          </div>
+          <div class="ver-list" id="historyList">
+            <div class="ver-row"><span>当前 v0 · 原蓝图</span><span class="ver-tag">当前</span></div>
+            <div class="ver-row"><span>自动备份已开启</span><span class="ok-dot">✓</span></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Bottom-Right Hero Apple Action Footer -->
+      <div class="action-footer">
+        <button class="btn-copy-hero" id="btnCopyToAgent" title="把当前带框选/画笔标注的高清图直接写入系统剪贴板 (Ctrl+Shift+C)">
+          <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span id="copyBtnLabel">复制涂改图给 Agent</span>
+        </button>
+        <div class="copy-hint">复制后直接到 Agent 输入框 Ctrl+V / ⌘V 粘贴</div>
+        <div class="btn-row">
+          <button class="btn-frost" id="btnAiRefine" title="直接调用生图模型做双图视觉锚定精修（需已配置 API Key）">✦ 页内 AI 精修</button>
+          <button class="btn-frost" id="btnDirectSave" title="仅合成遮盖/贴字/贴图层，0% 漂移，1 秒保存">⚡ 像素直修保存</button>
+        </div>
+        <div class="util-links">
+          <button class="util-link" id="btnCopyPrompt">📝 复制坐标修改指令</button>
+          <button class="util-link" id="btnDownloadPng">⬇ 下载标注 PNG</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="busy-mask" id="busyMask">
+  <div class="busy-card">
+    <div class="spinner"></div>
+    <div id="busyText" style="font-size:15px;font-weight:700;color:var(--ink);">正在处理...</div>
+    <div id="busySub" style="font-size:12.5px;color:var(--muted);">请稍候</div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const canvas = $("stageCanvas");
+  const ctx = canvas.getContext("2d");
+
+  const state = {
+    slides: [],
+    currentSlide: 1,
+    baseImg: null,
+    natW: 1920,
+    natH: 1080,
+    zoom: 0.5,
+    tool: "box",
+    items: [],
+    undoStack: [],
+    redoStack: [],
+    selectedId: null,
+    drawing: null,
+    dragging: null,
+    compareOn: false,
+  };
+
+  const TOOL_NAMES = {
+    select: "选择 / 拖拽",
+    box: "框选批注",
+    brush: "自由画笔",
+    arrow: "指引箭头",
+    eyedropper: "吸管取色",
+    cover: "同色遮盖",
+    text: "直接贴字",
+    image: "插入贴图",
+  };
+  const uid = () => "i_" + Math.random().toString(36).slice(2, 9);
+
+  function toast(msg, ms = 3400) {
+    const el = $("toast");
+    el.textContent = msg;
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => el.style.display = "none", ms);
+  }
+
+  function snapshot() {
+    state.undoStack.push(JSON.stringify(state.items.map(stripImg)));
+    if (state.undoStack.length > 40) state.undoStack.shift();
+    state.redoStack = [];
+  }
+  function stripImg(it) { const c = { ...it }; delete c._imgEl; return c; }
+  async function restoreItems(raw) {
+    const parsed = JSON.parse(raw);
+    for (const it of parsed) {
+      if (it.type === "image" && it.src) it._imgEl = await loadImg(it.src);
+    }
+    state.items = parsed;
+    state.selectedId = null;
+    render(); renderLayerList();
+  }
+  function loadImg(src) {
+    return new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = src; });
+  }
+  function nextPinNumber() {
+    return String(state.items.filter(x => ["box", "arrow", "brush"].includes(x.type)).length + 1);
+  }
+
+  function fitZoom() {
+    const wrap = $("stageWrap");
+    const availW = Math.max(320, wrap.clientWidth - 28);
+    const availH = Math.max(240, wrap.clientHeight - 58);
+    state.zoom = Math.min(availW / state.natW, availH / state.natH, 1);
+    applyCanvasSize();
+    render();
+  }
+  function applyCanvasSize() {
+    canvas.width = Math.round(state.natW * state.zoom);
+    canvas.height = Math.round(state.natH * state.zoom);
+    $("zoomLabel").textContent = Math.round(state.zoom * 100) + "%";
+  }
+  function toNative(e) {
+    const r = canvas.getBoundingClientRect();
+    return {
+      x: Math.max(0, Math.min(state.natW, (e.clientX - r.left) / state.zoom)),
+      y: Math.max(0, Math.min(state.natH, (e.clientY - r.top) / state.zoom)),
+    };
+  }
+
+  function roundRect(c, x, y, w, h, r) {
+    const rr = Math.min(r, w / 2, h / 2);
+    c.beginPath();
+    c.moveTo(x + rr, y);
+    c.arcTo(x + w, y, x + w, y + h, rr);
+    c.arcTo(x + w, y + h, x, y + h, rr);
+    c.arcTo(x, y + h, x, y, rr);
+    c.arcTo(x, y, x + w, y, rr);
+    c.closePath();
+  }
+  function hexAlpha(hex, a) {
+    const h = hex.replace("#", "");
+    const r = parseInt(h.slice(0,2), 16) || 225;
+    const g = parseInt(h.slice(2,4), 16) || 29;
+    const b = parseInt(h.slice(4,6), 16) || 72;
+    return `rgba(${r},${g},${b},${a})`;
+  }
+
+  // Resolution-relative scaling factor (normalized against 1920px width so 1672px/1920px/3840px all look crisp)
+  function unitScale(scale) {
+    return (state.natW / 1920) * scale;
+  }
+
+  function drawPinBadge(c, x, y, label, color, scale) {
+    const u = unitScale(scale);
+    const r = Math.max(10, 16 * u);
+    const cy = Math.max(r + 2, y);
+    c.save();
+    c.fillStyle = color;
+    c.shadowColor = "rgba(0,0,0,0.20)";
+    c.shadowBlur = Math.max(4, 7 * u);
+    c.beginPath();
+    c.arc(x, cy, r, 0, Math.PI * 2);
+    c.fill();
+    c.shadowBlur = 0;
+    c.fillStyle = "#ffffff";
+    c.font = `700 ${Math.max(10, Math.round(r * 1.15))}px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif`;
+    c.textAlign = "center"; c.textBaseline = "middle";
+    c.fillText(label, x, cy + 0.5);
+    c.restore();
+  }
+
+  function drawNoteCallout(c, x, y, label, note, color, scale, maxRight) {
+    const clean = (note || "").trim();
+    if (!clean) return;
+    const u = unitScale(scale);
+    const fs = Math.max(11, Math.round(14 * u));
+    const padX = Math.max(7, 10 * u);
+    const padY = Math.max(4, 6 * u);
+    const txt = `${label} ${clean.length > 28 ? clean.slice(0, 28) + "…" : clean}`;
+    c.save();
+    c.font = `600 ${fs}px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif`;
+    const tw = c.measureText(txt).width;
+    const bw = tw + padX * 2;
+    const bh = fs + padY * 2;
+    let bx = x + 20 * u;
+    if (bx + bw > maxRight - 8 * u) bx = Math.max(8 * u, maxRight - bw - 8 * u);
+    const by = Math.max(6 * u, y - bh / 2);
+    c.fillStyle = "rgba(29, 29, 31, 0.88)";
+    c.shadowColor = "rgba(0,0,0,0.18)";
+    c.shadowBlur = Math.max(4, 8 * u);
+    roundRect(c, bx, by, bw, bh, Math.max(5, 8 * u));
+    c.fill();
+    c.shadowBlur = 0;
+    c.strokeStyle = color;
+    c.lineWidth = Math.max(1.5, 2 * u);
+    c.stroke();
+    c.fillStyle = "#ffffff";
+    c.textAlign = "left"; c.textBaseline = "middle";
+    c.fillText(txt, bx + padX, by + bh / 2 + 0.5);
+    c.restore();
+  }
+
+  function getBBox(it) {
+    if (it.type === "arrow") {
+      const x = Math.min(it.x, it.x2), y = Math.min(it.y, it.y2);
+      return { x, y, w: Math.max(20, Math.abs(it.x2 - it.x)), h: Math.max(20, Math.abs(it.y2 - it.y)) };
+    }
+    if (it.type === "brush" && it.points && it.points.length) {
+      const xs = it.points.map(p => p.x), ys = it.points.map(p => p.y);
+      const minX = Math.min(...xs), minY = Math.min(...ys);
+      return { x: minX, y: minY, w: Math.max(20, Math.max(...xs) - minX), h: Math.max(20, Math.max(...ys) - minY) };
+    }
+    return { x: it.x || 0, y: it.y || 0, w: it.w || 80, h: it.h || 40 };
+  }
+
+  function drawItem(targetCtx, it, scale, isSelected, burnNotes, canvasRight) {
+    targetCtx.save();
+    const s = v => v * scale;
+    const u = unitScale(scale);
+    if (it.type === "cover") {
+      targetCtx.fillStyle = it.color || "#ffffff";
+      roundRect(targetCtx, s(it.x), s(it.y), s(it.w), s(it.h), s(it.radius || 0));
+      targetCtx.fill();
+    } else if (it.type === "image" && it._imgEl) {
+      targetCtx.drawImage(it._imgEl, s(it.x), s(it.y), s(it.w), s(it.h));
+    } else if (it.type === "text") {
+      const fs = s(it.fontSize || 36);
+      targetCtx.font = `${it.fontWeight || 700} ${fs}px "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif`;
+      targetCtx.fillStyle = it.color || "#1d1d1f";
+      targetCtx.textBaseline = "top";
+      const lines = (it.text || "右侧输入文字").split("\n");
+      lines.forEach((ln, idx) => targetCtx.fillText(ln, s(it.x), s(it.y) + idx * fs * 1.25));
+      const maxW = Math.max(...lines.map(ln => targetCtx.measureText(ln).width), fs * 2);
+      it.w = maxW / scale;
+      it.h = (lines.length * fs * 1.25) / scale;
+    } else if (it.type === "box") {
+      const x = s(it.x), y = s(it.y), w = s(it.w), h = s(it.h), rad = Math.max(4, 10 * u);
+      targetCtx.fillStyle = hexAlpha(it.color || "#e11d48", 0.08);
+      targetCtx.strokeStyle = it.color || "#e11d48";
+      targetCtx.lineWidth = Math.max(2, (it.stroke || 6) * 0.72 * u);
+      targetCtx.setLineDash([12 * u, 7 * u]);
+      roundRect(targetCtx, x, y, w, h, rad);
+      targetCtx.fill();
+      targetCtx.stroke();
+      targetCtx.setLineDash([]);
+      drawPinBadge(targetCtx, x + 12 * u, y, it.label || "1", it.color || "#e11d48", scale);
+      if (burnNotes && it.note) drawNoteCallout(targetCtx, x + 12 * u, y, `#${it.label || "1"}`, it.note, it.color || "#e11d48", scale, canvasRight);
+    } else if (it.type === "arrow") {
+      const x1 = s(it.x), y1 = s(it.y), x2 = s(it.x2), y2 = s(it.y2);
+      const lw = Math.max(2.5, (it.stroke || 6) * 0.85 * u);
+      targetCtx.strokeStyle = it.color || "#e11d48";
+      targetCtx.fillStyle = it.color || "#e11d48";
+      targetCtx.lineWidth = lw; targetCtx.lineCap = "round";
+      targetCtx.beginPath(); targetCtx.moveTo(x1, y1); targetCtx.lineTo(x2, y2); targetCtx.stroke();
+      const ang = Math.atan2(y2 - y1, x2 - x1), head = Math.max(12, lw * 3.4);
+      targetCtx.beginPath();
+      targetCtx.moveTo(x2, y2);
+      targetCtx.lineTo(x2 - head * Math.cos(ang - 0.45), y2 - head * Math.sin(ang - 0.45));
+      targetCtx.lineTo(x2 - head * Math.cos(ang + 0.45), y2 - head * Math.sin(ang + 0.45));
+      targetCtx.closePath(); targetCtx.fill();
+      drawPinBadge(targetCtx, x1, y1, it.label || "1", it.color || "#e11d48", scale);
+      if (burnNotes && it.note) drawNoteCallout(targetCtx, x1, y1, `#${it.label || "1"}`, it.note, it.color || "#e11d48", scale, canvasRight);
+    } else if (it.type === "brush" && it.points && it.points.length > 1) {
+      targetCtx.strokeStyle = it.color || "#e11d48";
+      targetCtx.lineWidth = Math.max(2.5, (it.stroke || 6) * 0.85 * u);
+      targetCtx.lineCap = "round"; targetCtx.lineJoin = "round";
+      targetCtx.beginPath();
+      targetCtx.moveTo(s(it.points[0].x), s(it.points[0].y));
+      for (let i = 1; i < it.points.length - 1; i++) {
+        const xc = (s(it.points[i].x) + s(it.points[i + 1].x)) / 2;
+        const yc = (s(it.points[i].y) + s(it.points[i + 1].y)) / 2;
+        targetCtx.quadraticCurveTo(s(it.points[i].x), s(it.points[i].y), xc, yc);
+      }
+      const last = it.points[it.points.length - 1];
+      targetCtx.lineTo(s(last.x), s(last.y));
+      targetCtx.stroke();
+      const p0x = s(it.points[0].x), p0y = s(it.points[0].y);
+      drawPinBadge(targetCtx, p0x, p0y, it.label || "1", it.color || "#e11d48", scale);
+      if (burnNotes && it.note) drawNoteCallout(targetCtx, p0x, p0y, `#${it.label || "1"}`, it.note, it.color || "#e11d48", scale, canvasRight);
+    }
+
+    if (isSelected) {
+      const bb = getBBox(it);
+      targetCtx.strokeStyle = "#1d1d1f";
+      targetCtx.lineWidth = 1.4;
+      targetCtx.setLineDash([4, 4]);
+      targetCtx.strokeRect(s(bb.x) - 3, s(bb.y) - 3, s(bb.w) + 6, s(bb.h) + 6);
+      targetCtx.setLineDash([]);
+      if (["box", "cover", "image"].includes(it.type)) {
+        targetCtx.fillStyle = "#ffffff";
+        targetCtx.strokeStyle = "#1d1d1f";
+        targetCtx.lineWidth = 2;
+        targetCtx.beginPath();
+        targetCtx.arc(s(bb.x + bb.w) + 2, s(bb.y + bb.h) + 2, 5.5, 0, Math.PI * 2);
+        targetCtx.fill(); targetCtx.stroke();
+      }
+    }
+    targetCtx.restore();
+  }
+
+  function render() {
+    if (!state.baseImg) return;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(state.baseImg, 0, 0, canvas.width, canvas.height);
+    const burn = $("chkBurnNotes").checked;
+    const ordered = [
+      ...state.items.filter(x => ["cover", "image", "text"].includes(x.type)),
+      ...state.items.filter(x => ["box", "arrow", "brush"].includes(x.type)),
+    ];
+    for (const it of ordered) drawItem(ctx, it, state.zoom, it.id === state.selectedId, burn, canvas.width);
+    if (state.drawing) drawItem(ctx, state.drawing, state.zoom, false, false, canvas.width);
+  }
+
+  function compositeCanvas(includeAnnotations, burnNotes) {
+    const off = document.createElement("canvas");
+    off.width = state.natW; off.height = state.natH;
+    const oc = off.getContext("2d");
+    oc.drawImage(state.baseImg, 0, 0, state.natW, state.natH);
+    state.items.filter(x => ["cover", "image", "text"].includes(x.type)).forEach(it => drawItem(oc, it, 1, false, false, state.natW));
+    if (includeAnnotations) {
+      state.items.filter(x => ["box", "arrow", "brush"].includes(x.type)).forEach(it => drawItem(oc, it, 1, false, burnNotes, state.natW));
+    }
+    return off;
+  }
+
+  function setColorUI(hex) {
+    $("propColor").value = hex;
+    document.querySelectorAll(".swatch").forEach(sw => {
+      sw.classList.toggle("active", sw.dataset.color.toLowerCase() === hex.toLowerCase());
+    });
+  }
+
+  function setTool(t) {
+    if (t === "image") { $("imgFileInput").click(); return; }
+    state.tool = t;
+    document.querySelectorAll(".tool-btn[data-tool]").forEach(b => b.classList.toggle("active", b.dataset.tool === t));
+    $("toolModeTag").textContent = TOOL_NAMES[t] || "";
+    canvas.style.cursor = t === "select" ? "default" : (t === "eyedropper" ? "copy" : "crosshair");
+  }
+
+  function renderLayerList() {
+    const list = $("layerList");
+    $("layerCount").textContent = String(state.items.length);
+    const sel = state.items.find(x => x.id === state.selectedId);
+    $("textEditBox").style.display = sel && sel.type === "text" ? "block" : "none";
+    if (sel && sel.type === "text") $("propTextValue").value = sel.text || "";
+
+    if (!state.items.length) {
+      list.innerHTML = `<div class="empty-hint">用左侧 <strong>框选 (B)</strong> 或 <strong>画笔 (P)</strong> 直接圈出要改的地方，写句简短批注，再点右下角<strong>「复制涂改图给 Agent」</strong>，回到对话框 <kbd>Ctrl+V</kbd> 粘贴即可！</div>`;
+      return;
+    }
+    list.innerHTML = "";
+    state.items.forEach(it => {
+      const isAi = ["box", "arrow", "brush"].includes(it.type);
+      const typeName = { box: "框选批注", arrow: "指引箭头", brush: "画笔涂改", cover: "同色遮盖", text: "直接贴字", image: "贴图" }[it.type];
+      const card = document.createElement("div");
+      card.className = "layer-card" + (it.id === state.selectedId ? " selected" : "");
+      card.innerHTML = `
+        <div class="layer-head">
+          <div style="display:flex;align-items:center;gap:7px;">
+            <span class="pin-dot ${isAi ? "" : "px"}" style="${isAi ? `background:${it.color || '#e11d48'}` : ""}">${isAi ? (it.label || "1") : "✓"}</span>
+            <span class="layer-name">${typeName}</span>
+          </div>
+          <button class="layer-del" title="删除">✕</button>
+        </div>
+      `;
+      if (isAi) {
+        const ta = document.createElement("textarea");
+        ta.className = "layer-note";
+        ta.placeholder = "例如：把这里改成柱状图 / 去掉多余背景色";
+        ta.value = it.note || "";
+        ta.addEventListener("input", () => { it.note = ta.value; render(); });
+        ta.addEventListener("click", e => e.stopPropagation());
+        card.appendChild(ta);
+      } else if (it.type === "text") {
+        const sub = document.createElement("div");
+        sub.style.cssText = "font-size:12px;color:var(--ink-2);padding-left:2px;";
+        sub.textContent = `「${it.text || ""}」 · ${it.fontSize}px`;
+        card.appendChild(sub);
+      }
+      card.addEventListener("click", () => {
+        state.selectedId = it.id;
+        syncPropsFromSelected();
+        render(); renderLayerList();
+      });
+      card.querySelector(".layer-del").addEventListener("click", e => {
+        e.stopPropagation();
+        snapshot();
+        state.items = state.items.filter(x => x.id !== it.id);
+        if (state.selectedId === it.id) state.selectedId = null;
+        render(); renderLayerList();
+      });
+      list.appendChild(card);
+    });
+  }
+
+  function syncPropsFromSelected() {
+    const it = state.items.find(x => x.id === state.selectedId);
+    if (!it) return;
+    if (it.color) setColorUI(it.color);
+    if (it.fontSize) $("propFontSize").value = it.fontSize;
+    if (it.fontWeight) $("propFontWeight").value = String(it.fontWeight);
+    if (it.stroke) $("propStroke").value = it.stroke;
+    if (it.radius != null) $("propRadius").value = it.radius;
+    if (it.type === "text") {
+      $("textEditBox").style.display = "block";
+      $("propTextValue").value = it.text || "";
+    }
+  }
+
+  // Smart hit-test helper: lets users resize or move existing selected items / pin badges directly without a separate Select mode!
+  function hitInteractiveTarget(pt) {
+    const cur = state.items.find(x => x.id === state.selectedId);
+    if (cur && ["box", "cover", "image"].includes(cur.type)) {
+      const bb = getBBox(cur);
+      if (Math.hypot(pt.x - (bb.x + bb.w), pt.y - (bb.y + bb.h)) < 24 / state.zoom) {
+        return { mode: "resize", it: cur };
+      }
+    }
+    // Drag currently selected item directly by its body, or drag any item by its pin badge / text / image box
+    if (cur) {
+      const bb = getBBox(cur), pad = 10 / state.zoom;
+      if (pt.x >= bb.x - pad && pt.x <= bb.x + bb.w + pad && pt.y >= bb.y - pad && pt.y <= bb.y + bb.h + pad) {
+        if (["text", "image", "cover"].includes(cur.type) || Math.hypot(pt.x - bb.x, pt.y - bb.y) < 34 / state.zoom) {
+          return { mode: "move", it: cur };
+        }
+      }
+    }
+    const u = unitScale(1);
+    for (const it of [...state.items].reverse()) {
+      if (["box", "arrow", "brush"].includes(it.type)) {
+        const px = it.type === "brush" ? it.points[0].x : (it.type === "box" ? it.x + 12 * u : it.x);
+        const py = it.type === "brush" ? it.points[0].y : it.y;
+        if (Math.hypot(pt.x - px, pt.y - py) < 26 / state.zoom) {
+          return { mode: "move", it };
+        }
+      } else if (["text", "image"].includes(it.type)) {
+        const bb = getBBox(it), pad = 8 / state.zoom;
+        if (pt.x >= bb.x - pad && pt.x <= bb.x + bb.w + pad && pt.y >= bb.y - pad && pt.y <= bb.y + bb.h + pad) {
+          return { mode: "move", it };
+        }
+      }
+    }
+    return null;
+  }
+
+  // Canvas pointer events
+  canvas.addEventListener("mousedown", e => {
+    const pt = toNative(e);
+    if (state.tool === "eyedropper") {
+      const off = document.createElement("canvas");
+      off.width = 1; off.height = 1;
+      const oc = off.getContext("2d");
+      oc.drawImage(state.baseImg, -Math.floor(pt.x), -Math.floor(pt.y));
+      const [r, g, b] = oc.getImageData(0, 0, 1, 1).data;
+      const hex = "#" + [r, g, b].map(v => v.toString(16).padStart(2, "0")).join("");
+      setColorUI(hex);
+      toast(`已吸取精准颜色 ${hex.toUpperCase()}`);
+      return;
+    }
+
+    // Smart direct manipulation: grab resize handle, pin badge ①②③, or text/image item directly without switching modes
+    const directHit = hitInteractiveTarget(pt);
+    if (directHit) {
+      const it = directHit.it;
+      state.selectedId = it.id;
+      syncPropsFromSelected();
+      render(); renderLayerList();
+      snapshot();
+      if (directHit.mode === "resize") {
+        state.dragging = { mode: "resize", it, startX: pt.x, startY: pt.y, origW: it.w, origH: it.h };
+      } else {
+        state.dragging = {
+          mode: "move", it, startX: pt.x, startY: pt.y,
+          origX: it.x, origY: it.y, origX2: it.x2, origY2: it.y2,
+          origPts: it.points ? it.points.map(p => ({ ...p })) : null,
+        };
+      }
+      return;
+    }
+
+    if (state.tool === "text") {
+      snapshot();
+      const it = {
+        id: uid(), type: "text", x: pt.x, y: pt.y, w: 220, h: 48,
+        text: "在这里修改", color: $("propColor").value,
+        fontSize: Number($("propFontSize").value) || 36,
+        fontWeight: Number($("propFontWeight").value) || 700,
+      };
+      state.items.push(it);
+      state.selectedId = it.id;
+      render(); renderLayerList();
+      $("propTextValue").focus(); $("propTextValue").select();
+      return;
+    }
+
+    const color = $("propColor").value;
+    const stroke = Number($("propStroke").value) || 6;
+    const radius = Number($("propRadius").value) || 8;
+    if (state.tool === "box" || state.tool === "cover") {
+      state.drawing = {
+        id: uid(), type: state.tool, x: pt.x, y: pt.y, w: 0, h: 0, startX: pt.x, startY: pt.y,
+        color, stroke, radius, label: state.tool === "box" ? nextPinNumber() : "", note: "",
+      };
+    } else if (state.tool === "arrow") {
+      state.drawing = {
+        id: uid(), type: "arrow", x: pt.x, y: pt.y, x2: pt.x, y2: pt.y,
+        color, stroke, label: nextPinNumber(), note: "",
+      };
+    } else if (state.tool === "brush") {
+      state.drawing = {
+        id: uid(), type: "brush", points: [pt], color, stroke, label: nextPinNumber(), note: "",
+      };
+    }
+  });
+
+  window.addEventListener("mousemove", e => {
+    if (!state.baseImg) return;
+    const r = canvas.getBoundingClientRect();
+    if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) {
+      const pt = toNative(e);
+      $("coordInfo").textContent = `X ${Math.round(pt.x)} · Y ${Math.round(pt.y)}`;
+      if (!state.drawing && !state.dragging && state.tool !== "eyedropper") {
+        const h = hitInteractiveTarget(pt);
+        canvas.style.cursor = h ? (h.mode === "resize" ? "nwse-resize" : "move") : "crosshair";
+      }
+    }
+    const pt = toNative(e);
+    if (state.dragging) {
+      const d = state.dragging, dx = pt.x - d.startX, dy = pt.y - d.startY;
+      if (d.mode === "resize") {
+        d.it.w = Math.max(20, d.origW + dx); d.it.h = Math.max(20, d.origH + dy);
+      } else if (d.it.type === "arrow") {
+        d.it.x = d.origX + dx; d.it.y = d.origY + dy; d.it.x2 = d.origX2 + dx; d.it.y2 = d.origY2 + dy;
+      } else if (d.it.type === "brush") {
+        d.it.points = d.origPts.map(p => ({ x: p.x + dx, y: p.y + dy }));
+      } else {
+        d.it.x = d.origX + dx; d.it.y = d.origY + dy;
+      }
+      render(); return;
+    }
+    if (state.drawing) {
+      const dr = state.drawing;
+      if (dr.type === "box" || dr.type === "cover") {
+        dr.x = Math.min(dr.startX, pt.x); dr.y = Math.min(dr.startY, pt.y);
+        dr.w = Math.abs(pt.x - dr.startX); dr.h = Math.abs(pt.y - dr.startY);
+      } else if (dr.type === "arrow") {
+        dr.x2 = pt.x; dr.y2 = pt.y;
+      } else if (dr.type === "brush") {
+        dr.points.push(pt);
+      }
+      render();
+    }
+  });
+
+  window.addEventListener("mouseup", () => {
+    if (state.dragging) { state.dragging = null; renderLayerList(); }
+    if (state.drawing) {
+      const dr = state.drawing; state.drawing = null;
+      const valid =
+        ((dr.type === "box" || dr.type === "cover") && dr.w > 10 && dr.h > 10) ||
+        (dr.type === "arrow" && Math.hypot(dr.x2 - dr.x, dr.y2 - dr.y) > 16) ||
+        (dr.type === "brush" && dr.points.length > 2);
+      if (valid) {
+        snapshot(); delete dr.startX; delete dr.startY;
+        state.items.push(dr); state.selectedId = dr.id;
+        render(); renderLayerList();
+        const notes = $("layerList").querySelectorAll("textarea");
+        if (notes.length) notes[notes.length - 1].focus();
+      } else { render(); }
+    }
+  });
+
+  // Inspector bindings
+  $("propColor").addEventListener("input", () => {
+    setColorUI($("propColor").value);
+    const it = state.items.find(x => x.id === state.selectedId);
+    if (it) { it.color = $("propColor").value; render(); renderLayerList(); }
+  });
+  document.querySelectorAll(".swatch").forEach(sw => {
+    sw.addEventListener("click", () => {
+      setColorUI(sw.dataset.color);
+      const it = state.items.find(x => x.id === state.selectedId);
+      if (it) { it.color = sw.dataset.color; render(); renderLayerList(); }
+    });
+  });
+  $("chkBurnNotes").addEventListener("change", render);
+  $("propFontSize").addEventListener("input", () => {
+    const it = state.items.find(x => x.id === state.selectedId);
+    if (it && it.type === "text") { it.fontSize = Number($("propFontSize").value) || 36; render(); }
+  });
+  $("propFontWeight").addEventListener("change", () => {
+    const it = state.items.find(x => x.id === state.selectedId);
+    if (it && it.type === "text") { it.fontWeight = Number($("propFontWeight").value) || 700; render(); }
+  });
+  $("propStroke").addEventListener("input", () => {
+    const it = state.items.find(x => x.id === state.selectedId);
+    if (it) { it.stroke = Number($("propStroke").value) || 6; render(); }
+  });
+  $("propRadius").addEventListener("input", () => {
+    const it = state.items.find(x => x.id === state.selectedId);
+    if (it && it.type === "cover") { it.radius = Number($("propRadius").value) || 0; render(); }
+  });
+  $("propTextValue").addEventListener("input", () => {
+    const it = state.items.find(x => x.id === state.selectedId);
+    if (it && it.type === "text") { it.text = $("propTextValue").value; render(); }
+  });
+
+  $("imgFileInput").addEventListener("change", async e => {
+    const file = e.target.files[0]; if (!file) return;
+    const reader = new FileReader();
+    reader.onload = async () => {
+      const im = await loadImg(reader.result);
+      snapshot();
+      const targetW = Math.min(state.natW * 0.35, im.naturalWidth);
+      const targetH = targetW * (im.naturalHeight / im.naturalWidth);
+      const it = {
+        id: uid(), type: "image", src: reader.result, _imgEl: im,
+        x: (state.natW - targetW) / 2, y: (state.natH - targetH) / 2, w: targetW, h: targetH,
+      };
+      state.items.push(it); state.selectedId = it.id;
+      render(); renderLayerList();
+      toast("已插入贴图，直接拖拽图片或拉右下圆点即可调位置与大小");
+    };
+    reader.readAsDataURL(file); e.target.value = "";
+  });
+
+  $("toolDock").addEventListener("click", e => {
+    const btn = e.target.closest(".tool-btn[data-tool]");
+    if (btn) setTool(btn.dataset.tool);
+  });
+
+  window.addEventListener("keydown", e => {
+    const k = e.key.toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && e.shiftKey && k === "c") {
+      e.preventDefault(); $("btnCopyToAgent").click(); return;
+    }
+    if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
+    if ((e.ctrlKey || e.metaKey) && k === "z") { e.preventDefault(); $("btnUndo").click(); return; }
+    if ((e.ctrlKey || e.metaKey) && k === "y") { e.preventDefault(); $("btnRedo").click(); return; }
+    if ((k === "delete" || k === "backspace") && state.selectedId) {
+      snapshot(); state.items = state.items.filter(x => x.id !== state.selectedId);
+      state.selectedId = null; render(); renderLayerList(); return;
+    }
+    const map = { b: "box", a: "arrow", p: "brush", i: "eyedropper", e: "cover", t: "text", m: "image" };
+    if (map[k]) setTool(map[k]);
+  });
+
+  $("btnZoomIn").onclick = () => { state.zoom = Math.min(1.5, state.zoom * 1.16); applyCanvasSize(); render(); };
+  $("btnZoomOut").onclick = () => { state.zoom = Math.max(0.12, state.zoom / 1.16); applyCanvasSize(); render(); };
+  $("btnZoomFit").onclick = fitZoom;
+  $("btnUndo").onclick = () => {
+    if (!state.undoStack.length) return;
+    state.redoStack.push(JSON.stringify(state.items.map(stripImg)));
+    restoreItems(state.undoStack.pop());
+  };
+  $("btnRedo").onclick = () => {
+    if (!state.redoStack.length) return;
+    state.undoStack.push(JSON.stringify(state.items.map(stripImg)));
+    restoreItems(state.redoStack.pop());
+  };
+  $("btnClear").onclick = () => {
+    if (!state.items.length) return;
+    snapshot(); state.items = []; state.selectedId = null; render(); renderLayerList();
+    toast("已清空当前画布涂改");
+  };
+
+  // Compare curtain
+  $("btnCompare").onclick = () => {
+    const sl = state.slides.find(s => s.number === state.currentSlide);
+    const hist = sl ? (sl.history || []) : [];
+    if (!hist.length) { toast("该页尚无历史备份，精修一次后即可开启前后对比"); return; }
+    state.compareOn = !state.compareOn;
+    $("btnCompare").classList.toggle("active", state.compareOn);
+    const ov = $("compareOverlay");
+    if (state.compareOn) {
+      $("compareBeforeImg").src = `/api/backup/${hist[hist.length - 1].backup}?t=${Date.now()}`;
+      ov.classList.add("show");
+    } else { ov.classList.remove("show"); }
+  };
+  let dragDiv = false;
+  $("compareDivider").addEventListener("mousedown", e => { e.stopPropagation(); dragDiv = true; });
+  window.addEventListener("mousemove", e => {
+    if (!dragDiv) return;
+    const r = $("canvasFrame").getBoundingClientRect();
+    const pct = Math.max(5, Math.min(95, ((e.clientX - r.left) / r.width) * 100));
+    $("compareBefore").style.width = pct + "%";
+    $("compareDivider").style.left = pct + "%";
+  });
+  window.addEventListener("mouseup", () => { dragDiv = false; });
+
+  function buildAnnotationsPayload() {
+    const CIRCLED = ["①","②","③","④","⑤","⑥","⑦","⑧","⑨","⑩"];
+    return state.items
+      .filter(x => ["box", "arrow", "brush"].includes(x.type))
+      .map((it, idx) => {
+        const bb = getBBox(it);
+        return {
+          type: it.type,
+          label: CIRCLED[idx] || `#${it.label || idx + 1}`,
+          note: it.note || "",
+          x: +(bb.x / state.natW).toFixed(4),
+          y: +(bb.y / state.natH).toFixed(4),
+          w: +(bb.w / state.natW).toFixed(4),
+          h: +(bb.h / state.natH).toFixed(4),
+        };
+      });
+  }
+
+  function flashCopySuccess() {
+    const btn = $("btnCopyToAgent");
+    const lbl = $("copyBtnLabel");
+    btn.classList.add("copied");
+    lbl.textContent = "已复制到剪贴板 · 去 Ctrl+V 粘贴";
+    clearTimeout(btn._t);
+    btn._t = setTimeout(() => {
+      btn.classList.remove("copied");
+      lbl.textContent = "复制涂改图给 Agent";
+    }, 2800);
+  }
+
+  // HERO ACTION: Copy annotated canvas PNG straight to clipboard for pasting into Agent chat!
+  $("btnCopyToAgent").onclick = async () => {
+    if (!state.baseImg) return;
+    const burn = $("chkBurnNotes").checked;
+    const off = compositeCanvas(true, burn);
+    const dataUrl = off.toDataURL("image/png");
+    const annotations = buildAnnotationsPayload();
+
+    let browserCopied = false;
+    try {
+      if (navigator.clipboard && window.ClipboardItem) {
+        const blob = await new Promise(res => off.toBlob(res, "image/png"));
+        if (blob) {
+          await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+          browserCopied = true;
+        }
+      }
+    } catch (err) {
+      browserCopied = false;
+    }
+
+    // Always persist annotated PNG + JSON to session/canvas_edits/, and trigger OS clipboard fallback if browser clipboard was blocked
+    try {
+      const r = await fetch("/api/copy-clipboard", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          slide: state.currentSlide,
+          annotated_b64: dataUrl,
+          annotations,
+          global_note: $("globalNote").value.trim(),
+          os_clipboard: !browserCopied,
+        }),
+      });
+      const res = await r.json();
+      if (browserCopied || res.clipboard_ok) {
+        flashCopySuccess();
+        toast(`✓ 第 ${state.currentSlide} 页涂改图已写入剪贴板！回到 Agent 输入框 Ctrl+V 粘贴即可`, 4200);
+      } else {
+        toast(`标注图已存至 canvas_edits/（剪贴板受限：${res.clipboard_error || "请点击下方下载"}）`, 5200);
+      }
+    } catch (err) {
+      if (browserCopied) {
+        flashCopySuccess();
+        toast(`✓ 第 ${state.currentSlide} 页涂改图已复制到剪贴板！去 Agent 输入框 Ctrl+V 粘贴`, 4000);
+      } else {
+        toast("复制失败：" + err.message, 4500);
+      }
+    }
+  };
+
+  $("btnCopyPrompt").onclick = async () => {
+    const anns = buildAnnotationsPayload();
+    const gnote = $("globalNote").value.trim();
+    const lines = [`请按我粘贴的画布涂改图修改第 ${state.currentSlide} 页蓝图（未圈选区域保持不变）：`];
+    anns.forEach(a => {
+      const region = `x:${(a.x*100).toFixed(0)}%~${((a.x+a.w)*100).toFixed(0)}%, y:${(a.y*100).toFixed(0)}%~${((a.y+a.h)*100).toFixed(0)}%`;
+      lines.push(`- ${a.label}（${region}）：${a.note || "请优化此处视觉/排版"}`);
+    });
+    if (gnote) lines.push(`- 补充要求：${gnote}`);
+    const txt = lines.join("\n");
+    try {
+      await navigator.clipboard.writeText(txt);
+      toast("✓ 坐标修改指令文本已复制，可随图片一起发给 Agent", 3600);
+    } catch {
+      toast("浏览器拦截文本复制，请直接粘贴刚才复制的标注图即可", 3800);
+    }
+  };
+
+  $("btnDownloadPng").onclick = () => {
+    if (!state.baseImg) return;
+    const off = compositeCanvas(true, $("chkBurnNotes").checked);
+    const a = document.createElement("a");
+    a.href = off.toDataURL("image/png");
+    a.download = `slide-${String(state.currentSlide).padStart(2, "0")}_annotated.png`;
+    a.click();
+    toast("已下载高清标注图 PNG");
+  };
+
+  $("btnDirectSave").onclick = async () => {
+    const patchCount = state.items.filter(x => ["cover", "text", "image"].includes(x.type)).length;
+    if (!patchCount) {
+      toast("请先使用吸管（I）+ 遮盖（E）/ 贴字（T）/ 贴图（M）添加修补层"); return;
+    }
+    const dataUrl = compositeCanvas(false, false).toDataURL("image/png");
+    $("busyText").textContent = "正在无损合成保存...";
+    $("busySub").textContent = "自动备份原蓝图 · 0% AI 漂移";
+    $("busyMask").classList.add("show");
+    try {
+      const r = await fetch("/api/save-direct", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          slide: state.currentSlide, image_b64: dataUrl,
+          note: $("globalNote").value.trim() || `画布像素直修（${patchCount} 个图层）`,
+        }),
+      });
+      const res = await r.json();
+      if (!res.ok) throw new Error(res.error || "保存失败");
+      state.items = []; state.selectedId = null;
+      await refreshAndLoadSlide(state.currentSlide);
+      toast(`像素直修已生效（v${res.version}，原图已自动备份）`, 4200);
+    } catch (err) { toast("保存失败：" + err.message, 5000); }
+    finally { $("busyMask").classList.remove("show"); }
+  };
+
+  $("btnAiRefine").onclick = async () => {
+    if (!state.items.length && !$("globalNote").value.trim()) {
+      toast("请先在画布上框选（B）/ 画笔（P）标出修改区域，或填写补充说明"); return;
+    }
+    const dataUrl = compositeCanvas(true, $("chkBurnNotes").checked).toDataURL("image/png");
+    const annotations = buildAnnotationsPayload();
+    $("busyText").textContent = "正在调用生图模型做双图视觉精修...";
+    $("busySub").textContent = "已发送原蓝图 + 画布标注图 + 归一化坐标（约 40~80 秒）";
+    $("busyMask").classList.add("show");
+    try {
+      const r = await fetch("/api/save-annotated", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          slide: state.currentSlide, annotated_b64: dataUrl,
+          annotations, global_note: $("globalNote").value.trim(), run_ai: true,
+        }),
+      });
+      const res = await r.json();
+      if (!res.ok) throw new Error(res.error || "精修失败");
+      state.items = []; state.selectedId = null;
+      await refreshAndLoadSlide(state.currentSlide);
+      toast(`AI 视觉精修完成（${res.elapsed_sec}s · v${res.version}），可点顶部「前后对比」查看`, 5200);
+    } catch (err) { toast("精修失败：" + err.message, 5500); }
+    finally { $("busyMask").classList.remove("show"); }
+  };
+
+  function renderHistory(hist) {
+    const box = $("historyList");
+    $("verCount").textContent = `${hist.length} 次精修`;
+    box.innerHTML = "";
+    if (!hist.length) {
+      box.innerHTML = `
+        <div class="ver-row"><span>当前 v0 · 原蓝图</span><span class="ver-tag">当前</span></div>
+        <div class="ver-row"><span>自动备份已开启</span><span class="ok-dot">✓</span></div>
+      `;
+      return;
+    }
+    const latest = document.createElement("div");
+    latest.className = "ver-row";
+    latest.innerHTML = `<span><strong>当前 v${hist.length}</strong> · ${hist[hist.length-1].mode === "canvas_direct_patch" ? "像素直修" : "AI 精修"}</span><span class="ver-tag">当前</span>`;
+    box.appendChild(latest);
+
+    [...hist].reverse().slice(0, 4).forEach(h => {
+      const row = document.createElement("div");
+      row.className = "ver-row";
+      row.innerHTML = `
+        <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">v${h.version - 1} · ${(h.at || "").slice(11, 16)} 备份</span>
+        <button class="ver-rb">回滚</button>
+      `;
+      row.querySelector("button").onclick = async () => {
+        const r = await fetch("/api/rollback", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ slide: state.currentSlide, to_version: h.version }),
+        });
+        const res = await r.json();
+        if (!res.ok) { toast(res.error); return; }
+        await refreshAndLoadSlide(state.currentSlide);
+        toast(`已回滚至 v${h.version - 1}（${res.restored_from}）`);
+      };
+      box.appendChild(row);
+    });
+  }
+
+  function renderSlidePills() {
+    const box = $("slidePills"); box.innerHTML = "";
+    state.slides.forEach(s => {
+      const btn = document.createElement("button");
+      btn.className = "seg-tab" + (s.number === state.currentSlide ? " active" : "");
+      const shortTitle = (s.title || "").replace(/^[一二三四五六七八九十]+、\s*/, "");
+      btn.textContent = `P${String(s.number).padStart(2, "0")} ${shortTitle}`.slice(0, 14);
+      btn.onclick = () => {
+        state.items = []; state.selectedId = null; state.undoStack = []; state.redoStack = [];
+        state.compareOn = false; $("btnCompare").classList.remove("active"); $("compareOverlay").classList.remove("show");
+        loadSlide(s.number);
+      };
+      box.appendChild(btn);
+    });
+  }
+
+  async function refreshAndLoadSlide(num) {
+    const r = await fetch("/api/slides");
+    const data = await r.json();
+    state.slides = data.slides || [];
+    $("sessionBadge").textContent = data.session_name || "SlideForge";
+    renderSlidePills();
+    await loadSlide(num);
+  }
+
+  async function loadSlide(num) {
+    state.currentSlide = num;
+    renderSlidePills();
+    const sl = state.slides.find(s => s.number === num) || state.slides[0];
+    if (!sl) return;
+    state.currentSlide = sl.number;
+    const im = await loadImg(`/api/image/${sl.number}?t=${Date.now()}`);
+    state.baseImg = im;
+    state.natW = im.naturalWidth || sl.width || 1920;
+    state.natH = im.naturalHeight || sl.height || 1080;
+    $("resInfo").textContent = `${state.natW} × ${state.natH} · 框选 / 画笔标注后点右下角复制`;
+    fitZoom(); renderLayerList(); renderHistory(sl.history || []);
+  }
+
+  (async () => {
+    const r = await fetch("/api/slides");
+    const data = await r.json();
+    state.slides = data.slides || [];
+    $("sessionBadge").textContent = data.session_name || "SlideForge";
+    if (!state.slides.length) { toast("该会话目录暂无 slide-XX.png", 6000); return; }
+    const initNum = state.slides.some(s => s.number === data.initial_slide) ? data.initial_slide : state.slides[0].number;
+    await loadSlide(initNum);
+  })();
+
+  window.addEventListener("resize", () => { if (state.baseImg) fitZoom(); });
+})();
+</script>
+</body>
+</html>

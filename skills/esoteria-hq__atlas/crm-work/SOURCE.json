@@ -1,0 +1,69 @@
+{
+  "name": "crm-work",
+  "adaptation": "Atlas Stacked workflow; selected methodology paraphrased and adapted; no upstream execution infrastructure or unreviewed helper imported.",
+  "sources": [
+    {
+      "repo": "anthropic",
+      "path": "sales/skills/update-opportunity/SKILL.md",
+      "revision": "02ffa99ff00ce4d3046ccebabb8357cb39f3ab06",
+      "url": "https://github.com/anthropics/knowledge-work-plugins/blob/02ffa99ff00ce4d3046ccebabb8357cb39f3ab06/sales/skills/update-opportunity/SKILL.md"
+    },
+    {
+      "repo": "anthropic",
+      "path": "sales/skills/log-activity/SKILL.md",
+      "revision": "02ffa99ff00ce4d3046ccebabb8357cb39f3ab06",
+      "url": "https://github.com/anthropics/knowledge-work-plugins/blob/02ffa99ff00ce4d3046ccebabb8357cb39f3ab06/sales/skills/log-activity/SKILL.md"
+    },
+    {
+      "repo": "anthropic",
+      "path": "sales/skills/crm-hygiene-check/SKILL.md",
+      "revision": "02ffa99ff00ce4d3046ccebabb8357cb39f3ab06",
+      "url": "https://github.com/anthropics/knowledge-work-plugins/blob/02ffa99ff00ce4d3046ccebabb8357cb39f3ab06/sales/skills/crm-hygiene-check/SKILL.md"
+    },
+    {
+      "repo": "anthropic",
+      "path": "small-business/skills/crm-autopilot/SKILL.md",
+      "revision": "02ffa99ff00ce4d3046ccebabb8357cb39f3ab06",
+      "url": "https://github.com/anthropics/knowledge-work-plugins/blob/02ffa99ff00ce4d3046ccebabb8357cb39f3ab06/small-business/skills/crm-autopilot/SKILL.md"
+    },
+    {
+      "repo": "marketing",
+      "path": "skills/revops/SKILL.md",
+      "revision": "28e4a81a3464475cbccc3c2bbcfe414bcabae32b",
+      "url": "https://github.com/coreyhaines31/marketingskills/blob/28e4a81a3464475cbccc3c2bbcfe414bcabae32b/skills/revops/SKILL.md"
+    },
+    {
+      "origin": "template",
+      "template": "account-research",
+      "skill": "account-sot-sync",
+      "category": "Sales",
+      "appearances": [
+        "account-research"
+      ],
+      "files": [
+        "SKILL.md"
+      ],
+      "sha256": {
+        "SKILL.md": "e5f7ebb9a74aec6f84c213b8cc4c1090d765f55fd5d33ac99823c934038fbb8e"
+      },
+      "merged": true
+    },
+    {
+      "origin": "template",
+      "template": "sequencer",
+      "skill": "crm-adapter",
+      "category": "Sales",
+      "appearances": [
+        "sequencer"
+      ],
+      "files": [
+        "SKILL.md"
+      ],
+      "sha256": {
+        "SKILL.md": "c0314b65b23cad298d152a2fa3722d32277777cab5997e4ff1a31808598fe694"
+      },
+      "merged": true
+    }
+  ],
+  "shipped_support": "Only authored Atlas references and explicitly reviewed helper assets. Upstream supporting files are not automatically shipped."
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "BiRefNet-HR 抠图"
+  short_description: "用本机 ComfyUI 的 BiRefNet-HR 把带背景原片抠成透明动画，补漏、稳定边缘、去色溢"
+  default_prompt: "使用 $birefnet-hr-cutout 把指定的带背景原片抠成透明动画，记录背景模式和检查结果，成品交给我在帧图工具里验收。"

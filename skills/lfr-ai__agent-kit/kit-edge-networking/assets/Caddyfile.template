@@ -1,0 +1,80 @@
+# Caddy 2 reverse proxy template for one HTTPS application.
+# Caddy obtains and renews certificates automatically (ACME), redirects HTTP to
+# HTTPS, allows only TLS 1.2 and 1.3 by default, sets X-Forwarded-For/Proto/Host,
+# and proxies WebSocket upgrades.
+# Environment placeholders are read when the file is loaded:
+#   SITE_ADDRESS        public host name, for example app.example.invalid
+#   ACME_EMAIL          operator contact for the certificate authority
+#   UPSTREAM_ADDR       application host:port, for example app:8000
+#   TRUSTED_PROXY_CIDR  load balancer range allowed to set X-Forwarded-For
+# Validate and format before reloading; reload is graceful:
+#   caddy fmt --diff Caddyfile
+#   caddy validate --config Caddyfile --adapter caddyfile
+#   caddy reload --config Caddyfile --adapter caddyfile
+
+{
+	email {$ACME_EMAIL}
+	# The admin API keeps its localhost:2019 default; caddy reload needs it.
+	servers {
+		# Trust X-Forwarded-For (the default client_ip_headers) only from the
+		# load balancer in front.
+		trusted_proxies static {$TRUSTED_PROXY_CIDR}
+		# Read right to left, skipping trusted hops, so a forged leftmost
+		# address does not win.
+		trusted_proxies_strict
+		timeouts {
+			read_header 10s
+			read_body 30s
+			idle 2m
+		}
+	}
+}
+
+{$SITE_ADDRESS} {
+	request_body {
+		max_size 10MB
+	}
+
+	header {
+		# HSTS starts at 300 seconds; raise it to 604800, 2592000, then
+		# 63072000 once every path serves HTTPS.
+		Strict-Transport-Security "max-age=300"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		X-Frame-Options "DENY"
+		-Server
+	}
+
+	log {
+		output stdout
+		format json
+	}
+
+	# Load balancer probe forwards to application readiness.
+	handle /health/ready {
+		reverse_proxy {$UPSTREAM_ADDR}
+	}
+
+	# Server-sent events: flush every write and never compress.
+	handle /events/* {
+		reverse_proxy {$UPSTREAM_ADDR} {
+			flush_interval -1
+		}
+	}
+
+	handle {
+		# With no arguments, encode uses its zstd and gzip defaults.
+		encode
+		reverse_proxy {$UPSTREAM_ADDR} {
+			# Active readiness checks remove an instance before users see errors.
+			health_uri /health/ready
+			health_interval 10s
+			health_timeout 2s
+			lb_try_duration 5s
+			transport http {
+				dial_timeout 5s
+				response_header_timeout 30s
+			}
+		}
+	}
+}

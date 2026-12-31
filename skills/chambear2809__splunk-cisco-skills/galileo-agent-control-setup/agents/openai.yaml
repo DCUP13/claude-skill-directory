@@ -1,0 +1,6 @@
+interface:
+  display_name: "SAO Agent Control Setup (Deprecated)"
+  short_description: "Deprecated alias; use SAO Agent Control setup"
+  default_prompt: "Note: $galileo-agent-control-setup is deprecated; use $splunk-agent-observability-agent-control-setup instead."
+policy:
+  allow_implicit_invocation: false

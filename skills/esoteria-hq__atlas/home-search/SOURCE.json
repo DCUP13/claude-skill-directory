@@ -1,0 +1,12 @@
+{
+  "name": "home-search",
+  "sources": [
+    {
+      "origin": "built-in",
+      "skill": "home-search",
+      "files": [
+        "SKILL.md"
+      ]
+    }
+  ]
+}

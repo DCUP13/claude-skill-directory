@@ -1,0 +1,12 @@
+{
+  "name": "slides",
+  "sources": [
+    {
+      "origin": "built-in",
+      "skill": "slides (managed)",
+      "files": [
+        "SKILL.md"
+      ]
+    }
+  ]
+}

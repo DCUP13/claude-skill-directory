@@ -1,0 +1,5 @@
+interface:
+  display_name: "Human Report"
+  short_description: "Format scannable Markdown session artifacts for humans"
+policy:
+  allow_implicit_invocation: false

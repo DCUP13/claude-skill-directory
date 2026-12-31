@@ -1,0 +1,4 @@
+interface:
+  display_name: "입문용 설명 / Beginner Explainer Korean"
+  short_description: "낯선 분야를 배경지식 없이 단계별로 쉽게 설명"
+  default_prompt: "Use $beginner-explainer-korean to explain this unfamiliar concept in Korean."

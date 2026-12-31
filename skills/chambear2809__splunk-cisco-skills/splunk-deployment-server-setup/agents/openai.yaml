@@ -1,0 +1,4 @@
+interface:
+  display_name: "Splunk Deployment Server Setup"
+  short_description: "Operate Splunk Enterprise Deployment Servers"
+  default_prompt: "Use $splunk-deployment-server-setup to plan, render, bootstrap, and operate a Splunk Enterprise Deployment Server."

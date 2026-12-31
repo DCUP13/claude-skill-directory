@@ -1,0 +1,6 @@
+interface:
+  display_name: "Semantic Growth Seed"
+  short_description: "Refine needs, Quint kernels, formulars, and trees"
+  default_prompt: "Use $semantic-growth-seed to infer need, separate Design D / Implementation I / Gap(D,I), and grow a concise FormularDefTree with Quint-style kernels."
+policy:
+  allow_implicit_invocation: true

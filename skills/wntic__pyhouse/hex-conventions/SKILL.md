@@ -1,0 +1,191 @@
+---
+name: hex-conventions
+description: Use when asking where does this file go or what is this class called — the registry deriving a path and class name from a bare identifier, plus the two store profiles with their connection-factory names and what several contexts in one app share. Produces no file of its own. What a thing is *called* in general is `naming`; layer boundaries are `hex-architecture`.
+paths: ["**/domain/**", "**/application/**", "**/infrastructure/**", "**/restapi/**"]
+---
+
+# Hexagonal Conventions — the derivation registry
+
+This is the **derivation layer**: the rules that turn the bare identifiers a change introduces — an
+entity name, a protocol name, a command base-name, a datastore kind — into concrete file paths, class
+names and package placement. Other skills own what goes *inside* an artifact; this one owns the mapping
+between a name and its place in the tree. It produces **no file of its own**.
+
+All paths below are relative to the target package root `src/myapp/`. Worked names use a deliberately
+neutral vocabulary — subdomains `foos` and `bars`, entities `Foo` and `Bar` — so nothing here reads as
+belonging to one product. Technology tokens (`postgres`, `redis`, `s3`, `jwt`) stay concrete, because the
+whole point of the infrastructure rule is that the folder is named after the real technology.
+
+## When to use vs. neighbours
+
+- Turning a bare identifier into a file path or class name → this skill.
+- Deciding which repository form a datastore gets, or writing its connection factory → block B.
+- Referring to another context's type, or deciding what is shared across contexts → block C.
+- Layer boundaries → `hex-architecture`; `__all__`, the re-export contract and import forms → `python-packaging`.
+- What goes *inside* the artifact whose name you just derived → the skill that owns it
+  (`hex-persistence`, `exception-catalog`, `hex-application`). This skill is consulted **alongside**
+  them, never instead of them — it produces no file of its own.
+- Which libraries the project carries → `hex-project-setup`; how the toolchain is configured → `python-toolchain`.
+- Choosing what an identifier should be *called* once you know where it goes — the derivation procedure and the naming tests → `naming`. This skill maps a name to a place; `naming` picks the name.
+- One class per module, `__all__`, and the `__init__.py` re-exports → `python-packaging`.
+- The composition root a store profile's connection factory is wired from → `hex-wiring`; the settings class that factory reads sits beside the store's adapter (`hex-persistence`, `hex-store-repository`) and follows `python-settings`.
+- Whether the service should be hexagonal at all → `architecture-choice`.
+- The command, query or handler that lives at the path you just derived → `hex-application`.
+
+## A. Path & name derivation
+
+**`snake_case`** — PascalCase → snake by inserting `_` before each interior capital, then lowercasing:
+`IFooRepository` → `i_foo_repository`, `S3ObjectStorage` → `s3_object_storage`. Acronym runs are **not**
+special-cased.
+
+**`pluralize`** (table names) — `y` after a consonant → `ies`; trailing `s`/`x`/`z`/`ch`/`sh` → `+es`;
+else `+s`. So `Category` → `categories`, `Box` → `boxes`, `Foo` → `foos`. Table name =
+`pluralize(snake(aggregate))`. That a table name is derived by one rule declared once is `persistence`
+rule 13; this is the hexagonal family's rule. Singular and plural table names are both long-standing
+house styles with no winner, so the catalogue picks one, and a project that prefers singular changes
+this one derivation rule, not every table.
+
+**Class names** carry only the identifier plus a derived suffix. Protocol identifiers already include
+their `I`-prefix / `Repository` suffix.
+
+Everything below is mechanical **given a good identifier**, and this skill cannot supply one: it turns
+`Foo` into a path, it does not judge whether `Foo` was the right word. Choose the identifier by
+`naming`'s rules first — a generic one (`Manager`, `Data`, `Worker`) propagates through
+every derived path and class name here, multiplying one careless choice across the tree.
+
+| Artifact | Given | Derived class name(s) | Derived file path(s) |
+|---|---|---|---|
+| domain enum | `FooKind` in subdomain `foos` | `FooKind` | `domain/foos/foo_kind.py` |
+| domain value object | `FooCode` in `foos` | `FooCode` | `domain/foos/foo_code.py` |
+| tunable value object | `FooRetentionTunable` in `foos` | `FooRetentionTunable` | `domain/foos/foo_retention_tunable.py` — built from a settings class by its own provider (`hex-domain-model`) |
+| domain entity | `Foo` in `foos` | `Foo` | `domain/foos/foo.py` |
+| domain service | `FooVerifier` in `foos` | `FooVerifier` | `domain/foos/foo_verifier.py` |
+| domain filter | `FooListFilter` in `foos` | `FooListFilter` | `domain/foos/foo_list_filter.py` |
+| filter sort enum | `FooSort` in `foos` | `FooSort` | `domain/foos/foo_sort.py` — its own module, not folded into the filter's (one class per module); the filter imports it |
+| repository protocol | `IFooRepository` in `foos` | `IFooRepository` | `domain/foos/i_foo_repository.py` |
+| capability protocol | `ICanSendNotification` in `foos` | `ICanSendNotification` | `domain/foos/i_can_send_notification.py` |
+| unit-of-work protocol | `IUnitOfWork`; a second scope `I<Scope>UnitOfWork` | `IUnitOfWork` / `I<Scope>UnitOfWork` | `domain/uow/i_unit_of_work.py` / `domain/uow/i_<scope>_unit_of_work.py` — the cross-cutting subdomain `uow`, never an aggregate's (`hex-persistence`) |
+| domain exception | `NotFoundError` | `NotFoundError` | appended to `domain/exceptions.py` (single catalog) |
+| application command | `CreateBar` (subdomain derived, see below) | `CreateBarCommand` + `CreateBarHandler` | `application/bars/create_bar_command.py` + `application/bars/create_bar_handler.py` |
+| application query | `ListBars` | `ListBarsQuery` + `ListBarsHandler` + `ListBarsResult` | `application/bars/list_bars_query.py` + `_handler.py` + `_result.py` |
+| datastore | named `<name>`, kind `<kind>` (e.g. `baz_store` on a `redis` store) | — (a configured resource, no class) | `infrastructure/<kind>/connection.py`, holding `create_<name>_client` |
+| settings | `RedisSettings` | `RedisSettings` | `infrastructure/redis/redis_settings.py` — subpackage = the consuming technology; a middleware's is `restapi/middleware/<name>_settings.py`; one settings class per configured component (`python-settings` rule 1) |
+| repository adapter | implements `IFooRepository`, backs `Foo`, on store `main` | `FooRepository` | `infrastructure/<store-kind>/repositories/<repository-stem>.py` (+ a write-once `Table` at `infrastructure/<store-kind>/tables/foos.py` for a relational store) |
+| capability adapter | implements `ICanClassifyFoos`, adapter `http`, role `FooClassifier` | `HttpFooClassifier` | `infrastructure/http/http_foo_classifier.py` |
+| wire schema | `FooCreateRequest` for resource `foos` | `FooCreateRequest` | grouped into `restapi/schemas/foos.py` |
+| endpoint | method + path, resource `foos` | endpoint function (name from method + path) | grouped into `restapi/routers/foos.py` |
+| middleware | `RequestId` | `RequestIdMiddleware` | `restapi/middleware/request_id.py` — except the catch-all, which completes the error handlers in `restapi/error_handler.py` (`hex-restapi-app` rule 6) |
+
+**An application handler's subdomain is derived, not chosen.** It is the subdomain of the first
+repository protocol the handler depends on (a repository protocol carries its own subdomain); with no
+repository dependency, fall back to the subdomain of the first domain entity it touches. So `CreateBar`
+depending on `IBarRepository` (subdomain `bars`) lands in `application/bars/`.
+
+**Infrastructure groups by external TECHNOLOGY, never by a domain subdomain and never under a catch-all
+`db/`.** The technology token is:
+
+- a repository's **store kind** — the kind of the datastore it sits on; with no datastore named, the
+  project's relational store under whatever kind it is named (block B). Relational repositories, their write-once table, and the shared engine / session
+  factory / shared-metadata bootstrap all sit under `infrastructure/<relational-kind>/`
+  (`repositories/`, `tables/`).
+- a non-relational datastore's **kind** — `infrastructure/<kind>/`, one directory per kind the project
+  actually uses, holding `connection.py` (the `create_<name>_client` factory) and its settings. The kind
+  is the vendor's own token, kept concrete: a cache, a document store and an index each get their
+  own directory under their own name.
+- a capability adapter's **adapter** token — `infrastructure/jwt/`, `infrastructure/s3/`.
+- a settings class's **consuming technology** — the adapter of the capability that uses it, or the kind of the
+  datastore that uses it; a settings class with no consumer falls back to its own snake name.
+
+**Capability adapter class** = `<AdapterPascal><Suffix>`, where `Suffix` is the capability's agent-noun
+role when there is one (adapter `http`, role `FooClassifier` → `HttpFooClassifier`) and otherwise the
+protocol name minus its `ICan` prefix (adapter `http`, implements `ICanClassifyFoos`, no role →
+`HttpClassifyFoos`). The role is named explicitly precisely because the agent-noun is not mechanically
+derivable from the verb.
+
+**A repository's class and file stem are its port's name without the leading `I`**, whatever store it sits
+on: `IFooRepository` → `FooRepository` in `foo_repository.py`. A projection of the same aggregate behind a
+narrower port of its own (`hex-store-repository` rule 1), such as an index, is named the same way:
+`IFooSearchIndex` → `FooSearchIndex` in `foo_search_index.py`. A unit-of-work-managed form adds `Session` (`hex-persistence`).
+
+**Which repository form applies is decided by the store profile, not the vendor.** A relational store →
+the SQLAlchemy Core form in `hex-persistence`. **Any** client-style store → a vendor-agnostic
+client-repository form covering every key-value / cache / document backend. A new client-style backend is
+**its own `infrastructure/<kind>/` package under that form**, never a new form.
+
+**Imports and package mechanics are not restated here.** A referenced type resolves to its owning module:
+same-subdomain domain types use a relative `.module` import, cross-subdomain a relative `..subdomain`,
+cross-layer an absolute `myapp.domain.<subdomain>` import, stdlib its usual import, builtins none.
+`python-packaging` owns the import rules, `__all__`, and the `from .module import *` re-export contract
+the collapsed import form depends on; `hex-architecture` owns only which layer may import which.
+
+## B. Store profiles
+
+A datastore's kind is a free token — the vendor's own name, kept concrete — and every kind falls into
+one of exactly **two** profiles:
+
+- **Relational** — reached through the shared engine bootstrap. The repository is `hex-persistence`'s
+  form, reusing that store's one engine and session factory under `infrastructure/<relational-kind>/`,
+  with a write-once `Table` under its `tables/`.
+- **Client-style** — reached through an injected SDK client. The repository is `hex-store-repository`'s
+  form; `infrastructure/<kind>/connection.py` holds a `create_<datastore-name>_client(settings)` factory
+  that the composition root binds at process lifetime and injects into every repository on that store,
+  and there is **no** table.
+
+**A connection factory is named for its datastore**, by the datastore's *name* and not its kind: `create_baz_store_client` for a datastore named `baz_store`. The
+relational engine and session factory are `hex-persistence`'s; a client-style store's `connection.py` is
+`hex-store-repository`'s, worked for redis.
+
+## C. Multi-context apps
+
+A deployable app may hold more than one subdomain in ONE package, sharing one model — contexts, below,
+as sibling subpackages keyed by subdomain (`domain/foos/` + `domain/bars/`, `application/foos/` +
+`application/bars/`, …). A single-context app is the degenerate case. Two rules govern the rest:
+
+**A reference to another context is an ordinary import**: a `bars` handler that depends on the `foos`
+repository port writes `from myapp.domain.foos import IFooRepository`, under the same layer boundaries
+(`hex-architecture`), and the provider that injects it is wired in the one shared `containers.py`.
+
+**What the contexts share exists once.** Everything under `domain/<subdomain>/` and
+`application/<subdomain>/`, a context's repositories and adapters under their technology subpackage, its
+entrypoint modules and its per-resource schemas are per context. These are **one each for the whole app**,
+each only where the app has the thing it names:
+
+- `domain/exceptions.py` — the single catalog, holding every context's exceptions.
+- each relational store's bootstrap under `infrastructure/<relational-kind>/` — engine, session factory,
+  shared metadata — and each datastore's settings class, however many contexts read it.
+- **the shell of each entrypoint package the app has** — one per entrypoint kind, registering **every**
+  context's contribution to it: `restapi/main.py` includes every context's router, and a worker's or a
+  CLI's shell registers every context's consumers or commands the same way.
+- **each entrypoint package's cross-cutting modules** — failure rendering, shared dependencies, shared
+  error schemas. Under the HTTP binding that is `restapi/error_handler.py`, `restapi/schemas/errors.py`
+  and `restapi/dependencies.py`.
+- `containers.py` — ONE composition root, binding every context's classes.
+- `pyproject.toml` — the substrate plus every context's packages (`hex-project-setup`).
+
+The same name with the same shape in two contexts is one artifact. The same name with a different shape is
+never silently merged: stop and surface it.
+
+## Rules
+
+1. Choose identifiers with `naming`, then derive the path and class name from block A's table; an
+   artifact with no row follows its closest row and `naming`.
+2. Derive an application handler's subdomain, never choose it: its first repository's subdomain, or its
+   first domain entity's when it has no repository dependency.
+3. Place an injected tunable value object by block A's row; how a settings class builds it is
+   `hex-domain-model`'s.
+4. Select each infrastructure directory by the consuming technology, using block A's technology-token cases —
+   never by subdomain, never under a catch-all `db/`.
+5. Derive a repository's class and file stem from its port, per block A; select its implementation form
+   through block B's profile.
+6. Place a new datastore kind under one of block B's two profiles — its own `infrastructure/<kind>/`
+   package, never a new repository form.
+7. Name a connection factory for its datastore, per block B.
+8. Write what block C lists once per app; surface incompatible shapes.
+9. Entity ids and where they are minted → `hex-application`, command handler rule 6.
+
+## Hard stops
+
+- Asked to write the artifact whose path or name was derived here → stop, this skill produces no file;
+  the skill that owns the artifact writes it.
+- Two contexts declare the same name with different shapes → stop, do not silently merge; surface the
+  conflict.

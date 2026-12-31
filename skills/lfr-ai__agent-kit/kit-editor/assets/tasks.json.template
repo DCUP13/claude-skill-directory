@@ -1,0 +1,55 @@
+{
+  "version": "2.0.0",
+  "problemMatcher": [],
+  "tasks": [
+    {
+      "label": "Verify",
+      "detail": "Run the repository completion gate (task verify).",
+      "type": "process",
+      "command": "task",
+      "args": ["verify"],
+      "group": {"kind": "build", "isDefault": true},
+      "presentation": {"panel": "dedicated", "clear": true}
+    },
+    {
+      "label": "Test",
+      "detail": "Run the tests (task test).",
+      "type": "process",
+      "command": "task",
+      "args": ["test"],
+      "group": {"kind": "test", "isDefault": true},
+      "presentation": {"panel": "dedicated", "clear": true}
+    },
+    {
+      "label": "Check",
+      "detail": "Apply safe lint fixes, then the formatter, then run the gate; writes files (task check).",
+      "type": "process",
+      "command": "task",
+      "args": ["check"],
+      "presentation": {"panel": "dedicated", "clear": true}
+    },
+    {
+      "label": "Bootstrap",
+      "detail": "Install the locked toolchain and Git hooks (task bootstrap).",
+      "type": "process",
+      "command": "task",
+      "args": ["bootstrap"],
+      "presentation": {"panel": "dedicated", "clear": true}
+    },
+    {
+      "label": "PR: status",
+      "detail": "Read-only delivery preflight: branch, local changes, pull request and checks (task pr -- status).",
+      "type": "process",
+      "command": "task",
+      "args": ["pr", "--", "status"]
+    },
+    {
+      "label": "PR: deliver (operator)",
+      "detail": "Resumable from any stage: commit, push, open, watch checks, coding-agent repair, squash merge, back to the base branch (task pr).",
+      "type": "process",
+      "command": "task",
+      "args": ["pr"],
+      "presentation": {"focus": true, "panel": "dedicated", "clear": true}
+    }
+  ]
+}

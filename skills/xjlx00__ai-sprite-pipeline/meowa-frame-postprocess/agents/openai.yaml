@@ -1,0 +1,4 @@
+interface:
+  display_name: "帧动画后处理"
+  short_description: "先去泛白、按轮廓抽帧调时，再看图补攻击命中与昏迷落地，保留完整勾选状态"
+  default_prompt: "使用 $meowa-frame-postprocess 处理指定动画：先去泛白、按轮廓抽帧调时，再看图补攻击命中和昏迷落地；正式资产和已有标记跳过，不生成抽帧前对照版本。"

@@ -1,0 +1,3 @@
+interface:
+  display_name: "Domain Modeling"
+  short_description: "Define domain terms, GLOSSARY.md entries, and ADRs"

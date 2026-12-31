@@ -1,0 +1,94 @@
+{
+  "id": "pilot-test",
+  "title": "Synthetic pilot demonstration",
+  "hypothesis": "In this fictional example, the simplified offer reaches 25% conversion with at most 10% complaints.",
+  "mechanism": "Illustrate a descriptive contract and its guardrail; not a causal test.",
+  "owner": "example-owner",
+  "decision_ref": {
+    "id": "pilot",
+    "revision": 1
+  },
+  "evidence_kind": "simulation",
+  "design": "single_arm",
+  "arms": [
+    "pilot"
+  ],
+  "population": "eligible accounts",
+  "eligibility": "All eligible accounts",
+  "exclusions": "None",
+  "measurement_unit": "account",
+  "assignment_unit": "account",
+  "allocation": {
+    "pilot": "1"
+  },
+  "window": {
+    "start": "2020-01-01T00:00:00Z",
+    "end": "2020-02-01T00:00:00Z",
+    "mature_after": "2020-02-08T00:00:00Z"
+  },
+  "metrics": [
+    {
+      "id": "conversion",
+      "role": "primary",
+      "type": "rate",
+      "definition": "Account converted",
+      "definition_version": "v1",
+      "unit": "fraction",
+      "numerator_definition": "Converted accounts",
+      "denominator_definition": "Eligible assigned accounts",
+      "aggregation": "unique_accounts",
+      "population": "eligible accounts",
+      "window": {
+        "start": "2020-01-01T00:00:00Z",
+        "end": "2020-02-01T00:00:00Z"
+      },
+      "direction": "higher",
+      "target_arm": "pilot",
+      "comparator": "gte",
+      "threshold": "0.25"
+    },
+    {
+      "id": "complaints",
+      "role": "guardrail",
+      "type": "rate",
+      "definition": "Account complained",
+      "definition_version": "v1",
+      "unit": "fraction",
+      "numerator_definition": "Accounts with a complaint",
+      "denominator_definition": "Eligible assigned accounts",
+      "aggregation": "unique_accounts",
+      "population": "eligible accounts",
+      "window": {
+        "start": "2020-01-01T00:00:00Z",
+        "end": "2020-02-01T00:00:00Z"
+      },
+      "direction": "lower",
+      "target_arm": "pilot",
+      "comparator": "lte",
+      "threshold": "0.10"
+    }
+  ],
+  "minimum_observations": {
+    "pilot": 10
+  },
+  "inference_method": "descriptive_only",
+  "decision_rule": {
+    "met": "Review rollout",
+    "not_met": "Reconsider",
+    "harm": "Stop exposure",
+    "inconclusive": "Collect evidence"
+  },
+  "stopping_rule": "Stop exposure for material harm",
+  "limitations": [
+    "Entirely synthetic",
+    "Historical replay is retrospective",
+    "No causal or customer validation"
+  ],
+  "evidence": [
+    {
+      "id": "synthetic-context",
+      "path": "context.json",
+      "claim": "Synthetic demonstration assumptions; no real customer evidence"
+    }
+  ]
+}

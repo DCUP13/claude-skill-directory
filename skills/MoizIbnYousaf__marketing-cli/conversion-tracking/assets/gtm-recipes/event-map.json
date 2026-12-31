@@ -1,0 +1,57 @@
+{
+  "cal-com": {
+    "label": "Cal.com",
+    "moment": "meeting booked",
+    "event": "calcom_booking_successful"
+  },
+  "calendly": {
+    "label": "Calendly",
+    "moment": "meeting booked",
+    "event": "calendly_event_scheduled"
+  },
+  "file-download": {
+    "label": "File download",
+    "moment": "file download",
+    "event": "file_download"
+  },
+  "framer-forms": {
+    "label": "Framer Forms",
+    "moment": "form submission",
+    "event": "framer_form_submitted"
+  },
+  "generic-ajax-form": {
+    "label": "Generic AJAX form",
+    "moment": "form submission",
+    "event": "form_submitted"
+  },
+  "hubspot-forms": {
+    "label": "HubSpot Forms",
+    "moment": "form submission",
+    "event": "hubspot_form_submitted"
+  },
+  "phone-click": {
+    "label": "Phone call click",
+    "moment": "phone call intent",
+    "event": "phone_click"
+  },
+  "tally": {
+    "label": "Tally",
+    "moment": "form submission",
+    "event": "tally_form_submitted"
+  },
+  "thank-you-page": {
+    "label": "Thank-you page",
+    "moment": "confirmation page",
+    "event": "thank_you_page_view"
+  },
+  "typeform": {
+    "label": "Typeform",
+    "moment": "form submission",
+    "event": "typeform_form_submitted"
+  },
+  "webflow-forms": {
+    "label": "Webflow Forms",
+    "moment": "form submission",
+    "event": "webflow_form_submitted"
+  }
+}

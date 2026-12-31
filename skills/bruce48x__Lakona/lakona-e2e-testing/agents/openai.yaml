@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lakona E2E Testing"
+  short_description: "Check generated Lakona projects and real RPC calls"
+  default_prompt: "Use $lakona-e2e-testing to verify a generated Lakona project and report which dependencies and runtime behavior were tested."

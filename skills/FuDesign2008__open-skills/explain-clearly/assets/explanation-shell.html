@@ -1,0 +1,66 @@
+<!-- Reference layout only. Write a new page in the user's language. The English headings below are examples, because this skill is written in English. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Explanation</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f4ef;
+      --fg: #1c1915;
+      --muted: #5c564c;
+      --surface: #ffffff;
+      --border: #c8c2b4;
+      --code-bg: #ffffff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1c1915;
+        --fg: #f0ebe3;
+        --muted: #a8a29e;
+        --surface: #2a2620;
+        --border: #4a443a;
+        --code-bg: #2a2620;
+      }
+    }
+    body {
+      margin: 0;
+      font-family: "Iowan Old Style", Palatino, Georgia, serif;
+      line-height: 1.55;
+      background: var(--bg);
+      color: var(--fg);
+    }
+    main {
+      max-width: 42rem;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+    h1 { font-size: 1.8rem; line-height: 1.2; margin: 0 0 1.5rem; }
+    h2 { font-size: 1.05rem; margin: 1.6rem 0 0.4rem; }
+    p { margin: 0.4rem 0; color: var(--fg); }
+    table { border-collapse: collapse; width: 100%; margin: 0.8rem 0; background: var(--surface); }
+    th, td { border: 1px solid var(--border); padding: 0.4rem 0.55rem; text-align: left; color: var(--fg); }
+    pre {
+      overflow: auto;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      padding: 0.8rem;
+      color: var(--fg);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1><!-- title --></h1>
+    <p><!-- one sentence under the title --></p>
+    <!-- For a role-handoff flow, the diagram leads the page. A comparison table does not satisfy that flow. For a time-ordered subject, the player is the body. For a comparison or mapping, one table leads. For a topology or flow, one static diagram leads. Omit this section when the concept has no shape. -->
+    <section id="visual">
+      <h2>How the parts relate</h2>
+      <!-- diagram, table, or step player -->
+      <p><!-- the sentence the picture cannot show, next to the part it belongs to --></p>
+    </section>
+  </main>
+</body>
+</html>

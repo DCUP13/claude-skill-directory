@@ -1,0 +1,22 @@
+{
+  "name": "run-of-show",
+  "exact_copy": true,
+  "sources": [
+    {
+      "origin": "template",
+      "template": "event-producer",
+      "skill": "Run of show",
+      "category": "Marketing",
+      "exact_copy": true,
+      "appearances": [
+        "event-producer"
+      ],
+      "files": [
+        "SKILL.md"
+      ],
+      "sha256": {
+        "SKILL.md": "ed6346d4dae24db79ab4493832fac275349a820062d6f0a7fcb4c0c7b87abb64"
+      }
+    }
+  ]
+}

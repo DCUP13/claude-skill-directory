@@ -1,0 +1,25 @@
+{
+  "name": "React 性能优化专家",
+  "version": "1.0.0",
+  "description": "React/Next.js 性能优化，45 条规则按影响分级",
+  "category": "frontend",
+  "dependencies": [],
+  "related_skills": [
+    "03_Developer_ArtifactsBuilder",
+    "02_Designer_FrontendImplementation",
+    "02_Designer_WebGuidelines"
+  ],
+  "last_updated": "2026-11-21",
+  "author": "Vercel Engineering / TraeSkill Team",
+  "tags": ["react", "nextjs", "performance", "optimization"],
+  "organization": "Vercel Engineering",
+  "references": [
+    "https://react.dev",
+    "https://nextjs.org",
+    "https://swr.vercel.app",
+    "https://github.com/shuding/better-all",
+    "https://github.com/isaacs/node-lru-cache",
+    "https://vercel.com/blog/how-we-optimized-package-imports-in-next-js",
+    "https://vercel.com/blog/how-we-made-the-vercel-dashboard-twice-as-fast"
+  ]
+}

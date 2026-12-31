@@ -1,0 +1,211 @@
+// The team harness's build gates. apply_harness.py owns this file and updates it on a rerun while nobody has edited
+// it; change a version or a rule by rerunning the harness, not here.
+buildscript {
+    repositories {
+        gradlePluginPortal()
+    }
+    dependencies {
+        // nullaway:begin
+        classpath "net.ltgt.gradle:gradle-errorprone-plugin:5.2.0"
+        // nullaway:end
+        // spotless:begin
+        classpath "com.diffplug.spotless:spotless-plugin-gradle:8.11.0"
+        // spotless:end
+    }
+}
+
+// nullaway:begin
+apply plugin: net.ltgt.gradle.errorprone.ErrorPronePlugin
+// nullaway:end
+
+dependencies {
+    implementation "org.jspecify:jspecify:1.0.1"
+    // nullaway:begin
+    errorprone "com.google.errorprone:error_prone_core:2.51.0"
+    errorprone "com.uber.nullaway:nullaway:0.14.3"
+    // nullaway:end
+    // modules:begin
+    testImplementation platform("org.springframework.modulith:spring-modulith-bom:2.2.0")
+    testImplementation "org.springframework.modulith:spring-modulith-starter-test"
+    // modules:end
+    // archunit:begin
+    testImplementation "com.tngtech.archunit:archunit:1.5.1"
+    // archunit:end
+    // observability:begin
+    implementation "org.springframework.boot:spring-boot-starter-actuator"
+    implementation "org.springframework.boot:spring-boot-starter-opentelemetry"
+    implementation "io.opentelemetry.instrumentation:opentelemetry-logback-appender-1.0:2.34.0-alpha"
+    // observability:end
+    // datasource-observation:begin
+    implementation "net.ttddyy.observation:datasource-micrometer-spring-boot:2.3.0"
+    // datasource-observation:end
+}
+
+// nullaway:begin
+tasks.named("compileJava") {
+    // Error Prone needs it on JDK 21 (21.0.8 or later); JDK 25 does this by default.
+    options.compilerArgs += ["-XDaddTypeAnnotationsToSymbol=true"]
+    // javac stops at 100 errors, which hides the rest of a codebase's NullAway findings.
+    options.compilerArgs += ["-Xmaxerrs", "100000"]
+    // In a build that fails on warnings, Error Prone's would fail it. The checks that are errors stay on.
+    options.errorprone.disableAllWarnings = providers.provider { options.compilerArgs.contains("-Werror") }
+    options.errorprone {
+        excludedPaths = ".*/build/generated/.*"
+        check("NullAway", net.ltgt.gradle.errorprone.CheckSeverity.ERROR)
+        option("{{NULLAWAY_OPTION}}", "{{NULLAWAY_VALUE}}")
+        option("NullAway:JSpecifyMode", "true")
+    }
+}
+// Tests routinely dereference response bodies, so NullAway checks main code only. The plugin puts Error Prone on every
+// source set, such as one of generated API classes, where NullAway without the options above stops the compiler.
+tasks.withType(JavaCompile).configureEach {
+    if (name != "compileJava") {
+        options.errorprone.enabled = false
+    }
+}
+// nullaway:end
+
+// The Stop hook formats only the session's files: -PharnessFiles=a.java,b.java.
+def harnessFiles = providers.gradleProperty("harnessFiles").orNull
+// spotless:begin
+apply plugin: com.diffplug.gradle.spotless.SpotlessPlugin
+
+spotless {
+    java {
+        target(harnessFiles ? harnessFiles.split(",") as List : "src/*/java/**/*.java")
+        palantirJavaFormat("2.102.0")
+        removeUnusedImports()
+    }
+}
+// spotless:end
+// no-formatter:begin
+// The harness adds no formatter here: rerun it with --formatter for Spotless.
+// no-formatter:end
+// own-spotless:begin
+// The build's own Spotless formats; the harness narrows it to the session's files for the Stop hook only.
+if (harnessFiles) {
+    spotless {
+        java {
+            target(harnessFiles.split(",") as List)
+        }
+    }
+}
+// own-spotless:end
+
+// BuildSetupTests reads the dependencies this build declares from here, in Maven scope terms, since a Gradle build
+// file can't be read from Java.
+def declaredScopes = [api: "compile", implementation: "compile", compileOnly: "provided", runtimeOnly: "runtime",
+                      developmentOnly: "runtime", testImplementation: "test", testCompileOnly: "test",
+                      testRuntimeOnly: "test"]
+def declared = providers.provider {
+    declaredScopes.findAll { name, scope -> configurations.findByName(name) }.collectMany { name, scope ->
+        configurations.getByName(name).dependencies.withType(ExternalModuleDependency).collect { dependency ->
+            "${scope} ${dependency.group}:${dependency.name}".toString()
+        }
+    }.join("\n")
+}
+def declaredReport = layout.buildDirectory.file("harness/declared-dependencies.txt")
+def declaredDependencies = tasks.register("harnessDeclaredDependencies") {
+    inputs.property("declared", declared)
+    outputs.file(declaredReport)
+    doLast {
+        def report = declaredReport.get().asFile
+        report.parentFile.mkdirs()
+        report.text = declared.get() + "\n"
+    }
+}
+
+// Each Test task's JUnit parallel system properties, which BuildSetupTests checks: a key here wins over
+// junit-platform.properties.
+def testForks = providers.provider {
+    tasks.withType(Test).collect { task ->
+        def parallel = task.systemProperties.findAll { key, value -> key.startsWith("junit.jupiter.execution.parallel.") }
+                .collect { key, value -> " ${key}=${value}" }.join("")
+        "${task.name}${parallel}"
+    }.join("\n")
+}
+def testForksReport = layout.buildDirectory.file("harness/test-forks.txt")
+def testForksTask = tasks.register("harnessTestForks") {
+    inputs.property("forks", testForks)
+    outputs.file(testForksReport)
+    doLast {
+        def report = testForksReport.get().asFile
+        report.parentFile.mkdirs()
+        report.text = testForks.get() + "\n"
+    }
+}
+
+// The gates the Stop hook runs: the ones that need no Docker. A test class the project lacks is skipped.
+tasks.register("harnessCheck", Test) {
+    description = "Runs the harness's fast gates."
+    group = "verification"
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    filter {
+        failOnNoMatchingTests = false
+        ["CodeRulesTests", "DesignRulesTests", "ConfigurationKeysTests", "BuildSetupTests", "ModuleBoundariesTests", "ModularityTests",
+         "ArchUnitTests", "ArchitectureRulesTest"].each { includeTestsMatching("*.${it}") }
+        includeTestsMatching("*ArchRuleTests")
+    }
+    // It lives for seconds, too short for the slower, better compiler to pay off.
+    jvmArgs "-XX:TieredStopAtLevel=1"
+    // The Stop hook passes it while a session has changed only production code.
+    if (providers.gradleProperty("harness.productionOnly").map { it == "true" }.getOrElse(false)) {
+        systemProperty "harness.productionOnly", "true"
+    }
+}
+
+// Only the harness's scripts pass -Pharness.record: true records today's violations as accepted, false only checks.
+def harnessRun = providers.gradleProperty("harness.record").present
+def recordViolations = providers.gradleProperty("harness.record").map { it == "true" }.orElse(false)
+tasks.withType(Test).configureEach {
+    useJUnitPlatform()
+    dependsOn(declaredDependencies, testForksTask)
+    systemProperty "harness.buildFile", "{{BUILD_FILE}}"
+    // Relative to the project, where the tests run: an absolute path would keep another machine, such as CI, from reusing
+    // this one's cached results of every test task.
+    systemProperty "harness.declaredDependencies", relativePath(declaredReport)
+    systemProperty "harness.testForks", relativePath(testForksReport)
+    inputs.files(declaredReport, testForksReport).withPropertyName("harnessReports").withPathSensitivity(PathSensitivity.RELATIVE)
+    // What rules at warn found. Gradle hides the output of a passing test, so print the headings after the run. A folder
+    // per task, as a declared output: a run from the build cache then brings its own warnings.
+    def warnings = layout.buildDirectory.dir("harness-warnings/${name}")
+    outputs.dir(warnings)
+    systemProperty "harness.warnings", relativePath(warnings)
+    doLast {
+        def reports = warnings.get().asFile.listFiles().findAll { it.name.endsWith(".txt") && it.length() > 0 }
+        reports.sort().each { file ->
+            def lines = file.readLines("UTF-8")
+            logger.warn("[WARNING] harness: ${lines[0]}")
+            if (lines.size() > 1 && System.getenv("GITHUB_STEP_SUMMARY")) {
+                println "::warning title=Team harness::${lines[0]}"
+            }
+        }
+    }
+    if (harnessRun || name == "harnessCheck") {
+        // The scripts and the Stop hook need what every rule finds, also in a build that stops at the first failure.
+        doFirst { failFast = false }
+    }
+    if (recordViolations.get()) {
+        systemProperty "archunit.freeze.store.default.allowStoreCreation", "true"
+        systemProperty "modulith.store.record", "true"
+        systemProperty "harness.store.record", "true"
+        // One rule at a time, since the records share an index. In an argument provider and in doFirst, so that the
+        // report of the test forks above still shows the project's own settings: Gradle turns a -D in jvmArgs into a
+        // system property of the task.
+        doFirst { maxParallelForks = 1 }
+        jvmArgumentProviders.add({
+            ["-Djunit.jupiter.execution.parallel.mode.default=same_thread",
+             "-Djunit.jupiter.execution.parallel.mode.classes.default=same_thread"]
+        } as CommandLineArgumentProvider)
+    }
+    // The failure messages say how to fix each rule, so they must reach the console, also under -q.
+    testLogging {
+        events "failed"
+        exceptionFormat = "full"
+        quiet {
+            events "failed"
+            exceptionFormat = "full"
+        }
+    }
+}

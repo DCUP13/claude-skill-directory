@@ -1,0 +1,8 @@
+{
+  "id": "cross-vendor-worker",
+  "version": "0.2.1",
+  "tests": [
+    "bash ../../../tests/lint-skills.sh cross-vendor-worker"
+  ],
+  "trust_level": "workspace"
+}

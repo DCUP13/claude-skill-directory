@@ -1,0 +1,116 @@
+{
+  "currentStep": "立项",
+  "projectPhase": "立项",
+  "lastCompletedPhase": "",
+  "deliveryMode": "planning-only",
+  "projectFlags": {
+    "totalEpisodes": 0,
+    "isAdaptation": false,
+    "hasDualTimeline": false,
+    "hasMultipleMainPlots": false,
+    "hasStrongWorldBuilding": false,
+    "isAssetHeavy": false,
+    "isOverseasMarket": false,
+    "isHighConcept": false
+  },
+  "outlineProgress": {
+    "completedRanges": [],
+    "currentRange": "",
+    "nextRange": "",
+    "allOutlineGenerated": false,
+    "sliceReviews": [],
+    "interSliceReviewDone": false
+  },
+  "scriptProgress": {
+    "completedRanges": [],
+    "currentRange": "",
+    "nextRange": "",
+    "batchPlanReady": false,
+    "fullScriptReviewDone": false,
+    "fullScriptSliceReviews": [],
+    "fullScriptInterSliceReviewDone": false
+  },
+  "changeControl": {
+    "pendingRollback": false,
+    "sourceStep": "",
+    "sourceFiles": [],
+    "affectedGates": [],
+    "reason": "",
+    "triggeredAt": "",
+    "resolvedAt": "",
+    "minorRework": {
+      "triggered": false,
+      "affectedEpisodes": [],
+      "reworkType": "",
+      "syncTargets": [],
+      "syncDone": false,
+      "triggeredAt": "",
+      "resolvedAt": ""
+    }
+  },
+  "lastQcStep": "",
+  "lastIndependentReviewMode": "",
+  "lastStateUpdatedAt": "",
+  "deliveryRiskAcceptance": {
+    "skipEnhanced": false,
+    "reasonCategory": "",
+    "reasonDetail": "",
+    "acceptedAt": "",
+    "acceptedBy": ""
+  },
+  "qcStatus": {
+    "kickoff": "未检查",
+    "planningFoundation": "未检查",
+    "planningFoundationSubA": "未检查",
+    "planningFoundationSubB": "未检查",
+    "planningStructure": "未检查",
+    "outline": "未检查",
+    "scriptBatches": [],
+    "delivery": "未检查"
+  },
+  "qcEvidence": {
+    "kickoff": {
+      "evidenceTimestamp": "",
+      "reviewRunner": "",
+      "contextIsolation": "",
+      "evidenceFiles": [],
+      "evidenceInstruction": ""
+    },
+    "planningFoundationSubA": {
+      "evidenceTimestamp": "",
+      "reviewRunner": "",
+      "contextIsolation": "",
+      "evidenceFiles": [],
+      "evidenceInstruction": ""
+    },
+    "planningFoundationSubB": {
+      "evidenceTimestamp": "",
+      "reviewRunner": "",
+      "contextIsolation": "",
+      "evidenceFiles": [],
+      "evidenceInstruction": ""
+    },
+    "planningStructure": {
+      "evidenceTimestamp": "",
+      "reviewRunner": "",
+      "contextIsolation": "",
+      "evidenceFiles": [],
+      "evidenceInstruction": ""
+    },
+    "outline": {
+      "evidenceTimestamp": "",
+      "reviewRunner": "",
+      "contextIsolation": "",
+      "evidenceFiles": [],
+      "evidenceInstruction": ""
+    },
+    "scriptBatches": [],
+    "delivery": {
+      "evidenceTimestamp": "",
+      "reviewRunner": "",
+      "contextIsolation": "",
+      "evidenceFiles": [],
+      "evidenceInstruction": ""
+    }
+  }
+}

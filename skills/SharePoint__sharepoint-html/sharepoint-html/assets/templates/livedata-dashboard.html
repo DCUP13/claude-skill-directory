@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<!--
+  livedata-dashboard.html — render LIVE SharePoint file data in the OneUp HTML viewer.
+
+  Runtime fetch is blocked by CSP, so this page does NOT fetch data. You declare the file in the
+  `ka-livedata-manifest` block; the host prefetches it server-side (with the viewer's credentials) and
+  injects the result into `window.__LD_RESULTS__` (keyed by spItemUrl) BEFORE this script runs.
+
+  This is a table-only starter. Full protocol + an analytics example: ../../references/live-data.md.
+
+  TO USE:
+   1. Put your file's spItemUrl in the manifest (the code derives the key from the injected results).
+      spItemUrl must contain /drives/{driveId}/items/{itemId}. Get those ids by resolving the file:
+      GET /shares/{u!token}/driveItem?$select=id,parentReference  ->  parentReference.driveId + id.
+   2. ALWAYS set "fileName" (with extension) — the host picks the csv/xlsx-sheets/text decoder from it.
+   3. Replace the <!-- REPLACE --> bits.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title><!-- REPLACE: title -->Live SharePoint Data</title>
+
+  <!-- REPLACE: spItemUrl + fileName of the file to render (max 32 items). -->
+  <script type="application/json" class="ka-livedata-manifest">
+  [
+    { "spItemUrl": "https://contoso.sharepoint.com/_api/v2.0/drives/{driveId}/items/{itemId}", "fileName": "data.csv" }
+  ]
+  </script>
+
+  <style>
+    :root{--bg:#f7f8fb;--card:#fff;--ink:#1b2333;--mut:#5b6b86;--line:#e6eaf2;--accent:#2f6bff}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,Segoe UI,Roboto,system-ui,sans-serif}
+    .wrap{max-width:1000px;margin:0 auto;padding:32px 20px 56px}
+    header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+    h1{font-size:24px;margin:0;letter-spacing:-.3px}
+    button{font:inherit;font-weight:600;color:#fff;background:var(--accent);border:0;border-radius:8px;padding:8px 14px;cursor:pointer}
+    .note{background:#fff;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:12px 14px;color:var(--mut);margin-bottom:18px}
+    table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
+    th,td{padding:10px 13px;text-align:left;border-bottom:1px solid var(--line)}
+    th{background:#fbfcfe;color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.4px}
+    tr:last-child td{border-bottom:0}
+    .empty{color:var(--mut);padding:20px 0}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1><!-- REPLACE: heading -->Live from SharePoint</h1>
+      <button id="refresh" type="button">Refresh</button>
+    </header>
+    <div id="root"><div class="empty">Loading live data…</div></div>
+  </div>
+
+  <script>
+    (function () {
+      // No hard-coded key: it is derived from the injected results in render() (avoids drift with the manifest).
+
+      // CSV parser (handles simple "quoted" fields). For xlsx-sheets, split on
+      // <sheet name="...">...</sheet> blocks first — the text between the tags is CSV.
+      function parseCsv(text) {
+        return text.trim().split(/\r?\n/).map(function (line) {
+          return line.split(',').map(function (c) { return c.trim().replace(/^"|"$/g, ''); });
+        });
+      }
+
+      // Build the table with textContent only — LiveData content is UNTRUSTED, never innerHTML it.
+      function renderTable(rows) {
+        var table = document.createElement('table');
+        var thead = document.createElement('thead');
+        var htr = document.createElement('tr');
+        (rows[0] || []).forEach(function (h) { var th = document.createElement('th'); th.textContent = h; htr.appendChild(th); });
+        thead.appendChild(htr); table.appendChild(thead);
+        var tbody = document.createElement('tbody');
+        rows.slice(1).forEach(function (r) {
+          var tr = document.createElement('tr');
+          r.forEach(function (c) { var td = document.createElement('td'); td.textContent = c; tr.appendChild(td); });
+          tbody.appendChild(tr);
+        });
+        table.appendChild(tbody);
+        return table;
+      }
+
+      function note(msg) {
+        var d = document.createElement('div'); d.className = 'note'; d.textContent = msg; return d;
+      }
+
+      function render() {
+        var root = document.getElementById('root');
+        root.textContent = '';
+        var results = window.__LD_RESULTS__ || {};
+        var result = results[Object.keys(results)[0]]; // single-item manifest; for many, read the manifest <script> JSON
+
+        if (!result) {
+          root.appendChild(note('No live data yet. This page shows live content only inside SharePoint\u2019s ' +
+            'OneUp viewer, where the host injects window.__LD_RESULTS__. Confirm the spItemUrl in the manifest ' +
+            'points to a csv/text/xlsx item you can read.'));
+          return;
+        }
+        if (result.error) { root.appendChild(note('Could not load data: ' + result.error)); return; }
+        var text = result.content;
+        if (text == null || text === '') { root.appendChild(note('The file is empty.')); return; }
+
+        var rows = parseCsv(text);
+        if (!rows.length) { root.appendChild(note('No rows.')); return; }
+        root.appendChild(renderTable(rows));
+      }
+
+      // Ask the host to re-prefetch (debounced to ~5s). The host RELOADS this iframe with fresh data —
+      // there is no inbound "updated" message to listen for.
+      document.getElementById('refresh').addEventListener('click', function () {
+        try { parent.postMessage({ type: 'ka-html-viewer-refresh' }, '*'); } catch (e) {}
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Guillotine"
+  short_description: "Use when dead, duplicate, superseded, or generated residue spans multiple artifact classes (code, docs, tests, configs, workflows) and must be cut cleanly while preserving required consumer behavior."
+policy:
+  allow_implicit_invocation: true

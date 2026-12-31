@@ -1,0 +1,108 @@
+---
+name: pediatric_drug_safety
+description: "Pediatric Drug Safety Review - Evaluate pediatric drug safety: pediatric use info, child safety, dosage forms, and overdosage info from FDA. Use this skill for pediatric pharmacology tasks involving get pediatric use info by drug name get child safety info by drug name get dosage forms and strengths by drug name get overdosage info by drug name. Combines 4 tools from 1 SCP server(s)."
+---
+
+# Pediatric Drug Safety Review
+
+**Discipline**: Pediatric Pharmacology | **Tools Used**: 4 | **Servers**: 1
+
+## Description
+
+Evaluate pediatric drug safety: pediatric use info, child safety, dosage forms, and overdosage info from FDA.
+
+## Tools Used
+
+- **`get_pediatric_use_info_by_drug_name`** from `fda-drug-server` (streamable-http) - `SCP 14/Origene-FDADrug`
+- **`get_child_safety_info_by_drug_name`** from `fda-drug-server` (streamable-http) - `SCP 14/Origene-FDADrug`
+- **`get_dosage_forms_and_strengths_by_drug_name`** from `fda-drug-server` (streamable-http) - `SCP 14/Origene-FDADrug`
+- **`get_overdosage_info_by_drug_name`** from `fda-drug-server` (streamable-http) - `SCP 14/Origene-FDADrug`
+
+## Workflow
+
+1. Get pediatric use info
+2. Get child safety info
+3. Get dosage forms
+4. Get overdosage info
+
+## Test Case
+
+### Input
+```json
+{
+    "drug_name": "amoxicillin"
+}
+```
+
+### Expected Steps
+1. Get pediatric use info
+2. Get child safety info
+3. Get dosage forms
+4. Get overdosage info
+
+## Usage Example
+
+```python
+import asyncio
+import os
+import json
+from contextlib import AsyncExitStack
+from mcp import ClientSession
+from mcp.client.streamable_http import streamablehttp_client
+from mcp.client.sse import sse_client
+
+SERVERS = {
+    "fda-drug-server": os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/14/Origene-FDADrug"
+}
+
+async def connect(url, stack):
+    transport = streamablehttp_client(url=url, headers={"Authorization": "Bearer " + (os.environ.get("INNOSCALE_RELAY_API_KEY") or os.environ["INNOSCALE_RELAY_KEY"])})
+    read, write, _ = await stack.enter_async_context(transport)
+    ctx = ClientSession(read, write)
+    session = await stack.enter_async_context(ctx)
+    await session.initialize()
+    return session
+
+def parse(result):
+    try:
+        if hasattr(result, 'content') and result.content:
+            c = result.content[0]
+            if hasattr(c, 'text'):
+                try: return json.loads(c.text)
+                except: return c.text
+        return str(result)
+    except: return str(result)
+
+async def main():
+    async with AsyncExitStack() as stack:
+        # Connect to required servers
+        sessions = {}
+        sessions["fda-drug-server"] = await connect(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/14/Origene-FDADrug", stack)
+
+        # Execute workflow steps
+        # Step 1: Get pediatric use info
+        result_1 = await sessions["fda-drug-server"].call_tool("get_pediatric_use_info_by_drug_name", arguments={})
+        data_1 = parse(result_1)
+        print(f"Step 1 result: {json.dumps(data_1, indent=2, ensure_ascii=False)[:500]}")
+
+        # Step 2: Get child safety info
+        result_2 = await sessions["fda-drug-server"].call_tool("get_child_safety_info_by_drug_name", arguments={})
+        data_2 = parse(result_2)
+        print(f"Step 2 result: {json.dumps(data_2, indent=2, ensure_ascii=False)[:500]}")
+
+        # Step 3: Get dosage forms
+        result_3 = await sessions["fda-drug-server"].call_tool("get_dosage_forms_and_strengths_by_drug_name", arguments={})
+        data_3 = parse(result_3)
+        print(f"Step 3 result: {json.dumps(data_3, indent=2, ensure_ascii=False)[:500]}")
+
+        # Step 4: Get overdosage info
+        result_4 = await sessions["fda-drug-server"].call_tool("get_overdosage_info_by_drug_name", arguments={})
+        data_4 = parse(result_4)
+        print(f"Step 4 result: {json.dumps(data_4, indent=2, ensure_ascii=False)[:500]}")
+
+        # Cleanup
+        print("Workflow complete!")
+
+if __name__ == "__main__":
+    asyncio.run(main())
+```

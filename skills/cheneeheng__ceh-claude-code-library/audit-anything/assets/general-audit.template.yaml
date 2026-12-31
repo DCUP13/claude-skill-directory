@@ -1,0 +1,16 @@
+schema: general-audit/v1
+date: YYYY-MM-DD
+target: <target>
+commit: "<short hash>"
+subject:
+  - <path>
+criteria:
+  - <criterion>
+summary: |
+  <summary>
+findings:
+  - severity: <HIGH | MEDIUM | LOW>
+    location: <path[:line]>
+    finding: <finding>
+not_covered:
+  - <what was not judged, and why>

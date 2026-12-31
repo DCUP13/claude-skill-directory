@@ -1,0 +1,5 @@
+interface:
+  display_name: "Architect"
+  short_description: "Use when non-trivial code needs upfront data-and-interface design, codebase architecture needs shallow-module survey and deepening, or one module needs interface narrowing and honest seams."
+policy:
+  allow_implicit_invocation: true

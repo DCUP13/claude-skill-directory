@@ -1,0 +1,63 @@
+{
+  "slug": "albro-founder-brand",
+  "sources": [
+    {
+      "url": "https://cdn.prod.website-files.com/692f28f1d17b8ec4f8005e36/6978d0f4c88f7791537bf7cf_Founder-brand-template.docx"
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/692f28f1d17b8ec4f8005e36/6978d0f98d707fed606fb31a_Founder-brand-workshop.pdf"
+    },
+    {
+      "url": "https://www.scalevp.com/resources/founder-brand-template"
+    },
+    {
+      "url": "https://www.scalevp.com/resources/founder-brand-workshop"
+    },
+    {
+      "url": "https://www.scalevp.com/resources/how-to-build-your-founder-brand"
+    },
+    {
+      "url": "https://www.scalevp.com/resources/the-5-rules-of-founder-led-gtm-b5aa0"
+    }
+  ],
+  "method": "Original text written for Edge from Scott Albro's public material (posts, essays, talks, interviews), paraphrased with every rule cited to a public source. Not affiliated with or endorsed by Scott Albro. No paywalled or book text copied.",
+  "license": "Apache-2.0 applies to the new text only. Ideas and methods remain credited to Scott Albro; no license is asserted over their original works.",
+  "copy_files": [
+    {
+      "path": "LICENSE",
+      "sha256": "d0d0b1377c7be4c0094f0a1e0a84c4bb2c4d3c2a4d1c0355eb7cfe118d3bf1f1",
+      "size_bytes": 10756
+    },
+    {
+      "path": "SKILL.md",
+      "sha256": "0e8c0683ac8d05d880106a3ed29f347a5f7287a519beaafc97f5717596c5bde3",
+      "size_bytes": 6342
+    },
+    {
+      "path": "checklists/review-checklist.md",
+      "sha256": "7c4ee4643e3e29b341471b6ab066ceb1666d4a33c00acbfa047491df99fb6ade",
+      "size_bytes": 5506
+    },
+    {
+      "path": "examples/worked-examples.md",
+      "sha256": "dcd70807b1d65120c8c18dc1dbf8302fa0c51d9e4340fc9b66dfc8e670ad3fbe",
+      "size_bytes": 8719
+    },
+    {
+      "path": "references/method.md",
+      "sha256": "cf58c4333e5444c435ac4e10c327c285c80253bf87e41905bd5a69ca595f9bec",
+      "size_bytes": 12930
+    },
+    {
+      "path": "references/sources.md",
+      "sha256": "944c57b21a5d2409f70fc90ff1e95748d2fae6097531fd8d3ec2ae660de56550",
+      "size_bytes": 2752
+    },
+    {
+      "path": "templates/output-template.md",
+      "sha256": "ad471179c0cad50ab629784d02024d4f7daec9828e2b8eaad099dcaa93497b1d",
+      "size_bytes": 6160
+    }
+  ],
+  "copy_files_sha256": "1e509263f62550c2c654d7cf46c4e6d2905b45bda0553249e966d12e04af6747"
+}

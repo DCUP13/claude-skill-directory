@@ -1,0 +1,15 @@
+<!-- BEGIN GENERATED related (scripts/relate_skills.py) -->
+
+## Related
+
+Skills related to this one, with the nature of each relation (direction from prose citations; cluster domains characterized from exa and our own use). Symmetric — each related skill lists this one too. Do not edit inside the markers; regenerate with `python3 scripts/relate_skills.py`.
+
+- `bigquery-asi-interleave` — invoked by — Interleave layer bridging the BigQuery cluster to plurigrid asi.
+- `geodesic-manifold` — builds on — Geodesic Manifold Skill
+- `geohash-coloring` — mutually referenced — Geohash Coloring Skill
+- `map-projection` — mutually referenced — Map Projection Skill
+- `ontology-asi-interleave` — invoked by — > Bridge connecting plurigrid ontology to ASI skill graph.
+- `osm-topology` — mutually referenced — OSM Topology Skill
+- `zig-syrup-propagator-interleave` — invoked by — > Bridge connecting zig syrup advanced computational modules (propagator networks, homoto…
+
+<!-- END GENERATED related -->

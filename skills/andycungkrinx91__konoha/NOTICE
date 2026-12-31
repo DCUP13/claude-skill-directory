@@ -1,0 +1,30 @@
+Konoha
+Copyright 2026 Andy Setiyawan
+This product includes software developed by Andy Setiyawan (https://github.com/andycungkrinx91/konoha).
+
+Konoha is licensed under the MIT License. The full license text is in the LICENSE file.
+
+--------------------------------------------------------------------------
+Bundled third-party components
+--------------------------------------------------------------------------
+
+Konoha declares no `bundleDependencies` in `package.json` and bundles no
+third-party packages inside its published npm tarball.
+
+Token counting uses `js-tiktoken` (`1.0.21`, MIT License,
+https://github.com/dqbd/tiktoken) installed as a standard runtime dependency
+from npm rather than a bundled package, replacing the previously bundled
+`gpt-tokenizer` package.
+
+Since v2.2.27 the document engines write OOXML natively (`node:zlib` + XML), so
+`pptxgenjs`, `xlsx-populate`, `jszip`, and their previously bundled Apache-2.0
+closure (`adler-32`, `cfb`, `crc-32`) no longer ship inside the tarball.
+
+--------------------------------------------------------------------------
+Runtime dependencies
+--------------------------------------------------------------------------
+
+All dependencies are installed by the package manager from their own published
+tarballs and are not redistributed here. Their license terms, and their own
+notices, apply as published. Install-graph license documentation for
+dependencies lives in `docs/SECURITY.md` in the source repository.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "CyberArk Splunk Add-on Setup"
+  short_description: "Render CyberArk API and parser onboarding plans"
+  default_prompt: "Use $splunk-cyberark-ta-setup to render CyberArk EPM API collection and archived EPV/PTA parser handoffs."

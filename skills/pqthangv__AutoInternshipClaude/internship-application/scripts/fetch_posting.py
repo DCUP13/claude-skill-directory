@@ -1,0 +1,2790 @@
+#!/usr/bin/env python3
+"""Fetch internship postings from the application sites' public job data, without opening a browser.
+
+Usage:
+  python fetch_posting.py URL [URL ...] --out-dir DIR [--tracker tracker.xlsx] [--profile profile.json]
+  python fetch_posting.py --jobs jobs.txt --out-dir DIR [--limit N] [--tracker tracker.xlsx] [--profile profile.json [--move-skips]]
+  python fetch_posting.py --jobs jobs.txt --pick N --out-dir DIR --profile profile.json [--tracker tracker.xlsx] [--refill]
+
+--pick goes down the queue until N postings are ready for one batch: it passes over lines the user held or whose
+company is in profile.json's skipCompanies, whose site is in its skipSites, or that repeat a role picked today under another link, moves screen
+skips, titles of other kinds of role (roleTypes) or another term, and other links to a role already in the tracker
+below "# done", and holds a third posting from one company, a second from one iCIMS site, a third on the sites that
+need a new sign-in for each company (NEW_SIGN_IN), and one past an application limit its company states. The same call again with --refill refills a batch whose postings
+dropped out later: it passes over what the earlier calls picked and counts them toward the limits. Without --refill,
+a folder that already holds an earlier batch's postings is refused. See pick_batch().
+
+Supported: Greenhouse (job boards, embedded forms, and company career pages with ?gh_jid=), Ashby, Lever,
+Workday (myworkdayjobs.com and myworkdaysite.com), SmartRecruiters, Rippling and Oracle (oraclecloud.com). On
+2026-10-30 the first six hosted 68% of the open SimplifyJobs internship listings; Oracle had 5.8% on 2026-11-07.
+Added 2026-11-08, when a third of the queue was on other sites: iCIMS, Atlassian's own job list (its iCIMS links
+often answer 410), Amazon, TikTok and ByteDance pages, and any page with a schema.org JobPosting (Meta, Jibe,
+Eightfold). Added 2026-11-24, when a third of batch picks were unread and several of those turned out to start too
+early: Workable, Paylocity and SuccessFactors career sites (jobs.<company>.com/job/...). Eightfold got its own
+reader on 2026-12-17 (see eightfold()), UKG (UltiPro) on 2026-12-22 (see ukg()), ADP on 2026-12-26 (see adp()). Anything else, or a lookup that fails, is reported so that posting can be
+opened in the browser as before. LinkedIn is never read.
+
+A posting page can still list a job the site that holds its form has closed, or point to another site for the form
+altogether. When the script finds where the form is, it says so as "apply_url" (the file's "Apply at:" line), and it
+checks that site too where it can: icims_behind(), oracle_behind() and eightfold().
+
+--profile screens each posting against the user's status, degree and availability before anyone tailors for it:
+"skip" when it plainly rules the user out (excludes F-1 students or temporary visas, no CPT or OPT, permanent work
+authorization, citizenship, U.S. person status or a clearance the user can't have, a graduate-only role for an
+undergraduate, a set start date or work dates before availableFrom, in the text, a form question or as work
+months in the title, a posting the site says no longer exists), "check" for wording a person should judge (a
+minimum length longer than availableFrom to availableUntil, or work in the school year for a user free only in the
+summer, among them), else "ok", with the sentences behind it. With the profile's applyDespiteDates, dates that don't
+fit are only noted ("dates_dont_match"), unless the job starts in the school year; --pick takes those jobs last. Sponsorship alone never skips: below
+senior year it doesn't stop an application (SKILL.md step 2). --move-skips (with --jobs) moves skipped lines
+below "# done" with the reason, so no batch picks them again. Batch 2026-11-08 spent $2.41 of $17.76 on four
+tailoring agents for postings that were then skipped.
+
+For each posting it writes "DIR/NN Company - Role.md" in the job-posting.md format: URL, deadline, location,
+pay and posted date, then the description. Where the site publishes its form (Greenhouse, Ashby) it adds the
+application questions, leaving out the contact and resume fields the AutoInternship extension fills. Knowing
+the questions early means written answers can be drafted, and shown at the checkpoint, before the form opens.
+
+Each posting also gets a "Cover letter:" line and a "cover_letter" value, so the tailoring agent knows whether
+to write one before the form is open: required or optional (a form field), asked (the description asks for
+one), not wanted (the description says not to send one), none (the published form has no field for one; also
+Workday, whose forms usually have none) or unknown (the site doesn't publish its form). The user wants a letter
+wherever there's a place for one, optional fields included. Until 2026-11-10 the cover-letter field was dropped
+here as a standard field, so no agent knew a form had one, and almost no letters were written.
+
+--tracker adds the tracker rows for the same company (and flags the same posting link), so the duplicate check
+needs no separate call. --jobs reads the links above the "# done" line, ignoring the notes after "#".
+
+Why: opening a posting in the browser and reading the page costs several tool calls and a page of menus and
+scripts each time. This is one call for the whole queue, and the result is plain text.
+
+Prints one JSON object with a short summary per posting. A closed posting has "closed": true and isn't counted
+in need_browser. Exit codes: 0 all fetched (or closed), 2 some need the browser (see each one's "error"), 1 bad input.
+"""
+import argparse
+import collections
+import datetime as dt
+import html
+import http.client
+import json
+import os
+import re
+import subprocess
+import sys
+import threading
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import find_internships as fi  # noqa: E402  (the queue search: one reading of roles, companies and places for both)
+
+
+class Failed(Exception):
+    """A posting this script can't fetch; the message says why and what to do instead. apply_url: where its form is,
+    when the script found that much (the browser check should start there)."""
+
+    def __init__(self, message, apply_url=None):
+        super().__init__(message)
+        self.apply_url = apply_url
+
+
+class Blocked(Failed):
+    """This computer's network refused the site. Cowork's sandbox reaches only the sites it's allowed, and its
+    proxy answers the rest with "Tunnel connection failed: 403 Forbidden"; until 2026-11-04 that read as a plain
+    connection error, so every posting silently went through the browser instead."""
+
+    def __init__(self, host):
+        self.host = host
+        super().__init__(f"this computer's network doesn't allow {host}. Open it in the browser.")
+
+
+class Closed(Failed):
+    """The site says this posting no longer exists. With --profile it counts as a screen skip, so --move-skips
+    moves it below "# done" and no batch starts a tailoring agent for it: in the 2026-11-13 to 11-16 batches, ten
+    agents opened postings that had closed, one of them (ICF) after this script had already said "not found"."""
+
+
+# What to allow so every supported site works (see the "hint" in the output). Workday adds one host per company.
+ALLOW = ['boards.greenhouse.io', 'job-boards.greenhouse.io', 'boards-api.greenhouse.io', 'jobs.ashbyhq.com', 'api.ashbyhq.com',
+         'api.lever.co', 'api.smartrecruiters.com', 'ats.rippling.com', '*.myworkdayjobs.com', '*.myworkdaysite.com', '*.oraclecloud.com',
+         '*.icims.com', 'www.atlassian.com', 'www.amazon.jobs', 'lifeattiktok.com', 'jobs.bytedance.com', 'www.metacareers.com',
+         'apply.workable.com', 'recruiting.paylocity.com', '*.applytojob.com', '*.taleo.net', 'jobs.dover.com',
+         'paycomonline.net', 'www.paycomonline.net', '*.eightfold.ai', 'apply.careers.microsoft.com', 'recruiting.ultipro.com', 'recruiting2.ultipro.com',
+         '*.rec.pro.ukg.net', 'workforcenow.adp.com', 'myjobs.adp.com', 'recruitingbypaycor.com']
+
+
+# Being a polite client is what keeps these lookups from being blocked: say what we are, never send more than
+# one request a second to a site, and when a site says "too many requests", wait once and then give up (the
+# posting falls back to the browser) instead of retrying in a loop.
+USER_AGENT = 'Mozilla/5.0 (compatible; AutoInternship job-search script; reads public job postings)'
+GAP_SECONDS = 1.0
+# Workday counts all its companies' sites together: with 14 of them read side by side on 2026-12-27, 21 of about 60 postings got
+# "too many requests", and half of those answered at a slower pace. So its sites also share one pace, and one refusal slows all.
+WORKDAY = ('.myworkdayjobs.com', '.myworkdaysite.com')
+WORKDAY_GAP = 0.6
+_last_request = {}  # site -> when we last asked it (or will: a thread takes its turn before it waits)
+_turn = threading.Lock()  # find_internships.py reads several sites side by side
+
+
+def get(url, data=None, headers=None, raw=False, gone=False):
+    """gone: this URL is the posting itself, so "not found" means it has closed. Not for lookups on the way to it:
+    Greenhouse's embed page answers 404 for some open postings (Jane Street's gh_jid links). It can also be a test
+    of the "not found" answer's text, for a lookup that answers 404 to a bad address as well as to a closed posting."""
+    host = urllib.parse.urlparse(url).netloc
+    req = urllib.request.Request(url, data=data, headers={'User-Agent': USER_AGENT, 'Accept': 'application/json',
+                                                          **(headers or {})})
+    for attempt in (1, 2):
+        with _turn:
+            now = time.monotonic()
+            at = max(now, _last_request.get(host, -GAP_SECONDS) + GAP_SECONDS)
+            if host.endswith(WORKDAY):
+                at = max(at, _last_request.get(WORKDAY, -WORKDAY_GAP) + WORKDAY_GAP)
+                _last_request[WORKDAY] = at
+            _last_request[host] = at
+            wait = at - now
+        time.sleep(wait)
+        try:
+            with urllib.request.urlopen(req, timeout=20) as r:
+                try:
+                    data = r.read()
+                except http.client.IncompleteRead as e:  # lifeattiktok.com sometimes closes after sending the whole page
+                    data = e.partial
+                body = data.decode('utf-8', 'replace')
+                return (r.geturl(), body) if raw else json.loads(body)
+        except http.client.HTTPException as e:
+            raise Failed(f"the site's answer broke off ({type(e).__name__}). Open it in the browser.")
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 503) and attempt == 1:
+                after = e.headers.get('Retry-After', '')
+                pause = min(int(after) if after.isdigit() else 5, 10)
+                if host.endswith(WORKDAY):
+                    _last_request[WORKDAY] = time.monotonic() + pause
+                time.sleep(pause)
+                continue
+            if e.code in (404, 410):
+                if gone is True or (callable(gone) and gone(e.read().decode('utf-8', 'replace'))):
+                    raise Closed('closed: the site says this posting no longer exists.')
+                raise Failed('not found: the posting may have closed. Open it in the browser to check.')
+            if e.code in (429, 503):
+                raise Failed('the site is limiting requests right now. Open it in the browser, or try again later.')
+            # Workday answers a removed posting with 403 and its own error code S22 ("permission denied"), not 404.
+            # Checked 2026-11-17: the five postings agents had found closed in the browser all gave S22; open ones
+            # gave 200 (or Cloudflare's 429 page, which says nothing about the posting).
+            if e.code == 403 and gone is True and '"S22"' in e.read().decode('utf-8', 'replace').replace(' ', ''):
+                raise Closed('closed: the site says this posting no longer exists.')
+            if e.code in (401, 403):
+                raise Failed('the site refused the lookup (some sites block scripts). Open it in the browser.')
+            raise Failed(f'the site answered {e.code}. Open it in the browser.')
+        except (urllib.error.URLError, TimeoutError, OSError) as e:
+            reason = getattr(e, 'reason', e)
+            if 'tunnel connection failed' in str(reason).lower():
+                raise Blocked(host)
+            raise Failed(f"couldn't connect ({reason}). Open it in the browser.")
+        except json.JSONDecodeError:
+            raise Failed("the site's job data wasn't readable. Open it in the browser.")
+
+
+def md(fragment):
+    """Job-description HTML as plain markdown: headings, bullets and paragraphs, nothing else."""
+    if not fragment:
+        return ''
+    s = fragment
+    if '&lt;' in s and '<' not in s:  # Greenhouse sends its HTML escaped
+        s = html.unescape(s)
+    s = re.sub(r'(?is)<(script|style)\b.*?</\1>', '', s)
+    s = re.sub(r'(?i)</?(span|font|u|em|i|a)\b[^>]*>', '', s)
+    s = re.sub(r'(?is)(<li[^>]*>)\s*<p[^>]*>(.*?)</p>', r'\1\2', s)
+    s = re.sub(r'(?is)<h[1-6][^>]*>(.*?)</h[1-6]>', lambda m: '\n### ' + m.group(1) + '\n', s)
+    # In most postings a paragraph that is only bold text is a section heading.
+    s = re.sub(r'(?is)<(p|div)[^>]*>\s*<(strong|b)\b[^>]*>([^<]*)</\2>\s*(?:<br\s*/?>)?\s*</\1>',
+               lambda m: '\n### ' + m.group(3) + '\n', s)
+    s = re.sub(r'(?i)<li[^>]*>', '\n- ', s)
+    s = re.sub(r'(?i)<br\s*/?>|</?(p|div|ul|ol|li|tr|table|section|body|blockquote|h[1-6])\b[^>]*>', '\n', s)
+    s = html.unescape(re.sub(r'<[^>]+>', '', s)).replace('\xa0', ' ')
+    out = []
+    for line in s.split('\n'):
+        line = re.sub(r'[ \t]+', ' ', line).strip()
+        if re.fullmatch(r'#+:?|###\s*', line):
+            continue
+        if out and out[-1] == '-' and line:  # "- " followed by the bullet's text on the next line
+            out[-1] = '- ' + line
+            continue
+        if line.startswith('- ') and len(out) >= 2 and out[-1] == '' and out[-2].startswith('- '):
+            out.pop()  # no blank line between bullets of the same list
+        if line or (out and out[-1]):
+            out.append(line)
+    return '\n'.join(out).strip()
+
+
+def norm(s):
+    return re.sub(r'[^a-z0-9]+', ' ', str(s or '').lower()).strip()
+
+
+def day(value):
+    """A date as YYYY-MM-DD from an ISO string or epoch milliseconds."""
+    if value in (None, ''):
+        return ''
+    if isinstance(value, (int, float)):
+        return dt.datetime.fromtimestamp(value / 1000, dt.timezone.utc).strftime('%Y-%m-%d')
+    return str(value)[:10]
+
+
+def money(n, currency='USD'):
+    n = round(float(n), 2)
+    text = f'{n:,.0f}' if n == int(n) else f'{n:,.2f}'
+    return f'${text}' if currency == 'USD' else f'{text} {currency}'
+
+
+# Fields every application has. The extension fills these, so listing them would only add reading. The cover
+# letter isn't one of them: the extension never attaches it, and Claude writes one for it (cover_letter() below).
+STANDARD = re.compile(r'^((preferred |legal |full )?(first |last )?name|e ?mail( address)?|phone( number)?|mobile( phone)?|'
+                      r'resume|cv|resume cv|(resume|cv) upload|(linkedin|github|portfolio|personal website|website|websites|'
+                      r'other website)( profile)?( url| link)?|(other |additional )?links?|location( city)?|city|current location)$')
+
+
+def question(label, required, kind, options=None):
+    if not label or STANDARD.match(norm(label)):
+        return None
+    return {'label': ' '.join(str(label).split()), 'required': bool(required), 'kind': kind, 'options': options or []}
+
+
+# ---- one function per site, each returning the same dict ----
+
+def greenhouse(p):
+    board = p['board']
+    from_link = bool(board)  # a board found through the embed page may be the wrong one, so its 404 proves nothing
+    if not board:
+        # Embedded and company-site links carry only the job's id. Greenhouse's own embed page redirects to a
+        # link that names the board ("...?for=coinbase&token=...").
+        try:
+            final, page = get(f"https://boards.greenhouse.io/embed/job_app?token={p['id']}", raw=True, headers={'Accept': 'text/html'})
+        except Blocked:
+            raise
+        except Failed:
+            raise Failed("this company's Greenhouse board isn't public, so the posting can't be looked up from this link. "
+                         'Open it in the browser.')
+        board = (urllib.parse.parse_qs(urllib.parse.urlparse(final).query).get('for') or [None])[0]
+        if not board:
+            m = re.search(r'urlToken":"([^"]+)"', page)
+            board = m and m.group(1)
+        if not board:
+            raise Failed("couldn't tell which company's Greenhouse board this is. Open it in the browser.")
+    d = get(f"https://boards-api.greenhouse.io/v1/boards/{board}/jobs/{p['id']}?questions=true&pay_transparency=true", gone=from_link)
+    pay, blurbs = [], []
+    for r in d.get('pay_input_ranges') or []:
+        lo, hi = r.get('min_cents'), r.get('max_cents')
+        if lo is not None:
+            amount = money(lo / 100, r.get('currency_type', 'USD')) + ('' if hi in (None, lo) else ' to ' + money(hi / 100, r.get('currency_type', 'USD')))
+            title = (r.get('title') or '').strip().rstrip(':')
+            pay.append(amount + (f' ({title})' if title and len(title) <= 30 else ''))  # some titles are whole sentences
+        if r.get('blurb'):
+            blurbs.append(md(r['blurb']))
+    questions = []
+    for q in (d.get('questions') or []) + (d.get('location_questions') or []):
+        fields = q.get('fields') or []
+        types = [f.get('type') for f in fields]
+        if not types or all(t == 'input_hidden' for t in types):
+            continue
+        options = [v.get('label') for f in fields for v in f.get('values') or []]
+        kind = ('choose any' if 'multi_value_multi_select' in types else 'choice' if 'multi_value_single_select' in types
+                else 'file' if 'input_file' in types else 'text box' if 'textarea' in types else 'text')
+        questions.append(question(q.get('label'), q.get('required'), kind, options))
+    self_id = [q.get('label') for c in d.get('compliance') or [] for q in c.get('questions') or []]
+    demo = d.get('demographic_questions') or {}
+    self_id += [q.get('label') for q in (demo.get('questions') if isinstance(demo, dict) else demo) or [] if isinstance(q, dict)]
+    consent = [c.get('type', '').upper() for c in d.get('data_compliance') or []
+               if c.get('requires_consent') or c.get('requires_processing_consent')]
+    description = md(d.get('content')) + ''.join('\n\n### Pay\n' + b for b in blurbs[:1])
+    return {'company': d.get('company_name') or board, 'role': d.get('title'), 'location': (d.get('location') or {}).get('name'),
+            'deadline': day(d.get('application_deadline')), 'pay': '; '.join(pay), 'posted': day(d.get('first_published') or d.get('updated_at')),
+            'description': description, 'questions': [q for q in questions if q], 'self_id': [s for s in self_id if s],
+            'consent': consent, 'form_note': '', 'form_read': True}
+
+
+_ashby_boards = {}  # one board download per company per run, however many of its postings are queued
+
+# Ashby allows one top-level field per request, so the name and the form are two requests.
+ASHBY_NAME = '''query Q($org: String!) {
+  organization: organizationFromHostedJobsPageName(organizationHostedJobsPageName: $org) { name } }'''
+ASHBY_FORM = '''query Q($org: String!, $id: String!) {
+  jobPosting(organizationHostedJobsPageName: $org, jobPostingId: $id) {
+    applicationForm { sections { fieldEntries { ... on FormFieldEntry { isRequired field } } } } } }'''
+
+
+def ashby_gql(query, variables):
+    return get('https://jobs.ashbyhq.com/api/non-user-graphql?op=Q', headers={'Content-Type': 'application/json'},
+               data=json.dumps({'operationName': 'Q', 'variables': variables, 'query': query}).encode())['data']
+ASHBY_KIND = {'String': 'text', 'LongText': 'text box', 'Email': 'text', 'Phone': 'text', 'File': 'file', 'Boolean': 'yes/no',
+              'ValueSelect': 'choice', 'MultiValueSelect': 'choose any', 'Date': 'date', 'Number': 'number', 'Location': 'location'}
+
+
+def ashby(p):
+    org, jid = p['org'], p['id']
+    if org.lower() not in _ashby_boards:
+        # The board name comes unquoted from the link, and some have spaces (jobs.ashbyhq.com/Tools%20for%20Humanity/...):
+        # unquoted in the address, the request failed with InvalidURL.
+        board = urllib.parse.quote(org, safe='')
+        _ashby_boards[org.lower()] = get(f'https://api.ashbyhq.com/posting-api/job-board/{board}?includeCompensation=true').get('jobs', [])
+    j = next((x for x in _ashby_boards[org.lower()] if x.get('id') == jid), None)
+    if not j:
+        raise Failed('not on the company\'s public job board: the posting may have closed. Open it in the browser to check.')
+    # The documented posting API has no company name or form. Ashby's own job pages get both from this endpoint;
+    # if it ever changes, the posting still comes through, with the name taken from the link.
+    company, questions, from_url, form_read = org.replace('-', ' ').title(), [], True, False
+    try:
+        name = (ashby_gql(ASHBY_NAME, {'org': org}).get('organization') or {}).get('name')
+        if name:
+            company, from_url = name, False
+        g = ashby_gql(ASHBY_FORM, {'org': org, 'id': jid})
+        sections = ((g.get('jobPosting') or {}).get('applicationForm') or {}).get('sections') or []
+        form_read = bool(sections)  # a failed or empty form lookup must not read as "no cover-letter field"
+        for s in sections:
+            for e in s.get('fieldEntries') or []:
+                f = e.get('field') or {}
+                options = [v.get('label') for v in f.get('selectableValues') or []]
+                questions.append(question(f.get('title'), e.get('isRequired'), ASHBY_KIND.get(f.get('type'), str(f.get('type', '')).lower()), options))
+    except (Failed, KeyError, TypeError, AttributeError):
+        pass
+    comp = j.get('compensation') or {}
+    locations = [j.get('location')] + [x.get('location') for x in j.get('secondaryLocations') or []]
+    return {'company': company, 'company_from_url': from_url, 'role': j.get('title'),
+            'location': '; '.join(l for l in locations if l) + (f" ({j['workplaceType']})" if j.get('workplaceType') else ''),
+            'deadline': '', 'pay': comp.get('compensationTierSummary') or comp.get('scrapeableCompensationSalarySummary') or '',
+            'posted': day(j.get('publishedAt')), 'description': md(j.get('descriptionHtml')) or j.get('descriptionPlain', ''),
+            'questions': [q for q in questions if q], 'self_id': [], 'consent': [], 'form_note': '', 'form_read': form_read}
+
+
+def lever(p):
+    d = get(f"https://{p['api']}/v0/postings/{p['company']}/{p['id']}", gone=True)
+    cats = d.get('categories') or {}
+    s = d.get('salaryRange') or {}
+    pay = ''
+    if s.get('min') is not None:
+        pay = money(s['min'], s.get('currency', 'USD')) + ('' if s.get('max') in (None, s['min']) else ' to ' + money(s['max'], s.get('currency', 'USD')))
+        pay += f" {s.get('interval', '').replace('-', ' ')}".rstrip()
+    parts = [md(d.get('description'))] + [f"### {l.get('text', '')}\n{md(l.get('content'))}" for l in d.get('lists') or []] + [md(d.get('additional'))]
+    return {'company': p['company'].replace('-', ' ').title(), 'company_from_url': True, 'role': d.get('text'),
+            'location': ' / '.join(cats.get('allLocations') or [cats.get('location') or '']) + (f" ({d['workplaceType']})" if d.get('workplaceType') else ''),
+            'deadline': '', 'pay': pay, 'posted': day(d.get('createdAt')), 'description': '\n\n'.join(x for x in parts if x),
+            'questions': [], 'self_id': [], 'consent': [], 'form_note': ''}
+
+
+CORP_SUFFIX = r',?\s+(inc|incorporated|llc|ltd|limited|corp|corporation|plc|lp|llp|gmbh|ag|sa|nv|bv)\.?$'
+
+
+def tidy_company(name):
+    """Workday's company names often carry an internal code ("0101 The Huntington National Bank", "DQQ Cohesity Inc.")."""
+    words = (name or '').split()
+    while len(words) >= 3 and re.fullmatch(r'\d+|[A-Z]{2,4}', words[0]):
+        words.pop(0)
+    return re.sub(CORP_SUFFIX, '', ' '.join(words), flags=re.I).strip(' ,')
+
+
+def workday(p):
+    d = get(f"https://{p['host']}/wday/cxs/{p['tenant']}/{p['site']}/job/{p['rest']}", gone=True)
+    i = d.get('jobPostingInfo') or {}
+    if not i:
+        raise Failed('not found: the posting may have closed. Open it in the browser to check.')
+    locations = [i.get('location')] + list(i.get('additionalLocations') or [])
+    note = 'Workday shows its application questions only after sign-in, so none are listed here.'
+    if i.get('canApply') is False:
+        note += ' The site says it is not taking applications for this posting.'
+    tenant = p['tenant'].upper() if len(p['tenant']) <= 3 else p['tenant'].title()  # "hp" is HP
+    return {'company': tidy_company((d.get('hiringOrganization') or {}).get('name')) or tenant, 'company_from_url': True,
+            'role': i.get('title'), 'location': '; '.join(l for l in locations if l) + (f" ({i['timeType']})" if i.get('timeType') else ''),
+            'deadline': f"{i['endDate']} (when the posting closes)" if i.get('endDate') else '', 'pay': '',
+            'posted': day(i.get('startDate')), 'description': md(i.get('jobDescription')),
+            'questions': [], 'self_id': [], 'consent': [], 'form_note': note}
+
+
+_oracle_sites = {}  # (host, site) -> company name, so a queue with many postings from one site asks once
+
+
+def oracle_company(p):
+    """Oracle's job data has no company name. The career site's page title has it, padded with words like
+    "Candidate Experience Site" ("DTCC Candidate Experience Site", "Cummins Talent Acquisition", "Macy\\'s")."""
+    key = (p['host'], p['site'])
+    if key not in _oracle_sites:
+        name = ''
+        try:
+            _, page = get(f"https://{p['host']}/hcmUI/CandidateExperience/{p['lang']}/sites/{p['site']}/", raw=True, headers={'Accept': 'text/html'})
+            m = re.search(r'<title>([^<]*)', page)
+            name = html.unescape(m.group(1)).replace("\\'", "'") if m else ''
+        except Failed:
+            pass
+        name = re.sub(r'(?i)^(careers?|jobs?) (at|with) ', '', name.strip())  # "Careers at Northwind"
+        name = re.sub(r'(?i)\s*[-|:]?\s*\b(candidate experience( site| page)?|talent acquisition|career site|careers?( site| page)?|jobs?( search| site)?|'
+                      r'external|opportunities|join us)\b.*$', '', name).strip(' -|:')
+        name = re.sub(r'(?i)\s+(united states|usa|us|global)$', '', name)
+        # Not tidy_company(): its Workday code rule would drop the "GM" of "GM Financial".
+        _oracle_sites[key] = re.sub(CORP_SUFFIX, '', name, flags=re.I).strip(' ,')
+    return _oracle_sites[key]
+
+
+def oracle(p):
+    d = get(f"https://{p['host']}/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails?expand=all&onlyData=true"
+            f"&finder=ById;Id=%22{p['id']}%22,siteNumber={p['site']}")
+    items = d.get('items') or []
+    if not items:
+        raise Failed('not found: the posting may have closed. Open it in the browser to check.')
+    i = items[0]
+    locations = [i.get('PrimaryLocation')] + [l.get('Name') for l in i.get('secondaryLocations') or [] if isinstance(l, dict)]
+    how = '; '.join(x for x in (i.get('WorkplaceType'), i.get('JobSchedule')) if x)
+    parts = [md(i.get('ExternalDescriptionStr'))]
+    parts += [f'### {title}\n{md(i.get(key))}' for key, title in (('ExternalResponsibilitiesStr', 'Responsibilities'), ('ExternalQualificationsStr', 'Qualifications'),
+                                                                 ('CorporateDescriptionStr', 'About the company')) if i.get(key)]
+    return {'company': oracle_company(p) or p['host'].split('.')[0], 'company_from_url': True, 'role': i.get('Title'),
+            'location': '; '.join(l for l in locations if l) + (f' ({how})' if how else ''),
+            'deadline': f"{day(i['ExternalPostedEndDate'])} (when the posting closes)" if i.get('ExternalPostedEndDate') else '', 'pay': '',
+            'posted': day(i.get('ExternalPostedStartDate')), 'description': '\n\n'.join(x for x in parts if x),
+            'questions': [], 'self_id': [], 'consent': [], 'form_note': 'Oracle shows its application questions only in the form, so none are listed here.'}
+
+
+def smartrecruiters(p):
+    d = get(f"https://api.smartrecruiters.com/v1/companies/{p['company']}/postings/{p['id']}", gone=True)
+    # An expired posting still answers, with "active": false, and its page says it expired (Pilot Company ×5 and
+    # ten others, 2026-11-22). Open ones say true.
+    if d.get('active') is False:
+        raise Closed('closed: the site says this posting has expired.')
+    loc = d.get('location') or {}
+    where = loc.get('fullLocation') or ', '.join(x for x in (loc.get('city'), loc.get('region')) if x)
+    where += ' (remote)' if loc.get('remote') else ' (hybrid)' if loc.get('hybrid') else ''
+    sections = ((d.get('jobAd') or {}).get('sections') or {})
+    parts = [f"### {sec.get('title') or key}\n{md(sec.get('text'))}" for key in ('companyDescription', 'jobDescription', 'qualifications', 'additionalInformation')
+             for sec in [sections.get(key) or {}] if sec.get('text')]
+    return {'company': (d.get('company') or {}).get('name') or p['company'], 'role': d.get('name'), 'location': where,
+            'deadline': '', 'pay': '', 'posted': day(d.get('releasedDate')), 'description': '\n\n'.join(parts),
+            'questions': [], 'self_id': [], 'consent': [], 'form_note': ''}
+
+
+def rippling(p):
+    # Rippling has no public job API, but each posting page carries its data as JSON for the page's own script.
+    final, page = get(p['url'], raw=True, headers={'Accept': 'text/html'})
+    if 'job_not_found' in final:  # a closed posting redirects to the company's job list
+        raise Failed('not found: the posting may have closed. Open it in the browser to check.')
+    m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', page, re.S)
+    try:
+        j = json.loads(m.group(1))['props']['pageProps']['apiData']['jobPost']
+    except (AttributeError, KeyError, TypeError, json.JSONDecodeError):
+        raise Failed("couldn't read this Rippling page's job data. Open it in the browser.")
+    pay = []
+    for r in j.get('payRangeDetails') or []:
+        if r.get('rangeStart') is None:
+            continue
+        amount = money(r['rangeStart'], r.get('currency', 'USD')) + ('' if r.get('rangeEnd') in (None, r['rangeStart']) else ' to ' + money(r['rangeEnd'], r.get('currency', 'USD')))
+        amount += f" per {r['frequency'].lower()}" if r.get('frequency') else ''
+        if amount not in pay:
+            pay.append(amount)
+    desc = j.get('description')
+    description = '\n\n'.join(md(v) for v in desc.values() if isinstance(v, str)) if isinstance(desc, dict) else md(desc)
+    return {'company': j.get('companyName') or p['board'], 'role': j.get('name'), 'location': '; '.join(j.get('workLocations') or []),
+            'deadline': '', 'pay': '; '.join(pay), 'posted': day(j.get('createdOn')), 'description': description,
+            'questions': [], 'self_id': [], 'consent': [], 'form_note': ''}
+
+
+def page(url, gone=False):
+    final, body = get(url, raw=True, headers={'Accept': 'text/html'}, gone=gone)
+    # Amazon's robot check, in place of the page (IBM's careers site, 2026-12-26). Not worked around: a person's browser passes it.
+    if 'awsWafCookieDomainList' in body[:5000]:
+        raise Failed('the site checks for robots before it shows a posting. Open it in the browser.')
+    return final, body
+
+
+def inner_html(body, m):
+    """The HTML inside the element whose opening tag regex match m found, counting nested tags of its name."""
+    tag = re.match(r'<([a-z0-9]+)', m.group(0), re.I).group(1)
+    depth = 1
+    for t in re.finditer(rf'(?i)<(/?){tag}\b[^>]*>', body[m.end():]):
+        if t.group(0).endswith('/>'):
+            continue
+        depth += -1 if t.group(1) else 1
+        if depth == 0:
+            return body[m.end():m.end() + t.start()]
+    return body[m.end():]
+
+
+def plain(fragment):
+    return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', fragment or ''))).strip()
+
+
+_workable_names = {}  # account -> company name, once per run
+
+WORKABLE_KIND = {'text': 'text', 'email': 'text', 'phone': 'text', 'paragraph': 'text box', 'file': 'file',
+                 'dropdown': 'choice', 'boolean': 'yes/no', 'date': 'date', 'number': 'number'}
+
+
+def workable(p):
+    """Workable's public job data (the same calls its own pages make). A removed posting answers 404: all five such
+    links in the queue on 2026-11-24 were missing from their companies' job lists, and two (Mindex, RAVE Aerospace)
+    had been found closed in the browser by batches."""
+    a, s = p['account'], p['shortcode']
+    j = get(f'https://apply.workable.com/api/v2/accounts/{a}/jobs/{s}', gone=True)
+    if str(j.get('state') or 'published').lower() in ('closed', 'archived'):
+        raise Closed('closed: the site says this posting is no longer open.')
+    if a not in _workable_names:
+        try:
+            _workable_names[a] = get(f'https://apply.workable.com/api/v1/accounts/{a}').get('name')
+        except Failed:
+            _workable_names[a] = None
+    company = _workable_names[a]
+    places = [', '.join(x for x in (l.get('city'), l.get('region'), l.get('country')) if x)
+              for l in (j.get('locations') or [j.get('location') or {}]) if not l.get('hidden')]
+    where = '; '.join(dict.fromkeys(x for x in places if x))
+    how = {'remote': 'remote', 'hybrid': 'hybrid'}.get(str(j.get('workplace') or '').lower())
+    pay = ''
+    if j.get('salary_from'):
+        cur = j.get('salary_currency_iso_code') or 'USD'
+        lo, hi = j['salary_from'], j.get('salary_to')
+        pay = money(lo, cur) + ('' if hi in (None, lo) else ' to ' + money(hi, cur))
+        # Its "frequency" doesn't always match the amounts ($25 to $30 "per year", Scout Clean Energy).
+        if j.get('salary_frequency') and not (j['salary_frequency'] == 'year' and float(hi or lo) < 1000):
+            pay += f" per {j['salary_frequency']}"
+    parts = [md(j.get('description'))] + [f'### {t}\n{md(j.get(k))}' for k, t in (('requirements', 'Requirements'), ('benefits', 'Benefits'))
+                                          if j.get(k)]
+    questions, form_read = [], False
+    try:
+        for section in get(f'https://apply.workable.com/api/v1/jobs/{s}/form'):
+            for f in section.get('fields') or []:
+                kind = WORKABLE_KIND.get(f.get('type'), str(f.get('type') or ''))
+                if f.get('type') == 'multiple':
+                    kind = 'choice' if f.get('singleOption') else 'choose any'
+                options = [o.get('value') for o in f.get('options') or []] or (['Yes', 'No'] if f.get('type') == 'boolean' else [])
+                questions.append(question(f.get('label'), f.get('required'), kind, options))
+        form_read = True
+    except (Failed, AttributeError, TypeError):
+        pass  # the posting still comes through, with the form unknown
+    return {'company': company or a.replace('-', ' ').title(), 'company_from_url': not company, 'role': j.get('title'),
+            'location': where + (f' ({how})' if how else ''), 'deadline': '', 'pay': pay, 'posted': day(j.get('published')),
+            'description': '\n\n'.join(x for x in parts if x), 'questions': [q for q in questions if q], 'self_id': [],
+            'consent': [], 'form_note': '', 'form_read': form_read}
+
+
+DOVER_KIND = {'SHORT_ANSWER': 'text', 'LONG_ANSWER': 'text box', 'MULTIPLE_CHOICE': 'choice', 'FILE_UPLOAD': 'file'}
+DOVER_PLACE = {'REMOTE': 'remote', 'HYBRID': 'hybrid', 'IN_OFFICE': 'on site'}
+
+
+def dover(p):
+    """Dover's job boards (jobs.dover.com/<company>/<id>; app.dover.io/apply/job/<id> leads there). The page is drawn
+    from Dover's public job data, the call its own page makes, which also lists the form's questions. A removed
+    posting answers 404, a closed one says active: false."""
+    j = get(f"https://jobs.dover.com/api/v1/inbound/application-portal-job/{p['id']}", gone=True)
+    if j.get('active') is False:
+        raise Closed('closed: the site says this posting is no longer open.')
+    places = []
+    for l in j.get('locations') or []:
+        name = (l.get('location_option') or {}).get('display_name') or l.get('name') or ''
+        how = DOVER_PLACE.get(l.get('location_type'))
+        if name:
+            places.append(f'{name} ({how})' if how else name)
+    c = j.get('compensation') or {}
+    pay = ''
+    if c.get('lower_bound'):
+        cur, lo, hi = c.get('currency_code') or 'USD', c['lower_bound'], c.get('upper_bound')
+        pay = money(lo, cur) + ('' if hi in (None, lo) else ' to ' + money(hi, cur))
+        per = {'YEARLY': 'year', 'HOURLY': 'hour', 'MONTHLY': 'month'}.get(c.get('salary_range_type'))
+        pay += f' per {per}' if per else ''
+    questions = []
+    for q in j.get('application_questions') or []:
+        if q.get('hidden'):
+            continue
+        kind = DOVER_KIND.get(q.get('input_type'), str(q.get('input_type') or '').lower())
+        if kind == 'choice' and (q.get('max_selections') or 1) > 1:
+            kind = 'choose any'
+        questions.append(question(q.get('question'), q.get('required'), kind, q.get('multiple_choice_options')))
+    company = j.get('client_name') or ''
+    return {'company': company or 'Dover employer', 'company_from_url': not company, 'role': j.get('title'),
+            'location': '; '.join(places), 'deadline': '', 'pay': pay, 'posted': day(j.get('created')),
+            'description': md(j.get('user_provided_description') or ''), 'questions': [q for q in questions if q],
+            'self_id': [], 'consent': [], 'form_note': '', 'form_read': True}
+
+
+def paylocity(p):
+    """A Paylocity job page: the posting is in the page itself (title, location, then "Description",
+    "Requirements" sections), and a removed one redirects to Jobs/JobNotFound ("that job does not exist or is not
+    currently active"; Western National 4537849, which a batch had found closed in the browser, 2026-11-23)."""
+    final, body = page(f"https://recruiting.paylocity.com/Recruiting/Jobs/Details/{p['id']}")
+    if 'jobnotfound' in final.lower():
+        raise Closed('closed: the site says this posting no longer exists.')
+    title = re.search(r'(?is)<span class="job-preview-title[^"]*">(.*?)</span>\s*</span>', body)
+    details = re.search(r'(?is)<div class="job-preview-details[^"]*">', body)
+    if not title or not details:
+        raise Failed("couldn't read this Paylocity page. Open it in the browser.")
+    company = re.search(r'"moduleName"\s*:\s*("(?:[^"\\]|\\.)*")', body)
+    try:
+        company = html.unescape(json.loads(company.group(1))) if company else ''  # a JSON string: "&" is "&"
+    except json.JSONDecodeError:
+        company = ''
+    company = re.sub(r'\s*-\s*careers( page)?$', '', company, flags=re.I).strip()
+    company = re.sub(CORP_SUFFIX, '', company, flags=re.I).strip(' ,')
+    loc = re.search(r'(?is)<div class="preview-location[^"]*">(.*?)</div>', body)
+    block = inner_html(body, details)
+    parts = []
+    heads = list(re.finditer(r'(?is)<div class="job-listing-header[^"]*">(.*?)</div>', block))
+    for i, h in enumerate(heads):
+        rest = block[h.end():heads[i + 1].start() if i + 1 < len(heads) else len(block)]
+        start = re.search(r'(?is)<div\b[^>]*>', rest)
+        text = section_text(inner_html(rest, start)) if start else ''
+        name = plain(h.group(1))
+        if text and name.lower() != 'job type':
+            parts.append(f'### {name}\n{text}')
+    return {'company': company or 'Paylocity employer', 'company_from_url': not company, 'role': plain(title.group(1)),
+            'location': re.sub(r'\s*•\s*', '; ', plain(loc.group(1))) if loc else '', 'deadline': '', 'pay': '',
+            'posted': '', 'description': '\n\n'.join(parts), 'questions': [], 'self_id': [], 'consent': [],
+            'form_note': "Paylocity shows its application questions only in the form, so none are listed here."}
+
+
+def successfactors(body, final):
+    """A SuccessFactors career site's job page (jobs.<company>.com/job/...): its title reads "<role> Job Details |
+    <company>", the posting is in class="jobdescription", the place in class="jobGeoLocation". Batches had opened
+    these in the browser unread (Erie, Huntington Ingalls, Acuity on 2026-11-23, each then skipped for a May or early
+    June start the posting states)."""
+    m = re.search(r'(?is)<(span|div)\b[^>]*class="jobdescription\b[^"]*"[^>]*>', body)
+    t = re.search(r'(?is)<title>(.*?)</title>', body)
+    if not m or not t:
+        return None
+    title = plain(t.group(1))
+    role, _, company = title.partition(' Job Details')
+    company = re.sub(CORP_SUFFIX, '', company.strip(' |'), flags=re.I).strip(' ,')
+    og = re.search(r'(?is)<meta[^>]+property="og:title"[^>]+content="([^"]*)"', body)
+    geo = re.search(r'(?is)<span class="jobGeoLocation">(.*?)</span>', body)
+    where = re.sub(r',\s*\d{5}(-\d{4})?\s*$', '', plain(geo.group(1))) if geo else ''
+    host = urllib.parse.urlparse(final).netloc.lower().removeprefix('www.')
+    return {'company': company or host.split('.')[1 if host.count('.') > 1 else 0].title(), 'company_from_url': not company,
+            'role': plain(og.group(1)) if og else role.strip(), 'location': where, 'deadline': '', 'pay': '', 'posted': '',
+            'description': section_text(inner_html(body, m)), 'questions': [], 'self_id': [], 'consent': [], 'form_note': ''}
+
+
+TALEO_DATE = re.compile(r'^([A-Z][a-z]{2}) (\d{1,2}), (20\d{2})\b')
+TALEO_PLACE = re.compile(r'^(United States|USA|US|[A-Z][a-z]+( [A-Z][a-z]+)*)-[A-Za-z][^-<]*-[A-Za-z]')  # country-state-city[-street]
+
+
+def taleo(p):
+    """A Taleo career section's job page (<company>.taleo.net/careersection/<section>/jobdetail.ftl?job=N). Its
+    fields aren't in the HTML: the page keeps them in a hidden "initialHistory" value, split by "!|!", with the
+    posting's HTML parts marked "!*!" (each part twice) and the other fields (place, organization, schedule,
+    dates) after them. Some sites escape ":" as "\\:", others write it all percent-encoded. A page without it
+    (Textron 342925, which a batch couldn't read either, 2026-11-21) goes to the browser."""
+    final, body = page(p['url'])
+    m = re.search(r'(?is)<input\b[^>]*\bid="initialHistory"[^>]*\bvalue="([^"]*)"', body)
+    if not m or 'requisitionDescriptionInterface' not in m.group(1):
+        raise Failed("couldn't read this Taleo page. Open it in the browser.")
+    raw = html.unescape(m.group(1))
+
+    def text(s):
+        s = urllib.parse.unquote(s) if re.search(r'%[0-9A-Fa-f]{2}', s) else s
+        return s.replace('\\:', ':').replace('\\\\', '\\')
+
+    parts = [text(x) for x in raw.split('!|!')]
+    og = re.search(r'(?is)<meta[^>]+property="og:title"[^>]+content="([^"]*)"', body)
+    role = text(html.unescape(og.group(1))).strip() if og else (parts[12].strip() if len(parts) > 12 else '')
+    desc, fields = [], []
+    end = next((i for i in range(8, len(parts)) if parts[i].startswith('Submission for the position')), len(parts))
+    for x in parts[13:end]:
+        if x.startswith('!*!'):
+            if not desc or desc[-1] != x:
+                desc.append(x)
+        elif x.strip() and (not fields or fields[-1] != x.strip()):
+            fields.append(x.strip())
+    if not desc:
+        raise Failed("couldn't read this Taleo page. Open it in the browser.")
+    place = next((f for f in fields if TALEO_PLACE.match(f) and '<' not in f), '')
+    if place:  # "United States-Massachusetts-Boston-10 Park Plaza"
+        bits = place.split('-')
+        place = ', '.join(reversed(bits[1:3])) + (f', {bits[0]}' if bits[0] not in ('United States', 'USA', 'US') else '')
+    posted = deadline = ''
+    for f in fields:
+        d = TALEO_DATE.match(f)
+        if d:
+            when = dt.datetime.strptime(' '.join(d.groups()), '%b %d %Y').date()
+            if when <= dt.date.today():
+                posted = posted or when.isoformat()
+            else:
+                deadline = deadline or when.isoformat()
+    t = re.search(r'(?is)<title>(.*?)</title>', body)
+    company = plain(t.group(1)).rpartition(' - ')[2].strip() if t and ' - ' in plain(t.group(1)) else ''
+    host = urllib.parse.urlparse(final).netloc.lower().split('.')[0]
+    return {'company': company or host.title(), 'company_from_url': not company, 'role': role, 'location': place,
+            'deadline': deadline, 'pay': '', 'posted': posted,
+            'description': '\n\n'.join(section_text(x[3:]) for x in desc), 'questions': [], 'self_id': [], 'consent': [],
+            'form_note': 'Taleo shows its application questions only after sign-in, so none are listed here.'}
+
+
+def json_ld_posting(body):
+    """The schema.org JobPosting that many career sites put in their pages for search engines (Meta, iCIMS, Jibe,
+    Eightfold, Paylocity on 2026-11-08), or None."""
+    for m in re.finditer(r'(?is)<script[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', body):
+        raw = m.group(1).strip()
+        try:
+            d = json.loads(raw)
+        except json.JSONDecodeError:
+            try:
+                d = json.loads(html.unescape(raw))
+            except json.JSONDecodeError:
+                continue
+        stack = [d]
+        while stack:
+            x = stack.pop()
+            if isinstance(x, list):
+                stack.extend(x)
+            elif isinstance(x, dict):
+                kind = x.get('@type')
+                if kind == 'JobPosting' or (isinstance(kind, list) and 'JobPosting' in kind):
+                    return x
+                if x.get('@graph'):
+                    stack.append(x['@graph'])
+    return None
+
+
+def ld_text(v):
+    if isinstance(v, str):
+        return v
+    if isinstance(v, list):
+        return '\n'.join(ld_text(x) for x in v)
+    if isinstance(v, dict):
+        return ld_text(v.get('description') or v.get('name') or '')
+    return ''
+
+
+def ld_place(loc):
+    if isinstance(loc, str):
+        return loc
+    a = ((loc or {}).get('address') or {}) if isinstance(loc, dict) else {}
+    if isinstance(a, str):
+        return a
+    country = a.get('addressCountry')
+    country = country.get('name') if isinstance(country, dict) else country
+    region = str(a.get('addressRegion') or '')
+    if country:  # Eightfold writes the region as "AL,US"
+        region = re.sub(rf'\s*,\s*{re.escape(str(country))}$', '', region)
+    return ', '.join(str(x) for x in (a.get('addressLocality'), region, country) if x)
+
+
+def from_json_ld(j, url):
+    org = j.get('hiringOrganization')
+    company = re.sub(CORP_SUFFIX, '', html.unescape(str((org.get('name') if isinstance(org, dict) else org) or '')).strip(), flags=re.I).strip(' ,')
+    locs = j.get('jobLocation') or []
+    places = [ld_place(l) for l in (locs if isinstance(locs, list) else [locs])]
+    if 'TELECOMMUTE' in str(j.get('jobLocationType', '')).upper():
+        places.append('Remote')
+    pay = ''
+    s = j.get('baseSalary') or {}
+    v = s.get('value') if isinstance(s, dict) else None
+    if isinstance(v, dict) and (v.get('minValue') or v.get('value')):
+        lo = v.get('minValue') or v.get('value')
+        hi = v.get('maxValue')
+        try:
+            # A maxValue of 0 means no top of the range (Paycom's job data gave "$X to $0 per hour").
+            no_hi = hi in (None, '', lo) or float(hi) <= 0
+            pay = money(lo, s.get('currency', 'USD')) + ('' if no_hi else ' to ' + money(hi, s.get('currency', 'USD')))
+            pay += f" per {str(v['unitText']).lower()}" if v.get('unitText') else ''
+        except (TypeError, ValueError):
+            pay = ''
+    parts = [html.unescape(md(ld_text(j.get('description'))))]  # some pages escape their job data twice ("&#xa;")
+    for key, title in (('responsibilities', 'Responsibilities'), ('qualifications', 'Qualifications'),
+                       ('educationRequirements', 'Education'), ('experienceRequirements', 'Experience')):
+        text = html.unescape(md(ld_text(j.get(key))))
+        if text and text not in parts[0]:
+            parts.append(f'### {title}\n{text}')
+    host = urllib.parse.urlparse(url).netloc.lower().removeprefix('www.')
+    return {'company': company or host.split('.')[0].title(), 'company_from_url': not company, 'role': html.unescape(str(j.get('title') or '')),
+            'location': '; '.join(dict.fromkeys(p for p in places if p)), 'deadline': f"{day(j['validThrough'])} (when the posting closes)" if j.get('validThrough') else '',
+            'pay': pay, 'posted': day(j.get('datePosted')), 'description': '\n\n'.join(x for x in parts if x),
+            'questions': [], 'self_id': [], 'consent': [], 'form_note': ''}
+
+
+def icims_apply(host, jid):
+    """Where to open an iCIMS form in the browser.
+
+    iCIMS shows its pages inside a frame (#icims_content_iframe) that the browser tools can't see into: no fields,
+    no Fill report, no file uploads. One page loaded with mobile=true puts the visit in mobile mode, and every later
+    page of the site (the login and every application step) then comes as a plain page; a page loaded with
+    mobile=false switches it back. Checked 2026-11-19 in headless Chrome on Garmin and Rivian (job, then login) and
+    with curl on GDMS, ICE and Shure; past fills that started from such a link saw their fields, the rest didn't.
+    """
+    return f'https://{host}/jobs/{jid}/job?mobile=true&needsRedirect=false'
+
+
+def icims_behind(url, body):
+    """The iCIMS address behind a company's own job page (careers.northwind.com/jobs/123?icims=1), from its Apply
+    link, or None. The job's number in that link matches the page's; the site's other links (Log In) can name
+    another iCIMS host than the one taking applications."""
+    links = dict.fromkeys((h.lower(), n) for h, n in re.findall(r'https?://([a-z0-9-]+\.icims\.com)/jobs/(\d+)\b', body, re.I))
+    numbers = set(re.findall(r'\d+', urllib.parse.urlparse(url).path))
+    same = [x for x in links if x[1] in numbers]
+    pick = same if same else list(links)
+    return icims_apply(*pick[0]) if len(pick) == 1 else None
+
+
+# A closed posting's page on a SuccessFactors career site (jobs.<company>.com/job/...?ats=successfactors): "This job
+# is currently unposted" (PACCAR ×2, 2026-11-20), "Sorry, this position has been filled" (McDonald's ×4, 2026-11-22,
+# one of which a batch then opened in the browser), "This job posting is no longer available" (Grainger), "This
+# requisition is no longer accepting new applications" (ULA), "The requisition is no longer accepting applications
+# or is filled" (NextEra), "This position is no longer accepting applications" (Westinghouse; all four 2026-11-24).
+# Open ones carry the description in class="jobdescription" and never these lines (Westinghouse, Edison ×5, Acuity
+# ×3, AGCO, HF Sinclair, Erie...). Read from the visible text only, since a site's scripts can carry the wording
+# for every state a posting can be in. The "no longer" wordings count only on pages titled the SuccessFactors way
+# ("<role> Job Details | <company>"), the only pages they were seen on: other sites may keep such a line hidden in
+# every page for their own error state.
+CLOSED_PAGE = re.compile(r'\b(this job is currently unposted|this (position|job|role|opening) has (already )?been filled)\b', re.I)
+SF_CLOSED = re.compile(r'\b(this|the) (job posting|posting|position|job|role|opening|requisition) is no longer '
+                       r'(available|accepting( new)? applications)\b', re.I)
+SF_TITLE = re.compile(r'(?is)<title>[^<]*\bJob Details\s*\|')
+
+
+def visible_text(body):
+    text = re.sub(r'(?is)<(script|style|noscript|template)\b.*?</\1>', ' ', body)
+    return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', text)))
+
+
+def says_closed(body):
+    """Whether a page without job data says its posting is gone (the wordings above)."""
+    if json_ld_posting(body) or 'class="jobdescription' in body:
+        return False
+    text = visible_text(body)
+    return bool(CLOSED_PAGE.search(text) or (SF_TITLE.search(body) and SF_CLOSED.search(text)))
+
+
+ORACLE_LINK = re.compile(r'https?://([a-z0-9.-]+\.oraclecloud\.com)/hcmUI/CandidateExperience/([A-Za-z-]+)/sites/([A-Za-z0-9_]+)/'
+                         r'(?:job|jobs/preview|requisitions/preview)/(\d+)', re.I)
+
+
+def oracle_behind(url, body):
+    """The Oracle posting behind a company's own job page, from its Apply link (Phenom career sites keep it as
+    "applyUrl": .../sites/CX_1/jobs/preview/<id>/easy-apply/...), checked in Oracle's job data: the address of its job
+    page there, or None when the page names no single Oracle posting with the page's job number.
+
+    A company's page can go on listing a job after Oracle has taken it down: on 2026-12-10 one did, the posting was
+    tailored, and its filler found the form gone. Raises Failed (with apply_url) when Oracle doesn't find the posting.
+    That alone isn't proof it closed (a made-up site number also finds nothing), but here the site number comes from
+    the company's own page, so it's worth a look in the browser before anyone tailors for it."""
+    numbers = set(re.findall(r'\d+', urllib.parse.urlparse(url).path))
+    links = dict.fromkeys((m.group(1).lower(), m.group(2), m.group(3), m.group(4))
+                          for m in ORACLE_LINK.finditer(body.replace('\\/', '/')) if m.group(4) in numbers)
+    if len(links) != 1:
+        return None
+    host, lang, site, jid = next(iter(links))
+    link = f'https://{host}/hcmUI/CandidateExperience/{lang}/sites/{site}/job/{jid}'
+    try:
+        oracle({'host': host, 'lang': lang, 'site': site, 'id': jid})
+    except Failed as e:
+        if str(e).startswith('not found'):
+            raise Failed("the company's page lists this posting, but Oracle's job data doesn't find it: it may have "
+                         'closed. Open its Apply at address in the browser to check.', apply_url=link)
+    return link
+
+
+def other(p):
+    """A site without a reader of its own: its page's JobPosting data, or a SuccessFactors career site's page."""
+    final, body = page(p['url'])
+    if says_closed(body):
+        raise Closed('closed: the site says this posting no longer exists.')
+    j = json_ld_posting(body)
+    if not j:
+        d = successfactors(body, final)
+        if d and d['description']:
+            return d
+        raise Failed('not a site with public job data here. Open it in the browser.')
+    d = from_json_ld(j, final)
+    apply = icims_behind(final, body) or oracle_behind(final, body)
+    if apply:
+        d['apply_url'] = apply
+    return d
+
+
+def eightfold_link(url):
+    """Eightfold's apply_redirect_url as a working address: one company's came with its query joined by "&" and no
+    "?" (".../job-invite/1234&jobPipeline=Eightfold&lang=en_US"), which its site answered with its home page."""
+    return url.replace('&', '?', 1) if '?' not in url and '&' in url else url
+
+
+def eightfold_gone(text):
+    """Eightfold's own answer for a closed posting, as opposed to a 404 page for a bad address."""
+    try:
+        return (json.loads(text).get('error') or {}).get('message') == 'Position not found'
+    except (ValueError, AttributeError):
+        return False
+
+
+def eightfold(p):
+    """An Eightfold career site (<company>.eightfold.ai/careers/job/<id>, or a link with ?pid=<id>).
+
+    Its job page carries JobPosting data for an open posting and none for a closed one, and a script draws the rest,
+    so a closed posting used to look unreadable and went to the browser. Eightfold's position_details lookup says it
+    plainly: a closed posting answers {"status": 404, "error": {"message": "Position not found"}}, an open one its data
+    with applyAction "allowed" (checked 2026-12-17: open postings on six sites, closed ones on six). A wrong domain=
+    gets an HTML 404 page instead, so the lookup leaves domain out, which every site answered without.
+
+    Some companies take applications on another site, which the job data names as apply_redirect_url. One company's
+    Eightfold pages say "The job you are looking for may have closed" for every posting, open ones included, and a
+    filler skipped an open posting for it (2026-12-17). Such a posting gets that site's address as apply_url (the
+    file's "Apply at:" line, the filler's link), after a look at whether that site says it closed."""
+    base = f"https://{p['host']}"
+    try:
+        get(f"{base}/api/pcsx/position_details?position_id={p['id']}&hl=en", gone=eightfold_gone)
+    except Failed as e:
+        if isinstance(e, Closed):
+            raise
+        # Any other answer says nothing about the posting; the page below still shows whether it's open.
+    d = other({'url': p['url']})
+    try:
+        link = str(get(f"{base}/api/apply/v2/jobs/{p['id']}").get('apply_redirect_url') or '').strip()
+    except Failed:
+        return d
+    if not link.startswith('http'):
+        return d
+    d['apply_url'] = link = eightfold_link(link)
+    try:
+        final, body = page(link)
+    except Failed:
+        return d
+    if says_closed(body):
+        raise Closed('closed: the site that takes its applications says this posting no longer exists.')
+    if urllib.parse.urlparse(final).path.strip('/'):  # the posting's page, not the site's home page
+        d['apply_url'] = final
+    return d
+
+
+# A UKG job board's name is often the company's ("Northwind Labs Opportunities") and as often says nothing ("Career
+# Opportunities", "Current Openings", "External Job Board").
+UKG_BOARD_END = re.compile(r'(?i)[\s,:|-]*\b((career|job|employment|current|open|external|internal)\s+)*(opportunit(y|ies)|careers?|jobs?|job '
+                           r'(board|listings?|postings?)|openings?|positions?)\s*$')
+UKG_BOARD_WORDS = re.compile(r'(?i)\b(external|internal|public|general|corporate|career|careers|job|jobs|board|site|page|portal|center|all|our|'
+                             r'the|us|search|current|open|listings?|postings?|openings?|positions?|opportunit(y|ies))\b|\W')
+
+
+def ukg_company(board):
+    name = re.sub(CORP_SUFFIX + r'|,?\s+L\.(L\.)?[CP]\.?$', '', UKG_BOARD_END.sub('', board or '').strip(), flags=re.I).strip(' ,')
+    return name if UKG_BOARD_WORDS.sub('', name) else ''
+
+
+def ukg(p):
+    """A UKG (UltiPro) posting (recruiting2.ultipro.com/<company>/JobBoard/<id>/OpportunityDetail?opportunityId=<id>).
+
+    The page's own script holds the posting as JSON. A posting that has closed, or is open to employees only, answers
+    the same address with a page that says it's unavailable and has no such data (checked 2026-12-22: 15 open, 3 closed).
+    The pay range is given only when the site shows it to applicants."""
+    _, body = page(p['url'])
+    start = body.find('CandidateOpportunityDetail(')
+    if start < 0:
+        if 'opportunity-internal-only-message' in body:
+            raise Closed('closed: the site says this posting is unavailable.')
+        raise Failed("couldn't read this UKG page. Open it in the browser.")
+    try:
+        j, _ = json.JSONDecoder().raw_decode(body, body.index('{', start))
+    except ValueError:
+        raise Failed("couldn't read this UKG page. Open it in the browser.")
+    if j.get('OpportunityIsClosed'):
+        raise Closed('closed: the site says this posting is no longer open.')
+    places = []
+    for l in j.get('Locations') or []:
+        a = l.get('Address') or {}
+        place = ', '.join(x for x in (a.get('City'), (a.get('State') or {}).get('Code')) if x)
+        places.append(place or l.get('LocalizedName') or l.get('LocalizedDescription') or '')
+    pay, r = '', j.get('PayRange') or {}
+    if j.get('PayRangeVisible') and r.get('PayRangeMinimum'):
+        cur, lo, hi = j.get('PayRangeCurrencyCode') or 'USD', float(r['PayRangeMinimum']), float(r.get('PayRangeMaximum') or 0)
+        pay = money(lo, cur) + (' to ' + money(hi, cur) if hi > lo else '') + (' per hour' if lo < 500 else ' per year' if lo >= 10000 else '')
+    board = re.search(r'"jobBoardName"\s*:\s*("(?:[^"\\]|\\.)*")', body)
+    company = ukg_company(html.unescape(json.loads(board.group(1)))) if board else ''
+    return {'company': company or 'UKG employer', 'company_from_url': not company, 'role': j.get('Title'),
+            'location': '; '.join(dict.fromkeys(x for x in places if x)), 'deadline': '', 'pay': pay, 'posted': day(j.get('PostedDate')),
+            'description': md(j.get('Description') or ''), 'questions': [], 'self_id': [], 'consent': [], 'apply_url': p['apply'],
+            'form_note': 'UKG shows its application questions only in the form, so none are listed here.'}
+
+
+ADP_NOW = 'https://workforcenow.adp.com/mascsr/default/careercenter/public/events/staffing/v1/job-requisitions/'
+ADP_MYJOBS = 'https://myjobs.adp.com/public/staffing/v1/'
+
+
+def adp_place(l):
+    a = l.get('address') or {}
+    state = a.get('countrySubdivisionLevel1') or {}
+    country = (a.get('country') or {})
+    parts = [a.get('cityName'), state.get('codeValue') or state.get('shortName'),
+             '' if country.get('codeValue') in (None, 'USA', 'US') else country.get('longName') or country.get('codeValue')]
+    return ', '.join(str(x) for x in parts if x) or ' '.join(str((l.get('nameCode') or {}).get('shortName') or '').split()).strip(' ,')
+
+
+def adp(p):
+    """An ADP posting, from the public data its own page loads. ADP has two systems:
+
+    Workforce Now (workforcenow.adp.com ... ?cid=<company>&jobId=<job>). The job can be its long id (9201314858975_6) or its
+    short number (560565). A job that has closed answers with an empty posting; a company it doesn't know with 404, so the two
+    can't be mixed up (checked 2026-12-26). The answer never names the company: the queue's note does.
+
+    myjobs.adp.com/<site>/cx/job-details?reqId=<job>, which wants the company's public id, given by the site's own data, in a
+    header. A job it doesn't have gets the site's empty page instead of data. That isn't taken as proof it closed, since a
+    changed address would look the same for every job."""
+    note = 'ADP shows its application questions only in the form, so none are listed here.'
+    if p.get('cid'):
+        j = get(f"{ADP_NOW}{urllib.parse.quote(p['id'])}?cid={urllib.parse.quote(p['cid'])}&lang=en_US&locale=en_US")
+        if isinstance(j, dict) and 'requisitionLocations' in j and not (j.get('itemID') or j.get('requisitionTitle') or j.get('requisitionDescription')):
+            raise Closed('closed: the site no longer lists this posting.')
+        codes = {(c.get('nameCode') or {}).get('codeValue'): c.get('shortName') for c in (j.get('customFieldGroup') or {}).get('codeFields') or []}
+        r = j.get('payGradeRange') or {}
+        lo, hi = r.get('minimumRate') or {}, r.get('maximumRate') or {}
+        pay, unit = '', {'hourly': ' per hour', 'annually': ' per year', 'annual': ' per year', 'salary': ' per year'}.get(str(codes.get('SalaryType') or '').lower(), '')
+        if lo.get('amountValue'):
+            cur, top = lo.get('currencyCode') or 'USD', float(hi.get('amountValue') or 0)
+            pay = money(lo['amountValue'], cur) + (' to ' + money(top, cur) if top > float(lo['amountValue']) else '') + unit
+        return {'company': 'ADP employer', 'company_from_url': True, 'role': j.get('requisitionTitle'), 'deadline': '', 'pay': pay,
+                'location': '; '.join(dict.fromkeys(x for x in map(adp_place, j.get('requisitionLocations') or []) if x)),
+                'posted': day(j.get('postDate')), 'description': md(j.get('requisitionDescription') or ''),
+                'questions': [], 'self_id': [], 'consent': [], 'form_note': note}
+    site = get(f"{ADP_MYJOBS}career-site/{urllib.parse.quote(p['site'])}")
+    if not site.get('orgoid'):
+        raise Failed("couldn't read this ADP site. Open it in the browser.")
+    _, body = get(f"{ADP_MYJOBS}job-requisitions/{p['id']}", raw=True, headers={'orgoid': site['orgoid']})
+    try:
+        j = json.loads(body)['jobRequisitions'][0]
+    except (ValueError, KeyError, IndexError, TypeError):
+        raise Failed('not found: the posting may have closed. Open it in the browser to check.')
+    # clientName can list every company in the group ("Northwind, Northwind Labs, Contoso"): then the site's own name is closer.
+    client = str(site.get('clientName') or '').strip()
+    named = bool(client) and len(client.split(',')) <= 2
+    company = re.sub(CORP_SUFFIX, '', client, flags=re.I).strip(' ,') if named else p['site'].replace('-', ' ').title()
+    parts = [md(j.get(k) or '') for k in ('jobDescription', 'jobQualifications', 'jobResponsibilities')]
+    return {'company': company, 'company_from_url': not named, 'role': j.get('publishedJobTitle') or j.get('jobTitle'), 'deadline': '', 'pay': '',
+            'location': '; '.join(dict.fromkeys(x for x in map(adp_place, j.get('requisitionLocations') or []) if x)),
+            'posted': day(j.get('postingDate')), 'description': '\n\n'.join(x for x in parts if x),
+            'questions': [], 'self_id': [], 'consent': [], 'form_note': note}
+
+
+_atlassian = []  # Atlassian's whole job list, downloaded once per run
+
+
+PAYCOR = 'https://recruitingbypaycor.com/career/'
+PAYCOR_LABEL = re.compile(r'(?is)<div class="gnewton(Question|Field)LabelClass">(.*?)</div>\s*(?=<div class="gnewton(?:Question|Field)InputClass)')
+
+
+def paycor_questions(body):
+    """The questions on a Paycor form: a block with the question, then one with its boxes. Contact fields are left out (they
+    are "Field" blocks, like the files), and so are the amount and period of a pay question, which have no words of their own."""
+    body = re.sub(r'(?is)<(script|style)\b.*?</\1>|<!--.*?-->', ' ', body)
+    out = []
+    for m in PAYCOR_LABEL.finditer(body):
+        box = inner_html(body, re.compile(r'<div\b[^>]*>').match(body, m.end()))
+        label, is_file = plain(m.group(2)), 'type="file"' in box
+        if not label or (m.group(1) == 'Field' and not is_file) or (is_file and re.search(r'(?i)\b(resume|cv)\b', label)):
+            continue
+        options = [plain(o) for o in re.findall(r'(?is)<option\b[^>]*>(.*?)</option>', box)]
+        options = [o for o in options if o and not re.match(r'(?i)(please )?select\b', o)]
+        choices = [html.unescape(v) for v in re.findall(r'(?i)<input type="(?:radio|checkbox)"[^>]*?\bvalue="([^"]*)"', box)]
+        kind = ('file' if is_file else 'pay' if '- Currency"' in box else 'choice' if options or choices
+                else 'text box' if '<textarea' in box else 'text')
+        out.append(question(label, 'gnewtonStar' in m.group(2), kind, [] if kind == 'pay' else options or choices))
+    return [q for q in out if q]
+
+
+def paycor(p):
+    """A Paycor posting (recruitingbypaycor.com, formerly Newton). A page opened directly sends the visitor to the company's own
+    site, which shows it in a frame that Claude's page tools can't see into, so a resume couldn't be attached there
+    (2026-12-27). Paycor's own mobile view (m=t) stays on the page, so that is the form's address given here."""
+    ids = f"clientId={p['client']}&id={p['id']}"
+    _, body = page(f'{PAYCOR}JobIntroduction.action?{ids}')
+    if re.search(r'(?i)\bthis job is no longer active\b', visible_text(body)):
+        raise Closed('closed: the site says this posting is no longer active.')
+    part = lambda name: re.search(rf'(?i)<td id="{name}"[^>]*>', body)
+    title, place, text = part('gnewtonJobPosition'), part('gnewtonJobLocationInfo'), part('gnewtonJobDescriptionText')
+    if not title or not text:
+        raise Failed("couldn't read this Paycor page. Open it in the browser.")
+    name = re.search(r'(?is)<title>(.*?)</title>', body)
+    company = re.sub(r'(?i)\s*[-|:]*\s*\b(careers?|jobs|employment|job (openings|opportunities)|home)\b.*$', '', plain(name.group(1)) if name else '')
+    company = re.sub(CORP_SUFFIX, '', company, flags=re.I).strip(' ,')
+    apply_url = f'{PAYCOR}SubmitResume.action?{ids}&m=t'
+    try:
+        form = page(apply_url)[1]
+    except Failed:
+        form = ''
+    questions = paycor_questions(form)
+    # Some forms open on a page about self-identification; the questions come after its Continue.
+    note = '' if 'gnewtonFieldLabelClass' in form else "The form's questions couldn't be read, so none are listed here."
+    return {'company': company or 'Paycor employer', 'company_from_url': not company,
+            'role': re.sub(r'^Position:\s*', '', plain(inner_html(body, title))),
+            'location': '; '.join(x for x in map(plain, re.split(r'(?i)<br\s*/?>', inner_html(body, place)))  if x) if place else '',
+            'deadline': '', 'pay': '', 'posted': '', 'description': md(inner_html(body, text)), 'questions': questions, 'self_id': [],
+            'consent': [], 'apply_url': apply_url, 'form_note': note}
+
+
+def atlassian(p):
+    # Atlassian's iCIMS links often answer 410 Gone, while its own careers site lists the same job by the same id.
+    if not _atlassian:
+        _atlassian.extend(get('https://www.atlassian.com/endpoint/careers/listings'))
+    j = next((x for x in _atlassian if str(x.get('id')) == p['id']), None)
+    if not j:
+        raise Failed("not on Atlassian's job list: the posting may have closed. Open it in the browser to check.")
+    places = [', '.join(re.split(r'\s+-\s+', l.strip())[:2]) for l in j.get('locations') or []]
+    parts = [md(j.get('overview'))] + [f'### {t}\n{md(j.get(k))}' for k, t in (('responsibilities', 'Responsibilities'), ('qualifications', 'Qualifications')) if j.get(k)]
+    return {'company': 'Atlassian', 'role': j.get('title'), 'location': '; '.join(places), 'deadline': '', 'pay': '',
+            'posted': day((j.get('portalJobPost') or {}).get('updatedDate')), 'description': '\n\n'.join(x for x in parts if x),
+            'questions': [], 'self_id': [], 'consent': [], 'form_note': ''}
+
+
+# iCIMS lists some facts in a box above the description, which the page's job data leaves out: General Dynamics
+# Mission Systems' pages say "Required Clearance: Secret" only there, so the screen passed one that a batch then
+# applied to (2026-12-10). On 56 iCIMS pages read 2026-12-11 the box also held "Clearance: None", "Clearance: Secret
+# Preferred", "Security Access Level: ...", "Citizenship Requirement: ...". Only such lines are kept: the rest
+# (Category, Job Family, Company, IDs, dates, places) says nothing about who can apply. "Position Type: Intern (Part
+# Time)" is left out too: Lowes Foods files its internships that way, and the user applied to one whose form asked
+# for 40 hours a week; like Workday's "(Part time)" location tag, it would only make false part-time checks. The lines
+# go in a section of their own at the end, under a heading the posting text doesn't use ("Job Details" does occur),
+# so ats_check can leave them out of the keywords, and a "Preferred" heading above can't make them preferences.
+ICIMS_HEADER = re.compile(r'(?is)<dt class="iCIMS_JobHeaderField">(.*?)</dt>\s*<dd class="iCIMS_JobHeaderData">(.*?)</dd>')
+ICIMS_FACTS = re.compile(r'\b(clearance|citizen\w*|security|export)\b', re.I)
+FACTS_HEADING = 'Job page details'
+
+
+def icims_facts(body):
+    """The eligibility lines from an iCIMS job page's header box, as "- Label: value" lines."""
+    lines = []
+    for label, value in ICIMS_HEADER.findall(body):
+        label, value = (re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', x))).strip() for x in (label, value))
+        if label and value and ICIMS_FACTS.search(label):
+            lines.append(f'- {label}: {value}')
+    return lines
+
+
+def icims(p):
+    # The job page with in_iframe=1 is the posting without the company's site around it, with its JobPosting data.
+    # A closed posting answers 410 Gone (Alaska Air 21281, which a batch then opened in the browser, 2026-11-22).
+    final, body = page(f"https://{p['host']}/jobs/{p['id']}/job?in_iframe=1", gone=True)
+    j = json_ld_posting(body)
+    if not j:
+        raise Failed("couldn't read this iCIMS page's job data (the posting may have closed). Open it in the browser.")
+    d = from_json_ld(j, final)
+    facts = icims_facts(body)
+    if facts:
+        d['description'] = f"{d['description']}\n\n### {FACTS_HEADING}\n\n" + '\n'.join(facts)
+    d['apply_url'] = icims_apply(p['host'], p['id'])
+    return d
+
+
+def section_text(chunk):
+    return md(re.sub(r'(?i)<br\s*/?>', '\n', chunk))
+
+
+def amazon(p):
+    _, body = page(f"https://www.amazon.jobs/en/jobs/{p['id']}")
+    title = re.search(r'(?is)<h1[^>]*>(.*?)</h1>', body)
+    if not title:
+        raise Failed("couldn't read this Amazon page. Open it in the browser.")
+    heads = list(re.finditer(r'(?is)<h2[^>]*>(.*?)</h2>', body))
+    parts = []
+    for i, h in enumerate(heads):
+        name = html.unescape(re.sub(r'<[^>]+>', '', h.group(1))).strip()
+        if name.lower() in ('job details', 'share this job'):
+            continue
+        end = heads[i + 1].start() if i + 1 < len(heads) else len(body)
+        parts.append(f'### {name}\n{section_text(body[h.end():end])}')
+    loc = re.search(r'(?is)location-icon.*?<ul class="association-content">(.*?)</ul>', body)
+    places = [html.unescape(re.sub(r'<[^>]+>', '', x)).strip() for x in re.findall(r'(?is)<li>(.*?)</li>', loc.group(1))] if loc else []
+    return {'company': 'Amazon', 'role': html.unescape(re.sub(r'<[^>]+>', '', title.group(1))).strip(), 'location': '; '.join(places),
+            'deadline': '', 'pay': '', 'posted': '', 'description': '\n\n'.join(parts),
+            'questions': [], 'self_id': [], 'consent': [], 'form_note': ''}
+
+
+def bytedance(p):
+    """TikTok's and ByteDance's career sites (one system): the page is rendered with its sections."""
+    _, body = page(p['url'])
+    title = re.search(r'(?is)<title>(.*?)</title>', body)
+    sections = re.findall(r'(?is)<p class="text-\[3\dpx\][^"]*"[^>]*>(.*?)</p>\s*<p[^>]*>(.*?)</p>', body)
+    if not title or not sections:
+        raise Failed("couldn't read this careers page. Open it in the browser.")
+    text = re.sub(r'(\s*\|\s*)+', ' | ', html.unescape(re.sub(r'<[^>]+>', ' | ', re.sub(r'(?is)<(script|style)\b.*?</\1>', '', body))))
+    loc = re.search(r'\|\s*Location\s*\|\s*:\s*\|\s*([^|]+)', text)
+    pay = re.search(r'(The (hourly|annual|monthly)[^|]{0,80}?range for this position[^|]*?\$[\d,.]+\s*-\s*\$[\d,.]+)', text)
+    parts = [f"### {html.unescape(re.sub(r'<[^>]+>', '', h)).strip()}\n{section_text(c)}" for h, c in sections
+             if 'job information' not in h.lower()]
+    return {'company': p['company'], 'role': html.unescape(title.group(1)).strip(), 'location': loc.group(1).strip() if loc else '',
+            'deadline': '', 'pay': pay.group(1) if pay else '', 'posted': '', 'description': '\n\n'.join(parts),
+            'questions': [], 'self_id': [], 'consent': [], 'form_note': ''}
+
+
+def parse(url):
+    """Which site a link is on, and the ids its public data needs. (None, None) when it isn't supported."""
+    u = urllib.parse.urlparse(url.strip())
+    host, path = u.netloc.lower(), u.path
+    q = urllib.parse.parse_qs(u.query)
+    if host.endswith('greenhouse.io') or 'gh_jid' in q:
+        # EU boards (job-boards.eu.greenhouse.io) are served by the same boards-api host: checked 2026-11-17 with
+        # IMC and Veeam postings, which batches had sent to the browser until then.
+        m = re.match(r'/([^/]+)/jobs/(\d+)', path)
+        if host.endswith('greenhouse.io') and m and m.group(1) != 'embed':
+            return 'greenhouse', {'board': m.group(1), 'id': m.group(2)}
+        jid = (q.get('token') or q.get('gh_jid') or [None])[0]
+        if jid and jid.isdigit():
+            return 'greenhouse', {'board': (q.get('for') or [None])[0], 'id': jid}
+        return 'greenhouse', None
+    uuid = r'([0-9a-fA-F-]{36})'
+    if host == 'jobs.ashbyhq.com':
+        m = re.match(r'/([^/]+)/' + uuid, path)
+        return 'ashby', m and {'org': urllib.parse.unquote(m.group(1)), 'id': m.group(2).lower()}
+    if host in ('jobs.lever.co', 'jobs.eu.lever.co'):
+        m = re.match(r'/([^/]+)/' + uuid, path)
+        return 'lever', m and {'company': m.group(1), 'id': m.group(2), 'api': 'api.eu.lever.co' if '.eu.' in host else 'api.lever.co'}
+    if host.endswith('.myworkdayjobs.com') or host.endswith('.myworkdaysite.com'):
+        if host.endswith('.myworkdaysite.com'):
+            m = re.match(r'/(?:[a-z]{2}-[A-Z]{2}/)?recruiting/([^/]+)/([^/]+)/job/(.+?)/?(?:/apply.*)?$', path)
+            ids = m and {'host': host, 'tenant': m.group(1), 'site': m.group(2), 'rest': m.group(3)}
+        else:
+            m = re.match(r'/(?:[a-z]{2}-[A-Z]{2}/)?([^/]+)/job/(.+?)/?(?:/apply.*)?$', path)
+            ids = m and {'host': host, 'tenant': host.split('.')[0], 'site': m.group(1), 'rest': m.group(2)}
+        return 'workday', ids
+    if host in ('jobs.smartrecruiters.com', 'careers.smartrecruiters.com'):
+        m = re.match(r'/([^/]+)/(\d+)', path)
+        return 'smartrecruiters', m and {'company': m.group(1), 'id': m.group(2)}
+    if host == 'ats.rippling.com':
+        m = re.match(r'/(?:[a-z]{2}-[A-Z]{2}/)?([^/]+)/jobs/' + uuid, path)
+        return 'rippling', m and {'board': m.group(1), 'url': url.strip()}
+    if host.endswith('.oraclecloud.com'):
+        m = re.match(r'/hcmUI/CandidateExperience/([^/]+)/sites/([^/]+)/(?:job|requisitions/preview)/(\d+)', path)
+        return 'oracle', m and {'host': host, 'lang': m.group(1), 'site': m.group(2), 'id': m.group(3)}
+    bare = host.removeprefix('www.')
+    if bare == 'atlassian.com' or (host.endswith('.icims.com') and (host in ATLASSIAN_ICIMS or 'atlassian' in host)):
+        m = re.search(r'/(?:jobs|careers/details)/(\d+)', path)
+        return 'atlassian', m and {'id': m.group(1)}
+    if host.endswith('.icims.com'):
+        m = re.match(r'/jobs/(\d+)', path)
+        return 'icims', m and {'host': host, 'id': m.group(1)}
+    if bare == 'amazon.jobs':
+        m = re.match(r'/(?:[a-z]{2}(?:-[a-z]{2})?/)?jobs/(\d+)', path)
+        return 'amazon', m and {'id': m.group(1)}
+    if bare in ('lifeattiktok.com', 'careers.tiktok.com', 'jobs.bytedance.com', 'joinbytedance.com'):
+        return 'bytedance', {'url': url.strip(), 'company': 'ByteDance' if 'bytedance' in bare else 'TikTok'}
+    if host == 'apply.workable.com':
+        m = re.match(r'/([^/]+)/j/([0-9A-Za-z]+)', path)
+        return 'workable', m and {'account': m.group(1), 'shortcode': m.group(2).upper()}
+    # Taleo's career sections; Taleo Business Edition (*.tbe.taleo.net) pages carry JobPosting data, read as 'other'.
+    if host.endswith('.taleo.net') and not host.endswith('.tbe.taleo.net') and re.search(r'/careersection/[^/]+/jobdetail\.ftl$', path):
+        return 'taleo', (q.get('job') or [None])[0] and {'url': url.strip()}
+    if host in ('jobs.dover.com', 'app.dover.io'):
+        m = re.search(r'/' + uuid + r'(?:/|$)', path)
+        return 'dover', m and {'id': m.group(1).lower()}
+    if host == 'recruiting.paylocity.com':
+        m = re.search(r'/Recruiting/Jobs/(?:Details|Apply)/(\d+)', path, re.I)
+        return 'paylocity', m and {'id': m.group(1)}
+    if host.endswith('.eightfold.ai') or host == 'apply.careers.microsoft.com':  # Microsoft's careers site is an Eightfold one
+        # /careers/job/<id>, or ?pid=<id> on the older /careers links and on /careers/apply after Apply Now
+        m = re.search(r'/careers/job/(\d+)', path)
+        pid = m.group(1) if m else (q.get('pid') or [''])[0]
+        return 'eightfold', {'host': host, 'id': pid, 'url': url.strip()} if pid.isdigit() else None
+    if re.fullmatch(r'recruiting\d*\.ultipro\.(com|ca)|[a-z0-9-]+\.rec\.pro\.ukg\.net', host):
+        m = re.match(r'(/[^/]+/JobBoard/' + uuid + r')/Opportunity(?:Detail|Apply)\b', path, re.I)
+        jid = next((v[0] for k, v in q.items() if k.lower() == 'opportunityid'), '')
+        base = m and f'https://{host}{m.group(1)}/Opportunity'
+        return 'ukg', {'url': f'{base}Detail?opportunityId={jid}', 'apply': f'{base}Apply?opportunityId={jid}'} if m and jid else None
+    if host == 'workforcenow.adp.com':
+        jid = (q.get('jobId') or q.get('requisitionId') or [''])[0]
+        cid = (q.get('cid') or [''])[0]
+        return 'adp', {'cid': cid, 'id': jid} if re.fullmatch(uuid, cid) and re.fullmatch(r'\d+(_\d+)?', jid) else None
+    if host == 'myjobs.adp.com':
+        m = re.match(r'/([^/]+)/(?:cx/job-details|job/(\d+))', path)
+        jid = m and (m.group(2) or (q.get('reqId') or [''])[0])
+        return 'adp', {'site': m.group(1), 'id': jid} if jid and jid.isdigit() else None
+    if host == 'recruitingbypaycor.com':
+        client, jid = (q.get('clientId') or [''])[0], (q.get('id') or [''])[0]
+        return 'paycor', {'client': client, 'id': jid} if re.fullmatch(r'[0-9a-f]{32}', client) and re.fullmatch(r'[0-9a-f]{32}', jid) else None
+    if 'linkedin.com' in host:
+        return None, None  # never read LinkedIn (SKILL.md)
+    return 'other', {'url': url.strip()}
+
+
+# Atlassian's iCIMS sites, from the portal links in its own job list (2026-11-08)
+ATLASSIAN_ICIMS = {'careers-americas.icims.com', 'campus-americas.icims.com'}
+
+SITES = {'greenhouse': greenhouse, 'ashby': ashby, 'lever': lever, 'workday': workday,
+         'smartrecruiters': smartrecruiters, 'rippling': rippling, 'oracle': oracle, 'atlassian': atlassian,
+         'icims': icims, 'amazon': amazon, 'bytedance': bytedance, 'workable': workable, 'paylocity': paylocity, 'taleo': taleo, 'dover': dover,
+         'eightfold': eightfold, 'ukg': ukg, 'adp': adp, 'paycor': paycor, 'other': other}
+
+
+# ---- eligibility screen: the posting's own words against the profile, before anyone tailors for it ----
+
+# The patterns below run on a sentence in lower case with the dots of abbreviations dropped ("U.S." is "us",
+# "Ph.D." is "ph.d", "B.S." is "bs"), so a window like [^.]{0,40} isn't cut short by "U.S.".
+REQUIRE = re.compile(r'\b(must|required?|requires|requirement|mandatory|only|need(s|ed)? to|necessary|condition of|eligible|eligibility)\b')
+NOT_REQUIRED = re.compile(r'\b(not|no)\b (be )?(required|necessary|needed|a requirement)\b'
+                          # a label answered No: "US Citizenship Required for this Position: No" (Huntington Ingalls)
+                          r'|\brequired\b[^.:]{0,40}:\s*(no|none|n/?a|not required)\s*\.?$')
+# EEO statements list citizenship among the traits an employer ignores; those sentences rule no one out.
+EEO = re.compile(r'\b(without regard|regardless of|discriminat\w*|equal (employment )?opportunity|race|religion|protected (veteran|class|status)|affirmative action|'
+                 r'citizenship and immigration services|e-verify)\b')
+# "Must be a U.S. citizen, permanent resident, or authorized to work in the U.S." lets in anyone allowed to work.
+OR_AUTHORIZED = re.compile(r'\bor\b[^.]{0,40}\b(authori[sz]ed|eligible) to work\b|\bor (have|possess|hold) (valid |current )?(us )?work authori[sz]ation\b'
+                           r'|\btemporary residents?\b')  # "hires U.S. citizens, permanent residents, refugees, and temporary residents"
+CITIZEN = re.compile(r'\b(us|united states|american) citizen(ship|s)?\b')
+PERMANENT = re.compile(r'\b(permanent residen\w*|green card|lawful permanent|lpr)\b')
+US_PERSON = re.compile(r'\bus persons?\b|\bitar\b')
+CLEARANCE = re.compile(r'\b(security|secret|top secret|ts\s?/\s?sci|dod|government|federal|public trust)\b[^.]{0,30}\bclearance\b'
+                       r'|\bclearance\b[^.]{0,30}\b(polygraph|ts\s?/\s?sci|secret|top secret|public trust)\b')
+NO_CLEARANCE = re.compile(r'\bclearance\b[^.]{0,40}:\s*none\b|\bnone required\b')
+MAYBE = re.compile(r'\b(prefer\w*|a plus|desir\w*|nice to have|bonus|ideal\w*)\b')
+VISA = re.compile(r'\b(f-?1|j-?1)\b')
+# F-1 and J-1 are temporary (nonimmigrant) visas: "Individuals with temporary visas or who need sponsorship now or
+# in the future are not eligible for hire" (DriveTime) turns away an F-1 student without naming F-1.
+TEMP_VISA = re.compile(r'\b(temporary|nonimmigrant|non-immigrant) (work )?visas?\b')
+VISA_BAR = [
+    re.compile(r'\b(not|in)\s?eligible\b[^.]{0,60}\b(f-?1|j-?1|student visas?|international students?|visa holders?|(temporary|nonimmigrant|non-immigrant) visas?)\b'),
+    re.compile(r'\b(f-?1|j-?1)\b[^.]{0,160}\b(not eligible|ineligible|are not|cannot|will not|won\'t|not be considered)\b'),
+    re.compile(r'\b(temporary|nonimmigrant|non-immigrant) (work )?visas?\b[^.]{0,160}\b(not eligible|ineligible|not be considered)\b'),
+    re.compile(r'\bnot (open|available)\b[^.]{0,40}\b(f-?1|j-?1|student visas?|international students?|visa holders?|(temporary|nonimmigrant|non-immigrant) visas?)\b'),
+    re.compile(r'\b(not|cannot|unable to|won\'t|will not)\b[^.]{0,20}\b(hire|interview|employ|consider|accept)\b[^.]{0,80}\b(f-?1|j-?1|(temporary|nonimmigrant|non-immigrant) visas?)\b'),
+]
+# "F-1 visa holders with OPT who will require H-1B status ... will not be considered" is about OPT, after graduation.
+OPT_HOLDERS = re.compile(r'\b(with|on|using)\s+(optional practical training|opt)\b')
+# "...without sponsorship for employment visa status (e.g., H1B, TN, CPT, OPT)" counts CPT as sponsorship it won't support.
+NO_SUPPORT = re.compile(r'\b(without|not require|no|not|unable to|cannot|won\'t|will not|does not)\b[^.]{0,80}\b(sponsor\w*|visa support|immigration support)\b')
+# "This includes, but is not limited to: F1-OPT, F1-CPT, H-1B" continues the sentence before it.
+FUTURE_WORDS = re.compile(r'\b(future|would need|will need|later|within (a|the next) (few )?years?|eventually|continued)\b')
+INCLUDES = re.compile(r'^(this|these|that|which) (includes?|applies to)\b|^(includes?|including)\b|\bbut (is )?not limited to\b')
+LABELLED = re.compile(r'^(work authori[sz]ation|citizenship|security clearance|clearance)[^:]{0,20}:')
+# "Must be a U.S. person ... or otherwise eligible for an export license", "an offer may depend on an export license"
+LICENSED = re.compile(r'\bor\b[^.]{0,60}\blicen[cs]e|\b(subject to|depend\w* on|contingent (on|upon)|obtain\w*|require\w*|need\w*) (an? )?(us )?(export|government)?\s*(control )?licen[cs]e')
+EXPORT_ACCESS = re.compile(r'\baccess\b[^.]{0,80}\bexport.?control|\bexport.?controlled\b[^.]{0,40}\baccess\b')
+# These two keep the case: "OPT" and "CPT" in capitals, so "opt in" doesn't count.
+# Only CPT counts: an intern works on CPT, and OPT (STEM OPT, Form I-983) comes after graduation, like sponsorship.
+NO_TRAINING = re.compile(r'\b([Nn]ot|[Uu]nable to|[Cc]annot|[Cc]an ?not|[Ww]on\'?t|[Ww]ill not|[Dd]oes not|[Dd]o not|[Dd]oesn\'?t|[Dd]on\'?t)\b[^.]{0,50}'
+                         r'\b(support|accept|sponsor|sign|consider|provide|offer|allow|execute)\w*\b[^.]{0,160}(\bCPT\b|[Cc]urricular [Pp]ractical [Tt]raining)')
+TRAINING_NO = re.compile(r'(\bCPT\b|[Cc]urricular [Pp]ractical [Tt]raining)[^.]{0,40}\b(not (be )?(accepted|supported|eligible|available|considered)|ineligible)\b')
+# "We don't sponsor, but OPT and CPT students are welcome" is the opposite.
+TRAINING_OK = re.compile(r'\b(welcome|encouraged|eligible to apply|can apply|may apply|are accepted|is accepted|we (do )?support|will consider|consider applicants)\b'
+                         r'|\b(cpt|opt|f-?1)\b[^.]{0,40}\b(are|is) eligible\b')
+# The sentence before "This includes ... F1-CPT": "Wellmark is not considering applicants ... that require any type of
+# immigration sponsorship", "Work visa sponsorship is not available for this role."
+NO_SPONSOR_BEFORE = re.compile(r'\b(not|unable to|cannot|won\'?t|will not|does not|do not)\b[^.]{0,90}\bsponsor'
+                               r'|\bsponsor\w*[^.]{0,30}\bnot (be )?(available|offered|provided|possible|supported)\b|without sponsorship|not eligible')
+# "Other than verification of employment" is the one document CPT needs, so whether it rules the user out is a judgment.
+TRAINING_MAYBE = re.compile(r'\bother than\b|\bexcept\b')
+# "Requiring future sponsorship (for example, following F-1 OPT/CPT) are not eligible" is about sponsorship.
+FUTURE_SPONSOR = re.compile(r'\bsponsor\w*[^.]{0,80}\b(future|continued|following|extend\w*)\b|\b(future|continued)\b[^.]{0,40}\bsponsor')
+SHORT_HEADING = re.compile(r'^[^.]{0,60}:$|^\S+(\s+\S+){0,2}$')
+PERMANENT_AUTH = re.compile(r'\bpermanent\b[^.]{0,30}\b(work|employment)\s+authori[sz]ation\b|\bpermanently authori[sz]ed\b'
+                            r'|\bauthori[sz](ed|ation) to (work permanently|permanently work)\b'  # Koch: "Legal authorization to work permanently"
+                            # Docusign: "authorized to work in the United States on a full-time, permanent basis without the
+                            # need for current or future sponsorship" (two postings tailored and dropped, 2026-12-09);
+                            # Takeda: "authorized to work in the U.S. on a permanent basis without requiring sponsorship"
+                            r'|\bauthori[sz](ed|ation) to work\b[^.]{0,60}\bon an? (full[- ]time,? )?(permanent|unlimited) basis\b'
+                            # GE Vernova: "Must have the ability to work in the United States for an unlimited amount of
+                            # time without sponsorship" (tailored and dropped, 2026-12-11)
+                            r'|\bwork\b[^.]{0,40}\bfor an unlimited (amount of time|period( of time)?|time)\b')
+PREFERRED_HEAD = re.compile(r'\b(prefer\w*|nice to have|bonus|pluses|desired|ideal\w*)\b', re.I)
+HEADING_WORDS = re.compile(r'\b(qualifications?|requirements?|skills|about|what you|who you|you will|you\'ll|we\'re looking|we are looking|'
+                           r'responsibilit\w*|benefits|nice to have|bonus|preferred|minimum|basic|required|desired|eligibility|education)\b', re.I)
+# "Candidate must possess unrestricted authorization to work in the United States" (Molina, 2026-11-22) too.
+UNRESTRICTED = re.compile(r'\b(unrestricted|without (any )?restrictions?)\b[^.]{0,40}\b(right to work|work authori[sz]ation|authori[sz](ation|ed) to work)\b'
+                          r'|\bauthori[sz]ed to work\b[^.]{0,60}\bwithout (any )?restrictions?\b')
+# The posting naming the role as one of a kind the user doesn't want: "the Workplace AI Pre-Sales internship" (Trace3,
+# 2026-11-22), whose title ("Workplace AI Intern") reads as AI work. Only ever a check: main reads the posting.
+SELF_KIND = re.compile(r'\b(pre-?sales|sales|marketing|business development|account management|recruiting)\s+(internships?|interns?|role|position)\b')
+NO_SPONSOR = re.compile(r'\b(not|unable to|cannot|won\'?t|will not|does not|do not)\b[^.]{0,40}\bsponsor')
+GRAD_ONLY = re.compile(r'\b(ph\.?\s?d|doctoral|doctorate|master[\'’]?s|mba|graduate (degree|program|student)s?|post[- ]?graduates?)\b')  # not "post-graduation"
+UNDERGRAD = re.compile(r'\b(bachelor\w*|undergrad\w*|bs|ba|bsc|beng|bachelors|baccalaureate|freshm[ae]n|sophomores?|juniors?|seniors?)\b'
+                       r'|\b(college|university)\b[^.]{0,20}\bor (an? )?(master|ph\.?d|graduate|doctoral)')
+# "Currently pursuing or recently completed an advanced degree in ... with preference of a PhD" (Cotiviti, 2026-12-13): the
+# advanced degree is the requirement, whatever the sentence prefers within it, so a preference word doesn't cancel it.
+# A plain requirement ("Currently pursuing a Master's or PhD in ...") in a posting that never mentions undergraduates: a skip,
+# not a check. Of about 2,550 saved postings (2026-12-27), 55 are skipped by this and none of them had been applied to. The
+# wordings that were:
+# "Graduate students are highly encouraged to apply", "enrolled in an accredited college or university or enrolled to continue
+# their education in an accredited graduate program".
+GRAD_STATED = re.compile(r'\b(pursuing|enrolled|enroll?ment|working towards?|in the process of obtaining|looking for|seeking)\b[^.]{0,90}' + GRAD_ONLY.pattern)
+GRAD_SOFT = re.compile(r'\b(encouraged|welcome|continue|college|also|ideally|ideal|or equivalent|e\.?g|for example|such as|plus)\b')
+UNDERGRAD_SAID = re.compile(r'\b(bachelor\w*|undergrad\w*|under-graduate\w*|bs|ba|bsc|bse|beng|baccalaureate|freshm[ae]n|sophomores?|rising (juniors?|seniors?)|'
+                            r'juniors? (or|and|/) (rising )?seniors?|(junior|senior) (year|standing|status)|four-year|4-year|all (degree|class) levels)\b')
+ADVANCED = re.compile(r'\b(pursuing|enrolled in|completed|completion of|hold|holding|have)\b[^.]{0,30}\b(an? )?(advanced|post[- ]?graduate|graduate[- ]level) degree\b')
+ENROLLED = re.compile(r'\b(enrolled|pursuing|in the process of obtaining|working towards?|candidates?|students?)\b')
+# Who the posting is for, without "must" or "required": a qualification line that starts "Pursuing a Master's or PhD
+# in ..." (Medpace), "Actively pursuing a graduate degree" (Waters), "Candidates should be pursuing a Ph.D." (Analog
+# Devices), "We're looking for Master's and PhD students" (HPE Labs). Nine of twenty graduate-only postings the user
+# skipped by 2026-12-09 had passed the screen as ok this way.
+SEEKS = re.compile(r'^(currently |actively )?(pursuing|enrolled|working towards?)\b|\b(candidates|applicants|you|students)\s+(should|must|will)\s+be\b'
+                   r'|\b(looking for|seeking|welcome|welcoming)\b[^.]{0,40}\b(students|post[- ]?graduates)\b')  # "We welcome postgraduates, researchers, PhD students"
+# Words that name hardware work in a posting's text. A title that names no kind of role ("Systems Engineering Intern",
+# "Engineering Internship") whose text names more of these than software or data words (SOFT_WORDS) reads like a
+# hardware role: a check for main, never a skip. Calibrated on the 1,423 saved postings of 2026-12-09: of the 136
+# with such titles, it marked 4 the user had skipped as hardware and 3 they had applied to (Philips' product lab and
+# GlobalFoundries' CPU design before roleTypes, SRC's mixed hardware and software role). Business words don't
+# separate: on titles like "Marketing Analytics Intern" they marked 8 postings the user applied to and 5 they skipped.
+HARD_WORDS = re.compile(r'\b(verilog|systemverilog|vhdl|rtl|fpga|asic|cadence|spice|pcb|oscilloscopes?|soldering|circuits?|analog|'
+                        r'electrical engineering|mechanical engineering|wafers?|tape-?out|uvm|timing closure|signal integrity|schematics?|'
+                        r'lab equipment|test benches|test bench|rf|antennas?|semiconductors?|solidworks|cad|labview|plc|multimeters?|'
+                        r'power electronics|microcontrollers?|electronics|silicon|transistors?|hardware|'
+                        # shop and field work (7-Eleven's robot building, Echodyne's drone flight tests, 2026-12-15). Not optics, lasers or
+                        # fabrication: KLA's company text names them on its software postings.
+                        r'cnc|machining|3d print\w*|mechatronics|electromechanical|clean ?rooms?|wet[- ]labs?|radar|drones?|flight tests?|'
+                        r'aerospace engineering)\b')
+# Hands-on lab and shop work. A title that fits only through a loose word ("Robotics Engineering Intern") is checked
+# only when its posting names three of these: company text names a few hardware words on many software postings.
+SHOP_WORDS = re.compile(r'\b(lasers?|optics|cnc|machining|fabrication|3d print\w*|mechatronics|electromechanical|clean ?rooms?|'
+                        r'wet[- ]labs?|drones?|flight tests?|soldering|oscilloscopes?|multimeters?|solidworks|test benche?s?|'
+                        r'lab equipment|machine tools?)\b')
+SOFT_WORDS = re.compile(r'(?<![\w+#])(python|java|javascript|typescript|c\+\+|c#|golang|rust|sql|react|node\.?js|kubernetes|docker|aws|azure|'
+                        r'gcp|linux|git|apis?|back-?end|front-?end|full[- ]stack|software|machine learning|deep learning|pytorch|'
+                        r'tensorflow|data pipelines?|etl|spark|pandas|numpy|llms?|algorithms?|computer science|coding|programming|'
+                        r'scripting|ci/cd|devops|cloud|data science|statistic\w*|databases?|web|mobile|microservices?|code)(?![\w+#])')
+
+
+def reads_hardware(p, st):
+    """(check, why, sentence) when an unclear title's posting names more hardware than software or data words. A title
+    that fits only through a loose word counts as unclear too: 7-Eleven's "Robotics Engineering Intern" was a
+    fabrication role (2026-12-15)."""
+    wanted = st.get('wanted')
+    if not wanted or 'hardware' in wanted:
+        return None
+    fit = fi.listing_fits(p['role'], p.get('url'), wanted)
+    strong, weak = fi.role_kinds(p['role'])
+    loose = bool(fit and not strong and weak & wanted)
+    if fit is not None and not loose:
+        return None
+    text = html.unescape(p['description'] or '').lower()
+    hard = sorted({m.group(0) for m in HARD_WORDS.finditer(text)})
+    soft = {m.group(0) for m in SOFT_WORDS.finditer(text)}
+    if len(hard) < 3 or len(hard) <= len(soft):
+        return None
+    if loose and len({m.group(0) for m in SHOP_WORDS.finditer(text)}) < 3:
+        return None
+    best = max((s for s, _, _ in sentences(html.unescape(p['description'] or ''))), key=lambda s: len(set(HARD_WORDS.findall(s.lower()))), default='')
+    return ('check', f"reads like a hardware role ({', '.join(hard[:6])}; {len(soft)} software or data words)", best)
+# Kept whole when splitting sentences: "U.S.", "e.g.", "Ph.D.", "Inc."
+ABBREV = re.compile(r'(?:\b[A-Za-z]\.){2,}|\b(?:e\.g|i\.e|etc|inc|ltd|vs|incl|approx|ph\.d|no)\.', re.I)
+
+
+def undotted(s):
+    return re.sub(r'\b([A-Za-z])\.', r'\1', s)
+
+
+def user_status(prof):
+    """What the screen needs from profile.json: citizen (True/False/None), permanent resident, visa, degree, below senior."""
+    sys.path.insert(0, HERE)
+    from find_internships import below_senior, degree_level, wanted_roles  # same readings as the queue search
+    # profile.json has no citizenship field of its own (autointernship/shared.js defaults()); a visa in workAuthDetails,
+    # or needing sponsorship, means not a citizen or permanent resident, as find_internships.py reads it too.
+    cz, auth = norm(prof.get('citizenship')), norm(prof.get('workAuthDetails'))
+    visa = re.search(r'\b(f ?1|j ?1|h ?1 ?b|opt|cpt|tn|visa)\b', auth)
+    if cz:
+        citizen = cz in ('united states', 'usa', 'us', 'united states of america', 'american')
+    elif visa or prof.get('needsSponsorship') == 'yes':
+        citizen = False
+    else:
+        citizen = True if re.search(r'\bu ?s citizen', auth) else None
+    degree = prof.get('degree') or ((prof.get('education') or [{}])[0] or {}).get('degree', '')
+    term = re.search(r'(summer|fall|winter|spring)\s+(20\d{2})', str(prof.get('internshipTerm', '')), re.I)
+    year = int(term.group(2)) if term else dt.date.today().year
+    avail = str(prof.get('availableFrom') or '').strip()
+    days = dates_in(avail, year)
+    until = str(prof.get('availableUntil') or '').strip()
+    ends = dates_in(until, year)
+    st = {'citizen': citizen, 'permanent': bool(re.search(r'green card|permanent resident|\blpr\b', auth)),
+            'visa': visa.group(0).upper().replace(' ', '-') if visa else '', 'degree': degree_level(degree),
+            'below_senior': below_senior(prof, term.group(0) if term else 'Summer 2027'), 'sponsor': prof.get('needsSponsorship') == 'yes',
+            # the earliest day the user can start: a month alone ("June 2027") means its first day
+            'available_from': days[0][2] if days else None, 'available_text': avail, 'year': days[0][2].year if days else year,
+            # the last day the user can work: a month alone ("August 2027") means its last day
+            'available_until': ends[-1][3] if ends else None, 'available_until_text': until,
+            'season': term.group(1).lower() if term else None, 'wanted': wanted_roles(prof)}
+    if str(prof.get('applyDespiteDates') or '').strip().lower() == 'yes':
+        # The same reading for a user who applies whatever the dates (the user's call, 2026-12-27): only a start in the school
+        # year still counts, and no length is too long. date_note() says what doesn't fit.
+        st['loose'] = dict(st, summer=summer_only(st), available_until=None, available_text=f'{avail} by two months or more',
+                           available_from=st['available_from'] and st['available_from'] - dt.timedelta(days=SCHOOL_YEAR_DAYS))
+    return st
+
+
+SCHOOL_YEAR_DAYS = 60  # a job that starts this long before availableFrom is work during the school year
+
+
+MONTH_ABBR = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec']
+# "May 17", "May 17, 2027", "June 2027", "in May"; "6/1/2027" only with a year ("24/7", "3/5 days" aren't dates).
+# A month name without a day or year counts only after a word that puts a date there, since "may" is also a verb.
+DATE_WORDS = re.compile(r'\b(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|'
+                        r'nov(?:ember)?|dec(?:ember)?)\.?(?:\s+(\d{1,2})(?:st|nd|rd|th)?\b)?(?:,?\s+(20\d{2}))?\b'
+                        r'|\b(\d{1,2})/(\d{1,2})/(20\d{2})\b', re.I)
+# ...or after a colon ("Work Period: May through August", SharkNinja 2026-11-20), unless it's the verb ("Start date: may vary").
+MONTH_ONLY_AFTER = re.compile(r'(\b(in|on|of|from|by|early|mid|late|beginning|end|starting|beginning in|through|until)|:)\s*-?\s*$')
+MAY_VERB = re.compile(r'\s+(vary|be|change|differ|depend|include|require|apply|also|not|have|need|work|start|begin)\b')
+# "May/June", "May or June", "June and July": a month right after another date in a list
+MONTH_LISTED = re.compile(r'(\/|\b(or|and|to|through)\s+((early|mid|late)\s*-?\s*)?)$')
+# ...or one that starts a range of months: "Timeframe: Summer (May-Aug 2027)" (Symbotic; two of its postings went
+# out before the user's start date, 2026-11-26 and 12-09, as only "Aug 2027" was read). Not "May vary".
+MONTH_RANGE_NEXT = re.compile(r'\s*(-|–|—|\bto\b|\bthrough\b|\bthru\b)\s*(jan(uary)?|feb(ruary)?|mar(ch)?|apr(il)?|may|june?|july?|'
+                              r'aug(ust)?|sept?(ember)?|oct(ober)?|nov(ember)?|dec(ember)?)\b')
+
+
+def dates_in(text, year):
+    """(start, end, first day, last day) of each date in the text. A month alone spans the whole month."""
+    import calendar
+    out = []
+    for m in DATE_WORDS.finditer(text):
+        if m.group(4):
+            mo, day, yr = int(m.group(4)), int(m.group(5)), int(m.group(6))
+        else:
+            mo = MONTH_ABBR.index(m.group(1)[:3].lower()) + 1
+            day, yr = (int(m.group(2)) if m.group(2) else None), (int(m.group(3)) if m.group(3) else year)
+            before = text[:m.start()]
+            listed = out and m.start() - out[-1][1] <= 14 and MONTH_LISTED.search(before)
+            ranged = MONTH_RANGE_NEXT.match(text, m.end())
+            if day is None and not m.group(3) and not MONTH_ONLY_AFTER.search(before) and not listed and not ranged:
+                continue
+            if day is None and not m.group(3) and m.group(1).lower() == 'may' and before.rstrip().endswith(':') and MAY_VERB.match(text, m.end()):
+                continue
+            if not m.group(3):
+                # "May/June 2027": the year after the list belongs to every month in it
+                later = re.match(r'\s*(\/|or|and|to|through|-|–)\s*[a-z]+\.?(\s+\d{1,2}\w*)?,?\s+(20\d{2})', text[m.end():])
+                yr = int(later.group(3)) if later else yr
+        if not 1 <= mo <= 12:
+            continue
+        last = calendar.monthrange(yr, mo)[1]
+        if day is not None and not 1 <= day <= last:
+            continue
+        out.append((m.start(), m.end(), dt.date(yr, mo, day or 1), dt.date(yr, mo, day or last)))
+    return out
+
+
+# A start date the posting sets: "must be available to start on May 17", "the program runs from May 26 to August 14",
+# "Internship program begins Monday, May 24, 2027". Not dates about applying, interviews, graduation or offers.
+# "This is a 10-week program, May 24th - July 30th" (Lowe's) names the program's dates without a start word, and so
+# does "Time Frame: June 1, 2027, through August 6, 2027" (TruStage, 2026-11-22).
+START_WORDS = re.compile(r'\b(start(s|ing)?|begin(s|ning)?|commenc(e|es|ing)|kicks? off|first day|report(ing)? date|runs from|time ?frame|'
+                         r'(program|internship|cohort) (runs|dates?|period|will run|takes place)|work (period|dates?)|available (from|beginning)|'
+                         r'\d{1,2}[- ]weeks? (summer )?(program|internship))\b')
+NOT_START = re.compile(r'\b(appl(y|ied|ying|ications?)|deadline|posted|interview\w*|clos(e|es|ing)|review(ed|ing)?|graduat\w*|offers?|'
+                       r'decisions?|notif\w*|submi\w*|recruit\w*|career fair|info(rmation)? sessions?|webinars?|events?|salary|pay)\b')
+# "Interns may start as early as May 18" or "June 1 or later" sets no limit on a later start.
+START_ANY_LATER = re.compile(r'\b(as early as|or later|or after|no earlier than|at the earliest)\b')
+START_HEDGE = re.compile(r'\b(typically|usually|generally|normally|tentative\w*|approximately|approx|around|roughly|flexib\w*|prefer\w*|'
+                         r'ideal\w*|may|might|expected|estimated|anticipated|tbd|subject to change|or later|later start|var(y|ies)|depending|negotiable)\b')
+
+
+def early_start(low, st, several_terms=True):
+    """'skip' or 'check' when the sentence sets a start date before the user's availableFrom, else None. Every start
+    date it offers has to be too early ("June 1 or June 15" with June 10 is fine); in a range, only the first counts.
+    several_terms: the posting also names the user's term, so a line about another one is about that other term."""
+    first = st.get('available_from')
+    if not first or NOT_START.search(low) or START_ANY_LATER.search(low):
+        return None
+    # A line about another term in a posting that lists several ("Winter (Starts January/February 2027)"). In a posting
+    # that never names the user's term, it's the posting's own: "Cloud Engineer Intern or Co-op (2027 Spring Semester)
+    # starting in January 2027" (Vestmark, 2026-11-22, which went to a batch as a summer internship).
+    seasons = set(re.findall(r'\b(winter|spring|summer|fall|autumn)\b', low))
+    if several_terms and seasons and st.get('season') and st['season'] not in seasons:
+        return None
+    word = START_WORDS.search(low)
+    if not word:
+        return None
+    found = [d for d in dates_in(low, st['year']) if d[0] >= word.start()]
+    if not found:
+        return None
+    # Other start dates offered: "May 24th and June 14th", "May or June", "May/June"; not the end of a range.
+    options = [found[0]] + [d for d in found[1:] if re.search(r'(\/|\b(or|and)\s+((early|mid|late)\s*-?\s*|the (beginning|end) of\s+)?)$', low[:d[0]])]
+    # "beginning in May-June", "Mid May- Mid June": a short range is a window to start in, not the program's dates
+    if len(found) > 1 and re.search(r'(-|–|\bto|\bthrough|\buntil)\s*((early|mid|late)\s*-?\s*)?$', low[:found[1][0]]) \
+            and (found[1][2] - found[0][2]).days <= 45:
+        options.append(found[1])
+    if any(last >= first for _, _, _, last in options):
+        return None
+    plain = low
+    for s, e, _, _ in reversed(dates_in(low, st['year'])):  # "in May" isn't the hedge "may"
+        plain = plain[:s] + ' ' + plain[e:]
+    return 'check' if START_HEDGE.search(plain) else 'skip'
+
+
+# Work months in a title: "Data Science Intern (May to August)", "... Intern - May-Aug 2027" (SharkNinja, 2026-11-20,
+# whose posting text says only "Work Period: May through August").
+MONTH_NAME = (r'(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|'
+              r'oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)')
+# A year may follow either month: "AI Security Research Intern - (September 2026 – May 2027)" (Carnegie Mellon,
+# 2026-11-20) went through as months alone, which read as September to May of the term's year.
+TITLE_MONTHS = re.compile(rf'\b{MONTH_NAME}\.?\s*(20\d\d)?\s*(?:-|–|—|to|through|thru)\s*{MONTH_NAME}\.?\s*(20\d\d)?\b')
+
+
+def title_early(title, st):
+    """early_start() on the work months a title names, else None. A range that wraps past December without a first
+    year ("September - May 2027") starts the year before its end."""
+    m = TITLE_MONTHS.search(undotted(str(title or '')).lower())
+    if not m:
+        return None
+    start, y1, end, y2 = m.groups()
+    if not y1 and MONTH_ABBR.index(start[:3]) > MONTH_ABBR.index(end[:3]):
+        y1 = str(int(y2 or st.get('year') or dt.date.today().year) - 1)
+    return early_start(f"runs from {start} {y1 or ''} to {end} {y2 or ''}", st)
+
+
+# A work period written as a date range with no start word, which early_start() doesn't read: "Position Dates:
+# June 7, 2027 – August 13, 2027" (Insulet), "Duration: May-August 2027", "Option 1: May 24, 2027 – August 6, 2027"
+# (ICE), "planned to occur between Monday, May 17 and Friday, August 6, 2027" (Panasonic), "10-week paid internship
+# (June 1 - August 6)" (National Life), "the 8-week summer program (6/7-7/30)" (UDig), "Summer 2027: May – August"
+# (Persona), "available to work full-time from June 7, 2027 to August 13, 2027" (Tanium). In the 2026-11-22/23
+# batches about 15 such postings were tailored for and then skipped by hand.
+WEEKDAY = r'(?:(?:mon|tues?|wed(?:nes)?|thu(?:rs)?|fri|sat(?:ur)?|sun)(?:day)?\.?,?\s+)?'
+DAY_YEAR = r'(?:\s+(\d{1,2})(?:st|nd|rd|th)?\b)?(?:,?\s+(20\d\d))?'
+NAMED_RANGE = re.compile(rf'\b(between\s+)?{WEEKDAY}{MONTH_NAME}\.?{DAY_YEAR},?\s*(-|–|—|\bto\b|\bthrough\b|\bthru\b|\buntil\b|\band\b)\s*'
+                         rf'(?:(?:early|mid|late)\s*-?\s*)?{WEEKDAY}{MONTH_NAME}\.?{DAY_YEAR}')
+# Years have four digits or two: "(weeks of 6/7/27-8/16/27)" (Tactile Medical, 2026-12-11, tailored and dropped).
+NUM_RANGE = re.compile(r'(?<![\d/])(\d{1,2})/(\d{1,2})(?:/((?:20)?\d\d))?\s*(?:-|–|—|\bto\b|\bthrough\b|\buntil\b)\s*'
+                       r'(\d{1,2})/(\d{1,2})(?:/((?:20)?\d\d))?(?![\d/])(?!\s*(time|fte|of|days?|hours?|weeks?)\b)')  # not "1/2-3/4 time"
+# The sentence has to be about the job's own dates. Ranges about school, perks or the office aren't
+# ("enrolled for the January – May 2027 semester", "Summer Fridays (May – September)").
+# "Ability to work on-site in the Chicago office from June 1 through August 13, 2027" (Union Tank Car, two postings
+# tailored and dropped on 2026-12-09) and "Timeframe: ..." count too.
+PERIOD_CONTEXT = re.compile(r'\b(intern\w*|co-?ops?|programs?|position|term|dates?|duration|periods?|timing|sessions?|'
+                            r'cohort|assignment|placement|rotation|availab\w*|full[- ]time|employment|time ?frames?|'
+                            r'(able|ability) to work|on-?site|in-?person)\b')
+NOT_PERIOD = re.compile(r'\b(summer fridays?|holidays?|benefits?|enroll\w*|academic|classes|coursework|tuition|open house|blackout|'
+                        r'postings?|remains? open|open (from|until|through))\b')  # "This posting will remain open from ..."
+# "Option 1: ...", "Timing: ...", "Summer 2027: ...": a short label, then the range
+PERIOD_LABEL = re.compile(r"^[a-z0-9][a-z0-9 &/()'.-]{0,40}:\s*$")
+PERIOD_MIN_DAYS = 46  # a shorter range is a window to start in ("start between May 24 and June 7"), not the job
+# Right after a start word, a range is when the job may start ("a 12-consecutive-week, in-person internship
+# starting between May and July", Reliable Robotics), so its end is the latest start.
+START_WINDOW = re.compile(r'\b(start\w*|begin\w*|commenc\w*)(\s+\S+){0,2}\s*$')
+
+
+def period_dates(m1, d1, y1, m2, d2, y2, year):
+    """(first day, last day it could start, end) of a range; a month alone spans the month. Missing years come
+    from the other end, else the term's year; "September – May 2027" starts the year before."""
+    import calendar
+    y1, y2 = (int(y1) if y1 else None), (int(y2) if y2 else None)
+    if y2 is None:
+        y2 = (y1 + (m1 > m2)) if y1 else year
+    if y1 is None:
+        y1 = y2 - 1 if m1 > m2 else y2
+    try:
+        first = dt.date(y1, m1, d1 or 1)
+        latest = dt.date(y1, m1, d1 or calendar.monthrange(y1, m1)[1])
+        end = dt.date(y2, m2, d2 or calendar.monthrange(y2, m2)[1])
+    except ValueError:
+        return None
+    return first, latest, end
+
+
+def work_periods(low, st, several_terms=True, context=False):
+    """The work periods a sentence gives as date ranges: [(latest start day, hedged, start has a day)]. Only ranges
+    of the term's year that last PERIOD_MIN_DAYS or more. context: the sentence is a choice under a question about
+    the job's dates, so it needs no context word of its own."""
+    year = st.get('year')
+    if not st.get('available_from') or NOT_START.search(low) or NOT_PERIOD.search(low) or START_ANY_LATER.search(low):
+        return []
+    seasons = set(re.findall(r'\b(winter|spring|summer|fall|autumn)\b', low))
+    if several_terms and seasons and st.get('season') and st['season'] not in seasons:
+        return []  # "Fall 2027: August – December" in a posting that lists several terms
+    found = []
+    for m in NAMED_RANGE.finditer(low):
+        if m.group(5) == 'and' and not m.group(1):
+            continue  # "May and June" is a list; "between May 17 and August 6" is a range
+        m1, m2 = MONTH_ABBR.index(m.group(2)[:3]) + 1, MONTH_ABBR.index(m.group(6)[:3]) + 1
+        d1, d2 = (int(m.group(3)) if m.group(3) else None), (int(m.group(7)) if m.group(7) else None)
+        found.append((m.start(), m.end(), period_dates(m1, d1, m.group(4), m2, d2, m.group(8), year)))
+    for m in NUM_RANGE.finditer(low):
+        a, b = (int(m.group(1)), int(m.group(2))), (int(m.group(4)), int(m.group(5)))
+        y1, y2 = (('20' + y if y and len(y) == 2 else y) for y in (m.group(3), m.group(6)))
+        if 1 <= a[0] <= 12 and 1 <= b[0] <= 12:
+            found.append((m.start(), m.end(), period_dates(a[0], a[1], y1, b[0], b[1], y2, year)))
+    # A range that has already begun isn't the job's coming dates ("Posting Period: 10/20/2026 - 01/15/2027").
+    today = dt.date.today()
+    found = [(s, e, p) for s, e, p in found
+             if p and p[2].year == year and (p[2] - p[0]).days >= PERIOD_MIN_DAYS and p[0] > today]
+    if not found:
+        return []
+    found = [(s, e, (p[0], p[2], p[2]) if START_WINDOW.search(low[:s]) else p) for s, e, p in found]
+    if not (context or PERIOD_CONTEXT.search(low) or PERIOD_LABEL.match(low[:min(s for s, _, _ in found)])):
+        return []
+    plain = low
+    for s, e, _ in sorted(found, reverse=True):
+        plain = plain[:s] + ' ' + plain[e:]
+    for s, e, _, _ in reversed(dates_in(plain, year)):  # "in May" isn't the hedge "may"
+        plain = plain[:s] + ' ' + plain[e:]
+    hedged = bool(START_HEDGE.search(plain))
+    # Months alone over five months or more ("a full-time internship between May–September", "January to August
+    # 2027") name the season or a long co-op term the job falls in, not its dates: a check.
+    out = []
+    for s, e, p in found:
+        days = bool(re.search(r'\d{1,2}\b', re.sub(r'20\d\d', '', low[s:e])))
+        out.append((p[1], hedged or (not days and months(p) >= 5), days and p[0] == p[1]))
+    return out
+
+
+def months(period):
+    """Calendar months a period touches: May to September is 5."""
+    first, _, end = period
+    return (end.year - first.year) * 12 + end.month - first.month + 1
+
+
+# A length the user's window (availableFrom to availableUntil) is too short for: "Available for a 4+ month co-op"
+# (Analog Devices, 2026-11-20), "a minimum of 6 months", "(8 months/40 hours per week)" in a title (Bosch, Rockwell).
+# A range counts from its low end ("6 months - 8 months", "4-8 months"). Only ever a check: the user may be able to
+# stay longer.
+LENGTH = re.compile(r'(?<![\d.])\b(\d{1,2}|two|three|four|five|six|seven|eight|nine|ten|twelve)\s*(?:(?:-|–|to)\s*\d{1,2}\s*)?(\+)?\s*-?\s*'
+                    r'(months?|mos?|weeks?|wks?)\b')  # not the 5 of "2.5-3 months" (Domino)
+LENGTH_WHAT = re.compile(r'\b(co-?ops?|internships?|program|assignment|rotation|placement)\b')
+LENGTH_NEED = re.compile(r'\+|\b(at least|minimum|min|available|availability|commit\w*|must|required?|requires|lasts?|duration|length)\b')
+# "6 months of experience", "within 6 months", "a 6-month period", "6 months remaining in your program",
+# "6+ months demonstrated internship or project work" (SpaceX), "at least four months post-internship" (Intuit)
+LENGTH_AFTER_NOT = re.compile(r'\s*(of|ago|after|before|prior|following|probation\w*|notice|period|old|remaining|left|until|from|'
+                              r'post|demonstrated|experience|exposure)\b')
+LENGTH_BEFORE_NOT = re.compile(r'\b(within|every|per|last|past|next|first|in the)\s*$')
+
+
+def too_long(text, st, title=False):
+    """'N months' (or weeks) when the text sets a length longer than the user's available window, else None."""
+    first, last = st.get('available_from'), st.get('available_until')
+    if not first or not last or (not title and not (LENGTH_WHAT.search(text) and LENGTH_NEED.search(text))):
+        return None
+    if not title and re.search(r'\bgraduat', text):  # "a graduation date ... at least four months post-internship"
+        return None
+    for m in LENGTH.finditer(text):
+        if not title and (LENGTH_AFTER_NOT.match(text, m.end()) or LENGTH_BEFORE_NOT.search(text[:m.start()])):
+            continue
+        n = WORD_NUM.get(m.group(1)) or int(m.group(1))
+        months = m.group(3).startswith('mo')
+        if n * (30 if months else 7) > (last - first).days + 8:  # a week's slack: "4 months" isn't 4 x 30 days exactly
+            return f"{n}{'+' if m.group(2) else ''} {'months' if months else 'weeks'}"
+    return None
+
+
+# An internship worked part-time or through the school year, which a user free only for the summer can't do: "This
+# is a year-round, Full or Part -Time, flexible internship based on school schedule" (Navy Federal), "expected to
+# start as soon as possible in 2027 on part-time hours (10-20 hours a week)" (Live Nation). From 40 SimplifyJobs "N/A"
+# listings read on 2026-11-20, 5 were this kind (a sixth, "Flexible schedule, up to 20 hours per week", says nothing
+# about when). Part-time hours in the summer are no conflict ("15-20 hours a week for 10-12 weeks" in a summer
+# program), so only work in the school year or a job called part-time counts. Not counted, from 1,102 saved postings:
+# Workday's "(Part time)" after the location (many companies' summer internships carry it), "full or part-time
+# enrollment", a "year-round ... awards program", a summer internship that may go on part-time afterwards or where fall
+# work is "preferred". Only ever a check.
+YEAR_ROUND = re.compile(r'\byear[- ]round\b|\b(during|throughout) the (school|academic) year\b|\b(during|throughout) the (fall|spring) '
+                        r'(semester|term)s?\b|\b(based on|around) (your |their |the )?(school|class) schedules?\b|'
+                        r'\baround (your |their |the )?academic calendar\b')  # not "start dates (depending on your academic calendar)"
+PART_TIME = re.compile(r'\bpart[- ]?time\b')
+PART_TIME_JOB = re.compile(r'\bpart[- ]?time\b[^.]{0,25}\b(position|role|job|internship|intern|basis|hours|employment|assignment|temporary)\b'
+                           r'|\b(position|role|job|internship|employment type)\b[^.]{0,25}\bpart[- ]?time\b')
+NOT_JOB = re.compile(r'\b(enroll\w*|baccalaureate|degree|student status)\b')
+OPTIONAL = re.compile(r'\b(may|might|could|can|option\w*|opportunit\w*|possibilit\w*|possibly|potential\w*|extend\w*|continu\w*|prefer\w*|'
+                      r'after the summer|following the summer)\b')
+JOB_WORDS = re.compile(r'\b(intern\w*|co-?op|position|role|job|work\w*|schedule|hours)\b')
+
+
+def part_time(low):
+    """True when a sentence says the internship is worked through the school year or is a part-time job."""
+    if OPTIONAL.search(low) or NOT_JOB.search(low):
+        return False
+    return bool((YEAR_ROUND.search(low) and JOB_WORDS.search(low)) or PART_TIME_JOB.search(low))
+
+
+def summer_only(st):
+    """The user can work only a short window (availableFrom to availableUntil, a summer)."""
+    if 'summer' in st:  # user_status's looser reading has no last day
+        return st['summer']
+    first, last = st.get('available_from'), st.get('available_until')
+    return bool(first and last and (last - first).days <= 150)
+
+
+REQUIRED_HEAD =re.compile(r'\b(required|requirements|minimum|basic|must have|what you need|you must|eligibility)\b', re.I)
+
+
+def sentences(text):
+    """(sentence, under a "Preferred" heading, under a "Required" heading) triples. A heading is a "###" line or a
+    short line with no full stop ("Preferred Qualifications", "Minimum Qualifications:"). Lines under a required
+    heading are requirements even without "must" ("- U.S. Citizen or Permanent Residency")."""
+    out, preferred, required, listed = [], False, False, False
+    for raw in str(text or '').split('\n'):
+        line = raw.strip()
+        if not line:
+            continue
+        bullet = line.startswith(('-', '*'))
+        lead = re.match(r'^(#+\s*)?((?:minimum|basic|required|preferred|desired|additional|bonus)?\s*(?:qualifications|requirements|skills)[^:.]{0,40}:|nice to have:?|preferred:)', line, re.I)
+        heading = line.startswith('#') or (not bullet and len(line) <= 70 and not re.search(r'[.!?]$', line)
+                                           and HEADING_WORDS.search(line))
+        if lead or heading:
+            head = lead.group(0) if lead else line
+            preferred = bool(PREFERRED_HEAD.search(head))
+            required = not preferred and bool(REQUIRED_HEAD.search(head))
+            listed = False
+        elif (len(line) > 100 or listed) and not bullet:
+            # A paragraph after the list ends it (Amca's ITAR paragraph under "Preferred Skills"), and so does any
+            # plain line after its bullets: "Start Date: May 17, 2027" after IDEMIA's "Preferred Qualifications"
+            # bullets isn't a preference.
+            preferred = required = False
+        listed = listed or bullet
+        # The heading line itself isn't one of the requirements under it ("Security Clearance & Other Requirements:").
+        under = required and not ((lead and len(line) == len(lead.group(0))) or (heading and not lead))
+        line = ABBREV.sub(lambda m: m.group(0).replace('.', '\x00'), re.sub(r'^[\s#*-]+', '', line).strip())
+        out += [(s.replace('\x00', '.').strip(), preferred, under) for s in re.split(r'(?<=[.!?;])\s+', line) if s.strip()]
+    return out
+
+
+def screen(p, st):
+    """skip, check or ok, with the sentences behind it. skip only for clear cases: the posting excludes the
+    user's status, needs a citizenship the user doesn't have, or is a graduate-only role for an undergraduate."""
+    verdict, why = screen_lines(p, st.get('loose') or st)
+    return verdict, why[:3]
+
+
+def date_note(p, st):
+    """For a user who applies whatever the dates: the posting's lines whose dates don't fit theirs, else []."""
+    if not st.get('loose'):
+        return []
+    return [w for w in screen_lines(p, st)[1] if w.startswith(('starts before', 'lasts '))][:2]
+
+
+def screen_lines(p, st):
+    """screen()'s verdict with every line behind it."""
+    hits = []
+    not_citizen = st['citizen'] is False
+    not_pr = not_citizen and not st['permanent']
+    on_visa = bool(st['visa']) and not_pr
+    undergrad = st['degree'] in ("Bachelor's", "Associate's")
+
+    title = undotted(p['role'] or '').lower()
+    if undergrad and (GRAD_ONLY.search(title) or fi.graduate_title(title) or fi.RESEARCH_SCIENTIST.search(title)) and not UNDERGRAD.search(title):
+        hits.append(('skip', 'graduate-only role', p['role']))  # "Evaluation Analytics Graduate Intern" (Highmark)
+    early = title_early(p['role'], st)
+    if early:
+        hits.append((early, f"starts before {st['available_text']}", p['role']))
+    length = too_long(title, st, title=True)
+    if length:
+        hits.append(('check', f"lasts {length}, longer than {st['available_text']} to {st['available_until_text']}", p['role']))
+    summer = summer_only(st)
+    if summer and (YEAR_ROUND.search(title) or PART_TIME.search(title)):  # "Intern - Year Round", "Part-Time Student"
+        hits.append(('check', 'part-time or year-round', p['role']))
+    # A site's "Part time" label (Workday's "(Part time)" after the location) on a posting that names no summer term
+    # rules out a summer-only user (SKILL.md step 2): Trimble ×2 and a UNR student job were tailored and dropped on
+    # 2026-12-11. Many summer internships carry the label, so one that names the summer or its months passes, and
+    # the rest are a check, not a skip: some labeled postings that name no term are summer internships (Summit
+    # Consulting, UMB Bank).
+    loc = str(p.get('location') or '')
+    if summer and re.search(r'\(part[- ]time\)', loc, re.I) and not re.search(
+            r'\b(summer|june|july|august)\b', f"{title} {p['description'] or ''}".lower()):
+        hits.append(('check', 'part-time or year-round', f'Location: {loc}; the posting names no summer term'))
+    # Whether the posting names the user's term anywhere; if not, a line about another term is about this one.
+    several = bool(st.get('season')) and bool(re.search(rf"\b{st['season']}\b", f"{title} {p['description'] or ''}".lower()))
+    # A start date set only in the form: "Can you commit to attending the full ... Program, starting on June 7, 2027
+    # and finishing on August 6, 2027?" (ParetoHealth, 2026-11-22; its text said only "June through August"). Only
+    # yes/no and other choice questions: a box asking when the user can start sets nothing.
+    # Work periods given as date ranges, over the whole posting: (latest start day, hedged, start has a day, under a
+    # Preferred heading, sentence). One that starts late enough means the user can take it ("Option 2: June 14 –
+    # August 20").
+    periods = []
+    for q in p.get('questions') or []:
+        label = undotted(str(q.get('label') or ''))
+        if q.get('options') and not re.search(r'\b(e\.?g|for example|such as)\b', label, re.I):
+            early = early_start(label.lower(), st, several)
+            if early:
+                hits.append((early, f"starts before {st['available_text']}", label))
+                continue
+            low_label = label.lower()
+            if re.search(r'\binterest', low_label):
+                continue  # "Would you be interested ... in a combined Spring and Summer internship (January to August)?"
+            # "Are you available to work ... from May 17, 2027 to August 13th, 2027?" (Minitab)
+            periods += [(d, h, x, False, label) for d, h, x in work_periods(low_label, st, several)]
+            # Dates in the choices: "Which term would you like to be considered for an internship?" with
+            # "Summer 2027 (May 24 - August 13)" (Persona): the choices naming the user's term, or all when none
+            # names a term. Choices naming only other terms are other times ("What other internship times are
+            # you open to?" with "Winter 2027 (Jan 2027 through April 2027)", Quadrillion).
+            if PERIOD_CONTEXT.search(low_label) and not NOT_START.search(low_label):
+                opts = [undotted(str(o)) for o in q['options']]
+                named = [o for o in opts if re.search(r'\b(winter|spring|summer|fall|autumn)\b', o, re.I)]
+                own = [o for o in named if st.get('season') and re.search(rf"\b{st['season']}\b", o, re.I)]
+                for o in (own if named else opts):
+                    periods += [(d, h, x, False, f'{label} {o}') for d, h, x in work_periods(o.lower(), st, False, context=True)]
+
+    def start_dates(low, s, preferred, demote):
+        """A set start date (early_start) or work periods (into `periods`) in one sentence. demote: make a skip a
+        check here, under a "Preferred" heading ("Preferred: able to start mid-May")."""
+        early = early_start(low, st, several)
+        if early:
+            return [('check' if demote else early, f"starts before {st['available_text']}", s)]
+        word = START_WORDS.search(low)
+        if not (word and any(d[0] >= word.start() for d in dates_in(low, st['year']))):  # early_start read those
+            periods.extend((d, h, x, preferred, s) for d, h, x in work_periods(low, st, several))
+        return []
+
+    whole = f"{title} {undotted(html.unescape(p['description'] or '')).lower()}"
+    prev = ''
+    for s, preferred, required in sentences(html.unescape(p['description'] or '')):  # some job data is escaped twice ("&#xa;")
+        cased = undotted(s)
+        low = cased.lower()
+        last, prev = prev, low
+        if EEO.search(low):
+            continue
+        before = len(hits)
+        maybe = MAYBE.search(low)
+        needed = (REQUIRE.search(low) or required or LABELLED.search(low)) and not NOT_REQUIRED.search(low)
+        may = re.search(r'\bmay\b', low)
+        if SHORT_HEADING.search(low.strip()) and not (REQUIRE.search(low) or required):
+            # a bare heading ("Security Clearance") says nothing yet; the lines under it do. A short line can still
+            # give the dates ("Duration: May-August 2027").
+            hits += start_dates(low, s, preferred, preferred)
+            continue
+        cpt = re.search(r'\bCPT\b', cased) or 'curricular practical training' in low
+        support = NO_SUPPORT.search(low)
+        follows = INCLUDES.search(low) and (cpt or VISA.search(low)) and NO_SPONSOR_BEFORE.search(last)
+        training = (NO_TRAINING.search(cased) or TRAINING_NO.search(cased) or follows
+                    or (cpt and support and support.end() < (cased.find('CPT') if 'CPT' in cased else low.find('curricular'))))
+        visa_bar = any(r.search(low) for r in VISA_BAR) and not (OPT_HOLDERS.search(low) and not cpt)
+        perm = PERMANENT_AUTH.search(low)
+        if on_visa and not maybe and (visa_bar or training) and not TRAINING_OK.search(low):
+            # Unsure when the visa is only an example of needing sponsorship later ("requiring future sponsorship
+            # (for example, following F-1 OPT/CPT)"), not a status turned away ("temporary visas such as F-1 ... are not eligible").
+            first_visa = min([m.start() for m in (VISA.search(low), TEMP_VISA.search(low), re.search(r'\bcpt\b', low)) if m] or [len(low)])
+            later = ((FUTURE_SPONSOR.search(low) and -1 < low.find('sponsor') < first_visa)
+                     or re.search(r'\b(f-?1|j-?1)( \(student\))?( visas?)?( holders?)? who (will )?(require|need)\b[^.]{0,30}\bsponsor', low)  # "F-1 (student) visa holders who require employer sponsorship in the future"
+                     or (follows and FUTURE_WORDS.search(low)))  # "This includes ... CPT ... but would need H-1B sponsorship within a few years"
+            hits.append(('check' if TRAINING_MAYBE.search(low) or later else 'skip', f"excludes {st['visa']} students", s))
+        elif (on_visa and perm and not NOT_REQUIRED.search(low) and not maybe
+              and not re.search(r'sponsor\w*[^.]{0,60}$', low[:perm.start()])):  # "...sponsorship (... or permanent work authorization)"
+            hits.append(('skip', 'needs permanent work authorization', s))
+        elif CITIZEN.search(low) and needed and not maybe and not OR_AUTHORIZED.search(low):
+            either = PERMANENT.search(low) or US_PERSON.search(low)
+            if (not_pr if either else not_citizen):
+                some = re.search(r'\b(some|certain) (positions|roles|jobs)\b', low)  # "Some positions will require U.S. citizenship"
+                hits.append(('check' if may or some else 'skip',
+                             'U.S. citizenship or permanent residence required' if either else 'U.S. citizenship required', s))
+            elif st['citizen'] is None:
+                hits.append(('check', 'citizenship', s))
+        elif not_pr and (US_PERSON.search(low) or EXPORT_ACCESS.search(low)):
+            # "May involve export-controlled information" or "an offer may depend on an export license" rules no one out;
+            # a U.S. person rule with a license as the other way in, or plain export-controlled access, is a judgment.
+            person = re.search(r'\bus persons?\b', low)
+            if may:
+                if person and needed:
+                    hits.append(('check', 'export control (U.S. person)', s))
+            elif person and needed and not LICENSED.search(low):
+                hits.append(('skip', 'U.S. person status required', s))
+            elif needed or re.search(r'\b(requires?|will have) access\b', low):
+                hits.append(('check', 'export control', s))
+        elif CLEARANCE.search(low) and not_citizen and not NOT_REQUIRED.search(low) and not NO_CLEARANCE.search(low):
+            soft = maybe or may or 'public trust' in low
+            hits.append(('check' if soft else 'skip', 'security clearance', s))
+        elif on_visa and UNRESTRICTED.search(low):
+            hits.append(('check', 'unrestricted work authorization', s))
+        elif (undergrad and ENROLLED.search(low) and GRAD_ONLY.search(low) and not UNDERGRAD.search(low) and not maybe
+              and not preferred and not may and not re.search(r'\balso\b', low) and (needed or 'currently' in low or SEEKS.search(low))):
+            plain_need = GRAD_STATED.search(low) and not GRAD_SOFT.search(low) and not UNDERGRAD_SAID.search(whole)
+            hits.append(('skip', 'graduate students only', s) if plain_need else ('check', 'degree level', s))
+        elif (undergrad and ADVANCED.search(low) and not UNDERGRAD.search(low) and not preferred and not may
+              and not re.search(r'\bor (an? )?(advanced|post[- ]?graduate|graduate[- ]level) degree', low)):  # "a four year or advanced degree"
+            hits.append(('check', 'degree level', s))
+        elif st['below_senior'] is False and st['sponsor'] and NO_SPONSOR.search(low):
+            hits.append(('check', 'sponsorship', s))
+        hits += start_dates(low, s, preferred, False)  # the Preferred check below demotes it
+        kind = SELF_KIND.search(low)
+        if kind and st.get('wanted') and fi.role_fits(kind.group(0), st['wanted']) is False:
+            hits.append(('check', f'described as a {kind.group(1)} role', s))
+        length = too_long(low, st)
+        if length:
+            hits.append(('check', f"lasts {length}, longer than {st['available_text']} to {st['available_until_text']}", s))
+        if summer and part_time(low):
+            hits.append(('check', 'part-time or year-round', s))
+        # Under a "Preferred" heading only a degree line is plainly a preference; an export-control or citizenship
+        # paragraph at the end of a posting often has no heading of its own, so it becomes a check, not a skip.
+        if preferred and len(hits) > before and hits[-1][0] == 'skip':
+            hits[-1] = ('check',) + hits[-1][1:]
+    # Exact days beat months alone: Insulet's "Position Dates: June 7, 2027 – August 13, 2027" under a title line
+    # "June-August 2027".
+    periods = [x for x in periods if x[2]] or periods
+    if periods and st.get('available_from') and all(d < st['available_from'] for d, _, _, _, _ in periods):
+        soft = any(h for _, h, _, _, _ in periods) or all(pref for _, _, _, pref, _ in periods)
+        hits.append(('check' if soft else 'skip', f"starts before {st['available_text']}", periods[0][4]))
+    hard = reads_hardware(p, st)
+    if hard:
+        hits.append(hard)
+    if not hits:
+        return 'ok', []
+    verdict = 'skip' if any(v == 'skip' for v, _, _ in hits) else 'check'
+    why = []
+    for v, rule, s in sorted(hits, key=lambda h: h[0] != 'skip'):
+        line = f'{rule}: "{s[:200]}"'
+        if line not in why:
+            why.append(line)
+    return verdict, why
+
+
+def move_skips(path, skipped):
+    """Move queued lines whose posting the screen ruled out to just below '# done', with the reason in the note. None while
+    another batch has jobs.txt (lock_queue)."""
+    if not fi.lock_queue(path):
+        return None
+    lines = fi.read_lines(path)
+    done_at = next((i for i, l in enumerate(lines) if l.strip().lower() == '# done'), len(lines))
+    keep, moved = [], []
+    for line in lines[:done_at]:
+        m = re.match(r'\s*(https?://\S+)', line)
+        if m and m.group(1) in skipped:
+            moved.append(line.rstrip() + (' | ' if '#' in line[m.end():] else '  # ') + f'skipped: {skipped[m.group(1)]}')
+        else:
+            keep.append(line)
+    if moved:
+        while keep and not keep[-1].strip():
+            keep.pop()
+        with open(path, 'w', encoding='utf-8') as f:  # rewrites jobs.txt in place; nothing is deleted
+            f.write('\n'.join(keep + ['', '# done'] + moved + lines[done_at + 1:]) + '\n')
+    return len(moved)
+
+
+COVER = re.compile(r'\bcover ?letters?\b', re.I)
+VIDEO_COVER = re.compile(r'\bvideo cover ?letters?\b', re.I)  # a recording, which only the user can make
+# "No cover letter required", "cover letters are optional", "feel free to include a cover letter": not required.
+COVER_OPTIONAL = re.compile(
+    r'\bcover ?letters?\b[^.]{0,30}\b(not|isn\'?t|aren\'?t)\b[^.]{0,12}\b(required|needed|necessary|mandatory)\b'
+    r'|\bno cover ?letters?\b[^.]{0,15}\b(required|needed|necessary)\b'
+    r'|\b(optional|optionally|may|can|feel free to|welcome to|if you (would like|wish|want|choose))\b[^.]{0,40}\bcover ?letters?\b'
+    r'|\bcover ?letters?\b[^.]{0,25}\b(optional|welcome|encouraged)\b', re.I)
+# "Please do not send cover letters", "We don't read cover letters", "No cover letters, please."
+COVER_UNWANTED = re.compile(
+    r'\b(do not|don\'?t|please do not|we do not|we don\'?t|will not|won\'?t|never)\b[^.]{0,30}'
+    r'\b(send|submit|include|attach|upload|accept|read|review|consider)\w*\b[^.]{0,25}\bcover ?letters?\b'
+    r'|\bcover ?letters?\b[^.]{0,30}\b(will not|won\'?t|are not|aren\'?t|is not|isn\'?t)\b[^.]{0,10}\b(be )?(read|reviewed|considered|accepted)\b'
+    r'|\b(in lieu of|instead of|rather than|in place of) (a |an |your )?cover ?letters?\b'
+    r'|^no cover ?letters?(,? please)?[.!]?$', re.I)
+# Checked first, so "we will not consider applications without a cover letter" and "applications that do not
+# include a cover letter will not be considered" aren't read as "don't send one".
+COVER_NEEDED = re.compile(
+    r'\bwithout (a |an |your )?cover ?letters?\b|\b(do not|don\'?t) forget\b|\bincomplete\b'
+    r'|\b(applications?|applicants?|submissions?|candidates?)\b[^.]{0,80}\b(will not|won\'?t|cannot|can\'?t|not) be '
+    r'(considered|reviewed|accepted|processed)\b', re.I)
+# A field for the letter itself is a short label ("Cover Letter", "Add a file (cover letter, portfolio, etc.)"). A
+# question that mentions one ("While we don't require any cover letter ... is there anything else you'd like to
+# share?", "In lieu of a cover letter, tell us why") is an ordinary written question.
+COVER_NOT_FIELD = re.compile(r'\?|\b(in lieu of|instead of|rather than|in place of)\b|\b(do not|don\'?t|not) require', re.I)
+
+
+def cover_field(q):
+    label = q['label']
+    return bool(COVER.search(label)) and not VIDEO_COVER.search(label) and len(label) <= 60 and not COVER_NOT_FIELD.search(label)
+# Privacy notices list the cover letter among the data they keep; that isn't a request for one.
+COVER_PRIVACY = re.compile(r'\b(we collect|collected|personal (information|data)|privacy|retain\w*|retention|categories of)\b', re.I)
+
+
+def cover_letter(site, p):
+    """(value, the job-posting.md line). A letter can be asked for in a form field, which only the sites that
+    publish their forms show (form_read), or in a sentence of the description ("Please identify the role you are
+    applying for in your cover letter"), which the letter then has to answer, so that sentence is quoted."""
+    field = next((q for q in p['questions'] if cover_field(q)), None)
+    said = {'unwanted': [], 'optional': [], 'asked': []}
+    for s, _, _ in sentences(p['description']):
+        if COVER.search(s) and not VIDEO_COVER.search(s) and not COVER_PRIVACY.search(s):
+            kind = ('asked' if COVER_NEEDED.search(s) else 'unwanted' if COVER_UNWANTED.search(s)
+                    else 'optional' if COVER_OPTIONAL.search(s) else 'asked')
+            said[kind].append(s if len(s) <= 300 else s[:299].rstrip() + '…')
+    quote = lambda kind: ' '.join(f'"{s}"' for s in said[kind][:2])
+    where = f' (form field "{field["label"]}", {field["kind"]})' if field else ''
+    asks = said['asked'] or said['optional']
+    also = f"; the posting says: {quote('asked' if said['asked'] else 'optional')}" if asks else ''
+    if field and field['required']:
+        return 'required', f'required{where}{also}'
+    if said['unwanted']:  # the posting's own words win over a field left on the company's standard form
+        return 'not wanted', f"not wanted: {quote('unwanted')}"
+    if field:
+        return 'optional', f'optional{where}{also}'
+    if said['asked']:
+        return 'asked', f"asked for in the posting: {quote('asked')}"
+    if said['optional']:
+        return 'optional', f"optional in the posting: {quote('optional')}"
+    if site == 'workday':
+        return 'none', 'none (Workday forms usually have no field for one)'
+    if site == 'paycor':
+        return 'optional', "optional (Paycor forms take one as text in the Comments box)"
+    if p.get('form_read'):
+        return 'none', "none (the site's form data has no field for one)"
+    if site == 'ukg':
+        return 'optional', 'optional (UKG forms take one under Documents)'
+    return 'unknown', "unknown (the site doesn't publish its form)"
+
+
+SOURCE = {'other': 'the posting page', 'icims': 'the iCIMS posting page', 'amazon': 'the Amazon posting page',
+          'bytedance': 'the posting page', 'atlassian': "Atlassian's public job list", 'paylocity': 'the Paylocity posting page',
+          'taleo': 'the Taleo posting page', 'eightfold': 'the Eightfold posting page', 'ukg': 'the UKG posting page', 'adp': "ADP's public job data",
+          'paycor': 'the Paycor posting page'}
+
+
+def as_markdown(url, site, p):
+    lines = [f"# {p['role']} — {p['company']}", f'- URL: {url}'] + ([f"- Apply at: {p['apply_url']}"] if p.get('apply_url') else []) + [
+             f"- Deadline: {p['deadline'] or 'none listed'}",
+             f"- Location: {p['location'] or 'not listed'}", f"- Pay: {p['pay'] or 'not listed in the job data (check the description)'}",
+             f"- Posted: {p['posted'] or 'not listed'}",
+             f"- Fetched {dt.date.today().isoformat()} from {SOURCE.get(site, site.title() + chr(39) + 's public job data')}"
+             + (' (company name from the link: check it against the description)' if p.get('company_from_url') else '')]
+    if p.get('screen_why'):
+        lines.append(f"- Eligibility screen: {p['screen']}: " + '; '.join(p['screen_why']))
+    if p.get('date_note'):
+        lines.append("- Dates: these don't fit the profile's; apply anyway: " + '; '.join(p['date_note']))
+    if p.get('cover_line'):
+        lines.append(f"- Cover letter: {p['cover_line']}")
+    lines += ['', '## Description', '', p['description'] or '(empty: open the posting in the browser)']
+    if p['questions'] or p['self_id'] or p['consent'] or p['form_note']:
+        lines += ['', '## Application questions', '']
+        if p['questions'] or p['self_id'] or p['consent']:
+            lines.append("From the site's form data. Contact and resume fields are left out; `*` = required. "
+                         'The form may show more questions, or ask some only after earlier answers.')
+            lines.append('')
+        for q in p['questions']:
+            opts = q['options']
+            shown = ' | '.join(o for o in opts[:8] if o) + (f' | +{len(opts) - 8} more' if len(opts) > 8 else '')
+            lines.append(f"- {q['label']}{'*' if q['required'] else ''} ({q['kind']}{': ' + shown if shown else ''})")
+        if p['self_id']:
+            lines.append('- Voluntary self-identification: ' + ', '.join(dict.fromkeys(p['self_id'])) + ' (answers come only from the profile)')
+        if p['consent']:
+            lines.append('- Consent: the form asks for consent to process the application data (' + ', '.join(p['consent']) + ')')
+        if p['form_note']:
+            lines.append(p['form_note'])
+    return '\n'.join(lines) + '\n'
+
+
+def file_name(n, p):
+    name = re.sub(r'[\\/:*?"<>|\x00-\x1f]', '', f"{n:02d} {p['company']} - {p['role']}")
+    return re.sub(r'\s+', ' ', name).strip()[:90].rstrip(' .') + '.md'
+
+
+# Query names that say which posting it is: gh_jid, token, jobId, reqId, opportunityId, clientId and id (Paycor), rid (Taleo).
+# With only the first two read, every UKG, ADP and Paycor posting of a company was "already in the tracker" once one of its
+# jobs was: 28 jobs were dropped that way by 2026-12-27.
+ID_PARAM = re.compile(r'(?<!cl)(?<!utm_)(?<!cc)(?<!session)(id|req|job|token)$')
+
+
+def url_key(url):
+    """A link reduced to what identifies the posting, so the same posting matches however it was copied."""
+    u = urllib.parse.urlparse(str(url or '').strip().lower())
+    ids = [v[0] for k, v in sorted(urllib.parse.parse_qs(u.query).items()) if ID_PARAM.search(k)]
+    return u.netloc.removeprefix('www.') + u.path.rstrip('/').removesuffix('/application').removesuffix('/apply') + ''.join(ids)
+
+
+def tracker_rows(path):
+    r = subprocess.run([sys.executable, os.path.join(HERE, 'tracker.py'), 'find', path], capture_output=True,
+                       encoding='utf-8', errors='replace', env=dict(os.environ, PYTHONIOENCODING='utf-8'))
+    try:
+        d = json.loads(r.stdout)
+    except json.JSONDecodeError:
+        return None, "couldn't read the tracker; check duplicates with tracker.py find"
+    return (d['rows'], None) if d.get('ok') else (None, d.get('error'))
+
+
+def queue(path):
+    urls = []
+    for line in open(path, encoding='utf-8-sig'):
+        s = line.strip()
+        if s.lower() == '# done':
+            break
+        m = re.match(r'(https?://\S+)', s)
+        if m:
+            urls.append(m.group(1))
+    return urls
+
+
+def link_screen(url, st, term, title=''):
+    """For a posting the fetch couldn't read: what the words in its link say, as (verdict, why) or None. The lists
+    shorten titles ("Software Engineering Intern" for Bombardier's ".../Wichita-Software-Engineering-Intern-
+    (Year-round)-KS-67209/..."). As in other_term(), a link's season counts only when the list's title names no
+    term (reposted requisitions keep old words: Plexus's "Summer 2027" posting's link says "Fall 2026")."""
+    st = st.get('loose') or st
+    words = fi.link_words(url)
+    if not words:
+        return None
+    low = words.lower()
+    said = f'the link says "{words[:90]}"'
+    named = set(re.findall(r'\b(summer|fall|autumn|winter|spring)\b', low))
+    season = term.split()[0].lower() if term else ''
+    titled = re.search(r'\b(summer|fall|autumn|winter|spring|20\d{2})\b', str(title or '').lower())
+    if season and named and not titled and season not in named and not (season == 'fall' and 'autumn' in named):
+        return 'skip', f'the link names another term: {said}'
+    if st['degree'] in ("Bachelor's", "Associate's") and fi.title_rules_out(low, st['degree']):
+        return 'skip', f'graduate-only role: {said}'
+    if fi.not_internship(low, term):
+        return 'skip', f'not an internship: {said}'
+    if title_early(words, st) == 'skip':
+        return 'skip', f"starts before {st['available_text']}: {said}"
+    if summer_only(st) and (YEAR_ROUND.search(low) or PART_TIME.search(low)):
+        return 'check', f'part-time or year-round: {said}'
+    return None
+
+
+def fetch_item(n, url, out_dir, status, rows, blocked, note_company=None):
+    """Fetch one posting, write its file (none without an out_dir) and screen it: (its entry in the output, the posting's data or None).
+    `note_company` is the queue note's name for the company, which the tracker check also tries."""
+    site, ids = parse(url)
+    item = {'url': url, 'site': site or 'other'}
+    p = None
+    try:
+        if not site:
+            raise Failed('not a site with public job data here. Open it in the browser.')
+        if not ids:
+            raise Failed(f"couldn't read the posting's id from this {site.title()} link. Open it in the browser.")
+        p = SITES[site](ids)
+        p['company'], p['role'] = ' '.join(str(p['company'] or '').split()), ' '.join(str(p['role'] or '').split())
+        if note_company and p.get('company_from_url') and p['company'].endswith(' employer'):  # the page names no company
+            p['company'] = note_company
+        if site in ('other', 'eightfold', 'ukg', 'adp', 'paycor') and (not p['role'] or not p['description']):
+            raise Failed("the page's job data has no title or description. Open it in the browser.")
+        if status:
+            p['screen'], p['screen_why'] = screen({**p, 'url': url}, status)  # the link's words count for unclear titles
+            p['date_note'] = date_note(p, status) if p['screen'] != 'skip' else []
+        p['cover_letter'], p['cover_line'] = cover_letter(site, p)
+        path = os.path.join(out_dir, file_name(n, p)) if out_dir else None
+        if path:
+            with open(path, 'w', encoding='utf-8') as f:
+                f.write(as_markdown(url, site, p))
+        item.update({'ok': True, 'company': p['company'], 'role': p['role'], 'location': p['location'], 'deadline': p['deadline'],
+                     'pay': p['pay'], 'posted': p['posted'], 'file': path, 'questions': len(p['questions']),
+                     'written': [q['label'][:120] for q in p['questions'] if q['kind'] == 'text box' and not cover_field(q)],
+                     'cover_letter': p['cover_letter']})
+        if status:
+            item['screen'] = p['screen']
+            if p['screen_why']:
+                item['screen_why'] = p['screen_why']
+            if p['date_note']:
+                item['dates_dont_match'] = p['date_note']
+        if p.get('apply_url'):
+            item['apply_url'] = p['apply_url']
+        if p.get('company_from_url'):
+            item['check_company'] = True
+        if rows is not None:
+            same = [r for r in rows if norm(p['company']) and (norm(p['company']) in norm(r.get('company'))
+                                                               or norm(r.get('company')) in norm(p['company']))]
+            key = url_key(url)
+            hits = [r for r in rows if url_key(r.get('posting_url')) == key] if key else []
+            # The same role under another link: Shield AI's "June 2027 Co-Op - Software Engineer Intern" moved from
+            # Lever to Ashby; DraftKings posted one Analyst Intern as JR15147 and JR15148, and its Workday names the
+            # company "Crown Holdings", so the note's company and the Workday site count too (fi.same_role). Only
+            # the fetched title counts here: the lists shorten titles, which could match another role.
+            twin = fi.find_same_role(fi.role_posting([p['company'], note_company], [p['role']], p['location'], url),
+                                     fi.applied_roles(rows))
+            found = same + hits + ([twin['row']] if twin else [])
+            if found:
+                item['in_tracker'] = [{k: r.get(k) for k in ('id', 'role', 'status', 'date_added')} for r in {r['id']: r for r in found}.values()]
+                item['same_posting_in_tracker'] = bool(hits)
+                if twin:
+                    item['same_role_in_tracker'] = True
+                    item['same_role_as'] = twin['row'].get('id')
+    except Failed as e:
+        p = None
+        item.update({'ok': False, 'error': str(e)})
+        if e.apply_url:  # the browser check starts at the form's site (oracle_behind)
+            item['apply_url'] = e.apply_url
+        elif site == 'icims' and ids and not isinstance(e, Closed):  # the link alone gives the address
+            item['apply_url'] = icims_apply(ids['host'], ids['id'])
+        if isinstance(e, Blocked):
+            blocked.add(e.host)
+        if isinstance(e, Closed):
+            item['closed'] = True
+            if status:  # a screen skip like any other: --move-skips moves it, and no agent opens it
+                item['screen'], item['screen_why'] = 'skip', ['posting closed: the site says it no longer exists']
+    return item, p
+
+
+def blocked_hint(blocked):
+    # Said once, so the user can fix it in a minute instead of every posting costing a browser read.
+    extra = sorted(h for h in blocked if h not in ALLOW and not h.endswith(('.myworkdayjobs.com', '.myworkdaysite.com', '.oraclecloud.com', '.icims.com', '.applytojob.com', '.eightfold.ai')))
+    return {'network_blocked': sorted(blocked),
+            'hint': ("This computer's network blocks the job sites, so these postings need the browser. To fetch them "
+                     "without it, allow these domains in the Claude app's settings for code execution (network access): "
+                     + ', '.join(ALLOW + extra) + '. If wildcards (*) aren\'t accepted, add each Workday host instead, '
+                     'such as ' + (next((h for h in sorted(blocked) if 'myworkday' in h), 'nvidia.wd5.myworkdayjobs.com')) + '. '
+                     'In ChatGPT, turn on network access for the agent instead.')}
+
+
+# ---- --pick: a batch's postings from the top of the queue ----
+
+# Caps on how many of one company's jobs a person may apply to, as postings word them: "Candidates may apply to a
+# maximum of two positions across Our Company and its affiliates", "limited to three (3) applications within a 30-day
+# period", "a maximum of 3 applications within a 6-month period", "apply to no more than two internship roles"
+# (saved postings, 2026-11-19). "One application per role each year" caps one role, not the company.
+WORD_NUM = {'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6, 'seven': 7, 'eight': 8, 'nine': 9, 'ten': 10, 'twelve': 12}
+APPLY_WORD = re.compile(r'\b(apply|applying|applications?|submit|candidates?|applicants?)\b', re.I)
+LIMIT_NUM = re.compile(r'\b(?:maximum of|max(?:imum)?(?: of)?|up to|no more than|limited to|limit of|only (?:apply (?:to|for) )?)\s*'
+                       r'(\d+|one|two|three|four|five|six|seven|eight|nine|ten)(?:\s*\(\d+\))?\s+(?:[\w-]+\s+){0,2}?'
+                       r'(?:positions?|roles?|applications?|jobs?|openings?|requisitions?|internships?)\b', re.I)
+PER_ROLE = re.compile(r'\b(?:per|for each|each)\s+(?:role|position|job|requisition|opening)\b', re.I)
+LIMIT_WINDOW = re.compile(r'\b(?:within|in|per|every|each|over|during)\s+(?:a|an|any|the|one)?\s*(\d+|one|two|three|six|twelve)?[- ]?'
+                          r'(day|week|month|year)s?\b', re.I)
+
+
+def apply_limit(description):
+    """(N, days or None, sentence) when the posting caps how many of the company's jobs one person may apply to."""
+    for s, _, _ in sentences(html.unescape(description or '')):
+        m = LIMIT_NUM.search(s)
+        if not m or not APPLY_WORD.search(s) or PER_ROLE.search(s):
+            continue
+        n = WORD_NUM.get(m.group(1).lower()) or int(m.group(1))
+        w = LIMIT_WINDOW.search(s, m.end())
+        days = None
+        if w:
+            qty = WORD_NUM.get((w.group(1) or 'one').lower()) or int(w.group(1))
+            days = qty * {'day': 1, 'week': 7, 'month': 30, 'year': 365}[w.group(2).lower()]
+        return n, days, s
+    return None
+
+
+# Tags the picker writes into a line's note, and rewrites on every run. Any other "held:" is the user's.
+# A pick from a company page names its iCIMS site ("picked 2026-11-20 iCIMS careers-northwind.icims.com"): the link
+# doesn't show it, and a refill later that day must not take a second posting from that site.
+AUTO_HELD = re.compile(r'\s*\|\s*held: (?:2 per company|one per iCIMS site|2 UKG, Paycom or ClearCompany per batch|limit \d+(?: per \d+ days)?)(?=\s*(?:\||$))')
+PICKED = re.compile(r'\s*\|\s*picked \d{4}-\d{2}-\d{2}(?: iCIMS [^\s|]+)?(?=\s*(?:\||$))')
+PICKED_PART = re.compile(r'picked (\d{4}-\d{2}-\d{2})(?: iCIMS (\S+))?$')
+
+
+# Signing in to one company here ends the sign-in at the one before (UKG, Paycom) or opens that one's application
+# instead (ClearCompany). So these forms wait for each other, and the user has to come back and sign in for each one:
+# up to 6 times in a batch (2026-12). Two per batch, all three together; the rest wait for a later batch. ADP MyJobs
+# isn't here, as one sign-in there covers every company, nor SuccessFactors, where only forms on one server clash.
+NEW_SIGN_IN = ['ultipro.com', 'ukg.net', 'paycomonline.net', 'clearcompany.com']
+SIGN_IN_COUNT = '.pick-sign-ins'  # in the batch's folder: how many it has, since the marks in jobs.txt only name the day
+
+
+def sign_ins_so_far(out_dir):
+    try:
+        with open(os.path.join(out_dir, SIGN_IN_COUNT), encoding='utf-8') as f:
+            return int(f.read().strip() or 0)
+    except (OSError, ValueError):
+        return 0
+
+
+def picked_on(parts, day):
+    """The note part that says the line was picked on `day`, as a match (its group 2 is the iCIMS site), else None."""
+    return next((m for m in map(PICKED_PART.match, parts) if m and m.group(1) == day), None)
+
+
+def same_company(a, b):
+    """One company under two spellings: "Northwind" and "Northwind Labs" (a note's name and the posting's)."""
+    return fi.same_company(a, b)
+
+
+def applied_count(rows, company, days=None):
+    """The company's tracker rows, Skipped ones left out; with days, only rows added in that many days."""
+    today, n = dt.date.today(), 0
+    for r in rows:
+        if not same_company(r.get('company'), company) or str(r.get('status') or '').strip().lower() == 'skipped':
+            continue
+        m = re.search(r'(\d{4})-(\d{2})-(\d{2})', str(r.get('date_added') or ''))
+        if days is None or (m and (today - dt.date(*map(int, m.groups()))).days <= days):
+            n += 1
+    return n
+
+
+def with_tag(line, tag):
+    """The line with the picker's own tags replaced by `tag` (None: just removed). A line without a note is left."""
+    m = re.match(r'\s*https?://\S+', line)
+    if not m or '#' not in line[m.end():]:
+        return line
+    base = PICKED.sub('', AUTO_HELD.sub('', line)).rstrip()
+    return f'{base} | {tag}' if tag else base
+
+
+PICK_NUMBER = '.pick-number'
+
+
+def earlier_numbers(out_dir):
+    """The numbers earlier --pick calls used in out_dir: its posting files' (`NN Company - Role.md`) and the last
+    one, kept in .pick-number, since unread and closed postings take a number but write no file."""
+    if not os.path.isdir(out_dir):
+        return []
+    nums = [int(m.group(1)) for f in os.listdir(out_dir) for m in [re.match(r'(\d+) ', f)] if m]
+    try:
+        with open(os.path.join(out_dir, PICK_NUMBER), encoding='utf-8') as f:
+            last = int(f.read().strip() or 0)
+    except (OSError, ValueError):
+        last = 0
+    return nums + ([last] if last else [])
+
+
+def summary_line(item, judge=False):
+    """One short line per posting for the end of the --pick output."""
+    who = item.get('company') or item['url']
+    if item.get('company') and item.get('role'):
+        who += f": {item['role']}"
+    notes = [n for n, on in (('closes soon', item.get('closes_soon')), ('read in the browser', not item.get('ok')),
+                             ('to judge', judge), (fi.DATES_OFF, item.get('dates_dont_match'))) if on]
+    return f"{item['order']:02d} {who}" + (f" ({', '.join(notes)})" if notes else '')
+
+
+def write_marks(path, marks, off=()):
+    """Write a pick's marks into jobs.txt. marks: line number -> (the line as the pick read it, its new mark or None, why it
+    moves below '# done' or None). off: links of jobs whose dates don't fit (fi.mark_dates). They go onto the file as it is now, by link: while the pick was reading postings, another
+    session may have moved the links it finished, or the user added some."""
+    link = lambda line: (re.match(r'\s*(https?://\S+)', line) or [None, None])[1]
+    waiting = {}
+    for line, tag, why in marks.values():
+        waiting.setdefault(link(line), []).append((tag, why))
+    lines = fi.read_lines(path)
+    done_at = next((i for i, l in enumerate(lines) if l.strip().lower() == '# done'), len(lines))
+    keep, gone = [], []
+    for line in lines[:done_at]:
+        u = link(line)
+        if u in off:
+            line = fi.mark_dates(line)
+        if not u or not waiting.get(u):
+            keep.append(line)
+            continue
+        tag, why = waiting[u].pop(0)
+        if why is None:
+            keep.append(with_tag(line, tag))
+        else:
+            noted = '#' in line[re.match(r'\s*https?://\S+', line).end():]  # a link can hold "#" itself
+            gone.append(with_tag(line, None) + (' | ' if noted else '  # ') + f'skipped: {why}')
+    if gone:
+        while keep and not keep[-1].strip():
+            keep.pop()
+        new = keep + ['', '# done'] + gone + lines[done_at + 1:]
+    else:
+        new = keep + lines[done_at:]
+    if new != lines:
+        fi.write_lines(path, new)
+
+
+def ruled_out(item, p, url, title, status, term, wanted):
+    """Why a posting that was just read (fetch_item's item and p) goes below '# done', or None. --pick and find_internships.py's
+    reading of new listings both use it. title: the queue note's, which stands in for a posting that couldn't be read."""
+    if not item.get('ok') and not item.get('closed'):  # the link's own words may say
+        said = link_screen(url, status, term, title)
+        if said:
+            item['screen'], item['screen_why'] = said[0], [said[1]]
+    if item.get('screen') == 'skip':
+        return item['screen_why'][0].split(':')[0]
+    if item.get('same_posting_in_tracker'):
+        return 'already in the tracker'
+    if item.get('same_role_in_tracker'):
+        return 'same role already in the tracker'
+    if p:
+        if fi.role_fits(p['role'], wanted) is False:
+            return f'not a {fi.role_words(wanted)} role'
+        if fi.other_term(p['role'], url, term):
+            return 'the title names another term'
+        if fi.not_internship(p['role'], term):
+            return 'not an internship'
+    return None
+
+
+def pick_batch(a, status, rows, tracker_note):
+    """Go down the queue until a.pick postings are ready, for one batch.
+
+    Batches used to fetch and screen the top of jobs.txt, then sort out by hand, over several rounds, what the
+    queue already said or what a title gives away: lines the user held or put on profile.json's skipCompanies,
+    titles of other kinds of role (roleTypes) or another term, a third posting from one company, a second from
+    one iCIMS site, a third that needs its own sign-in (NEW_SIGN_IN). A call with links plus --jobs and no --limit screened the whole queue (~470 links in 10
+    minutes). Here each of those is decided before fetching, and the fetch stops at a.pick postings, so one call
+    gives the batch. Postings the site wouldn't serve (Workday's 429s) count as picks: their own subagent reads
+    them in the browser. Screen checks come extra, for the caller to judge.
+
+    Picks still drop out after this (unread postings that turn out closed, a rule only the full posting shows), so
+    a batch calls again with the number missing. On 2026-11-20, when a second call wasn't allowed, batches of 6, 6
+    and 10 went ahead with 4, 2 and 4. A later call that day passes over the lines the earlier ones marked, counts
+    them toward the caps, and with --refill numbers its files and `order` after the earlier calls' (kept in out_dir).
+    """
+    # A new batch in a folder an earlier batch used gets mixed up with it. On 2026-11-21 the day's second batch
+    # reused "ia-2026-11-21": its picks were numbered 16-22 after the first batch's 01-15 (the refill numbering
+    # below), and main, its copy of this output cut by `tail`, listed the folder and took the first six files, all
+    # applied to that morning. Only a refill may add to a folder that holds postings, and a refused call writes
+    # nothing, so jobs.txt gets no `picked` marks that the retry would then pass over.
+    used = earlier_numbers(a.out_dir)
+    if used and not a.refill:
+        print(json.dumps({'ok': False, 'error': (
+            f'{a.out_dir} already holds postings {min(used):02d} to {max(used):02d} from an earlier batch. For a new '
+            'batch, make a new scratch folder (with the date and time in its name) and pass its postings folder; '
+            'add --refill only to refill the batch that folder belongs to.')}, ensure_ascii=False))
+        return 1
+    with open(a.profile, encoding='utf-8-sig') as f:
+        prof = json.load(f)
+    wanted, skips, term = fi.wanted_roles(prof), fi.skip_names(prof), fi.profile_term(prof)
+    sites = fi.skip_sites(prof)
+    today = dt.date.today()
+    rows = rows or []
+    recent = fi.recent_counts({i: r for i, r in enumerate(rows)})
+    applied = fi.applied_roles(rows)
+    today_roles = {}  # fi.role_index of the lines picked today, this call's included
+
+    def add_role(posting):
+        for k in posting['keys']:
+            today_roles.setdefault(k, []).append(posting)
+    if not fi.lock_queue(a.jobs):  # held until the marks are written: another batch must see these picks
+        print(json.dumps(fi.BUSY, ensure_ascii=False))
+        return 1
+    lines = fi.read_lines(a.jobs)
+    done_at = next((i for i, l in enumerate(lines) if l.strip().lower() == '# done'), len(lines))
+    top = lines[:done_at]
+    os.makedirs(a.out_dir, exist_ok=True)
+
+    tags, moved, held, passed = {}, {}, [], {}  # tags: line number -> the mark it gets
+    picks, judge, taken, hosts, blocked = [], [], [], set(), set()
+    attempts, ceiling = 0, max(15, 4 * a.pick)
+    sign_ins = sign_ins_so_far(a.out_dir)
+    # A refill writes into the same folder: number after what's there, so its files and `order` follow the first
+    # call's.
+    counter = os.path.join(a.out_dir, PICK_NUMBER)
+    start = max([0] + used)
+    stopped = None
+    day = today.isoformat()
+    not_role = f'not a {fi.role_words(wanted)} role'
+
+    def cap_left(company):
+        made = sum(v for k, v in recent.items() if same_company(k, company))
+        return max(0, 2 - made) - sum(1 for c in taken if same_company(c, company))
+
+    def hold(i, tag, who, why):
+        tags[i] = tag
+        held.append(f'{who} ({why})')
+
+    # Lines an earlier call today picked count toward the caps (their tracker rows may not exist yet), and their
+    # iCIMS sites are taken.
+    for line in top:
+        m = re.match(r'\s*(https?://\S+)\s+#([^#]*)$', line)
+        mark = picked_on([x.strip() for x in m.group(2).split('|')], day) if m else None
+        if mark:
+            taken.append(m.group(2).split('|')[0].strip() or m.group(1))
+            q = fi.note_parts(line)
+            add_role(fi.role_posting(q[1], [q[2]], q[3], q[0]))
+            site, ids = parse(m.group(1))
+            if mark.group(2):
+                hosts.add(mark.group(2))
+            elif site == 'icims' and ids:
+                hosts.add(ids['host'])
+
+    # Jobs whose dates don't fit come last (fi.DATES_OFF). One found out only now is kept in `later` and tried again, without
+    # reading it twice, once the jobs whose dates fit are through.
+    later, off = {}, set()
+    waiting = collections.deque(sorted(range(len(top)), key=lambda i: fi.dates_off(top[i])))
+    while waiting and len(picks) < a.pick:
+        i = waiting.popleft()
+        line = top[i]
+        m = re.match(r'\s*(https?://\S+)', line)
+        if not m:
+            continue
+        url = m.group(1)
+        rest = line[m.end():]
+        parts = [x.strip() for x in rest.split('#', 1)[1].split('|')] if '#' in rest else []
+        company, title = (parts + ['', ''])[:2]
+        who = f'{company}: {title}' if company else url
+        holds = [x for x in parts if x.startswith('held:')]
+        if picked_on(parts, day):
+            passed['picked earlier today'] = passed.get('picked earlier today', 0) + 1
+            continue
+        if any(not AUTO_HELD.match(' | ' + h) for h in holds):
+            passed['held by you'] = passed.get('held by you', 0) + 1
+            continue
+        if company and fi.skip_listed(company, skips):
+            passed['on your skip list'] = passed.get('on your skip list', 0) + 1
+            continue
+        if fi.site_listed(url, sites):  # left in place, like skipped companies: the user may lift it
+            passed['site on your skip list'] = passed.get('site on your skip list', 0) + 1
+            continue
+        if title and fi.listing_fits(title, url, wanted) is False:
+            moved[i] = not_role
+            continue
+        if title and fi.other_term(title, url, term):
+            moved[i] = 'the title names another term'
+            continue
+        if title and fi.not_internship(title, term):
+            moved[i] = 'not an internship'
+            continue
+        dates = status.get('loose') or status
+        if title and title_early(title, dates) == 'skip':
+            moved[i] = f"starts before {dates['available_text']}"
+            continue
+        if title and fi.degree_rules_out(title, url, status['degree']):
+            moved[i] = 'graduate-only role'
+            continue
+        # Another requisition of a role applied to, or of one picked today (DraftKings' JR15148 after JR15147). The
+        # second kind stays in the queue: if the picked one turns out closed, this one is the way in.
+        place = (fi.note_parts(line) or ('', '', '', ''))[3]
+        here = fi.role_posting(company, [title], place, url) if title else None
+        if here and fi.find_same_role(here, applied):
+            moved[i] = 'same role already in the tracker'
+            continue
+        if here and fi.find_same_role(here, today_roles):
+            passed['same role picked today'] = passed.get('same role picked today', 0) + 1
+            continue
+        lim =next((re.match(r'held: limit (\d+)(?: per (\d+) days)?', h) for h in holds if h.startswith('held: limit')), None)
+        if lim and company and applied_count(rows, company, int(lim.group(2)) if lim.group(2) else None) >= int(lim.group(1)):
+            held.append(f'{who} (its posting allows {lim.group(1)} applications)')  # recounted from the tracker, not fetched again
+            continue
+        if company and cap_left(company) <= 0:
+            hold(i, 'held: 2 per company', who, '2 per company')
+            continue
+        site, ids = parse(url)
+        host = ids['host'] if site == 'icims' and ids else None
+        if host in hosts:
+            hold(i, 'held: one per iCIMS site', who, 'one per iCIMS site')
+            continue
+        if sign_ins >= 2 and fi.site_listed(url, NEW_SIGN_IN):
+            hold(i, 'held: 2 UKG, Paycom or ClearCompany per batch', who, '2 UKG, Paycom or ClearCompany per batch')
+            continue
+        if i in later:
+            item, p, number = later.pop(i)
+        elif attempts >= ceiling:
+            stopped = 'fetch limit'
+            waiting = collections.deque(x for x in waiting if x in later)
+            continue
+        else:
+            attempts += 1
+            number = start + attempts
+            # a job marked for its dates may have a Skipped row from when they still counted
+            known = [r for r in rows if not fi.was_skipped(r)] if fi.dates_off(line) else rows
+            item, p = fetch_item(number, url, a.out_dir, status, known, blocked, company)
+            if not item.get('ok') and company:  # unread postings: the queue's note says what they are
+                item.update({'company': company, 'role': title, 'from_note': True})
+            why = ruled_out(item, p, url, title, status, term, wanted)
+            if why:
+                moved[i] = why
+                continue
+            if item.get('dates_dont_match') and not fi.dates_off(line):
+                off.add(url)
+                later[i] = item, p, number
+                waiting.append(i)
+                continue
+        name = company or (p or {}).get('company') or ''
+        if p:
+            # Among today's picks the note's title counts too: passing over a twin only lasts until tomorrow.
+            here = fi.role_posting([company, p['company']], [p['role'], title], p['location'] or place, url)
+            if fi.find_same_role(here, today_roles):
+                passed['same role picked today'] = passed.get('same role picked today', 0) + 1
+                continue
+            if fi.skip_listed(p['company'], skips):
+                passed['on your skip list'] = passed.get('on your skip list', 0) + 1
+                continue
+            if not company and cap_left(name) <= 0:
+                hold(i, 'held: 2 per company', who, '2 per company')
+                continue
+            limit = apply_limit(p['description'])
+            if limit:
+                n, days, said = limit
+                count = applied_count(rows, name, days) + sum(1 for c in taken if same_company(c, name))
+                per = f' per {days} days' if days else ''
+                if count >= n:
+                    hold(i, f'held: limit {n}{per}', who, f'its posting allows {n} applications{per}; the tracker has {count}')
+                    continue
+                item['apply_limit'] = f'{n} applications{per}: "{said[:160]}"'
+        # Only an iCIMS apply_url counts here: Eightfold and Oracle postings get one on other sites too.
+        icims_host = host or (re.match(r'https://([^/]+\.icims\.com)/', item.get('apply_url') or '') or [None, None])[1]
+        if icims_host in hosts:
+            hold(i, 'held: one per iCIMS site', who, 'one per iCIMS site')
+            continue
+        if fi.site_listed(url, NEW_SIGN_IN) or fi.site_listed(item.get('apply_url'), NEW_SIGN_IN):  # a company's page can lead there
+            if sign_ins >= 2:
+                hold(i, 'held: 2 UKG, Paycom or ClearCompany per batch', who, '2 UKG, Paycom or ClearCompany per batch')
+                continue
+            sign_ins += 1
+        tags[i] = f'picked {day}' + (f' iCIMS {icims_host}' if icims_host and icims_host != host else '')
+        taken.append(name or url)
+        add_role(here or fi.role_posting([company, name], [item.get('role')], place, url))
+        if icims_host:
+            hosts.add(icims_host)
+        item['order'] = number  # queue order across picks and to_judge: a check that passes takes its place in line
+        (judge if item.get('screen') == 'check' else picks).append(item)
+
+    try:
+        with open(counter, 'w', encoding='utf-8') as f:
+            f.write(str(start + attempts))
+        with open(os.path.join(a.out_dir, SIGN_IN_COUNT), 'w', encoding='utf-8') as f:
+            f.write(str(sign_ins))
+    except OSError:
+        pass
+
+    # A posting closing within 3 days goes first; the rest keep the queue's order.
+    for item in picks + judge:
+        d = re.search(r'\d{4}-\d{2}-\d{2}', str(item.get('deadline') or ''))
+        if d and 0 <= (dt.date.fromisoformat(d.group(0)) - today).days <= 3:
+            item['closes_soon'] = True
+    picks.sort(key=lambda it: not it.get('closes_soon'))
+
+    write_marks(a.jobs, {i: (top[i], tags.get(i), moved.get(i)) for i in sorted({*tags, *moved})}, off)
+
+    reasons = {}
+    for why in moved.values():
+        reasons[why] = reasons.get(why, 0) + 1
+    out = {'ok': True, 'asked': a.pick, 'picked': len(picks),
+           'stopped': 'enough' if len(picks) >= a.pick else stopped or 'end of queue', 'fetched': attempts,
+           'picks': picks, 'to_judge': judge, 'held': held, 'moved_below_done': reasons, 'passed_over': passed}
+    if wanted:
+        out['roles'] = fi.role_words(wanted)
+    if blocked:
+        out.update(blocked_hint(blocked))
+    if tracker_note:
+        out['tracker_note'] = tracker_note
+    # Last, so it survives a `tail`: main has cut this output and then listed the folder for the rest, which loses
+    # unread picks (they have no file) and takes in any other batch's files there. In the order batch.md takes them
+    # (closing soon first, then `order`), checks among the picks: a check listed after them would never be taken.
+    both = [(it, False) for it in picks] + [(it, True) for it in judge]
+    both.sort(key=lambda x: (not x[0].get('closes_soon'), bool(x[0].get('dates_dont_match')), x[0]['order']))
+    out['summary'] = [summary_line(it, judge=j) for it, j in both]
+    print(json.dumps(out, indent=1, ensure_ascii=False, default=str))
+    return 0
+
+
+def main():
+    try:
+        sys.stdout.reconfigure(encoding='utf-8')
+    except Exception:
+        pass
+    ap = argparse.ArgumentParser()
+    ap.add_argument('urls', nargs='*')
+    ap.add_argument('--jobs', help='jobs.txt: fetch the links above its "# done" line (with links given: only the file --move-skips edits)')
+    ap.add_argument('--limit', type=int, help='with --jobs, only the first N links')
+    ap.add_argument('--pick', type=int, help='with --jobs and --profile: go down the queue until N postings are ready for a batch, '
+                                             'updating jobs.txt (skips moved below "# done", holds and picks marked)')
+    ap.add_argument('--refill', action='store_true', help='with --pick: add to the batch whose postings are in --out-dir')
+    ap.add_argument('--out-dir', required=True, help='where the posting files go (scratch space)')
+    ap.add_argument('--tracker', help='tracker.xlsx, to list rows already there for the same company')
+    ap.add_argument('--profile', help="profile.json, to screen each posting against the user's status and degree")
+    ap.add_argument('--move-skips', action='store_true', help='with --jobs and --profile: move the lines the screen skips below "# done"')
+    a = ap.parse_args()
+    status = None
+    if a.profile:
+        try:
+            status = user_status(json.load(open(a.profile, encoding='utf-8-sig')))
+        except (OSError, ValueError) as e:
+            print(json.dumps({'ok': False, 'error': f"couldn't read the profile: {e}"}))
+            return 1
+    if a.jobs and not os.path.isfile(a.jobs):
+        print(json.dumps({'ok': False, 'error': f'not found: {a.jobs}'}))
+        return 1
+
+    rows, tracker_note = (None, None)
+    if a.tracker and os.path.isfile(a.tracker):  # never let a lookup create the tracker
+        rows, tracker_note = tracker_rows(a.tracker)
+
+    if a.refill and not a.pick:
+        print(json.dumps({'ok': False, 'error': '--refill goes with --pick'}))
+        return 1
+    if a.pick:
+        if not (a.jobs and status) or a.urls:
+            print(json.dumps({'ok': False, 'error': '--pick needs --jobs and --profile, and no links'}))
+            return 1
+        return pick_batch(a, status, rows, tracker_note)
+
+    # Links plus --jobs used to add the whole queue after the links, so a batch meant to screen a few links
+    # screened hundreds. With links, --jobs only says which file --move-skips edits.
+    urls = list(a.urls)
+    if a.jobs and not urls:
+        urls = queue(a.jobs)[:a.limit] if a.limit else queue(a.jobs)
+    if not urls:
+        print(json.dumps({'ok': False, 'error': 'no links given (pass URLs or --jobs jobs.txt)'}))
+        return 1
+    os.makedirs(a.out_dir, exist_ok=True)
+
+    results = []
+    blocked = set()
+    for n, url in enumerate(urls, 1):
+        results.append(fetch_item(n, url, a.out_dir, status, rows, blocked)[0])
+
+    closed = sum(1 for r in results if r.get('closed'))
+    failed = sum(1 for r in results if not r['ok']) - closed
+    out = {'ok': not failed, 'fetched': len(results) - failed - closed, 'need_browser': failed}
+    if closed:
+        out['closed'] = closed
+    if status:
+        out['screen'] = {v: sum(1 for r in results if r.get('screen') == v) for v in ('ok', 'check', 'skip')}
+        if a.move_skips and a.jobs:
+            skipped = {r['url']: r['screen_why'][0].split(':')[0] for r in results if r.get('screen') == 'skip'}
+            out['moved_below_done'] = move_skips(a.jobs, skipped) if skipped else 0
+            if out['moved_below_done'] is None:
+                out['moved_below_done'], out['queue_note'] = 0, 'Another batch was using jobs.txt, so the skipped lines are still in the queue.'
+    out['postings'] = results
+    if blocked:
+        out.update(blocked_hint(blocked))
+    if tracker_note:
+        out['tracker_note'] = tracker_note
+    print(json.dumps(out, indent=1, ensure_ascii=False, default=str))
+    return 2 if failed else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

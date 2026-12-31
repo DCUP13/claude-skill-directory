@@ -200,8 +200,6 @@ security-check,zagrosi-code/nicodeen,skills/security-check,not copied yet
 undo,zagrosi-code/nicodeen,skills/undo,not copied yet
 user-testing,zagrosi-code/nicodeen,skills/user-testing,not copied yet
 write-tests,zagrosi-code/nicodeen,skills/write-tests,not copied yet
-case-feedback-skill,zai-org/zai-coding-plugins,plugins/glm-plan-bug/skills/case-feedback-skill,not copied yet
-usage-query-skill,zai-org/zai-coding-plugins,plugins/glm-plan-usage/skills/usage-query-skill,not copied yet
 journal-atlas,Zaious/journal-atlas,skills/journal-atlas,not copied yet
 journal-atlas-contribute,Zaious/journal-atlas,skills/journal-atlas-contribute,not copied yet
 skill,Zaious/riftbound-chronicle,skill,not copied yet
@@ -578,10 +576,6 @@ strength-novice-linear-progression,zato-coach/zato-coach-plugin,templates/skill-
 strength-tm-waves-5x10,zato-coach/zato-coach-plugin,templates/skill-library/strength-tm-waves-5x10,not copied yet
 problem-brief,zaytsevand/problem-brief,.,not copied yet
 verify,ZazaGdev/AI-fun,.claude/skills/verify,not copied yet
-skill,ZazaGdev/AI-fun,api-bill/skill,not copied yet
-skill,ZazaGdev/AI-fun,disk-cleanup/skill,not copied yet
-skill,ZazaGdev/AI-fun,review-cycle/skill,not copied yet
-skill,ZazaGdev/AI-fun,setup-map/skill,not copied yet
 openclaw,zbc0315/user-portrait,openclaw,not copied yet
 portrait,zbc0315/user-portrait,skills/portrait,not copied yet
 ai-search-geo-schema-audit,zColdWater/omniforge-skills,skills/ai-search-geo-schema-audit,not copied yet
@@ -734,9 +728,6 @@ video-as-code,zenitlab/video-as-code,.,not copied yet
 chibi-history-explainer,zenitlab/video-as-code,.claude/skills/chibi-history-explainer,not copied yet
 lifetrail,zenitlab/video-as-code,.claude/skills/lifetrail,not copied yet
 srt-whiteboard-animation,zenitlab/video-as-code,.claude/skills/srt-whiteboard-animation,not copied yet
-routerbase-api-integration,zenlee123/routerbase-agent-skills,skills/routerbase-api-integration,not copied yet
-routerbase-media-generation,zenlee123/routerbase-agent-skills,skills/routerbase-media-generation,not copied yet
-routerbase-model-routing,zenlee123/routerbase-agent-skills,skills/routerbase-model-routing,not copied yet
 skills-release,zenml-io/kitaru-skills,.claude/skills/skills-release,not copied yet
 kitaru-adapter-builder,zenml-io/kitaru-skills,skills/kitaru-adapter-builder,not copied yet
 kitaru-guided-tour,zenml-io/kitaru-skills,skills/kitaru-guided-tour,not copied yet
@@ -750,7 +741,6 @@ kitaru-validate-evaluator,zenml-io/kitaru-skills,skills/kitaru-validate-evaluato
 kitaru-workspace-push,zenml-io/kitaru-skills,skills/kitaru-workspace-push,not copied yet
 VIDU-CLI-SKILL,Zeno-Zhu/VIDU-CLI-SKILL,.,"not copied yet, repo has no license file"
 game-build,zenstory-ai/novel-to-game,skills/game-build,not copied yet
-game-design,zenstory-ai/novel-to-game,skills/game-design,not copied yet
 game-qa,zenstory-ai/novel-to-game,skills/game-qa,not copied yet
 novel-game-analyze,zenstory-ai/novel-to-game,skills/novel-game-analyze,not copied yet
 novel-to-game,zenstory-ai/novel-to-game,skills/novel-to-game,not copied yet
@@ -1122,6 +1112,33 @@ popup-carousel-book,zhouwei713/popup-carousel-book,.,not copied yet
 aipacking,zhouyuechuan2025-ui/aipacking,.,not copied yet
 aipacking,zhouyuechuan2025-ui/aipacking,skills/aipacking,not copied yet
 aipacking,zhouyuechuan2025-ui/aipacking,skills/aipacking/original/aipacking,not copied yet
+banana--seo-image-gen,zhtyyx/codex-seo,extensions/banana/skills/seo-image-gen,license does not clearly allow copying: Unrecognised
+seo-firecrawl,zhtyyx/codex-seo,extensions/firecrawl/skills/seo-firecrawl,license does not clearly allow copying: Unrecognised
+seo,zhtyyx/codex-seo,skills/seo,license does not clearly allow copying: Unrecognised
+seo-agentic,zhtyyx/codex-seo,skills/seo-agentic,license does not clearly allow copying: Unrecognised
+seo-audit,zhtyyx/codex-seo,skills/seo-audit,license does not clearly allow copying: Unrecognised
+seo-backlinks,zhtyyx/codex-seo,skills/seo-backlinks,license does not clearly allow copying: Unrecognised
+seo-competitor-pages,zhtyyx/codex-seo,skills/seo-competitor-pages,license does not clearly allow copying: Unrecognised
+seo-content,zhtyyx/codex-seo,skills/seo-content,license does not clearly allow copying: Unrecognised
+seo-content-brief,zhtyyx/codex-seo,skills/seo-content-brief,license does not clearly allow copying: Unrecognised
+seo-dataforseo,zhtyyx/codex-seo,skills/seo-dataforseo,license does not clearly allow copying: Unrecognised
+seo-geo,zhtyyx/codex-seo,skills/seo-geo,license does not clearly allow copying: Unrecognised
+seo-google,zhtyyx/codex-seo,skills/seo-google,license does not clearly allow copying: Unrecognised
+seo-hreflang,zhtyyx/codex-seo,skills/seo-hreflang,license does not clearly allow copying: Unrecognised
+seo-image-gen,zhtyyx/codex-seo,skills/seo-image-gen,license does not clearly allow copying: Unrecognised
+seo-images,zhtyyx/codex-seo,skills/seo-images,license does not clearly allow copying: Unrecognised
+seo-local,zhtyyx/codex-seo,skills/seo-local,license does not clearly allow copying: Unrecognised
+seo-maps,zhtyyx/codex-seo,skills/seo-maps,license does not clearly allow copying: Unrecognised
+seo-page,zhtyyx/codex-seo,skills/seo-page,license does not clearly allow copying: Unrecognised
+seo-plan,zhtyyx/codex-seo,skills/seo-plan,license does not clearly allow copying: Unrecognised
+seo-programmatic,zhtyyx/codex-seo,skills/seo-programmatic,license does not clearly allow copying: Unrecognised
+seo-schema,zhtyyx/codex-seo,skills/seo-schema,license does not clearly allow copying: Unrecognised
+seo-sitemap,zhtyyx/codex-seo,skills/seo-sitemap,license does not clearly allow copying: Unrecognised
+seo-technical,zhtyyx/codex-seo,skills/seo-technical,license does not clearly allow copying: Unrecognised
+docx,zhu1090093659/CodeConductor,skills/docx,license does not clearly allow copying: Unrecognised
+pdf,zhu1090093659/CodeConductor,skills/pdf,license does not clearly allow copying: Unrecognised
+pptx,zhu1090093659/CodeConductor,skills/pptx,license does not clearly allow copying: Unrecognised
+xlsx,zhu1090093659/CodeConductor,skills/xlsx,license does not clearly allow copying: Unrecognised
 hongguo-shortdrama-screenwriting,zhu5859243-free/hongguo-shortdrama-screenwriting,.,not copied yet
 brand-matrix-geo,zhuangxin87-create/xingyunxin,skills/brand-matrix-geo,not copied yet
 live-competitor-teardown,zhuangxin87-create/xingyunxin,skills/live-competitor-teardown,not copied yet
@@ -1172,16 +1189,9 @@ deliver,Zigzag968/claude-code-lgtmgate,skills/deliver,not copied yet
 doctor,Zigzag968/claude-code-lgtmgate,skills/doctor,not copied yet
 init,Zigzag968/claude-code-lgtmgate,skills/init,not copied yet
 orchestrate,Zihao-Wu06/claude-code-orchestrate,plugin/skills/orchestrate,not copied yet
-memory-config,zilliztech/memsearch,plugins/_shared/skills/memory-config,not copied yet
-memory-to-skill,zilliztech/memsearch,plugins/_shared/skills/memory-to-skill,not copied yet
-memory-recall,zilliztech/memsearch,plugins/antigravity/skills/memory-recall,not copied yet
-memory-config,zilliztech/memsearch,plugins/claude-code/skills/memory-config,not copied yet
-memory-recall,zilliztech/memsearch,plugins/claude-code/skills/memory-recall,not copied yet
-memory-to-skill,zilliztech/memsearch,plugins/claude-code/skills/memory-to-skill,not copied yet
 memory-config,zilliztech/memsearch,plugins/dsh/skills/memory-config,not copied yet
 memory-recall,zilliztech/memsearch,plugins/dsh/skills/memory-recall,not copied yet
 memory-to-skill,zilliztech/memsearch,plugins/dsh/skills/memory-to-skill,not copied yet
-memory-recall,zilliztech/memsearch,plugins/pi/skills/memory-recall,not copied yet
 deep-research,zilliztech/mfs,examples/deep-research-skill/deep-research,not copied yet
 open-tag,zilliztech/mfs,examples/open-tag-skill/open-tag,not copied yet
 mfs-find,zilliztech/mfs,skills/mfs-find,not copied yet
@@ -1538,7 +1548,6 @@ dengguang-zhaoming-bikeng-zhinan,zx029w/zhuangxiu-skills,dengguang-zhaoming-bike
 diaoding-zhuangxiu-zhinan,zx029w/zhuangxiu-skills,diaoding-zhuangxiu-zhinan,not copied yet
 fangshui-bikeng-zhinan,zx029w/zhuangxiu-skills,fangshui-bikeng-zhinan,not copied yet
 fushi-yuelou-loft-zhuangxiu-zhinan,zx029w/zhuangxiu-skills,fushi-yuelou-loft-zhuangxiu-zhinan,not copied yet
-guodao-zoulang-sheji-bikeng-zhinan-2026,zx029w/zhuangxiu-skills,guodao-zoulang-sheji-bikeng-zhinan-2026,not copied yet
 jiadian-bikeng-zhinan,zx029w/zhuangxiu-skills,jiadian-bikeng-zhinan,not copied yet
 jiaju-ruanzhuang-xuangou-zhinan,zx029w/zhuangxiu-skills,jiaju-ruanzhuang-xuangou-zhinan,not copied yet
 jingzhuangxiu-gaizao-bikeng-zhinan,zx029w/zhuangxiu-skills,jingzhuangxiu-gaizao-bikeng-zhinan,not copied yet
@@ -1548,9 +1557,6 @@ maifang-goufang-bikeng-zhinan,zx029w/zhuangxiu-skills,maifang-goufang-bikeng-zhi
 menchuang-fengchuang-bikeng-zhinan,zx029w/zhuangxiu-skills,menchuang-fengchuang-bikeng-zhinan,not copied yet
 piaochuang-chuanghu-zhuangxiu-zhinan,zx029w/zhuangxiu-skills,piaochuang-chuanghu-zhuangxiu-zhinan,not copied yet
 qiangmian-shigong-bikeng-zhinan,zx029w/zhuangxiu-skills,qiangmian-shigong-bikeng-zhinan,not copied yet
-qujiawuha-sheji-zhinan,zx029w/zhuangxiu-skills,qujiawuha-sheji-zhinan,not copied yet
-shicai-xuancai-bikeng,zx029w/zhuangxiu-skills,shicai-xuancai-bikeng,not copied yet
-shuzhuo-shugui-dingzhi-bikeng-zhinan-2026,zx029w/zhuangxiu-skills,shuzhuo-shugui-dingzhi-bikeng-zhinan-2026,not copied yet
 weishengjian-zhuangxiu-bikeng,zx029w/zhuangxiu-skills,weishengjian-zhuangxiu-bikeng,not copied yet
 woshi-zhuangxiu-bikeng,zx029w/zhuangxiu-skills,woshi-zhuangxiu-bikeng,not copied yet
 xiaohuxing-zhuangxiu-bikeng-zhinan,zx029w/zhuangxiu-skills,xiaohuxing-zhuangxiu-bikeng-zhinan,not copied yet
@@ -1558,7 +1564,6 @@ xuanguan-shufang-zhuangxiu-zhinan,zx029w/zhuangxiu-skills,xuanguan-shufang-zhuan
 yangtai-bikeng-zhinan,zx029w/zhuangxiu-skills,yangtai-bikeng-zhinan,not copied yet
 zhuangxiu-caiguang-jiqiao,zx029w/zhuangxiu-skills,zhuangxiu-caiguang-jiqiao,not copied yet
 zhuangxiu-fengge-dapei-zhinan,zx029w/zhuangxiu-skills,zhuangxiu-fengge-dapei-zhinan,not copied yet
-zhuangxiu-houhui-bikeng-zhinan-2026,zx029w/zhuangxiu-skills,zhuangxiu-houhui-bikeng-zhinan-2026,not copied yet
 zhuangxiu-jiancai-xuangou,zx029w/zhuangxiu-skills,zhuangxiu-jiancai-xuangou,not copied yet
 zhuangxiu-sheji-jiqiao-daquan,zx029w/zhuangxiu-skills,zhuangxiu-sheji-jiqiao-daquan,not copied yet
 zhuangxiu-shengqian-zhinan,zx029w/zhuangxiu-skills,zhuangxiu-shengqian-zhinan,not copied yet
@@ -1591,7 +1596,6 @@ auto-resume,zydo/skills,skills/auto-resume,not copied yet
 font-scheme,zydo/skills,skills/font-scheme,not copied yet
 minimal-web-stack,zydo/skills,skills/minimal-web-stack,not copied yet
 repo-health,zydo/skills,skills/repo-health,not copied yet
-session-nudge,zydo/skills,skills/session-nudge,not copied yet
 skill-feedback-loop,zydo/skills,skills/skill-feedback-loop,not copied yet
 testpilot-benchmark-design,zyonlab/TestPilot,plugins/testpilot-claude/skills/testpilot-benchmark-design,not copied yet
 testpilot-design,zyonlab/TestPilot,plugins/testpilot-claude/skills/testpilot-design,not copied yet

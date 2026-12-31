@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>肩部观察台 · 哑铃侧平举</title>
+<style>
+*{box-sizing:border-box}html{background:#0e1114;color:#f8f5f0;--dim:#afb3b5;--key:#ffae6e;color-scheme:dark;font-family:"Segoe UI","Microsoft YaHei",sans-serif}
+body{margin:0;background:radial-gradient(ellipse at 12% 30%,#25282a56,transparent 65%);min-height:100vh}
+main{margin:auto;width:min(1180px,95%,calc(88vh + 405px));padding:clamp(16px,4vh,46px) 10px}
+header,hgroup,.flex,.rail,.tag, .rightTitle{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{margin-bottom:22px}h1{font-size:clamp(23px,2.1vw,33px);letter-spacing:1.5px;margin:0;font-weight:610}
+.tag{color:var(--dim);font-size:14px;letter-spacing:.1em}.tag:before{content:"";height:14px;width:3px;border-radius:2px;background:var(--key)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 365px;gap:clamp(28px,4vw,64px);align-items:center}
+#stage{position:relative;overflow:hidden;aspect-ratio:1;background:#151719;border-radius:18px;touch-action:pan-y;cursor:ew-resize}
+canvas{display:block;width:100%;height:100%}
+#status{position:absolute;left:5%;bottom:4%;font-weight:540;font-size:17px;letter-spacing:2px;text-shadow:0px 1px 4px #000}
+#frame{position:absolute;right:5%;bottom:4%;color:#dcd8d0;font-size:14px;letter-spacing:1px;font-variant-numeric:tabular-nums}
+.rail{margin:15px 0 0;gap:14px}button,select{border:0;cursor:pointer;background:#282d32;color:#faf6f0;border-radius:30px;padding:9px 16px;font:inherit;font-size:14px;white-space:nowrap}
+button:hover,select:hover{filter:brightness(1.15)}button:focus-visible,input:focus-visible{outline:2px solid var(--key)}
+#play{background:#f8e1ce;color:#20232b;min-width:65px;font-weight:600}
+input[type=range]{cursor:pointer;min-width:0;flex:1;width:100%;height:24px;margin:0;accent-color:var(--key)}
+h2{font-size:19px;font-weight:585;margin:0}p{font-size:14px;color:var(--dim);line-height:1.8;margin:9px 0 16px}
+.rightTitle{margin:0 0 12px}.rightTitle button{font-size:13px;background:none;color:var(--key);padding:5px 0}
+#traces{margin:10px 0 18px;display:grid;gap:7px}
+.line{border-radius:10px;background:#1b2024;display:flex;align-items:center;width:100%;text-align:left;padding:12px 12px;gap:11px;border:1px solid transparent}
+.line[aria-pressed=false]{opacity:.56}.line[aria-pressed=true]{border-color:#ffffff0c}.line i{display:block;width:10px;height:10px;border-radius:100%;background:var(--color)}
+.line[aria-pressed=false] i{border:1px solid var(--color);background:none}.line b{font-weight:550;font-size:15px;flex:1}.line svg{width:73px;height:30px;overflow:visible}.response{font-size:13px;min-width:53px;text-align:right;color:var(--color)}
+.group{border-top:1px solid #34383c;padding:21px 0 16px}
+#mix{accent-color:#ffd8a7}.flex{color:#dedad3;font-size:13px;letter-spacing:1px}
+.flex button{padding:0;background:none;color:inherit}.step{background:transparent;color:#bcbfc2;padding:4px 0;font-size:14px}
+.steps{display:flex;gap:6px}.steps button{flex:1;border-radius:8px;padding:10px 6px;font-size:14px}.steps .on{color:var(--key);background:#37291e}
+small{font-size:13px;color:#b3b9bd;line-height:1.7;display:block}
+details{font-size:12px;color:#a1a9af;margin:24px 0 10px;overflow-wrap:anywhere}summary{cursor:pointer}pre{white-space:pre-wrap;font:inherit;line-height:1.8}
+@media(max-width:880px){main{width:94%;max-width:610px;padding:18px 0}.grid{display:block}header{margin-bottom:15px}aside{margin-top:26px}.line b{font-size:14px}.tag{font-size:12px;gap:6px;letter-spacing:.03em}.rail{gap:10px}select{padding:9px}.rightTitle{margin-bottom:8px}.group{padding:16px 0}.line{gap:9px;padding:10px}#stage{border-radius:12px}#frame{font-size:12px}.line svg{width:60px}}
+@media(min-width:881px){main{width:min(1180px,95%,max(875px,calc(100vh + 242px)));padding-top:clamp(12px,3vh,32px)}}
+@media(max-width:560px) and (min-height:680px) and (min-aspect-ratio:1/4) and (max-aspect-ratio:6/10){
+section{position:sticky;top:0;z-index:2;background:#0e1114;padding:5px 0 12px}
+aside{margin-top:13px}.group{padding:13px 0}.line{padding:8px 10px}}
+</style></head>
+<body><main>
+<header><h1>肩部观察台</h1><span class="tag">哑铃侧平举　/　第 2 次</span></header>
+<div class="grid"><section>
+<div id="stage"><canvas id="scene" width="960" height="960" aria-label="后侧固定视角的侧平举模型，可左右拖动"></canvas>
+<span id="status"></span><span id="frame"></span></div>
+<div class="rail"><button id="play">暂停</button><input id="time" type="range" min="0" max="0" value="0" step="1" aria-label="动作进度">
+<select aria-label="相对实拍速度" id="speed"><option value="15">0.25×</option><option value="30">0.5×</option><option value="60">原速</option></select></div>
+</section><aside>
+<div class="rightTitle"><h2>肌束路径</h2><button id="toggle">隐藏全部</button></div>
+<p>点击各行可显示或隐藏路径。曲线记录模型中各分区的长度变化，虚线代表起点。</p>
+<div id="traces"></div>
+<div class="group">
+<div class="rightTitle"><h2>透视程度</h2><button id="reset">恢复肌肉层</button></div>
+<div class="flex"><button id="surface">肌肉</button><input type="range" id="mix" value="0" min="0" max="100" aria-label="透视程度"><button id="deep">肩胛骨</button></div></div>
+<div class="group">
+<div class="rightTitle"><h2>定格对照</h2><div class="flex"><button class="step" id="prev">上一帧</button><button id="next" class="step">下一帧</button></div></div>
+<div class="steps"><button data-k="0">起点</button><button data-k="turn">顶点</button><button data-k="lower">下放途中</button><button data-k="end">回落</button></div></div>
+<small>左右拖动画面可逐帧查看。动作节奏来自实拍，肌束和骨骼由三维模型模拟。线条长度与亮度都不能代表本人发力强度。</small>
+</aside></div>
+<details><summary>素材、模拟方法与署名</summary><p>画面取自第二次侧平举的固定视角渲染。三种颜色分别标记三条代表性路径，曲线依据各自分区的三维平均弧长绘制，所有小图使用相同比例。透视滑块在同一帧的两种渲染之间过渡。分区与肩胛骨的联动用于教学示意。</p><pre>[[CREDIT]]</pre></details>
+</main>
+<script>
+const paths=[[PATHS]],images=[[IMAGES]],timeline=[[TIMELINE]];
+const count=paths.length,last=count-1,turn=timeline.turn;
+const $=s=>document.getElementById(s),ctx=$('scene').getContext('2d',{alpha:false});
+const labels=['三角肌外侧','三角肌后侧','斜方肌上部'], colors=['#fff3d6','#80e6cf','#ffb869'];
+let ix=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,markers=[true,true,true],t0=0,showing=-1;
+const cache=new Map(), keys=Array.from(document.querySelectorAll('[data-k]'));
+const x=j=>(timeline.frames[j]-timeline.frames[0])/(timeline.frames[last]-timeline.frames[0])*73,delta=(j,k)=>paths[j][k][0]/paths[0][k][0]-1,y=(j,k)=>14-delta(j,k)*89;
+const frameShortcuts = {turn, lower: Math.round((turn+last)/2), end: last};
+keys.forEach(el=>{if(el.dataset.k in frameShortcuts)el.dataset.k=frameShortcuts[el.dataset.k]});
+$('time').max=last;
+labels.forEach((name,k)=>{
+ const row=document.createElement('button');row.className='line';row.style.setProperty('--color',colors[k]);row.id='row'+k;
+ row.innerHTML='<i></i><b>'+name+'</b><svg viewBox="0 0 73 30" aria-hidden="true"><path d="M0 14H73" stroke="#616363" stroke-dasharray="2 3"/><polyline fill="none" stroke-width="1.7" stroke="'+colors[k]+'" points="'+paths.map((_,j)=>x(j)+','+y(j,k)).join(' ')+'"/><circle r="3.1" id="pt'+k+'" fill="'+colors[k]+'"/></svg><span class="response" id="out'+k+'"></span>';
+ row.onclick=()=>{markers[k]=!markers[k];paint()};$('traces').append(row);
+});
+function imageAt(j){
+ if(!cache.has(j)){
+   const im=new Image();im.decoding='async';im.onload=()=>{if(ix===j) paint()};im.src='data:image/webp;base64,'+images[j];cache.set(j,im);
+ }
+ return cache.get(j)
+}
+function paint(){
+ const im=imageAt(ix),mix=+$('mix').value/100;
+ if(!im.naturalWidth)return;
+ showing=ix;
+ ctx.globalAlpha=1;ctx.drawImage(im,0,0,960,960,0,0,960,960);
+ if(mix){ctx.globalAlpha=mix;ctx.drawImage(im,960,0,960,960,0,0,960,960);ctx.globalAlpha=1}
+ for(let k=0;k<3;k++){
+   const ds=delta(ix,k);
+   $('pt'+k).setAttribute('cx',x(ix));$('pt'+k).setAttribute('cy',y(ix,k));$('row'+k).setAttribute('aria-pressed',markers[k]);
+   $('out'+k).textContent=Math.abs(ds)<.01?'近起点':ds<0?'较短':'较长';
+   if(!markers[k])continue;
+   let line=paths[ix][k][1];ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+   ctx.beginPath();line.forEach(([a,b],q)=>{ctx[q?'lineTo':'moveTo'](a*960,b*960)});
+   ctx.strokeStyle='rgba(60,28,12,.35)';ctx.lineWidth=7;ctx.stroke();ctx.strokeStyle=colors[k];ctx.lineWidth=3.6;ctx.stroke();
+   for(const [a,b] of [line[0],line[line.length-1]]){
+     ctx.beginPath();ctx.arc(a*960,b*960,6,0,2*Math.PI);ctx.fillStyle='#202429';ctx.fill();ctx.lineWidth=3;ctx.stroke()
+   }
+   ctx.restore()
+ }
+ $('toggle').textContent=markers.some(Boolean)?'隐藏全部':'显示全部';
+ $('frame').textContent=String(ix+1).padStart(2,'0')+' / '+count;
+ $('status').textContent=ix<3?'起点':ix<36?'上举':ix<=40?'顶点':ix<82?'下放':'回落';
+ $('time').value=ix;keys.forEach(el=>el.classList.toggle('on',+el.dataset.k===ix));
+}
+function show(k){
+ ix=Math.max(0,Math.min(k,last));
+ for(const n of cache.keys()){if((n-ix+count)%count>5 && (ix-n+count)%count>2)cache.delete(n)}
+ paint();for(let a=1;a<=4;a++)imageAt((ix+a)%count);
+}
+function start(on){playing=on;$('play').textContent=on?'暂停':'播放';t0=performance.now()}
+function seek(k){start(false);show(k)}
+function animate(t){
+ const distance = ix === last ? .5 : timeline.frames[ix+1]-timeline.frames[ix];
+ const step=2000*distance/+$('speed').value;
+ if(playing&&t-t0>=step&&showing===ix){t0=t-Math.min(step*.7,t-t0-step);show((ix+1)%count)}
+ requestAnimationFrame(animate)
+}
+$('time').oninput=e=>seek(+e.target.value);$('mix').oninput=paint;
+$('play').onclick=()=>start(!playing);
+$('prev').onclick=()=>seek(ix-1);$('next').onclick=()=>seek(ix+1);
+$('toggle').onclick=()=>{markers.fill(!markers.some(Boolean));paint()};
+$('surface').onclick=$('reset').onclick=()=>{$('mix').value=0;paint()};
+$('deep').onclick=()=>{$('mix').value=100;paint()};
+keys.forEach(el=>el.onclick=()=>seek(+el.dataset.k));
+document.addEventListener('keydown',e=>{
+ if(['SELECT','INPUT','BUTTON','SUMMARY'].includes(e.target.tagName))return;
+ if(e.code==='Space'){e.preventDefault();start(!playing)}
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();seek(ix+(e.key==='ArrowLeft'?-1:1))}
+});
+function scrub(e){let b=$('stage').getBoundingClientRect();seek(Math.round((e.clientX-b.left)/b.width*last))}
+$('stage').onpointerdown=e=>{$('stage').setPointerCapture(e.pointerId);scrub(e)};
+$('stage').onpointermove=e=>{if($('stage').hasPointerCapture(e.pointerId))scrub(e)};
+show(0);start(playing);requestAnimationFrame(animate);
+</script></body></html>

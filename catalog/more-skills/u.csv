@@ -2,6 +2,9 @@ folder,source_repo,source_path,why_not_copied
 compose-org,U0001F3A2/liquid-org,skills/compose-org,"not copied yet, repo has no license file"
 liquid-rank,U0001F3A2/liquid-org,skills/liquid-rank,"not copied yet, repo has no license file"
 tw-edu-assessment-theory,u8961310/tw-edu-assessment-theory,.,not copied yet
+git-pusher,u9401066/copilot-capability-manager,.claude/skills/git-pusher,SKILL.md has no name or description
+project-checker,u9401066/copilot-capability-manager,.claude/skills/project-checker,SKILL.md has no name or description
+project-tester,u9401066/copilot-capability-manager,.claude/skills/project-tester,SKILL.md has no name or description
 click-integration,ubranch/uzbekistan-payment-skills,skills/click-integration,not copied yet
 payme-integration,ubranch/uzbekistan-payment-skills,skills/payme-integration,not copied yet
 htmldeck,uchimata2/htmldeck,skills/htmldeck,not copied yet
@@ -389,78 +392,8 @@ static-export-build,umairmsm/forge,skills/static-export-build,not copied yet
 ux-researcher,umairmsm/forge,skills/ux-researcher,not copied yet
 web-accessibility-wizard,umairmsm/forge,skills/web-accessibility-wizard,not copied yet
 wordpress-modern,umairmsm/forge,skills/wordpress-modern,not copied yet
-api-design,umararshad4/honey-stack,skills/api-design,not copied yet
-architecture,umararshad4/honey-stack,skills/architecture,not copied yet
-canvas-navigation,umararshad4/honey-stack,skills/canvas-navigation,not copied yet
-catwalk,umararshad4/honey-stack,skills/catwalk,not copied yet
-chart-motion,umararshad4/honey-stack,skills/chart-motion,not copied yet
-cursor-craft,umararshad4/honey-stack,skills/cursor-craft,not copied yet
-data-formatting,umararshad4/honey-stack,skills/data-formatting,not copied yet
-database,umararshad4/honey-stack,skills/database,not copied yet
-date-craft,umararshad4/honey-stack,skills/date-craft,not copied yet
-debug,umararshad4/honey-stack,skills/debug,not copied yet
-deploy,umararshad4/honey-stack,skills/deploy,not copied yet
-dimensional-icons,umararshad4/honey-stack,skills/dimensional-icons,not copied yet
-docs,umararshad4/honey-stack,skills/docs,not copied yet
-domain,umararshad4/honey-stack,skills/domain,not copied yet
-drag-physics,umararshad4/honey-stack,skills/drag-physics,not copied yet
-editor-craft,umararshad4/honey-stack,skills/editor-craft,not copied yet
-execute,umararshad4/honey-stack,skills/execute,not copied yet
-find-bugs,umararshad4/honey-stack,skills/find-bugs,not copied yet
-focus-flow,umararshad4/honey-stack,skills/focus-flow,not copied yet
-frontend,umararshad4/honey-stack,skills/frontend,not copied yet
-gain,umararshad4/honey-stack,skills/gain,not copied yet
-grill,umararshad4/honey-stack,skills/grill,not copied yet
-handoff,umararshad4/honey-stack,skills/handoff,not copied yet
-honey,umararshad4/honey-stack,skills/honey,not copied yet
-hover-intent,umararshad4/honey-stack,skills/hover-intent,not copied yet
-incident,umararshad4/honey-stack,skills/incident,not copied yet
-interaction-states,umararshad4/honey-stack,skills/interaction-states,not copied yet
 king-performance,umararshad4/honey-stack,skills/king-performance,not copied yet
-line-illustrations,umararshad4/honey-stack,skills/line-illustrations,not copied yet
-liquid-glass,umararshad4/honey-stack,skills/liquid-glass,not copied yet
-list-motion,umararshad4/honey-stack,skills/list-motion,not copied yet
-marquee-select,umararshad4/honey-stack,skills/marquee-select,not copied yet
-media-controls,umararshad4/honey-stack,skills/media-controls,not copied yet
-next-to-start,umararshad4/honey-stack,skills/next-to-start,not copied yet
-observability,umararshad4/honey-stack,skills/observability,not copied yet
-opensrc,umararshad4/honey-stack,skills/opensrc,not copied yet
-page-transitions,umararshad4/honey-stack,skills/page-transitions,not copied yet
-perceived-speed,umararshad4/honey-stack,skills/perceived-speed,not copied yet
-perf,umararshad4/honey-stack,skills/perf,not copied yet
-plan,umararshad4/honey-stack,skills/plan,not copied yet
-principles,umararshad4/honey-stack,skills/principles,not copied yet
-project-verify,umararshad4/honey-stack,skills/project-verify,not copied yet
-prototype,umararshad4/honey-stack,skills/prototype,not copied yet
-qa,umararshad4/honey-stack,skills/qa,not copied yet
-research,umararshad4/honey-stack,skills/research,not copied yet
-resizable-panels,umararshad4/honey-stack,skills/resizable-panels,not copied yet
-reverse-engineer,umararshad4/honey-stack,skills/reverse-engineer,not copied yet
-review,umararshad4/honey-stack,skills/review,not copied yet
-rsi,umararshad4/honey-stack,skills/rsi,not copied yet
-security,umararshad4/honey-stack,skills/security,not copied yet
-ship,umararshad4/honey-stack,skills/ship,not copied yet
-smart-guides,umararshad4/honey-stack,skills/smart-guides,not copied yet
 stageshow,umararshad4/honey-stack,skills/stageshow,not copied yet
-statechart,umararshad4/honey-stack,skills/statechart,not copied yet
-stretch,umararshad4/honey-stack,skills/stretch,not copied yet
-super-animation,umararshad4/honey-stack,skills/super-animation,not copied yet
-surface-morph,umararshad4/honey-stack,skills/surface-morph,not copied yet
-table-behaviors,umararshad4/honey-stack,skills/table-behaviors,not copied yet
-tdd,umararshad4/honey-stack,skills/tdd,not copied yet
-teach,umararshad4/honey-stack,skills/teach,not copied yet
-test-design,umararshad4/honey-stack,skills/test-design,not copied yet
-text-motion,umararshad4/honey-stack,skills/text-motion,not copied yet
-toast-stack,umararshad4/honey-stack,skills/toast-stack,not copied yet
-tooling,umararshad4/honey-stack,skills/tooling,not copied yet
-triage,umararshad4/honey-stack,skills/triage,not copied yet
-typography-details,umararshad4/honey-stack,skills/typography-details,not copied yet
-ui-casing,umararshad4/honey-stack,skills/ui-casing,not copied yet
-unslop,umararshad4/honey-stack,skills/unslop,not copied yet
-upgrade,umararshad4/honey-stack,skills/upgrade,not copied yet
-ux-writing,umararshad4/honey-stack,skills/ux-writing,not copied yet
-verify,umararshad4/honey-stack,skills/verify,not copied yet
-write-skill,umararshad4/honey-stack,skills/write-skill,not copied yet
 depthsmith,umerfarok/depthsmith,.,not copied yet
 motion-render,umiyosh/motion-render,skills/motion-render,not copied yet
 motion-render-rich,umiyosh/motion-render,skills/motion-render-rich,not copied yet
@@ -699,7 +632,6 @@ eli14,Uncle-Peke/ui-chan-mcp,skills/eli14,not copied yet
 grill-me,Uncle-Peke/ui-chan-mcp,skills/grill-me,not copied yet
 mode,Uncle-Peke/ui-chan-mcp,skills/mode,not copied yet
 talk,Uncle-Peke/ui-chan-mcp,skills/talk,not copied yet
-motion-video-production,unclejobs-ai/motion-video-skill,skills/motion-video-production,not copied yet
 premium-decks,UncleOlu/deck-studio,skills/premium-decks,not copied yet
 AI图片资产生成,UncleWang2088/short-drama-director,skills/AI图片资产生成,"not copied yet, repo has no license file"
 CINEDANCE提示词导演,UncleWang2088/short-drama-director,skills/CINEDANCE提示词导演,"not copied yet, repo has no license file"
@@ -733,9 +665,6 @@ second-brain-report,undefined-ui/second-brain-os,skills/second-brain-report,not 
 second-brain-review,undefined-ui/second-brain-os,skills/second-brain-review,not copied yet
 second-brain-transcript,undefined-ui/second-brain-os,skills/second-brain-transcript,not copied yet
 second-brain-write,undefined-ui/second-brain-os,skills/second-brain-write,not copied yet
-seo-geo-skill-finder,UnderleveledBuilder/awesome-seo-geo-skills,skills/seo-geo-skill-finder,not copied yet
-short-drama-skill-finder,UnderleveledBuilder/awesome-short-drama-skills,skills/short-drama-skill-finder,not copied yet
-social-media-skill-finder,UnderleveledBuilder/awesome-social-media-skills,skills/social-media-skill-finder,not copied yet
 storytelling-methods,UnderleveledBuilder/awesome-story-skills,skills/storytelling-methods,not copied yet
 meridian-browser,Undermove/meridian-browser,plugins/meridian/skills/meridian-browser,not copied yet
 kmp-catchup,underpass-ai/kmp,plugins/kmp/skills/kmp-catchup,not copied yet
@@ -799,6 +728,8 @@ tiktok,unifapi-agent/skills,skills/tiktok-agent/tiktok,not copied yet
 unifapi,unifapi-agent/skills,skills/unifapi,not copied yet
 x-twitter,unifapi-agent/skills,skills/x-twitter-agent/x-twitter,not copied yet
 youtube,unifapi-agent/skills,skills/youtube-agent/youtube,not copied yet
+changelog-fragment,Unique-AG/ai,.claude/skills/changelog-fragment,license does not clearly allow copying: NonCommercial
+uqadm,Unique-AG/ai,.claude/skills/uqadm,license does not clearly allow copying: NonCommercial
 intel-skill,unisone/intel-skill,.,not copied yet
 configurator,Uniswap/uniswap-ai,packages/plugins/uniswap-cca/skills/configurator,not copied yet
 deployer,Uniswap/uniswap-ai,packages/plugins/uniswap-cca/skills/deployer,not copied yet

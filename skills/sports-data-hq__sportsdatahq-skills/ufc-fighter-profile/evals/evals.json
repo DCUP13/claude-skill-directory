@@ -1,0 +1,62 @@
+{
+  "skill": "ufc-fighter-profile",
+  "tasks": [
+    {
+      "prompt": "Profile Islam Makhachev",
+      "expect": [
+        "get_fighter and get_fighter_fights called",
+        "record by method and rates with UFC fights counted",
+        "opposition quality noted"
+      ]
+    },
+    {
+      "prompt": "How does Islam Makhachev win his fights?",
+      "expect": [
+        "get_fighter and get_fighter_fights called",
+        "method counts with denominators",
+        "computed figures labelled as computed"
+      ]
+    },
+    {
+      "prompt": "Is this fighter chinny?",
+      "expect": [
+        "declines to measure chin",
+        "reports losses by KO/TKO with counts"
+      ]
+    },
+    {
+      "prompt": "Strikes landed per minute for a fighter with 2 UFC fights",
+      "expect": [
+        "rates shown but flagged unstable",
+        "fight count stated",
+        "no overreach"
+      ]
+    }
+  ],
+  "triggers": {
+    "should": [
+      "profile of Islam Makhachev",
+      "how does Topuria fight",
+      "what is his record by method",
+      "strikes landed per minute for Pereira",
+      "is he a finisher",
+      "does he wrestle",
+      "how does Poirier win his fights",
+      "how often does she go to decision",
+      "is he chinny",
+      "has she ever been submitted"
+    ],
+    "should_not": [
+      "preview Saturday's main event",
+      "what does Elo say about this fight",
+      "UFC card this weekend",
+      "who leads the UFC in strikes",
+      "moneyline movement for the main event",
+      "MMA betting strategy",
+      "NBA player profile",
+      "build a fight predictor",
+      "takedown defense leaders",
+      "how do UFC scorecards work"
+    ]
+  }
+}

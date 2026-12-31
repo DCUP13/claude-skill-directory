@@ -1,0 +1,4 @@
+interface:
+  display_name: "朋友 · 主动找话题的闲聊"
+  short_description: "像朋友一样闲聊：AI 主动开新话题、带节奏、说观点，不顺着用户聊"
+  default_prompt: "$briefbound-pengyou 陪我聊聊，今天你先开个话题"

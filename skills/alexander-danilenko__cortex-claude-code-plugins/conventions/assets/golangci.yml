@@ -1,0 +1,90 @@
+# golangci-lint configuration: every linter on, a documented few off.
+# Install as `.golangci.yml` in the module root. Replace `example.com/shop`
+# with the module path from go.mod, and keep the two depguard lists current.
+version: "2"
+
+run:
+  timeout: 5m
+
+linters:
+  default: all
+  disable:
+    - exhaustruct # demands every field at every literal; fights useful zero values
+    - exhaustruct_v5 # its successor; same reason
+    - varnamelen # short names (i, o, ok, err) read fine in small scopes
+    - noinlineerr # forbids `if err := f(); err != nil`, the canonical idiom
+    - err113 # an application's error text is prose for people, built with fmt.Errorf
+    - wrapcheck # forces a wrap on every returned error, even when the message is already complete
+    - paralleltest # demands t.Parallel in every test; opt in per test instead
+    - wsl # superseded by wsl_v5, which stays on
+    - gomodguard # superseded by gomodguard_v2, which stays on
+
+  settings:
+    depguard:
+      rules:
+        # The dependency allowlist: an import outside it fails the lint, so a
+        # new module is a decision a person makes by adding a line here.
+        dependencies:
+          files: ["$all"]
+          allow:
+            - $gostd
+            - example.com/shop
+        # The layering rule: domain packages do no I/O and never import an
+        # adapter. List every domain package under `files`, every adapter
+        # under `deny`.
+        domain:
+          files:
+            - "**/internal/order/**"
+          deny:
+            - {
+                pkg: database/sql,
+                desc: "domain packages do no I/O; declare an interface and implement it in an adapter",
+              }
+            - {
+                pkg: net/http,
+                desc: "domain packages do no I/O; declare an interface and implement it in an adapter",
+              }
+            - { pkg: os, desc: "domain packages do no I/O" }
+            - {
+                pkg: example.com/shop/internal/memory,
+                desc: "the domain must not know its adapters",
+              }
+    errcheck:
+      check-type-assertions: true # `v := x.(T)` panics on a mismatch; require the `, ok` form
+      check-blank: true # `_ = f()` hides an error as surely as ignoring it
+    exhaustive:
+      default-signifies-exhaustive: false # a switch over a constant set names every value
+    govet:
+      enable-all: true
+      disable:
+        - fieldalignment # reorders struct fields for bytes, against readability
+    interfacebloat:
+      max: 5 # a larger interface is usually several, or a concrete type
+    iface:
+      enable: [identical, unused, opaque]
+    nolintlint:
+      require-explanation: true
+      require-specific: true
+    cyclop:
+      max-complexity: 15
+    gocognit:
+      min-complexity: 20
+    funlen:
+      lines: 80
+      statements: 50
+    lll:
+      line-length: 120
+
+  exclusions:
+    generated: lax
+    presets:
+      - std-error-handling
+    rules:
+      # Tests may be long, repeat literals and read fixtures by path.
+      - path: _test\.go
+        linters: [funlen, dupl, gocognit, cyclop, lll, goconst, gosec, mnd]
+
+formatters:
+  enable:
+    - gofumpt # stricter gofmt
+    - goimports # groups and sorts imports

@@ -1,0 +1,12 @@
+{
+  "name": "site-redfin",
+  "sources": [
+    {
+      "origin": "built-in",
+      "skill": "site-playbooks-redfin (managed)",
+      "files": [
+        "SKILL.md"
+      ]
+    }
+  ]
+}

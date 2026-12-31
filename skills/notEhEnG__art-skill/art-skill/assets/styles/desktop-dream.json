@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "id": "desktop-dream",
+  "version": "1.0.0",
+  "label": "Desktop Dream",
+  "traits": {
+    "medium": "nostalgic desktop scrapbook",
+    "palette": [
+      "#B4A5EE",
+      "#8CCDF8",
+      "#E4E5EC",
+      "#333E83",
+      "#F8B59C"
+    ],
+    "texture": "Silver beveled frames, pixel icons and low-resolution cloud gradients",
+    "composition": "Layer a small detail window over one dominant photo window, leaving plenty of wallpaper visible",
+    "lighting": "Cool luminous screen light with a warm inset photo"
+  },
+  "avoid": [
+    "legible personal information or branded interfaces",
+    "brand marks",
+    "unrequested lettering"
+  ],
+  "review_checks": [
+    "Overlapping windows leave the focal point clear",
+    "The subject remains recognizable at the intended size",
+    "Check any requested text character by character"
+  ],
+  "limitations": [
+    "The interface is decorative and static."
+  ]
+}

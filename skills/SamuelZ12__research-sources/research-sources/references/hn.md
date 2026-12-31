@@ -1,0 +1,23 @@
+# Hacker News
+
+`hn` sends one request to the Algolia Hacker News API. Reading a poll with option IDs adds one request to its public Hacker News page. Both requests work without a login.
+
+## Search
+
+`hn search` returns stories only, in Algolia's order. Use `--sort date` for newest first. `--until` is exclusive. Without `--since` it searches all time.
+
+Search does not drop low-scoring stories. Compare `meta.returned` with `meta.matches` for the exact total. `meta.estimated_matches` is only an estimate. Weigh a story by its `engagement` (points, comments), and use `hn read` for the comments on the threads that matter.
+
+An item's `url` is the Hacker News discussion. The linked article is `raw.url` on a search item and `raw.item.url` on a read item. An Ask HN or Tell HN text post has no linked article.
+
+## Read
+
+`hn read` returns the requested item first, then comments depth-first in posting order, with `raw.depth` and `raw.item.parent_id`.
+
+- Posting order is not a ranking, and Hacker News publishes no comment scores.
+- Comments without text (deleted) are left out.
+- Algolia's tree can omit branches present on Hacker News, even when all fetched comments fit under `--comments`.
+
+For a poll, the first item's `text` includes the results or says what is unavailable. `raw.poll.options` lists the choices in Algolia's option ID order. Each choice has `id`, `text`, and `points`. Missing labels and scores are `null`. A published zero stays zero. Choices are available even with `--comments 0`.
+
+`raw.poll.status` is `ok` when every choice has a label and score, `partial` when some do, and `unavailable` when none do. If the page request fails, the command reports the error and keeps the Algolia thread in `items`.

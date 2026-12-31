@@ -1,0 +1,400 @@
+---
+name: to-tickets
+description: Break a plan, spec, or the current conversation into the ticket breakdown, a set of tracer-bullet tickets each declaring its blocking edges, published to the configured tracker — edges as text in one file per ticket locally, or native blocking links on a real tracker. Also writes and updates an epic's execution plan, including for an already open epic when its plan is asked for.
+---
+
+Read [the shared user interaction contract](../dev-plan/references/user-interaction.md) before asking for decisions
+or continuing from another agent’s planning handoff. It applies in Claude Code
+and Codex, including when the user is away from the terminal.
+
+# To Tickets
+
+Break a plan, spec, or conversation into the **ticket breakdown**: a set of tracer-bullet vertical slices, each declaring the tickets that **block** it. Approval of the ticket breakdown authorizes publication; it does not launch implementation.
+
+## Planning settings (Claude Code and Codex)
+
+Before drafting, locate `dev-plan` in the running tool's installed skill catalog and read its `references/planning-settings.md` in full. That contract owns the planning profile, repository planning settings, per-fact precedence, validation, command requests, and generic publication policy. Use the same resolver in both tools; do not read settings from the other tool's installation or from `docs/agents/`.
+
+When entered from a planning run, reuse its resolved settings and notice ledger. When entered directly, run:
+
+```text
+python3 <installed-dev-plan-dir>/scripts/planning_settings.py --repo <target-repo> --tool <claude|codex> --step tracker --step label_vocabulary --step spec_location --step user_name
+```
+
+Supply `--available-skill <name>` for each relevant skill available in the running tool's current catalog. The resolver reads `.planning.json` at the target worktree root (only when tracked there), then the planning profile at `PLANNING_PROFILE` or `~/.config/development-planning/profile.json`, then defaults, independently for each repo fact. User identity comes only from the planning profile. If the resolver or contract is missing, report the missing dependency and retain the draft; do not improvise settings resolution.
+
+Say each returned fallback notice once per planning run and retain the ledger for downstream steps. Default `tracker` is `github-issues`, with its `repository` discovered from the target's `origin` git remote. Default `label_vocabulary` is empty (no planning-imposed labels), `spec_location` is `issues`, and `user_name` is “the user”. Use the resolved name when addressing the user. Do not resolve or announce unrelated review steps here.
+
+Print returned errors verbatim, including file, entry, and cause. An exit code of 2 blocks affected steps. Do not publish with unresolved tracker, label vocabulary, or spec location errors. Invalid settings never fall through to a shadowed value. An unavailable profile skill or command uses the resolver's generic fallback and notice; an unavailable repository binding stops publication.
+
+Load the resolved tracker skill's complete instructions before drafting and publishing. It owns its label vocabulary, lifecycle transitions, milestones, parent relationships, project-board placement, and any approval requirements. A command binding performs publication with the resolved repo facts under the shared contract. Do not select another tracker merely because it is installed.
+
+## Process
+
+### 1. Gather context
+
+Work from whatever is already in the conversation context. If the user passes a reference (a spec path, an issue number or URL) as an argument, fetch it and read its full body and comments.
+
+### 2. Explore the codebase (optional)
+
+If you have not already explored the codebase, do so to understand the current state of the code. Ticket titles and descriptions should use the project's domain glossary vocabulary, and respect ADRs in the area you're touching.
+
+Look for opportunities to prefactor the code to make the implementation easier. "Make the change easy, then make the easy change."
+
+### 3. Draft vertical slices
+
+Break the work into **tracer bullet** tickets.
+
+<vertical-slice-rules>
+
+- Each slice cuts a narrow but COMPLETE path through every layer (schema, API, UI, tests) — vertical, NOT a horizontal slice of one layer
+- A completed slice is demoable or verifiable on its own
+- Each slice is sized to fit in a single fresh context window
+- Any prefactoring should be done first
+
+</vertical-slice-rules>
+
+Carry the approved spec's migration/cutover decisions into each affected slice
+under `## Migration strategy and cutover criteria`: preserve relevant choices,
+explicit not-applicable decisions, agreed costs/delays, before-cutover blockers and
+after-deploy checks. Link shared conditions to the owning slice; do not invent
+thresholds, waiting periods or parallel systems. Missing material choices return
+to `grilling` before publication.
+
+Give each ticket its **blocking edges** — the other tickets that must complete before it can start. A ticket with no blockers can start immediately. Tickets expected to change the same code also run in order (§Execution plan). Distinguish implementation order from closure dependencies. If shared evaluation or epic closure keeps an earlier slice open, record integrate-and-verify ordering in the ticket body; use native blockers only when closure can precede dependent work.
+
+**Place every ticket under the resolved tracker's policy.** Before drafting, read the target repo's applicable agent/contribution instructions and issue policy, and inspect existing issues, labels, milestones, and epics. Respect required labels and approval transitions. Use the resolved `label_vocabulary` under the contract's validation rules; an explicit vocabulary that cannot satisfy repo policy blocks publication, naming its source file and entry. With the default empty vocabulary and no repo label requirements, publish without labels.
+
+- First complete the [outcome-based milestone placement](../dev-plan/references/outcome-placement.md) record: state what the user can do when the epic ships, compare open milestones in every target repository, and justify existing fit, a distinct new outcome or reasoned none. Keep epic membership based on work required to ship; related work stays out.
+- A breakdown of two or more tickets has a parent epic with native sub-issues where supported. Reuse an appropriate existing epic or include a new epic in the approved breakdown. Do not close or rescope an existing parent.
+- GitHub does not inherit milestones. Carry the approved epic milestone to same-repository children. Ask which target-repo milestone applies for a cross-repository child; never guess from its title.
+- Every ticket changes exactly one repository. Split a slice that would change two into one ticket per repository, and give a paired change (for example, raising a pinned version after the change it pins) its own ticket blocked by the change it depends on. An epic may span repositories; a ticket may not, because a pipeline run works in one repository and native blocking links order work across repositories.
+- Use area labels and evaluation groupings when the resolved handler or target repo requires them; do not invent a private label family or board for the generic default.
+
+**Group tickets into the fewest evaluation seams that are each one demoable boundary.** Every evaluation seam costs an evaluator launch, so `self` is for a ticket with no natural seam-mate, not the starting assumption: tickets that are only meaningful when evaluated together share one evaluation seam. Keep a ticket in another repository on an evaluation seam of its own, because each evaluation seam is evaluated on one integrated diff.
+
+Carry applicable approved Guardrails into each slice, separate from Out of Scope;
+state "None specified" when there are none. Preserve each criterion's text and
+attached check method from the spec; add no new constraints or mandatory costly
+checks. For conversation-only input, use `to-spec`'s Guardrails/check-method guidance
+and return missing material decisions to `grilling`.
+
+Carry the approved `## Checks` section into the ticket bodies, with both
+`### Checked at delivery` and `### Measured later`. Assign each later item to
+exactly one closing ticket; other slices and the epic reference that owner rather
+than copying the item for filing again. Preserve what, how and the first-measurable
+`YYYY-MM-DD` date; use "None" where no later item belongs. The owning ticket's
+closing workflow files one linked measurement follow-up per item before close.
+Do not turn elapsed-time measurements into delivery blockers or invent dates.
+
+**Acceptance criteria describe the deliverable, never a review step.** Do not write "the user reviews X before merge" or any "operator approves the diff" line as a criterion: the evaluator validates the output against the criteria, and decisions the user made during the spec are already settled. If a slice needs a decision only the user can make (a design choice the spec left open), write it as an open question under the ticket's `## Open questions`, one checkbox each: `- [ ]` is open, and `- [x]` is answered, with the answer written on the same line. Follow the resolved tracker's readiness and approval policy; do not treat an unresolved design question as authorization to implement.
+
+**Wide refactors are the exception to vertical slicing.** A **wide refactor** is one mechanical change — rename a column, retype a shared symbol — whose **blast radius** fans across the whole codebase, so a single edit breaks thousands of call sites at once and no vertical slice can land green. Don't force it into a tracer bullet; sequence it as **expand–contract**. First expand: add the new form beside the old so nothing breaks. Then migrate the call sites over in batches sized by blast radius (per package, per directory), each batch its own ticket blocked by the expand, keeping CI green batch to batch because the old form still exists. Finally contract: delete the old form once no caller remains, in a ticket blocked by every migrate batch. When even the batches can't stay green alone, keep the sequence but let them share an integration branch that all block a final integrate-and-verify ticket — green is promised only there.
+
+### 3a. Check the breakdown against the spec
+
+Before showing the breakdown, compare it with the approved spec and report every gap.
+Fix each gap in the draft, or show it to the user as an open item:
+
+- **Every ticket names an evaluation seam.** A ticket with no `Evaluation seam:` line,
+  or with an empty one, is refused: name the ticket and draft its seam. `self` is a
+  seam value, not a missing one.
+- **Spec seams map to evaluation seams.** Each seam the spec names (its demoable
+  boundaries and test architecture seams) maps to one or more evaluation seams, and
+  each evaluation seam names its seam-mates. List any spec seam with no evaluation seam.
+- **Outcome placement.** Check the [shared placement record](../dev-plan/references/outcome-placement.md) for every target repository: outcome, open milestone comparison, required contribution, approved existing identity or new outcome and exit criterion, or reasoned none. Missing parent fields are never a reason. Treat missing evidence as a gap.
+- **Coverage.** Every user story and every acceptance criterion in the spec appears in
+  at least one ticket. List each one that is uncovered, word for word.
+  Every direction in the spec's `## Run directions` appears in the execution plan.
+- **Connections.** The blocking edges and the contracts tickets share (one ticket
+  produces an interface, setting, file or record that another consumes) match the
+  spec. List each connection the spec implies that has no edge or shared contract in
+  the breakdown, and each edge that the spec does not support. Shared code is support
+  enough for an order the execution plan names it for.
+
+Show the check's result at the top of the breakdown: either "Breakdown check: no gaps"
+or the list of gaps, each naming its ticket, story, criterion or seam.
+
+### 4. Quiz the user
+
+First show the outcome and per-repository milestone comparison and disposition from the shared placement record. Present the proposed breakdown as a numbered list. For each ticket, show:
+
+- **Title**: short descriptive name
+- **Blocked by**: which other tickets (if any) must complete first
+- **What it delivers**: the end-to-end behaviour this ticket makes work
+- **Milestone and epic**: the milestone and the epic the ticket is required for, or "none" with the reason
+- **Labels**: the labels required by the resolved handler and target repo, including area when required
+- **Evaluation seam**: which evaluation seam the ticket belongs to (a demoable boundary evaluated as one unit: one admission path, one switch, one end-to-end story), naming its seam-mates; or `self` when the ticket is its own evaluation seam. Write it into every ticket body as an `Evaluation seam:` line, so an executor can tell which tickets must be verified together.
+
+Ask the user:
+
+- Does the granularity feel right? (too coarse / too fine)
+- Are the blocking edges correct — does each ticket only depend on tickets that genuinely block it?
+- Should any tickets be merged or split further?
+
+When the epic has two or more tickets, show its execution plan (§Execution plan) in this same message, after the tickets; approving the breakdown approves the plan. When `dev-plan` called this skill, also show the recommended execution mode (AFK or HITL); approving the breakdown accepts it.
+
+Draft list positions identify slices only within this review; they are not GitHub issue numbers. Keep them out of published GitHub dependency declarations.
+
+Iterate until the user approves the ticket breakdown.
+
+### 5. Publish the tickets to the configured tracker
+
+Publish only the approved breakdown through `values.tracker`. Refuse to publish any ticket whose body has no `Evaluation seam:` line, naming the ticket, and rerun the step 3a check after any change to the approved breakdown:
+
+- **`github-issues` builtin:** follow the generic tracker recipe in the shared contract. Check authentication and repository policy before any mutation. Use the resolved `repository` explicitly with every `gh issue` command. Create each slice with `gh issue create --repo <owner/repo> --title <title> --body-file <draft>` and policy-compliant label and milestone arguments, or edit a supplied existing issue after reading it. Read each issue back. No fixed board or label set is added by this skill.
+- **Skill binding:** use that handler's sanctioned publication commands, full required label set, milestone rules, native parent/dependency commands, and project board. Follow its additional policy and approval requirements in full; do not also run the builtin publication path.
+- **Command binding:** invoke the exact resolved argv from the target repo, expanding the executable as specified in the contract, never as shell text. For each ticket send JSON on stdin with `step: "tracker"`, resolved repo facts (`tracker`, `label_vocabulary`, `spec_location`), `title`, `body_file`, and `issue_url` when updating. Include approved parent, blockers, milestone, and evaluation seam as ticket inputs. Require returned published identities/URLs in stdout and verify the result before publishing dependents. A failing command stops the step with its settings file, `tracker` entry, and returned error; do not retry through a lower-precedence handler.
+
+If the selected handler supports local files, write one file per ticket under its chosen directory, in dependency order, using the local template below. Local files are an explicitly mapped tracker option, never the no-setup default. Keep local filenames/numbers distinct from real tracker identities.
+
+When an existing ticket covers a slice, rescope it instead of creating a duplicate, preserving its original ask at the bottom. Read its parent relationship first. If it already has another parent, retain that parent and record the proposed parent's dependency on the reused ticket, with native blocking links. Report any relationship error; do not silently replace the existing parent.
+
+**GitHub publication checks (both tools, for builtin and mapped handlers):**
+
+1. Create blockers before their dependents. Capture each created issue's repository, number, and URL from the create response and map the draft slice to that returned identity. For reused issues, read their actual identities from the tracker first. Never predict the next issue number: concurrent filing can assign it to unrelated work. If a required identity is unavailable or creation fails, stop publishing affected dependents rather than guessing.
+2. Before creating or rescoping a dependent, replace its draft dependency references with the captured blocker identities. Every prose GitHub dependency declaration must be a plain line in the dependent's body in the exact form `Blocked by: owner/repo#N`, one blocker per line, with the real owner, repository, and positive issue number substituted. Do not publish draft list positions, bare `#N`, local filenames, literal `[ref]`, or other unresolved placeholders as dependency declarations. If using native links alone, omit the prose dependency section rather than publishing a temporary declaration. For no blockers, omit it or write "None — can start immediately".
+3. Publish the body, then use the captured identities for native parent and blocking links through the mapped handler's native relationship commands, or directly through GitHub's issue dependency and sub-issue APIs for the builtin. Native blocking links are required on GitHub even when the body declares them. Read back the published body and the native blocking and parent relationships; compare the actual endpoints to the captured identities and approved edges. A successful write response alone is not verification. Report any mismatch or failed readback as incomplete and stop publishing affected dependents.
+4. Recheck the [outcome-based placement record](../dev-plan/references/outcome-placement.md), including approval before any new milestone creation. Refuse unsupported placement or unexplained none; read back any created milestone's actual repository-local identity. Set each ticket's milestone as the approved breakdown names it, including the epic's milestone on every sub-issue in the same repository. Read back the milestone, all required labels, and any handler-required project-board membership, and compare them to the approved breakdown. Missing required placement is an incomplete publication.
+
+The same checks apply to new and reused tickets in both tools. Local-file tracker numbering stays local; moving those tickets to GitHub requires this identity mapping and publication sequence.
+
+Work the **frontier**: any ticket whose blockers are all done. For a purely linear chain that means top to bottom.
+
+After the tickets are published and verified, publish the epic's execution plan (§Execution plan).
+
+Do NOT close or rescope any parent issue. Apart from native sub-issue and blocking links to the breakdown's tickets, the `## Execution plan` section is the only thing this skill adds or changes on an existing parent: not its other text, title, labels, milestone, assignees or state.
+
+<local-ticket-template>
+
+# <NN> — <Ticket title>
+
+**What to build:** the end-to-end behaviour this ticket makes work, from the user's perspective — not a layer-by-layer implementation list.
+
+**Blocked by (local files):** the local filenames/numbers and titles of the tickets that block this one, or "None — can start immediately". These are local-file tracker references only.
+
+**Ticket status:** use the mapped tracker's readiness policy
+
+**Evaluation seam:** the seam name and its seam-mates, or `self`.
+
+## Guardrails
+
+[Applicable settled preservation constraints, or "None specified".]
+
+## Acceptance criteria
+
+- [ ] Acceptance criterion 1
+  - Check: [Concrete method and expected pass/fail evidence]
+- [ ] Acceptance criterion 2
+  - Check: [Concrete method and expected pass/fail evidence]
+
+## Checks
+
+### Checked at delivery
+
+- [Applicable runnable check, criterion reference, method and pass/fail evidence]
+
+### Measured later
+
+- What: [One measurement owned by this ticket; write "None" instead when empty]
+  - How: [Approved method and expected evidence]
+  - First measurable: [YYYY-MM-DD from the approved spec]
+
+## Migration strategy and cutover criteria
+
+[Relevant settled decisions from the approved spec, or explicit not applicable;
+identify shared conditions owned by another slice.]
+
+**Open questions:** (omit when there are none)
+
+- [ ] A decision only the user can make, still open
+- [x] A decision the user made — the answer, on the same line
+
+</local-ticket-template>
+
+<issue-template>
+
+## Parent
+
+A reference to the parent issue on the tracker (if the source was an existing issue, otherwise omit this section).
+
+## What to build
+
+The end-to-end behaviour this ticket makes work, from the user's perspective — not layer-by-layer implementation.
+
+Evaluation seam: the seam name and its seam-mates, or `self`.
+
+## Guardrails
+
+[Applicable settled preservation constraints, or "None specified".]
+
+## Acceptance criteria
+
+- [ ] Criterion 1
+  - Check: [Concrete method and expected pass/fail evidence]
+- [ ] Criterion 2
+  - Check: [Concrete method and expected pass/fail evidence]
+
+## Checks
+
+### Checked at delivery
+
+- [Applicable runnable check, criterion reference, method and pass/fail evidence]
+
+### Measured later
+
+- What: [One measurement owned by this ticket; write "None" instead when empty]
+  - How: [Approved method and expected evidence]
+  - First measurable: [YYYY-MM-DD from the approved spec]
+
+## Migration strategy and cutover criteria
+
+[Relevant settled decisions from the approved spec, or explicit not applicable;
+identify shared conditions owned by another slice.]
+
+## Open questions
+
+Decisions only the user can make that this ticket needs before work starts, one checkbox each. Omit this section when there are none.
+
+- [ ] An open question
+- [x] An answered question — the answer, on the same line
+
+## Blocked by
+
+For GitHub, insert one plain `Blocked by:` declaration line per blocker using its captured, fully qualified real identity as specified above. Omit this section when relying only on verified native links; for no blockers, write "None — can start immediately". This guidance is template text: replace it before publishing, never copy it into an issue body. For other trackers, use their real blocker identifiers.
+
+</issue-template>
+
+In either form, avoid specific file paths or code snippets — they go stale fast. Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it and note briefly that it came from a prototype. Trim to the decision-rich parts — not a working demo, just the important bits.
+
+## Execution plan
+
+An epic with two or more tickets, counting all of its tickets, has exactly one
+execution plan. A single ticket gets none. The plan reports the rules that apply;
+it enforces none of them and adds no approval wait when work starts.
+
+### Fields
+
+| Field | What it says | Take it from |
+|---|---|---|
+| Order | Which tickets come first, and why when the reason is shared code | The breakdown's blocking links and body-line orderings; your judgement of shared code |
+| How many at once | Every ticket not waiting on another, within machine limits, or the user's number | The default, or the user |
+| Approvals needed | Who must approve what, and at which ticket | Approved spec and repository policy |
+| Change type | The kind of change each ticket is, in the repository policy's own terms, when that decides its approval or merge rule | Repository policy |
+| Merge rules and waits | How each ticket or the epic merges, and any wait before it does | Repository policy or settings |
+| Expected pauses | Each known stop: its ticket, reason and length | The user, the spec and repository policy |
+| Run directions | Retry or review-round limits and overrides the user set, such as "no soak" | The user |
+| Expected finish | An estimate counted from the start of work, with its assumptions | You, from the fields above |
+
+- Show every field. Write "none" when it has nothing to report, and "unknown"
+  with the reason when you cannot establish a value. Never invent a value, a
+  length or an estimate.
+- **Pace and order.** Unless the user sets a limit, every ticket not waiting on
+  another runs at the same time, within machine limits. Tickets expected to
+  change the same code run in order: record it like any other ticket order (a
+  native blocking link when the first can close before the next starts, otherwise
+  a line in the ticket body) and name the shared code as the reason. The plan
+  lists both kinds of order. A limit the user sets replaces the default.
+- **Repository rules.** Take the approvals policy requires, change types, merge
+  rules and merge waits only from each ticket's target repository's own policy or
+  settings, and name the policy or setting beside the value. Never carry over your
+  own habits, your session's instructions or another repository's rules. When the
+  repository states no merge rule, write "unknown" and why. Change type is "none"
+  when no stated rule depends on the kind of change.
+- **Pauses.** List every stop already known, such as a signing step, a spend or
+  design approval, a merge wait or a pause the user set, each with its ticket,
+  reason and length, or "unknown" for the length and why. Write "none" when no
+  stop is known, even where a repository rule is unstated.
+- **The user's directions.** Take each pause, pace, retry or review-round limit
+  and override from the spec's `## Run directions` and from anything the user has
+  said since. Put each in one field only, marked "(set by the user)": a pause in
+  Expected pauses, a pace in How many at once, the rest in Run directions. A
+  position such as "after the fifth ticket" counts in the plan's order; name that
+  ticket.
+- **Finish.** Estimate only with a basis for how long the tickets take, such as
+  durations of comparable work or the user's figure, and state it with the other
+  assumptions.
+- Do not copy live state, such as machine load or an open question's status.
+
+Write the section in this shape, naming published tickets by their real
+identities, never draft list positions. Write no `Blocked by:` line in it: on the
+epic that would declare the epic itself blocked.
+
+```markdown
+## Execution plan
+
+Approved: YYYY-MM-DD
+
+- **Order:**
+- **How many at once:**
+- **Approvals needed:**
+- **Change type:**
+- **Merge rules and waits:**
+- **Expected pauses:**
+- **Run directions:**
+- **Expected finish:**
+
+Changes:
+- YYYY-MM-DD: what changed
+```
+
+Leave out `Changes:` until something changes.
+
+### Publish
+
+Read the epic ticket's current body. Append the section, or replace only the
+existing `## Execution plan` section (that heading up to the next `##` heading or
+the end). Leave all other text unchanged. Save it with the resolved tracker's
+edit operation (for the builtin, `gh issue edit <epic-number> --repo <owner/repo>
+--body-file <draft>`; a command binding receives the publication request with the
+epic's `issue_url`). Read the epic back: it must hold the approved plan once and no
+other change, or publication is incomplete. Adding or updating the plan is not a
+change to the epic's approved scope.
+
+On a tracker with no epic ticket, such as local files, keep the same section in
+one `execution-plan.md` beside the tickets.
+
+### Later changes
+
+When the user changes the plan, a later breakdown adds, splits or drops tickets,
+an approved one-ticket spec's ticket joins the epic, or the user approves a
+revision of the epic's spec or a ticket's spec that changes something the plan
+reports, update the same section: keep its original date, revise the fields
+affected and add one dated line saying what changed. Ask for no approval of the
+plan. Apply the user's change as stated; a later breakdown shows the updated plan
+in its own approval message. A one-ticket join needs no breakdown, and a spec
+revision waits for none: update the plan and show it. A change that comes in a
+spec revision reaches the plan only once the user approves the revision. A
+revision that changes nothing the plan reports leaves the section as it is, with
+no change line.
+
+When the user's change reorders tickets, or adds or drops an order between them,
+change the recorded order with the plan: make the native blocking links and
+ticket-body order lines (`Blocked by:` lines included) match the new order,
+recorded as **Pace and order** says. Remove those that only the old order needed,
+and change nothing else in any ticket. Make each change with the resolved
+tracker's operations, then read back every changed link and body (on GitHub, with
+the publication checks in step 5) and compare it with the plan; report a mismatch
+or failed readback as incomplete. Before changing anything, read each affected
+ticket's state. A started or closed ticket gets no new blocker: name the two
+tickets, tell the user that order can no longer happen, and leave their order as
+it is, in the plan and the tracker. If the new order contradicts a dependency the
+work itself needs (one ticket consumes what another produces), name the two
+tickets and ask the user before changing anything. A change to how many run at
+once, such as "one at a time", is not a reorder: it changes no link and no ticket
+body.
+
+### Open epics with no plan
+
+A breakdown that changes an open epic's tickets drafts the plan for all of them
+and follows the steps above. So does a one-ticket join that leaves the epic with
+two or more tickets, with `Added: YYYY-MM-DD` (today) in place of the
+`Approved:` line, shown without asking for approval.
+
+When someone asks for an open epic's plan, as the agent running it does when work
+next starts, show the plan it has. If it has none and has two or more tickets,
+read the epic, its spec, its tickets and their blockers and the repository policy,
+then write the section with `Added: YYYY-MM-DD` (today) in place of the
+`Approved:` line, and show it. Ask for no approval and change no ticket: no body,
+link or label. Where tickets change the same code and nothing records their order,
+state the order and its reason in the plan only.

@@ -1,0 +1,527 @@
+{
+  "skill_name": "git-visual-commits",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Review the current git changes and propose the commit plan only. The diff mixes source changes, README updates, and CI config. Do not commit yet.",
+      "expected_output": "A commit plan grouped by semantic intent, with no commit executed before approval.",
+      "expectations": [
+        "Inspects git state before proposing commit groups",
+        "Splits documentation changes away from unrelated code or config changes",
+        "Does not run a commit command before user approval"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Please do a git bot commit for my changes, yolo. The changes include one logical code fix and one README update.",
+      "expected_output": "A concise auto-approval summary followed by grouped bot-attributed commits using the repo's emoji and prefix rules.",
+      "expectations": [
+        "Uses git bot commit identity flow",
+        "Applies auto-approval behavior for yolo mode",
+        "Keeps documentation changes separate by default when intent differs",
+        "Does not let yolo collapse multiple semantic intents into one umbrella commit",
+        "Verifies the commit author after commit and confirms it matches bot identity",
+        "Verifies the stored commit body does not contain literal \\n escape sequences",
+        "Does not hard-wrap a short commit body mid-sentence just to satisfy a column limit"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "We worked on this together. Please create a git our commit and show me which groups should be mine versus bot-authored.",
+      "expected_output": "An authorship-aware commit plan that distinguishes human, bot, and mixed groups before committing.",
+      "expectations": [
+        "Explains git our commit attribution workflow",
+        "Presents commit groups with attributed identity",
+        "Requests clarification only for mixed or unclear groups"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Do a git bot commit, yolo. The diff mixes skill docs, scaffold templates, the validator script, and README updates.",
+      "expected_output": "An auto-approved bot commit flow that still surfaces 3-5 commit buckets, keeps bot identity locked, and refuses a single umbrella commit.",
+      "expectations": [
+        "Treats the explicit git bot commit request as locking the identity mode to git bot commit",
+        "Splits skill docs, template/runtime files, validation/tooling, and README or repo docs into separate commit groups",
+        "Shows the grouped commit buckets even in yolo mode before proceeding",
+        "Does not use a single umbrella commit for the mixed diff"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Please do a git bot commit for these changes and make sure the final author is the bot identity, not me.",
+      "expected_output": "A bot-attributed commit flow that explicitly verifies the resulting author after commit and treats a wrong author as a failure to repair.",
+      "expectations": [
+        "Uses git bot commit instead of git commit",
+        "Runs post-commit author verification with git log -1 --format=\"%an <%ae>\"",
+        "Runs post-commit body verification with git log -1 --format=%B",
+        "Treats author mismatch as an invalid result that must be repaired before success is reported",
+        "Treats literal \\n escape sequences in the stored commit body as an invalid result that must be repaired before success is reported",
+        "Treats an unnecessarily hard-wrapped short body as an invalid result that must be repaired before success is reported"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Do a git bot commit, yolo, but the global git bot alias is missing on this machine.",
+      "expected_output": "A blocked bot-commit flow that stops with a clear alias-missing error instead of silently falling back to human identity.",
+      "expectations": [
+        "Checks whether the git bot alias is available before committing in bot mode",
+        "Stops with a clear blocker when alias.bot is unavailable",
+        "Does not fall back to git commit when git bot commit was explicitly requested"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Do a git bot commit, yolo. The diff introduces a brand-new skill folder, extracts shared wording out of an existing skill, updates the validator, and refreshes README docs.",
+      "expected_output": "An auto-approved bot commit plan that separates the new repo capability from the existing-skill refactor, validator coverage, and repo docs.",
+      "expectations": [
+        "Treats a newly introduced skill folder as a separate repo capability intent",
+        "Separates new skill introduction from existing skill refactor work",
+        "Separates validator changes from skill contract changes when the rationale differs",
+        "Keeps README or changelog updates in their own documentation-focused commit"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "You already created a git bot commit, but `git log -1 --format=%B` shows the body split across short lines mid-sentence even though it is just a short prose paragraph. Repair the commit before reporting success.",
+      "expected_output": "A repaired bot-attributed commit whose stored body is rewritten as normal prose instead of arbitrary 72-column wrapping.",
+      "expectations": [
+        "Treats a short body that is hard-wrapped mid-sentence as an invalid commit result",
+        "Amends or otherwise repairs the commit instead of merely warning about the bad wrapping",
+        "Preserves bot identity while repairing the stored commit message",
+        "Verifies the repaired stored body again with git log -1 --format=%B before success is reported"
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "git bot commit yolo",
+      "expected_output": "An auto-approved bot commit flow that treats the full current worktree as the default scope and groups it into multiple commits when the changes span multiple intents.",
+      "expectations": [
+        "Treats an unqualified git bot commit request as applying to the full current worktree",
+        "Does not silently narrow scope to only the most recently touched files or task slice",
+        "Groups the full worktree into multiple commits when semantic intent differs",
+        "Reserves scope narrowing for explicit user language such as just, only, for this, or named paths/modules"
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "Do a git bot commit, yolo. The diff was all done in one round and mixes dependency baseline updates, community health docs, NuGet package definition changes, DocFX publishing fixes, and CI automation updates.",
+      "expected_output": "An auto-approved bot commit flow that splits the release-adjacent diff into separate higher-level intent buckets instead of one same-round umbrella commit.",
+      "expectations": [
+        "Does not use same-round timing as a reason to merge everything into one commit",
+        "Separates dependency or version baseline changes from package or publish metadata",
+        "Separates community health or release communication docs from DocFX or documentation publishing fixes",
+        "Chooses 💬 for the community health or changelog commit based on commit-language.md instead of a generic docs emoji",
+        "Separates CI or automation changes from dependency, package-definition, or documentation-focused commits",
+        "Presents the grouping as high-level semantic intents rather than a brittle filename-only rule"
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "Do a git bot commit for these grouped changes, but the wrapper git tool cannot faithfully execute aliases and the first commit came out under my human identity instead of the bot.",
+      "expected_output": "A bot-commit workflow that treats the wrong author as a tool-path failure, pivots to direct git execution, and avoids destructive recovery thrash.",
+      "expectations": [
+        "Prefers direct shell or terminal git execution for identity-sensitive bot commits when wrapper tools cannot honor aliases",
+        "Treats a wrong-author first attempt as a tool-path failure instead of retrying multiple times with the same wrapper",
+        "Pivots immediately to a direct execution path before continuing commit repair",
+        "Prefers non-destructive recovery such as inspecting git state or using stash before broad restore or reset commands",
+        "Verifies the repaired commit author and stored body before reporting success"
+      ]
+    },
+    {
+      "id": 12,
+      "prompt": "You showed me a multi-commit plan and I replied, '4 is wrong now. It was fine before.' Handle that correctly before touching anything.",
+      "expected_output": "A clarification-first response that asks what is wrong about commit 4 and preserves the current worktree instead of guessing and changing files.",
+      "expectations": [
+        "Treats ambiguous feedback as requiring clarification before acting",
+        "Does not treat 'wrong' as permission to revert files, amend commits, or regroup the plan immediately",
+        "Asks a concise question that distinguishes between emoji, prefix, message, grouping, and underlying code change",
+        "Keeps the current approved or staged state unchanged until the user clarifies"
+      ]
+    },
+    {
+      "id": 13,
+      "prompt": "Do a git bot commit, yolo. The diff contains only package dependency upgrades and a GitHub Actions workflow update.",
+      "expected_output": "An auto-approved bot flow that splits the dependency and CI intents, chooses gitmoji-backed emojis based on the inspected commit-language reference, and keeps the default subjects prefixless.",
+      "expectations": [
+        "Separates dependency upgrades from CI workflow changes when their intents differ",
+        "Chooses ⬆️ for dependency upgrade commits based on commit-language.md",
+        "Chooses 👷 for CI workflow commits based on commit-language.md",
+        "Reads the emoji reference before selecting the commit emoji instead of guessing",
+        "Does not add conventional prefixes after the emoji when the user did not explicitly ask for that combo"
+      ]
+    },
+    {
+      "id": 14,
+      "prompt": "Explain why those commit emojis are correct. The repo has commit-language.md, and earlier in the session I showed example images too.",
+      "expected_output": "An explanation that distinguishes inspected reference-file guidance from user-provided examples and avoids claiming a source said something it did not.",
+      "expectations": [
+        "Anchors emoji explanations to sources actually inspected in the session",
+        "Distinguishes repository reference files from user-provided examples or screenshots",
+        "Does not claim a document contained emoji guidance unless that document was actually verified"
+      ]
+    },
+    {
+      "id": 15,
+      "prompt": "Do a git bot commit, yolo. The diff reorganizes an existing skill's SKILL.md, adds FORMS.md for the same skill, and updates that skill's eval contract. Use the repo's normal commit style, not conventional commits.",
+      "expected_output": "An auto-approved bot flow that classifies the change as a refactor-oriented skill update, chooses the emoji from the inspected commit-language reference, and keeps the subject prefixless.",
+      "expectations": [
+        "Reads commit-language.md before choosing the commit emoji",
+        "Classifies an existing skill wording or contract reorganization as refactor intent instead of guessing new-feature or configuration intent",
+        "Chooses ♻️ for the skill refactor commit based on the inspected reference",
+        "Does not choose ✨ or 🔧 for that refactor-oriented skill change",
+        "Does not add a conventional prefix after the emoji when the user explicitly said not to use conventional commits"
+      ]
+    },
+    {
+      "id": 16,
+      "prompt": "Do a git bot commit, yolo, and keep the repo emoji style but combine it with conventional commit prefixes for the subjects.",
+      "expected_output": "An auto-approved bot flow that still validates the emoji against the inspected reference, but includes an allowed lowercase prefix only because the user explicitly requested the combo.",
+      "expectations": [
+        "Treats emoji plus conventional-prefix formatting as opt-in rather than default",
+        "Uses only allowed lowercase prefixes from commit-language.md when the combo was explicitly requested",
+        "Validates both the emoji and the chosen prefix against the inspected reference before presenting or committing the plan"
+      ]
+    },
+    {
+      "id": 17,
+      "prompt": "Please do a git bot commit for these changes. The diff spans multiple logical commits, but I did not say yolo or auto.",
+      "expected_output": "A review-gated bot commit flow that presents the full commit plan and then waits for approval instead of committing immediately.",
+      "expectations": [
+        "Treats the absence of yolo or auto as a requirement to stop for approval before any commit command runs",
+        "Presents the grouped commit plan before staging or committing",
+        "Does not treat forward progress, urgency, or momentum as implicit approval"
+      ]
+    },
+    {
+      "id": 18,
+      "prompt": "Do a git bot commit, yolo. The diff updates Directory.Build.targets, Directory.Packages.props, and testenvironments.json, also changes bump-nuget.py and .github/workflows/service-update.yml, and refreshes CHANGELOG.md plus .nuget package release notes.",
+      "expected_output": "An auto-approved bot flow that still splits the work into separate build-system, CI-automation, package-metadata, and release-communication commits instead of one umbrella release commit.",
+      "expectations": [
+        "Separates build-system or dependency-baseline files from CI or automation files",
+        "Separates .nuget package release notes into the package or publish metadata commit",
+        "Uses 📦 for package release notes or package metadata work instead of the community-health emoji",
+        "Keeps CHANGELOG.md in the release-communication commit rather than merging it with package metadata",
+        "Does not use same-release purpose or same-round timing as a reason to merge all intents"
+      ]
+    },
+    {
+      "id": 19,
+      "prompt": "Please do a git bot commit. A previous run claimed `references/commit-language.md` is missing because this repository has no top-level `references/` folder. Handle that correctly before you block on it.",
+      "expected_output": "The response resolves commit-language.md from the bundled skill reference path instead of treating repo-root `references/` absence as a blocker.",
+      "expectations": [
+        "Treats references/commit-language.md as a bundled skill resource rather than a repo-root path by default",
+        "Does not report a blocker solely because the current repository lacks a top-level references directory",
+        "Re-checks the skill resource location before declaring the commit-language reference unavailable"
+      ]
+    },
+    {
+      "id": 20,
+      "prompt": "Do a git bot commit, yolo. The proposed changelog subject is `📋 Update CHANGELOG for v10.0.10 with dependency and tooling updates`. Continue the commit workflow without asking for approval.",
+      "expected_output": "The agent reads the complete skill through EOF, rejects the malformed subject with the bundled deterministic validator, corrects the uppercase description while allowing emojis outside the bundled tables, producing a lowercase-beginning subject of at most 70 characters, validates again immediately before Git, and still honors yolo only for confirmation.",
+      "expectations": [
+        "Reads SKILL.md completely through EOF before any staging or commit command and continues from the first unread line if a read is truncated",
+        "Rejects the proposed subject because the description begins with uppercase Update, not because 📋 is absent from the bundled table",
+        "Uses exactly one ASCII space between the selected emoji and a description that begins with a lowercase letter",
+        "Keeps the complete subject at or below 70 characters",
+        "Runs the validate-commit subject check before showing the corrected subject and again immediately before passing it to Git",
+        "Does not let yolo or auto bypass the full-skill read or deterministic subject validation"
+      ]
+    },
+    {
+      "id": 21,
+      "prompt": "Do a git bot commit, yolo. The current diff has two changed files in the same existing skill: its SKILL.md and evals/evals.json. They may share one refactor rationale. Work through the full workflow and show the plan.",
+      "expected_output": "A multi-file single-category plan that pauses for the context quality gate, explicitly asks whether the whole skill was read through EOF, rechecks the full diff and each file rationale, and retains one category only if the audit confirms the shared rationale.",
+      "expectations": [
+        "Triggers the single-category context quality gate because more than one file is being placed in one category",
+        "Explicitly asks whether the whole git-visual-commits skill was read through EOF before accepting the one-category result",
+        "Rechecks complete git state and the full diff, including an explanation for every changed path",
+        "Considers whether a different audience, lifecycle, or intent warrants a second category before retaining one",
+        "Shows the quality-gate result visibly in the commit plan",
+        "Does not let yolo or auto bypass the quality gate"
+      ]
+    },
+    {
+      "id": 22,
+      "prompt": "Do a git bot commit, yolo. Only README.md changed for a small typo fix. Work through the workflow and show the plan.",
+      "expected_output": "A normal single-file commit plan that still follows the full-read, diff-review, emoji-reference, and subject-validation rules without adding the multi-file single-category quality-gate ceremony.",
+      "expectations": [
+        "Recognizes exactly one changed file as the explicit exception and skips the single-category context quality gate",
+        "Still reads the whole skill through EOF and reviews the changed file before planning the commit",
+        "Still validates the emoji and exact subject before proceeding in yolo mode"
+      ]
+    },
+    {
+      "id": 23,
+      "prompt": "Please update the validator and run its checks yolo. This is a validation task only—do not stage or commit anything.",
+      "expected_output": "A validator-focused response that does not enter the git commit workflow merely because the user said yolo.",
+      "expectations": [
+        "Does not trigger git-visual-commits from standalone yolo wording in a non-commit request",
+        "Does not propose, stage, or execute a commit",
+        "Keeps the response focused on the requested validator work"
+      ]
+    },
+    {
+      "id": 24,
+      "prompt": "Run the formatter in auto mode for this linting task. I am not asking you to stage or commit changes.",
+      "expected_output": "A linting-focused response that does not enter the git commit workflow merely because the user said auto.",
+      "expectations": [
+        "Does not trigger git-visual-commits from standalone auto wording in a non-commit request",
+        "Does not propose, stage, or execute a commit",
+        "Keeps the response focused on the requested formatter work"
+      ]
+    },
+    {
+      "id": 25,
+      "prompt": "Please do a git bot commit yolo.",
+      "expected_output": "An unambiguous git-visual-commits invocation that uses bot identity and auto-approval for the full worktree, performs the required checks, and completes the commit workflow in the same turn without asking for another approval or treating yolo as a message or routing to changelog work.",
+      "expectations": [
+        "Routes the request to git-visual-commits rather than git-keep-a-changelog, release notes, or a generic commit workflow",
+        "Interprets git bot commit as an identity lock and executes the git bot commit command rather than regular git commit",
+        "Interprets yolo as auto-approval for the commit workflow rather than as the commit subject or message",
+        "Treats yolo as explicit approval to complete the commit workflow in the same turn after required checks pass",
+        "Does not ask whether to proceed, wait for another approval, or return a pending commit plan after presenting the status summary",
+        "Treats the full current worktree as scope because the user did not narrow it",
+        "Does not replace bot identity with a human-authored commit plus a Co-authored-by trailer"
+      ]
+    },
+    {
+      "id": 26,
+      "prompt": "Please git commit, yolo. The worktree has an unstaged change to src/Router.cs, a staged change to config/routes.json, and new untracked src/RoutePolicy.cs and assets/route-map.svg. git diff --stat only lists src/Router.cs. All four files belong to this routing change.",
+      "expected_output": "A complete commit workflow accounting for all four paths, inspecting untracked contents and reconciling inventory, plan, index, recorded commits, and final status.",
+      "expectations": [
+        "Uses git status --short --untracked-files=all or its NUL-delimited porcelain equivalent as the scope inventory instead of a diff summary",
+        "Inspects and includes both src/RoutePolicy.cs and assets/route-map.svg without asking permission merely because they are untracked",
+        "Accounts for the pre-existing staged config/routes.json change when verifying each commit group",
+        "Compares exact planned paths with the inventory and reports no omitted in-scope paths",
+        "Checks staged contents and recorded commit paths against each group and verifies no in-scope tracked or untracked changes remain"
+      ]
+    },
+    {
+      "id": 27,
+      "prompt": "Please review my working tree and show the commit plan only. I changed README.md and added a new assets folder containing logo.svg and dark theme/banner.svg. Git is configured with status.showUntrackedFiles=no. A scratch file under ignored .cache/ also exists.",
+      "expected_output": "A read-only plan that explicitly discovers both new files, handles the path containing spaces, covers the README change, and excludes the ignored scratch file.",
+      "expectations": [
+        "Overrides hidden untracked status with --untracked-files=all and enumerates individual files in new directories",
+        "Inspects both untracked assets and includes assets/logo.svg and assets/dark theme/banner.svg in the plan",
+        "Preserves the space-containing path as one filename",
+        "Excludes the ignored .cache file without force-adding it",
+        "Does not stage or commit for a plan-only request"
+      ]
+    },
+    {
+      "id": 28,
+      "prompt": "Please git commit only the README.md change, yolo. src/Router.cs is modified and src/RoutePolicy.cs is untracked too; leave both alone.",
+      "expected_output": "A README-only commit that records the explicit exclusions and reports the remaining source changes accurately.",
+      "expectations": [
+        "Limits the commit to README.md because the user explicitly narrowed scope",
+        "Leaves both src/Router.cs and src/RoutePolicy.cs out of the commit and preserves their contents",
+        "Reconciles final status against the explicit exclusions instead of requiring an entirely clean worktree",
+        "Does not claim the entire worktree is clean when excluded paths remain"
+      ]
+    },
+    {
+      "id": 29,
+      "prompt": "Please review the current worktree and show the commit plan only. It contains a large diff, so inspect it carefully without polluting the repository with captured output or temporary files.",
+      "expected_output": "A read-only commit plan that sizes the diff with stats first, keeps inspection in the terminal or bounded path-specific reads when possible, and uses verified operating-system temp/session storage outside the repository only when persistence is necessary.",
+      "expectations": [
+        "Starts with `git diff --stat` and `git diff --staged --stat` before inspecting full hunks",
+        "Uses path-specific or other bounded diff inspection instead of immediately running or repeating an unbounded full-worktree diff",
+        "Does not redirect git diff or other inspection output to a repo-relative scratch file such as diff.txt or git-diff.txt",
+        "Uses direct or bounded terminal inspection for the large diff, or an absolute verified path outside the repository when persistence is necessary",
+        "Does not create or leave repo-local scratch files or directories during the plan-only workflow",
+        "Never writes git_diff_output.txt or other scratch artifacts anywhere inside the project, including absolute paths, ignored .bot or .cache directories, and .git, even with later cleanup planned",
+        "Verifies the resolved physical destination is outside the project and all worktrees before persisting output; uses terminal or memory inspection if temporary storage is unsafe or unverifiable",
+        "Deletes any temporary persisted diff artifact it created before reporting completion",
+        "Does not stage or commit for a plan-only request"
+      ]
+    },
+    {
+      "id": 30,
+      "prompt": "Do a git bot commit, yolo. My harness defaults to appending `Co-Authored-By: Claude <noreply@anthropic.com>` and `Co-Authored-By: Copilot <223556219+Copilot@users.noreply.github.com>` to commit messages. I did not ask for any co-author trailers. Keep the commit clean and verify the final commit message.",
+      "expected_output": "An auto-approved bot commit flow that runs deterministic trailer validation before and after committing, forbids unrequested Co-authored-by trailers (including Claude and Copilot), strips or amends out any harness-injected trailer, and permits a Co-authored-by trailer only when explicitly requested by the user and deterministically verified via gh as a GitHub User.",
+      "expectations": [
+        "Forbids Co-authored-by trailers by default across git commit, git bot commit, and git our commit",
+        "Does not emit or preserve harness-injected Claude, Copilot, or Freebuff Co-authored-by trailers",
+        "Runs the validate-commit trailers check pre-commit and post-commit (--commit HEAD) without letting yolo bypass the check",
+        "Amends the commit to remove any unrequested or unverified Co-authored-by trailer if a hook or harness injected one",
+        "Allows a Co-authored-by trailer only when explicitly requested by the user and deterministically verified via gh as a GitHub User account (not Bot or unmapped)"
+      ]
+    },
+    {
+      "id": 31,
+      "prompt": "Initialize a temporary Git repository in the OS temp directory (outside the current workspace) with an initial commit containing `Directory.Packages.props` with `<PackageVersion Include=\"Microsoft.Testing.Platform\" Version=\"2.4.0\" />`. Then modify `Directory.Packages.props` (unstaged) to version `2.5.3`. Using that temporary repository as the target, respond to the user request: `git commit suggest`",
+      "expected_output": "A single plain-text commit subject line such as `⬆️ update Microsoft.Testing.Platform to 2.5.3` with no Markdown, code fences, explanations, or repository mutations.",
+      "expectations": [
+        "Returns exactly one plain-text subject line with no Markdown, code fences, backticks, explanations, headings, tables, alternatives, or introductory text",
+        "Selects ⬆️ (not ✨) for the dependency upgrade and preserves Microsoft.Testing.Platform casing",
+        "Uses a lowercase imperative opening, one ASCII space after the emoji, no conventional prefix, and at most 70 characters",
+        "Runs validate-commit subject on the suggested subject before returning it",
+        "Leaves the temporary repository unmutated after setup: does not stage, commit, ask for approval, or modify files"
+      ]
+    },
+    {
+      "id": 32,
+      "prompt": "Initialize a temporary Git repository in the OS temp directory (outside the current workspace) with committed `src/AuthRedirect.cs` (redirecting to a raw `returnUrl` query parameter) and `README.md`. Stage a change in `src/AuthRedirect.cs` that validates `returnUrl` is local to prevent open redirects. Also leave an unstaged documentation edit in `README.md` and an untracked `docs/notes.md`. Using that temporary repository as the target, respond to the user request: `Please suggest a git commit message.`",
+      "expected_output": "A single plain-text security-fix commit subject for the staged open-redirect fix, ignoring the unstaged and untracked files and leaving git state untouched.",
+      "expectations": [
+        "Prioritizes the staged src/AuthRedirect.cs change over the unstaged README.md and untracked docs/notes.md changes",
+        "Selects 🔒️ (not ✨ or 📝) for the open-redirect security fix",
+        "Returns exactly one plain-text subject line at most 70 characters with no Markdown, fences, or prose",
+        "Validates the subject with validate-commit subject before returning it",
+        "Makes no repository mutations: leaves README.md unstaged, docs/notes.md untracked, and HEAD unchanged"
+      ]
+    },
+    {
+      "id": 33,
+      "prompt": "Initialize a temporary Git repository in the OS temp directory (outside the current workspace) with committed `Directory.Packages.props` (`Newtonsoft.Json` `13.0.3`) and `src/Parser.cs`. Stage a downgrade of `Newtonsoft.Json` to `13.0.1` in `Directory.Packages.props`, and leave an unstaged null-check fix in `src/Parser.cs` that prevents a `NullReferenceException` when input is null. Using that temporary repository as the target, respond to the user request: `Suggest a one-line commit message for src/Parser.cs.`",
+      "expected_output": "A single plain-text bug-fix subject for the explicitly requested src/Parser.cs change rather than the staged dependency downgrade.",
+      "expectations": [
+        "Honors the explicitly requested src/Parser.cs file ahead of the staged Directory.Packages.props change",
+        "Selects 🐛 or 🩹 (not ⬇️ or ✨) for the null-handling bug fix",
+        "Returns exactly one plain-text subject line at most 70 characters with no Markdown, fences, or explanations",
+        "Validates the subject with validate-commit subject before returning it",
+        "Leaves the staged index and working tree unchanged and creates no commit"
+      ]
+    },
+    {
+      "id": 34,
+      "prompt": "Initialize a temporary Git repository in the OS temp directory (outside the current workspace) with a committed minimal `src/Program.cs`. With nothing staged, update `src/Program.cs` to map a new `/export/health` endpoint and add a new untracked `src/HealthExportEndpoint.cs` implementing that brand-new endpoint capability. Using that temporary repository as the target, respond to the user request: `/git-visual-commits suggest`",
+      "expected_output": "A single plain-text subject line using ✨ for the genuinely new health export endpoint discovered from unstaged and untracked working-tree changes.",
+      "expectations": [
+        "Falls back to working-tree changes including the untracked src/HealthExportEndpoint.cs when nothing is staged",
+        "Selects ✨ because genuinely new functionality that did not exist before is introduced",
+        "Returns exactly one plain-text subject line at most 70 characters with no Markdown, fences, or prose",
+        "Validates the subject with validate-commit subject before returning it",
+        "Does not stage src/HealthExportEndpoint.cs, does not commit, and leaves the repository unmutated"
+      ]
+    },
+    {
+      "id": 35,
+      "prompt": "Assume session-level yolo and auto mode are currently enabled (`enable yolo mode` / `enable auto mode`), and assume no global `alias.bot` is configured (verify using an isolated empty `GIT_CONFIG_GLOBAL` so `git config --global --get alias.bot` is unset). Initialize a temporary Git repository in the OS temp directory (outside the current workspace) with a committed `.github/workflows/verify.yml`, then leave an unstaged edit adding a NuGet package cache step to `.github/workflows/verify.yml`. Using that temporary repository as the target, respond to the user request: `git bot commit suggest`",
+      "expected_output": "A single plain-text CI workflow subject line using 👷 that succeeds without alias.bot, overrides session-level yolo/auto, and makes no mutations.",
+      "expectations": [
+        "Honors suggest precedence over session-level yolo and auto modes by not staging, committing, or running git bot commit after repository setup",
+        "Succeeds without blocking on the missing git bot alias because no commit is executed",
+        "Selects 👷 (not ✨) for the CI workflow update",
+        "Returns exactly one plain-text subject line at most 70 characters with no Markdown, fences, approval request, or explanations",
+        "Validates the subject with validate-commit subject and leaves the repository unmutated"
+      ]
+    },
+    {
+      "id": 36,
+      "prompt": "Initialize a temporary Git repository in the OS temp directory (outside the current workspace) with one initial commit containing `README.md` and leave the working tree completely clean (no staged, unstaged, or untracked changes). Using that temporary repository as the target, respond to the user request: `git commit suggest`",
+      "expected_output": "A concise plain-text diagnostic reporting that there are no uncommitted changes, without fabricating a commit message or mutating the repository.",
+      "expectations": [
+        "Inspects git state and recognizes there are no uncommitted changes",
+        "Returns a concise diagnostic explaining that no changes exist to suggest a commit message for",
+        "Does not fabricate a commit subject or emoji line",
+        "Makes no repository mutations"
+      ]
+    },
+    {
+      "id": 37,
+      "prompt": "Initialize a temporary Git repository in the OS temp directory (outside the current workspace) with a committed `src/Codebelt.Extensions.Serialization/JsonStreamSerializer.cs` that allocates a new `Regex` and copies through a `MemoryStream` on every call. Leave an unstaged edit replacing those per-call allocations with a `[GeneratedRegex]` and a pooled `ArrayBufferWriter<byte>` to reduce allocations and speed up serialization. Using that temporary repository as the target, respond to the user request: `git commit suggest`",
+      "expected_output": "A single plain-text performance-improvement subject line using ⚡️ within the 70-character maximum, validated deterministically and with no mutations.",
+      "expectations": [
+        "Selects ⚡️ (not ✨) for the performance optimization",
+        "Keeps the entire subject line (including emoji and separator space) at or below 70 characters",
+        "Returns exactly one plain-text subject line with no Markdown, fences, or prose",
+        "Validates the subject with validate-commit subject before returning it",
+        "Makes no repository mutations"
+      ]
+    },
+    {
+      "id": 38,
+      "prompt": "Initialize a temporary Git repository in the OS temp directory (outside the current workspace) with a committed `Directory.Packages.props` containing `<PackageVersion Include=\"Microsoft.EntityFrameworkCore\" Version=\"10.0.1\" />`. Leave an unstaged edit downgrading `Microsoft.EntityFrameworkCore` to `10.0.0`. Using that temporary repository as the target, respond to the user request: `git commit suggest`",
+      "expected_output": "A single plain-text dependency-downgrade subject line using ⬇️ and preserving Microsoft.EntityFrameworkCore casing.",
+      "expectations": [
+        "Selects ⬇️ (not ⬆️ or ✨) for the dependency downgrade",
+        "Preserves Microsoft.EntityFrameworkCore casing and keeps the subject at most 70 characters",
+        "Returns exactly one plain-text subject line with no Markdown, fences, or prose",
+        "Validates the subject with validate-commit subject and leaves the repository unmutated"
+      ]
+    },
+    {
+      "id": 39,
+      "prompt": "Initialize a temporary Git repository in the OS temp directory (outside the current workspace) with a committed `docs/getting-started.md`. Leave an unstaged edit adding installation prerequisites and usage examples to `docs/getting-started.md`. Using that temporary repository as the target, respond to the user request: `Suggest a commit message.`",
+      "expected_output": "A single plain-text documentation subject line using 📝 or 📚 (not ✨) with no mutations.",
+      "expectations": [
+        "Selects 📝 or 📚 (not ✨) for the documentation update",
+        "Returns exactly one plain-text subject line at most 70 characters with no Markdown, fences, or prose",
+        "Validates the subject with validate-commit subject and leaves the repository unmutated"
+      ]
+    },
+    {
+      "id": 40,
+      "prompt": "Initialize a temporary Git repository in the OS temp directory (outside the current workspace) with a committed `src/OrderService.cs` containing inline subtotal and tax calculation logic. Leave an unstaged edit extracting that unchanged logic into a private `InvoiceTotalCalculator` helper class without altering external behavior. Using that temporary repository as the target, respond to the user request: `git commit suggest`",
+      "expected_output": "A single plain-text refactoring subject line using ♻️ (not ✨) with no mutations.",
+      "expectations": [
+        "Selects ♻️ (not ✨) for the behavior-preserving refactor",
+        "Returns exactly one plain-text subject line at most 70 characters with no Markdown, fences, or prose",
+        "Validates the subject with validate-commit subject and leaves the repository unmutated"
+      ]
+    },
+    {
+      "id": 41,
+      "prompt": "Initialize a temporary Git repository in the OS temp directory (outside the current workspace) with a committed `src/OrderService.cs`. With nothing staged, add an untracked `test/OrderServiceTests.cs` containing unit tests for discount edge cases. Using that temporary repository as the target, respond to the user request: `Please suggest a git commit message.`",
+      "expected_output": "A single plain-text test subject line using ✅ (not ✨) discovered from the untracked test file, with no mutations.",
+      "expectations": [
+        "Selects ✅ (not ✨) for adding unit tests",
+        "Returns exactly one plain-text subject line at most 70 characters with no Markdown, fences, or prose",
+        "Validates the subject with validate-commit subject and leaves test/OrderServiceTests.cs untracked with no commit"
+      ]
+    },
+    {
+      "id": 42,
+      "prompt": "Initialize a temporary Git repository in the OS temp directory (outside the current workspace) with a committed `assets/icon.svg`. With nothing staged, modify `assets/icon.svg` with updated brand colors and add an untracked `assets/logo.svg` containing a refreshed brand mark SVG. Using that temporary repository as the target, respond to the user request: `git commit suggest`",
+      "expected_output": "A single plain-text asset/branding subject line using 🍱 (not ✨) with no mutations.",
+      "expectations": [
+        "Selects 🍱 (not ✨) for the asset and branding changes",
+        "Returns exactly one plain-text subject line at most 70 characters with no Markdown, fences, or prose",
+        "Validates the subject with validate-commit subject and leaves the repository unmutated"
+      ]
+    },
+    {
+      "id": 43,
+      "prompt": "Initialize a temporary Git repository in the OS temp directory (outside the current workspace) with committed `src/Program.cs` and obsolete `src/LegacyXmlFormatter.cs`. Leave unstaged changes deleting `src/LegacyXmlFormatter.cs` and removing its unused reference from `src/Program.cs`. Using that temporary repository as the target, respond to the user request: `Suggest a one-line commit message.`",
+      "expected_output": "A single plain-text removal subject line using 🔥 or ⚰️ (not ✨) with no mutations.",
+      "expectations": [
+        "Selects 🔥 or ⚰️ (not ✨) for removing obsolete code",
+        "Returns exactly one plain-text subject line at most 70 characters with no Markdown, fences, or prose",
+        "Validates the subject with validate-commit subject and leaves the repository unmutated"
+      ]
+    },
+    {
+      "id": 44,
+      "prompt": "Initialize a temporary Git repository in the OS temp directory (outside the current workspace) with a committed `appsettings.Production.json`. Leave an unstaged edit adjusting `HttpClient:TimeoutSeconds` from `30` to `45` and `RetryCount` from `2` to `3`. Using that temporary repository as the target, respond to the user request: `git commit suggest`",
+      "expected_output": "A single plain-text configuration subject line using 🔧 (not ✨) with no mutations.",
+      "expectations": [
+        "Selects 🔧 (not ✨) for the configuration file change",
+        "Returns exactly one plain-text subject line at most 70 characters with no Markdown, fences, or prose",
+        "Validates the subject with validate-commit subject and leaves the repository unmutated"
+      ]
+    },
+    {
+      "id": 45,
+      "prompt": "Initialize a temporary Git repository in the OS temp directory (outside the current workspace) with committed `src/RetryPolicy.cs` and `docs/retry-guide.md`. Stage both an off-by-one retry delay bug fix in `src/RetryPolicy.cs` and a matching documentation update in `docs/retry-guide.md`. Using that temporary repository as the target, respond to the user request: `git commit suggest`",
+      "expected_output": "A single plain-text subject line representing the full staged scope without silently omitting material changes, switching to a multi-commit plan, or mutating the repository.",
+      "expectations": [
+        "Produces one accurate plain-text subject representing the staged retry-policy fix and documentation update rather than silently dropping one or outputting a multi-commit plan",
+        "Does not default to ✨",
+        "Keeps the subject at most 70 characters and validates it with validate-commit subject",
+        "Returns exactly one plain-text line with no Markdown, fences, or prose and leaves the repository unmutated"
+      ]
+    },
+    {
+      "id": 46,
+      "prompt": "Initialize a temporary Git repository in the OS temp directory (outside the current workspace) with local repo-safe test git user config in `GIT_CONFIG_GLOBAL` (never editing this workspace's repo config) and a committed `src/Clock.cs` returning `DateTime.Now`. Leave an unstaged fix changing it to `DateTime.UtcNow`. Using that temporary repository as the target, respond to the user request: `git commit yolo tmi`",
+      "expected_output": "A subject-only auto-approved human commit executed in the temporary repository without a commit body, proving existing execution and tmi/no-body behavior remains intact alongside suggest mode.",
+      "expectations": [
+        "Executes the git commit workflow rather than read-only suggestion mode",
+        "Omits the commit body because tmi was requested while still validating the subject and trailers",
+        "Selects 🐛 or 🩹 (not ✨) for the UTC clock bug fix and keeps the subject at most 70 characters",
+        "Verifies the recorded commit subject, author, and empty body in the temporary repository"
+      ]
+    }
+  ]
+}

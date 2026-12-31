@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "id": "blob-tracking",
+  "version": "1.0.0",
+  "label": "Blob Tracking",
+  "traits": {
+    "medium": "computer vision photo collage",
+    "palette": [
+      "#343D21",
+      "#EDC445",
+      "#57D4C9",
+      "#FF6448",
+      "#E8F5AD"
+    ],
+    "texture": "Translucent rectangular masks, tiny nodes and sampled pixel patches",
+    "composition": "Pick a few contrasting details. Center small boxes over them and connect their centers with fine trajectories",
+    "lighting": "Natural photographic light behind luminous overlays"
+  },
+  "avoid": [
+    "dense dashboards or identifying labels",
+    "brand marks",
+    "unrequested lettering"
+  ],
+  "review_checks": [
+    "Markers correspond to visible features",
+    "The subject remains recognizable at the intended size",
+    "Check any requested text character by character"
+  ],
+  "limitations": [
+    "Decorative markers provide no actual detection or tracking."
+  ]
+}

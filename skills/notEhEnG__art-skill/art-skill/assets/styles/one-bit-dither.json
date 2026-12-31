@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "id": "one-bit-dither",
+  "version": "1.0.0",
+  "label": "1-Bit Dither",
+  "traits": {
+    "medium": "monochrome dither print",
+    "palette": [
+      "#101010",
+      "#F9F8F4"
+    ],
+    "texture": "Ordered dot matrices, irregular black pixel clusters and open paper whites",
+    "composition": "Separate a strong silhouette from broad tonal planes. Vary dot density to describe volume",
+    "lighting": "Hard raking light translated into alternating black and white marks"
+  },
+  "avoid": [
+    "colored accents and smooth airbrush gradients",
+    "brand marks",
+    "unrequested lettering"
+  ],
+  "review_checks": [
+    "Highlights stay open and shadows show structured dots",
+    "The subject remains recognizable at the intended size",
+    "Check any requested text character by character"
+  ],
+  "limitations": [
+    "True binary pixels require thresholding and file inspection."
+  ]
+}

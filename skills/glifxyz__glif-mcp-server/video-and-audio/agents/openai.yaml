@@ -1,0 +1,10 @@
+interface:
+  display_name: "Video and audio"
+  short_description: "Video, music, voice and sound"
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "glif"
+      description: "Read owned Glif projects and create media when requested"
+      transport: "streamable_http"
+      url: "https://glif.app/api/mcp"

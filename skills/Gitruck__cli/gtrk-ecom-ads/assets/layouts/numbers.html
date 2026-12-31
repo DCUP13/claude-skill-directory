@@ -1,0 +1,90 @@
+<!--
+版式骨架 · 数字卡（价格 / 规格 / 用量 / 容量 / 时长）——起点，不是成品；长相全部来自 theme.css 的主题变量。
+
+适用内容形态：一句话里连着报出 2–3 个数（"到手五十九、三种颜色、两年质保""500 毫升、能用两个月"），产品画面在底轨上。
+别用：只有一个数（交给字卡叠层：数字计数 / 价格签，一颗一件事）；数字没有出处或和实际不符（合规自查）；
+      数字要做成图表、趋势（那是满屏卡的数据图，不是这张）。
+
+结构：底轨产品画面满幅不动（与窗口外同一画面）；下方半透衬底向上羽化进画面；
+      衬底上一行总称，三个数并排、中间细分隔线，随口播逐个弹出，第一个（通常是价格）用强调色；每个数下一行小字说明。
+      屏上已经写着这句话，说到第一个数起字幕隐藏。
+
+要替换的地方：
+  1. 规格段 id / stage / window：用 scaffold 产出的值覆盖，别手改；
+  2. anchors.k1–k3：每个数在原句里的说法逐字抄（口播说"五十九块九"就写"五十九块九"，不写"59.9"）；
+  3. 屏上文本 {{…}}：总称（可删）、三个数与单位、三行说明；屏上的数可以写阿拉伯数字，但要和口播是同一个数；
+  4. 只有两个数：删 lo-v3 / lo-u3 / lo-r2 与 k3，COLS 改两等分（例 [[60,450],[570,450]]）；
+  5. #cap 的 class：换成工程字幕同款的字幕类。
+
+槽位怎么绑：shot = ref-lane（底轨 track 0 这段的产品画面）；要另挑一段产品画面就改 own（照宫格骨架写 pin）。subs 不用也留着。
+想让画面有一点推近：窗口末端正好是换片点时，把 at("shot", FULL) 换成 mix(FULL, [-40,-71,1160,2062], prog(t,0,4,ease.lin))；
+        窗口末端不是换片点就别推，出窗会跳。
+横屏（1920×1080）：stage 换 [1920,1080]；衬底改成左侧竖条（left 0，宽约 900，mask 改 90deg 向右羽化），
+        三个数竖排在衬底里；FULL 改 [0,0,1920,1080]。
+-->
+<script type="application/x-cp-spec">
+{
+  "id": "cp-wNN",
+  "stage": [1080, 1920],
+  "window": [0, 4],
+  "takeover": ["subtitles", "overlay"],
+  "slots": {
+    "shot": { "bind": { "kind": "ref-lane", "role": "b-roll" }, "label": "{{底轨产品画面}}", "pin": { "track": 0 } },
+    "subs": { "bind": { "kind": "text", "source": "subtitles" }, "label": "字幕" }
+  },
+  "anchors": {
+    "k1": ["{{句 id}}", "{{第 1 个数的说法}}"],
+    "k2": ["{{句 id}}", "{{第 2 个数的说法}}"],
+    "k3": ["{{句 id}}", "{{第 3 个数的说法}}"]
+  }
+}
+</script>
+<style>
+  #lo-veil { left: 0; top: 1060px; width: 1080px; height: 860px; background: color-mix(in srgb, var(--bg) 66%, transparent);
+    -webkit-mask-image: linear-gradient(0deg, black 0, black 62%, transparent 100%);
+            mask-image: linear-gradient(0deg, black 0, black 62%, transparent 100%); }
+  .lo-head { left: 0; top: 1230px; width: 1080px; text-align: center; white-space: nowrap;
+    font-family: var(--font-serif); font-weight: 700; font-size: 48px; letter-spacing: .12em; color: var(--muted); }
+  .lo-val { top: 1330px; text-align: center; white-space: nowrap;
+    font-family: var(--font-serif); font-weight: 800; font-size: 96px; line-height: 1.1; color: var(--ink); }
+  .lo-val small { font-size: 44px; font-weight: 700; color: var(--muted); margin-left: 6px; }
+  .lo-val.hot, .lo-val.hot small { color: var(--accent); }
+  .lo-unit { top: 1460px; text-align: center; white-space: nowrap;
+    font-family: var(--font); font-weight: 600; font-size: 36px; letter-spacing: .1em; color: var(--muted); }
+  .lo-rule { top: 1350px; width: 3px; height: 150px; background: color-mix(in srgb, var(--ink) 30%, transparent); }
+  #cap { left: 60px; width: 960px; top: 1640px; height: auto; white-space: normal; line-height: 1.4; }
+</style>
+<div class="bed"></div>
+<div data-slot="shot" data-z="10" data-fit="cover"></div>
+<div id="lo-veil" data-layer="front"></div>
+<div id="lo-head" class="lo-head" data-layer="front">{{这组数的总称（可删）}}</div>
+<div id="lo-v1" class="lo-val hot" data-layer="front">{{数 1}}<small>{{单位 1}}</small></div>
+<div id="lo-v2" class="lo-val" data-layer="front">{{数 2}}<small>{{单位 2}}</small></div>
+<div id="lo-v3" class="lo-val" data-layer="front">{{数 3}}<small>{{单位 3}}</small></div>
+<div id="lo-u1" class="lo-unit" data-layer="front">{{说明 1，如 到手价}}</div>
+<div id="lo-u2" class="lo-unit" data-layer="front">{{说明 2}}</div>
+<div id="lo-u3" class="lo-unit" data-layer="front">{{说明 3}}</div>
+<div id="lo-r1" class="lo-rule" data-layer="front"></div>
+<div id="lo-r2" class="lo-rule" data-layer="front"></div>
+<div id="cap" class="cap" data-layer="front"></div>
+<script>
+const { A, prog, at, look, caption, ease, $ } = CP;
+const FULL = [0, 0, 1080, 1920];
+/* 三列：[左, 宽]；分隔线落在列缝 */
+const COLS = [[20, 340], [370, 340], [720, 340]];
+CP.render = (t) => {
+  at("shot", FULL, 1);
+  look("lo-veil", prog(t, 0, 0.4, ease.inOut));
+  look("lo-head", prog(t, 0.15, 0.35, ease.out));
+  COLS.forEach(([x, w], i) => {
+    const v = $("lo-v" + (i + 1)), u = $("lo-u" + (i + 1));
+    v.style.left = x + "px"; v.style.width = w + "px";
+    u.style.left = x + "px"; u.style.width = w + "px";
+    const p = prog(t, A("k" + (i + 1)) - 0.12, 0.3, ease.out);
+    look(v, p, 0, 22 * (1 - p), 0.9 + 0.1 * p);
+    look(u, prog(t, A("k" + (i + 1)) + 0.05, 0.3));
+    if (i > 0) { $("lo-r" + i).style.left = x - 6 + "px"; look("lo-r" + i, p); }
+  });
+  caption("cap", "subs", t, [], [[A("k1") - 0.3, 999]]);
+};
+</script>

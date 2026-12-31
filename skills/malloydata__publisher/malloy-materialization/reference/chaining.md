@@ -1,0 +1,44 @@
+<!--
+Copyright (c) Credible Data Inc.
+SPDX-License-Identifier: MIT
+-->
+
+# Chaining: one stored source built over another
+
+A stored source can be built over another stored source's table instead of recomputing it from raw. Under `#(materialize)` that link is an **extension**: a source that `extend`s a materialized source and declares its own `#(materialize)` gets a table of its own, built in the warehouse over its parent's stored table, so the child is a function of the parent's stored rows.
+
+```malloy
+#(materialize) name="analytics.daily_orders"
+source: daily_orders is orders -> { group_by: order_date; aggregate: total_amount is amount.sum() } extend {
+  measure: amount_total is total_amount.sum()
+}
+
+// Its own table, built over daily_orders' stored table (the plan's buildsOver and dependsOn name daily_orders).
+#(materialize) name="analytics.recent_orders"
+source: recent_orders is daily_orders extend {
+  where: order_date >= @2024-02-01
+}
+```
+
+**A query-shaped `#(materialize)` source over a stored source chains.** `#(materialize)` on `monthly_orders is daily_orders -> { group_by: order_month is order_date.month; … }`, with `daily_orders` stored (`#(materialize)`), builds over `daily_orders`' table, in its file or another, directly or through sources between them that are not stored (`mid is daily_orders -> { select: * }`, then `monthly_orders is mid -> { … }`): its `dependsOn` names `daily_orders`, and a refresh reads that table's snapshot, not the warehouse's current rows. To roll a stored measure up to a coarser grain, `#(rollup) grain=[…]` on the measure is still the lighter option (`docs/preaggregation.md`).
+
+**When a query over a stored source does not read its table.** When `daily_orders`' `where:` holds a current-time upper bound (`where: order_date < now - 1 day`), which its build leaves out and applies at read: the query would consume the rows that bound excludes, so it is built from the warehouse. When a source between the query and `daily_orders` opts out with its own `#@ -persist` (`fresh is daily_orders extend { … }` marked `#@ -persist`, then `monthly_orders is fresh -> { … }`): the opted-out source, and every source built on it, recomputes from the warehouse. When `daily_orders`' `where:` reads a given (`where: region = $REGION`): one shared table cannot serve every caller, so the query does not read `daily_orders`' table, and since its own build would bake the given's default into its rows it is refused (`reads_given`) and answered live. When the query refines `daily_orders` inline in its own statement (`monthly_orders is daily_orders extend { … } -> { … }`): it names no source over `daily_orders`, so it recomputes from the warehouse, and its rows can differ from `daily_orders`' snapshot. Declare the refinement as a named source (`source: daily_x is daily_orders extend { … }`, then `monthly_orders is daily_x -> { … }`) to keep reading the snapshot.
+
+## The two rules that decide reuse
+
+1. **Declare the stored roots before the sources that read them.** Malloy resolves names in file order. A rollup rewired to read a stored root that is declared further down fails to compile with `Reference to undefined object`, and so does everything after it. When you chain an existing package onto its roots, move the roots up.
+2. **An extension decides for itself whether it is a new table.** `rollup_base is daily_orders extend { ... }` with no `#(materialize)` line of its own reads the parent's table and is not a build target. With its own `#(materialize)` it gets a table of its own, built by reading the parent's table rather than recomputing the chain. An extension that writes its own `#(materialize) name="daily_with_avg_tbl"` also gets a table of its own, with its own plan entry. Where that extension is query-shaped (its chain starts at a query, as `daily_orders extend { … }` does), the table is its own build from the warehouse. Where it is table-shaped (an extension of a stored `raw extend { … }` source), it is built over the parent's stored table, so a refresh reads the parent's snapshot.
+
+## What the build does when it cannot reuse
+
+A chained build (an extension with its own `#(materialize)`) that cannot be built over its upstreams' stored tables is **refused, never built by recomputing its upstreams from raw**, in every build, standalone or orchestrated. Where the plan can tell, it refuses when the package is planned, as `upstream_table_unusable` with a message naming the upstream and why (for example an upstream that is itself refused, or not planned, so it has no table). What only a run can find fails that run's build: a materialized upstream the build neither materialized nor was handed by reference, or an upstream table altered since its build (`schema_incompatible`, retryable: the plan is derived again). Either way the source answers live. `strictUpstreams` and `warehouseReach` were removed: a build instruction that sends either is a 400.
+
+**The `where:` is never dropped**: a stored source declared `extend { where: total > 100 }` holds every row and is filtered when read, so a child built over it applies that filter too.
+
+## Reading which happened
+
+A manifest entry for a chained build carries `upstreamReuse: "reused"`: the build read the parent it extends from that parent's table, so those rows are a function of its snapshot. A stored source it joins with `inline=` is inlined from its warehouse SQL instead, so the joined rows reflect the warehouse at this build. A chained build that cannot read its upstreams' tables is refused or fails, and carries no `upstreamReuse`. A query-shaped source that read its stored parent's table carries it too. One built from the warehouse instead (the cases above) carries no `upstreamReuse`, and its rows reflect the warehouse at _that build's_ time rather than the upstream's snapshot, so the two can disagree when their refresh cadences differ. The field is not a location and never names a table.
+
+## A limit to know
+
+A `#(materialize)` extension of an incremental `#(materialize)` parent follows the parent's refresh. On the parent's watermark it deltas from no later than the parent's delta start. On another watermark it rebuilds whenever the parent changed (`upstream_watermark_differs`). After a missed parent refresh it rebuilds (`upstream_generation_skipped`).

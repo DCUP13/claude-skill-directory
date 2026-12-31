@@ -1,0 +1,150 @@
+"""Application factory: one function returns a fully wired FastAPI app.
+
+Copy into ``src/shop/api/app.py``. The factory takes validated settings and an
+async context manager that builds the container, so production (``main.py``) and
+tests construct the same app with different adapters. Nothing happens at
+import time.
+
+Extend:
+    Include each new router in ``create_app``; add middleware at its documented
+    position and error mappings in ``errors.PROBLEMS``, not here.
+"""
+
+from collections.abc import AsyncIterator, Callable
+from contextlib import AbstractAsyncContextManager, asynccontextmanager
+
+from fastapi import APIRouter, FastAPI
+from starlette.middleware.cors import CORSMiddleware
+from starlette.middleware.gzip import GZipMiddleware
+from starlette.middleware.trustedhost import TrustedHostMiddleware
+
+from shop.api.dependencies import Container
+from shop.api.errors import install_exception_handlers
+from shop.api.health import router as health_router
+from shop.api.items import router as items_router
+from shop.api.middleware import (
+    REQUEST_ID_HEADER,
+    AccessLogMiddleware,
+    BodySizeLimitMiddleware,
+    RequestIdMiddleware,
+    SecurityHeadersMiddleware,
+)
+from shop.api.rate_limit import (
+    FailureMode,
+    RateLimitMiddleware,
+    RateLimitStore,
+    RatePolicy,
+    RouteRule,
+)
+from shop.api.settings import HTTPSettings
+
+type ContainerFactory = Callable[[], AbstractAsyncContextManager[Container]]
+
+_CORS_MAX_AGE_SECONDS = 600
+_CORS_METHODS = ("GET", "POST", "PUT", "PATCH", "DELETE")
+_CORS_HEADERS = ("Authorization", "Content-Type", "Idempotency-Key", REQUEST_ID_HEADER)
+_DRAFT_RATE_LIMIT_HEADERS = ("RateLimit", "RateLimit-Policy")
+
+
+def create_app(
+    *,
+    settings: HTTPSettings,
+    container_factory: ContainerFactory,
+    rate_limit_store: RateLimitStore,
+) -> FastAPI:
+    """Build the application, its routes, middleware, and error handling.
+
+    Args:
+        settings (HTTPSettings): Validated HTTP settings facet.
+        container_factory (ContainerFactory): Opens the container on startup and closes
+            it on shutdown, after in-flight requests finish.
+        rate_limit_store (RateLimitStore): Counter backend shared by all workers; the
+            lifespan also exposes it to ``SubjectRateLimit`` dependencies.
+
+    Returns:
+        The configured ASGI application.
+    """
+
+    @asynccontextmanager
+    async def lifespan(_app: FastAPI) -> AsyncIterator[dict[str, object]]:
+        async with container_factory() as container:
+            yield {"container": container, "rate_limit_store": rate_limit_store}
+
+    app = FastAPI(
+        title=settings.title,
+        version=settings.version,
+        lifespan=lifespan,
+        openapi_url="/openapi.json" if settings.docs_enabled else None,
+        docs_url="/docs" if settings.docs_enabled else None,
+        redoc_url=None,
+    )
+    install_exception_handlers(app, problem_base=settings.problem_base)
+    _install_middleware(app, settings=settings, rate_limit_store=rate_limit_store)
+    version_one = APIRouter(prefix=settings.api_prefix)
+    version_one.include_router(items_router)
+    app.include_router(version_one)
+    app.include_router(health_router)
+    return app
+
+
+def _install_middleware(
+    app: FastAPI, *, settings: HTTPSettings, rate_limit_store: RateLimitStore
+) -> None:
+    """Add middleware innermost first; the last one added runs first.
+
+    Resulting order from the outside in: request id, access log, security
+    headers, trusted host, CORS, rate limit, body size, GZip, then routing.
+
+    Args:
+        app (FastAPI): Application receiving the middleware registrations.
+        settings (HTTPSettings): Validated compression, body, rate, CORS, host
+            and security-header settings.
+        rate_limit_store (RateLimitStore): Shared counter backend injected into
+            the rate-limit middleware.
+    """
+    app.add_middleware(GZipMiddleware, minimum_size=settings.gzip_minimum_bytes)
+    app.add_middleware(BodySizeLimitMiddleware, max_body_bytes=settings.max_body_bytes)
+    app.add_middleware(
+        RateLimitMiddleware,
+        store=rate_limit_store,
+        default_policy=RatePolicy(
+            name="default",
+            limit=settings.rate_limit_requests,
+            window_seconds=settings.rate_limit_window_seconds,
+        ),
+        rules=tuple(
+            RouteRule(
+                path_prefix=route.path_prefix,
+                methods=frozenset(route.methods),
+                policy=RatePolicy(
+                    name=route.name,
+                    limit=route.requests,
+                    window_seconds=route.window_seconds,
+                ),
+            )
+            for route in settings.rate_limit_routes
+        ),
+        failure_mode=FailureMode(settings.rate_limit_failure_mode),
+        emit_draft_headers=settings.rate_limit_headers,
+    )
+    if settings.cors_origins:
+        exposed = [REQUEST_ID_HEADER, "Retry-After"]
+        if settings.rate_limit_headers:
+            exposed.extend(_DRAFT_RATE_LIMIT_HEADERS)
+        app.add_middleware(
+            CORSMiddleware,
+            allow_origins=list(settings.cors_origins),
+            allow_credentials=settings.cors_allow_credentials,
+            allow_methods=list(_CORS_METHODS),
+            allow_headers=list(_CORS_HEADERS),
+            expose_headers=exposed,
+            max_age=_CORS_MAX_AGE_SECONDS,
+        )
+    app.add_middleware(
+        TrustedHostMiddleware, allowed_hosts=list(settings.trusted_hosts)
+    )
+    app.add_middleware(
+        SecurityHeadersMiddleware, hsts_max_age_seconds=settings.hsts_max_age_seconds
+    )
+    app.add_middleware(AccessLogMiddleware)
+    app.add_middleware(RequestIdMiddleware)

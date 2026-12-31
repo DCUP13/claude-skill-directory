@@ -1,0 +1,126 @@
+# Corpus setup and controls
+
+## Version boundary
+
+The controls below describe ORC's `components/ontology-service`. Recheck the installed revision before relying on a processor gate or option. A live paired probe established retrieval, semantic reranking, injection and recursive execution. Reflection and harvest details are source-verified here, not demonstrated by that pair.
+
+## Explicit catalogs
+
+The researcher can receive a string catalog in `:rlm {:available-code-nodes "..."}`. This becomes a researcher input and can inform generated `[:code {:fn "registered-function-name" ...}]` choices. It describes host functions; it does not register or load them. Load/register the actual functions through the runtime's code-node mechanism before use, and declare compatible reads/writes/schemas. Keep the catalog's documented contract equal to the real function's `{:inputs ...}` contract. Bound tools use their separately described tool configuration and argument schemas. Describe purpose, valid arguments, outputs, effects and success/failure behavior; a useful description tells the model when the capability fits, not merely its name.
+
+Researcher tree-detail/trajectory/failure and node-output/input-profile primitives inspect the current campaign's recorded tree results. They do not automatically search every past event in the application. Expose older material intentionally through a catalog, a declared input or ontology retrieval.
+
+Automatic classification runs only when the node has a map RLM configuration with `:auto-classify? true`. Nothing reads a `:context` written on a node, so it neither supplies advice nor switches classification off. To steer what the model retrieves, shape what the system learns.
+
+## Establish a searchable corpus
+
+When extending the lean runtime with ontology/ColBERT, use ORC's add-on component (see `docs/PACKAGES.md`): keep the lean `obneyai/orc-service` entry (`projects/orc-service`) and add `components/ontology-service`. Add-on components declare no ORC dependency of their own, so any set of them resolves next to the engine at the same SHA with no extra pin. The ontology component depends on the `ai.obney/ontology` library and its `embed-djl` companion. The ColBERT signal comes from the library's `colbert` companion (`companions/colbert`), which the host adds to its classpath; see `docs/COLBERT-INTEGRATION.md`. Keep the Grain runtime/store and canonical schema registry dependencies. Do not combine two bundle packages (`projects/orc-ontology`, `projects/orc-evaluation`, `projects/orc-gepa`, `projects/orc`): each includes the engine, and tools.deps then fails with `No known ancestor relationship between local versions`. Use the SHA of the ORC revision you build against (it must contain this layout); the placeholder below stands for it.
+
+```clojure
+obneyai/orc-service
+{:git/url "https://github.com/ObneyAI/orc.git"
+ :git/sha "<ORC revision containing this layout>"
+ :deps/root "projects/orc-service"}
+obneyai/orc-ontology-service
+{:git/url "https://github.com/ObneyAI/orc.git"
+ :git/sha "<ORC revision containing this layout>"
+ :deps/root "components/ontology-service"}
+```
+
+Run `clojure -Stree` and require the interfaces before starting the runtime. An earlier public probe at ORC `1851212396cced2fc4533fda30b824bd4b691390`, before `components/integrations` existed, reproduced `No known ancestor relationship between local versions for orc/orc-service` with separate noncanonical project/component coordinates for the same brick. The error concerns library identity and competing checkout roots, not behavior-tree execution. Inspect the installed manifests rather than replacing this with private local paths.
+
+Use the ontology public interface and application-owned Grain runtime:
+
+1. Load ontology and the library's ColBERT companion with their dependencies. Ensure the event store, tenant, cache and processors belong to the intended application or isolated experiment.
+2. For a fresh store that needs shipped examples, inspect `ontology/baseline-seeds` and call `ontology/seed-baseline-corpus!`. For an existing corpus, inspect it first and reuse its lineage. Re-seeding emits more description events; it is not an event-free initialization.
+3. Build the host context that declares the description index: `:ontology/store-id`, `:ontology/index-store` and `:ontology/indexes` holding `ontology/description-index-definition` under `ontology/description-index-id` (and the family index under `ontology/family-index-id`), plus `:domain-penalty-model`. `orc-dev` builds this context; so does the bench runner. Start the intended Grain processors with that full runtime context.
+4. Check command outcomes, `index-status` of the description index, and public `ontology/search-descriptions` hits in the relevant granularities before a measured researcher run.
+
+The description index is derived data. A search catches it up to the learning ontology before it reads, so there is no separate index-build step. Description search returns `[]` when the context defines no description index, and when the tenant has recorded no description. A failed retrieval signal fails the search; ORC does not narrow it to the remaining signals unless the caller asks for a Partial search. Neither an empty result nor a successful search establishes a ready R-Inject corpus.
+
+The companion uses DJL ONNX Runtime and a HuggingFace tokenizer in the JVM, with `answerdotai/answerai-colbert-small-v1`. Verify the actual loaded checkpoint and encoder. `orc-dev` reads `-Dcolbert.model.path` to select checkpoint files; the index snapshots live in the directory of the `:ontology/index-store` (`-Dontology.index.root` in `orc-dev` for a durable one). If other DJL engines are on the classpath, use the documented `-Dai.djl.default_engine=OnnxRuntime` choice when this deployment intends ONNX. Observe materialization/startup before debugging semantic retrieval.
+
+For a small frozen experiment, the public `ontology/record-seed!` establishes a known corpus. Mark authored seeds as authored fixtures. Record the index status and document hashes. Deliberately exclude corpus writers from that isolated runtime's processor topology if the corpus must remain fixed. Do not change processor registrations in a shared running application to obtain a control.
+
+Distinguish a defined index from readiness. Verify a nonempty expected public search before spending model calls on classification. Empty retrieval is a setup finding until that boundary is checked.
+
+### Register the full body on the axis the renderer reads
+
+For custom authored guidance, record each seed with `ontology/record-seed!` on the axis the renderer reads:
+
+| Advice axis | Public call | Public readback |
+| --- | --- | --- |
+| Structural tree class | `(ontology/record-seed! ctx :tree-class {:target-id <uuid> :body <description-body>})` | `ontology/get-description` with target type `:tree-class`. |
+| Behavioral subtree | `(ontology/record-seed! ctx :tree-fingerprint {:target-id <uuid> :body (assoc description-body :scope :behavioral-subtree)})` | `ontology/get-description` with target type `:tree-fingerprint`. |
+
+Use the installed description schema for the complete body; a body that does not match it is refused. A seed's knowledge is recorded as authored claims, which enforce at once, so a seed carries no model provenance. A target that already holds claims records nothing, so a fixed corpus needs fresh targets or a fresh store. Preserve the authored source and stable target in an experiment manifest. Index document target IDs and granularities must match these seeds.
+
+A real trial indexed and selected a behavioral summary but recorded its full body on the structural axis. Behavioral injection then had a nil body version: retrieval and classification succeeded, but the full conditional advice was not available. A separate public record/readback correction verifies the proper axis; it cannot retroactively establish exposure in the old trial. Require non-nil expected body/version before model spend, then prove the actual serialized request contains the intended conditional text. A correct index summary alone does not prove full-body registration or exposure.
+
+## Classification is semantic selection and can write
+
+The automatic path invokes structural classification and behavioral classification. Structural shape, domain family and behavioral function are separate axes; shared shape or a shared model-produced label does not establish identical task meaning.
+
+Source defaults are structural threshold `0.7`, behavioral threshold `0.6` and behavioral top-N `5`. Node overrides are `:auto-classify-threshold` and `:auto-classify-behavioral-threshold`. Observe the candidates, reranker reasoning, uncertainty/deferral and selected identities. Retrieval scores are not task accuracy scores.
+
+Classification may record assignment, match or mint a domain family and record capture-related evidence or deferral. It is not a pure read. The current assignment path needs event-store, tenant, sheet and tick context for durable provenance. Inspect actual emitted commands/events rather than inferring assignment from a debug message.
+
+Verify the model and budget for both reranking and design. A node's chat options do not necessarily apply to every library-generated role or emitted child node. The observed pair used an explicit application policy assigning omitted chat max-tokens and temperature before public client serialization. That is a consumer policy, not an ORC compiler repair. Use model-supported parameters, capture each role's actual options and count retries as real requests.
+
+## Injection and visibility
+
+R-Inject can supply ranked structural and behavioral patterns, relevant domain-family substance, guarded strengths/weaknesses, worked source and node-type guidance. It offers adopt/adapt/specialize/mint choices; the task contract still governs selection.
+
+Set runtime context `:injection-capture-rendered-block? true` when exact content is needed. Rendering dispatches the injection command and records `:intervention/injection-recorded`; public projection `:sheet/injection-records` is partitioned by sheet. The row includes host sheet/tick/node identity, arm, candidate IDs/versions, model metadata, rendered size, hash and optional rendered block. Recording is best effort when command context is missing, so assert the row exists.
+
+At this pin, that projection keeps the latest render for `[sheet-id tick-id node-id]`. A recursive researcher can render on multiple iterations of the same node: two canonical injection events can yield one projected row. Use canonical injection event history plus captured request/iteration attribution to audit every exposure. Do not equate projected row count with model call count or compare the latest-row projection directly to an undeduplicated event vector.
+
+The hash covers the rendered block. It does not prove that the complete request contained it. Capture the serialized provider request after SIO/client assembly and inspect its decoded messages, instruction, input values/schema descriptions, output schema and tools. Compare the exact recorded block to the actual sent content, including how often it appears. The inspected live request placed the same block in both generated module instructions and the task input; rendered character count was not total placement cost. Preserve raw request and response/usage without credentials. Do not substitute a reconstructed prompt or a hand-prepended string for this proof.
+
+RLM root prompts can contain environment summaries rather than full source values. Inspect the actual inputs-info, available inspection primitives and authoritative write contract. In the paired probe, the short goal value and described output contract were visible to the root, while the full passages and packet description reached the emitted extraction LLM child. Do not claim every blackboard value/description was placed in the root prompt merely because it was declared.
+
+Per-run whole-block control:
+
+```clojure
+(assoc ctx :injection-capture-rendered-block? true
+           :injection-holdout {:enabled? true
+                               :fraction 1.0
+                               :baseline-policy-id "frozen-corpus-no-injection"})
+```
+
+Use fraction `0.0` for the treatment's context. The control still performs selection, but omits guidance. Keep models, task, node instruction, corpus, catalog and limits equal. These endpoint fractions make deterministic arms; they are not random assignment. A probabilistic fraction additionally needs recorded propensity and allocation verification.
+
+The separate `:claim-holdout` context control suppresses claim-derived weakness content while retaining other guidance. It tests a narrower intervention. Whole-block holdout takes precedence, so do not combine the controls when trying to isolate claim effects. Whole-block injection changes prompt length and several guidance components together.
+
+Pass context controls through the actual Grain poller/execution runtime. A dynamic binding in the caller's REPL thread can miss the renderer's worker thread. Verify persisted arm and actual request on every run.
+
+## Separate switch, registration and effects
+
+At the source boundary above, the learning-judges switch (`:evaluation/set-learning-judges-enabled`, read by `get-learning-judges-enabled?`) defaults false but is not a universal switch for ontology activity.
+
+| Path | Current gate |
+| --- | --- |
+| Classification and injection | Researcher `:rlm` config; no learning-judges switch check at this seam. |
+| Automatic attached judge execution | Completion handler requires the learning-judges switch. |
+| Explicit configured judge selection | Resolver can return attachments while the switch is off; this does not prove automatic execution. |
+| Default researcher judges | Unconfigured researcher receives five defaults when enabled; an explicit empty projected judge attachment suppresses defaults. Use the consuming revision's attachment API, not an assumed researcher constructor option. |
+| Automatic generated-tree structural judging | Handler requires the learning-judges switch. |
+| Classified terminal occurrence recording | Qualified researcher verdict and matching assignment; no switch gate. |
+| Emitted-shape enrichment | Qualified bookend/source/fingerprint/claim context; no switch gate. |
+| Consolidation counting and threshold requests | Learning-judges switch on; counted events (a researcher's completions, a non-researcher node's learning-judge results with feedback), request CAS, registered consolidator, provider and budgets. With the switch off nothing counts and a threshold request ends in a `:learning-off` skip. An on-demand request is not gated by the switch. |
+| Harvest | Recurrence, score evidence, description, parent linkage and one-time guard; no switch gate. |
+
+The ontology public interface loads the ontology processors, including harvest and the consolidation handler (`consolidate-on-request` in the ontology brick's `core/todo_processors.clj`), so Living Description consolidation runs in every application that includes the ontology package; it is not a separate opt-in namespace. On first start it answers pending consolidation requests, about one reflection call per pending target; raise the thresholds first with `:living-description/set-consolidation-threshold` to defer that spend. Inspect the actual registry and started processor topology. To freeze an experiment or prevent paid reflection, use explicit topology and provider/budget controls. Turning the learning-judges switch off stops counting and ends threshold requests in a `:learning-off` skip, but a stored on-demand request still runs a reflection, so it is not proof that no paid call happens.
+
+Judge behavior and attribution are evolving interfaces. Verify the installed revision's handler behavior and correctly attributed scores before activating a learning loop. Do not implement judge repairs as a side effect of setting up researcher reuse.
+
+## Public sources
+
+These links support the source distinctions; they are references, not required private project context:
+
+- Authoritative checkpoint mode: `checkpointed?` in `components/orc-service/src/ai/obney/orc/orc_service/core/logic.clj`.
+- Classification, injection and execution processors: `components/orc-service/src/ai/obney/orc/orc_service/core/todo_processors.clj`.
+- Ontology public bootstrap, search and index definitions: `components/ontology-service/src/ai/obney/orc/ontology/interface.clj`.
+- Ontology occurrence and consolidation processors: `components/ontology-service/src/ai/obney/orc/ontology/core/todo_processors.clj`.
+- The library's search and index API: `README.md` and `docs/usage.md` of the `ai.obney/ontology` library.
+- [DJL engine selection](https://docs.djl.ai/master/docs/engine.html).

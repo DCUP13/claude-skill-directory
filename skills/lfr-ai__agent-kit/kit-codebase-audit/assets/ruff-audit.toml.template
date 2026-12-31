@@ -1,0 +1,69 @@
+# Ruff configuration for a one-off codebase audit.
+# Copy to $AUDIT_DIR/audit-ruff.toml (an absolute temporary/session directory
+# outside the checkout) and run from the repository root:
+#   ruff check --config $AUDIT_DIR/audit-ruff.toml --output-format json --exit-zero . > $AUDIT_DIR/ruff.json
+# The selection is wider than a typical gate on purpose. Findings that only
+# this file enables are "not enforced today" in the report. Do not commit this
+# file as the project gate; adopt rules one family at a time from a baseline.
+# Set target-version to the project's minimum supported Python.
+# --exit-zero still reports every diagnostic; omit it for an enforcing gate.
+
+extend-exclude = [
+  "audit",          # reports from this audit, not application source
+  "build",          # build intermediates duplicate authored source
+  "migrations",     # historical schema revisions are reviewed as migrations
+  "vendor",         # third-party code is not maintained by this project
+  "**/generated/**", # fix the generator rather than its output
+]
+target-version = "py313"
+
+[lint]
+# C901/PLR0912/PLR0915 use Ruff's native limits of 10/12/50.
+# PLR0913 uses the audit's explicit signature allowance below.
+select = [
+  "ANN",   # missing annotations
+  "ARG",   # unused arguments
+  "B",     # bugbear: likely bugs
+  "BLE",   # blind except
+  "C4",    # comprehensions
+  "C90",   # mccabe cyclomatic complexity
+  "D",     # docstrings (convention below)
+  "DTZ",   # naive datetimes
+  "E",     # pycodestyle errors
+  "EM",    # exception message construction
+  "ERA",   # commented-out code
+  "F",     # pyflakes: undefined names, unused imports and variables
+  "FA",    # future annotations consistency
+  "FURB",  # modern idioms
+  "G",     # logging message formatting
+  "I",     # import order
+  "LOG",   # logging misuse
+  "N",     # naming conventions
+  "PERF",  # performance anti-patterns
+  "PL",    # pylint-derived checks, including PLR complexity limits
+  "PTH",   # os.path instead of pathlib
+  "RET",   # return consistency
+  "RUF",   # Ruff-specific checks
+  "S",     # bandit-derived security checks
+  "SIM",   # simplifiable code
+  "T20",   # print statements
+  "TRY",   # exception handling practices
+  "UP",    # pyupgrade: legacy syntax for the target version
+  "W",     # pycodestyle warnings
+]
+
+[lint.per-file-ignores]
+"tests/**" = [
+  "S101",    # assert is the pytest idiom
+  "D",       # test names document behavior
+  "PLR2004", # literal expected values are not magic numbers
+  "ANN",     # fixtures and fakes need not be annotated for the audit
+]
+
+[lint.pydocstyle]
+# Turns off the D rules that conflict with Google-style docstrings.
+convention = "google"
+
+[lint.pylint]
+# One more than Ruff's default of 5 before a signature is flagged.
+max-args = 6

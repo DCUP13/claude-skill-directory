@@ -1,0 +1,112 @@
+<!--
+版式骨架 · 步骤条（使用方法 / 安装步骤 / 工序）——起点，不是成品；长相全部来自 theme.css 的主题变量。
+
+适用内容形态：口播按顺序说出 3–6 步（"先……再……然后……"、"拆开、装上、按一下、开始用"），每一步都有对应画面。
+别用：只有一两步（字卡点一个步骤编号就够）；步骤之间没有先后（用宫格）；某一步没画面又编不出（先回阶段六补拍，别拿空镜凑）。
+
+结构：每说到一步，整幅换成那一步的画面（同一位置逐句换，下一张盖住上一张再关上一张）；
+      顶部一条步骤条：圆点编号 + 连线，走过的点和线用强调色，当前一步的名字在步骤条下方换着出；字幕照常。
+
+要替换的地方：
+  1. 规格段 id / stage / window：用 scaffold 产出的值覆盖，别手改；
+  2. slots.s1–s4 的 pin：每一步一段素材（shots 选片）；s1 从窗口起点就播，s2 起 starts_at 指向各自锚点；
+  3. anchors.k1–k4：每一步的动作词，从原句逐字抄（"拆开""装上""按一下"这种）；
+  4. 屏上文本 {{…}}：每一步的名字（2–6 个字，用口播里的动词）；圆点里的数字一般不用改；
+  5. #cap 的 class：换成工程字幕同款的字幕类。
+
+槽位怎么绑：s1–s4 都是 own；s1 不写 starts_at（窗口一开始就播），其余写 "starts_at": "k2" 这类锚点名。subs 不用也留着。
+改步数：3 步 ⇒ 删 s4 / k4 / 第 4 个圆点与名字、最后一段连线、at("s4") 那一行（s3 的 seq 改成只给起点），N 改 3，NODE_X 改三等分（例 [190, 540, 890]）；
+        5–6 步 ⇒ 照样加槽位、锚点、圆点，NODE_X 均分在 120–960 之间；超过 6 步拆成两个窗口。
+另一种排法（三道工序同屏）：满幅 → 上下两半 → 三等分，随口播逐格亮起，适合"三步一句话说完"且想让人看到全过程时；
+        格位写法照上下对比骨架的 mix 两段走。
+横屏（1920×1080）：stage 换 [1920,1080]；步骤条移到左侧竖排（NODE_X 改成固定 x、y 均分）或仍在顶部但 NODE_X 均分到 1920；
+        FULL 改 [0,0,1920,1080]；#cap 用工程字幕类的横屏位置。
+-->
+<script type="application/x-cp-spec">
+{
+  "id": "cp-wNN",
+  "stage": [1080, 1920],
+  "window": [0, 4],
+  "takeover": ["subtitles", "overlay"],
+  "slots": {
+    "s1": { "bind": { "kind": "own", "facet": "{{第 1 步的画面}}" }, "label": "{{① 第 1 步}}", "pin": { "material": "{{素材 id 1}}", "src_in_ms": 0, "dur_t": 2 } },
+    "s2": { "bind": { "kind": "own", "facet": "{{第 2 步的画面}}", "starts_at": "k2" }, "label": "{{② 第 2 步}}", "pin": { "material": "{{素材 id 2}}", "src_in_ms": 0, "dur_t": 2, "starts_at": "k2" } },
+    "s3": { "bind": { "kind": "own", "facet": "{{第 3 步的画面}}", "starts_at": "k3" }, "label": "{{③ 第 3 步}}", "pin": { "material": "{{素材 id 3}}", "src_in_ms": 0, "dur_t": 2, "starts_at": "k3" } },
+    "s4": { "bind": { "kind": "own", "facet": "{{第 4 步的画面}}", "starts_at": "k4" }, "label": "{{④ 第 4 步}}", "pin": { "material": "{{素材 id 4}}", "src_in_ms": 0, "dur_t": 2, "starts_at": "k4" } },
+    "subs": { "bind": { "kind": "text", "source": "subtitles" }, "label": "字幕" }
+  },
+  "anchors": {
+    "k1": ["{{句 id}}", "{{第 1 步的动作词}}"],
+    "k2": ["{{句 id}}", "{{第 2 步的动作词}}"],
+    "k3": ["{{句 id}}", "{{第 3 步的动作词}}"],
+    "k4": ["{{句 id}}", "{{第 4 步的动作词}}"]
+  }
+}
+</script>
+<style>
+  /* 顶部衬底：向下羽化进画面，不切硬边 */
+  #lo-veil { left: 0; top: 0; width: 1080px; height: 560px; background: color-mix(in srgb, var(--bg) 64%, transparent);
+    -webkit-mask-image: linear-gradient(180deg, black 0, black 55%, transparent 100%);
+            mask-image: linear-gradient(180deg, black 0, black 55%, transparent 100%); }
+  .lo-link { top: 214px; height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--ink) 25%, transparent); }
+  .lo-link.on { background: var(--accent); }
+  .lo-node { top: 176px; width: 84px; height: 84px; line-height: 78px; border-radius: 42px; text-align: center;
+    border: 3px solid color-mix(in srgb, var(--ink) 35%, transparent); background: var(--bg); color: var(--muted);
+    font-family: var(--font); font-weight: 800; font-size: 40px; }
+  .lo-node.on { border-color: var(--accent); background: var(--accent); color: var(--bg); }
+  .lo-step { left: 0; top: 300px; width: 1080px; text-align: center; white-space: nowrap;
+    font-family: var(--font-serif); font-weight: 800; font-size: 72px; letter-spacing: .08em; color: var(--ink); }
+  #cap { left: 60px; width: 960px; top: 1613px; height: auto; white-space: normal; line-height: 1.4; }
+</style>
+<div class="bed"></div>
+<div data-slot="s1" data-z="11" data-fit="cover"></div>
+<div data-slot="s2" data-z="12" data-fit="cover"></div>
+<div data-slot="s3" data-z="13" data-fit="cover"></div>
+<div data-slot="s4" data-z="14" data-fit="cover"></div>
+<div id="lo-veil" data-layer="front"></div>
+<div id="lo-l1" class="lo-link" data-layer="front"></div>
+<div id="lo-l2" class="lo-link" data-layer="front"></div>
+<div id="lo-l3" class="lo-link" data-layer="front"></div>
+<div id="lo-d1" class="lo-node" data-layer="front">1</div>
+<div id="lo-d2" class="lo-node" data-layer="front">2</div>
+<div id="lo-d3" class="lo-node" data-layer="front">3</div>
+<div id="lo-d4" class="lo-node" data-layer="front">4</div>
+<div id="lo-p1" class="lo-step" data-layer="front">{{第 1 步名字}}</div>
+<div id="lo-p2" class="lo-step" data-layer="front">{{第 2 步名字}}</div>
+<div id="lo-p3" class="lo-step" data-layer="front">{{第 3 步名字}}</div>
+<div id="lo-p4" class="lo-step" data-layer="front">{{第 4 步名字}}</div>
+<div id="cap" class="cap" data-layer="front"></div>
+<script>
+const { A, prog, at, place, look, seq, caption, ease, $ } = CP;
+const FULL = [0, 0, 1080, 1920];
+const N = 4;
+/* 圆点中心的 x（竖屏四等分，避开左右边缘） */
+const NODE_X = [150, 410, 670, 930];
+CP.render = (t) => {
+  const enter = prog(t, 0, 0.35, ease.out);
+  look("lo-veil", enter);
+  /* 同一位置逐句换画面：下一张盖住上一张再关上一张 */
+  at("s1", FULL, seq(t, 0, A("k2")));
+  at("s2", FULL, seq(t, A("k2"), A("k3")));
+  at("s3", FULL, seq(t, A("k3"), A("k4")));
+  at("s4", FULL, seq(t, A("k4")));
+  for (let i = 0; i < N; i++) {
+    const a = i === 0 ? 0 : A("k" + (i + 1));
+    const b = i + 1 < N ? A("k" + (i + 2)) : null;
+    /* 圆点与步骤名：到这一步就点亮（走过的保持点亮），名字只显示当前一步 */
+    const reached = i === 0 || t >= a - 0.1;
+    $("lo-d" + (i + 1)).classList.toggle("on", reached);
+    place("lo-d" + (i + 1), NODE_X[i] - 42, 176, enter);
+    const cur = (i === 0 ? enter : prog(t, a - 0.1, 0.25, ease.out)) * (b == null || t < b - 0.1 ? 1 : 0);
+    look("lo-p" + (i + 1), cur, 0, 16 * (1 - cur));
+    if (i + 1 < N) {
+      const link = $("lo-l" + (i + 1));
+      link.classList.toggle("on", t >= A("k" + (i + 2)) - 0.1);
+      link.style.left = NODE_X[i] + 42 + "px";
+      link.style.width = NODE_X[i + 1] - NODE_X[i] - 84 + "px";
+      link.style.opacity = String(enter);
+    }
+  }
+  caption("cap", "subs", t, []);
+};
+</script>

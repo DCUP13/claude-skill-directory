@@ -1,0 +1,4 @@
+interface:
+  display_name: "逆向工程 · REA"
+  short_description: "用 REA 工具链逆向分析二进制、打包应用与网站，产出带证据的结论"
+  default_prompt: "$briefbound-reverse-engineer 逆向分析指定交付产物，说明它的行为与实现方式，结论附证据链"

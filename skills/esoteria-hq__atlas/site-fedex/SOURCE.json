@@ -1,0 +1,12 @@
+{
+  "name": "site-fedex",
+  "sources": [
+    {
+      "origin": "built-in",
+      "skill": "site-playbooks-fedex (managed)",
+      "files": [
+        "SKILL.md"
+      ]
+    }
+  ]
+}

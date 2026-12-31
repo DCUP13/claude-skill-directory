@@ -1,0 +1,4 @@
+interface:
+  display_name: "Improve Codebase Architecture"
+  short_description: "Find evidence-backed architecture simplifications"
+  default_prompt: "Use $improve-codebase-architecture to find a few ranked, evidence-backed simplifications in this codebase without implementing them."

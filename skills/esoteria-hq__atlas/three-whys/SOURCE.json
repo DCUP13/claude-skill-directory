@@ -1,0 +1,22 @@
+{
+  "name": "three-whys",
+  "exact_copy": true,
+  "sources": [
+    {
+      "origin": "template",
+      "template": "ebr-value-deck-builder",
+      "skill": "three-whys",
+      "category": "Sales",
+      "exact_copy": true,
+      "appearances": [
+        "ebr-value-deck-builder"
+      ],
+      "files": [
+        "SKILL.md"
+      ],
+      "sha256": {
+        "SKILL.md": "dcb360cc923f3228d3da87481418cfdf7754236a9a43bbb658b9f79e96849381"
+      }
+    }
+  ]
+}

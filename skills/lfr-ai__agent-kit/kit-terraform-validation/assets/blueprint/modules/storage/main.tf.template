@@ -1,0 +1,30 @@
+# Storage account with secure defaults. Copy to infra/modules/storage/main.tf.
+resource "azurerm_storage_account" "this" {
+  name                = var.name
+  resource_group_name = var.resource_group_name
+  location            = var.location
+
+  account_tier             = "Standard"
+  account_replication_type = var.replication_type
+
+  # Hardening beyond the AzureRM 5.x defaults (HTTPS only, TLS 1.2 and no public
+  # nested items are already defaults; the module tests assert them).
+  shared_access_key_enabled         = false
+  default_to_oauth_authentication   = true
+  public_network_access             = var.public_network_access_enabled ? "Enabled" : "Disabled"
+  infrastructure_encryption_enabled = true
+
+  blob_properties {
+    versioning_enabled = true
+
+    delete_retention_policy {
+      days = var.soft_delete_retention_days
+    }
+
+    container_delete_retention_policy {
+      days = var.soft_delete_retention_days
+    }
+  }
+
+  tags = var.tags
+}

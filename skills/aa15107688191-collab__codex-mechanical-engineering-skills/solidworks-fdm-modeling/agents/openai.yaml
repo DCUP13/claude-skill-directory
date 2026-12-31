@@ -1,0 +1,6 @@
+interface:
+  display_name: "SolidWorks FDM Modeling"
+  short_description: "Plan reviewable SolidWorks automation for FDM"
+  default_prompt: "Use $solidworks-fdm-modeling to plan a parameterized, FDM-aware SolidWorks model before drafting VBA."
+policy:
+  allow_implicit_invocation: true

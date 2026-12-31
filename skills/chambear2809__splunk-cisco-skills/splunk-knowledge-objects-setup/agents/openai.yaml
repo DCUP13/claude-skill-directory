@@ -1,0 +1,7 @@
+interface:
+  display_name: "Splunk Knowledge Objects Setup"
+  short_description: "Govern saved searches, macros, lookups, eventtypes, tags, ACLs"
+  default_prompt: >-
+    Use $splunk-knowledge-objects-setup to render and apply Splunk saved
+    searches, macros, CSV/KV Store lookups with optional automatic binding,
+    eventtypes, or tags, then set sharing and ownership on that typed object.

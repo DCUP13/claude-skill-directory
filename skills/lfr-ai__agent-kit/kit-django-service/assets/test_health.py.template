@@ -1,0 +1,260 @@
+"""HTTP boundary tests for health, error handlers, and deployment checks.
+
+Copy into ``tests/test_health.py``; run with pytest-django and
+``DJANGO_SETTINGS_MODULE=tests.settings``. Before importing ``app.settings``,
+test settings discard inherited app/Azure/telemetry variables, disable the
+Pydantic dotenv source, and set synthetic ``APP_ENVIRONMENT=test`` and
+``APP_ALLOWED_HOSTS=["testserver"]`` values.
+Only tests that need PostgreSQL are marked ``django_db``; pytest-django blocks
+database access in the others. Drop the Entra test without ``app.postgresql``.
+
+Extend:
+    Add one test per observable HTTP behavior through ``client``; assert
+    problem documents through ``_assert_problem``.
+"""
+
+import json
+import logging
+from http import HTTPStatus
+from typing import NoReturn, Self
+from uuid import UUID
+
+import pytest
+from azure.core.exceptions import ClientAuthenticationError
+from django.core.management import call_command
+from django.db import OperationalError, connections
+from django.db.migrations.loader import MigrationLoader
+from django.http import HttpResponse
+from django.test import Client
+from pytest_django import Settings
+
+from app import apps
+from app.errors import PROBLEMS, service_problem, spec_for
+from app.exceptions import NotFoundError, ServiceError
+from app.logging import (
+    JSONFormatter,
+    RequestContextFilter,
+    bind_request_id,
+    mask_personal_data,
+)
+from app.postgresql import base as entra
+
+_PROBLEM = "application/problem+json"
+_PROBLEM_MEMBERS = ["type", "title", "status", "instance", "code"]
+_LOG_KEYS = ["timestamp", "level", "logger", "event", "request_id", "trace_id"]
+_API_CSP = "default-src 'none'; frame-ancestors 'none'"
+
+
+def _assert_problem(
+    response: HttpResponse, status: HTTPStatus, caplog: pytest.LogCaptureFixture
+) -> dict[str, object]:
+    """Assert the RFC 9457 shape and its one ``app.problems`` record."""
+    body = json.loads(response.content)
+    assert response.status_code == status
+    assert response["Content-Type"] == _PROBLEM
+    assert response["Cache-Control"] == "no-store"
+    assert [key for key in body if key != "detail"] == _PROBLEM_MEMBERS
+    assert UUID(body["instance"].removeprefix("urn:uuid:")).version == 4
+    records = [record for record in caplog.records if record.name == "app.problems"]
+    assert [(record.http_status, record.instance) for record in records] == [
+        (status, body["instance"])
+    ]
+    return body
+
+
+def test_liveness_needs_no_database(client: Client) -> None:
+    """Liveness answers without touching any dependency."""
+    response = client.get("/health/live")
+    assert response.status_code == HTTPStatus.OK
+    assert response.json() == {"status": "ok"}
+    assert response["Cache-Control"] == "no-store"
+    assert response["Content-Security-Policy"] == _API_CSP
+
+
+def test_probes_bypass_host_validation_and_https_redirect(client: Client) -> None:
+    """Probes over HTTP with a replica address as host are still answered."""
+    response = client.get("/health/live", headers={"host": "10.0.0.7:8080"})
+    assert response.status_code == HTTPStatus.OK
+
+
+def test_valid_request_ids_are_kept_and_others_replaced(client: Client) -> None:
+    """A safe inbound ``X-Request-ID`` is echoed; anything else becomes a UUID4."""
+    kept = client.get("/health/live", headers={"x-request-id": "client-123"})
+    replaced = client.get("/health/live", headers={"x-request-id": "not valid"})
+    cpr = client.get("/health/live", headers={"x-request-id": "req-010190-1234"})
+    assert kept["X-Request-ID"] == "client-123"
+    assert UUID(replaced["X-Request-ID"]).version == 4
+    assert UUID(cpr["X-Request-ID"]).version == 4
+
+
+def test_unknown_host_is_rejected_without_logging_it(
+    client: Client, caplog: pytest.LogCaptureFixture
+) -> None:
+    """``DisallowedHost`` is a 400 problem; the client's host never reaches logs."""
+    response = client.get(
+        "/api/v1/version", headers={"host": "attacker.test"}, secure=True
+    )
+    _assert_problem(response, HTTPStatus.BAD_REQUEST, caplog)
+    assert "attacker" not in caplog.text
+
+
+def test_service_errors_map_along_the_class_hierarchy(
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    """A subclass uses its nearest ``PROBLEMS`` row; an unmapped error is a 500."""
+
+    class OrderNotFoundError(NotFoundError):
+        """Synthetic subclass without its own row."""
+
+    assert spec_for(OrderNotFoundError("gone")) is PROBLEMS[NotFoundError]
+    body = _assert_problem(
+        service_problem(OrderNotFoundError("Order 7 was not found.")),
+        HTTPStatus.NOT_FOUND,
+        caplog,
+    )
+    assert (body["code"], body["detail"]) == ("not_found", "Order 7 was not found.")
+    unmapped = service_problem(ServiceError("secret detail"))
+    assert unmapped.status_code == HTTPStatus.INTERNAL_SERVER_ERROR
+    assert "secret" not in unmapped.content.decode()
+
+
+def test_json_records_keep_the_contract_key_order() -> None:
+    """Records start with the shared keys and never carry the message."""
+    record = logging.makeLogRecord(
+        {"name": "app.problems", "msg": "secret %s", "args": ("value",)}
+    )
+    with bind_request_id("client-123"):
+        RequestContextFilter().filter(record)
+    line = json.loads(JSONFormatter().format(record))
+    assert list(line)[: len(_LOG_KEYS)] == _LOG_KEYS
+    assert line["request_id"] == "client-123"
+    assert "secret" not in json.dumps(line)
+
+
+@pytest.mark.parametrize(
+    ("text", "masked"),
+    [
+        ("0101901234", "**********"),
+        ("010190-1234", "******-****"),
+        ("req-0101901234", "req-**********"),
+        ("01019012345", "01019012345"),
+    ],
+)
+def test_cpr_numbers_are_masked(text: str, masked: str) -> None:
+    """Compact and hyphenated CPR numbers lose their digits; longer runs stay."""
+    assert mask_personal_data(text) == masked
+
+
+def test_cpr_shaped_request_ids_never_reach_log_lines() -> None:
+    """A CPR sent as ``X-Request-ID`` is logged as asterisks."""
+    record = logging.makeLogRecord({"name": "app"})
+    with bind_request_id("010190-1234"):
+        RequestContextFilter().filter(record)
+    assert json.loads(JSONFormatter().format(record))["request_id"] == "******-****"
+
+
+@pytest.mark.django_db
+def test_readiness_reports_a_reachable_database(client: Client) -> None:
+    """Readiness is 200 when ``SELECT 1`` succeeds."""
+    response = client.get("/health/ready")
+    assert response.status_code == HTTPStatus.OK
+    assert response.json()["status"] == "ready"
+
+
+def test_readiness_is_unavailable_when_the_database_fails(
+    client: Client, monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture
+) -> None:
+    """Readiness is a 503 problem document without the database error."""
+    refused = OperationalError("connection refused")
+
+    def refuse() -> None:
+        raise refused
+
+    monkeypatch.setattr(connections["default"], "cursor", refuse)
+    response = client.get("/health/ready")
+    _assert_problem(response, HTTPStatus.SERVICE_UNAVAILABLE, caplog)
+    assert "refused" not in response.content.decode()
+
+
+def test_unknown_route_returns_problem_json_without_the_path(
+    client: Client, caplog: pytest.LogCaptureFixture
+) -> None:
+    """Unknown routes use the JSON 404 handler and never echo the path."""
+    response = client.get("/api/v1/missing-secret-path", secure=True)
+    body = _assert_problem(response, HTTPStatus.NOT_FOUND, caplog)
+    assert body["code"] == "not_found"
+    assert "missing-secret-path" not in response.content.decode()
+
+
+def test_plain_http_api_requests_redirect_to_https(client: Client) -> None:
+    """Outside the local stage, API traffic over HTTP is redirected."""
+    response = client.get("/api/v1/version")
+    assert response.status_code == HTTPStatus.MOVED_PERMANENTLY
+
+
+def test_csrf_failure_returns_problem_json() -> None:
+    """A cookie-style POST without a CSRF token gets the JSON 403 problem."""
+    response = Client(enforce_csrf_checks=True).post("/api/v1/version", secure=True)
+    assert response.status_code == HTTPStatus.FORBIDDEN
+    assert response["Content-Type"] == _PROBLEM
+    assert "CSRF" not in response.content.decode()
+
+
+def test_entra_token_failure_is_an_operational_error(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """A failed token request reads as an unavailable database, not a 500."""
+
+    class NoToken:
+        closed = False
+
+        def __enter__(self) -> Self:
+            return self
+
+        def __exit__(self, *_args: object) -> None:
+            self.closed = True
+
+        def get_token(self, *scopes: str) -> NoReturn:
+            del scopes
+            message = "no managed identity"
+            raise ClientAuthenticationError(message)
+
+    credential = NoToken()
+    monkeypatch.setattr(entra, "_credential", lambda _client_id: credential)
+    database = {
+        **connections["default"].settings_dict,
+        "MANAGED_IDENTITY_CLIENT_ID": "00000000-0000-0000-0000-000000000000",
+    }
+    with pytest.raises(OperationalError):
+        entra.DatabaseWrapper(database).get_connection_params()
+
+    assert credential.closed
+
+
+def test_version_needs_no_database(client: Client) -> None:
+    """Database access is blocked here, so any query would fail the request."""
+    response = client.get("/api/v1/version", secure=True)
+    assert response.json() == {"version": "1"}
+
+
+def test_deploy_checks_pass_at_warning_level() -> None:
+    """``check --deploy`` reports nothing at WARNING or above."""
+    call_command("check", deploy=True, fail_level="WARNING")
+
+
+def test_models_and_migrations_agree(monkeypatch: pytest.MonkeyPatch) -> None:
+    """``makemigrations --check`` finds no pending model changes."""
+    # Detecting changes needs no database; skip the applied-history query.
+    monkeypatch.setattr(
+        MigrationLoader, "check_consistent_history", lambda *_args: None
+    )
+    call_command("makemigrations", check=True, dry_run=True, verbosity=0)
+
+
+def test_signing_app_without_a_stable_key_is_an_error(
+    monkeypatch: pytest.MonkeyPatch, settings: Settings
+) -> None:
+    """Installing a signing app without ``APP_SECRET_KEY`` fails ``app.E001``."""
+    monkeypatch.setattr(apps.apps, "is_installed", lambda _name: True)
+    settings.SECRET_KEY_CONFIGURED = False
+    assert [message.id for message in apps.stable_secret_key()] == ["app.E001"]

@@ -1,0 +1,11 @@
+interface:
+  display_name: "Plan Storefront Page"
+  short_description: "Plan a page as a visual storyboard with final copy and the reasoning."
+  default_prompt: "Use $plan-page to create an approval-ready storefront page storyboard, with each section drawn as a component beside its reasoning, final copy, proof, and asset requirements."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "lexsis-ai"
+      description: "Lexsis AI storefront MCP server"
+      transport: "streamable_http"
+      url: "https://mcp.trylexsis.com/mcp"

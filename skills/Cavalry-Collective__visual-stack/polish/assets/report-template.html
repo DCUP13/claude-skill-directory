@@ -1,0 +1,2450 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- FILL: "<Target> · Polish round <n>" -->
+<title>Target · Polish round 1</title>
+<style>
+/* vstack:shell tokens */
+/* One palette for every vstack page. Roles, not colours: a page asks for
+   --surface, not for white, so light and dark are the same stylesheet.
+
+   The values come from `design/tokens.css`, which owns the palette. They are
+   copied rather than imported because a page has to work opened off disk and
+   inlined into an Artifact under a CSP that blocks every external request —
+   nothing here may be fetched. `tests/design-tokens.mjs` fails when the two
+   files disagree, so the copy cannot drift quietly.
+
+   Page-specific hues (the story map's phase bands, the board's new/have/touch,
+   the spec's priorities) stay in the page, below this block — they mean
+   something only there. Everything here is shared, and is the reason a board
+   and a spec look like the same product.
+
+   Three states, in this order: the OS preference, then an explicit choice.
+   `data-theme` absent means auto.
+
+   The type scale is the guide's; the families are not. Space Grotesk and Inter
+   would each be an external request, so every page reads in the system stack. */
+:root{
+  --paper:#efecf4; --surface:#ffffff; --surface-2:#f6f4f8;
+  --ink:#171320; --ink-2:#453f52; --ink-3:#665e72;
+  --line:#e6e2ec; --line-2:#cfc9d8;
+  --brand:#e02b20; --brand-soft:#fff1f0; --brand-line:#ffb3ad;
+  --ok:#0b8157; --ok-soft:#e9f9f2;
+  --shadow:0 1px 2px rgba(23,19,32,.08);
+  --shadow-pop:0 1px 2px rgba(23,19,32,.08),0 4px 16px rgba(23,19,32,.12);
+  --window-shadow:0 4px 16px rgba(23,19,32,.12),0 16px 48px rgba(23,19,32,.22);
+  --radius:8px;
+  --font:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --paper:#0e0c13; --surface:#171320; --surface-2:#1e1a28;
+  --ink:#f3f1f7; --ink-2:#bdb7c8; --ink-3:#8d86a0;
+  --line:#2a2534; --line-2:#372f45;
+  --brand:#ff6b60; --brand-soft:rgba(255,107,96,.14); --brand-line:rgba(255,107,96,.38);
+  --ok:#2fb89b; --ok-soft:rgba(47,184,155,.14);
+  --shadow:0 1px 2px rgba(0,0,0,.4);
+  --shadow-pop:0 1px 2px rgba(0,0,0,.4),0 4px 16px rgba(0,0,0,.5);
+  --window-shadow:0 4px 16px rgba(0,0,0,.5),0 16px 48px rgba(0,0,0,.6);
+  color-scheme:dark;
+}}
+:root[data-theme=light]{
+  --paper:#efecf4; --surface:#ffffff; --surface-2:#f6f4f8;
+  --ink:#171320; --ink-2:#453f52; --ink-3:#665e72;
+  --line:#e6e2ec; --line-2:#cfc9d8;
+  --brand:#e02b20; --brand-soft:#fff1f0; --brand-line:#ffb3ad;
+  --ok:#0b8157; --ok-soft:#e9f9f2;
+  --shadow:0 1px 2px rgba(23,19,32,.08);
+  --shadow-pop:0 1px 2px rgba(23,19,32,.08),0 4px 16px rgba(23,19,32,.12);
+  --window-shadow:0 4px 16px rgba(23,19,32,.12),0 16px 48px rgba(23,19,32,.22);
+  color-scheme:light;
+}
+:root[data-theme=dark]{
+  --paper:#0e0c13; --surface:#171320; --surface-2:#1e1a28;
+  --ink:#f3f1f7; --ink-2:#bdb7c8; --ink-3:#8d86a0;
+  --line:#2a2534; --line-2:#372f45;
+  --brand:#ff6b60; --brand-soft:rgba(255,107,96,.14); --brand-line:rgba(255,107,96,.38);
+  --ok:#2fb89b; --ok-soft:rgba(47,184,155,.14);
+  --shadow:0 1px 2px rgba(0,0,0,.4);
+  --shadow-pop:0 1px 2px rgba(0,0,0,.4),0 4px 16px rgba(0,0,0,.5);
+  --window-shadow:0 4px 16px rgba(0,0,0,.5),0 16px 48px rgba(0,0,0,.6);
+  color-scheme:dark;
+}
+/* /vstack:shell tokens */
+/* vstack:shell css */
+/* The chrome every vstack page wears: the top bar and the controls that sit in
+   it. Page layout stays in the page — some of these are app shells that fill
+   the viewport, some are documents that scroll — but the bar, the buttons and
+   the segmented controls are the same object everywhere. */
+/* The shell hides its own controls with `hidden` — the link dot when there is
+   no link, the primary action on a page that doesn't send. A class that sets
+   `display` outranks the browser's default [hidden] rule, and .btn/.linkdot
+   both do, so state this here rather than trusting each page's reset. */
+[hidden]{display:none!important}
+/* Above anything the page floats at its edges. The bar makes a stacking context,
+   so a menu opening out of it can never rise past a sibling with a higher
+   z-index — which is how the comments handle came to sit on top of the settings
+   menu. Raising the bar raises everything it opens. */
+/* The bar sets its own type rather than inheriting the page's body size, so it
+   reads the same in every tool. :where keeps the button rule at element
+   specificity, so any class in the bar still sizes its own text. */
+.vs-topbar{display:flex;align-items:center;gap:10px;padding:0 12px;height:46px;
+  background:var(--surface);border-bottom:1px solid var(--line);
+  position:sticky;top:0;z-index:50;font:400 13px/1.45 var(--font)}
+:where(.vs-topbar) button{font:inherit}
+.vs-topbar .brand{display:flex;align-items:center;gap:8px;min-width:0}
+.vslink{display:inline-flex;align-items:center;gap:7px;text-decoration:none;color:inherit}
+.vsmark{width:15px;height:15px;flex:none;color:var(--ink)}
+.vslink:hover .vsmark{opacity:.8}
+/* Visual Stack and the tool's name, beside the mark. */
+.brand b{font-size:13px;font-weight:650;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis;max-width:280px}
+.brand .eyebrow{font:600 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-3);white-space:nowrap}
+.spacer{flex:1}
+.sep{width:1px;height:20px;background:var(--line);flex:none}
+
+/* Says the tool itself is unfinished — not that something is running. A page
+   still being built should admit it in the chrome, not in a footnote. */
+.wip{flex:none;font:700 9.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;
+  color:#b0761a;background:color-mix(in srgb,#b0761a 12%,transparent);
+  border:1px solid color-mix(in srgb,#b0761a 34%,transparent);
+  border-radius:999px;padding:4px 8px;white-space:nowrap}
+@media (prefers-color-scheme:dark){.wip{color:#d29a3f;background:color-mix(in srgb,#d29a3f 14%,transparent);
+  border-color:color-mix(in srgb,#d29a3f 34%,transparent)}}
+:root[data-theme=dark] .wip{color:#d29a3f;background:color-mix(in srgb,#d29a3f 14%,transparent);
+  border-color:color-mix(in srgb,#d29a3f 34%,transparent)}
+:root[data-theme=light] .wip{color:#b0761a;background:color-mix(in srgb,#b0761a 12%,transparent);
+  border-color:color-mix(in srgb,#b0761a 34%,transparent)}
+
+/* A switch is on or off. A segmented control is a choice between alternatives —
+   using one to mean the other is why "Highlight new" read as two buttons. */
+.switch{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 11px 0 9px;
+  border:1px solid var(--line-2);border-radius:7px;background:var(--surface);color:var(--ink-2);
+  font:inherit;font-weight:550;white-space:nowrap;cursor:pointer;flex:none}
+.switch:hover{background:var(--surface-2);color:var(--ink)}
+.switch .track{width:26px;height:15px;border-radius:999px;background:var(--line-2);
+  position:relative;flex:none;transition:background .14s}
+.switch .knob{position:absolute;top:2px;left:2px;width:11px;height:11px;border-radius:50%;
+  background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.35);transition:transform .14s}
+/* On is the same "this one is selected" the segmented control uses. The brand
+   red is the primary action — a view option wearing it read as the thing to
+   press; solid black read like one too. */
+.switch[aria-checked=true]{color:var(--ink);border-color:var(--line-2)}
+/* The same near-black the segmented controls use when selected — on is on,
+   whichever control is saying it. */
+.switch[aria-checked=true] .track{background:var(--ink-2)}
+.switch[aria-checked=true] .knob{transform:translateX(11px)}
+
+/* buttons — one shape, three sizes of intent */
+.btn{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px;border-radius:7px;
+  border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font-weight:550;
+  white-space:nowrap;cursor:pointer}
+.btn:hover{background:var(--surface-2)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.primary[disabled]{opacity:.45;cursor:default;filter:none;pointer-events:none}
+.btn[disabled]{opacity:.45;cursor:default;pointer-events:none}
+.btn.sm{height:25px;padding:0 9px;font-size:11.5px}
+
+/* A primary action with a ▾ beside it. The workspace and the story map both
+   have one and they were built twice; same markup, same metrics, here. */
+.split{display:inline-flex;position:relative;flex:none}
+.split > .btn:first-child{border-radius:7px 0 0 7px}
+.split > .caret{border-radius:0 7px 7px 0;width:28px;padding:0 8px;justify-content:center;
+  border-left:1px solid color-mix(in srgb,#fff 28%,transparent)}
+/* With nothing to send, both halves rest neutral. The ▾ still opens its menu, so
+   it cannot fade, and a red half beside a faded one reads as broken. */
+.split:has(> .btn.primary[disabled]) > .btn.primary{background:var(--surface);border-color:var(--line-2);
+  color:var(--ink-2);opacity:1}
+.split > .btn.primary[disabled]{color:var(--ink-3)}
+
+/* segmented control — modes, sizes, language, theme */
+.seg{display:inline-flex;border:1px solid var(--line-2);border-radius:7px;overflow:hidden;
+  background:var(--surface);flex:none}
+.seg button{height:30px;padding:0 12px;font-weight:550;color:var(--ink-2);display:inline-flex;
+  align-items:center;gap:6px;border:0;border-right:1px solid var(--line-2);background:none;
+  cursor:pointer;font:inherit;font-weight:550}
+.seg button:last-child{border-right:0}
+.seg button:hover{background:var(--surface-2)}
+/* Selected is near-black rather than black: dark enough to find at a glance,
+   one step off the ink the page's own words are set in, so the bar never
+   out-blacks the content. --ink-2 flips with the theme, so in dark mode this is
+   the same step down from white. */
+.seg button[aria-pressed=true]{background:var(--ink-2);color:var(--surface);font-weight:650}
+.seg.sm button{height:25px;padding:0 9px;font-size:11.5px}
+#langSwitch button,#themeSwitch button{padding:0 9px;font-size:11.5px;font-weight:600}
+#themeSwitch button{padding:0 8px}
+#themeSwitch svg{width:13px;height:13px;display:block}
+
+/* ── settings: how you like the page, out of the way ── */
+.cogwrap{position:relative;flex:none}
+.cog{width:30px;height:30px;border:1px solid var(--line-2);border-radius:7px;background:var(--surface);
+  color:var(--ink-2);display:grid;place-items:center;cursor:pointer}
+.cog:hover,.cog[aria-expanded=true]{background:var(--surface-2);color:var(--ink)}
+.cog svg{width:15px;height:15px;display:block}
+.cogmenu{position:absolute;top:36px;right:0;z-index:60;background:var(--surface);
+  border:1px solid var(--line-2);border-radius:10px;box-shadow:var(--shadow-pop);padding:9px;
+  display:grid;gap:9px;min-width:210px}
+.cogmenu[hidden]{display:none}
+.cogmenu .row{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.cogmenu .lbl{font-size:12px;color:var(--ink-2);white-space:nowrap}
+.cogmenu .about{align-items:flex-start}
+.cogmenu .abouts{display:grid;gap:3px;justify-items:end}
+.cogmenu .abouts .one{display:flex;gap:8px;align-items:baseline}
+/* An author `display` beats the UA rule for [hidden], so every row that is
+   hidden from script needs its own. A page that never hears a server version
+   showed "server —" for good without this. */
+.cogmenu .abouts .one[hidden]{display:none}
+.cogmenu .abouts em{font-style:normal;font-size:10.5px;letter-spacing:.03em;color:var(--ink-3)}
+.cogmenu .abouts b{font:600 11px/1.3 var(--mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.cogmenu .stale{font-size:11px;line-height:1.4;color:var(--brand);justify-content:flex-start}
+.cogmenu .stale[hidden]{display:none}
+.cogmenu .about[hidden]{display:none}
+
+/* the live link, stated rather than implied */
+.linkdot{display:inline-flex;align-items:center;gap:6px;font:600 10.5px/1 var(--mono);
+  letter-spacing:.03em;color:var(--ink-3);white-space:nowrap}
+.linkdot::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ink-3);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--ink-3) 18%,transparent)}
+.linkdot.on{color:var(--ok)}
+.linkdot.on::before{background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 22%,transparent)}
+/* Up, but nobody is waiting to read what you send. Amber rather than green,
+   because the page works and the round will not — the same distinction the
+   WIP tag makes. */
+.linkdot.idle{color:#b0761a}
+.linkdot.idle::before{background:#b0761a;box-shadow:0 0 0 3px color-mix(in srgb,#b0761a 22%,transparent)}
+@media (prefers-color-scheme:dark){.linkdot.idle{color:#d29a3f}
+  .linkdot.idle::before{background:#d29a3f;box-shadow:0 0 0 3px color-mix(in srgb,#d29a3f 22%,transparent)}}
+:root[data-theme=dark] .linkdot.idle{color:#d29a3f}
+:root[data-theme=dark] .linkdot.idle::before{background:#d29a3f;
+  box-shadow:0 0 0 3px color-mix(in srgb,#d29a3f 22%,transparent)}
+
+/* floating banners — the page talking back, never blocking the work.
+   z-index above every panel and menu (comments panel 40–46, dropdowns 60–70):
+   a snackbar that slides under other chrome reads as clipped. Full-screen
+   overlays (z 200+) still cover it. */
+.banner{position:fixed;left:50%;top:58px;transform:translateX(-50%);z-index:80;display:none;
+  align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;box-shadow:var(--shadow-pop);
+  font-size:12.5px;white-space:nowrap;max-width:calc(100% - 24px)}
+.banner.on{display:flex}
+.banner.dark{background:var(--ink);color:var(--surface)}
+.banner.dark .btn{background:color-mix(in srgb,var(--surface) 16%,transparent);
+  border-color:transparent;color:var(--surface)}
+.banner.dark .btn:hover{background:color-mix(in srgb,var(--surface) 28%,transparent)}
+.banner.good{background:var(--ok-soft);border:1px solid var(--ok);color:var(--ink)}
+.banner.good .tick{color:var(--ok);font-weight:700}
+
+/* the toast — VSShell.toast(); one element, appended on first use */
+/* It is a popover, so the browser's own [popover] rules apply first: inset,
+   margin and border are theirs to set and ours to put back. */
+.vs-toast{position:fixed;inset:auto;left:50%;bottom:18px;transform:translateX(-50%);z-index:80;
+  background:var(--ink);color:var(--surface);border:0;margin:0;padding:8px 14px;border-radius:8px;
+  font-size:12.5px;box-shadow:var(--shadow-pop);opacity:0;pointer-events:none;transition:opacity .25s}
+.vs-toast.on{opacity:1}
+
+/* ── "there is a newer one" ──
+   One line under the bar, in the workmanlike amber the WIP tag uses: it is
+   information, not an alarm, and it goes away for good on ×. */
+/* The bar and the notice as one block, because that is what a page's layout
+   sized the row for: on its own, the notice would claim the content row of a
+   `grid-template-rows:auto 1fr` shell and stretch down the window. Only ever
+   built when there is a notice to put in it.
+   It carries the bar's sticky, not just its place in the flow — a sticky child
+   sticks within its containing block, so a shrink-wrapped wrapper would scroll
+   the bar away with the notice on any page that is a document rather than an
+   app shell. */
+.vs-chrome{flex:none;min-width:0;position:sticky;top:0;z-index:50}
+.vs-update{display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  padding:7px 12px;font-size:12px;color:var(--ink-2);
+  background:color-mix(in srgb,#b0761a 8%,var(--surface));
+  border-bottom:1px solid color-mix(in srgb,#b0761a 26%,transparent)}
+.vs-update .v{font:500 9.5px/1 var(--mono);letter-spacing:.06em;color:#8a5c06;
+  background:color-mix(in srgb,#b0761a 16%,transparent);border-radius:999px;padding:4px 7px;flex:none}
+.vs-update .t{flex:1;min-width:0}
+/* Both buttons are one height and centre their own contents. Left to padding
+   and line-height they came out different sizes, and the × — which sits on the
+   maths axis, not the baseline — hung high inside the smaller one. */
+.vs-update button{font:inherit;font-size:11.5px;font-weight:600;color:var(--ink-2);
+  border:1px solid var(--line-2);background:var(--surface);border-radius:6px;
+  height:24px;padding:0 8px;flex:none;
+  display:inline-flex;align-items:center;justify-content:center}
+.vs-update button:hover{color:var(--ink);background:var(--surface-2)}
+.vs-update .no{width:24px;padding:0;display:grid;place-items:center}
+.vs-update .no svg{width:11px;height:11px;display:block}
+.vs-update-how{flex-basis:100%;margin:2px 0 0;font-size:11.5px;color:var(--ink-3)}
+.vs-update-how[hidden]{display:none}
+.vs-update-how p{margin:0 0 4px}
+.vs-update-how pre{margin:0 0 4px;padding:7px 9px;border-radius:7px;overflow-x:auto;
+  font:500 11px/1.6 var(--mono);color:var(--ink);background:var(--surface);border:1px solid var(--line)}
+.vs-update-how .auto{margin:0 0 4px}
+@media (prefers-color-scheme:dark){.vs-update .v{color:#e2b567}}
+:root[data-theme=dark] .vs-update .v{color:#e2b567}
+
+@media (pointer:coarse){
+  .vs-topbar .btn,.cog{height:44px}
+  .cog{width:44px}
+}
+@media (max-width:720px){
+  .brand .eyebrow,.wip{display:none}
+  .vs-topbar{gap:8px;padding:0 8px}
+  /* What the bar keeps at this width is what the page is doing. The mark says
+     which tool this is as well as the word beside it did, and the dot carries
+     the link state on its own — colour is the whole message, the words only
+     ever spelled it out. Both stay in the DOM: the text is still the dot's
+     accessible name, and its title says it on hover. */
+  .brand b{display:none}
+  .linkdot{gap:0;font-size:0}
+}
+
+/* A text field, the same on every page. A page sets only its size. */
+.vs-field{border:1px solid var(--line-2);border-radius:8px;background:var(--surface);color:var(--ink);font:400 .875rem/1.45 var(--font);
+  transition:border-color 150ms var(--ease),box-shadow 150ms var(--ease)}
+.vs-field::placeholder{color:var(--ink-3)}
+.vs-field:focus{outline:none;border-color:var(--ink-3);box-shadow:0 0 0 3px var(--line)}
+/* /vstack:shell css */
+/* vstack:shell rail-css */
+/* The steps of one Polish run, under the top bar: Level, Map, Review,
+   Report. The bars are the Visual Stack mark laid flat, and the red block
+   sits on the step the run is at. A page opts in by carrying the marker, and
+   shows it with VSShell.rail(step, busy). */
+.vs-rail{background:var(--surface);border-bottom:1px solid var(--line)}
+.vs-rail[hidden]{display:none}
+.vs-rail ol{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:78rem;margin:0 auto;
+  padding:10px clamp(1rem,3vw,2rem) 9px;list-style:none}
+.vs-rail li{display:grid;gap:6px;min-width:0;font:600 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vs-rail i{position:relative;display:block;height:6px;border-radius:2px;background:var(--line-2);overflow:hidden}
+.vs-rail .done{color:var(--ink-2)}
+.vs-rail .done i,.vs-rail .now i{background:var(--ink)}
+.vs-rail .now{color:var(--ink)}
+.vs-rail .now i::after{content:"";position:absolute;top:0;bottom:0;right:0;width:26%;background:var(--brand);
+  animation:vs-rail-in 420ms cubic-bezier(.34,1.56,.64,1) both}
+.vs-rail .now.busy i::after{right:auto;width:30%;animation:vs-rail-run 1.6s cubic-bezier(.45,.05,.55,.95) infinite alternate}
+@keyframes vs-rail-in{from{transform:translateX(-300%)}}
+@keyframes vs-rail-run{from{transform:translateX(0)}to{transform:translateX(233%)}}
+@media (max-width:520px){.vs-rail li{font-size:9.5px;letter-spacing:.04em}}
+@media (prefers-reduced-motion:reduce){.vs-rail i::after{animation:none!important}}
+/* /vstack:shell rail-css */
+
+/* Meanings that exist only in a report: a steer is amber, P1 text is a darker
+   red than the brand so it holds contrast on its tint. */
+:root { --warn: #8a5c06; --warn-soft: #fef5e6; --warn-line: #fbd38d; --p1-ink: #b8231a;
+  --ease: cubic-bezier(0.2, 0, 0, 1); --ease-in: cubic-bezier(0, 0, 0.2, 1); --bar-h: 46px; }
+@media (prefers-color-scheme: dark) { :root { --warn: #d29a3f; --warn-soft: rgba(210,154,63,.14); --warn-line: rgba(210,154,63,.4); --p1-ink: #ff8a80; } }
+:root[data-theme=light] { --warn: #8a5c06; --warn-soft: #fef5e6; --warn-line: #fbd38d; --p1-ink: #b8231a; }
+:root[data-theme=dark] { --warn: #d29a3f; --warn-soft: rgba(210,154,63,.14); --warn-line: rgba(210,154,63,.4); --p1-ink: #ff8a80; }
+
+html { font-size: 16px; scroll-padding-top: calc(var(--bar-h) + 1.5rem); -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--surface); color: var(--ink); font: 400 .875rem/1.5 var(--font); font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ol, ul, figure { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+/* The agent writes its words twice, as data-l pairs; the shell's language picks one. */
+:root:not([lang^=zh]) [data-l=zh], :root[lang^=zh] [data-l=en] { display: none !important; }
+
+/* ── top bar: the split action ── */
+/* The workspace's ▾ menu, item for item: a title, then what pressing it does. */
+.splitmenu { position: absolute; top: calc(100% + 6px); right: 0; z-index: 60; width: 266px; padding: 5px; background: var(--surface); border: 1px solid var(--line-2); border-radius: 10px; box-shadow: var(--shadow-pop); animation: menu-in 150ms var(--ease-in); }
+.splitmenu button { display: block; width: 100%; padding: 8px 9px; border: 0; border-radius: 7px; background: none; color: var(--ink); text-align: left; cursor: pointer; }
+.splitmenu button:hover { background: var(--surface-2); }
+.splitmenu button[disabled] { opacity: .45; pointer-events: none; }
+.splitmenu .t { display: block; font-weight: 500; font-size: 12px; }
+.splitmenu .d { display: block; margin-top: 3px; font-size: 12px; line-height: 1.35; color: var(--ink-3); }
+.splitmenu .d:empty { display: none; }
+.splitmenu button.armed { background: var(--brand-soft); }
+.splitmenu button.armed .t { color: var(--brand); }
+@keyframes menu-in { from { opacity: 0; transform: translateY(-4px); } }
+
+/* ── layout: an index that stays put beside a column that scrolls ── */
+.layout { display: grid; grid-template-columns: 16rem minmax(0, 1fr); max-width: 94rem; margin-inline: auto; }
+.rail { position: sticky; top: var(--bar-h); align-self: start; height: calc(100vh - var(--bar-h)); overflow: auto; padding: 2rem .75rem 2rem 1rem; border-right: 1px solid var(--line); }
+main { min-width: 0; padding: 2rem clamp(1rem, 4vw, 3rem) 4rem; }
+.toc a { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr) .5rem; align-items: center; gap: .5rem; padding: .35rem .5rem; border-radius: 6px; font-size: 14px; line-height: 1.3; color: var(--ink-2); transition: background 150ms var(--ease), color 150ms var(--ease); }
+.toc a:hover { background: var(--surface-2); color: var(--ink); }
+.toc a[aria-current=true] { background: var(--surface-2); color: var(--ink); box-shadow: inset 2px 0 0 var(--brand); }
+.toc .n { font: 500 12px/1 var(--mono); color: var(--ink-3); }
+.toc .t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.toc .cat-label { padding: .875rem .5rem .25rem; font: 600 12px/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.toc .cat-label:first-child { padding-top: .25rem; }
+.toc .sub-label { padding: .5rem .5rem .125rem 2.5rem; font-size: 12px; font-weight: 600; color: var(--ink-3); }
+/* Above the index: how much is left, and whether the rows are grouped by page or by category. */
+.rail-head { display: grid; gap: .625rem; padding: 0 .5rem 1rem; }
+.rail-head[hidden], .rail-head .seg[hidden] { display: none; }
+.rail-head .seg { justify-self: start; }
+.rail-line { font-size: 13px; color: var(--ink-2); }
+.group-head[hidden], .chip[hidden], .tally[hidden] { display: none; }
+.chip { padding: 3px 7px; border: 1px solid var(--line); border-radius: 999px; font: 500 12px/1 var(--mono); color: var(--ink-3); white-space: nowrap; }
+.tally { display: grid; gap: .375rem; margin: 0 0 1.25rem; padding: 0; list-style: none; font-size: 14px; color: var(--ink-2); }
+.tally li { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .75rem; }
+.tally b { color: var(--ink); }
+.toc a.reject .t { color: var(--ink-3); text-decoration: line-through; }
+/* In depth: screens and workflows whose agents have not returned yet. Not links, because there is nothing to open. */
+.toc .wait { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); align-items: center; gap: .5rem; padding: .35rem .5rem; font-size: 14px; line-height: 1.3; color: var(--ink-3); }
+.toc .wait .spin { width: .75rem; height: .75rem; margin: 0 auto; }
+.toc .wait .t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dot { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--line-2); transition: background 250ms var(--ease), border-color 250ms var(--ease), transform 250ms var(--ease); }
+.approve > .dot { background: var(--ok); border-color: var(--ok); }
+.reject > .dot { background: var(--ink-3); border-color: var(--ink-3); }
+.steer > .dot, .vary > .dot { background: var(--warn); border-color: var(--warn); }
+.revised > .dot { border-color: var(--brand); background: var(--brand-soft); }
+.unsent > .dot { transform: scale(1.25); }
+
+/* ── masthead ── */
+.head .eyebrow { display: inline-flex; align-items: center; gap: .5rem; font: 700 12px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--brand); }
+.head .eyebrow::before { content: ""; width: 1.4rem; height: 2px; border-radius: 2px; background: var(--brand); }
+h1 { margin-top: .75rem; font-size: 1.75rem; line-height: 1.15; font-weight: 750; letter-spacing: -.02em; text-wrap: balance; }
+/* What the audit could not test, so a short report never passes for a clean one. */
+.unchecked { max-width: 72ch; margin-top: .5rem; color: var(--ink-2); }
+/* The findings drawer's handle is the review workspace's comments handle, mirrored to the left
+   edge: it rides the drawer's edge, its arrow points where pressing it sends the list, and its
+   badge counts the findings still unanswered while the list is away. */
+.rail-handle { display: none; }
+.rail-handle svg { width: 13px; height: 13px; display: block; transition: transform .16s ease-out; }
+.rail-badge { display: inline-grid; place-items: center; min-width: 14px; height: 14px; padding: 0 2px; border-radius: 999px; font: 700 9px/1 var(--mono); background: var(--line-2); color: var(--ink-2); }
+.rail-badge:empty, .rail-handle[aria-expanded=true] .rail-badge { display: none; }
+.rail-scrim { position: fixed; inset: var(--bar-h) 0 0 0; z-index: 44; background: rgba(0, 0, 0, .28); }
+.rail-scrim[hidden] { display: none; }
+
+/* Severity escalates by degree. Only P0 and P1 carry colour. */
+
+/* ── a section: its bar, the steer box, then the pictures ── */
+.area-title { padding: 2rem 0 .375rem; font: 600 12px/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.finding { position: relative; padding-top: 1.25rem; }
+/* The bar stays in view while the owner scrolls a tall pair of pictures. */
+.fh { position: sticky; top: var(--bar-h); z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; margin: -.5rem; padding: .5rem; border-radius: 12px; background: var(--surface); }
+.label { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; flex: 1 1 22rem; min-width: 0; }
+.why { max-width: 72ch; margin-top: .5rem; color: var(--ink-2); }
+h2 { font-size: 1.25rem; line-height: 1.3; font-weight: 700; letter-spacing: -.01em; transition: color 250ms var(--ease); }
+.is-reject h2 { color: var(--ink-3); text-decoration: line-through; text-decoration-thickness: 1.5px; }
+
+/* Approve, Reject, Steer: the shell's segmented control, sized for a decision
+   and coloured by what was decided. */
+.decide { display: inline-flex; flex: none; border: 1px solid var(--line-2); border-radius: 9px; background: var(--surface); box-shadow: var(--shadow); overflow: hidden; }
+.decide button { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; height: 2.125rem; padding: 0 .875rem; border: 0; border-right: 1px solid var(--line-2); background: none; color: var(--ink-2); font-size: 14px; font-weight: 600; cursor: pointer; transition: background 150ms var(--ease), color 150ms var(--ease); }
+.decide button:last-child { border-right: 0; }
+.decide button:hover { background: var(--surface-2); color: var(--ink); }
+.decide button:active { background: var(--line); }
+.decide svg { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.decide [aria-pressed=true] svg { animation: pop 300ms var(--ease-in); }
+.decide [data-d=approve][aria-pressed=true] { background: var(--ok); color: var(--surface); }
+.decide [data-d=reject][aria-pressed=true] { background: var(--ink-2); color: var(--surface); }
+.answer { display: flex; flex: none; align-items: center; gap: 1rem; }
+.steer-link, .vary-link, .reason-link { padding: .25rem 0; border: 0; background: none; color: var(--ink-2); font: 600 14px/1.2 var(--font); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; cursor: pointer; transition: color 150ms var(--ease), text-decoration-color 150ms var(--ease); }
+.reason, .reason-drawer { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 250ms var(--ease); }
+.reason > div, .reason-drawer > div { overflow: hidden; }
+.is-reject:not(.reason-open) .reason, .reason-open .reason-drawer { grid-template-rows: 1fr; }
+.reason-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .5rem; max-width: 72ch; margin-top: 1rem; padding-bottom: .25rem; font-size: 14px; color: var(--ink-2); }
+.reason-line q { color: var(--ink-3); font-style: italic; overflow-wrap: anywhere; }
+.reason-line [hidden] { display: none; }
+.reason-box { margin-top: 1rem; padding: .875rem; border: 1px solid var(--line-2); border-radius: 12px; background: var(--surface-2); }
+.reason-box label { font-size: 14px; font-weight: 700; color: var(--ink-2); }
+.reason-box .field:focus { border-color: var(--ink-3); box-shadow: 0 0 0 3px var(--line); }
+.steer-link:hover, .vary-link:hover, .reason-link:hover { color: var(--ink); text-decoration-color: var(--ink-3); }
+.steer-link[aria-pressed=true] { color: var(--warn); text-decoration-color: var(--warn); }
+.vary-link { font-size: 12px; }
+@keyframes pop { 0% { transform: scale(.5); } 60% { transform: scale(1.2); } 100% { transform: scale(1); } }
+
+/* The steer box opens in place, under the bar it answers, and closes once its note is sent. */
+.steer { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 250ms var(--ease); }
+.steer > div { overflow: hidden; }
+.steer-open .steer { grid-template-rows: 1fr; }
+.steer-box { margin-top: 1rem; padding: .875rem; border: 1px solid var(--warn-line); border-radius: 12px; background: var(--warn-soft); }
+.steer-box label { font-size: 14px; font-weight: 700; color: var(--warn); }
+.field { display: block; width: 100%; min-height: 4.5rem; max-height: 16rem; margin-top: .5rem; padding: .625rem .75rem; resize: vertical; field-sizing: content; }
+.field:focus { outline: none; border-color: var(--warn); box-shadow: 0 0 0 3px var(--warn-line); }
+.steer-foot .needed { color: var(--warn); font-weight: 700; }
+.steer-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; margin-top: .5rem; font-size: 12px; color: var(--ink-3); }
+.status { display: none; align-items: center; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; font-size: 14px; color: var(--ink-2); }
+.status.on { display: flex; animation: menu-in 250ms var(--ease-in); }
+.status q { color: var(--ink-3); font-style: italic; }
+.revised-tag { padding: .125rem .5rem; border: 1px solid var(--brand-line); border-radius: 999px; background: var(--brand-soft); font: 700 12px/1.5 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--brand); }
+
+/* ── before and after ── */
+.cmp { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1.25rem; align-items: start; transition: opacity 250ms var(--ease), filter 250ms var(--ease); }
+.is-reject .cmp, .is-reject .wipe { opacity: .35; filter: grayscale(1); }
+.side figcaption { display: flex; align-items: baseline; gap: .5rem; min-height: 1.25rem; margin-bottom: .5rem; font-size: 14px; color: var(--ink-3); }
+.side figcaption b { font: 700 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.side.prop figcaption b { color: var(--ok); }
+.shot { position: relative; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface-2); box-shadow: var(--shadow); transition: box-shadow 250ms var(--ease), transform 250ms var(--ease); }
+.shot img { width: 100%; }
+.shot.zoom { cursor: zoom-in; }
+.shot.zoom:hover { transform: translateY(-2px); box-shadow: var(--shadow-pop); }
+.is-approve .side.prop.chosen .shot { box-shadow: 0 0 0 2px var(--ok), var(--shadow-pop); }
+.is-steer .side.prop .shot, .is-vary .side.prop .shot { box-shadow: 0 0 0 2px var(--warn), var(--shadow); }
+.side.prop .shot::after { content: attr(data-stamp); position: absolute; top: .875rem; right: .875rem; padding: 6px 10px; border: 2px solid var(--ok); border-radius: 6px; background: var(--surface); color: var(--ok); font: 700 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; box-shadow: var(--shadow-pop); opacity: 0; transform: rotate(-6deg); pointer-events: none; }
+.is-approve .side.prop.chosen .shot::after { opacity: 1; animation: stamp 250ms var(--ease-in) both; }
+@keyframes stamp { 0% { opacity: 0; transform: rotate(-6deg) scale(1.6); } 50% { opacity: 1; transform: rotate(-6deg) scale(.92); } 100% { transform: rotate(-6deg); } }
+.cmp.fixed .shot { aspect-ratio: 16 / 10; }
+.cmp.fixed .shot img { height: 100%; object-fit: cover; object-position: top; }
+.cmp.phone { grid-template-columns: repeat(2, minmax(0, 20rem)); justify-content: center; }
+/* A wide picture, such as a line-up of every instance, reads better with Today above Proposed. */
+.cmp.wide { grid-template-columns: minmax(0, 1fr); }
+.shot.draw { min-height: 9rem; padding: 1rem; display: grid; align-content: center; gap: .75rem; }
+.box { position: absolute; border: 2px solid var(--brand); border-radius: 4px; pointer-events: none; }
+.finding.current .box { animation: pen 400ms var(--ease-in) 150ms both; }
+@keyframes pen { 0% { clip-path: inset(0 100% 100% 0); } 50% { clip-path: inset(0 0 50% 0); } 100% { clip-path: inset(0); } }
+
+/* Variations: several proposals for one problem, one shown at a time beside Today. */
+.variants { display: flex; flex-wrap: wrap; align-items: center; gap: .375rem; margin-left: auto; }
+.cmp:has(.variants) figcaption { flex-wrap: wrap; align-items: center; align-content: start; min-width: 0; min-height: 1.75rem; }
+/* Every caption's first line is as tall as the picker, so Today and Proposed share a baseline. */
+.cmp:has(.variants) figcaption b { display: inline-flex; align-items: center; min-height: 1.75rem; }
+/* The tabs can wrap the Proposed caption onto a second line; the captions share one row,
+   so Today and Proposed still start at the same height. */
+.cmp:has(.variants) { grid-template-rows: auto auto; }
+.cmp:has(.variants) > .side:not([hidden]) { display: grid; grid-row: span 2; grid-template-rows: subgrid; }
+/* Never wider than its column: with many variations on a phone, long names shorten with an
+   ellipsis, and each button's title carries the full name. */
+.variants.seg { flex: 0 1 auto; flex-wrap: nowrap; gap: 0; max-width: 100%; min-width: 0; background: var(--surface); }
+.variants.seg button { gap: .3rem; min-width: 0; flex: 0 1 auto; height: 1.75rem; padding: 0 .7rem; font-size: 13px; }
+.variants.seg button > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.variants .vchk { display: none; width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.variants button.chosen .vchk { display: block; color: var(--ok); }
+.variants button.chosen[aria-pressed=true] .vchk { color: currentColor; }
+.variants .new { font: 700 10px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--brand); }
+.variants [aria-pressed=true] .new { color: var(--surface); }
+@media (pointer: coarse) { .variants.seg button { height: 2.75rem; } }
+
+/* A wipe, for two pictures of one size. */
+.wipe { --pos: 50%; position: relative; margin-top: 1.25rem; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; box-shadow: var(--shadow); touch-action: pan-y; transition: opacity 250ms var(--ease), filter 250ms var(--ease); }
+.wipe img { width: 100%; }
+.wipe img.after { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: top; clip-path: inset(0 0 0 var(--pos)); }
+.wipe .tag { position: absolute; top: .625rem; padding: .25rem .5rem; border-radius: 6px; background: rgba(23,19,32,.82); color: #fff; font: 700 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.wipe .tag.l { left: .625rem; }
+.wipe .tag.r { right: .625rem; background: #0b8157; }
+.wipe .handle { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; background: #fff; box-shadow: 0 0 0 1px rgba(23,19,32,.3); pointer-events: none; }
+.wipe .handle::after { content: "\2194"; position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: #fff; color: #171320; box-shadow: var(--shadow-pop); transform: translate(-50%, -50%); }
+.wipe input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+
+
+/* ── the close: anything else, then send ── */
+.closing { margin-top: 2.5rem; padding: 1.25rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); }
+.closing label { font-size: .875rem; font-weight: 700; }
+.closing .field:focus { border-color: var(--ink-3); box-shadow: 0 0 0 3px var(--line); }
+.closing-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1rem; margin-top: .75rem; font-size: 14px; color: var(--ink-3); }
+.closing .btn { height: 2.125rem; padding: 0 .875rem; font-size: 14px; }
+.closing-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-left: auto; }
+.closing-actions .btn[hidden] { display: none; }
+
+/* One section at a time, under its category, so the owner always knows where a section starts and ends. */
+main { display: flex; flex-direction: column; min-height: calc(100vh - var(--bar-h)); }
+.finding:not(.current), .closing:not(.current), .area-title.cat:not(.on) { display: none; }
+.current { animation: slide-in 250ms var(--ease-in); }
+@keyframes slide-in { from { opacity: 0; transform: translateX(var(--from, 12px)); } }
+/* After Approve & finish: the approved screens settle into one stack under a stamp. */
+.filed { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 1rem; background: color-mix(in srgb, var(--paper) 90%, transparent); backdrop-filter: blur(6px); text-align: center; animation: menu-in 250ms var(--ease-in); }
+.filed-stack { position: relative; width: min(440px, 86vw); aspect-ratio: 440 / 270; margin-inline: auto; }
+.filed-stack img { position: absolute; left: 50%; top: 50%; width: 82%; aspect-ratio: 360 / 220; object-fit: cover; object-position: top; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: var(--window-shadow); transform: translate(-50%, -50%) rotate(var(--tilt)) translateY(var(--drop)); animation: file-in 360ms var(--ease-in) both; }
+.filed-stack img:nth-child(1) { --tilt: -7deg; --drop: 12px; }
+.filed-stack img:nth-child(2) { --tilt: 4deg; --drop: 5px; animation-delay: 80ms; }
+.filed-stack img:nth-child(3) { --tilt: -1deg; --drop: 0px; animation-delay: 160ms; }
+@keyframes file-in { from { opacity: 0; transform: translate(-50%, -80%) rotate(0deg); } }
+.filed-stamp { position: absolute; right: -4px; top: -10px; z-index: 1; padding: 7px 12px; border: 2px solid var(--ok); border-radius: 6px; background: var(--surface); color: var(--ok); font: 700 14px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; box-shadow: var(--shadow-pop); transform: rotate(-8deg); animation: stamp 250ms var(--ease-in) 420ms both; }
+.filed h2 { margin-top: 2.25rem; font-size: 1.75rem; letter-spacing: -.02em; }
+.filed p { margin-top: .5rem; color: var(--ink-3); }
+.filed .btn { margin-top: 1.25rem; height: 2.125rem; padding: 0 .875rem; font-size: 14px; }
+/* The handoff report: approved sections only, one after another, nothing to answer. */
+[data-handoff] .finding, [data-handoff] .area-title.cat { display: block !important; }
+[data-handoff] .finding { padding-top: 2rem; animation: none; }
+[data-handoff] .fh { position: static; }
+[data-handoff] .answer, [data-handoff] .steer, [data-handoff] .status, [data-handoff] .slidenav, [data-handoff] .closing, [data-handoff] #sendSplit, [data-handoff] .linkdot { display: none !important; }
+.empty-note { padding-top: 2rem; }
+.empty-note p { margin-top: .375rem; color: var(--ink-3); }
+.empty-note svg { display: block; margin-bottom: 1rem; }
+.slidenav[hidden] { display: none; }
+.slidenav { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: auto; padding: .75rem 0; border-top: 1px solid var(--line); background: var(--surface); }
+.slidenav .btn { height: 2.125rem; padding: 0 .875rem; font-size: 14px; }
+.slidenav .btn[disabled] { opacity: .4; pointer-events: none; }
+.where { font: 500 12px/1 var(--mono); color: var(--ink-3); }
+
+/* A sent steer or request for variations: the section waits behind a blur until the agent answers. */
+.finding.waiting > .cmp, .finding.waiting > .wipe { filter: blur(6px) saturate(.6); opacity: .45; pointer-events: none; user-select: none; }
+.finding.waiting > .status { position: absolute; z-index: 2; left: 50%; top: clamp(6.5rem, 30%, 14rem); transform: translateX(-50%); width: max-content; max-width: min(28rem, calc(100% - 2rem)); margin: 0; padding: .75rem 1rem; border: 1px solid var(--warn-line); border-radius: 12px; background: var(--surface); box-shadow: var(--shadow-pop); flex-wrap: nowrap; align-items: flex-start; }
+.finding.waiting > .status q { display: block; margin-top: .25rem; }
+.spin { flex: none; width: 1rem; height: 1rem; margin-top: .1rem; border-radius: 50%; border: 2px solid var(--warn-line); border-top-color: var(--warn); animation: spin 900ms linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.finding.ready > .status { border-color: var(--brand-line); align-items: center; }
+.finding.ready > .status .btn { flex: none; }
+
+/* The agent answered: a soft glow from the screen's edge, then a quiet ring until the owner looks. */
+.arrival { position: fixed; inset: 0; z-index: 70; pointer-events: none; opacity: 0; box-shadow: inset 0 0 0 2px var(--brand-line); transition: opacity 500ms var(--ease); }
+.arrival.on { opacity: 1; animation: arrive-glow 1.8s var(--ease-in) 2 forwards; }
+@keyframes arrive-glow {
+  0% { box-shadow: inset 0 0 0 0 transparent; }
+  30% { box-shadow: inset 0 0 0 3px var(--brand), inset 0 0 140px 16px color-mix(in srgb, var(--brand) 24%, transparent); }
+  100% { box-shadow: inset 0 0 0 2px var(--brand-line), inset 0 0 60px 0 color-mix(in srgb, var(--brand) 6%, transparent); }
+}
+#pushbar.on { padding: 10px 10px 10px 16px; font-size: 14px; animation: drop-in 450ms var(--ease-in); }
+.ping { flex: none; width: .5rem; height: .5rem; border-radius: 50%; background: var(--brand); animation: ping 1.6s var(--ease) infinite; }
+@keyframes drop-in { from { opacity: 0; transform: translate(-50%, -12px) scale(.96); } }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--brand) 60%, transparent); } 100% { box-shadow: 0 0 0 10px transparent; } }
+
+/* ── a picture at full size, flipping between today and proposed ── */
+.lightbox { width: min(96vw, 1400px); max-width: none; max-height: 94vh; padding: 0; border: 0; border-radius: 14px; background: var(--surface); color: var(--ink); box-shadow: var(--window-shadow); }
+.lightbox[open] { display: flex; flex-direction: column; animation: lb-in 250ms var(--ease-in); }
+.lightbox::backdrop { background: rgba(14,12,19,.6); backdrop-filter: blur(4px); }
+@keyframes lb-in { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+.lb-bar { display: flex; align-items: center; gap: .75rem; padding: .625rem .75rem .625rem 1rem; border-bottom: 1px solid var(--line); font-size: 14px; }
+.lb-bar b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; }
+.lb-bar .hint { color: var(--ink-3); white-space: nowrap; }
+.lb-body { overflow: auto; padding: 1rem; background: var(--surface-2); }
+.lb-body img { width: auto; max-width: 100%; margin-inline: auto; border-radius: 8px; box-shadow: var(--shadow); }
+
+/* ── after Approve & finish, the page is a record ── */
+.finished .answer, .finished .steer, .finished .closing { pointer-events: none; opacity: .55; }
+.banner .btn { height: 26px; }
+
+@media (max-width: 1100px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .rail { position: fixed; top: var(--bar-h); left: 0; bottom: 0; z-index: 45; width: min(18rem, 85vw); height: auto; background: var(--surface); box-shadow: var(--shadow-pop); transform: translateX(-100%); visibility: hidden; transition: transform 200ms var(--ease), visibility 0s linear 200ms; }
+  .rail.open { transform: none; visibility: visible; transition: transform 200ms var(--ease); }
+  .rail-handle { position: fixed; left: 0; top: calc(var(--bar-h) + 18px); z-index: 46; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 20px; padding: 9px 0; border: 1px solid var(--line-2); border-left: 0; border-radius: 0 7px 7px 0; background: var(--surface); color: var(--ink); box-shadow: var(--shadow-pop); cursor: pointer; transition: left 200ms var(--ease), background .16s; }
+  .rail-handle:hover { background: var(--surface-2); }
+  main { padding-left: max(32px, min(4vw, 3rem)); }
+  .rail-handle[aria-expanded=true] { left: min(18rem, 85vw); }
+  .rail-handle[aria-expanded=true] svg { transform: rotate(180deg); }
+}
+@media (max-width: 1100px) and (prefers-reduced-motion: reduce) { .rail, .rail.open, .rail-handle, .rail-handle svg { transition: none; } }
+@media (max-width: 760px) {
+  h1 { font-size: 1.25rem; }
+  .cmp, .cmp.phone { grid-template-columns: minmax(0, 1fr); }
+  .label { flex-basis: 100%; }
+  .answer { width: 100%; }
+  .decide { flex: 1; }
+  .decide button { flex: 1; padding: 0 .5rem; }
+  .decide svg { display: none; }
+  .cmp > .side:not(.prop) { order: -1; }
+}
+@media (pointer: coarse) { .decide button, .slidenav .btn { height: 2.75rem; } .steer-link, .vary-link { min-height: 2.75rem; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- vstack:shell topbar -->
+<div class="vs-topbar" id="top">
+  <div class="brand">
+    <!-- The repo, not the marketing page: someone clicking the mark inside the
+         tool wants the source, the issues, or the install command. -->
+    <a class="vslink" href="https://github.com/Cavalry-Collective/visual-stack" target="_blank" rel="noopener"
+       title="Visual Stack">
+      <svg class="vsmark" viewBox="0 0 64 64" aria-hidden="true">
+        <g fill="currentColor"><rect x="6" y="44" width="52" height="16"/><rect x="6" y="24" width="52" height="16"/><rect x="6" y="4" width="40" height="16"/></g>
+        <rect x="46" y="4" width="12" height="16" fill="var(--brand)"/>
+      </svg>
+    </a>
+    <!-- The product and the tool together are the tool's full name, such as
+         Visual Stack Polish. A page sets only the tool part, in English in
+         every language, the way a product name is not translated. -->
+    <b>Visual Stack <span id="pageName"></span></b>
+    <span class="wip" id="wip" hidden></span>
+    <span class="eyebrow" id="pageEyebrow"></span>
+  </div>
+  <div class="spacer"></div>
+  <!-- The page's own controls: `tools` sits before the shared switches,
+       `actions` after them, where the primary action belongs. -->
+  <!-- vstack:slot tools -->
+  <!-- /vstack:slot tools -->
+  <!-- How you like the page, rather than anything about the work: two segmented
+       controls sat in the bar all day for a choice made once. They live behind
+       the cog now, and the bar keeps only what the tool is doing. -->
+  <div class="cogwrap">
+    <button class="cog" id="settingsBtn" aria-haspopup="true" aria-expanded="false" aria-label="Settings">
+      <!-- A real gear: a toothed rim with a hole. Spokes radiating from a circle
+           is a brightness dial, which is what the first attempt drew. -->
+      <svg viewBox="0 0 16 16" aria-hidden="true">
+        <path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"
+              d="M13.15 9.45 L14.64 10.22 L14.26 11.13 L12.67 10.61 L10.61 12.67 L11.13 14.26 L10.22 14.64 L9.45 13.15 L6.55 13.15 L5.78 14.64 L4.87 14.26 L5.39 12.67 L3.33 10.61 L1.74 11.13 L1.36 10.22 L2.85 9.45 L2.85 6.55 L1.36 5.78 L1.74 4.87 L3.33 5.39 L5.39 3.33 L4.87 1.74 L5.78 1.36 L6.55 2.85 L9.45 2.85 L10.22 1.36 L11.13 1.74 L10.61 3.33 L12.67 5.39 L14.26 4.87 L14.64 5.78 L13.15 6.55 Z M8 5.6a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 0 0 0-4.8Z"/>
+      </svg>
+    </button>
+    <div class="cogmenu" id="settingsMenu" hidden>
+      <div class="row">
+        <span class="lbl" id="cogTheme">Theme</span>
+        <div class="seg" id="themeSwitch">
+          <button data-theme-set="auto" aria-pressed="true" title="Match the system">A</button>
+          <button data-theme-set="light" aria-pressed="false" title="Light">
+            <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="8" cy="8" r="3.1"/><path d="M8 .9v2M8 13.1v2M.9 8h2M13.1 8h2M3 3l1.4 1.4M11.6 11.6 13 13M13 3l-1.4 1.4M4.4 11.6 3 13" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <button data-theme-set="dark" aria-pressed="false" title="Dark">
+            <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M13.4 9.6A5.8 5.8 0 0 1 6.4 2.6a5.8 5.8 0 1 0 7 7Z" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="row">
+        <span class="lbl" id="cogLang">Language</span>
+        <div class="seg" id="langSwitch">
+          <button data-lang="en" aria-pressed="true">EN</button>
+          <button data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+      <!-- A tool's own settings, beside the shell's. -->
+      <!-- vstack:slot cog-settings -->
+      <!-- /vstack:slot cog-settings -->
+      <!-- What is running. The workspace reports the version it loaded with and
+           the server the one it is on now, so a tab left open across an update
+           says which is which. -->
+      <div class="row about" id="cogAbout" hidden>
+        <span class="lbl">Version</span>
+        <span class="abouts">
+          <span class="one"><em>workspace UI</em><b id="cogVersionPage">—</b></span>
+          <span class="one" id="cogServerLine"><em>server</em><b id="cogVersionServer">—</b></span>
+        </span>
+      </div>
+      <div class="row stale" id="cogStale" hidden>Reload to pick up the server's version.</div>
+      <!-- What only this tool can offer about its own state — starting it over,
+           usually. Every tool keeps different things, so the shell offers the
+           place rather than the content. -->
+      <!-- vstack:slot cog -->
+      <!-- /vstack:slot cog -->
+    </div>
+  </div>
+  <div class="sep"></div>
+  <span class="linkdot" id="linkDot" hidden></span>
+  <button class="btn primary" id="send" disabled hidden></button>
+  <!-- vstack:slot actions -->
+  <div class="split" id="sendSplit">
+    <button class="btn primary" id="sendBtn" type="button"></button>
+    <button class="btn primary caret" id="moreBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="More" data-t-label="more">▾</button>
+    <div class="splitmenu" id="moreMenu" hidden>
+      <button id="restGroupBtn" type="button" hidden><span class="t"></span><span class="d"></span></button>
+      <button id="restBtn" type="button"><span class="t"></span><span class="d"></span></button>
+      <button id="finishBtn" type="button"><span class="t"></span><span class="d"></span></button>
+    </div>
+  </div>
+  <!-- /vstack:slot actions -->
+</div>
+<!-- /vstack:shell topbar -->
+<!-- vstack:shell rail -->
+<nav class="vs-rail" id="vsRail" aria-label="Steps" hidden>
+  <ol><li data-step="0"><i></i><span></span></li><li data-step="1"><i></i><span></span></li><li data-step="2"><i></i><span></span></li><li data-step="3"><i></i><span></span></li></ol>
+</nav>
+<!-- /vstack:shell rail -->
+
+<div class="layout">
+<aside class="rail" id="rail" aria-label="Findings" data-t-label="findings">
+  <div class="rail-head" id="railHead" hidden>
+    <span class="rail-line" id="railLine"></span>
+    <span class="seg sm" role="group" id="viewSwitch" hidden><button type="button" data-view="page" data-t="byPage"></button><button type="button" data-view="category" data-t="byCategory"></button></span>
+  </div>
+  <ol class="toc" id="toc"></ol>
+</aside>
+
+<main>
+<header class="head">
+  <!-- FILL: round and polish level -->
+  <p class="eyebrow"><span data-l="en">Polish · Round 1 · Clean</span><span data-l="zh">打磨 · 第 1 轮 · 简洁</span></p>
+  <!-- FILL: the target, by its own name -->
+  <h1>Target</h1>
+  <!-- FILL when a check or a screen went untested: what, and why, in one plain sentence. Remove it
+       otherwise. -->
+  <p class="unchecked" id="unchecked"><span data-l="en">Not checked: what happens after payment, because this is the live shop.</span><span data-l="zh">未检查：付款之后的步骤，因为这是正式商店。</span></p>
+</header>
+<div class="rail-scrim" id="railScrim" hidden></div>
+<!-- The way back to the folded-away findings, on the edge they folded into. -->
+<button class="rail-handle" id="railHandle" type="button" aria-controls="rail" aria-expanded="false" aria-label="Findings" data-t-label="findings"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3l5 5-5 5"/></svg><span class="rail-badge" id="railBadge"></span></button>
+
+<!-- FILL: the review's context for an agent that has never seen it. Not shown on the page; Copy
+     decisions puts it at the top of the brief it copies. Plain text, in English. -->
+<script type="text/plain" id="handoff-context">
+Target: the address, screen or repo path reviewed.
+Delivery: build in this repo, or report only.
+Checked at: the screen sizes, themes and states.
+Built with: the stack, as far as you could tell.
+Limits: what the receiver must not do, such as submit forms on a live site.
+</script>
+
+<!-- FILL when the review covers more than one page or a workflow: one item per group, with the group
+     containing the highest-impact finding first. Use "all" for problems on every page. Each section
+     names its group in data-page. Leave the list out for a single page. -->
+<ol id="groups" hidden>
+  <li data-page="home"><span data-l="en">Home</span><span data-l="zh">首页</span></li>
+  <li data-page="pricing"><span data-l="en">Pricing</span><span data-l="zh">价格</span></li>
+</ol>
+
+<!-- Sections sit under a category heading: an h2.area-title.cat, one per lens with findings.
+     A section is an article with data-decide and a stable id. Its .fh row holds a title of six
+     words or fewer. The script numbers it, adds it to the index under its category and builds
+     Approve, Reject and Steer into the row. data-yes and data-no rename the first two buttons for
+     a question. -->
+<h2 class="area-title cat"><span data-l="en">Accessibility</span><span data-l="zh">无障碍</span></h2>
+<article class="finding" id="f-example" data-decide data-checks="C6" data-page="home" data-screen="mobile" data-width="375">
+  <!-- Every word the agent writes comes as a pair: data-l="en" and data-l="zh". The page shows
+       the one that matches the language switch. Today and Proposed are translated for you. -->
+  <div class="fh"><h2><span data-l="en">Title in six words or fewer</span><span data-l="zh">六个词以内的标题</span></h2></div>
+  <!-- The reason, in plain words: what a visitor sees, why it matters, what changes. -->
+  <p class="why"><span data-l="en">The grey hints in the form are too pale to read, so visitors can't tell what each box asks for. Darker hints fix this.</span><span data-l="zh">表单里的灰色提示太浅，访客看不清每个框要填什么。把提示调深就能解决。</span></p>
+  <div class="cmp">
+    <!-- A .box takes data-rect="x,y,width,height" in the pixels of the picture as embedded: the
+         element's getBoundingClientRect() less the capture's origin, times the device scale factor,
+         times the ratio the picture was shrunk by. -->
+    <figure class="side"><figcaption><b>Today</b> <span data-l="en">One short detail</span><span data-l="zh">一句简短说明</span></figcaption><div class="shot"><img alt="What it looks like today" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='100' viewBox='0 0 160 100'%3E%3Crect width='160' height='100' fill='%23f6f4f8'/%3E%3C/svg%3E"><div class="box" data-rect="24,30,80,24"></div></div></figure>
+    <figure class="side prop"><figcaption><b>Proposed</b> <span data-l="en">One short detail</span><span data-l="zh">一句简短说明</span></figcaption><div class="shot"><img alt="What it would look like" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 100'%3E%3Crect width='160' height='100' fill='%23e9f9f2'/%3E%3C/svg%3E"></div></figure>
+  </div>
+  <!-- The change, written for an agent with no other context. Not shown on the page; Copy
+       decisions includes it. Exact values and selectors belong here, not in the words above. -->
+  <script type="text/plain" class="spec">
+Where: the sign-up form, every screen size; .signup input::placeholder.
+Today: placeholder colour rgba(0,0,0,.25) on white, about 1.9:1.
+Change: placeholder colour rgba(0,0,0,.6), about 5.7:1. Leave typed values as they are.
+Check: every hint reads at 4.5:1 or better.
+  </script>
+</article>
+
+<!-- Two or more ways to fix one problem are variations of one section, never sections of their
+     own. Give each Proposed figure a short data-variant name and put your pick first. The script
+     shows one at a time behind A, B, C tabs, and Approve records the one on show. -->
+<article class="finding" id="f-variants" data-decide data-checks="C2 C3" data-page="home" data-screen="desktop" data-width="1440">
+  <div class="fh"><h2>Two ways to fix one problem</h2></div>
+  <div class="cmp">
+    <figure class="side"><figcaption><b>Today</b> One short detail</figcaption><div class="shot"><img alt="What it looks like today" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 100'%3E%3Crect width='160' height='100' fill='%23f6f4f8'/%3E%3C/svg%3E"></div></figure>
+    <figure class="side prop" data-variant="Lanes"><figcaption><b>Proposed</b> One short detail</figcaption><div class="shot"><img alt="Lanes" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 100'%3E%3Crect width='160' height='100' fill='%23e9f9f2'/%3E%3C/svg%3E"></div></figure>
+    <figure class="side prop" data-variant="Band"><figcaption><b>Proposed</b> One short detail</figcaption><div class="shot"><img alt="Band" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 100'%3E%3Crect width='160' height='100' fill='%23fef5e6'/%3E%3C/svg%3E"></div></figure>
+  </div>
+</article>
+
+<h2 class="area-title cat"><span data-l="en">Components</span><span data-l="zh">组件</span></h2>
+<article class="finding" id="f-slider" data-decide data-checks="C8" data-page="pricing" data-screen="mobile" data-width="375">
+  <div class="fh"><h2>Drag to compare</h2></div>
+  <!-- Use only when both images are the same size. -->
+  <div class="wipe">
+    <img class="before" alt="Today" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 100'%3E%3Crect width='160' height='100' fill='%23f6f4f8'/%3E%3C/svg%3E">
+    <img class="after" alt="Proposed" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 100'%3E%3Crect width='160' height='100' fill='%23e9f9f2'/%3E%3C/svg%3E">
+    <span class="tag l">Today</span><span class="tag r">Proposed</span><span class="handle"></span>
+    <input type="range" min="0" max="100" value="50" aria-label="Wipe between today and proposed" data-t-label="wipe">
+  </div>
+</article>
+
+<section class="closing" aria-labelledby="overall-label">
+  <ul class="tally" id="tally" hidden></ul>
+  <label id="overall-label" for="overall" data-t="overall">Anything about the review as a whole?</label>
+  <textarea class="field vs-field" id="overall" rows="2" placeholder="Optional. Included in your next send." data-t-placeholder="overallHint"></textarea>
+  <div class="closing-foot"><span data-closing-text></span><span class="closing-actions"><button class="btn primary" id="closingSend" type="button"></button><button class="btn primary" id="closingFinish" type="button"></button><button class="btn primary" id="closingGo" type="button" hidden></button></span></div>
+</section>
+
+<nav class="slidenav" aria-label="Sections" data-t-label="sections"><button class="btn" id="prevBtn" type="button"><span aria-hidden="true">←</span> <span data-t="prev">Previous</span></button><span class="where" data-where></span><button class="btn" id="nextBtn" type="button"><span data-t="next">Next</span> <span aria-hidden="true">→</span></button></nav>
+</main>
+</div>
+
+<div class="arrival" id="arrival" aria-hidden="true"></div>
+<div class="banner dark" id="pushbar" role="status"><span class="ping" aria-hidden="true"></span><span data-push-text></span><button class="btn" id="pushShow" type="button" data-t="show">Show</button><button class="btn" id="pushLater" type="button" data-t="later">Later</button></div>
+<div class="banner good" id="donebar" role="status"><span class="tick">✓</span><span data-done-text></span></div>
+
+<dialog class="lightbox" id="lightbox" aria-label="Picture at full size" data-t-label="fullSize">
+  <div class="lb-bar"><b data-lb-title></b><span class="hint" data-t="flips">Space flips</span><div class="seg" data-lb-seg></div><button class="btn" type="button" data-lb-close data-t="close">Close</button></div>
+  <div class="lb-body"><img alt="" data-lb-img></div>
+</dialog>
+
+<script>
+/* vstack:shell js */
+/* The behaviour behind the top bar: theme, language, the link dot, and the
+   page's own name. Everything else — what the page does — is the page's.
+
+   Nothing here touches the network or the document beyond the bar, so a page
+   works identically served, opened off disk, or published as an Artifact. */
+window.VSShell = (function () {
+  const $ = s => document.querySelector(s);
+  const KEY = { theme: 'vstack:theme', lang: 'vstack:lang', seen: 'vstack:update-seen' };
+  const store = {
+    get (k, d) { try { return localStorage.getItem(k) ?? d } catch { return d } },
+    set (k, v) { try { localStorage.setItem(k, v) } catch {} },
+  };
+
+  /* ── theme: auto (whatever the OS says) / light / dark ──
+     Auto is the absence of an override, so the page keeps following the system
+     if it changes while open — and an Artifact viewer's own toggle still wins
+     the same way it does on a page that never had this control. */
+  let theme = store.get(KEY.theme, 'auto');
+  function applyTheme () {
+    if (theme === 'auto') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', theme);
+    document.querySelectorAll('#themeSwitch button').forEach(b => {
+      b.setAttribute('aria-pressed', String(b.dataset.themeSet === theme));
+    });
+  }
+  function setTheme (next) {
+    theme = ['auto', 'light', 'dark'].includes(next) ? next : 'auto';
+    store.set(KEY.theme, theme);
+    applyTheme();
+  }
+
+  /* ── language: chrome only. Page content stays as authored. ── */
+  const storedLang = store.get(KEY.lang, null);
+  let lang = storedLang === 'zh' ? 'zh' : 'en';
+  const langListeners = [];
+  function applyLang () {
+    // zh-CN, not zh: the specific tag is what picks the right font and
+    // line-breaking for simplified Chinese.
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    document.querySelectorAll('#langSwitch button').forEach(b => {
+      b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+    });
+    langListeners.forEach(fn => { try { fn(lang) } catch {} });
+    paintLink();
+  }
+  function setLang (next) {
+    lang = next === 'zh' ? 'zh' : 'en';
+    store.set(KEY.lang, lang);
+    applyLang();
+  }
+
+  /* ── the live link, said out loud ── */
+  /* Three states, not two. "The page reached its server" and "an agent session
+     is waiting to read what you send" are different facts, and only the second
+     is the one anyone actually wants to know. `watching` undefined means the
+     page has no way to tell, and the dot behaves as it always did. Host name
+     comes from window.__VSTACK_HOST__ (contracts/host.md), so no page bakes a
+     product name in; the words live here, in both languages, so no page
+     repeats them either. A page with something more specific to say passes
+     `labels` to setLink and only those keys win. */
+  let linked = null, linkLabels = null, watching;
+  function linkWords () {
+    const agent = window.__VSTACK_HOST__?.name || 'agent';
+    return lang === 'zh' ? {
+      on: `已连接 ${agent}`, off: '连接已断开', idle: '未连接',
+      idleTitle: `页面是通的，但没有 ${agent} 会话在等待——发送的内容会一直留在这里，直到有会话接手。`,
+      offTitle: `${agent} 会话已不再提供此页面——你写的内容只保存在这个标签页里。`,
+    } : {
+      on: `LINKED TO ${String(agent).toUpperCase()}`, off: 'LINK LOST', idle: 'UNLINKED',
+      idleTitle: `This page is live, but no ${agent} session is waiting for it — what you send will sit here until one is.`,
+      offTitle: `The ${agent} session is no longer serving this page — anything you write stays in this tab.`,
+    };
+  }
+  function paintLink () {
+    const el = $('#linkDot');
+    if (!el || linked === null) return;
+    el.hidden = false;
+    const idle = linked && watching === false;
+    el.classList.toggle('on', linked && !idle);
+    el.classList.toggle('idle', !!idle);
+    const words = linkWords();
+    const label = !linked ? (linkLabels?.off ?? words.off)
+      : idle ? (linkLabels?.idle ?? words.idle)
+      : (linkLabels?.on ?? words.on);
+    el.textContent = label;
+    // Narrow bars show the dot and not the words, so the title has to say what
+    // the words would have — the state that needs no explaining still needs
+    // naming when nothing beside the colour is left.
+    el.title = (!linked ? (linkLabels?.offTitle ?? words.offTitle)
+      : idle ? (linkLabels?.idleTitle ?? words.idleTitle) : '') || label;
+  }
+  function setLink (up, labels, isWatching) {
+    linked = !!up;
+    if (labels) linkLabels = labels;
+    if (isWatching !== undefined) watching = isWatching;
+    paintLink();
+  }
+  /** The server saying who is listening now, without the page repeating itself. */
+  function setWatching (isWatching) {
+    if (watching === isWatching) return;
+    watching = isWatching;
+    paintLink();
+  }
+  const hideLink = () => { const el = $('#linkDot'); if (el) el.hidden = true };
+
+  /* ── which version is running ──
+     The page reports what served it, held from load; the server reports what it
+     is on now. A tab open across an update shows both and offers the reload. */
+  let pageVersion = null, serverVersion = null;
+  function paintVersions () {
+    const row = $('#cogAbout');
+    if (!row) return;
+    row.hidden = !pageVersion && !serverVersion;
+    const put = (id, value) => { const el = $(id); if (el) el.textContent = value || '—' };
+    put('#cogVersionPage', pageVersion || serverVersion);
+    put('#cogVersionServer', serverVersion);
+    const line = $('#cogServerLine');
+    if (line) line.hidden = !serverVersion;
+    const stale = $('#cogStale');
+    if (stale) stale.hidden = !(pageVersion && serverVersion && pageVersion !== serverVersion);
+  }
+  /** What the server is on right now, which a page learns from its own payload. */
+  function setServerVersion (version) {
+    const next = version || null;
+    if (serverVersion === next) return;
+    serverVersion = next;
+    paintVersions();
+  }
+
+  /* ── one live-link client, instead of one per page ──
+     Wires the dot to a server: SSE when the page has an event stream, a plain
+     poll for a server that only answers /ping. Either way the shell owns the
+     socket-to-dot translation and the page only hears about its own events.
+
+       VSShell.connect({ url, on: { push: ev => apply(ev) }, onLink })
+       VSShell.connect({ poll: '/ping', onLink })
+
+     SSE reconnects on its own, so the dot only ever reports what is true right
+     now. `presence` — who is listening, said by the server rather than guessed
+     from the socket — is handled here; every other event is the page's. */
+  function connect (opts = {}) {
+    const say = up => { setLink(up); try { opts.onLink?.(up) } catch {} };
+    if (opts.poll) {
+      const tick = async () => {
+        try { const r = await fetch(opts.poll, { cache: 'no-store' }); say(r.ok) }
+        catch { say(false) }
+      };
+      tick();
+      const timer = setInterval(tick, opts.interval || 5000);
+      return { stop: () => clearInterval(timer) };
+    }
+    const es = new EventSource(opts.url);
+    es.onopen = () => say(true);
+    es.onerror = () => say(false);
+    es.addEventListener('presence', ev => {
+      try { setWatching(JSON.parse(ev.data).watching) } catch {}
+    });
+    for (const [name, fn] of Object.entries(opts.on || {})) es.addEventListener(name, fn);
+    return { stop: () => es.close(), source: es };
+  }
+
+  /* ── a toast: the page saying "done" without stopping anyone ── */
+  /* Long enough for the opacity transition in shell.css to finish before the
+     toast leaves the top layer, so it fades rather than vanishing. */
+  const TOAST_FADE_MS = 300;
+  let toastTimer = null;
+  function toast (msg, ms = 2200) {
+    let el = document.querySelector('.vs-toast');
+    if (!el) {
+      el = document.createElement('div');
+      el.className = 'vs-toast';
+      /* A modal dialog paints in the top layer, above every z-index there is,
+         and its backdrop blurs what lies under it. A toast raised while one is
+         open has to join the top layer or it is unreadable behind the very
+         dialog whose failure it is reporting. */
+      el.popover = 'manual';
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    /* Promoted on each toast rather than left open, because the top layer
+       stacks in the order things entered it: one promoted before a dialog
+       would sit under it. Older browsers have no popover and lose nothing but
+       the stacking. */
+    try { el.showPopover(); } catch {}
+    el.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      el.classList.remove('on');
+      toastTimer = setTimeout(() => { try { el.hidePopover() } catch {} }, TOAST_FADE_MS);
+    }, ms);
+  }
+
+  /* ── two-step confirm on one button ──
+     First press arms it (class `armed`, plus whatever `arm` repaints); a second
+     press inside the window fires; the window closing quietly disarms. The
+     page styles `armed` and words the button — this owns only the dance. */
+  function armConfirm (btn, { onConfirm, arm, disarm, ms = 4000 } = {}) {
+    let timer = null;
+    const reset = () => { timer = null; btn.classList.remove('armed'); try { disarm?.() } catch {} };
+    btn.addEventListener('click', () => {
+      if (timer) { clearTimeout(timer); reset(); onConfirm(); return }
+      btn.classList.add('armed');
+      try { arm?.() } catch {}
+      timer = setTimeout(reset, ms);
+    });
+    return { armed: () => timer !== null, disarm: () => { if (timer) { clearTimeout(timer); reset() } } };
+  }
+
+  function name (pageName, eyebrow) {
+    const n = $('#pageName'); const e = $('#pageEyebrow');
+    if (n && pageName != null) n.textContent = pageName;
+    if (e && eyebrow != null) e.textContent = eyebrow;
+  }
+
+  /* The steps of one Polish run. `step` is 0 to 3, or -1 to hide the rail;
+     `busy` makes the red block run while the agent works on that step. */
+  const RAIL = [['Level', '级别'], ['Map', '地图'], ['Review', '评审'], ['Report', '报告']];
+  function rail (step, busy) {
+    const el = $('#vsRail');
+    if (!el) return;
+    el.hidden = step < 0;
+    el.querySelectorAll('li').forEach((li, index) => {
+      li.className = index < step ? 'done' : index === step ? 'now' + (busy ? ' busy' : '') : '';
+      if (index === step) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+      li.querySelector('span').textContent = RAIL[index][lang === 'zh' ? 1 : 0];
+    });
+  }
+
+  /** Mark the tool itself as unfinished. `false` takes it off again. */
+  function wip (on, label) {
+    const el = $('#wip');
+    if (!el) return;
+    el.hidden = !on;
+    el.textContent = label || 'Work in progress';
+  }
+
+  /* ── a newer Visual Stack than this one ──
+     The server looked it up before serving this page and left the answer on
+     `window.__VSTACK_UPDATE__`; nothing here reaches the network. Dismissal is
+     remembered per version, so saying "not now" to 4.2 stays said, and 4.3
+     asks once. */
+  function updateNotice () {
+    const info = window.__VSTACK_UPDATE__;
+    // Dismissal is per release: saying "not now" to this one stays said, and
+    // the next one asks once. `key` is the release — the sentence reads the
+    // same every time, so remembering the sentence would silence every future
+    // release too.
+    const seen = info?.key || info?.title;
+    // Nothing here decides whether a release is worth mentioning yet — the
+    // server holds back the first sighting (lib/update-check.mjs), because a
+    // page served on an ephemeral port has no memory that outlives its run.
+    if (!info?.title || store.get(KEY.seen, '') === seen) return;
+    const bar = document.createElement('div');
+    bar.className = 'vs-update';
+    bar.innerHTML =
+      `<span class="v">${esc(info.pill || 'new')}</span>` +
+      `<span class="t">${esc(info.title)}</span>` +
+      `<button class="how">Update instructions</button>` +
+      // Drawn, not typed: the × glyph hangs off the maths axis, so no amount of
+      // centring the line box centres the mark you actually see. Same treatment
+      // as the cog.
+      `<button class="no" aria-label="Dismiss">` +
+      `<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" ` +
+      `stroke-width="1.6" stroke-linecap="round"><path d="M4.5 4.5 11.5 11.5M11.5 4.5 4.5 11.5"/>` +
+      `</svg></button>`;
+    const how = document.createElement('div');
+    how.className = 'vs-update-how';
+    how.hidden = true;
+    const lead = info.howLead || 'To update:';
+    how.innerHTML = `<p>${esc(lead)}</p><pre>${esc((info.install || []).join('\n'))}</pre>` +
+      (info.auto ? `<p class="auto">${esc(info.auto)}</p>` : '');
+    bar.appendChild(how);
+    bar.querySelector('.how').onclick = () => { how.hidden = !how.hidden };
+    bar.querySelector('.no').onclick = () => {
+      store.set(KEY.seen, seen);
+      // Say it to the server too, when there is one: this page's memory of it
+      // lasts as long as its origin does, which for a server on an ephemeral
+      // port is one run. Nothing here depends on the answer.
+      if (info.dismiss) {
+        try {
+          fetch(info.dismiss, {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ key: seen }),
+          }).catch(() => {});
+        } catch {}
+      }
+      bar.remove();
+    };
+    // Pages lay their chrome out in a row grid — `grid-template-rows:auto 1fr`
+    // and the like — so a bare sibling of the bar takes the row meant for the
+    // content and gets stretched down the whole window. The notice moves in
+    // with the bar instead, leaving the layout the single child it sized for.
+    const top = $('.vs-topbar');
+    if (!top) return;
+    let slot = top.parentElement;
+    if (!slot || !slot.classList.contains('vs-chrome')) {
+      slot = document.createElement('div');
+      slot.className = 'vs-chrome';
+      top.insertAdjacentElement('beforebegin', slot);
+      slot.appendChild(top);
+    }
+    slot.appendChild(bar);
+  }
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  /* The cog: one button for the two choices nobody makes twice. */
+  function wireSettings () {
+    const btn = $('#settingsBtn'), menu = $('#settingsMenu');
+    if (!btn || !menu) return;
+    const open = on => { menu.hidden = !on; btn.setAttribute('aria-expanded', String(on)) };
+    // A control in the cog's slot can act on the page behind it, so the page
+    // needs a way to put the menu away first.
+    closeSettings = () => open(false);
+    btn.addEventListener('click', e => { e.stopPropagation(); open(menu.hidden) });
+    menu.addEventListener('click', e => e.stopPropagation());
+    document.addEventListener('click', () => open(false));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) open(false) });
+  }
+
+  function init (opts = {}) {
+    document.querySelectorAll('#themeSwitch button').forEach(b => {
+      b.addEventListener('click', () => setTheme(b.dataset.themeSet));
+    });
+    document.querySelectorAll('#langSwitch button').forEach(b => {
+      b.addEventListener('click', () => setLang(b.dataset.lang));
+    });
+    if (opts.onLang) langListeners.push(opts.onLang);
+    // `defaultLang` is what the artifact was authored in — it opens that way
+    // once, and after that the reader's own choice is the one that sticks.
+    if (opts.defaultLang && !storedLang) lang = opts.defaultLang === 'zh' ? 'zh' : 'en';
+    if (opts.lang) { lang = opts.lang === 'zh' ? 'zh' : 'en'; store.set(KEY.lang, lang); }
+    // Not every page sends something back — the form doesn't — so the primary
+    // action stays out of the bar unless a page asks for it.
+    const send = $('#send');
+    if (send && opts.send) send.hidden = false;
+    if (opts.wip) wip(true, typeof opts.wip === 'string' ? opts.wip : undefined);
+    name(opts.name, opts.eyebrow);
+    wireSettings();
+    pageVersion = (window.__VSTACK_BUILD__ || {}).version || null;
+    paintVersions();
+    applyTheme();
+    applyLang();
+    updateNotice();
+    return api;
+  }
+
+  let closeSettings = () => {};
+
+  const api = {
+    init, setTheme, setLang, setLink, setWatching, setServerVersion, hideLink, name, wip, rail,
+    connect, toast, armConfirm, esc,
+    closeSettings: () => closeSettings(),
+    get theme () { return theme },
+    get lang () { return lang },
+    onLang (fn) { langListeners.push(fn) },
+  };
+  return api;
+})();
+
+/* ── the scrubber ──
+   An ordered set of states and a handle that moves between them: versions on
+   the spec and the review workspace, release phases on phase-preview. The
+   page says what the stops are and what showing one does; this owns the track,
+   the ticks, the drag, and the caption.
+
+     VSScrub.mount({ onPick: id => showThat(id) })
+     VSScrub.set({ items: [{ id, cap, label, sub }], active: id })
+
+   `cap` is the label under the tick (v3, P2), `label` names the stop, and
+   `sub` is the line beneath it — both are escaped here, so a page never has to
+   remember to. */
+window.VSScrub = (function () {
+  const $ = s => document.querySelector(s);
+  const esc = s => window.VSShell.esc(s ?? '');
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+  let items = [];
+  let active = null;
+  let onPick = () => {};
+  let wired = false;
+
+  const index = () => Math.max(0, items.findIndex(i => i.id === active));
+  const pct = i => items.length < 2 ? 100 : (i / (items.length - 1)) * 100;
+
+  function pickAt (clientX) {
+    const track = $('#tlTrack');
+    if (!track || !items.length) return null;
+    const r = track.getBoundingClientRect();
+    return items[Math.round(clamp((clientX - r.left) / r.width, 0, 1) * (items.length - 1))]?.id;
+  }
+  function pick (id) {
+    if (id == null || id === active) return;
+    active = id;
+    paint();
+    onPick(id);
+  }
+  const step = d => { const n = items[index() + d]; if (n) pick(n.id) };
+
+  function paint () {
+    const track = $('#tlTrack');
+    if (!track) return;
+    const i = index();
+    track.querySelectorAll('.tick').forEach(t => t.remove());
+    items.forEach((it, k) => {
+      const t = document.createElement('div');
+      t.className = 'tick' + (k <= i ? ' past' : '');
+      t.style.left = pct(k) + '%';
+      t.innerHTML = `<span class="cap">${esc(it.cap)}</span>`;
+      if (it.label) t.title = it.label;
+      t.onclick = e => { e.stopPropagation(); pick(it.id) };
+      track.appendChild(t);
+    });
+    $('#tlHandle').style.left = pct(i) + '%';
+    $('#tlFill').style.width = pct(i) + '%';
+    const cur = items[i];
+    $('#tlMeta').innerHTML = cur
+      ? `<div class="row"><b>${esc(cur.cap)}</b> <span class="lab">${esc(cur.label)}</span></div>` +
+        `<div class="row">${esc(cur.sub)}</div>`
+      : '';
+    $('#tlPrev').disabled = i === 0;
+    $('#tlNext').disabled = i >= items.length - 1;
+  }
+
+  function mount (opts = {}) {
+    if (opts.onPick) onPick = opts.onPick;
+    if (wired || !$('#tlTrack')) return api;
+    wired = true;
+    $('#tlPrev').onclick = () => step(-1);
+    $('#tlNext').onclick = () => step(1);
+    $('#tlHandle').addEventListener('pointerdown', e => {
+      e.preventDefault();
+      const mv = ev => pick(pickAt(ev.clientX));
+      const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up) };
+      addEventListener('pointermove', mv); addEventListener('pointerup', up);
+    });
+    $('#tlTrack').addEventListener('pointerdown', e => {
+      if (e.target.closest('#tlHandle, .tick')) return;
+      pick(pickAt(e.clientX));
+    });
+    return api;
+  }
+
+  const api = {
+    mount,
+    set ({ items: list, active: a }) {
+      if (list) items = list;
+      if (a !== undefined) active = a;
+      if (active == null && items.length) active = items[items.length - 1].id;
+      paint();
+      return api;
+    },
+    /** Move one stop back or forward — what arrow keys and the ‹ › buttons do. */
+    step,
+    get active () { return active },
+    get items () { return items },
+  };
+  return api;
+})();
+/* /vstack:shell js */
+</script>
+
+<script>
+(function () {
+  'use strict'
+  /* Served by lib/json-bridge.mjs, the page saves its decisions to the JSON
+     document the agent watches, and hears back when the agent has revised a
+     section. Opened off disk or as an Artifact there is no bridge, and the
+     decisions are copied for pasting instead. */
+  var root = document.documentElement
+  /* A handoff report is a record to share: no link, no answers, every section on show. */
+  var HANDOFF = root.hasAttribute('data-handoff')
+  var BRIDGE = HANDOFF ? null : window.__VSTACK_BRIDGE__ || null
+  var $ = function (selector, scope) { return (scope || document).querySelector(selector) }
+  var $$ = function (selector, scope) { return Array.prototype.slice.call((scope || document).querySelectorAll(selector)) }
+  var esc = function (text) { return window.VSShell.esc(text) }
+  var agentName = function () { return (window.__VSTACK_HOST__ && window.__VSTACK_HOST__.name) || 'your agent' }
+  /* Steer and vary are requests: the agent answers them with a revised section. Only a steer
+     takes a note; a request for variations goes as it is. */
+  var CHOICES = ['approve', 'steer', 'vary', 'reject']
+  var BUTTONS = ['approve', 'reject']
+  var REQUESTS = ['steer', 'vary']
+  var KEYS = { a: 'approve', r: 'reject', s: 'steer', v: 'vary' }
+  var ICONS = {
+    approve: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>',
+    reject: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    steer: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19l-4 1z"/></svg>',
+    vary: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v11H9z"/><path d="M5 15H4V4h11v1"/></svg>'
+  }
+  var isRequest = function (choice) { return REQUESTS.indexOf(choice) !== -1 }
+  var takesNote = function (choice) { return choice === 'steer' }
+  /* A reject may carry the owner's reason in the same note. It is optional, so a reject never waits for it. */
+  var storesNote = function (choice) { return choice === 'steer' || choice === 'reject' }
+  var REASON_MAX = 200
+  var reasonEditing = {}
+
+  /* The page's own words, in both languages the shell offers. A value is a
+     string, or a function of what it names. The agent's content is bilingual
+     in the markup instead, as data-l="en" and data-l="zh" pairs. */
+  var STR = {
+    pageName: ['Polish', 'Polish'], reportName: ['Polish report', 'Polish report'],
+    approve: ['Approve', '批准'], reject: ['Reject', '拒绝'], steer: ['Steer', '调整'], vary: ['Variations', '变体'],
+    moreVariations: ['More variations', '更多变体'],
+    decisionOn: [function (t) { return 'Decision on ' + t }, function (t) { return '对“' + t + '”的决定' }],
+    variationsOf: [function (t) { return 'Variations of ' + t }, function (t) { return '“' + t + '”的变体' }],
+    fresh: ['New', '新'],
+    askSteer: ['What should change?', '需要改什么？'],
+    varyInstead: ['Or ask for other ways to fix it', '或者请它换几种改法'],
+    varyAsked: ['More variations asked', '已请求更多变体'],
+    hintSteer: ['What to keep, change, or try instead.', '保留什么、改什么，或换个做法。'],
+    noteSent: ['Sent.', '已发送。'],
+    noteNeeded: ['Describe what should change, then send.', '先写下要改什么，再发送。'],
+    noteQueued: ['Sent when you move on.', '切换到其他部分时发送。'],
+    revised: ['Revised', '已修改'], youAsked: ['You asked:', '你的要求：'], reviewAgain: ['Review again.', '请重新审阅。'],
+    ready: ['Ready', '已就绪'],
+    answered: [function (a) { return a + ' has answered.' }, function (a) { return a + ' 已回复。' }],
+    revising: [function (a) { return a + ' is revising this section.' }, function (a) { return a + ' 正在修改这一部分。' }],
+    drawing: [function (a) { return a + ' is drawing more variations.' }, function (a) { return a + ' 正在绘制更多变体。' }],
+    askedVary: [function (a) { return 'Asked for more variations. ' + a + ' draws them after you send.' }, function (a) { return '已请求更多变体。' + a + ' 会在发送后画出新方案。' }],
+    show: ['Show', '查看'], later: ['Later', '稍后'],
+    copy: ['Copy decisions', '复制决定'],
+    sendCount: [function (n, a) { return 'Send ' + n + ' to ' + a }, function (n, a) { return '发送 ' + n + ' 项给 ' + a }],
+    sendTo: [function (a) { return 'Send to ' + a }, function (a) { return '发送给 ' + a }],
+    isFinished: ['This review is finished.', '本次审阅已结束。'],
+    finished: ['Finished', '已结束'], pressAgain: ['Press again to finish', '再按一次以结束'], finish: ['Approve & finish', '批准并结束'],
+    stillRevising: [function (a, n) { return a + ' is still revising ' + (n === 1 ? '1 section.' : n + ' sections.') }, function (a, n) { return a + ' 仍在修改 ' + n + ' 个部分。' }],
+    stillReviewing: [function (a, n) { return a + ' is still reviewing ' + (n === 1 ? '1 screen or workflow' : n + ' screens and workflows') + '. Their findings join this review as they arrive.' }, function (a, n) { return a + ' 仍在审阅 ' + n + ' 个页面或流程，结果会陆续加入这份审阅。' }],
+    reviewingHead: ['Still reviewing', '仍在审阅'],
+    addedCount: [function (a, n) { return a + ' added ' + (n === 1 ? '1 finding.' : n + ' findings.') }, function (a, n) { return a + ' 新增了 ' + n + ' 个发现。' }],
+    stillOpen: [function (n) { return n === 1 ? '1 section has no answer yet.' : n + ' sections have no answer yet.' }, function (n) { return '还有 ' + n + ' 个部分未回答。' }],
+    goToIt: ['Go to it', '前往'],
+    finishWhat: [function (approved, open) { return 'Ends the review. Builds the ' + approved + ' approved' + (open ? ' and skips the ' + open + ' unanswered.' : '.') },
+      function (approved, open) { return '结束审阅。构建已批准的 ' + approved + ' 项' + (open ? '，跳过未回答的 ' + open + ' 项。' : '。') }],
+    copied: [function (a) { return 'Copied. Paste it to ' + a + '.' }, function (a) { return '已复制。请粘贴给 ' + a + '。' }],
+    copyPrompt: ['Copy your decisions', '复制你的决定'],
+    sentTo: [function (a) { return 'Sent to ' + a + '.' }, function (a) { return '已发送给 ' + a + '。' }],
+    notSent: ['Not sent. Your answers are kept here. Try again.', '未发送。你的回答仍保留在这里，请重试。'],
+    building: [function (a, n) { return 'Review finished. ' + a + ' is building the ' + n + ' approved.' }, function (a, n) { return '审阅已结束。' + a + ' 正在构建已批准的 ' + n + ' 项。' }],
+    notFinished: ['Not finished. Try again.', '未能结束，请重试。'],
+    picture: [function (n) { return 'Picture ' + n }, function (n) { return '图片 ' + n }],
+    revisedCount: [function (a, n) { return a + ' revised ' + n + (n === 1 ? ' section.' : ' sections.') }, function (a, n) { return a + ' 修改了 ' + n + ' 个部分。' }],
+    updated: [function (a) { return a + ' updated the review.' }, function (a) { return a + ' 更新了审阅。' }],
+    today: ['Today', '现状'], proposed: ['Proposed', '建议'],
+    rest: ['Approve the rest of the report', '批准整份报告的其余'],
+    restWhat: [function (n) { return 'Approves all ' + n + ' unanswered.' }, function (n) { return '批准全部 ' + n + ' 项未回答。' }],
+    restGroup: [function (name) { return 'Approve the rest of ' + name }, function (name) { return '批准“' + name + '”的其余' }],
+    restGroupWhat: [function (n, name) { return 'Approves the ' + n + ' unanswered in ' + name + '.' }, function (n, name) { return '批准“' + name + '”中未回答的 ' + n + ' 项。' }],
+    restArmed: [function (n) { return 'Press again to approve ' + n }, function (n) { return '再按一次以批准 ' + n + ' 项' }],
+    byPage: ['By page', '按页面'], byCategory: ['By category', '按类别'],
+    unansweredOf: [function (n, all) { return n + ' of ' + all + ' unanswered' }, function (n, all) { return all + ' 项中 ' + n + ' 项未回答' }],
+    mobile: ['Mobile', '手机'], desktop: ['Desktop', '桌面'],
+    wide: [function (w) { return w + ' wide' }, function (w) { return '宽 ' + w }],
+    tally: [function (a, r, s, o) { return [a + ' approved', r + ' rejected', s ? s + ' to revise' : '', o + ' unanswered'].filter(Boolean).join(' · ') }, function (a, r, s, o) { return ['已批准 ' + a, '已拒绝 ' + r, s ? '待修改 ' + s : '', '未回答 ' + o].filter(Boolean).join(' · ') }],
+    tallyGo: ['Go to the first unanswered', '前往第一项未回答'],
+    reasonAdd: ['Add a reason', '添加理由'], reasonEdit: ['Edit reason', '修改理由'], reasonIs: ['Your reason:', '你的理由：'],
+    reasonAsk: ['Why reject this?', '为什么拒绝？'], reasonPlace: ['What made you say no?', '是什么让你不同意？'],
+    reasonHint: ['Optional. Leave out names and contact details.', '可选。请不要写人名和联系方式。'],
+    reasonLeft: [function (n) { return n + ' left' }, function (n) { return '还剩 ' + n + ' 字' }],
+    more: ['More', '更多'], findings: ['Findings', '发现'],
+    stamp: ['Approved', '已批准'],
+    filedStamp: [function (n) { return n + ' approved' }, function (n) { return '已批准 ' + n }],
+    filedTitle: ['Filed for building', '已提交构建'],
+    filedReportTitle: ['Filed for the report', '已提交生成报告'],
+    filedReportText: [function (a, n) { return a + ' is writing a report of the ' + n + ' approved ' + (n === 1 ? 'change' : 'changes') + ' for you to share.' }, function (a, n) { return a + ' 正在把已批准的 ' + n + ' 项修改整理成可分享的报告。' }],
+    filedText: [function (a, n) { return a + ' is building the ' + n + ' approved ' + (n === 1 ? 'change' : 'changes') + '. You can close this tab.' }, function (a, n) { return a + ' 正在构建已批准的 ' + n + ' 项修改。你可以关闭这个标签页。' }],
+    viewReview: ['View the review', '查看评审'],
+    emptyTitle: ['Nothing to change at this level', '这个级别下没有需要修改的地方'], emptyHint: ['Send a note if you expected something here.', '如果你原本以为会有修改建议，请留言发送。'],
+    needsNote: ['A steer needs a note before it can be sent.', '调整需要先写说明才能发送。'],
+    prev: ['Previous', '上一个'], next: ['Next', '下一个'], sections: ['Sections', '部分'], wrapUp: ['Wrap up', '收尾'],
+    overall: ['Anything about the review as a whole?', '对整个审阅还有什么想说的？'],
+    overallHint: ['Optional. Included in your next send.', '可选。会随下一次发送一起提交。'],
+    flips: ['Space flips', '空格键切换'], close: ['Close', '关闭'], fullSize: ['Picture at full size', '原尺寸图片'],
+    wipe: ['Wipe between today and proposed', '在现状和建议之间拖动对比']
+  }
+  var zh = function () { return window.VSShell.lang === 'zh' }
+  var t = function (key) {
+    var value = STR[key][zh() ? 1 : 0]
+    return typeof value === 'function' ? value.apply(null, Array.prototype.slice.call(arguments, 1)) : value
+  }
+  /* The agent's words in the language on show: a data-l pair, or one text for both. */
+  var textIn = function (node, lang) {
+    if (!node) return ''
+    var copy = node.cloneNode(true)
+    $$('[data-l]:not([data-l="' + (lang || (zh() ? 'zh' : 'en')) + '"])', copy).forEach(function (other) { other.remove() })
+    return copy.textContent.replace(/\s+/g, ' ').trim()
+  }
+  /* Static words in the markup carry data-t, data-t-placeholder, data-t-title or data-t-label. */
+  var paintWords = function () {
+    $$('[data-t]').forEach(function (el) { el.textContent = t(el.dataset.t) })
+    $$('[data-t-placeholder]').forEach(function (el) { el.placeholder = t(el.dataset.tPlaceholder) })
+    $$('[data-t-title]').forEach(function (el) { el.title = t(el.dataset.tTitle) })
+    $$('[data-t-label]').forEach(function (el) { el.setAttribute('aria-label', t(el.dataset.tLabel)) })
+    $$('.side.prop .shot').forEach(function (shot) { shot.dataset.stamp = t('stamp') })
+  }
+  /* Today and Proposed are the template's words even where the agent typed them. */
+  $$('.side figcaption b, .wipe .tag').forEach(function (tag) {
+    var key = { today: 'today', proposed: 'proposed' }[tag.textContent.trim().toLowerCase()]
+    if (key) tag.dataset.t = key
+  })
+
+  var sections = $$('[data-decide]')
+  var overallBox = $('#overall')
+  var sendBtn = $('#sendBtn'), moreBtn = $('#moreBtn'), moreMenu = $('#moreMenu')
+  var restBtn = $('#restBtn'), restGroupBtn = $('#restGroupBtn'), finishBtn = $('#finishBtn'), closingSend = $('#closingSend'), closingFinish = $('#closingFinish'), closingGo = $('#closingGo')
+  var storageKey = 'vstack-report:' + document.title
+
+  var titleOf = function (id, lang) { return textIn($('h2', document.getElementById(id)), lang) || id }
+
+  /* `held` is what the agent has; `drafts` is what the owner changed since.
+     A draft of null clears a decision the agent already holds. */
+  var held = { decisions: {}, overall: '', revised: {}, kept: {} }
+  var drafts = {}
+  /* A sent request reopens its box only while the owner edits its note. */
+  var editing = {}
+  /* Sections the agent has answered since this version of the page loaded. */
+  var ready = {}
+  var finished = false
+  var finishArmed = false
+  var pendingPush = null
+
+  var choiceOf = function (decision) { return decision ? decision.choice : null }
+  var sameDecision = function (a, b) {
+    if (!a || !b) return !a && !b
+    return a.choice === b.choice && (a.variant || '') === (b.variant || '') &&
+      (!storesNote(a.choice) || (a.note || '').trim() === (b.note || '').trim())
+  }
+  var decisionOf = function (id) { return (id in drafts ? drafts[id] : held.decisions[id]) || null }
+  var isSettled = function (choice) { return choice === 'approve' || choice === 'reject' }
+  var settled = function (el) { return isSettled(choiceOf(decisionOf(el.id))) }
+  var sendable = function (draft) { return draft === null || draft.choice !== 'steer' || (draft.note || '').trim().length > 0 }
+  var unsentIds = function () { return Object.keys(drafts).filter(function (id) { return sendable(drafts[id]) }) }
+  var pendingCount = function () { return Object.keys(drafts).length + (overallBox.value.trim() ? 1 : 0) }
+  /* Steers the owner tried to send with no note: their hint turns into a request. */
+  var nudged = {}
+
+  var normalize = function (doc) {
+    var clean = { decisions: {}, overall: '', revised: {}, kept: {} }
+    if (!doc || typeof doc !== 'object') return clean
+    /* The agent keeps more in this file than the answers, such as the level and
+       language of the review. A send writes them back as they were. */
+    Object.keys(doc).forEach(function (key) {
+      if (['decisions', 'overall', 'revised'].indexOf(key) === -1) clean.kept[key] = doc[key]
+    })
+    Object.keys(doc.decisions || {}).forEach(function (id) {
+      var decision = doc.decisions[id]
+      if (!decision || CHOICES.indexOf(decision.choice) === -1) return
+      clean.decisions[id] = { choice: decision.choice, note: decision.note || '' }
+      if (typeof decision.variant === 'string') clean.decisions[id].variant = decision.variant
+    })
+    Object.keys(doc.revised || {}).forEach(function (id) { clean.revised[id] = String(doc.revised[id] || '') })
+    clean.overall = typeof doc.overall === 'string' ? doc.overall : ''
+    return clean
+  }
+  /* Off the bridge, a version the agent saved carries its statuses in the markup. */
+  var heldFromMarkup = function () {
+    var doc = { decisions: {}, revised: {} }
+    sections.forEach(function (el) {
+      if (el.dataset.decision) doc.decisions[el.id] = { choice: el.dataset.decision }
+      if (el.dataset.revised !== undefined) doc.revised[el.id] = el.dataset.revised
+    })
+    return normalize(doc)
+  }
+
+  var save = function () {
+    try { localStorage.setItem(storageKey, JSON.stringify({ drafts: drafts, overall: overallBox.value })) } catch (e) {}
+  }
+  /* A draft made against an earlier proposal answers something that is no
+     longer on the page, so a revision drops it. */
+  var restore = function () {
+    var stored
+    try { stored = JSON.parse(localStorage.getItem(storageKey) || '{}') } catch (e) { stored = {} }
+    Object.keys(stored.drafts || {}).forEach(function (id) {
+      var draft = stored.drafts[id]
+      if (!document.getElementById(id) || id in held.revised) return
+      if (draft !== null && CHOICES.indexOf(draft && draft.choice) === -1) return
+      if (draft && draft.variant && !variantNamed(id, draft.variant)) return
+      if (!sameDecision(draft, held.decisions[id] || null)) drafts[id] = draft
+    })
+    if (typeof stored.overall === 'string') overallBox.value = stored.overall
+  }
+
+  /* ── building the page from its sections ── */
+  var number = function (index) { return String(index + 1).padStart(2, '0') }
+  var tocTitle = function (el) { return $('h2', el).innerHTML }
+  /* A section's category is the heading the agent put above it. */
+  var categoryOf = function (el) {
+    var node = el.previousElementSibling
+    while (node && !node.matches('h2.cat')) node = node.previousElementSibling
+    return node
+  }
+  /* Pages and workflows. A report that covers more than one lists them in #groups, in the order a
+     reader meets them, and each section names its group in data-page. The owner reads the rows by
+     page or by category; the agent writes them in category order and the page never reorders
+     within a group. */
+  var groupItems = $$('#groups > [data-page]')
+  var groupRank = {}
+  groupItems.forEach(function (item, index) { groupRank[item.dataset.page] = index })
+  var groupOf = function (el) { return el.dataset.page || '' }
+  var grouped = sections.some(function (el) { return groupOf(el) in groupRank })
+  var groupsInUse = groupItems.filter(function (item) { return sections.some(function (el) { return groupOf(el) === item.dataset.page }) })
+  var groupItem = function (key) { return groupItems.filter(function (item) { return item.dataset.page === key })[0] || null }
+  var groupHtml = function (key) { var item = groupItem(key); return item ? item.innerHTML : esc(key) }
+  var groupText = function (key) { var item = groupItem(key); return item ? textIn(item) : key }
+  var VIEWS = ['page', 'category'], viewKey = 'vstack-report-view'
+  var view = 'page'
+  try { if (VIEWS.indexOf(localStorage.getItem(viewKey)) !== -1) view = localStorage.getItem(viewKey) } catch (e) {}
+  if (!grouped) view = 'category'
+  var writtenOrder = sections.slice()
+  var ordered = function () {
+    if (view !== 'page') return writtenOrder.slice()
+    var rank = function (el) { return groupOf(el) in groupRank ? groupRank[groupOf(el)] : groupItems.length }
+    return writtenOrder.map(function (el, index) { return { el: el, index: index } })
+      .sort(function (a, b) { return rank(a.el) - rank(b.el) || a.index - b.index })
+      .map(function (item) { return item.el })
+  }
+  /* The group a section belongs to in the view on show: its page, or its category. */
+  var sameGroup = function (a, b) { return view === 'page' ? groupOf(a) === groupOf(b) : categoryOf(a) === categoryOf(b) }
+  var groupNameOf = function (el) { return view === 'page' ? groupText(groupOf(el)) : textIn(categoryOf(el)) }
+  var screenName = function (el) { return el.dataset.screen === 'mobile' ? t('mobile') : el.dataset.screen === 'desktop' ? t('desktop') : '' }
+  /* The chip says what the heading above does not: the page in the category view, and the screen size in both. */
+  var chipText = function (el) {
+    var parts = []
+    if (view === 'category' && grouped && groupOf(el)) parts.push(groupText(groupOf(el)))
+    if (screenName(el)) parts.push(screenName(el))
+    if (/^\d+$/.test(el.dataset.width || '')) parts.push(t('wide', el.dataset.width))
+    return parts.join(' · ')
+  }
+  var buildToc = function () {
+    var lastGroup = null, lastCategory = null
+    $('#toc').innerHTML = sections.map(function (el, index) {
+      var category = categoryOf(el), label = ''
+      if (view === 'page') {
+        if (groupOf(el) !== lastGroup) { label += '<li class="cat-label">' + groupHtml(groupOf(el)) + '</li>'; lastCategory = null }
+        if (category && category !== lastCategory) label += '<li class="sub-label">' + category.innerHTML + '</li>'
+        lastGroup = groupOf(el)
+      } else if (category && category !== lastCategory) label = '<li class="cat-label">' + category.innerHTML + '</li>'
+      lastCategory = category
+      return label + '<li><a href="#' + esc(el.id) + '" data-ref="' + esc(el.id) + '"><span class="n">' + number(index) + '</span>' +
+        '<span class="t">' + tocTitle(el) + '</span><i class="dot"></i></a></li>'
+    }).join('')
+  }
+  sections = ordered()
+  buildToc()
+  /* In depth, the report opens with the first results, while other agents are still out. The agent
+     keeps `reviewing` to what has not returned; each item is { id, title: { en, zh } }. */
+  var reviewing = function () { return Array.isArray(held.kept.reviewing) ? held.kept.reviewing : [] }
+  var paintReviewing = function () {
+    $$('#toc [data-wait]').forEach(function (node) { node.remove() })
+    var items = reviewing()
+    if (!items.length || HANDOFF) return
+    var name = function (item) { var title = item && item.title || {}; return esc((zh() ? title.zh : title.en) || title.en || item.id || '') }
+    $('#toc').insertAdjacentHTML('beforeend', '<li class="cat-label" data-wait>' + esc(t('reviewingHead')) + '</li>' +
+      items.map(function (item) { return '<li class="wait" data-wait><i class="spin" aria-hidden="true"></i><span class="t">' + name(item) + '</span></li>' }).join(''))
+  }
+
+  /* Below 1100 px the findings list is a drawer from the left, opened from the top of the page. */
+  var rail = $('#rail'), railHandle = $('#railHandle'), railScrim = $('#railScrim')
+  var railOpen = function () { return rail.classList.contains('open') }
+  var setRail = function (open) {
+    rail.classList.toggle('open', open)
+    railScrim.hidden = !open
+    railHandle.setAttribute('aria-expanded', String(open))
+    if (open) ($('a[aria-current=true]', rail) || $('a', rail) || rail).focus()
+    else if (rail.contains(document.activeElement)) railHandle.focus()
+  }
+  railHandle.addEventListener('click', function () { setRail(!railOpen()) })
+  railScrim.addEventListener('click', function () { setRail(false) })
+
+  sections.forEach(function (el, index) {
+    var bar = $('.fh', el)
+    var label = document.createElement('div')
+    label.className = 'label'
+    while (bar.firstChild) label.appendChild(bar.firstChild)
+    label.insertAdjacentHTML('beforeend', '<span class="chip" hidden></span>')
+    bar.appendChild(label)
+    var group = document.createElement('div')
+    group.className = 'decide'
+    group.setAttribute('role', 'group')
+    group.innerHTML = BUTTONS.map(function (choice) {
+      return '<button type="button" data-d="' + choice + '" aria-pressed="false">' + ICONS[choice] + '<span></span></button>'
+    }).join('')
+    var answer = document.createElement('div')
+    answer.className = 'answer'
+    answer.appendChild(group)
+    answer.insertAdjacentHTML('beforeend', '<button type="button" class="steer-link" data-d="steer" aria-pressed="false"></button>')
+    bar.appendChild(answer)
+    ;($('.why', el) || bar).insertAdjacentHTML('afterend',
+      '<div class="steer" inert><div><div class="steer-box">' +
+      '<label for="steer-' + esc(el.id) + '"></label>' +
+      '<textarea class="field vs-field" id="steer-' + esc(el.id) + '" rows="2" autocomplete="off"></textarea>' +
+      '<div class="steer-foot"><span data-steer-state></span><button type="button" class="vary-link" data-d="vary"></button></div>' +
+      '</div></div></div>' +
+      '<div class="reason" inert><div><p class="reason-line"><span class="reason-label"></span><q></q><button type="button" class="reason-link" aria-expanded="false" aria-controls="reason-' + esc(el.id) + '"></button></p></div></div>' +
+      '<div class="reason-drawer" inert><div><div class="reason-box">' +
+      '<label for="reason-' + esc(el.id) + '"></label>' +
+      '<textarea class="field vs-field" id="reason-' + esc(el.id) + '" rows="2" maxlength="' + REASON_MAX + '" autocomplete="off"></textarea>' +
+      '<div class="steer-foot"><span data-reason-state></span><span data-reason-left></span></div>' +
+      '</div></div></div><p class="status" aria-live="polite"></p>')
+    $('.reason-link', el).addEventListener('click', function () { openReason(el) })
+    var reasonBox = $('.reason-drawer textarea', el)
+    reasonBox.addEventListener('input', function () { setDraft(el.id, { choice: 'reject', note: reasonBox.value }) })
+    $$('.decide button, .steer-link, .vary-link', el).forEach(function (button) {
+      button.addEventListener('click', function () { choose(el, button.dataset.d) })
+    })
+    var box = $('.steer textarea', el)
+    box.addEventListener('input', function () {
+      setDraft(el.id, { choice: choiceOf(decisionOf(el.id)), note: box.value })
+    })
+  })
+
+  /* Variations: each Proposed figure past the first is another answer to the
+     same problem. One shows at a time; the tabs name them A, B, C. */
+  var variantsOf = {}, shownOf = {}
+  var variantNamed = function (id, name) {
+    return (variantsOf[id] || []).filter(function (variant) { return variant.name === name })[0] || null
+  }
+  sections.forEach(function (el) {
+    var cmp = $('.cmp', el)
+    var figures = cmp ? $$('.side.prop', cmp) : []
+    if (figures.length === 1) figures[0].classList.add('chosen')
+    if (figures.length < 2) return
+    variantsOf[el.id] = figures.map(function (figure, index) {
+      var letter = String.fromCharCode(65 + index)
+      return { figure: figure, letter: letter, name: figure.dataset.variant || letter, fresh: figure.hasAttribute('data-new') }
+    })
+    var strip = document.createElement('div')
+    strip.className = 'seg variants'
+    strip.setAttribute('role', 'group')
+    strip.innerHTML = variantsOf[el.id].map(function (variant) {
+        return '<button type="button" aria-pressed="false" data-v="' + esc(variant.name) + '" title="' + esc(variant.name) + '">' +
+          '<svg class="vchk" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>' +
+          (variant.name !== variant.letter ? '<span data-l="en">' + esc(variant.name) + '</span><span data-l="zh">' + esc(variant.figure.dataset.variantZh || variant.name) + '</span>' : '<span>' + variant.letter + '</span>') +
+          (variant.fresh ? '<span class="new" data-t="fresh"></span>' : '') + '</button>'
+      }).join('')
+    /* One copy in each Proposed caption, so the tabs sit right above the picture they switch. */
+    figures.forEach(function (figure) {
+      var copy = strip.cloneNode(true)
+      $('figcaption', figure).appendChild(copy)
+      $$('button', copy).forEach(function (button) {
+        button.addEventListener('click', function () { showVariant(el, button.dataset.v) })
+      })
+    })
+  })
+  var showVariant = function (el, name) {
+    shownOf[el.id] = name
+    variantsOf[el.id].forEach(function (variant) { variant.figure.hidden = variant.name !== name })
+    $$('.variants button', el).forEach(function (button) { button.setAttribute('aria-pressed', String(button.dataset.v === name)) })
+    paintSection(el)
+  }
+  /* The owner first sees the variant they approved, then the agent's newest, then its pick. */
+  var firstVariant = function (id) {
+    var decision = decisionOf(id)
+    var approved = choiceOf(decision) === 'approve' && variantNamed(id, decision.variant)
+    var fresh = variantsOf[id].filter(function (variant) { return variant.fresh })[0]
+    return (approved || fresh || variantsOf[id][0]).name
+  }
+
+  $$('.cmp .shot').forEach(function (shot) { if ($('img', shot)) shot.classList.add('zoom') })
+
+  /* A box names its area in the embedded picture's own pixels, as measured in the page that was
+     captured. Placing it from the image's natural size keeps it on its target at every
+     width, and inside a 16:10 crop. */
+  var placeBoxes = function (shot) {
+    var img = $('img', shot)
+    if (!img || !img.naturalWidth) return
+    var width = img.clientWidth, height = img.clientHeight
+    var fit = shot.closest('.cmp.fixed') ? 'cover' : 'width'
+    var scale = fit === 'cover' ? Math.max(width / img.naturalWidth, height / img.naturalHeight) : width / img.naturalWidth
+    var left = (width - img.naturalWidth * scale) / 2
+    $$('.box[data-rect]', shot).forEach(function (box) {
+      var rect = box.dataset.rect.split(',').map(Number)
+      box.style.left = (left + rect[0] * scale) + 'px'
+      box.style.top = (rect[1] * scale) + 'px'
+      box.style.width = (rect[2] * scale) + 'px'
+      box.style.height = (rect[3] * scale) + 'px'
+    })
+  }
+  var boxedShots = $$('.shot').filter(function (shot) { return $('.box[data-rect]', shot) })
+  boxedShots.forEach(function (shot) {
+    var img = $('img', shot)
+    if (img) img.addEventListener('load', function () { placeBoxes(shot) })
+    placeBoxes(shot)
+  })
+  if (boxedShots.length && window.ResizeObserver) {
+    var resized = new ResizeObserver(function (entries) { entries.forEach(function (entry) { placeBoxes(entry.target) }) })
+    boxedShots.forEach(function (shot) { resized.observe(shot) })
+  }
+  $$('.wipe').forEach(function (wipe) {
+    var input = $('input', wipe)
+    input.addEventListener('input', function () { wipe.style.setProperty('--pos', input.value + '%') })
+  })
+
+  /* ── painting ── */
+  var openReason = function (el) {
+    if (finished || choiceOf(decisionOf(el.id)) !== 'reject') return
+    reasonEditing[el.id] = true
+    paintSection(el)
+    setTimeout(function () { $('.reason-drawer textarea', el).focus({ preventScroll: true }) }, 60)
+  }
+  var paintReason = function (el, choice, decision, unsent) {
+    var rejected = choice === 'reject', open = rejected && !finished && !!reasonEditing[el.id]
+    var note = rejected ? decision.note || '' : ''
+    var line = $('.reason', el), drawer = $('.reason-drawer', el), link = $('.reason-link', line), box = $('textarea', drawer)
+    el.classList.toggle('reason-open', open)
+    line.inert = !rejected || open
+    drawer.inert = !open
+    if (!open && drawer.contains(document.activeElement)) document.activeElement.blur()
+    $('.reason-label', line).hidden = $('q', line).hidden = !note
+    $('.reason-label', line).textContent = t('reasonIs')
+    $('q', line).textContent = note
+    link.textContent = t(note ? 'reasonEdit' : 'reasonAdd')
+    link.title = link.textContent + ' (W)'
+    link.setAttribute('aria-expanded', String(open))
+    if (document.activeElement !== box) box.value = note
+    $('label', drawer).textContent = t('reasonAsk')
+    box.placeholder = t('reasonPlace')
+    $('[data-reason-state]', drawer).textContent = !note ? t('reasonHint') : unsent ? t('noteQueued') : t('noteSent')
+    var left = Math.max(0, REASON_MAX - note.length)
+    $('[data-reason-left]', drawer).textContent = left <= 50 ? t('reasonLeft', left) : ''
+  }
+  var boxOpen = function (el) {
+    return takesNote(choiceOf(decisionOf(el.id))) && (el.id in drafts || !!editing[el.id])
+  }
+  var paintSection = function (el) {
+    var decision = decisionOf(el.id), choice = choiceOf(decision)
+    var variants = variantsOf[el.id], shown = shownOf[el.id]
+    var approvedVariant = choice === 'approve' && variants ? decision.variant : null
+    CHOICES.forEach(function (c) { el.classList.toggle('is-' + c, choice === c) })
+    var names = {
+      approve: (zh() && el.dataset.yesZh) || el.dataset.yes || t('approve'),
+      reject: (zh() && el.dataset.noZh) || el.dataset.no || t('reject'),
+      steer: t('steer'), vary: t('vary')
+    }
+    $('.decide', el).setAttribute('aria-label', t('decisionOn', titleOf(el.id)))
+    $$('.decide button', el).forEach(function (button) {
+      var pressed = button.dataset.d === choice && (!approvedVariant || approvedVariant === shown)
+      button.setAttribute('aria-pressed', String(pressed))
+      $('span', button).textContent = names[button.dataset.d]
+      button.title = names[button.dataset.d] + ' (' + button.dataset.d[0].toUpperCase() + ')'
+    })
+    var steerLink = $('.steer-link', el)
+    steerLink.textContent = choice === 'vary' ? t('varyAsked') : t('steer')
+    steerLink.setAttribute('aria-pressed', String(isRequest(choice)))
+    steerLink.title = t('steer') + ' (S)'
+    var varyLink = $('.vary-link', el)
+    varyLink.textContent = t('varyInstead')
+    varyLink.title = t('moreVariations') + ' (V)'
+    if (variants) {
+      $$('.variants', el).forEach(function (strip) { strip.setAttribute('aria-label', t('variationsOf', titleOf(el.id))) })
+      variants.forEach(function (variant) { variant.figure.classList.toggle('chosen', variant.name === approvedVariant) })
+      $$('.variants button', el).forEach(function (button) { button.classList.toggle('chosen', button.dataset.v === approvedVariant) })
+    }
+
+    var steer = $('.steer', el), box = $('textarea', steer), open = boxOpen(el)
+    el.classList.toggle('steer-open', open)
+    steer.inert = !open
+    if (!open && steer.contains(document.activeElement)) document.activeElement.blur()
+    if (document.activeElement !== box) box.value = takesNote(choice) ? decision.note || '' : ''
+    $('label', steer).textContent = t('askSteer')
+    box.placeholder = t('hintSteer')
+    var unsent = el.id in drafts
+    var noteNeeded = choice === 'steer' && !(decision.note || '').trim()
+    $('[data-steer-state]', el).textContent = !unsent ? t('noteSent') : noteNeeded ? t('noteNeeded') : t('noteQueued')
+    $('[data-steer-state]', el).classList.toggle('needed', noteNeeded && !!nudged[el.id])
+    paintReason(el, choice, decision, unsent)
+    var chip = $('.chip', el), chipWords = chipText(el)
+    chip.textContent = chipWords
+    chip.hidden = !chipWords
+
+    var status = $('.status', el)
+    var heldDecision = held.decisions[el.id]
+    var heldRequest = !unsent && isRequest(choiceOf(heldDecision))
+    var revisedNote = held.revised[el.id]
+    var html = ''
+    var waiting = heldRequest && !!BRIDGE && !finished
+    if (revisedNote !== undefined && !decision) {
+      html = '<span class="revised-tag">' + t('revised') + '</span><span>' +
+        (revisedNote ? t('youAsked') + ' <q>' + esc(revisedNote) + '</q> ' : '') + t('reviewAgain') + '</span>'
+    } else if (waiting && ready[el.id]) {
+      html = '<span class="revised-tag">' + t('ready') + '</span><span>' + esc(t('answered', agentName())) + '</span>' +
+        '<button class="btn primary sm" type="button" data-show-revision>' + t('show') + '</button>'
+    } else if (waiting) {
+      var asked = heldDecision.note ? '<q>' + esc(heldDecision.note) + '</q>' : ''
+      html = '<span class="spin" aria-hidden="true"></span><span>' +
+        esc(t(heldDecision.choice === 'vary' ? 'drawing' : 'revising', agentName())) + asked + '</span>'
+    }
+    if (status.innerHTML !== html) status.innerHTML = html
+    status.classList.toggle('on', !!html)
+    el.classList.toggle('waiting', waiting)
+    el.classList.toggle('ready', waiting && !!ready[el.id])
+
+    $$('[data-ref="' + el.id + '"]').forEach(function (ref) {
+      CHOICES.forEach(function (c) { ref.classList.toggle(c, choice === c) })
+      ref.classList.toggle('revised', revisedNote !== undefined && !decision)
+      ref.classList.toggle('unsent', unsent)
+    })
+  }
+
+  var paintTotals = function () {
+    var counts = { approve: 0, reject: 0, steer: 0, vary: 0 }
+    sections.forEach(function (el) {
+      var choice = choiceOf(decisionOf(el.id))
+      if (choice) counts[choice]++
+    })
+    var decided = counts.approve + counts.reject + counts.steer + counts.vary
+    var open = sections.length - decided
+    $('#railBadge').textContent = open ? String(open) : ''
+
+    var pending = pendingCount()
+    var label = !BRIDGE ? t('copy') : pending ? t('sendCount', pending, agentName()) : t('sendTo', agentName())
+    sendBtn.textContent = label
+    closingSend.textContent = label
+    var disabled = finished || (BRIDGE ? !pending : decided === 0 && !overallBox.value.trim())
+    sendBtn.disabled = disabled
+    closingSend.disabled = disabled
+    closingSend.classList.toggle('primary', !BRIDGE)
+    closingSend.hidden = !!BRIDGE && disabled
+    $('#railLine').textContent = sections.length ? t('unansweredOf', open, sections.length) : ''
+    paintRest()
+    paintTally()
+    paintFinish(counts.approve, open)
+  }
+  /* On the closing slide, each page's and workflow's answers, so a group left half done stands out. */
+  var paintTally = function () {
+    var tally = $('#tally')
+    tally.hidden = !grouped || HANDOFF
+    if (tally.hidden) return
+    tally.innerHTML = groupsInUse.map(function (item) {
+      var rows = sections.filter(function (el) { return groupOf(el) === item.dataset.page })
+      var count = function (choices) { return rows.filter(function (el) { return choices.indexOf(choiceOf(decisionOf(el.id))) !== -1 }).length }
+      var open = unansweredIn(rows)
+      return '<li><b>' + item.innerHTML + '</b><span>' + esc(t('tally', count(['approve']), count(['reject']), count(REQUESTS), open.length)) + '</span>' +
+        (open.length ? '<button type="button" class="reason-link" data-go="' + esc(open[0].id) + '">' + esc(t('tallyGo')) + '</button>' : '') + '</li>'
+    }).join('')
+  }
+  $('#tally').addEventListener('click', function (event) {
+    var button = event.target.closest('[data-go]')
+    if (button) show(document.getElementById(button.dataset.go))
+  })
+  var paintFinish = function (approved, open) {
+    if (approved === undefined) {
+      approved = sections.filter(function (el) { return choiceOf(decisionOf(el.id)) === 'approve' }).length
+      open = sections.filter(function (el) { return !decisionOf(el.id) }).length
+    }
+    var label = finished ? t('finished') : finishArmed ? t('pressAgain') : t('finish')
+    $('.t', finishBtn).textContent = label
+    $('.d', finishBtn).textContent = finished ? '' : t('finishWhat', approved, open)
+    finishBtn.disabled = finished
+    closingFinish.textContent = label
+    closingFinish.disabled = finished
+    $('[data-closing-text]').textContent = finished ? t('isFinished') : BRIDGE ? t('finishWhat', approved, open) : ''
+    /* While a section is being revised, or still has no answer, the closing box points at it rather than
+       offering to finish: finishing then would build without the change the owner asked for. */
+    var waiting = BRIDGE && !finished ? waitingSections() : []
+    var unanswered = BRIDGE && !finished ? sections.filter(function (el) { return !decisionOf(el.id) && waiting.indexOf(el) === -1 }) : []
+    /* Finishing builds what was approved, so it waits for the screens and workflows still under review too. */
+    var outstanding = BRIDGE && !finished ? reviewing().length : 0
+    var target = waiting[0] || unanswered[0]
+    var blocked = !!target || outstanding > 0
+    closingFinish.hidden = !BRIDGE || blocked
+    closingGo.hidden = !target
+    closingGo.textContent = t('goToIt')
+    finishBtn.disabled = finished || waiting.length > 0 || outstanding > 0
+    if (blocked) {
+      var first = waiting.length ? t('stillRevising', agentName(), waiting.length) : unanswered.length ? t('stillOpen', unanswered.length) : ''
+      var more = outstanding ? t('stillReviewing', agentName(), outstanding) : ''
+      $('[data-closing-text]').textContent = [first, more].filter(Boolean).join(' ')
+    }
+    closingGo.dataset.target = target ? target.id : ''
+  }
+  /* A section the owner steered or asked variations for, sent, and not yet answered by the agent. */
+  var waitingSections = function () {
+    return sections.filter(function (el) { return !(el.id in drafts) && isRequest(choiceOf(held.decisions[el.id])) })
+  }
+  var paintAll = function () { sections.forEach(paintSection); paintTotals() }
+
+  /* ── deciding ── */
+  var setDraft = function (id, next) {
+    if (sameDecision(next, held.decisions[id] || null)) delete drafts[id]
+    else drafts[id] = next
+    save()
+    paintSection(document.getElementById(id))
+    paintTotals()
+  }
+  var focusBox = function (el) {
+    var box = $('.steer textarea', el)
+    setTimeout(function () { box.focus({ preventScroll: true }) }, 60)
+  }
+  var choose = function (el, choice) {
+    if (finished) return
+    var current = decisionOf(el.id)
+    var shown = shownOf[el.id]
+    /* Pressing a sent steer again opens its note for editing rather than clearing it. */
+    if (choiceOf(current) === choice && takesNote(choice) && !boxOpen(el)) {
+      editing[el.id] = true
+      paintSection(el)
+      focusBox(el)
+      return
+    }
+    var same = choiceOf(current) === choice && (choice !== 'approve' || !shown || current.variant === shown)
+    var next = same ? null : { choice: choice, note: '' }
+    /* A pause long enough to see the decision land, then on to the next open section. Only a
+       steer waits here, for its note. */
+    clearTimeout(advanceTimer)
+    if (next && !takesNote(choice)) advanceTimer = setTimeout(advance, 600)
+    if (next && choice === 'approve' && shown) next.variant = shown
+    if (next === null && !held.decisions[el.id]) next = undefined
+    if (!next) delete editing[el.id]
+    if (next === undefined) { delete drafts[el.id]; save(); paintSection(el); paintTotals() } else setDraft(el.id, next)
+    if (next && takesNote(choice)) focusBox(el)
+    if (next && choice === 'vary') window.VSShell.toast(t('askedVary', agentName()))
+  }
+
+  var summary = function (ids) {
+    var lines = ['Decisions from the Polish review.']
+    var name = function (id) { return id + ' (' + titleOf(id, 'en') + ')' }
+    var all = ids.map(function (id) { return { id: id, decision: decisionOf(id) } })
+    var named = function (choice) {
+      return all.filter(function (item) { return choiceOf(item.decision) === choice }).map(function (item) {
+        return name(item.id) + (item.decision.variant ? ', variation ' + item.decision.variant : '')
+      })
+    }
+    if (named('approve').length) lines.push('Approved: ' + named('approve').join('; '))
+    if (named('reject').length) lines.push('Rejected: ' + named('reject').join('; '))
+    all.forEach(function (item) {
+      var note = (item.decision && item.decision.note || '').trim()
+      if (choiceOf(item.decision) === 'steer') lines.push('Steer ' + name(item.id) + ': ' + note)
+      if (choiceOf(item.decision) === 'reject' && note) lines.push('Reason for rejecting ' + name(item.id) + ': ' + note)
+      if (choiceOf(item.decision) === 'vary') lines.push('More variations of ' + name(item.id) + (note ? ': ' + note : ''))
+    })
+    if (overallBox.value.trim()) lines.push('About the whole review: ' + overallBox.value.trim())
+    var open = sections.filter(function (el) { return !decisionOf(el.id) }).map(function (el) { return el.id })
+    lines.push('Unanswered: ' + (open.length ? open.join(', ') : 'none'))
+    return lines.join('\n')
+  }
+
+  /* What Copy decisions copies: a brief another agent can act on with nothing else to go on, so
+     it carries the review's context and each section's reason, pictures in words and spec. */
+  var plainText = function (node) {
+    return node ? node.textContent.split('\n').map(function (line) { return line.trim() }).filter(Boolean).join('\n') : ''
+  }
+  var captionOf = function (side) {
+    var caption = $('figcaption', side)
+    if (!caption) return ''
+    var copy = caption.cloneNode(true)
+    $$('b, .variants', copy).forEach(function (part) { part.remove() })
+    return textIn(copy, 'en')
+  }
+  var CHOICE_NAMES = { approve: 'Approved', reject: 'Rejected', steer: 'Steer', vary: 'More variations' }
+  var sectionBrief = function (el) {
+    var decision = decisionOf(el.id)
+    var choice = choiceOf(decision)
+    var note = (decision && decision.note || '').trim()
+    var lines = ['### ' + titleOf(el.id, 'en') + ' (' + el.id + ')']
+    lines.push('Decision: ' + (choice ? CHOICE_NAMES[choice] : 'Unanswered') + (decision && decision.variant ? ', variation ' + decision.variant : ''))
+    if (note) lines.push("Owner's note: " + note)
+    var why = textIn($('.why', el), 'en')
+    if (why) lines.push('Why: ' + why)
+    var today = $('.side:not(.prop)', el)
+    if (today && captionOf(today)) lines.push('Today: ' + captionOf(today))
+    $$('.side.prop', el).forEach(function (side) {
+      var variant = side.dataset.variant
+      if (decision && decision.variant && variant !== decision.variant) return
+      lines.push('Proposed' + (variant ? ' (' + variant + ')' : '') + ': ' + captionOf(side))
+    })
+    if (el.dataset.loc) lines.push('Code: ' + el.dataset.loc)
+    var spec = plainText($('.spec', el))
+    if (spec) lines.push('Spec:\n' + spec)
+    return lines.join('\n')
+  }
+  var brief = function () {
+    var lines = ['# Polish decisions: ' + textIn($('.head h1'), 'en'), textIn($('.head .eyebrow'), 'en')]
+    var context = plainText($('#handoff-context'))
+    if (context) lines.push('', '## Context', context)
+    lines.push('', '## How to act on this',
+      '- Approved: make the change as its spec says, using the variation named.',
+      "- Steer: revise the proposal to follow the owner's note, and check with the owner before making it.",
+      '- More variations: propose new options that follow the note. Change nothing yet.',
+      '- Rejected: leave it as it is.',
+      '- Unanswered: ask the owner before acting.')
+    var groups = [['approve', 'Approved'], ['steer', 'Steer'], ['vary', 'More variations'], [null, 'Unanswered']]
+    groups.forEach(function (group) {
+      var members = sections.filter(function (el) { return choiceOf(decisionOf(el.id)) === group[0] })
+      if (!members.length) return
+      lines.push('', '## ' + group[1] + ' (' + members.length + ')')
+      members.forEach(function (el) { lines.push('', sectionBrief(el)) })
+    })
+    var rejected = sections.filter(function (el) { return choiceOf(decisionOf(el.id)) === 'reject' })
+    if (rejected.length) {
+      lines.push('', '## Rejected (' + rejected.length + ')')
+      rejected.forEach(function (el) { lines.push('- ' + titleOf(el.id, 'en') + ' (' + el.id + ')') })
+    }
+    if (overallBox.value.trim()) lines.push('', '## About the whole review', overallBox.value.trim())
+    return lines.join('\n')
+  }
+
+  var copyDecisions = function () {
+    var text = brief()
+    var done = function () { window.VSShell.toast(t('copied', agentName())) }
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () { window.prompt(t('copyPrompt'), text) })
+    else window.prompt(t('copyPrompt'), text)
+  }
+
+  var post = function (path, body) {
+    return fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-VSTACK-Token': BRIDGE.token }, body: JSON.stringify(body) })
+      .then(function (response) { if (!response.ok) throw new Error(String(response.status)); return response.json() })
+  }
+  /* Sends run one after another, so an answer sent on the move never races the Send button. */
+  var sendQueue = Promise.resolve(true)
+  var send = function (opts) {
+    var run = function () { return sendNow(opts || {}) }
+    sendQueue = sendQueue.then(run, run)
+    return sendQueue
+  }
+  /* `auto` is a send made by moving to another section: it skips a steer still waiting for its
+     note, leaves the note about the whole review for the Send button, and says nothing. */
+  var sendNow = function (opts) {
+    if (finished) return Promise.resolve(false)
+    var noteless = opts.auto ? null : sections.filter(function (el) {
+      var draft = drafts[el.id]
+      return draft && draft.choice === 'steer' && !(draft.note || '').trim()
+    })[0]
+    if (noteless) {
+      nudged[noteless.id] = true
+      show(noteless)
+      paintSection(noteless)
+      focusBox(noteless)
+      window.VSShell.toast(t('needsNote'))
+      return Promise.resolve(false)
+    }
+    if (!BRIDGE) {
+      if (opts.auto) return Promise.resolve(false)
+      copyDecisions()
+      return Promise.resolve(true)
+    }
+    var ids = unsentIds(), overall = opts.auto ? '' : overallBox.value.trim()
+    if (!ids.length && !overall) return Promise.resolve(true)
+    var next = Object.assign({}, held.kept, { decisions: Object.assign({}, held.decisions), overall: overall, revised: Object.assign({}, held.revised) })
+    ids.forEach(function (id) {
+      var draft = drafts[id]
+      var note = (draft && draft.note || '').trim()
+      if (draft === null) delete next.decisions[id]
+      else next.decisions[id] = { choice: draft.choice }
+      if (draft && draft.choice === 'reject') note = note.slice(0, REASON_MAX)
+      if (draft && storesNote(draft.choice)) next.decisions[id].note = note
+      if (draft && draft.variant) next.decisions[id].variant = draft.variant
+      delete next.revised[id]
+    })
+    sendBtn.disabled = true
+    return post(BRIDGE.save, next).then(function () {
+      held = normalize(next)
+      ids.forEach(function (id) { delete drafts[id]; delete editing[id] })
+      if (!opts.auto) overallBox.value = ''
+      save()
+      paintAll()
+      if (!opts.auto) window.VSShell.toast(t('sentTo', agentName()))
+      return true
+    }, function () {
+      window.VSShell.toast(t('notSent'))
+      paintTotals()
+      return false
+    })
+  }
+
+  var closeMenu = function () { moreMenu.hidden = true; moreBtn.setAttribute('aria-expanded', 'false') }
+  /* The finished review, filed: up to three approved proposals stacked under a stamp. */
+  var fileAway = function (approved) {
+    var reportOnly = held.kept.delivery === 'report'
+    var layer = document.createElement('div')
+    layer.className = 'filed'
+    layer.setAttribute('role', 'status')
+    layer.innerHTML = '<div><div class="filed-stack"><span class="filed-stamp">' + esc(t('filedStamp', approved)) + '</span></div>' +
+      '<h2>' + esc(t(reportOnly ? 'filedReportTitle' : 'filedTitle')) + '</h2><p>' + esc(reportOnly ? t('filedReportText', agentName(), approved) : t('filedText', agentName(), approved)) + '</p>' +
+      '<button class="btn" type="button">' + esc(t('viewReview')) + '</button></div>'
+    var stack = $('.filed-stack', layer)
+    sections.filter(function (el) { return choiceOf(held.decisions[el.id]) === 'approve' }).slice(0, 3).forEach(function (el) {
+      var source = $('.side.prop.chosen .shot img', el) || $('.side.prop .shot img', el) || $('.wipe img.after', el)
+      if (!source) return
+      var img = document.createElement('img')
+      img.alt = ''
+      img.src = source.src
+      stack.insertBefore(img, $('.filed-stamp', stack))
+    })
+    $('button', layer).addEventListener('click', function () { layer.remove() })
+    document.body.appendChild(layer)
+  }
+  var finish = function () {
+    closeMenu()
+    send().then(function (sent) {
+      if (!sent) return
+      return post(BRIDGE.approve, { note: summary(sections.map(function (el) { return el.id })) }).then(function () {
+        finished = true
+        root.classList.add('finished')
+        window.VSShell.hideLink()
+        var approved = sections.filter(function (el) { return choiceOf(held.decisions[el.id]) === 'approve' }).length
+        if (approved) fileAway(approved)
+        else {
+          $('[data-done-text]').textContent = t('building', agentName(), approved)
+          $('#donebar').classList.add('on')
+        }
+        paintAll()
+      }, function () { window.VSShell.toast(t('notFinished')) })
+    })
+  }
+
+  sendBtn.addEventListener('click', function () { send() })
+  closingSend.addEventListener('click', function () { send() })
+  closingGo.addEventListener('click', function () { var target = document.getElementById(closingGo.dataset.target); if (target) show(target) })
+  overallBox.addEventListener('input', function () { save(); paintTotals() })
+  moreBtn.addEventListener('click', function (event) {
+    event.stopPropagation()
+    moreMenu.hidden = !moreMenu.hidden
+    moreBtn.setAttribute('aria-expanded', String(!moreMenu.hidden))
+  })
+  document.addEventListener('pointerdown', function (event) { if (!moreMenu.hidden && !event.target.closest('#sendSplit')) closeMenu() })
+  var restArmed = { all: false, group: false }
+  var unansweredIn = function (rows) { return rows.filter(function (el) { return !decisionOf(el.id) }) }
+  var groupRows = function () { return slide && slide !== closing ? sections.filter(function (el) { return sameGroup(el, slide) }) : [] }
+  var approveRows = function (rows) {
+    unansweredIn(rows).forEach(function (el) {
+      drafts[el.id] = { choice: 'approve', note: '' }
+      if (shownOf[el.id]) drafts[el.id].variant = shownOf[el.id]
+    })
+    save(); paintAll(); closeMenu()
+  }
+  var paintRest = function () {
+    var all = unansweredIn(sections).length, mine = unansweredIn(groupRows()).length
+    var name = slide && slide !== closing ? groupNameOf(slide) : ''
+    $('.t', restBtn).textContent = restArmed.all ? t('restArmed', all) : t('rest')
+    $('.d', restBtn).textContent = t('restWhat', all)
+    restBtn.disabled = finished || all === 0
+    restGroupBtn.hidden = !name || mine === 0 || mine === all
+    $('.t', restGroupBtn).textContent = restArmed.group ? t('restArmed', mine) : t('restGroup', name)
+    $('.d', restGroupBtn).textContent = t('restGroupWhat', mine, name)
+  }
+  window.VSShell.armConfirm(restBtn, {
+    arm: function () { restArmed.all = true; paintRest() },
+    disarm: function () { restArmed.all = false; paintRest() },
+    onConfirm: function () { approveRows(sections) }
+  })
+  window.VSShell.armConfirm(restGroupBtn, {
+    arm: function () { restArmed.group = true; paintRest() },
+    disarm: function () { restArmed.group = false; paintRest() },
+    onConfirm: function () { approveRows(groupRows()) }
+  })
+  if (BRIDGE) {
+    ;[finishBtn, closingFinish].forEach(function (button) {
+      window.VSShell.armConfirm(button, {
+        arm: function () { finishArmed = true; paintFinish() },
+        disarm: function () { finishArmed = false; paintFinish() },
+        onConfirm: function () { finishArmed = false; finish() }
+      })
+    })
+  } else { finishBtn.hidden = true; closingFinish.hidden = true }
+
+  /* ── one slide at a time: each section, then the closing box ── */
+  var closing = $('.closing')
+  var slides = sections.concat(closing)
+  if (!sections.length) {
+    closing.insertAdjacentHTML('beforebegin', '<div class="empty-note">' +
+      '<svg width="120" height="96" viewBox="0 0 120 96" aria-hidden="true"><rect x="22" y="22" width="76" height="56" rx="8" fill="var(--surface-2)" stroke="var(--line-2)" transform="rotate(-6 60 50)"/><rect x="22" y="18" width="76" height="56" rx="8" fill="var(--surface-2)" stroke="var(--line-2)" transform="rotate(3 60 46)"/><rect x="22" y="14" width="76" height="56" rx="8" fill="var(--surface)" stroke="var(--line-2)"/><path d="M44 42l10 10 22-22" fill="none" stroke="var(--brand)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+      '<h2 data-t="emptyTitle"></h2><p data-t="emptyHint"></p></div>')
+    $('.slidenav').hidden = true
+  }
+  var slide = null
+  var advanceTimer = null
+  /* By page, one heading names the page and the category above the section on show. By category,
+     the agent's own category heading shows. */
+  var groupHead = document.createElement('h2')
+  groupHead.className = 'area-title group-head'
+  groupHead.hidden = true
+  var paintHeading = function () {
+    $$('.area-title.on').forEach(function (heading) { heading.classList.remove('on') })
+    groupHead.hidden = true
+    if (!slide || slide === closing) return
+    var category = categoryOf(slide)
+    if (view !== 'page') { if (category) category.classList.add('on'); return }
+    slide.before(groupHead)
+    groupHead.innerHTML = '<span>' + groupHtml(groupOf(slide)) + '</span>' + (category ? '<span aria-hidden="true"> › </span><span>' + category.innerHTML + '</span>' : '')
+    groupHead.hidden = false
+  }
+  var setView = function (next) {
+    if (next === view || !grouped) return
+    view = next
+    try { localStorage.setItem(viewKey, view) } catch (e) {}
+    sections = ordered()
+    slides = sections.concat(closing)
+    buildToc()
+    paintReviewing()
+    paintView()
+    paintAll()
+    if (slide) show(slide)
+  }
+  var paintView = function () {
+    $$('[data-view]').forEach(function (button) { button.setAttribute('aria-pressed', String(button.dataset.view === view)) })
+  }
+  $$('[data-view]').forEach(function (button) { button.addEventListener('click', function () { setView(button.dataset.view) }) })
+  var show = function (el) {
+    if (slide && slide !== el && slide !== closing && BRIDGE) send({ auto: true })
+    var from = slides.indexOf(slide), index = slides.indexOf(el)
+    if (slide) slide.classList.remove('current')
+    if (slide && reasonEditing[slide.id]) { delete reasonEditing[slide.id]; paintSection(slide) }
+    if (document.activeElement && document.activeElement.matches('a[data-ref]')) document.activeElement.blur()
+    slide = el
+    el.style.setProperty('--from', index < from ? '-12px' : '12px')
+    el.classList.add('current')
+    paintHeading()
+    paintRest()
+    $$('[data-ref]').forEach(function (link) { link.setAttribute('aria-current', String(link.dataset.ref === el.id)) })
+    $('#prevBtn').disabled = index === 0
+    $('#nextBtn').disabled = index === slides.length - 1
+    $('[data-where]').textContent = el === closing ? t('wrapUp') : (index + 1) + ' / ' + sections.length
+    if (el.id) history.replaceState(null, '', location.pathname + location.search + '#' + el.id)
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }
+  var move = function (step) {
+    var index = slides.indexOf(slide) + step
+    if (index >= 0 && index < slides.length) show(slides[index])
+  }
+  /* The next section with no answer, wrapping round, and the closing box once every section has one. */
+  var advance = function () {
+    var from = slides.indexOf(slide)
+    var after = sections.slice(from + 1).concat(sections.slice(0, from))
+    show(after.filter(function (el) { return !decisionOf(el.id) })[0] || closing)
+  }
+  var opening = function () {
+    var target = location.hash && document.getElementById(location.hash.slice(1))
+    if (target && slides.indexOf(target) !== -1) return target
+    return sections.filter(function (el) { return !decisionOf(el.id) })[0] || sections[0] || closing
+  }
+  $('#prevBtn').addEventListener('click', function () { move(-1) })
+  $('#nextBtn').addEventListener('click', function () { move(1) })
+  document.addEventListener('click', function (event) {
+    var link = event.target.closest('a[data-ref]')
+    if (link && railOpen()) setRail(false)
+    if (!link || HANDOFF) return
+    event.preventDefault()
+    show(document.getElementById(link.dataset.ref))
+  })
+  /* Choosing anything else in the meantime keeps the owner where they are. */
+  document.addEventListener('pointerdown', function () { clearTimeout(advanceTimer) })
+
+  document.addEventListener('keydown', function (event) {
+    clearTimeout(advanceTimer)
+    if (event.key === 'Escape' && railOpen()) { setRail(false); railHandle.focus(); return }
+    if (event.key === 'Escape' && !moreMenu.hidden) { closeMenu(); moreBtn.focus(); return }
+    if ((event.metaKey || event.ctrlKey) && event.key === 'Enter') { event.preventDefault(); send(); return }
+    if (event.target.closest('textarea, input, [contenteditable]')) {
+      if (event.key !== 'Escape') return
+      var section = event.target.closest('[data-decide]')
+      event.target.blur()
+      if (section && editing[section.id] && !(section.id in drafts)) { delete editing[section.id]; paintSection(section) }
+      if (section && reasonEditing[section.id]) { delete reasonEditing[section.id]; paintSection(section); $('.reason-link', section).focus() }
+      return
+    }
+    if (HANDOFF || event.metaKey || event.ctrlKey || event.altKey || lightbox.open) return
+    var key = event.key.toLowerCase()
+    if (key === 'arrowright' || key === 'j') { event.preventDefault(); move(1) }
+    else if (key === 'arrowleft' || key === 'k') { event.preventDefault(); move(-1) }
+    else if (key === 'w' && slide !== closing) { event.preventDefault(); openReason(slide) }
+    else if (KEYS[key] && slide !== closing) { event.preventDefault(); choose(slide, KEYS[key]) }
+  })
+
+  /* ── full size, flipping between the pair ── */
+  var lightbox = $('#lightbox')
+  var showing = { figures: [], index: 0 }
+  var paintLightbox = function () {
+    var figure = showing.figures[showing.index]
+    var img = $('img', figure)
+    $('[data-lb-img]').src = img.src
+    $('[data-lb-img]').alt = img.alt
+    $$('[data-lb-seg] button').forEach(function (button, index) { button.setAttribute('aria-pressed', String(index === showing.index)) })
+  }
+  document.addEventListener('click', function (event) {
+    var shot = event.target.closest('.shot.zoom')
+    if (!shot) return
+    var pair = shot.closest('.cmp')
+    showing.figures = $$('.side', pair).filter(function (side) { return $('.shot img', side) })
+    showing.index = showing.figures.indexOf(shot.closest('.side'))
+    var section = shot.closest('[data-decide]')
+    $('[data-lb-title]').textContent = section ? titleOf(section.id) : ''
+    var variants = section ? variantsOf[section.id] || [] : []
+    $('[data-lb-seg]').innerHTML = showing.figures.map(function (side, index) {
+      var variant = variants.filter(function (each) { return each.figure === side })[0]
+      var tag = $('figcaption b', side)
+      var variantName = variant && ((zh() && side.dataset.variantZh) || variant.name)
+      var text = variant ? variant.letter + (variant.name !== variant.letter ? ' ' + variantName : '') : tag ? tag.textContent : t('picture', index + 1)
+      return '<button type="button" data-i="' + index + '">' + esc(text) + '</button>'
+    }).join('')
+    $('.hint', lightbox).hidden = showing.figures.length < 2
+    paintLightbox()
+    lightbox.showModal()
+    history.pushState({ lightbox: true }, '')
+  })
+  /* The picture holds one history entry, so Back closes it rather than leaving the report. */
+  window.addEventListener('popstate', function () { if (lightbox.open) lightbox.close() })
+  lightbox.addEventListener('close', function () { if (history.state && history.state.lightbox) history.back() })
+  lightbox.addEventListener('click', function (event) {
+    var pick = event.target.closest('[data-lb-seg] button')
+    if (pick) { showing.index = Number(pick.dataset.i); paintLightbox(); return }
+    if (event.target.closest('[data-lb-close]') || event.target === lightbox) lightbox.close()
+  })
+  lightbox.addEventListener('keydown', function (event) {
+    if (showing.figures.length < 2) return
+    if (event.key === ' ' || event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault()
+      showing.index = (showing.index + 1) % showing.figures.length
+      paintLightbox()
+    }
+  })
+
+  /* ── the agent's side of the link ── */
+  var pushbar = $('#pushbar'), arrival = $('#arrival')
+  var pageTitle = document.title, titleTimer = null
+  var showRevision = function () {
+    save()
+    var target = pendingPush && pendingPush.fresh[0]
+    history.replaceState(null, '', location.pathname + location.search + (target ? '#' + target : ''))
+    location.reload()
+  }
+  var quiet = function () {
+    pushbar.classList.remove('on')
+    arrival.classList.remove('on')
+    clearInterval(titleTimer)
+    document.title = pageTitle
+  }
+  $('#pushShow').addEventListener('click', showRevision)
+  $('#pushLater').addEventListener('click', quiet)
+  document.addEventListener('click', function (event) { if (event.target.closest('[data-show-revision]')) showRevision() })
+  /* The owner may be in another tab while the agent works, so the tab's title says it too. */
+  var announce = function (text) {
+    $('[data-push-text]').textContent = text
+    pushbar.classList.add('on')
+    arrival.classList.remove('on')
+    void arrival.offsetWidth
+    arrival.classList.add('on')
+    clearInterval(titleTimer)
+    var flip = false
+    titleTimer = setInterval(function () { flip = !flip; document.title = flip ? '● ' + text : pageTitle }, 1200)
+  }
+  var onPush = function (doc) {
+    var next = normalize(doc)
+    var fresh = Object.keys(next.revised).filter(function (id) { return held.revised[id] !== next.revised[id] })
+    /* Sections the agent added to the page after this version loaded. A send writes back every key
+       the agent owns, so the page takes the agent's newest copy of them. */
+    var added = (Array.isArray(next.kept.added) ? next.kept.added : []).filter(function (id) { return !document.getElementById(id) })
+    var reviewingBefore = JSON.stringify(reviewing())
+    held.kept = next.kept
+    paintReviewing()
+    /* An agent that came back with nothing to add changes only the list of what is still out. */
+    if (!fresh.length && !added.length && JSON.stringify(reviewing()) !== reviewingBefore) { paintTotals(); return }
+    pendingPush = { fresh: added.concat(fresh) }
+    fresh.forEach(function (id) { ready[id] = true })
+    paintAll()
+    announce(added.length ? t('addedCount', agentName(), added.length)
+      : fresh.length ? t('revisedCount', agentName(), fresh.length) : t('updated', agentName()))
+  }
+
+  var start = function () {
+    window.VSShell.init({ defaultLang: held.kept.lang })
+    /* An in-depth review ends here: its rail of steps sits on Report. */
+    var indepth = held.kept.indepth
+    window.VSShell.rail(!HANDOFF && (indepth === true || ['pages', 'workflows', 'both'].indexOf(indepth) !== -1) ? 3 : -1)
+    var paintLanguage = function () { window.VSShell.name(t(HANDOFF ? 'reportName' : 'pageName')); paintWords(); paintReviewing() }
+    paintLanguage()
+    $('#railHead').hidden = !sections.length || (HANDOFF && groupsInUse.length < 2)
+    $('#railLine').hidden = HANDOFF
+    $('#viewSwitch').hidden = groupsInUse.length < 2
+    paintView()
+    restore()
+    Object.keys(variantsOf).forEach(function (id) { showVariant(document.getElementById(id), firstVariant(id)) })
+    paintAll()
+    window.VSShell.onLang(function () { paintLanguage(); paintAll() })
+    if (HANDOFF) { window.VSShell.hideLink(); return }
+    show(opening())
+    if (BRIDGE) {
+      window.VSShell.setLink(false, null, BRIDGE.watching)
+      window.VSShell.connect({
+        url: BRIDGE.events + '?t=' + encodeURIComponent(BRIDGE.token),
+        on: { push: function (event) { try { onPush(JSON.parse(event.data)) } catch (e) {} } }
+      })
+    } else window.VSShell.hideLink()
+  }
+  if (BRIDGE) {
+    fetch(BRIDGE.doc + '?t=' + encodeURIComponent(BRIDGE.token))
+      .then(function (response) { return response.json() })
+      .then(function (doc) { held = normalize(doc) }, function () {})
+      .then(start)
+  } else {
+    held = heldFromMarkup()
+    start()
+  }
+})()
+</script>
+</body>
+</html>

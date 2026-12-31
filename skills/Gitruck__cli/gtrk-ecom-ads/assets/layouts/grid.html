@@ -1,0 +1,98 @@
+<!--
+版式骨架 · 宫格（多款 / 多 SKU / 多个使用场景并列）——起点，不是成品；长相全部来自 composite/theme.css 的主题变量。
+
+适用内容形态：一句或相邻两三句里并列点名 3–4 个同类的东西（几个颜色、几种口味、几个款、几个场景），每个都有画面可看。
+别用：只有一个东西（用画中画或底轨直出）；几个东西是先后 / 因果关系（用步骤条或上下对比）；只有名字没有画面（改纯文字宫格，见文末）。
+
+结构：开窗 0.35 秒内第 1 格从满幅收进 2×2 宫格，其余三格随后淡入；没被点到名的格子压暗去色，
+      说到哪一款哪一格点亮、强调色边框和款名签跟着亮；顶部一行总称。任一时刻画面互不重叠。
+
+要替换的地方：
+  1. 规格段 id / stage / window：用 `gtrk composite scaffold` 产出的骨架里的值覆盖，别手改；
+  2. slots.c1–c4 的 pin：每格一个素材段（`gtrk composite shots` 选片，入点与时长落在可用区间内）；label 写这一格是什么；
+  3. anchors.k1–k4：{{句 id}} 与关键词从 cp-wNN.context.md 的原句逐字抄（每一款第一次被说出的那个词）；
+  4. 屏上文本 {{…}}：总称、四个款名，用口播里的叫法；
+  5. #cap 的 class：换成 theme.css 里与工程字幕同款的字幕类（/gtrk-composite 编排规则 7）。
+
+槽位怎么绑：c1–c4 绑 own（自选素材段，不写 starts_at = 窗口一开始就播，没点亮时也在动）；
+            要在点名那一刻才开始播，就在 pin 里加 "starts_at": "k2" 这类锚点名。subs 是字幕输入，不用也留着。
+
+改格数：3 款 ⇒ 删 c4 / k4 / lo-n4 / lo-h4 与 at("c4") 那一行，循环改 [1, 2, 3]，CELLS 改三行满宽（例 [36,250,1008,400] / [36,666,1008,400] / [36,1082,1008,400]）；
+        6 款 ⇒ 3 行 × 2 列，格高约 400，照样一款一个槽位、一个锚点。
+纯文字宫格（只有名字）：删掉 c1–c4 槽位，把 lo-name 换成 .lo-cell 文字格（舞台直接子元素，各自 left/top），点亮规则不变；
+        这时它是零槽位满屏卡，屏上文字只用口播原话。
+横屏（1920×1080）：stage 换 [1920,1080]；CELLS 改 1×4 一排（每格约 440×760，从 y=150 起）或 2×2（每格约 900×420）；
+        删掉 #cap 的竖屏覆盖，用工程字幕类的横屏位置。
+-->
+<script type="application/x-cp-spec">
+{
+  "id": "cp-wNN",
+  "stage": [1080, 1920],
+  "window": [0, 4],
+  "takeover": ["subtitles", "overlay"],
+  "slots": {
+    "c1": { "bind": { "kind": "own", "facet": "{{第 1 款的画面}}" }, "label": "{{第 1 款}}", "pin": { "material": "{{素材 id 1}}", "src_in_ms": 0, "dur_t": 4 } },
+    "c2": { "bind": { "kind": "own", "facet": "{{第 2 款的画面}}" }, "label": "{{第 2 款}}", "pin": { "material": "{{素材 id 2}}", "src_in_ms": 0, "dur_t": 4 } },
+    "c3": { "bind": { "kind": "own", "facet": "{{第 3 款的画面}}" }, "label": "{{第 3 款}}", "pin": { "material": "{{素材 id 3}}", "src_in_ms": 0, "dur_t": 4 } },
+    "c4": { "bind": { "kind": "own", "facet": "{{第 4 款的画面}}" }, "label": "{{第 4 款}}", "pin": { "material": "{{素材 id 4}}", "src_in_ms": 0, "dur_t": 4 } },
+    "subs": { "bind": { "kind": "text", "source": "subtitles" }, "label": "字幕" }
+  },
+  "anchors": {
+    "k1": ["{{句 id}}", "{{款名 1}}"],
+    "k2": ["{{句 id}}", "{{款名 2}}"],
+    "k3": ["{{句 id}}", "{{款名 3}}"],
+    "k4": ["{{句 id}}", "{{款名 4}}"]
+  }
+}
+</script>
+<style>
+  .lo-head { left: 0; top: 150px; width: 1080px; text-align: center; white-space: nowrap;
+    font-family: var(--font-serif); font-weight: 800; font-size: 60px; letter-spacing: .08em; color: var(--ink); }
+  .lo-name { height: 72px; line-height: 72px; padding: 0 28px; border-radius: 8px; white-space: nowrap;
+    background: color-mix(in srgb, var(--bg) 86%, transparent); color: var(--ink);
+    font-family: var(--font); font-weight: 700; font-size: 40px; letter-spacing: .06em; }
+  .lo-hl { border: 6px solid var(--accent); }
+  /* 竖屏字幕位置：落在宫格下方；class 换成工程字幕同款后，这里只留位置 */
+  #cap { left: 60px; width: 960px; top: 1580px; height: auto; white-space: normal; line-height: 1.4; }
+</style>
+<div class="bed"></div>
+<div id="lo-c1" data-slot="c1" data-z="11" data-fit="cover"></div>
+<div id="lo-c2" data-slot="c2" data-z="12" data-fit="cover"></div>
+<div id="lo-c3" data-slot="c3" data-z="13" data-fit="cover"></div>
+<div id="lo-c4" data-slot="c4" data-z="14" data-fit="cover"></div>
+<div id="lo-h1" class="lo-hl" data-for="c1" data-layer="front"></div>
+<div id="lo-h2" class="lo-hl" data-for="c2" data-layer="front"></div>
+<div id="lo-h3" class="lo-hl" data-for="c3" data-layer="front"></div>
+<div id="lo-h4" class="lo-hl" data-for="c4" data-layer="front"></div>
+<div id="lo-head" class="lo-head" data-layer="front">{{这一组的总称}}</div>
+<div id="lo-n1" class="lo-name" data-layer="front">{{款名 1}}</div>
+<div id="lo-n2" class="lo-name" data-layer="front">{{款名 2}}</div>
+<div id="lo-n3" class="lo-name" data-layer="front">{{款名 3}}</div>
+<div id="lo-n4" class="lo-name" data-layer="front">{{款名 4}}</div>
+<div id="cap" class="cap" data-layer="front"></div>
+<script>
+const { A, prog, at, mix, place, look, caption, ease, $ } = CP;
+const FULL = [0, 0, 1080, 1920];
+/* 2×2：左右边距 36、格间 16；从 y=250 起，留出顶部总称与平台顶栏 */
+const CELLS = [[36, 250, 496, 610], [548, 250, 496, 610], [36, 876, 496, 610], [548, 876, 496, 610]];
+CP.render = (t) => {
+  const g = prog(t, 0, 0.35, ease.inOut);
+  const rest = prog(t, 0.35, 0.25, ease.out);
+  look("lo-head", prog(t, 0.2, 0.35, ease.out));
+  const lit = [1, 2, 3, 4].map((n) => prog(t, A("k" + n) - 0.15, 0.3, ease.out));
+  /* 第 1 格从满幅收进宫格；其余三格等它到位后再淡入（任一时刻画面不重叠） */
+  at("c1", mix(FULL, CELLS[0], g), 1);
+  at("c2", CELLS[1], rest);
+  at("c3", CELLS[2], rest);
+  at("c4", CELLS[3], rest);
+  [1, 2, 3, 4].forEach((n, i) => {
+    const show = i === 0 ? g : rest;
+    /* 没点到名的格子压暗去色（宫格成形之后才压，满幅那一刻保持原样） */
+    const dim = g * (1 - lit[i]);
+    $("lo-c" + n).dataset.filter = "brightness(" + (1 - 0.6 * dim).toFixed(2) + ") grayscale(" + dim.toFixed(2) + ")";
+    look("lo-h" + n, lit[i] * show);
+    place("lo-n" + n, CELLS[i][0] + 18, CELLS[i][1] + CELLS[i][3] - 90, lit[i] * show);
+  });
+  caption("cap", "subs", t, []);
+};
+</script>

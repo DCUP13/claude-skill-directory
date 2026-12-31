@@ -238,7 +238,6 @@ skill,yan-labs/yan-skills,agent-fleet/skill,not copied yet
 autopilot,yan-labs/yan-skills,autopilot,not copied yet
 backlink,yan-labs/yan-skills,backlink,not copied yet
 blog,yan-labs/yan-skills,blog,not copied yet
-brainmaxxing,yan-labs/yan-skills,brainmaxxing,not copied yet
 cf-cli,yan-labs/yan-skills,cf-cli,not copied yet
 codex,yan-labs/yan-skills,codex,not copied yet
 imagegen,yan-labs/yan-skills,imagegen,not copied yet
@@ -246,6 +245,7 @@ opencli,yan-labs/yan-skills,opencli,not copied yet
 rankup,yan-labs/yan-skills,rankup,not copied yet
 skill-link-check,yan-labs/yan-skills,skill-link-check,not copied yet
 write,yan-labs/yan-skills,write,not copied yet
+detecting-compromised-cloud-credentials,yanacuti1121/Yana-AI,core/skills/detecting-compromised-cloud-credentials,safety scan: aws key in files
 watch-video,yanchrisdifa/claude-skill-watch-video,skills/watch-video,not copied yet
 reunion-skill,yangdongchen66-boop/reunion-skill,.,"not copied yet, repo has no license file"
 star-skill,yanghaoraneve/star-skill,.,"not copied yet, repo has no license file"
@@ -347,19 +347,6 @@ hysteria2,yanmxa/cc-plugins,skills/setup/hysteria2,"not copied yet, repo has no 
 concise-config,yannelli/be-concise,plugins/concise/skills/concise-config,not copied yet
 concise-rules,yannelli/be-concise,plugins/concise/skills/concise-rules,not copied yet
 concise-tune,yannelli/be-concise,plugins/concise/skills/concise-tune,not copied yet
-client-archetypes,YannisKiefer/dark-psychology-skills,skills/client-archetypes,not copied yet
-cold-outreach,YannisKiefer/dark-psychology-skills,skills/cold-outreach,not copied yet
-dark-tactics-defense,YannisKiefer/dark-psychology-skills,skills/dark-tactics-defense,not copied yet
-deal-router,YannisKiefer/dark-psychology-skills,skills/deal-router,not copied yet
-discovery-power,YannisKiefer/dark-psychology-skills,skills/discovery-power,not copied yet
-frame-control,YannisKiefer/dark-psychology-skills,skills/frame-control,not copied yet
-objection-slayer,YannisKiefer/dark-psychology-skills,skills/objection-slayer,not copied yet
-operator-mindset,YannisKiefer/dark-psychology-skills,skills/operator-mindset,not copied yet
-price-anchor,YannisKiefer/dark-psychology-skills,skills/price-anchor,not copied yet
-reading-people,YannisKiefer/dark-psychology-skills,skills/reading-people,not copied yet
-risk-reversal,YannisKiefer/dark-psychology-skills,skills/risk-reversal,not copied yet
-trust-from-zero,YannisKiefer/dark-psychology-skills,skills/trust-from-zero,not copied yet
-walk-away-power,YannisKiefer/dark-psychology-skills,skills/walk-away-power,not copied yet
 harvey-specter,YannisKiefer/harvey-specter,skills/harvey-specter,not copied yet
 approve-step,yannlugrin/cc-frisk,.claude/skills/approve-step,"not copied yet, repo has no license file"
 handover-step,yannlugrin/cc-frisk,.claude/skills/handover-step,"not copied yet, repo has no license file"
@@ -544,18 +531,6 @@ yc,ychampion/ystack,skills/yc,not copied yet
 ystack-upgrade,ychampion/ystack,skills/ystack-upgrade,not copied yet
 cucumber-tests,ydbondt/shkills,.claude/skills/cucumber-tests,not copied yet
 roadmap,ydbondt/shkills,.claude/skills/roadmap,not copied yet
-check-sources,ydmitry/explain-skills,skills/check-sources,not copied yet
-cold-read,ydmitry/explain-skills,skills/cold-read,not copied yet
-deslop-prose,ydmitry/explain-skills,skills/deslop-prose,not copied yet
-draw-figures,ydmitry/explain-skills,skills/draw-figures,not copied yet
-explain-well,ydmitry/explain-skills,skills/explain-well,not copied yet
-keep-sources,ydmitry/explain-skills,skills/keep-sources,not copied yet
-present-well,ydmitry/explain-skills,skills/present-well,not copied yet
-render-page,ydmitry/explain-skills,skills/render-page,not copied yet
-render-presentation,ydmitry/explain-skills,skills/render-presentation,not copied yet
-show-well,ydmitry/explain-skills,skills/show-well,not copied yet
-skimmable-writing,ydmitry/explain-skills,skills/skimmable-writing,not copied yet
-slide-writing,ydmitry/explain-skills,skills/slide-writing,not copied yet
 skill,ye4wzp/chrome-bookmark-organizer,skill,not copied yet
 zifeiyu-ppt-skill,ye4wzp/zifeiyu-ppt-skill,.,not copied yet
 context-retrieval-loop,yeaight7/agent-powerups,plugins/codebase-maintenance/skills/context-retrieval-loop,not copied yet
@@ -715,6 +690,8 @@ easy-review,yejianqin61-cell/easy-college,skills/easy-review,not copied yet
 audit,yellowsand1/assaystone,plugins/assaystone/skills/audit,not copied yet
 setup,yellowsand1/assaystone,plugins/assaystone/skills/setup,not copied yet
 progress-report-skill,yellowyyyu/progress-report-skill,.,not copied yet
+xlsx,YemenJPT/YemenJPT-AI-Skills,skills/data-journalism/xlsx,license does not clearly allow copying: Unrecognised
+docx,YemenJPT/YemenJPT-AI-Skills,skills/editorial/docx,license does not clearly allow copying: Unrecognised
 2d-character-sketch,yenceesanjeev/2d-character-sketch,.,not copied yet
 redpen,yerdaulet-damir/redpen,skills/redpen,not copied yet
 video-edit,yerinsabraham/video-edit-skill,skills/video-edit,not copied yet
@@ -851,21 +828,6 @@ piksel-ofis-update,yigityildiz0/claude-pixel-office,skills/piksel-ofis-update,no
 kota-bandi-update,yigityildiz0/claude-usage-band,skills/kota-bandi-update,not copied yet
 yorunge-tema-update,yigityildiz0/yorunge-tema,themes/yorunge/skills/yorunge-tema-update,not copied yet
 rulai-distill,yihexiang/rulai-distill,.,not copied yet
-cai-de-two-column,yihexiang/rulai-distill,books/tongjian-wei-bundle/skills/cai-de-two-column,not copied yet
-chunchi-structure,yihexiang/rulai-distill,books/tongjian-wei-bundle/skills/chunchi-structure,not copied yet
-jiao-di-cycle,yihexiang/rulai-distill,books/tongjian-wei-bundle/skills/jiao-di-cycle,not copied yet
-mingfen-scan,yihexiang/rulai-distill,books/tongjian-wei-bundle/skills/mingfen-scan,not copied yet
-zai-de-bu-zai-xian,yihexiang/rulai-distill,books/tongjian-wei-bundle/skills/zai-de-bu-zai-xian,not copied yet
-zhiren-five-looks,yihexiang/rulai-distill,books/tongjian-wei-bundle/skills/zhiren-five-looks,not copied yet
-hanfei-upward-advice,yihexiang/rulai-distill,examples/open-bundle/skills/hanfei-upward-advice,not copied yet
-lunyu-conduct,yihexiang/rulai-distill,examples/open-bundle/skills/lunyu-conduct,not copied yet
-mengzi-refutation,yihexiang/rulai-distill,examples/open-bundle/skills/mengzi-refutation,not copied yet
-tongjian-decision-trace,yihexiang/rulai-distill,examples/open-bundle/skills/tongjian-decision-trace,not copied yet
-xunzi-learning-order,yihexiang/rulai-distill,examples/open-bundle/skills/xunzi-learning-order,not copied yet
-wangyangming-xinxue,yihexiang/rulai-distill,examples/persona-bundle/skills/wangyangming-xinxue,not copied yet
-zengguofan-xiushen,yihexiang/rulai-distill,examples/persona-bundle/skills/zengguofan-xiushen,not copied yet
-zhengbanqiao-chidu,yihexiang/rulai-distill,examples/persona-bundle/skills/zhengbanqiao-chidu,not copied yet
-five-affairs-seven-questions,yihexiang/rulai-distill,examples/sample-bundle/skills/five-affairs-seven-questions,not copied yet
 even-effort-pace-chart,yihouzenmeban/trail-running-pace,skills/even-effort-pace-chart,not copied yet
 bs-audio-report-deck,yihui-dev/skillry-skills,skills/bs-audio-report-deck,not copied yet
 bs-blue-block-company-deck,yihui-dev/skillry-skills,skills/bs-blue-block-company-deck,not copied yet
@@ -920,7 +882,6 @@ bs-steel-curve-profile-deck,yihui-dev/skillry-skills,skills/bs-steel-curve-profi
 bs-sticker-gifting-app-landing,yihui-dev/skillry-skills,skills/bs-sticker-gifting-app-landing,not copied yet
 bs-tidal-service-playbook-deck,yihui-dev/skillry-skills,skills/bs-tidal-service-playbook-deck,not copied yet
 bs-tracklane-devtool-landing,yihui-dev/skillry-skills,skills/bs-tracklane-devtool-landing,not copied yet
-aiapipk-check,yiios/llm-api-purity-check,skills/aiapipk-check,not copied yet
 download-xhs-videos,YijiaDuan/download-xhs-videos,.,not copied yet
 pull-feishu-minutes,YijiaDuan/pull-feishu-minutes,.,not copied yet
 aitoearn,yikart/AiToEarn,skills/aitoearn,license does not clearly allow copying: Proprietary
@@ -956,7 +917,6 @@ wechat-publisher,YiShu5/claude-skills,skills/wechat-publisher,not copied yet
 会记成报.skill,YiShu5/claude-skills,skills/会记成报.skill,not copied yet
 fangpian-brand-kit,YiShu5/claude-skills,skills/方片/fangpian-brand-kit,not copied yet
 fangpian-course-deck,YiShu5/claude-skills,skills/方片/fangpian-course-deck,not copied yet
-fangpian-facechat-export,YiShu5/claude-skills,skills/方片/fangpian-facechat-export,not copied yet
 日报成稿.skill,YiShu5/claude-skills,skills/日报成稿.skill,not copied yet
 code-renew,YiweiCreates/claude-skills,code-renew,not copied yet
 obsidian-link-guard,YiweiCreates/claude-skills,obsidian-link-guard,not copied yet
@@ -1890,8 +1850,6 @@ slice-video-frames,Yuki001/game-dev-skills,skills/slice-video-frames,"not copied
 brd-drafter,YuliaMelekhova/analyst-toolkit,skills/brd-drafter,not copied yet
 nfr-interrogator,YuliaMelekhova/analyst-toolkit,skills/nfr-interrogator,not copied yet
 requirements-smell-detector,YuliaMelekhova/analyst-toolkit,skills/requirements-smell-detector,not copied yet
-artiboard,yulmucoffee/artiboard,skills/artiboard,not copied yet
-healthcare-job-search,yumaheymans/carejobs-mcp,skills/healthcare-job-search,not copied yet
 html-to-pptx,yuna78/html-to-pptx,.,not copied yet
 pdf-to-pptx,yuna78/pdf-to-pptx,.,not copied yet
 blackbox,yungSNAT/reformed-agent,optional-skills/autonomous-ai-agents/blackbox,not copied yet
@@ -2105,9 +2063,6 @@ report,yuvarajvodiboina/token-doctor,skills/report,not copied yet
 yuwen-publish-precheck,yuwen-cool/yuwen-publish-precheck,.,not copied yet
 book-video-production-skill,yuwenbin121/book-video-production-skill,.,not copied yet
 McD-saver,yuxinlaile/McD-saver,.,not copied yet
-pytemplate,yuxuzi/pytemplate-uv,skills/pytemplate,not copied yet
-pytemplate-author,yuxuzi/pytemplate-uv,skills/pytemplate-author,not copied yet
-pytemplate-find,yuxuzi/pytemplate-uv,skills/pytemplate-find,not copied yet
 love-skill,YuzeHao2023/love-skill,.,not copied yet
 web-animation-skill,yuzhang-ai/web-animation-skill,.,"not copied yet, repo has no license file"
 anyapp-to-personalagents,yuzhang-zhong/AnyAPP-to-PersonalAgents,skills/anyapp-to-personalagents,not copied yet

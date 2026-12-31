@@ -1,0 +1,19 @@
+N:trulens
+D:Use when instrumenting, evaluating, tracing, or benchmarking LLM applications and AI agents with TruLens. Covers RAG Triad evaluations (Context Relevance, Groundedness, Answer Relevance), feedback function definition wit
+G:trulens ai-agents evaluation rag-triad llm-evaluation feedback-functions agent-benchmarking guardrails observability
+U[4]:
+  For validating Agent Skills specification format, frontmatter, or directory structure, use skill-standardizati
+  For Kubernetes-native agent deployment, CRDs, and Substrate sandboxes, use kagent
+  For raw OpenTelemetry export or streaming telemetry pipelines without LLM evaluation logic, use agent-observab
+  For benchmarking across broad foundation models or agent benchmarks without TruLens wrappers, use agent-benchm
+S[5]{n,action}:
+  1,When to use this skill
+  2,Route-outs
+  3,Instructions
+  4,1. Offline environment preflight
+  5,2. Initialize TruSession
+R[4]:
+  For validating Agent Skills specification format, frontmatter, or directory structure, use skill-standardizati
+  For Kubernetes-native agent deployment, CRDs, and Substrate sandboxes, use kagent
+  For raw OpenTelemetry export or streaming telemetry pipelines without LLM evaluation logic, use agent-observab
+  For benchmarking across broad foundation models or agent benchmarks without TruLens wrappers, use agent-benchm

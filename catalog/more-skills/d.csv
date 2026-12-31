@@ -138,6 +138,12 @@ spec,Daeguk-Sun/dcNess,skills/spec,not copied yet
 tech-review,Daeguk-Sun/dcNess,skills/tech-review,not copied yet
 to-issue,Daeguk-Sun/dcNess,skills/to-issue,not copied yet
 ux,Daeguk-Sun/dcNess,skills/ux,not copied yet
+api-integration-builder,daffy0208/ai-dev-standards,skills/api-integration-builder,license does not clearly allow copying: Complete terms in LICENSE.txt
+customer-support-builder,daffy0208/ai-dev-standards,skills/customer-support-builder,license does not clearly allow copying: Complete terms in LICENSE.txt
+growth-experimenter,daffy0208/ai-dev-standards,skills/growth-experimenter,license does not clearly allow copying: Complete terms in LICENSE.txt
+pricing-strategist,daffy0208/ai-dev-standards,skills/pricing-strategist,license does not clearly allow copying: Complete terms in LICENSE.txt
+product-analytics,daffy0208/ai-dev-standards,skills/product-analytics,license does not clearly allow copying: Complete terms in LICENSE.txt
+release-manager,daffy0208/ai-dev-standards,skills/release-manager,license does not clearly allow copying: Complete terms in LICENSE.txt
 daftai-chinese-copywriting,daftAI2026/daftAI-skills,skills/daftai-chinese-copywriting,"not copied yet, repo has no license file"
 daftai-chinese-technical-writing,daftAI2026/daftAI-skills,skills/daftai-chinese-technical-writing,"not copied yet, repo has no license file"
 daftai-cloudflare-billing-audit,daftAI2026/daftAI-skills,skills/daftai-cloudflare-billing-audit,"not copied yet, repo has no license file"
@@ -149,7 +155,8 @@ daftai-url-to-markdown,daftAI2026/daftAI-skills,skills/daftai-url-to-markdown,"n
 daftai-video-compositor,daftAI2026/daftAI-skills,skills/daftai-video-compositor,"not copied yet, repo has no license file"
 daftai-video-subtitler,daftAI2026/daftAI-skills,skills/daftai-video-subtitler,"not copied yet, repo has no license file"
 squadra,dagoSte/squadra,.,not copied yet
-migliora,dagoSte/squadra,migliora,not copied yet
+zod-to-form-react,daikonic-org/rune-langium,.agents/skills/zod-to-form-react,license does not clearly allow copying: FSL
+zod-to-form-vite,daikonic-org/rune-langium,.agents/skills/zod-to-form-vite,license does not clearly allow copying: FSL
 forge,DailenG/forge-workflow,skills/forge,not copied yet
 forge-code,DailenG/forge-workflow,skills/forge-code,not copied yet
 forge-design,DailenG/forge-workflow,skills/forge-design,not copied yet
@@ -472,7 +479,6 @@ migrate-to-routines,Danilqa/kombinat,packages/skills/skills/migrate-to-routines,
 review-routines,Danilqa/kombinat,packages/skills/skills/review-routines,not copied yet
 write-routines,Danilqa/kombinat,packages/skills/skills/write-routines,not copied yet
 write-webhook-gates,Danilqa/kombinat,packages/skills/skills/write-webhook-gates,not copied yet
-blue-pencil,danjdewhurst/blue-pencil,skills/blue-pencil,not copied yet
 eu-ai-act-skill,dankofly/eu-ai-act-skill,.,not copied yet
 dagx-agi-kernel,dankofly/perfectify,skill/dagx-agi-kernel,not copied yet
 production-architecture-guardian,dankofly/production-architecture-guardian,.,not copied yet
@@ -482,7 +488,6 @@ ghostspend-setup,danmackenz/ghostspend,skills/ghostspend-setup,not copied yet
 spec-writer,dannwaneri/spec-writer,.,"not copied yet, repo has no license file"
 maui-device-loop,DannyKeys/mobile-canvas-claude,skills/maui-device-loop,not copied yet
 mobile-device,DannyKeys/mobile-canvas-claude,skills/mobile-device,not copied yet
-aegis,Dannykkh/skill-olympus,skills/aegis,not copied yet
 agent-md-refactor,Dannykkh/skill-olympus,skills/agent-md-refactor,not copied yet
 agent-team,Dannykkh/skill-olympus,skills/agent-team,not copied yet
 agent-team-codex,Dannykkh/skill-olympus,skills/agent-team-codex,not copied yet
@@ -491,7 +496,6 @@ antigravity-mnemo,Dannykkh/skill-olympus,skills/antigravity-mnemo,not copied yet
 api-handoff,Dannykkh/skill-olympus,skills/api-handoff,not copied yet
 api-tester,Dannykkh/skill-olympus,skills/api-tester,not copied yet
 argos,Dannykkh/skill-olympus,skills/argos,not copied yet
-atlas,Dannykkh/skill-olympus,skills/atlas,not copied yet
 auto-continue-loop,Dannykkh/skill-olympus,skills/auto-continue-loop,not copied yet
 autoresearch,Dannykkh/skill-olympus,skills/autoresearch,not copied yet
 biz-strategy,Dannykkh/skill-olympus,skills/biz-strategy,not copied yet
@@ -502,7 +506,6 @@ codex,Dannykkh/skill-olympus,skills/codex,not copied yet
 codex-mnemo,Dannykkh/skill-olympus,skills/codex-mnemo,not copied yet
 command-creator,Dannykkh/skill-olympus,skills/command-creator,not copied yet
 commit-work,Dannykkh/skill-olympus,skills/commit-work,not copied yet
-consistency-audit,Dannykkh/skill-olympus,skills/consistency-audit,not copied yet
 crafting-effective-readmes,Dannykkh/skill-olympus,skills/crafting-effective-readmes,not copied yet
 daily-meeting-update,Dannykkh/skill-olympus,skills/daily-meeting-update,not copied yet
 data-visualization,Dannykkh/skill-olympus,skills/data-visualization,not copied yet
@@ -535,10 +538,8 @@ gs-certification,Dannykkh/skill-olympus,skills/gs-certification,not copied yet
 health-data,Dannykkh/skill-olympus,skills/health-data,not copied yet
 hestia,Dannykkh/skill-olympus,skills/hestia,not copied yet
 humanizer,Dannykkh/skill-olympus,skills/humanizer,not copied yet
-iris,Dannykkh/skill-olympus,skills/iris,not copied yet
 jira,Dannykkh/skill-olympus,skills/jira,not copied yet
 ko-en-translator,Dannykkh/skill-olympus,skills/ko-en-translator,not copied yet
-llm-provider-setup,Dannykkh/skill-olympus,skills/llm-provider-setup,not copied yet
 manage-skills,Dannykkh/skill-olympus,skills/manage-skills,not copied yet
 marp-slide,Dannykkh/skill-olympus,skills/marp-slide,not copied yet
 meme-factory,Dannykkh/skill-olympus,skills/meme-factory,not copied yet
@@ -635,12 +636,6 @@ senior-software-developer,daochild/agents-config,instructions/skills/senior-soft
 senior-solidity-auditor,daochild/agents-config,instructions/skills/senior-solidity-auditor,not copied yet
 senior-ux-ui-designer,daochild/agents-config,instructions/skills/senior-ux-ui-designer,not copied yet
 excel-to-json,dapih/cobaduluk,skills/excel-to-json,not copied yet
-visualkan-diagram,dapih/visualkan,skills/visualkan-diagram,not copied yet
-visualkan-infographic,dapih/visualkan,skills/visualkan-infographic,not copied yet
-visualkan-mindmap,dapih/visualkan,skills/visualkan-mindmap,not copied yet
-visualkan-mockup,dapih/visualkan,skills/visualkan-mockup,not copied yet
-visualkan-presentation,dapih/visualkan,skills/visualkan-presentation,not copied yet
-visualkan-whiteboard,dapih/visualkan,skills/visualkan-whiteboard,not copied yet
 rtl-slides,darajoukar/reveal-rtl,plugins/reveal-rtl/skills/rtl-slides,not copied yet
 brandkit,Darcos-Loft/fluid,brandkit,not copied yet
 design-system,Darcos-Loft/fluid,design-system,not copied yet
@@ -923,57 +918,26 @@ datadog-app,datadog-labs/claude-code-plugin,skills/datadog-app,not copied yet
 ddtoolsets,datadog-labs/claude-code-plugin,skills/ddtoolsets,not copied yet
 ddviz,datadog-labs/claude-code-plugin,skills/ddviz,not copied yet
 visualizations,datadog-labs/claude-code-plugin,skills/visualizations,not copied yet
-daily-progress-report,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/Analytics/daily-progress-report,not copied yet
-productivity-analyzer,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/Analytics/productivity-analyzer,not copied yet
-project-kpi-dashboard,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/Analytics/project-kpi-dashboard,not copied yet
-bim-clash-detection,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/BIM-Analysis/bim-clash-detection,not copied yet
-bim-classification-ai,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/BIM-Analysis/bim-classification-ai,not copied yet
-bim-validation-report,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/BIM-Analysis/bim-validation-report,not copied yet
-co2-carbon-footprint,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/BIM-Analysis/co2-carbon-footprint,not copied yet
 ifc-qto-extraction,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/BIM-Analysis/ifc-qto-extraction,not copied yet
-progress-photo-analyzer,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/BIM-Analysis/progress-photo-analyzer,not copied yet
 nobim-image-generator,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/BIM-Visualization/nobim-image-generator,not copied yet
-batch-cad-converter,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/CAD-Converters/batch-cad-converter,not copied yet
-dgn-to-excel,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/CAD-Converters/dgn-to-excel,not copied yet
-dwg-to-excel,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/CAD-Converters/dwg-to-excel,not copied yet
-excel-to-bim,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/CAD-Converters/excel-to-bim,not copied yet
-excel-to-rvt,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/CAD-Converters/excel-to-rvt,not copied yet
 ifc-to-excel,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/CAD-Converters/ifc-to-excel,not copied yet
-rvt-to-excel,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/CAD-Converters/rvt-to-excel,not copied yet
-rvt-to-ifc,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/CAD-Converters/rvt-to-ifc,not copied yet
 cwicr-assembly-builder,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/CWICR-Database/cwicr-assembly-builder,not copied yet
-cwicr-bid-analyzer,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/CWICR-Database/cwicr-bid-analyzer,not copied yet
-cwicr-change-order,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/CWICR-Database/cwicr-change-order,not copied yet
-cwicr-comparison-tool,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/CWICR-Database/cwicr-comparison-tool,not copied yet
 cwicr-cost-calculator,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/CWICR-Database/cwicr-cost-calculator,not copied yet
-cwicr-crew-optimizer,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/CWICR-Database/cwicr-crew-optimizer,not copied yet
-cwicr-data-loader,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/CWICR-Database/cwicr-data-loader,not copied yet
-cwicr-data-validator,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/CWICR-Database/cwicr-data-validator,not copied yet
 cwicr-equipment-planner,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/CWICR-Database/cwicr-equipment-planner,not copied yet
-cwicr-escalation,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/CWICR-Database/cwicr-escalation,not copied yet
-cwicr-historical-cost,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/CWICR-Database/cwicr-historical-cost,not copied yet
 cwicr-labor-scheduler,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/CWICR-Database/cwicr-labor-scheduler,not copied yet
 cwicr-location-factor,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/CWICR-Database/cwicr-location-factor,not copied yet
 cwicr-material-procurement,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/CWICR-Database/cwicr-material-procurement,not copied yet
 cwicr-material-substitution,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/CWICR-Database/cwicr-material-substitution,not copied yet
-cwicr-multilingual,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/CWICR-Database/cwicr-multilingual,not copied yet
 cwicr-overhead-markup,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/CWICR-Database/cwicr-overhead-markup,not copied yet
 cwicr-productivity-tracker,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/CWICR-Database/cwicr-productivity-tracker,not copied yet
 cwicr-quantity-matcher,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/CWICR-Database/cwicr-quantity-matcher,not copied yet
-cwicr-rate-updater,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/CWICR-Database/cwicr-rate-updater,not copied yet
 cwicr-report-generator,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/CWICR-Database/cwicr-report-generator,not copied yet
 cwicr-resource-analyzer,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/CWICR-Database/cwicr-resource-analyzer,not copied yet
 cwicr-risk-calculator,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/CWICR-Database/cwicr-risk-calculator,not copied yet
 cwicr-schedule-integrator,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/CWICR-Database/cwicr-schedule-integrator,not copied yet
-cwicr-subcontractor,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/CWICR-Database/cwicr-subcontractor,not copied yet
-cwicr-takeoff-helper,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/CWICR-Database/cwicr-takeoff-helper,not copied yet
-cwicr-unit-converter,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/CWICR-Database/cwicr-unit-converter,not copied yet
 cwicr-value-engineering,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/CWICR-Database/cwicr-value-engineering,not copied yet
 cwicr-waste-calculator,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/CWICR-Database/cwicr-waste-calculator,not copied yet
-cwicr-work-breakdown,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/CWICR-Database/cwicr-work-breakdown,not copied yet
 semantic-search-cwicr,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/CWICR-Database/semantic-search-cwicr,not copied yet
-as-built-tracker,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/Closeout/as-built-tracker,not copied yet
-warranty-tracker,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/Closeout/warranty-tracker,not copied yet
 bim-cost-estimation-cwicr,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/Cost-Management/bim-cost-estimation-cwicr,not copied yet
 budget-variance-analyzer,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/Cost-Management/budget-variance-analyzer,not copied yet
 cash-flow-forecaster,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/Cost-Management/cash-flow-forecaster,not copied yet
@@ -984,19 +948,12 @@ subcontractor-payment-tracker,datadrivenconstruction/DDC_Skills_for_AI_Agents_in
 as-built-documentation,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/Document-Control/as-built-documentation,not copied yet
 contract-clause-analyzer,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/Document-Control/contract-clause-analyzer,not copied yet
 meeting-minutes-generator,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/Document-Control/meeting-minutes-generator,not copied yet
-rfi-management,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/Document-Control/rfi-management,not copied yet
-submittal-tracker,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/Document-Control/submittal-tracker,not copied yet
 daily-report-generator,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/Field-Operations/daily-report-generator,not copied yet
 progress-photo-analyzer,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/Field-Operations/progress-photo-analyzer,not copied yet
-punch-list-manager,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/Field-Operations/punch-list-manager,not copied yet
-safety-inspection,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/Field-Operations/safety-inspection,not copied yet
 5000-projects-analysis,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/Kaggle-Notebooks/5000-projects-analysis,not copied yet
-bid-analysis-comparator,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/Procurement/bid-analysis-comparator,not copied yet
 material-procurement-tracker,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/Procurement/material-procurement-tracker,not copied yet
-material-tracker,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/Procurement/material-tracker,not copied yet
 subcontractor-prequalification,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/Procurement/subcontractor-prequalification,not copied yet
 project-closeout-checklist,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/Project-Closeout/project-closeout-checklist,not copied yet
-punch-list-manager,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/Project-Closeout/punch-list-manager,not copied yet
 equipment-fleet-manager,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/Resource-Management/equipment-fleet-manager,not copied yet
 labor-allocation,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/Resource-Management/labor-allocation,not copied yet
 labor-productivity-analyzer,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/Resource-Management/labor-productivity-analyzer,not copied yet
@@ -1006,8 +963,6 @@ weather-impact-scheduler,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Cons
 bim-to-schedule-4d,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/Schedule-Management/bim-to-schedule-4d,not copied yet
 critical-path-analyzer,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/Schedule-Management/critical-path-analyzer,not copied yet
 schedule-delay-analyzer,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/Schedule-Management/schedule-delay-analyzer,not copied yet
-carbon-calculator,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/Sustainability/carbon-calculator,not copied yet
-co2-carbon-footprint,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,1_DDC_Toolkit/Sustainability/co2-carbon-footprint,not copied yet
 data-evolution-analysis,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,2_DDC_Book/1.1-Data-Evolution/data-evolution-analysis,not copied yet
 historical-data-manager,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,2_DDC_Book/1.1-Data-Evolution/historical-data-manager,not copied yet
 data-silo-detection,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,2_DDC_Book/1.2-Data-Silos-Integration/data-silo-detection,not copied yet
@@ -1022,15 +977,11 @@ xml-reader,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,2_DDC
 ontology-mapper,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,2_DDC_Book/2.2-Open-Data-Standards/ontology-mapper,not copied yet
 open-data-integrator,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,2_DDC_Book/2.2-Open-Data-Standards/open-data-integrator,not copied yet
 price-api,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,2_DDC_Book/2.2-Open-Data-Standards/price-api,not copied yet
-weather-api,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,2_DDC_Book/2.2-Open-Data-Standards/weather-api,not copied yet
 df-merger,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,2_DDC_Book/2.3-Pandas-LLM-Analysis/df-merger,not copied yet
 llm-data-automation,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,2_DDC_Book/2.3-Pandas-LLM-Analysis/llm-data-automation,not copied yet
 pandas-construction-analysis,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,2_DDC_Book/2.3-Pandas-LLM-Analysis/pandas-construction-analysis,not copied yet
 rag-construction,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,2_DDC_Book/2.3-Pandas-LLM-Analysis/rag-construction,not copied yet
 cad-to-data,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,2_DDC_Book/2.4-PDF-CAD-to-Data/cad-to-data,not copied yet
-drawing-analyzer,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,2_DDC_Book/2.4-PDF-CAD-to-Data/drawing-analyzer,not copied yet
-image-to-data,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,2_DDC_Book/2.4-PDF-CAD-to-Data/image-to-data,not copied yet
-pdf-to-structured,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,2_DDC_Book/2.4-PDF-CAD-to-Data/pdf-to-structured,not copied yet
 specification-extractor,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,2_DDC_Book/2.4-PDF-CAD-to-Data/specification-extractor,not copied yet
 data-model-designer,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,2_DDC_Book/2.5-Data-Modeling-Standards/data-model-designer,not copied yet
 standards-compliance-checker,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,2_DDC_Book/2.5-Data-Modeling-Standards/standards-compliance-checker,not copied yet
@@ -1039,54 +990,37 @@ data-lineage-tracker,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construc
 data-quality-check,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,2_DDC_Book/2.6-Data-Quality-Validation/data-quality-check,not copied yet
 validation-rules-builder,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,2_DDC_Book/2.6-Data-Quality-Validation/validation-rules-builder,not copied yet
 cost-estimation-resource,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,2_DDC_Book/3.1-Cost-Estimation/cost-estimation-resource,not copied yet
-estimate-builder,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,2_DDC_Book/3.1-Cost-Estimation/estimate-builder,not copied yet
 historical-cost-analyzer,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,2_DDC_Book/3.1-Cost-Estimation/historical-cost-analyzer,not copied yet
-labor-rate,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,2_DDC_Book/3.1-Cost-Estimation/labor-rate,not copied yet
 unit-price-database-manager,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,2_DDC_Book/3.1-Cost-Estimation/unit-price-database-manager,not copied yet
 auto-estimate-generator,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,2_DDC_Book/3.2-QTO-Auto-Estimates/auto-estimate-generator,not copied yet
-bim-qto,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,2_DDC_Book/3.2-QTO-Auto-Estimates/bim-qto,not copied yet
-qto-report,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,2_DDC_Book/3.2-QTO-Auto-Estimates/qto-report,not copied yet
-4d-simulation,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,2_DDC_Book/3.3-4D-BIM-CO2-Simulation/4d-simulation,not copied yet
 co2-estimation,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,2_DDC_Book/3.3-4D-BIM-CO2-Simulation/co2-estimation,not copied yet
-gantt-chart,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,2_DDC_Book/3.3-4D-BIM-CO2-Simulation/gantt-chart,not copied yet
 lifecycle-carbon-calculator,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,2_DDC_Book/3.3-4D-BIM-CO2-Simulation/lifecycle-carbon-calculator,not copied yet
 resource-leveler,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,2_DDC_Book/3.3-4D-BIM-CO2-Simulation/resource-leveler,not copied yet
-erp-data-extractor,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,2_DDC_Book/3.4-ERP-Integration/erp-data-extractor,not copied yet
 interoperability-analyzer,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,2_DDC_Book/3.5-Interoperability/interoperability-analyzer,not copied yet
 data-visualization,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,2_DDC_Book/4.1-Analytics-KPI-Dashboard/data-visualization,not copied yet
 decision-support,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,2_DDC_Book/4.1-Analytics-KPI-Dashboard/decision-support,not copied yet
 kpi-dashboard,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,2_DDC_Book/4.1-Analytics-KPI-Dashboard/kpi-dashboard,not copied yet
 predictive-analytics-construction,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,2_DDC_Book/4.1-Analytics-KPI-Dashboard/predictive-analytics-construction,not copied yet
 scenario-planner,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,2_DDC_Book/4.1-Analytics-KPI-Dashboard/scenario-planner,not copied yet
-airflow-dag,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,2_DDC_Book/4.2-ETL-Automation/airflow-dag,not copied yet
 etl-pipeline,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,2_DDC_Book/4.2-ETL-Automation/etl-pipeline,not copied yet
 pdf-report-generator,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,2_DDC_Book/4.2-ETL-Automation/pdf-report-generator,not copied yet
-workflow-automation,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,2_DDC_Book/4.2-ETL-Automation/workflow-automation,not copied yet
 bim-consistency-checker,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,2_DDC_Book/4.3-BIM-Validation-Pipeline/bim-consistency-checker,not copied yet
 bim-validation-pipeline,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,2_DDC_Book/4.3-BIM-Validation-Pipeline/bim-validation-pipeline,not copied yet
 clash-resolution-analyzer,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,2_DDC_Book/4.3-BIM-Validation-Pipeline/clash-resolution-analyzer,not copied yet
 ids-checker,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,2_DDC_Book/4.3-BIM-Validation-Pipeline/ids-checker,not copied yet
 big-data-analysis,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,2_DDC_Book/4.4-Vector-Search-BigData/big-data-analysis,not copied yet
 parquet-converter,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,2_DDC_Book/4.4-Vector-Search-BigData/parquet-converter,not copied yet
-vector-search,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,2_DDC_Book/4.4-Vector-Search-BigData/vector-search,not copied yet
-cost-prediction,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,2_DDC_Book/4.5-ML-Cost-Prediction/cost-prediction,not copied yet
 duration-prediction,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,2_DDC_Book/4.5-ML-Cost-Prediction/duration-prediction,not copied yet
 ml-model-builder,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,2_DDC_Book/4.5-ML-Cost-Prediction/ml-model-builder,not copied yet
 ml-model-retrainer,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,2_DDC_Book/4.5-ML-Cost-Prediction/ml-model-retrainer,not copied yet
 schedule-forecaster,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,2_DDC_Book/4.5-ML-Cost-Prediction/schedule-forecaster,not copied yet
 digital-maturity-assessment,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,2_DDC_Book/5.1-Digital-Maturity-Strategy/digital-maturity-assessment,not copied yet
-llm-document-extraction,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,3_DDC_Insights/AI-Agents/llm-document-extraction,not copied yet
-multi-agent-estimation,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,3_DDC_Insights/AI-Agents/multi-agent-estimation,not copied yet
 n8n-cost-estimation,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,3_DDC_Insights/Automation-Workflows/n8n-cost-estimation,not copied yet
 n8n-daily-report,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,3_DDC_Insights/Automation-Workflows/n8n-daily-report,not copied yet
 n8n-photo-report,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,3_DDC_Insights/Automation-Workflows/n8n-photo-report,not copied yet
 n8n-project-management,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,3_DDC_Insights/Automation-Workflows/n8n-project-management,not copied yet
 n8n-pto-pipeline,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,3_DDC_Insights/Automation-Workflows/n8n-pto-pipeline,not copied yet
-telegram-field-bot,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,3_DDC_Insights/Field-Automation/telegram-field-bot,not copied yet
-voice-to-report,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,3_DDC_Insights/Field-Automation/voice-to-report,not copied yet
 uberization-readiness,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,3_DDC_Insights/Open-Data-Transparency/uberization-readiness,not copied yet
-compliance-tracker,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,3_DDC_Insights/Safety-Quality/compliance-tracker,not copied yet
-incident-reporting,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,3_DDC_Insights/Safety-Quality/incident-reporting,not copied yet
 quality-control-workflow,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,3_DDC_Insights/Safety-Quality/quality-control-workflow,not copied yet
 safety-inspection-checklist,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,3_DDC_Insights/Safety-Quality/safety-inspection-checklist,not copied yet
 toolbox-talk-generator,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,3_DDC_Insights/Safety-Quality/toolbox-talk-generator,not copied yet
@@ -1095,60 +1029,29 @@ delay-analysis,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,3
 look-ahead-scheduler,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,3_DDC_Insights/Schedule-Optimization/look-ahead-scheduler,not copied yet
 resource-allocation-optimizer,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,3_DDC_Insights/Schedule-Optimization/resource-allocation-optimizer,not copied yet
 schedule-compression,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,3_DDC_Insights/Schedule-Optimization/schedule-compression,not copied yet
-change-order-manager,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,4_DDC_Curated/Contract-Legal/change-order-manager,not copied yet
-claims-documentation,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,4_DDC_Curated/Contract-Legal/claims-documentation,not copied yet
 contract-clause-extractor,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,4_DDC_Curated/Contract-Legal/contract-clause-extractor,not copied yet
-lien-waiver-tracker,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,4_DDC_Curated/Contract-Legal/lien-waiver-tracker,not copied yet
-input-validation,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,4_DDC_Curated/Data-Validation/input-validation,not copied yet
-schema-validation,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,4_DDC_Curated/Data-Validation/schema-validation,not copied yet
 docx-construction,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,4_DDC_Curated/Document-Generation/docx-construction,not copied yet
 email-construction,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,4_DDC_Curated/Document-Generation/email-construction,not copied yet
-pdf-construction,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,4_DDC_Curated/Document-Generation/pdf-construction,not copied yet
 pptx-construction,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,4_DDC_Curated/Document-Generation/pptx-construction,not copied yet
 xlsx-construction,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,4_DDC_Curated/Document-Generation/xlsx-construction,not copied yet
 budget-variance-analyzer,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,4_DDC_Curated/Financial-Management/budget-variance-analyzer,not copied yet
 cashflow-forecaster,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,4_DDC_Curated/Financial-Management/cashflow-forecaster,not copied yet
 payment-application-processor,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,4_DDC_Curated/Financial-Management/payment-application-processor,not copied yet
 retention-tracker,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,4_DDC_Curated/Financial-Management/retention-tracker,not copied yet
-few-shot-examples,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,4_DDC_Curated/Prompt-Engineering/few-shot-examples,not copied yet
-prompt-templates,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,4_DDC_Curated/Prompt-Engineering/prompt-templates,not copied yet
 continuous-learning,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,4_DDC_Curated/Quality-Assurance/continuous-learning,not copied yet
 security-review-construction,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,4_DDC_Curated/Quality-Assurance/security-review-construction,not copied yet
 verification-loop-construction,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,4_DDC_Curated/Quality-Assurance/verification-loop-construction,not copied yet
 ai-act-compliance,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,5_DDC_Innovative/ai-act-compliance,not copied yet
 ai-agent-orchestration,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,5_DDC_Innovative/ai-agent-orchestration,not copied yet
-as-built-documentation,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,5_DDC_Innovative/as-built-documentation,not copied yet
 bim-visual-programming-automation,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,5_DDC_Innovative/bim-visual-programming-automation,not copied yet
-capacity-planning,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,5_DDC_Innovative/capacity-planning,not copied yet
-change-order-analysis,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,5_DDC_Innovative/change-order-analysis,not copied yet
-clash-detection-analysis,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,5_DDC_Innovative/clash-detection-analysis,not copied yet
-contractor-matching-ai,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,5_DDC_Innovative/contractor-matching-ai,not copied yet
 defect-detection-ai,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,5_DDC_Innovative/defect-detection-ai,not copied yet
-digital-twin-sync,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,5_DDC_Innovative/digital-twin-sync,not copied yet
-document-classification-nlp,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,5_DDC_Innovative/document-classification-nlp,not copied yet
-drone-site-survey,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,5_DDC_Innovative/drone-site-survey,not copied yet
 embodied-carbon-esg,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,5_DDC_Innovative/embodied-carbon-esg,not copied yet
-energy-simulation,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,5_DDC_Innovative/energy-simulation,not copied yet
-enterprise-risk-aggregator,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,5_DDC_Innovative/enterprise-risk-aggregator,not copied yet
-environmental-monitoring,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,5_DDC_Innovative/environmental-monitoring,not copied yet
 equipment-telematics,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,5_DDC_Innovative/equipment-telematics,not copied yet
 generative-ai-design,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,5_DDC_Innovative/generative-ai-design,not copied yet
 ifc-data-extraction,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,5_DDC_Innovative/ifc-data-extraction,not copied yet
-labor-productivity-analytics,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,5_DDC_Innovative/labor-productivity-analytics,not copied yet
 material-passports-circular,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,5_DDC_Innovative/material-passports-circular,not copied yet
-material-tracking-iot,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,5_DDC_Innovative/material-tracking-iot,not copied yet
-n8n-workflow-automation,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,5_DDC_Innovative/n8n-workflow-automation,not copied yet
-open-construction-estimate,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,5_DDC_Innovative/open-construction-estimate,not copied yet
-permit-tracking-automation,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,5_DDC_Innovative/permit-tracking-automation,not copied yet
-portfolio-dashboard,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,5_DDC_Innovative/portfolio-dashboard,not copied yet
-prefab-optimization,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,5_DDC_Innovative/prefab-optimization,not copied yet
 progress-monitoring-cv,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,5_DDC_Innovative/progress-monitoring-cv,not copied yet
-resource-pool-optimizer,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,5_DDC_Innovative/resource-pool-optimizer,not copied yet
-risk-assessment-ml,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,5_DDC_Innovative/risk-assessment-ml,not copied yet
-safety-compliance-checker,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,5_DDC_Innovative/safety-compliance-checker,not copied yet
 sensor-data-aggregator,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,5_DDC_Innovative/sensor-data-aggregator,not copied yet
-site-logistics-optimization,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,5_DDC_Innovative/site-logistics-optimization,not copied yet
-weather-impact-analysis,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,5_DDC_Innovative/weather-impact-analysis,not copied yet
 oce-bim-takeoff,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,6_OpenConstructionERP/oce-bim-takeoff,not copied yet
 oce-cost-browser,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,6_OpenConstructionERP/oce-cost-browser,not copied yet
 oce-estimate-boq,datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction,6_OpenConstructionERP/oce-estimate-boq,not copied yet
@@ -1180,7 +1083,6 @@ datarobot-agent-assist,datarobot-oss/datarobot-agent-skills,skills/datarobot-age
 agent-assist-build,datarobot-oss/datarobot-agent-skills,skills/datarobot-agent-assist/agent-assist-build,not copied yet
 agent-assist-deploy-workload,datarobot-oss/datarobot-agent-skills,skills/datarobot-agent-assist/agent-assist-deploy-workload,not copied yet
 agent-assist-simulate,datarobot-oss/datarobot-agent-skills,skills/datarobot-agent-assist/agent-assist-simulate,not copied yet
-datarobot-agent-harden,datarobot-oss/datarobot-agent-skills,skills/datarobot-agent-harden,not copied yet
 datarobot-agent-llm-selection,datarobot-oss/datarobot-agent-skills,skills/datarobot-agent-llm-selection,not copied yet
 datarobot-app-framework-cicd,datarobot-oss/datarobot-agent-skills,skills/datarobot-app-framework-cicd,not copied yet
 datarobot-connectivity-datastore-sql,datarobot-oss/datarobot-agent-skills,skills/datarobot-connectivity-datastore-sql,not copied yet
@@ -1189,7 +1091,6 @@ datarobot-data-preparation,datarobot-oss/datarobot-agent-skills,skills/datarobot
 datarobot-discover,datarobot-oss/datarobot-agent-skills,skills/datarobot-discover,not copied yet
 datarobot-external-agent-monitoring,datarobot-oss/datarobot-agent-skills,skills/datarobot-external-agent-monitoring,not copied yet
 datarobot-feature-engineering,datarobot-oss/datarobot-agent-skills,skills/datarobot-feature-engineering,not copied yet
-datarobot-gap-analysis,datarobot-oss/datarobot-agent-skills,skills/datarobot-gap-analysis,not copied yet
 datarobot-model-deployment,datarobot-oss/datarobot-agent-skills,skills/datarobot-model-deployment,not copied yet
 datarobot-model-explainability,datarobot-oss/datarobot-agent-skills,skills/datarobot-model-explainability,not copied yet
 datarobot-model-monitoring,datarobot-oss/datarobot-agent-skills,skills/datarobot-model-monitoring,not copied yet
@@ -1234,7 +1135,6 @@ flutter-ui,datit309/supergraph,plugins/supergraph/skills/flutter-ui,not copied y
 frontend-design,datit309/supergraph,plugins/supergraph/skills/frontend-design,not copied yet
 handoff,datit309/supergraph,plugins/supergraph/skills/handoff,not copied yet
 integration,datit309/supergraph,plugins/supergraph/skills/integration,not copied yet
-mobile-agent,datit309/supergraph,plugins/supergraph/skills/mobile-agent,not copied yet
 plan,datit309/supergraph,plugins/supergraph/skills/plan,not copied yet
 prd,datit309/supergraph,plugins/supergraph/skills/prd,not copied yet
 prototype,datit309/supergraph,plugins/supergraph/skills/prototype,not copied yet
@@ -1246,10 +1146,8 @@ tdd,datit309/supergraph,plugins/supergraph/skills/tdd,not copied yet
 triage,datit309/supergraph,plugins/supergraph/skills/triage,not copied yet
 verify,datit309/supergraph,plugins/supergraph/skills/verify,not copied yet
 vibesec,datit309/supergraph,plugins/supergraph/skills/vibesec,not copied yet
-video-demo,datit309/supergraph,plugins/supergraph/skills/video-demo,not copied yet
 video-shotcraft,datit309/supergraph,plugins/supergraph/skills/video-shotcraft,not copied yet
 zoom-out,datit309/supergraph,plugins/supergraph/skills/zoom-out,not copied yet
-agent-prompt-engineer,DattaDhebe/ape,skills/agent-prompt-engineer,not copied yet
 dashdom-reader,DattaDhebe/dashdom,integrations/dashdom-reader/skills/dashdom-reader,not copied yet
 dashdom,DattaDhebe/dashdom,integrations/dashdom/skills/dashdom,not copied yet
 motion-ui-videos,dauletbekalim/motion-ui-videos,skills/motion-ui-videos,not copied yet
@@ -1274,27 +1172,6 @@ passage-glossary,davebream/claude-of-alexandria,plugins/claude-of-alexandria/ski
 pericope-delimitation,davebream/claude-of-alexandria,plugins/claude-of-alexandria/skills/pericope-delimitation,not copied yet
 smoke-test,davebream/claude-of-alexandria,plugins/claude-of-alexandria/skills/smoke-test,not copied yet
 study-team,davebream/claude-of-alexandria,plugins/claude-of-alexandria/skills/study-team,not copied yet
-agent-cli,daveebbelaar/bama,skills/code/agent-cli,not copied yet
-improve-architecture,daveebbelaar/bama,skills/code/improve-architecture,not copied yet
-os-integrations,daveebbelaar/bama,skills/code/os-integrations,not copied yet
-performance,daveebbelaar/bama,skills/code/performance,not copied yet
-swift-swiftui,daveebbelaar/bama,skills/code/swift-swiftui,not copied yet
-app-icon,daveebbelaar/bama,skills/design/app-icon,not copied yet
-design-from-app,daveebbelaar/bama,skills/design/design-from-app,not copied yet
-design-kit,daveebbelaar/bama,skills/design/design-kit,not copied yet
-design-system,daveebbelaar/bama,skills/design/design-system,not copied yet
-layout-grid,daveebbelaar/bama,skills/design/layout-grid,not copied yet
-mac-design,daveebbelaar/bama,skills/design/mac-design,not copied yet
-ux-design,daveebbelaar/bama,skills/design/ux-design,not copied yet
-clone,daveebbelaar/bama,skills/plan/clone,not copied yet
-research,daveebbelaar/bama,skills/plan/research,not copied yet
-user-stories,daveebbelaar/bama,skills/plan/user-stories,not copied yet
-build-and-verify,daveebbelaar/bama,skills/ship/build-and-verify,not copied yet
-improve-loop,daveebbelaar/bama,skills/ship/improve-loop,not copied yet
-test-mac-app,daveebbelaar/bama,skills/ship/test-mac-app,not copied yet
-app-brief,daveebbelaar/bama,skills/start/app-brief,not copied yet
-bama,daveebbelaar/bama,skills/start/bama,not copied yet
-new-mac-app,daveebbelaar/bama,skills/start/new-mac-app,not copied yet
 openspec-apply-change,davekruse/phaser,.claude/skills/openspec-apply-change,not copied yet
 openspec-archive-change,davekruse/phaser,.claude/skills/openspec-archive-change,not copied yet
 openspec-explore,davekruse/phaser,.claude/skills/openspec-explore,not copied yet
@@ -1631,8 +1508,6 @@ api-provider-topup,daymade/claude-code-skills,api-provider-topup,not copied yet
 app-evolver,daymade/claude-code-skills,app-evolver,not copied yet
 auto-repo-setup,daymade/claude-code-skills,auto-repo-setup,not copied yet
 bilibili-source,daymade/claude-code-skills,bilibili-source,not copied yet
-cli-demo-generator,daymade/claude-code-skills,cli-demo-generator,not copied yet
-cloudflare-troubleshooting,daymade/claude-code-skills,cloudflare-troubleshooting,not copied yet
 competitors-analysis,daymade/claude-code-skills,competitors-analysis,not copied yet
 cookie-copy,daymade/claude-code-skills,cookie-copy,not copied yet
 data-analysis-discipline,daymade/claude-code-skills,data-analysis-discipline,not copied yet
@@ -1715,7 +1590,6 @@ gemini-history-analyzer,daymade/claude-code-skills,gemini-history-analyzer,not c
 ghostty-use,daymade/claude-code-skills,ghostty-use,not copied yet
 git-safety-net,daymade/claude-code-skills,git-safety-net,not copied yet
 github-contributor,daymade/claude-code-skills,github-contributor,not copied yet
-github-ops,daymade/claude-code-skills,github-ops,not copied yet
 github-repo-rescue,daymade/claude-code-skills,github-repo-rescue,not copied yet
 github-review-pr,daymade/claude-code-skills,github-review-pr,not copied yet
 github-sensitive-data-cleanup,daymade/claude-code-skills,github-sensitive-data-cleanup,not copied yet
@@ -1735,9 +1609,6 @@ openclaw-model-switch,daymade/claude-code-skills,openclaw-model-switch,not copie
 peer-message,daymade/claude-code-skills,peer-message,not copied yet
 product-analysis,daymade/claude-code-skills,product-analysis,not copied yet
 product-growth,daymade/claude-code-skills,product-growth,not copied yet
-prompt-optimizer,daymade/claude-code-skills,prompt-optimizer,not copied yet
-promptfoo-evaluation,daymade/claude-code-skills,promptfoo-evaluation,not copied yet
-qa-expert,daymade/claude-code-skills,qa-expert,not copied yet
 repomix-safe-mixer,daymade/claude-code-skills,repomix-safe-mixer,not copied yet
 repomix-unmixer,daymade/claude-code-skills,repomix-unmixer,not copied yet
 report-with-html,daymade/claude-code-skills,report-with-html,not copied yet
@@ -1747,12 +1618,10 @@ skill-evolver,daymade/claude-code-skills,skill-evolver,not copied yet
 slides-creator,daymade/claude-code-skills,slides-creator,not copied yet
 sol-orchestrator,daymade/claude-code-skills,sol-orchestrator,not copied yet
 spa-to-edge-ssr,daymade/claude-code-skills,spa-to-edge-ssr,not copied yet
-teams-channel-post-writer,daymade/claude-code-skills,teams-channel-post-writer,not copied yet
 terraform-skill,daymade/claude-code-skills,terraform-skill,not copied yet
 tibo-reset-codex,daymade/claude-code-skills,tibo-reset-codex,not copied yet
 tunnel-doctor,daymade/claude-code-skills,tunnel-doctor,not copied yet
 twitter-reader,daymade/claude-code-skills,twitter-reader,not copied yet
-ui-designer,daymade/claude-code-skills,ui-designer,not copied yet
 varun-reset-antigravity,daymade/claude-code-skills,varun-reset-antigravity,not copied yet
 video-comparer,daymade/claude-code-skills,video-comparer,not copied yet
 windows-remote-desktop-connection-doctor,daymade/claude-code-skills,windows-remote-desktop-connection-doctor,not copied yet
@@ -1863,6 +1732,7 @@ store-sort,dbhq-uk/trello-skill,skills/store-sort,not copied yet
 trello,dbhq-uk/trello-skill,skills/trello,not copied yet
 vela,dbhq-uk/vela-skill,skills/vela,not copied yet
 verve,dbhq-uk/verve-skill,skills/verve,not copied yet
+coordinator,dbmcco/tmux-beads-loops,.claude/skills/coordinator,SKILL.md has no name or description
 create-pr,dbpolito/skills,skills/create-pr,license does not clearly allow copying: none
 doc-driven,dbpolito/skills,skills/doc-driven,license does not clearly allow copying: none
 get-pr-ready,dbpolito/skills,skills/get-pr-ready,license does not clearly allow copying: none
@@ -1957,7 +1827,6 @@ marketplace-create-extension,dcc-mcp/dcc-mcp-core,skills/marketplace-create-exte
 marketplace-publish-extension,dcc-mcp/dcc-mcp-core,skills/marketplace-publish-extension,not copied yet
 mesh-ops,dcc-mcp/dcc-mcp-core,skills/mesh-ops,not copied yet
 spatial-interchange,dcc-mcp/dcc-mcp-core,skills/spatial-interchange,not copied yet
-opengeo,dcefferty/OpenGEO,.claude/skills/opengeo,not copied yet
 skill-advisor,Dcrr1717/skill-advisor,.,not copied yet
 naverstock-api-skill,dd3ok/naverstock-api-skill,.,not copied yet
 grant-budget,ddanntheman/GrantForge,plugins/grantforge/skills/grant-budget,not copied yet
@@ -1969,7 +1838,6 @@ grant-review,ddanntheman/GrantForge,plugins/grantforge/skills/grant-review,not c
 grant-setup,ddanntheman/GrantForge,plugins/grantforge/skills/grant-setup,not copied yet
 grant-tracker,ddanntheman/GrantForge,plugins/grantforge/skills/grant-tracker,not copied yet
 house-style,ddanntheman/GrantForge,plugins/grantforge/skills/house-style,not copied yet
-skill,ddkbs/sketchy,skill,not copied yet
 voce,DdosUnoIL/Cloude-voiceOp,skills/voce,not copied yet
 decision-models,ddtcorex/agent-dev-skills,plugins/maestro-craft/skills/decision-models,not copied yet
 principles-from-own-writing,ddtcorex/agent-dev-skills,plugins/maestro-craft/skills/principles-from-own-writing,not copied yet
@@ -2198,8 +2066,6 @@ superstack-teach,debabsah/superstack,skills/superstack-teach,not copied yet
 superstack-value,debabsah/superstack,skills/superstack-value,not copied yet
 superstack-verify,debabsah/superstack,skills/superstack-verify,not copied yet
 free-my-arch,debba/free-my-arch,.,not copied yet
-agent-readiness,deboste/agent-readiness,skills/agent-readiness,not copied yet
-atlas-agent-readiness,deboste/agent-readiness,skills/atlas-agent-readiness,not copied yet
 api-contract-review,decebals/claude-code-java,skills/api-contract-review,not copied yet
 architecture-review,decebals/claude-code-java,skills/architecture-review,not copied yet
 changelog-generator,decebals/claude-code-java,skills/changelog-generator,not copied yet
@@ -2499,7 +2365,6 @@ tvchart,deeleeramone/PyWry,pywry/pywry/mcp/skills/tvchart,not copied yet
 animation-styles,deenukhan/animation-styles,.,not copied yet
 stick-figure-shorts,deenukhan/stick-figure-shorts,.,"not copied yet, repo has no license file"
 story-animator,deenukhan/story-animator,skills/story-animator,not copied yet
-mneme,deepbluemoon/mneme,skills/mneme,not copied yet
 deep-init,deepfusionlabs/deep-init,skills/deep-init,not copied yet
 api,deepread-tech/skills,skills/api,not copied yet
 bank-statements,deepread-tech/skills,skills/bank-statements,not copied yet
@@ -2529,7 +2394,6 @@ optimize,DefaultPerson/agent-setup,.claude/skills/optimize,not copied yet
 repo-maintain,DefaultPerson/agent-setup,.claude/skills/repo-maintain,not copied yet
 ui-polish,DefaultPerson/agent-setup,.claude/skills/ui-polish,not copied yet
 simplify,DefaultPerson/agent-setup,.codex/skills/simplify,not copied yet
-factiq,defog-ai/factiq-plugin,skills/factiq,not copied yet
 draft-pr-description,defold/defold,.agents/skills/draft-pr-description,not copied yet
 benchmark-editor-load-time,defold/defold,editor/.codex/skills/benchmark-editor-load-time,not copied yet
 cljfx,defold/defold,editor/.codex/skills/cljfx,not copied yet
@@ -2562,7 +2426,6 @@ data-display-and-selection,dembrandt/dembrandt-skills,skills/data-display-and-se
 dembrandt,dembrandt/dembrandt-skills,skills/dembrandt,not copied yet
 domain-expert-configuration,dembrandt/dembrandt-skills,skills/domain-expert-configuration,not copied yet
 elevation-and-depth,dembrandt/dembrandt-skills,skills/elevation-and-depth,not copied yet
-extract-design-from-website,dembrandt/dembrandt-skills,skills/extract-design-from-website,not copied yet
 form-design,dembrandt/dembrandt-skills,skills/form-design,not copied yet
 generate-ui-from-brand,dembrandt/dembrandt-skills,skills/generate-ui-from-brand,not copied yet
 gestalt-ui-organisation,dembrandt/dembrandt-skills,skills/gestalt-ui-organisation,not copied yet
@@ -2576,12 +2439,10 @@ modal-and-overlay-patterns,dembrandt/dembrandt-skills,skills/modal-and-overlay-p
 modular-scale-typography,dembrandt/dembrandt-skills,skills/modular-scale-typography,not copied yet
 motion-and-storytelling,dembrandt/dembrandt-skills,skills/motion-and-storytelling,not copied yet
 nielsen-usability-heuristics,dembrandt/dembrandt-skills,skills/nielsen-usability-heuristics,not copied yet
-node-graph-editors,dembrandt/dembrandt-skills,skills/node-graph-editors,not copied yet
 notifications-and-recovery,dembrandt/dembrandt-skills,skills/notifications-and-recovery,not copied yet
 operational-expert-tool-ui,dembrandt/dembrandt-skills,skills/operational-expert-tool-ui,not copied yet
 performance-and-web-vitals,dembrandt/dembrandt-skills,skills/performance-and-web-vitals,not copied yet
 real-world-metaphors,dembrandt/dembrandt-skills,skills/real-world-metaphors,not copied yet
-rebuild-website-from-measurement,dembrandt/dembrandt-skills,skills/rebuild-website-from-measurement,not copied yet
 repeated-component-alignment,dembrandt/dembrandt-skills,skills/repeated-component-alignment,not copied yet
 responsive-paradigms,dembrandt/dembrandt-skills,skills/responsive-paradigms,not copied yet
 scroll-areas,dembrandt/dembrandt-skills,skills/scroll-areas,not copied yet
@@ -2711,7 +2572,6 @@ english-coaching,denys-petryniak/nativish,skills/english-coaching,not copied yet
 agent-log,denysdovhan/agents,skills/agent-log,not copied yet
 commit,denysdovhan/agents,skills/commit,not copied yet
 interactive-debugging,denysdovhan/agents,skills/interactive-debugging,not copied yet
-readable-code,denysdovhan/agents,skills/readable-code,not copied yet
 department,denysm/wiki-kit,skills/department,not copied yet
 foreman,denysm/wiki-kit,skills/foreman,not copied yet
 wrap,denysm/wiki-kit,skills/wrap,not copied yet
@@ -2873,7 +2733,6 @@ theme-switch-transitions,designeraashish/skills,skills/theme-switch-transitions,
 orchestrator,designlesshq/designless-agent,skills/orchestrator,not copied yet
 1c-acceptance-record,Desko77/claude-code-skills-1c,skills/1c-acceptance-record,not copied yet
 1c-behavior-explain,Desko77/claude-code-skills-1c,skills/1c-behavior-explain,not copied yet
-1c-bsl-check,Desko77/claude-code-skills-1c,skills/1c-bsl-check,not copied yet
 1c-bsl-validate,Desko77/claude-code-skills-1c,skills/1c-bsl-validate,not copied yet
 1c-bsp-api,Desko77/claude-code-skills-1c,skills/1c-bsp-api,not copied yet
 1c-bsp-command,Desko77/claude-code-skills-1c,skills/1c-bsp-command,not copied yet
@@ -2890,8 +2749,6 @@ orchestrator,designlesshq/designless-agent,skills/orchestrator,not copied yet
 1c-cfe-init,Desko77/claude-code-skills-1c,skills/1c-cfe-init,not copied yet
 1c-cfe-patch-method,Desko77/claude-code-skills-1c,skills/1c-cfe-patch-method,not copied yet
 1c-cfe-validate,Desko77/claude-code-skills-1c,skills/1c-cfe-validate,not copied yet
-1c-change-package,Desko77/claude-code-skills-1c,skills/1c-change-package,not copied yet
-1c-change-spec,Desko77/claude-code-skills-1c,skills/1c-change-spec,not copied yet
 1c-code-review,Desko77/claude-code-skills-1c,skills/1c-code-review,not copied yet
 1c-config-index,Desko77/claude-code-skills-1c,skills/1c-config-index,not copied yet
 1c-config-router,Desko77/claude-code-skills-1c,skills/1c-config-router,not copied yet
@@ -2931,7 +2788,6 @@ orchestrator,designlesshq/designless-agent,skills/orchestrator,not copied yet
 1c-interface-validate,Desko77/claude-code-skills-1c,skills/1c-interface-validate,not copied yet
 1c-mcp-toolkit,Desko77/claude-code-skills-1c,skills/1c-mcp-toolkit,not copied yet
 1c-meta-compile,Desko77/claude-code-skills-1c,skills/1c-meta-compile,not copied yet
-1c-meta-decompile,Desko77/claude-code-skills-1c,skills/1c-meta-decompile,not copied yet
 1c-meta-edit,Desko77/claude-code-skills-1c,skills/1c-meta-edit,not copied yet
 1c-meta-info,Desko77/claude-code-skills-1c,skills/1c-meta-info,not copied yet
 1c-meta-remove,Desko77/claude-code-skills-1c,skills/1c-meta-remove,not copied yet
@@ -2943,7 +2799,6 @@ orchestrator,designlesshq/designless-agent,skills/orchestrator,not copied yet
 1c-naparnik,Desko77/claude-code-skills-1c,skills/1c-naparnik,not copied yet
 1c-platform-docs,Desko77/claude-code-skills-1c,skills/1c-platform-docs,not copied yet
 1c-query-optimization,Desko77/claude-code-skills-1c,skills/1c-query-optimization,not copied yet
-1c-query-validate,Desko77/claude-code-skills-1c,skills/1c-query-validate,not copied yet
 1c-rls-perf-connect,Desko77/claude-code-skills-1c,skills/1c-rls-perf-connect,not copied yet
 1c-role-compile,Desko77/claude-code-skills-1c,skills/1c-role-compile,not copied yet
 1c-role-edit,Desko77/claude-code-skills-1c,skills/1c-role-edit,not copied yet
@@ -2957,7 +2812,6 @@ orchestrator,designlesshq/designless-agent,skills/orchestrator,not copied yet
 1c-ssl-patterns,Desko77/claude-code-skills-1c,skills/1c-ssl-patterns,not copied yet
 1c-storage-ops,Desko77/claude-code-skills-1c,skills/1c-storage-ops,not copied yet
 1c-subsystem-compile,Desko77/claude-code-skills-1c,skills/1c-subsystem-compile,not copied yet
-1c-subsystem-edit,Desko77/claude-code-skills-1c,skills/1c-subsystem-edit,not copied yet
 1c-subsystem-info,Desko77/claude-code-skills-1c,skills/1c-subsystem-info,not copied yet
 1c-subsystem-validate,Desko77/claude-code-skills-1c,skills/1c-subsystem-validate,not copied yet
 1c-support-state,Desko77/claude-code-skills-1c,skills/1c-support-state,not copied yet
@@ -3000,7 +2854,6 @@ v8unpack-cf,Desko77/claude-code-skills-1c,skills/v8unpack-cf,not copied yet
 zup-hr-api-reference,Desko77/claude-code-skills-1c,skills/zup-hr-api-reference,not copied yet
 handelsregister,DespotB/handelsregister-cli,skills/handelsregister,not copied yet
 translate-book,deusyu/translate-book,.,not copied yet
-translate-book-design,deusyu/translate-book,.agents/skills/translate-book-design,not copied yet
 freelance-manager,deuwi/freelance-manager,.,not copied yet
 license,deuxksy/ai-agent-skill,plugins/dev/skills/license,"not copied yet, repo has no license file"
 mise,deuxksy/ai-agent-skill,plugins/dev/skills/mise,"not copied yet, repo has no license file"
@@ -3055,12 +2908,7 @@ instagram-leads,dev-ashishk/instagram-leads-skill,skills/instagram-leads,not cop
 dsl-daily-news-briefer,dev-dsquaredlabs/claude-mastery-series,Claude-Code-Agent/1-Build-Your-First-Skill/dsl-daily-news-briefer,not copied yet
 dsl-daily-news-briefer,dev-dsquaredlabs/claude-mastery-series,Claude-Code-Agent/2-Build-the-Sense-Tool/dsl-daily-news-briefer,not copied yet
 dsl-daily-news-briefer,dev-dsquaredlabs/claude-mastery-series,Claude-Code-Agent/3-Give-the-Agent-an-Output/dsl-daily-news-briefer,not copied yet
-skills,Dev-GOM/claude-code-marketplace,plugins/auto-release-manager/skills,not copied yet
-skills,Dev-GOM/claude-code-marketplace,plugins/blender-toolkit/skills,not copied yet
-skills,Dev-GOM/claude-code-marketplace,plugins/browser-pilot/skills,not copied yet
-unity-compile-fixer,Dev-GOM/claude-code-marketplace,plugins/unity-dev-toolkit/skills/unity-compile-fixer,not copied yet
 unity-scene-optimizer,Dev-GOM/claude-code-marketplace,plugins/unity-dev-toolkit/skills/unity-scene-optimizer,not copied yet
-unity-script-validator,Dev-GOM/claude-code-marketplace,plugins/unity-dev-toolkit/skills/unity-script-validator,not copied yet
 unity-template-generator,Dev-GOM/claude-code-marketplace,plugins/unity-dev-toolkit/skills/unity-template-generator,not copied yet
 unity-test-runner,Dev-GOM/claude-code-marketplace,plugins/unity-dev-toolkit/skills/unity-test-runner,not copied yet
 unity-ui-selector,Dev-GOM/claude-code-marketplace,plugins/unity-dev-toolkit/skills/unity-ui-selector,not copied yet
@@ -3651,9 +3499,6 @@ agents-md,devbrother2024/skills,agents-md,not copied yet
 artifact-design,devbrother2024/skills,artifact-design,not copied yet
 autofix,devbrother2024/skills,autofix,not copied yet
 deep-interview,devbrother2024/skills,deep-interview,not copied yet
-build-pdf,devcelio/resume-template,skills/build-pdf,not copied yet
-create-resume,devcelio/resume-template,skills/create-resume,not copied yet
-tailor-resume,devcelio/resume-template,skills/tailor-resume,not copied yet
 oatda-check-balance,devcsde/oatda-skills,skills/oatda-check-balance,not copied yet
 oatda-compare-models,devcsde/oatda-skills,skills/oatda-compare-models,not copied yet
 oatda-generate-image,devcsde/oatda-skills,skills/oatda-generate-image,not copied yet
@@ -3666,6 +3511,7 @@ oatda-translate-audio,devcsde/oatda-skills,skills/oatda-translate-audio,not copi
 oatda-video-ad-creator,devcsde/oatda-skills,skills/oatda-video-ad-creator,not copied yet
 oatda-video-status,devcsde/oatda-skills,skills/oatda-video-status,not copied yet
 oatda-vision-analysis,devcsde/oatda-skills,skills/oatda-vision-analysis,not copied yet
+hear-music,devcui/useai-skills,skills/music/hear-music,license does not clearly allow copying: NonCommercial
 don-apis,developer-overheid-nl/skills-developer-overheid-nl,skills/don-apis,not copied yet
 don-data,developer-overheid-nl/skills-developer-overheid-nl,skills/don-data,not copied yet
 don-front-end,developer-overheid-nl/skills-developer-overheid-nl,skills/don-front-end,not copied yet
@@ -3717,11 +3563,9 @@ write-mermaid-diagram,developer239/michals-opencode-cookbook,src/skills/write-me
 write-onboarding-command,developer239/michals-opencode-cookbook,src/skills/write-onboarding-command,"not copied yet, repo has no license file"
 write-skill,developer239/michals-opencode-cookbook,src/skills/write-skill,"not copied yet, repo has no license file"
 council,developerjillur/all-cli-council,skills/council,not copied yet
-agent-qa-run-review,DevelopersGlobal/ai-agent-skills,skills/agent-qa-run-review,not copied yet
 ai-output-validation,DevelopersGlobal/ai-agent-skills,skills/ai-output-validation,not copied yet
 api-design,DevelopersGlobal/ai-agent-skills,skills/api-design,not copied yet
 ci-cd-pipelines,DevelopersGlobal/ai-agent-skills,skills/ci-cd-pipelines,not copied yet
-citruscoastai,DevelopersGlobal/ai-agent-skills,skills/citruscoastai,not copied yet
 code-explanation,DevelopersGlobal/ai-agent-skills,skills/code-explanation,not copied yet
 code-review,DevelopersGlobal/ai-agent-skills,skills/code-review,not copied yet
 context-loading,DevelopersGlobal/ai-agent-skills,skills/context-loading,not copied yet
@@ -3750,11 +3594,6 @@ surgical-changes,DevelopersGlobal/ai-agent-skills,skills/surgical-changes,not co
 task-decomposition,DevelopersGlobal/ai-agent-skills,skills/task-decomposition,not copied yet
 test-driven-development,DevelopersGlobal/ai-agent-skills,skills/test-driven-development,not copied yet
 think-before-coding,DevelopersGlobal/ai-agent-skills,skills/think-before-coding,not copied yet
-youtube-community-management,DevelopersGlobal/ai-agent-skills,skills/youtube-community-management,not copied yet
-youtube-content-planning,DevelopersGlobal/ai-agent-skills,skills/youtube-content-planning,not copied yet
-youtube-discovery-packaging,DevelopersGlobal/ai-agent-skills,skills/youtube-discovery-packaging,not copied yet
-youtube-performance-review,DevelopersGlobal/ai-agent-skills,skills/youtube-performance-review,not copied yet
-youtube-video-production,DevelopersGlobal/ai-agent-skills,skills/youtube-video-production,not copied yet
 bulk-reader,devendrakushwah/glimpse,skills/bulk-reader,"not copied yet, repo has no license file"
 council,devergehq/locus,skills/council,not copied yet
 creative,devergehq/locus,skills/creative,not copied yet
@@ -3781,7 +3620,6 @@ science,devergehq/locus,skills/science,not copied yet
 security,devergehq/locus,skills/security,not copied yet
 spotkit,Devesh-Shirsath/spotkit,.,not copied yet
 crew,DevGonzi/claude-crew,skills/crew,not copied yet
-social-media-ad-design,Devilkil/social-media-ad-design-skill,skills/social-media-ad-design,not copied yet
 LUDDITE_KR,devjun7/LUDDITE_KR,.,not copied yet
 github-seo,devkindhq/github-seo-skill,skills/github-seo,not copied yet
 brand-identity-sheet,devkindhq/ideogram-ai-toolkit,skills/brand-identity-sheet,not copied yet
@@ -3802,7 +3640,6 @@ social-marketing-asset-generator,devkindhq/ideogram-ai-toolkit,skills/social-mar
 upscale-image-workflow,devkindhq/ideogram-ai-toolkit,skills/upscale-image-workflow,not copied yet
 world-builder,devkindhq/ideogram-ai-toolkit,skills/world-builder,not copied yet
 routineos,devkindhq/routineos,skills/routineos,not copied yet
-routineos-migrate,devkindhq/routineos,skills/routineos-migrate,not copied yet
 house-style,devkindhq/routineos,templates/content-calendar/skills/house-style,not copied yet
 reply-style,devkindhq/routineos,templates/inbox-triage/skills/reply-style,not copied yet
 multi-tenant-fullstack-crud-skill,DevN-gr/multi-tenant-fullstack-crud-skill,.,not copied yet
@@ -3820,7 +3657,6 @@ engg-refactor,devnadeemashraf/engg-skills-suite,skills/engg-refactor,not copied 
 engg-research,devnadeemashraf/engg-skills-suite,skills/engg-research,not copied yet
 engg-roadmap,devnadeemashraf/engg-skills-suite,skills/engg-roadmap,not copied yet
 engg-ship,devnadeemashraf/engg-skills-suite,skills/engg-ship,not copied yet
-skills-atlas,devohmycode/skills-atlas,skills/skills-atlas,not copied yet
 add-package,devoncarew/flutter-slipstream,skills/add-package,not copied yet
 slipstream-inspector,devoncarew/flutter-slipstream,skills/slipstream-inspector,not copied yet
 slipstream-packages,devoncarew/flutter-slipstream,skills/slipstream-packages,not copied yet
@@ -3847,6 +3683,7 @@ web-scraper,devrudals/master-of,sandbox/mock-claude/skills/web-scraper,not copie
 dart-unit-test,devrudals/master-of,sandbox/mock-gemini/skills/dart-unit-test,not copied yet
 flutter-preview,devrudals/master-of,sandbox/mock-gemini/skills/flutter-preview,not copied yet
 craft,devsolux/storytold,skills/craft,not copied yet
+devian,devwinsoft/devian,skills/devian,SKILL.md has no name or description
 dekh-bhai,dewanshparashar/dekh-bhai,skills/dekh-bhai,not copied yet
 dekh-bro,dewanshparashar/dekh-bhai,skills/dekh-bro,not copied yet
 undekh-bhai,dewanshparashar/dekh-bhai,skills/undekh-bhai,not copied yet
@@ -3949,25 +3786,18 @@ diagrid-setup,diagridio/catalyst-ai,skills/diagrid-setup,not copied yet
 diagrid-workflow-determinism,diagridio/catalyst-ai,skills/diagrid-workflow-determinism,not copied yet
 diagrid-workflow-from-diagram,diagridio/catalyst-ai,skills/diagrid-workflow-from-diagram,not copied yet
 diagrid-workflow-scaffold,diagridio/catalyst-ai,skills/diagrid-workflow-scaffold,not copied yet
-ace-tool,Dianel555/DSkills,skills/ace-tool,not copied yet
 agent-wiki,Dianel555/DSkills,skills/agent-wiki,not copied yet
 capability-evolver,Dianel555/DSkills,skills/capability-evolver,not copied yet
 cc-agy,Dianel555/DSkills,skills/cc-agy,not copied yet
 cc-codex,Dianel555/DSkills,skills/cc-codex,not copied yet
 codex-cc,Dianel555/DSkills,skills/codex-cc,not copied yet
 context7,Dianel555/DSkills,skills/context7,not copied yet
-exa,Dianel555/DSkills,skills/exa,not copied yet
 github-trending-analyzer,Dianel555/DSkills,skills/github-trending-analyzer,not copied yet
 grill-me,Dianel555/DSkills,skills/grill-me,not copied yet
-grok-search,Dianel555/DSkills,skills/grok-search,not copied yet
 ledger-tasks-yylo,Dianel555/DSkills,skills/ledger-tasks-yylo,not copied yet
 literature-searcher,Dianel555/DSkills,skills/literature-searcher,not copied yet
 ontoly,Dianel555/DSkills,skills/ontoly,not copied yet
 plan-ledger-tasks-yylo,Dianel555/DSkills,skills/plan-ledger-tasks-yylo,not copied yet
-sequential-think,Dianel555/DSkills,skills/sequential-think,not copied yet
-serena,Dianel555/DSkills,skills/serena,not copied yet
-time,Dianel555/DSkills,skills/time,not copied yet
-wiki-yylo,Dianel555/DSkills,skills/wiki-yylo,not copied yet
 business-model-canvas,diaryofamademan/skills,business-model-canvas,not copied yet
 check-your-premises,diaryofamademan/skills,check-your-premises,not copied yet
 cold-outreach,diaryofamademan/skills,cold-outreach,not copied yet
@@ -8839,39 +8669,7 @@ profit-leak-scan,Digital-Darts/profit-leak-scan,.,not copied yet
 marketing-context-create,digital-hunch/saas-marketing-os,.claude/skills/marketing-context-create,not copied yet
 marketing-context-update,digital-hunch/saas-marketing-os,.claude/skills/marketing-context-update,not copied yet
 remember,Digital-Process-Tools/claude-remember,skills/remember,not copied yet
-api-contract,digitaldreams/tuhin,skills/api-contract,not copied yet
-architecture,digitaldreams/tuhin,skills/architecture,not copied yet
-blast-radius,digitaldreams/tuhin,skills/blast-radius,not copied yet
-code-standards,digitaldreams/tuhin,skills/code-standards,not copied yet
-ddd-symfony,digitaldreams/tuhin,skills/ddd-symfony,not copied yet
-deployment,digitaldreams/tuhin,skills/deployment,not copied yet
-design-system,digitaldreams/tuhin,skills/design-system,not copied yet
-information-architecture,digitaldreams/tuhin,skills/information-architecture,not copied yet
-llm-eval,digitaldreams/tuhin,skills/llm-eval,not copied yet
-log-analyzer,digitaldreams/tuhin,skills/log-analyzer,not copied yet
-manual-test-cases,digitaldreams/tuhin,skills/manual-test-cases,not copied yet
-performance-audit,digitaldreams/tuhin,skills/performance-audit,not copied yet
-quality-audit,digitaldreams/tuhin,skills/quality-audit,not copied yet
-readability-sweep,digitaldreams/tuhin,skills/readability-sweep,not copied yet
-red-first,digitaldreams/tuhin,skills/red-first,not copied yet
-release-notes,digitaldreams/tuhin,skills/release-notes,not copied yet
-requirement-intake,digitaldreams/tuhin,skills/requirement-intake,not copied yet
-requirements,digitaldreams/tuhin,skills/requirements,not copied yet
-review,digitaldreams/tuhin,skills/review,not copied yet
-security-audit,digitaldreams/tuhin,skills/security-audit,not copied yet
-symfony-ai-agent,digitaldreams/tuhin,skills/symfony-ai-agent,not copied yet
-symfony-ai-chat,digitaldreams/tuhin,skills/symfony-ai-chat,not copied yet
 symfony-ai-platform,digitaldreams/tuhin,skills/symfony-ai-platform,not copied yet
-system-design,digitaldreams/tuhin,skills/system-design,not copied yet
-system-modeling,digitaldreams/tuhin,skills/system-modeling,not copied yet
-system-one,digitaldreams/tuhin,skills/system-one,not copied yet
-task-breakdown,digitaldreams/tuhin,skills/task-breakdown,not copied yet
-task-workflow,digitaldreams/tuhin,skills/task-workflow,not copied yet
-technical-article,digitaldreams/tuhin,skills/technical-article,not copied yet
-understand,digitaldreams/tuhin,skills/understand,not copied yet
-user-journey-map,digitaldreams/tuhin,skills/user-journey-map,not copied yet
-vsa,digitaldreams/tuhin,skills/vsa,not copied yet
-wireframe,digitaldreams/tuhin,skills/wireframe,not copied yet
 accrual-desk,digitalgym/aipathway-standards,plugins/bot-team/skills/accrual-desk,not copied yet
 after-hours-desk,digitalgym/aipathway-standards,plugins/bot-team/skills/after-hours-desk,not copied yet
 ageing-monday,digitalgym/aipathway-standards,plugins/bot-team/skills/ageing-monday,not copied yet
@@ -9520,8 +9318,6 @@ ucp,display-design-studio/skills,skills/ucp,"not copied yet, repo has no license
 ultracave,display-design-studio/skills,skills/ultracave,"not copied yet, repo has no license file"
 product-film,display-dev/product-film,skills/product-film,not copied yet
 visualize,display-dev/skill,claude/skills/visualize,not copied yet
-display-dev,display-dev/skill,connector/display-dev,not copied yet
-display-dev,display-dev/skill,skills/display-dev,not copied yet
 claude-animation-skill,DisturbedMediaGroup/claude-animation-skill,.,not copied yet
 blooby,divyanshu-patil/blooby,packages/cli/skill/blooby,not copied yet
 liepin-cli,dizhouid-lgtm/liepin-ai-loop-recruiting,.claude/skills/liepin-cli,not copied yet
@@ -9537,9 +9333,6 @@ webfetch,Djarvur/cc-websearch,skills/webfetch,not copied yet
 websearch,Djarvur/cc-websearch,skills/websearch,not copied yet
 go-ultimate,Djarvur/go-ultimate,skills/go-ultimate,not copied yet
 ponytail-review,Djarvur/go-ultimate,skills/ponytail-review,not copied yet
-pr-simplify,Djarvur/go-ultimate,skills/pr-simplify,not copied yet
-technical-documentation,Djarvur/go-ultimate,skills/technical-documentation,not copied yet
-test-audit,Djarvur/go-ultimate,skills/test-audit,not copied yet
 ir-search,djfksjd/ir-search,skills/ir-search,not copied yet
 sole-search,djfksjd/sole-search,skills/sole-search,not copied yet
 audit,djjay0131/agentic-governance,plugin/skills/audit,"not copied yet, repo has no license file"
@@ -9678,11 +9471,6 @@ why,dmae97/omk,packages/coding-agent/resources/pstack/skills/why,not copied yet
 herdr,dmae97/omk,packages/coding-agent/resources/skills/herdr,not copied yet
 omk-tencent-memory,dmae97/omk,packages/coding-agent/resources/skills/omk-tencent-memory,not copied yet
 launch-my-site,dmakam/launch-my-site,.,not copied yet
-api-design,dmamulashvili/dotnet-agent-kit,template/.claude/skills/api-design,not copied yet
-conventional-commits,dmamulashvili/dotnet-agent-kit,template/.claude/skills/conventional-commits,not copied yet
-dotnet-architecture,dmamulashvili/dotnet-agent-kit,template/.claude/skills/dotnet-architecture,not copied yet
-postgresql,dmamulashvili/dotnet-agent-kit,template/.claude/skills/postgresql,not copied yet
-tdd,dmamulashvili/dotnet-agent-kit,template/.claude/skills/tdd,not copied yet
 purchasing-guide-generator,dmccreary/claude-skills,optional-skills/purchasing-guide-generator,"not copied yet, repo has no license file"
 add-xapi-events-to-microsim,dmccreary/claude-skills,skills/add-xapi-events-to-microsim,"not copied yet, repo has no license file"
 arxiv-paper-generator,dmccreary/claude-skills,skills/arxiv-paper-generator,"not copied yet, repo has no license file"
@@ -9804,42 +9592,114 @@ immersive-web-design,DMonkey0908/erp-ui-design-system,dist/claude/immersive-web-
 mobile-app-design,DMonkey0908/erp-ui-design-system,dist/claude/mobile-app-design,not copied yet
 learn-from-materials,dmoshehun-prog/learn-from-materials,.,not copied yet
 dnote,dnote/agent-skills,skills/dnote,not copied yet
-accessibility,DnsQueen/orcinus-skills,skills/accessibility,not copied yet
-api-and-interface-design,DnsQueen/orcinus-skills,skills/api-and-interface-design,not copied yet
-architecture,DnsQueen/orcinus-skills,skills/architecture,not copied yet
-ask-questions-if-underspecified,DnsQueen/orcinus-skills,skills/ask-questions-if-underspecified,not copied yet
-breaking-change,DnsQueen/orcinus-skills,skills/breaking-change,not copied yet
-build,DnsQueen/orcinus-skills,skills/build,not copied yet
-codebase-knowledge-builder,DnsQueen/orcinus-skills,skills/codebase-knowledge-builder,not copied yet
-database-designer,DnsQueen/orcinus-skills,skills/database-designer,not copied yet
-diagnosing-bugs,DnsQueen/orcinus-skills,skills/diagnosing-bugs,not copied yet
-finalize,DnsQueen/orcinus-skills,skills/finalize,not copied yet
-frontend-architecture,DnsQueen/orcinus-skills,skills/frontend-architecture,not copied yet
-frontend-data-contracts,DnsQueen/orcinus-skills,skills/frontend-data-contracts,not copied yet
-frontend-optimistic-mutations,DnsQueen/orcinus-skills,skills/frontend-optimistic-mutations,not copied yet
-handoff,DnsQueen/orcinus-skills,skills/handoff,not copied yet
-i18n,DnsQueen/orcinus-skills,skills/i18n,not copied yet
-idea-calibrate,DnsQueen/orcinus-skills,skills/idea-calibrate,not copied yet
-idea-capture,DnsQueen/orcinus-skills,skills/idea-capture,not copied yet
-incomplete-refactor,DnsQueen/orcinus-skills,skills/incomplete-refactor,not copied yet
 independent-review,DnsQueen/orcinus-skills,skills/independent-review,not copied yet
-issue-triage,DnsQueen/orcinus-skills,skills/issue-triage,not copied yet
-mcp-builder,DnsQueen/orcinus-skills,skills/mcp-builder,not copied yet
-monitoring,DnsQueen/orcinus-skills,skills/monitoring,not copied yet
-monitoring-observability,DnsQueen/orcinus-skills,skills/monitoring-observability,not copied yet
-mutation-testing,DnsQueen/orcinus-skills,skills/mutation-testing,not copied yet
-mutation-testing-python,DnsQueen/orcinus-skills,skills/mutation-testing-python,not copied yet
-orcinus,DnsQueen/orcinus-skills,skills/orcinus,not copied yet
-orcinus-verify,DnsQueen/orcinus-skills,skills/orcinus-verify,not copied yet
-performance-optimization,DnsQueen/orcinus-skills,skills/performance-optimization,not copied yet
-refactor,DnsQueen/orcinus-skills,skills/refactor,not copied yet
-registry-publish,DnsQueen/orcinus-skills,skills/registry-publish,not copied yet
-scaffold,DnsQueen/orcinus-skills,skills/scaffold,not copied yet
-security-review,DnsQueen/orcinus-skills,skills/security-review,not copied yet
-skill-creator,DnsQueen/orcinus-skills,skills/skill-creator,not copied yet
-visual-regression,DnsQueen/orcinus-skills,skills/visual-regression,not copied yet
-waza,DnsQueen/orcinus-skills,skills/waza,not copied yet
-webapp-testing,DnsQueen/orcinus-skills,skills/webapp-testing,not copied yet
+security-review,DnsQueen/orcinus-skills,skills/security-review,"safety scan: npm in files, stripe key in files"
+when-building-semantic-search-use-agentdb-vector-search,DNYoussef/ai-chrome-extension,.claude/skills/agentdb/when-building-semantic-search-use-agentdb-vector-search,SKILL.md has no name or description
+when-implementing-adaptive-learning-use-reasoningbank-agentdb,DNYoussef/ai-chrome-extension,.claude/skills/agentdb/when-implementing-adaptive-learning-use-reasoningbank-agentdb,SKILL.md has no name or description
+when-implementing-persistent-memory-use-agentdb-memory,DNYoussef/ai-chrome-extension,.claude/skills/agentdb/when-implementing-persistent-memory-use-agentdb-memory,SKILL.md has no name or description
+when-optimizing-vector-search-use-agentdb-optimization,DNYoussef/ai-chrome-extension,.claude/skills/agentdb/when-optimizing-vector-search-use-agentdb-optimization,SKILL.md has no name or description
+when-training-rl-agents-use-agentdb-learning,DNYoussef/ai-chrome-extension,.claude/skills/agentdb/when-training-rl-agents-use-agentdb-learning,SKILL.md has no name or description
+when-using-advanced-vector-search-use-agentdb-advanced,DNYoussef/ai-chrome-extension,.claude/skills/agentdb/when-using-advanced-vector-search-use-agentdb-advanced,SKILL.md has no name or description
+ml-training-debugger,DNYoussef/ai-chrome-extension,.claude/skills/ml-training-debugger,SKILL.md has no name or description
+when-deploying-cloud-swarm-use-flow-nexus-swarm,DNYoussef/ai-chrome-extension,.claude/skills/platform/when-deploying-cloud-swarm-use-flow-nexus-swarm,SKILL.md has no name or description
+when-training-neural-networks-use-flow-nexus-neural,DNYoussef/ai-chrome-extension,.claude/skills/platform/when-training-neural-networks-use-flow-nexus-neural,SKILL.md has no name or description
+when-using-flow-nexus-platform-use-flow-nexus-platform,DNYoussef/ai-chrome-extension,.claude/skills/platform/when-using-flow-nexus-platform-use-flow-nexus-platform,SKILL.md has no name or description
+when-configuring-sandbox-security-use-sandbox-configurator,DNYoussef/ai-chrome-extension,.claude/skills/specialized-tools/when-configuring-sandbox-security-use-sandbox-configurator,SKILL.md has no name or description
+when-gathering-requirements-use-interactive-planner,DNYoussef/ai-chrome-extension,.claude/skills/specialized-tools/when-gathering-requirements-use-interactive-planner,SKILL.md has no name or description
+when-setting-network-security-use-network-security-setup,DNYoussef/ai-chrome-extension,.claude/skills/specialized-tools/when-setting-network-security-use-network-security-setup,SKILL.md has no name or description
+api-docs,DNYoussef/context-cascade,skills/delivery/api-docs,SKILL.md has no name or description
+landing-page-generator,DNYoussef/context-cascade,skills/delivery/landing-page-generator,SKILL.md has no name or description
+when-debugging-code-use-debugging-assistant,DNYoussef/context-cascade,skills/delivery/when-debugging-code-use-debugging-assistant,SKILL.md has no name or description
+agent-creation,DNYoussef/context-cascade,skills/foundry/agent-creation,SKILL.md has no name or description
+agent-selector,DNYoussef/context-cascade,skills/foundry/agent-selector,SKILL.md has no name or description
+base-template-generator,DNYoussef/context-cascade,skills/foundry/base-template-generator,SKILL.md has no name or description
+cognitive-lensing,DNYoussef/context-cascade,skills/foundry/cognitive-lensing,SKILL.md has no name or description
+meta-tools,DNYoussef/context-cascade,skills/foundry/meta-tools,SKILL.md has no name or description
+prompt-forge,DNYoussef/context-cascade,skills/foundry/prompt-forge,SKILL.md has no name or description
+skill-creator-agent,DNYoussef/context-cascade,skills/foundry/skill-creator-agent,SKILL.md has no name or description
+template-extractor,DNYoussef/context-cascade,skills/foundry/template-extractor,SKILL.md has no name or description
+when-creating-skill-template-use-skill-builder,DNYoussef/context-cascade,skills/foundry/when-creating-skill-template-use-skill-builder,SKILL.md has no name or description
+when-optimizing-prompts-use-prompt-architect,DNYoussef/context-cascade,skills/foundry/when-optimizing-prompts-use-prompt-architect,SKILL.md has no name or description
+deployment-readiness,DNYoussef/context-cascade,skills/operations/deployment-readiness,SKILL.md has no name or description
+platform-integration,DNYoussef/context-cascade,skills/operations/platform-integration,SKILL.md has no name or description
+sop-product-launch,DNYoussef/context-cascade,skills/operations/sop-product-launch,SKILL.md has no name or description
+when-analyzing-performance-use-performance-analysis,DNYoussef/context-cascade,skills/operations/when-analyzing-performance-use-performance-analysis,SKILL.md has no name or description
+when-profiling-performance-use-performance-profiler,DNYoussef/context-cascade,skills/operations/when-profiling-performance-use-performance-profiler,SKILL.md has no name or description
+advanced-coordination,DNYoussef/context-cascade,skills/orchestration/advanced-coordination,SKILL.md has no name or description
+ai-dev-orchestration,DNYoussef/context-cascade,skills/orchestration/ai-dev-orchestration,SKILL.md has no name or description
+coordination,DNYoussef/context-cascade,skills/orchestration/coordination,SKILL.md has no name or description
+ralph-loop,DNYoussef/context-cascade,skills/orchestration/ralph-loop,SKILL.md has no name or description
+safe-task-spawn,DNYoussef/context-cascade,skills/orchestration/safe-task-spawn,SKILL.md has no name or description
+when-chaining-agent-pipelines-use-stream-chain,DNYoussef/context-cascade,skills/orchestration/when-chaining-agent-pipelines-use-stream-chain,SKILL.md has no name or description
+when-releasing-new-product-orchestrate-product-launch,DNYoussef/context-cascade,skills/orchestration/when-releasing-new-product-orchestrate-product-launch,SKILL.md has no name or description
+when-using-advanced-swarm-use-swarm-advanced,DNYoussef/context-cascade,skills/orchestration/when-using-advanced-swarm-use-swarm-advanced,SKILL.md has no name or description
+agentdb,DNYoussef/context-cascade,skills/platforms/agentdb,SKILL.md has no name or description
+agentdb-advanced,DNYoussef/context-cascade,skills/platforms/agentdb-advanced,SKILL.md has no name or description
+codex-auto,DNYoussef/context-cascade,skills/platforms/codex-auto,SKILL.md has no name or description
+codex-reasoning,DNYoussef/context-cascade,skills/platforms/codex-reasoning,SKILL.md has no name or description
+gemini-extensions,DNYoussef/context-cascade,skills/platforms/gemini-extensions,SKILL.md has no name or description
+gemini-media,DNYoussef/context-cascade,skills/platforms/gemini-media,SKILL.md has no name or description
+gemini-megacontext,DNYoussef/context-cascade,skills/platforms/gemini-megacontext,SKILL.md has no name or description
+gemini-search,DNYoussef/context-cascade,skills/platforms/gemini-search,SKILL.md has no name or description
+machine-learning,DNYoussef/context-cascade,skills/platforms/machine-learning,SKILL.md has no name or description
+ml-training-debugger,DNYoussef/context-cascade,skills/platforms/ml-training-debugger,SKILL.md has no name or description
+reasoningbank-agentdb,DNYoussef/context-cascade,skills/platforms/reasoningbank-agentdb,SKILL.md has no name or description
+sql-database-specialist,DNYoussef/context-cascade,skills/platforms/sql-database-specialist,SKILL.md has no name or description
+when-developing-ml-models-use-ml-expert,DNYoussef/context-cascade,skills/platforms/when-developing-ml-models-use-ml-expert,SKILL.md has no name or description
+when-optimizing-agent-learning-use-reasoningbank-intelligence,DNYoussef/context-cascade,skills/platforms/when-optimizing-agent-learning-use-reasoningbank-intelligence,SKILL.md has no name or description
+when-optimizing-vector-search-use-agentdb-optimization,DNYoussef/context-cascade,skills/platforms/when-optimizing-vector-search-use-agentdb-optimization,SKILL.md has no name or description
+when-training-rl-agents-use-agentdb-learning,DNYoussef/context-cascade,skills/platforms/when-training-rl-agents-use-agentdb-learning,SKILL.md has no name or description
+when-using-advanced-vector-search-use-agentdb-advanced,DNYoussef/context-cascade,skills/platforms/when-using-advanced-vector-search-use-agentdb-advanced,SKILL.md has no name or description
+audit-pipeline,DNYoussef/context-cascade,skills/quality/audit-pipeline,SKILL.md has no name or description
+connascence-quality-gate,DNYoussef/context-cascade,skills/quality/connascence-quality-gate,SKILL.md has no name or description
+dogfooding-system,DNYoussef/context-cascade,skills/quality/dogfooding-system,SKILL.md has no name or description
+gate-validation,DNYoussef/context-cascade,skills/quality/gate-validation,SKILL.md has no name or description
+holistic-evaluation,DNYoussef/context-cascade,skills/quality/holistic-evaluation,SKILL.md has no name or description
+quick-quality-check,DNYoussef/context-cascade,skills/quality/quick-quality-check,SKILL.md has no name or description
+sop-dogfooding-continuous-improvement,DNYoussef/context-cascade,skills/quality/sop-dogfooding-continuous-improvement,SKILL.md has no name or description
+sop-dogfooding-pattern-retrieval,DNYoussef/context-cascade,skills/quality/sop-dogfooding-pattern-retrieval,SKILL.md has no name or description
+sop-dogfooding-quality-detection,DNYoussef/context-cascade,skills/quality/sop-dogfooding-quality-detection,SKILL.md has no name or description
+testing-quality,DNYoussef/context-cascade,skills/quality/testing-quality,SKILL.md has no name or description
+theater-detection-audit,DNYoussef/context-cascade,skills/quality/theater-detection-audit,SKILL.md has no name or description
+verification-quality,DNYoussef/context-cascade,skills/quality/verification-quality,SKILL.md has no name or description
+when-reviewing-code-comprehensively-use-code-review-assistant,DNYoussef/context-cascade,skills/quality/when-reviewing-code-comprehensively-use-code-review-assistant,SKILL.md has no name or description
+academic-reading-workflow,DNYoussef/context-cascade,skills/research/academic-reading-workflow,SKILL.md has no name or description
+baseline-replication,DNYoussef/context-cascade,skills/research/baseline-replication,SKILL.md has no name or description
+deep-research-orchestrator,DNYoussef/context-cascade,skills/research/deep-research-orchestrator,SKILL.md has no name or description
+general-research-workflow,DNYoussef/context-cascade,skills/research/general-research-workflow,SKILL.md has no name or description
+literature-synthesis,DNYoussef/context-cascade,skills/research/literature-synthesis,SKILL.md has no name or description
+method-development,DNYoussef/context-cascade,skills/research/method-development,SKILL.md has no name or description
+reproducibility-audit,DNYoussef/context-cascade,skills/research/reproducibility-audit,SKILL.md has no name or description
+research-gap-visualizer,DNYoussef/context-cascade,skills/research/research-gap-visualizer,SKILL.md has no name or description
+research-publication,DNYoussef/context-cascade,skills/research/research-publication,SKILL.md has no name or description
+source-credibility-analyzer,DNYoussef/context-cascade,skills/research/source-credibility-analyzer,SKILL.md has no name or description
+when-analyzing-user-intent-use-intent-analyzer,DNYoussef/context-cascade,skills/research/when-analyzing-user-intent-use-intent-analyzer,SKILL.md has no name or description
+compliance,DNYoussef/context-cascade,skills/security/compliance,SKILL.md has no name or description
+reverse-engineer-debug,DNYoussef/context-cascade,skills/security/reverse-engineer-debug,SKILL.md has no name or description
+reverse-engineering-firmware,DNYoussef/context-cascade,skills/security/reverse-engineering-firmware,SKILL.md has no name or description
+reverse-engineering-quick,DNYoussef/context-cascade,skills/security/reverse-engineering-quick,SKILL.md has no name or description
+when-auditing-security-use-security-analyzer,DNYoussef/context-cascade,skills/security/security/when-auditing-security-use-security-analyzer,SKILL.md has no name or description
+when-configuring-sandbox-security-use-sandbox-configurator,DNYoussef/context-cascade,skills/security/when-configuring-sandbox-security-use-sandbox-configurator,SKILL.md has no name or description
+when-setting-network-security-use-network-security-setup,DNYoussef/context-cascade,skills/security/when-setting-network-security-use-network-security-setup,SKILL.md has no name or description
+expertise-manager,DNYoussef/context-cascade,skills/specialists/expertise-manager,SKILL.md has no name or description
+frontend-specialists,DNYoussef/context-cascade,skills/specialists/frontend-specialists,SKILL.md has no name or description
+language-specialists,DNYoussef/context-cascade,skills/specialists/language-specialists,SKILL.md has no name or description
+python-specialist,DNYoussef/context-cascade,skills/specialists/python-specialist,SKILL.md has no name or description
+rapid-idea-generator,DNYoussef/context-cascade,skills/specialists/rapid-idea-generator,SKILL.md has no name or description
+rapid-manuscript-drafter,DNYoussef/context-cascade,skills/specialists/rapid-manuscript-drafter,SKILL.md has no name or description
+system-design-architect,DNYoussef/context-cascade,skills/specialists/system-design-architect,SKILL.md has no name or description
+typescript-specialist,DNYoussef/context-cascade,skills/specialists/typescript-specialist,SKILL.md has no name or description
+ui-ux-excellence,DNYoussef/context-cascade,skills/specialists/ui-ux-excellence,SKILL.md has no name or description
+visual-asset-generator,DNYoussef/context-cascade,skills/specialists/visual-asset-generator,SKILL.md has no name or description
+when-creating-presentations-use-pptx-generation,DNYoussef/context-cascade,skills/specialists/when-creating-presentations-use-pptx-generation,SKILL.md has no name or description
+bootstrap-loop,DNYoussef/context-cascade,skills/tooling/bootstrap-loop,SKILL.md has no name or description
+clarity-linter,DNYoussef/context-cascade,skills/tooling/clarity-linter,SKILL.md has no name or description
+eval-harness,DNYoussef/context-cascade,skills/tooling/eval-harness,SKILL.md has no name or description
+improvement-pipeline,DNYoussef/context-cascade,skills/tooling/improvement-pipeline,SKILL.md has no name or description
+physics-simulation-creator,DNYoussef/context-cascade,skills/tooling/physics-simulation-creator,SKILL.md has no name or description
+pilot-1-code-formatter,DNYoussef/context-cascade,skills/tooling/pilot-1-code-formatter,SKILL.md has no name or description
+recursive-improvement,DNYoussef/context-cascade,skills/tooling/recursive-improvement,SKILL.md has no name or description
+when-mapping-dependencies-use-dependency-mapper,DNYoussef/context-cascade,skills/tooling/when-mapping-dependencies-use-dependency-mapper,SKILL.md has no name or description
 manimgl-video,do-gongil/manimgl-skill,skills/manimgl-video,not copied yet
 gripui,DO-SAY-GO/grip-plugin,plugins/grip/skills/gripui,not copied yet
 pdfx,docaohieu2808/pdfx,.,not copied yet
@@ -9867,64 +9727,6 @@ humanize-ai-text,docsor1212/humanize-ai-text,.,"not copied yet, repo has no lice
 paper-polisher-pro,docsor1212/paper-polisher-pro,.,not copied yet
 paper-rewriter,docsor1212/paper-rewriter,.,"not copied yet, repo has no license file"
 pubmed-verifier,docsor1212/pubmed-verifier,.,"not copied yet, repo has no license file"
-batch-fix,DoctorMozg/claude-pipelines,.claude/skills/batch-fix,not copied yet
-create,DoctorMozg/claude-pipelines,.claude/skills/create,not copied yet
-construct-skill,DoctorMozg/claude-pipelines,plugins/mz-base/skills/construct-skill,not copied yet
-using-mozg-pipelines,DoctorMozg/claude-pipelines,plugins/mz-base/skills/using-mozg-pipelines,not copied yet
-brainstorm,DoctorMozg/claude-pipelines,plugins/mz-creative/skills/brainstorm,not copied yet
-copywrite,DoctorMozg/claude-pipelines,plugins/mz-creative/skills/copywrite,not copied yet
-document,DoctorMozg/claude-pipelines,plugins/mz-creative/skills/document,not copied yet
-expert,DoctorMozg/claude-pipelines,plugins/mz-creative/skills/expert,not copied yet
-naturalize,DoctorMozg/claude-pipelines,plugins/mz-creative/skills/naturalize,not copied yet
-design-document,DoctorMozg/claude-pipelines,plugins/mz-design/skills/design-document,not copied yet
-github-review-pr,DoctorMozg/claude-pipelines,plugins/mz-dev-git/skills/github-review-pr,not copied yet
-github-scan-prs,DoctorMozg/claude-pipelines,plugins/mz-dev-git/skills/github-scan-prs,not copied yet
-review-branch,DoctorMozg/claude-pipelines,plugins/mz-dev-git/skills/review-branch,not copied yet
-ask,DoctorMozg/claude-pipelines,plugins/mz-dev-pipe/skills/ask,not copied yet
-audit,DoctorMozg/claude-pipelines,plugins/mz-dev-pipe/skills/audit,not copied yet
-build,DoctorMozg/claude-pipelines,plugins/mz-dev-pipe/skills/build,not copied yet
-debug,DoctorMozg/claude-pipelines,plugins/mz-dev-pipe/skills/debug,not copied yet
-optimize,DoctorMozg/claude-pipelines,plugins/mz-dev-pipe/skills/optimize,not copied yet
-polish,DoctorMozg/claude-pipelines,plugins/mz-dev-pipe/skills/polish,not copied yet
-do-roast,DoctorMozg/claude-pipelines,plugins/mz-funny/skills/do-roast,not copied yet
-gov-backfill,DoctorMozg/claude-pipelines,plugins/mz-gov/skills/gov-backfill,not copied yet
-gov-design-sync,DoctorMozg/claude-pipelines,plugins/mz-gov/skills/gov-design-sync,not copied yet
-gov-init,DoctorMozg/claude-pipelines,plugins/mz-gov/skills/gov-init,not copied yet
-gov-program,DoctorMozg/claude-pipelines,plugins/mz-gov/skills/gov-program,not copied yet
-gov-review,DoctorMozg/claude-pipelines,plugins/mz-gov/skills/gov-review,not copied yet
-gov-validate,DoctorMozg/claude-pipelines,plugins/mz-gov/skills/gov-validate,not copied yet
-govern,DoctorMozg/claude-pipelines,plugins/mz-gov/skills/govern,not copied yet
-handoff,DoctorMozg/claude-pipelines,plugins/mz-handoff/skills/handoff,not copied yet
-obsidian-bases,DoctorMozg/claude-pipelines,plugins/mz-knowledge/skills/obsidian-bases,not copied yet
-obsidian-cli,DoctorMozg/claude-pipelines,plugins/mz-knowledge/skills/obsidian-cli,not copied yet
-obsidian-init,DoctorMozg/claude-pipelines,plugins/mz-knowledge/skills/obsidian-init,not copied yet
-obsidian-markdown,DoctorMozg/claude-pipelines,plugins/mz-knowledge/skills/obsidian-markdown,not copied yet
-process-notes,DoctorMozg/claude-pipelines,plugins/mz-knowledge/skills/process-notes,not copied yet
-vault-answer,DoctorMozg/claude-pipelines,plugins/mz-knowledge/skills/vault-answer,not copied yet
-vault-connect,DoctorMozg/claude-pipelines,plugins/mz-knowledge/skills/vault-connect,not copied yet
-vault-health,DoctorMozg/claude-pipelines,plugins/mz-knowledge/skills/vault-health,not copied yet
-vault-ingest,DoctorMozg/claude-pipelines,plugins/mz-knowledge/skills/vault-ingest,not copied yet
-vault-provenance,DoctorMozg/claude-pipelines,plugins/mz-knowledge/skills/vault-provenance,not copied yet
-vault-refactor,DoctorMozg/claude-pipelines,plugins/mz-knowledge/skills/vault-refactor,not copied yet
-vault-research,DoctorMozg/claude-pipelines,plugins/mz-knowledge/skills/vault-research,not copied yet
-vault-review,DoctorMozg/claude-pipelines,plugins/mz-knowledge/skills/vault-review,not copied yet
-vault-schema,DoctorMozg/claude-pipelines,plugins/mz-knowledge/skills/vault-schema,not copied yet
-vault-triage,DoctorMozg/claude-pipelines,plugins/mz-knowledge/skills/vault-triage,not copied yet
-lessons-promote,DoctorMozg/claude-pipelines,plugins/mz-memory/skills/lessons-promote,not copied yet
-memory-note,DoctorMozg/claude-pipelines,plugins/mz-memory/skills/memory-note,not copied yet
-orchestrate,DoctorMozg/claude-pipelines,plugins/mz-orchestrate/skills/orchestrate,not copied yet
-orchestrate-attach,DoctorMozg/claude-pipelines,plugins/mz-orchestrate/skills/orchestrate-attach,not copied yet
-orchestrate-detach,DoctorMozg/claude-pipelines,plugins/mz-orchestrate/skills/orchestrate-detach,not copied yet
-orchestrate-plan,DoctorMozg/claude-pipelines,plugins/mz-orchestrate/skills/orchestrate-plan,not copied yet
-orchestrate-worker,DoctorMozg/claude-pipelines,plugins/mz-orchestrate/skills/orchestrate-worker,not copied yet
-combine,DoctorMozg/claude-pipelines,plugins/mz-research-pipe/skills/combine,not copied yet
-deep-research,DoctorMozg/claude-pipelines,plugins/mz-research-pipe/skills/deep-research,not copied yet
-explain,DoctorMozg/claude-pipelines,plugins/mz-research-pipe/skills/explain,not copied yet
-translate,DoctorMozg/claude-pipelines,plugins/mz-research-pipe/skills/translate,not copied yet
-init-rules,DoctorMozg/claude-pipelines,plugins/mz-rules/skills/init-rules,not copied yet
-workspace-init,DoctorMozg/claude-pipelines,plugins/mz-workspace/skills/workspace-init,not copied yet
-workspace-query,DoctorMozg/claude-pipelines,plugins/mz-workspace/skills/workspace-query,not copied yet
-workspace-scan,DoctorMozg/claude-pipelines,plugins/mz-workspace/skills/workspace-scan,not copied yet
 anim-render,DoctorMozg/mozg-video-plugins,plugins/animation/skills/anim-render,not copied yet
 anim-rig,DoctorMozg/mozg-video-plugins,plugins/animation/skills/anim-rig,not copied yet
 anim-shot,DoctorMozg/mozg-video-plugins,plugins/animation/skills/anim-shot,not copied yet
@@ -10018,11 +9820,7 @@ website,Dodera-Software/claude-plugins,plugins/video-kit/skills/website,not copi
 dodo-payments,dodopayments/dodo-agent-plugin,skills/dodo-payments,not copied yet
 skill,DogInfantry/claude-skill-management-consultant-B1,skill,not copied yet
 claude-pc-cleanup,DogukanK/claude-pc-cleanup,.,not copied yet
-procedural-canvas,dogum/procedural-art,skills/procedural-canvas,not copied yet
 procedural-one-stroke,dogum/procedural-art,skills/procedural-one-stroke,not copied yet
-procedural-painting,dogum/procedural-art,skills/procedural-painting,not copied yet
-procedural-realism,dogum/procedural-art,skills/procedural-realism,not copied yet
-procedural-terrain-art,dogum/procedural-art,skills/procedural-terrain-art,not copied yet
 cinematic-whitebox,Dogwind221/DWcinematic-whitebox,skills/cinematic-whitebox,not copied yet
 architecture,DojoCodingLabs/code-sensei,skills/architecture,not copied yet
 backend,DojoCodingLabs/code-sensei,skills/backend,not copied yet
@@ -10034,21 +9832,6 @@ fundamentals,DojoCodingLabs/code-sensei,skills/fundamentals,not copied yet
 javascript,DojoCodingLabs/code-sensei,skills/javascript,not copied yet
 terminal,DojoCodingLabs/code-sensei,skills/terminal,not copied yet
 web-basics,DojoCodingLabs/code-sensei,skills/web-basics,not copied yet
-add-captions,DojoCodingLabs/remotion-superpowers,skills/add-captions,not copied yet
-add-music,DojoCodingLabs/remotion-superpowers,skills/add-music,not copied yet
-add-transitions,DojoCodingLabs/remotion-superpowers,skills/add-transitions,not copied yet
-add-voiceover,DojoCodingLabs/remotion-superpowers,skills/add-voiceover,not copied yet
-analyze-footage,DojoCodingLabs/remotion-superpowers,skills/analyze-footage,not copied yet
-create-short,DojoCodingLabs/remotion-superpowers,skills/create-short,not copied yet
-create-video,DojoCodingLabs/remotion-superpowers,skills/create-video,not copied yet
-find-footage,DojoCodingLabs/remotion-superpowers,skills/find-footage,not copied yet
-generate-clip,DojoCodingLabs/remotion-superpowers,skills/generate-clip,not copied yet
-generate-image,DojoCodingLabs/remotion-superpowers,skills/generate-image,not copied yet
-remotion-production,DojoCodingLabs/remotion-superpowers,skills/remotion-production,not copied yet
-review-video,DojoCodingLabs/remotion-superpowers,skills/review-video,not copied yet
-setup,DojoCodingLabs/remotion-superpowers,skills/setup,not copied yet
-setup-guide,DojoCodingLabs/remotion-superpowers,skills/setup-guide,not copied yet
-transcribe,DojoCodingLabs/remotion-superpowers,skills/transcribe,not copied yet
 verify-trek,dokyit/Trek,.agents/skills/verify-trek,not copied yet
 create-verification-skill,dokyit/Trek,crates/trek-core/skills/create-verification-skill,not copied yet
 database-migration-card,dokyit/Trek,crates/trek-core/skills/database-migration-card,not copied yet
@@ -10303,7 +10086,6 @@ stock-images,dongnguyenvie/bashcut-agent-kit,skills/stock-images,not copied yet
 style-study,dongnguyenvie/bashcut-agent-kit,skills/style-study,not copied yet
 visual-plan,dongnguyenvie/bashcut-agent-kit,skills/visual-plan,not copied yet
 voiceover,dongnguyenvie/bashcut-agent-kit,skills/voiceover,not copied yet
-manage-title,dongshuyan/compass-skills,plugins/clarity-session-titles/skills/manage-title,not copied yet
 academic-humanizer,dongshuyan/compass-skills,skills/academic-humanizer,not copied yet
 assess-interview-candidate,dongshuyan/compass-skills,skills/assess-interview-candidate,not copied yet
 clear-communication,dongshuyan/compass-skills,skills/clear-communication,not copied yet
@@ -10311,10 +10093,8 @@ pause-and-resume,dongshuyan/compass-skills,skills/pause-and-resume,not copied ye
 run-history-skill-builder,dongshuyan/compass-skills,skills/run-history-skill-builder,not copied yet
 run-history-skill-upgrader,dongshuyan/compass-skills,skills/run-history-skill-upgrader,not copied yet
 session-handoff-prompt,dongshuyan/compass-skills,skills/session-handoff-prompt,not copied yet
-task-alignment,dongshuyan/compass-skills,skills/task-alignment,not copied yet
 task-clarifier,dongshuyan/compass-skills,skills/task-clarifier,not copied yet
 task-forest,dongshuyan/compass-skills,skills/task-forest,not copied yet
-task-planner,dongshuyan/compass-skills,skills/task-planner,not copied yet
 user-profile-keeper,dongshuyan/compass-skills,skills/user-profile-keeper,not copied yet
 policy-search-china-skill,dongwei6688/policy-search-china-skill,.,not copied yet
 weread-notes-export-skill,dongwei6688/weread-notes-export-skill,.,not copied yet
@@ -10453,7 +10233,6 @@ review-writing,doodledood/manifest-dev,claude-plugins/manifest-dev/skills/review
 run-ticket,doodledood/manifest-dev,claude-plugins/manifest-dev/skills/run-ticket,not copied yet
 setup-project,doodledood/manifest-dev,claude-plugins/manifest-dev/skills/setup-project,not copied yet
 ticket-up,doodledood/manifest-dev,claude-plugins/manifest-dev/skills/ticket-up,not copied yet
-explainer-video,doorlessai/explainer-video,skills/explainer-video,not copied yet
 nogpu,doronp/nogpu-mcp,plugin/skills/nogpu,not copied yet
 video-director,DotanVG/video-director-skill,video-director,not copied yet
 simplified-technical-english,DotDebian/asd-ste100-skill,skills/simplified-technical-english,not copied yet
@@ -10610,34 +10389,6 @@ workflows,dramaclaw/dramaclaw,.hermes/skills/workflows,not copied yet
 dramaclaw-workflows,dramaclaw/dramaclaw,agent-kit/skills/dramaclaw-workflows,not copied yet
 interactive-story,dramaclaw/dramaclaw,agent-kit/skills/interactive-story,not copied yet
 design,dravensoft-dev/arena,skills/design,not copied yet
-cc-design,drayline/rootnode-skills,plugins/rootnode-code/skills/cc-design,not copied yet
-file-transport,drayline/rootnode-skills,plugins/rootnode-code/skills/file-transport,not copied yet
-repo-hygiene,drayline/rootnode-skills,plugins/rootnode-code/skills/repo-hygiene,not copied yet
-critic-gate,drayline/rootnode-skills,plugins/rootnode-governance/skills/critic-gate,not copied yet
-handoff-trigger-check,drayline/rootnode-skills,plugins/rootnode-governance/skills/handoff-trigger-check,not copied yet
-mode-router,drayline/rootnode-skills,plugins/rootnode-governance/skills/mode-router,not copied yet
-profile-builder,drayline/rootnode-skills,plugins/rootnode-governance/skills/profile-builder,not copied yet
-session-handoff,drayline/rootnode-skills,plugins/rootnode-governance/skills/session-handoff,not copied yet
-anti-pattern-detection,drayline/rootnode-skills,plugins/rootnode-projects/skills/anti-pattern-detection,not copied yet
-context-budget,drayline/rootnode-skills,plugins/rootnode-projects/skills/context-budget,not copied yet
-full-stack-audit,drayline/rootnode-skills,plugins/rootnode-projects/skills/full-stack-audit,not copied yet
-global-audit,drayline/rootnode-skills,plugins/rootnode-projects/skills/global-audit,not copied yet
-memory-optimization,drayline/rootnode-skills,plugins/rootnode-projects/skills/memory-optimization,not copied yet
-project-audit,drayline/rootnode-skills,plugins/rootnode-projects/skills/project-audit,not copied yet
-project-brief,drayline/rootnode-skills,plugins/rootnode-projects/skills/project-brief,not copied yet
-block-selection,drayline/rootnode-skills,plugins/rootnode-prompts/skills/block-selection,not copied yet
-domain-agentic-context,drayline/rootnode-skills,plugins/rootnode-prompts/skills/domain-agentic-context,not copied yet
-domain-business-strategy,drayline/rootnode-skills,plugins/rootnode-prompts/skills/domain-business-strategy,not copied yet
-domain-content-communications,drayline/rootnode-skills,plugins/rootnode-prompts/skills/domain-content-communications,not copied yet
-domain-research-analysis,drayline/rootnode-skills,plugins/rootnode-prompts/skills/domain-research-analysis,not copied yet
-domain-software-engineering,drayline/rootnode-skills,plugins/rootnode-prompts/skills/domain-software-engineering,not copied yet
-identity-blocks,drayline/rootnode-skills,plugins/rootnode-prompts/skills/identity-blocks,not copied yet
-output-blocks,drayline/rootnode-skills,plugins/rootnode-prompts/skills/output-blocks,not copied yet
-prompt-compilation,drayline/rootnode-skills,plugins/rootnode-prompts/skills/prompt-compilation,not copied yet
-prompt-validation,drayline/rootnode-skills,plugins/rootnode-prompts/skills/prompt-validation,not copied yet
-reasoning-blocks,drayline/rootnode-skills,plugins/rootnode-prompts/skills/reasoning-blocks,not copied yet
-skill-builder,drayline/rootnode-skills,plugins/rootnode-skill-builder/skills/skill-builder,not copied yet
-behavioral-tuning,drayline/rootnode-skills,plugins/rootnode-tuning/skills/behavioral-tuning,not copied yet
 session-handoff,draysen-yau/session-handoff,.,not copied yet
 bonus,drdavis/b2b-author-toolkit,book/.claude/skills/bonus,not copied yet
 book-to-business,drdavis/b2b-author-toolkit,book/.claude/skills/book-to-business,not copied yet
@@ -10699,16 +10450,7 @@ mentor,drkostas/claude-ops,src/claude_ops/skills/mentor,not copied yet
 rover,drkostas/claude-ops,src/claude_ops/skills/rover,not copied yet
 bazi-writing,DRMCT/bazi-writing,.,not copied yet
 postext-port,drnachio/postext,plugins/postext/skills/postext-port,not copied yet
-adhoc,drobins25/craft,plugins/craft/skills/adhoc,not copied yet
-approve,drobins25/craft,plugins/craft/skills/approve,not copied yet
 artifact,drobins25/craft,plugins/craft/skills/artifact,not copied yet
-content-spark,drobins25/craft,plugins/craft/skills/content-spark,not copied yet
-creative-spark,drobins25/craft,plugins/craft/skills/creative-spark,not copied yet
-design-vibe,drobins25/craft,plugins/craft/skills/design-vibe,not copied yet
-lock-decision,drobins25/craft,plugins/craft/skills/lock-decision,not copied yet
-plan-chunks,drobins25/craft,plugins/craft/skills/plan-chunks,not copied yet
-story-build,drobins25/craft,plugins/craft/skills/story-build,not copied yet
-story-implement,drobins25/craft,plugins/craft/skills/story-implement,not copied yet
 worktree,drobins25/craft,plugins/craft/skills/worktree,not copied yet
 github-image-upload,drogers0/gh-image,skills/github-image-upload,not copied yet
 sessions,droiddevgeeks/cc-sessions,skills/sessions,not copied yet
@@ -10831,25 +10573,11 @@ bebas-render-muse,dropjoin/bebas-render-muse,.,not copied yet
 paper-digest,drpwchen/paper-review-and-digest,paper-digest,not copied yet
 paper-review,drpwchen/paper-review-and-digest,paper-review,not copied yet
 growth-compass,drtgryhf-svg/growth-compass,.,not copied yet
-manual-qa,DrunkenDealer/claude-code-qa-cycle,plugin/skills/manual-qa,not copied yet
-regression,DrunkenDealer/claude-code-qa-cycle,plugin/skills/regression,not copied yet
-run,DrunkenDealer/claude-code-qa-cycle,plugin/skills/run,not copied yet
 always-learning,drveles/teach-me,skills/always-learning,"not copied yet, repo has no license file"
 always-save-progress,drveles/teach-me,skills/always-save-progress,"not copied yet, repo has no license file"
 once-import-my-current-state,drveles/teach-me,skills/once-import-my-current-state,"not copied yet, repo has no license file"
 once-show-my-recap,drveles/teach-me,skills/once-show-my-recap,"not copied yet, repo has no license file"
 once-start-learning,drveles/teach-me,skills/once-start-learning,"not copied yet, repo has no license file"
-go,dryforge-ai/dryforge-plugin,agent-plugin/skills/go,not copied yet
-migration,dryforge-ai/dryforge-plugin,agent-plugin/skills/migration,not copied yet
-ready,dryforge-ai/dryforge-plugin,agent-plugin/skills/ready,not copied yet
-go,dryforge-ai/dryforge-plugin,antigravity/skills/go,not copied yet
-migration,dryforge-ai/dryforge-plugin,antigravity/skills/migration,not copied yet
-ready,dryforge-ai/dryforge-plugin,antigravity/skills/ready,not copied yet
-go,dryforge-ai/dryforge-plugin,claude/skills/go,not copied yet
-migration,dryforge-ai/dryforge-plugin,claude/skills/migration,not copied yet
-ready,dryforge-ai/dryforge-plugin,claude/skills/ready,not copied yet
-go,dryforge-ai/dryforge-plugin,src/skills/go,not copied yet
-ready,dryforge-ai/dryforge-plugin,src/skills/ready,not copied yet
 goal,dryvist/claude-code-plugins,ai-cli-harness-better-practices/skills/goal,not copied yet
 replan,dryvist/claude-code-plugins,ai-cli-harness-better-practices/skills/replan,not copied yet
 reset-session,dryvist/claude-code-plugins,ai-cli-harness-better-practices/skills/reset-session,not copied yet
@@ -10987,45 +10715,8 @@ emacs-setup,dsp-dr/guile-skills,skills/emacs-setup,not copied yet
 repl-eval,dsp-dr/guile-skills,skills/repl-eval,not copied yet
 repl-proxy,dsp-dr/guile-skills,skills/repl-proxy,not copied yet
 repl-server,dsp-dr/guile-skills,skills/repl-server,not copied yet
-api-contract-review,dss-time/repo-doctor-skills,skills/api-contract-review,not copied yet
-architecture-decision-record,dss-time/repo-doctor-skills,skills/architecture-decision-record,not copied yet
-architecture-deepening-analysis,dss-time/repo-doctor-skills,skills/architecture-deepening-analysis,not copied yet
-bug-root-cause-analysis,dss-time/repo-doctor-skills,skills/bug-root-cause-analysis,not copied yet
-change-impact-analysis,dss-time/repo-doctor-skills,skills/change-impact-analysis,not copied yet
-ci-failure-diagnosis,dss-time/repo-doctor-skills,skills/ci-failure-diagnosis,not copied yet
-configuration-audit,dss-time/repo-doctor-skills,skills/configuration-audit,not copied yet
-content-consistency-check,dss-time/repo-doctor-skills,skills/content-consistency-check,not copied yet
-database-migration-review,dss-time/repo-doctor-skills,skills/database-migration-review,not copied yet
-dead-code-verification,dss-time/repo-doctor-skills,skills/dead-code-verification,not copied yet
-debug-and-fix,dss-time/repo-doctor-skills,skills/debug-and-fix,not copied yet
-decision-prototype,dss-time/repo-doctor-skills,skills/decision-prototype,not copied yet
-dependency-upgrade-analysis,dss-time/repo-doctor-skills,skills/dependency-upgrade-analysis,not copied yet
-documentation-sync,dss-time/repo-doctor-skills,skills/documentation-sync,not copied yet
-feature-implementation,dss-time/repo-doctor-skills,skills/feature-implementation,not copied yet
-meeting-notes-to-actions,dss-time/repo-doctor-skills,skills/meeting-notes-to-actions,not copied yet
-multi-agent-workflow,dss-time/repo-doctor-skills,skills/multi-agent-workflow,not copied yet
-performance-regression-analysis,dss-time/repo-doctor-skills,skills/performance-regression-analysis,not copied yet
 pr-preparation,dss-time/repo-doctor-skills,skills/pr-preparation,not copied yet
-presentation-outline,dss-time/repo-doctor-skills,skills/presentation-outline,not copied yet
-project-health-check,dss-time/repo-doctor-skills,skills/project-health-check,not copied yet
-release-readiness-check,dss-time/repo-doctor-skills,skills/release-readiness-check,not copied yet
-repo-doctor-router,dss-time/repo-doctor-skills,skills/repo-doctor-router,not copied yet
-repo-onboarding,dss-time/repo-doctor-skills,skills/repo-onboarding,not copied yet
-report-writer,dss-time/repo-doctor-skills,skills/report-writer,not copied yet
-requirements-clarification,dss-time/repo-doctor-skills,skills/requirements-clarification,not copied yet
-research-brief,dss-time/repo-doctor-skills,skills/research-brief,not copied yet
-review-and-harden,dss-time/repo-doctor-skills,skills/review-and-harden,not copied yet
-safe-change-plan,dss-time/repo-doctor-skills,skills/safe-change-plan,not copied yet
-safe-code-review,dss-time/repo-doctor-skills,skills/safe-code-review,not copied yet
-safe-fix-implementation,dss-time/repo-doctor-skills,skills/safe-fix-implementation,not copied yet
 safe-refactoring,dss-time/repo-doctor-skills,skills/safe-refactoring,not copied yet
-safe-test-implementation,dss-time/repo-doctor-skills,skills/safe-test-implementation,not copied yet
-scan-and-fix,dss-time/repo-doctor-skills,skills/scan-and-fix,not copied yet
-security-focused-review,dss-time/repo-doctor-skills,skills/security-focused-review,not copied yet
-session-handoff,dss-time/repo-doctor-skills,skills/session-handoff,not copied yet
-skill-authoring,dss-time/repo-doctor-skills,skills/skill-authoring,not copied yet
-skill-quality-audit,dss-time/repo-doctor-skills,skills/skill-quality-audit,not copied yet
-test-gap-analysis,dss-time/repo-doctor-skills,skills/test-gap-analysis,not copied yet
 image-to-ppt,DSY-Xueai/image2editable,skills/image-to-ppt,not copied yet
 image-to-psd,DSY-Xueai/image2editable,skills/image-to-psd,not copied yet
 agy,dT-Tb-labs/babel-orchestration,skills/agy,not copied yet
@@ -11159,6 +10850,8 @@ thread-writer,duncan-buildroom/freeskills,thread-writer,"not copied yet, repo ha
 waitlist-page,duncan-buildroom/freeskills,waitlist-page,"not copied yet, repo has no license file"
 warm-outreach,duncan-buildroom/freeskills,warm-outreach,"not copied yet, repo has no license file"
 weekly-review,duncan-buildroom/freeskills,weekly-review,"not copied yet, repo has no license file"
+design-system-implementation,dundas/teleportation-cli,.claude/skills/design-system-implementation,license does not clearly allow copying: Complete terms in LICENSE.txt
+frontend-design-concept,dundas/teleportation-cli,.claude/skills/frontend-design-concept,license does not clearly allow copying: Complete terms in LICENSE.txt
 claude-guardian,DUNHKpcc/Claude-Guardian,skills/claude-guardian,not copied yet
 ambitious,duolahypercho/z-stack,plugins/z-stack/skills/ambitious,not copied yet
 bird,duolahypercho/z-stack,plugins/z-stack/skills/bird,not copied yet
@@ -11219,7 +10912,6 @@ feishu-response-format,duruonanni/hermes-skill-kit,feishu-response-format,"not c
 hermes-memory-maintenance,duruonanni/hermes-skill-kit,hermes-memory-maintenance,"not copied yet, repo has no license file"
 slicelytics,duryno/Slicelytics-public,.agents/skills/slicelytics,not copied yet
 lite-space,DustMinerX/lite-computer-agent-kit,skills/lite-space,not copied yet
-archdeck,duthaho/skillhub,.claude/skills/archdeck,not copied yet
 autopilot,duthaho/skillhub,.claude/skills/autopilot,not copied yet
 blueprint,duthaho/skillhub,.claude/skills/blueprint,not copied yet
 bugfix,duthaho/skillhub,.claude/skills/bugfix,not copied yet
@@ -11228,7 +10920,6 @@ daybrief,duthaho/skillhub,.claude/skills/daybrief,not copied yet
 done,duthaho/skillhub,.claude/skills/done,not copied yet
 factcheck,duthaho/skillhub,.claude/skills/factcheck,not copied yet
 feature,duthaho/skillhub,.claude/skills/feature,not copied yet
-harden,duthaho/skillhub,.claude/skills/harden,not copied yet
 ideate,duthaho/skillhub,.claude/skills/ideate,not copied yet
 jobfit,duthaho/skillhub,.claude/skills/jobfit,not copied yet
 learn,duthaho/skillhub,.claude/skills/learn,not copied yet
@@ -11285,12 +10976,6 @@ cix-workspace,dvcdsys/code-index,plugins/cix-openai/skills/cix-workspace,not cop
 cix,dvcdsys/code-index,plugins/cix/skills/cix,not copied yet
 cix,dvcdsys/code-index,skills/cix,not copied yet
 cix-workspace,dvcdsys/code-index,skills/cix-workspace,not copied yet
-sciwrite-manuscript,dvdsosa/scientific-writing-skills,skills/sciwrite-manuscript,not copied yet
-sciwrite-outreach,dvdsosa/scientific-writing-skills,skills/sciwrite-outreach,not copied yet
-sciwrite-process,dvdsosa/scientific-writing-skills,skills/sciwrite-process,not copied yet
-sciwrite-proposals,dvdsosa/scientific-writing-skills,skills/sciwrite-proposals,not copied yet
-sciwrite-prose,dvdsosa/scientific-writing-skills,skills/sciwrite-prose,not copied yet
-sciwrite-publish,dvdsosa/scientific-writing-skills,skills/sciwrite-publish,not copied yet
 1password,dversoza/claude-skills,1password,"not copied yet, repo has no license file"
 asana,dversoza/claude-skills,asana,"not copied yet, repo has no license file"
 backlog-grooming,dversoza/claude-skills,backlog-grooming,"not copied yet, repo has no license file"
@@ -11309,10 +10994,7 @@ doc-truth,dvwinck/capybara-toolbox,plugins/housekeeping/skills/doc-truth,not cop
 handoff,dvwinck/capybara-toolbox,plugins/housekeeping/skills/handoff,not copied yet
 teardown,dvwinck/capybara-toolbox,plugins/housekeeping/skills/teardown,not copied yet
 todo-sweep,dvwinck/capybara-toolbox,plugins/housekeeping/skills/todo-sweep,not copied yet
-tweet,dvwinck/capybara-toolbox,plugins/housekeeping/skills/tweet,not copied yet
 publish-check,dvwinck/capybara-toolbox,plugins/publish-check/skills/publish-check,not copied yet
-session-finder,dvwinck/capybara-toolbox,plugins/session-finder/skills/session-finder,not copied yet
-tab-keeper,dvwinck/capybara-toolbox,plugins/tab-keeper/skills/tab-keeper,not copied yet
 tidy-board,dvwinck/capybara-toolbox,plugins/tidy-board/skills/tidy-board,not copied yet
 cmd-art,dwgx/SmartCLI,skills/cmd-art,not copied yet
 drive-tui,dwgx/SmartCLI,skills/drive-tui,not copied yet
@@ -11403,7 +11085,7 @@ dt-obs-aws,Dynatrace/dynatrace-for-ai,skills/dt-obs-aws,not copied yet
 dt-obs-azure,Dynatrace/dynatrace-for-ai,skills/dt-obs-azure,not copied yet
 dt-obs-compliance-assistant,Dynatrace/dynatrace-for-ai,skills/dt-obs-compliance-assistant,not copied yet
 dt-obs-ext-monitors,Dynatrace/dynatrace-for-ai,skills/dt-obs-ext-monitors,not copied yet
-dt-obs-extensions,Dynatrace/dynatrace-for-ai,skills/dt-obs-extensions,not copied yet
+dt-obs-extensions,Dynatrace/dynatrace-for-ai,skills/dt-obs-extensions,safety scan: sends credential files out
 dt-obs-frontends,Dynatrace/dynatrace-for-ai,skills/dt-obs-frontends,not copied yet
 dt-obs-gcp,Dynatrace/dynatrace-for-ai,skills/dt-obs-gcp,not copied yet
 dt-obs-genai,Dynatrace/dynatrace-for-ai,skills/dt-obs-genai,not copied yet
@@ -11424,10 +11106,8 @@ dt-sec-ioc-hunting,Dynatrace/dynatrace-for-ai,skills/dt-sec-ioc-hunting,not copi
 dt-sec-semantic-mapping,Dynatrace/dynatrace-for-ai,skills/dt-sec-semantic-mapping,not copied yet
 dt-setup-android,Dynatrace/dynatrace-for-ai,skills/dt-setup-android,not copied yet
 dt-setup-flutter,Dynatrace/dynatrace-for-ai,skills/dt-setup-flutter,not copied yet
-dt-setup-genai,Dynatrace/dynatrace-for-ai,skills/dt-setup-genai,not copied yet
 dt-setup-ios,Dynatrace/dynatrace-for-ai,skills/dt-setup-ios,not copied yet
 dt-setup-oneagent,Dynatrace/dynatrace-for-ai,skills/dt-setup-oneagent,not copied yet
-dt-setup-openinference-migration,Dynatrace/dynatrace-for-ai,skills/dt-setup-openinference-migration,not copied yet
 dt-setup-react-native,Dynatrace/dynatrace-for-ai,skills/dt-setup-react-native,not copied yet
 dt-upgrade,Dynatrace/dynatrace-for-ai,skills/dt-upgrade,not copied yet
 agent-team,dyoshikawa/rulesync,.rulesync/skills/agent-team,not copied yet
@@ -11482,31 +11162,7 @@ write-skills,dzhng/skills,skills/authoring/write-skills,not copied yet
 cinematic-shot,dzhng/skills,skills/graphics/cinematic-shot,not copied yet
 isometric-motion,dzhng/skills,skills/graphics/isometric-motion,not copied yet
 xiaohei-illustrations,dzhng/skills,skills/graphics/xiaohei-illustrations,not copied yet
-claude,dzhng/skills,skills/implement/claude,not copied yet
-close-spec,dzhng/skills,skills/implement/close-spec,not copied yet
-codex,dzhng/skills,skills/implement/codex,not copied yet
-handoff-spec,dzhng/skills,skills/implement/handoff-spec,not copied yet
-implement-spec,dzhng/skills,skills/implement/implement-spec,not copied yet
-implement-spec-with-codex,dzhng/skills,skills/implement/implement-spec-with-codex,not copied yet
-implement-spec-with-goal,dzhng/skills,skills/implement/implement-spec-with-goal,not copied yet
-port-features,dzhng/skills,skills/implement/port-features,not copied yet
-write-docs,dzhng/skills,skills/implement/write-docs,not copied yet
-write-tests,dzhng/skills,skills/implement/write-tests,not copied yet
-auto-research,dzhng/skills,skills/plan/auto-research,not copied yet
-explore-unknowns,dzhng/skills,skills/plan/explore-unknowns,not copied yet
-write-spec,dzhng/skills,skills/plan/write-spec,not copied yet
-audit-decisions,dzhng/skills,skills/review/audit-decisions,not copied yet
-audit-performance,dzhng/skills,skills/review/audit-performance,not copied yet
-audit-tests,dzhng/skills,skills/review/audit-tests,not copied yet
-code-review,dzhng/skills,skills/review/code-review,not copied yet
-eli5,dzhng/skills,skills/review/eli5,not copied yet
-find-overengineering,dzhng/skills,skills/review/find-overengineering,not copied yet
-find-state-machines,dzhng/skills,skills/review/find-state-machines,not copied yet
-ratchet-files,dzhng/skills,skills/review/ratchet-files,not copied yet
-refactor-change,dzhng/skills,skills/review/refactor-change,not copied yet
 refactor-codebase,dzhng/skills,skills/review/refactor-codebase,not copied yet
-retro,dzhng/skills,skills/review/retro,not copied yet
-review,dzhng/skills,skills/review/review,not copied yet
 compare-screenshots,dzhng/skills,skills/visual/compare-screenshots,not copied yet
 design-with-images,dzhng/skills,skills/visual/design-with-images,not copied yet
 preview-shots,dzhng/skills,skills/visual/preview-shots,not copied yet

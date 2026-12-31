@@ -1,0 +1,188 @@
+---
+name: edit-post
+description: >-
+  Load this skill when revising an existing blog draft: diagnose it, then polish, tighten, or fix
+  its structure while preserving the author's voice. Trigger on "edit this draft", "polish this
+  post", "tighten this", "review my blog post". Not for notes or a bare topic (use
+  ceh-blog-and-seo:draft-post).
+argument-hint: "[draft file or pasted draft]"
+disable-model-invocation: false
+user-invocable: true
+compatibility: >-
+  Uses uv 0.4.19+, which runs scripts/artifact.py with Python 3.10+, pydantic 2 and PyYAML, to check
+  the draft and voice profile YAML before reading them, and to check and render the revision.
+  Without uv they are read or written unchecked, and the revision's Markdown is not rendered.
+license: Apache-2.0
+---
+
+# Edit post
+
+Diagnose an existing blog draft, then produce a full revised version that keeps the author's voice.
+Done means a short diagnosis followed by the complete revision, with one batch of feedback
+questions asked after. Every question this skill asks follows
+`${CLAUDE_SKILL_DIR}/references/ask-the-author.md`: all at once, atomic, each with options. Read
+that file before the first question.
+
+## Procedure
+
+### 1. Read the draft
+
+When the draft is a file with a `.yaml` of the same name beside it, the YAML is the draft: first
+run `uv run --script ${CLAUDE_SKILL_DIR}/scripts/artifact.py check <file>.yaml` (format in
+`${CLAUDE_SKILL_DIR}/references/blog-draft-schema.md`), and read its `body`, `title` and
+`description`. On exit 1, stop and report its errors, unless the only error is a stale `.md`,
+which the same command with `render` repairs. On exit 2 or 3, without uv, or when the command is
+denied, say in the diagnosis that the draft went unchecked, and read it anyway. A `.md` with no
+YAML beside it is read as it is.
+
+Read the full draft before doing anything else, with no mid-read comments or questions. Note: post
+type (Lessons Learned, How-To, Opinion, Launch, Thought Leadership, Personal Story); apparent
+audience and register; the author's voice markers (rhythm, vocabulary, formality); the thesis, and
+where it actually appears.
+
+If a voice profile exists in `.agents_workspace/product/blog/`, or else at the older
+`.agents_workspace/product/` root (`ceh-blog-and-seo:draft-post` writes it from published posts),
+read it and judge the draft's voice markers against it: a draft that drifts from
+the author's usual register is a finding, not a style to preserve. When `blog-voice.yaml` is there,
+read it, not `blog-voice.md`: first run
+`uv run --script ${CLAUDE_SKILL_DIR}/scripts/artifact.py check <file>.yaml` (format in
+`${CLAUDE_SKILL_DIR}/references/blog-voice-schema.md`). On exit 1, use no profile and report its
+errors, unless the only error is a stale `.md`, which the same command with `render` repairs. On
+exit 2 or 3, without uv, or when the command is denied, say in the diagnosis that the profile went unchecked, and read it
+anyway. The markers are `rhythm`, `register`, `recurring_words`, `never_used` and
+`openings_closings`, each observation's `point` backed by its `quote` and `source`. A
+`blog-voice.md` with no YAML is a `v1` profile, read as it is. A blog voice in the target repo's
+`CLAUDE.md` still overrides the profile.
+
+### 2. Diagnose
+
+Produce a short, honest bullet list of the specific issues: two if there are two, six if there are
+six. Each bullet names the problem and why it matters:
+
+```
+**Diagnosis**
+
+- **[Issue name]**: [What's wrong and why it matters]
+- ...
+```
+
+If the draft is genuinely good and needs only minor polish, say so explicitly before the small
+changes:
+
+> This draft is in good shape: the voice is clear, the structure holds, the thesis lands early. I made a few minor edits below, but there are no structural problems to fix.
+
+If it needs a full rewrite (wrong structure, absent thesis, material too thin to polish), flag it,
+ask the question, and **wait for their answer**:
+
+> This draft has structural issues that go beyond editing. [Why.] Editing would produce a patched result; a cleaner approach is to redraft using what's working.
+> How should I proceed? A. Rewrite, using what's working (recommended) B. Keep the shape and just clean up the language C. Other: say what
+
+Any other question that must be answered before editing goes in the same batch: the thesis
+confirmation (see Rules) and where the earlier posts live (see Series continuity below).
+
+### 3. Edit
+
+Produce the full revised draft, not a summary of changes and not a diff. Work through this
+checklist:
+
+**Opening**: first sentence should create tension, a surprising claim, or a concrete moment. Setup or background: cut or reorder. The hook is sentence one or two.
+
+**Closing**: must land on something honest: the open thread (what's unresolved, what the author is watching for, what comes next) or a reserved verdict. Cut "I hope this was helpful" / "Thanks for reading", but don't replace with a tidy takeaway, lesson, or CTA; that turns a personal story into a lecture. A genuinely open ending is valid. Only a finished series' final post ends with closure.
+
+**Padding**: cut sentences that repeat the previous one, paragraphs that announce instead of doing, connective-only transitions. Test: if removing it changes nothing the reader would notice, remove it.
+
+**Title**: if it could describe hundreds of posts, make it specific: a concrete claim or non-obvious framing. Don't sensationalize; don't be clever at the cost of clarity.
+
+**Vague claims**: flag "many", "often", "some", "significant". Surface a number, name, or example when the draft, the earlier posts, or the author supplies one; otherwise mark `[specific needed]`.
+
+**Tone consistency**: match the author's most natural register. Watch for corporate hedging, passive voice avoiding first person, formality spikes in casual prose.
+
+**Influencer tells**: quiet down any banned tell (see Rules): fold them back into connected, first-person paragraphs. Never introduce them.
+
+**AI-writing tells**: cut these on every editing pass, even when the author wrote them:
+
+- Stock words: delve, tapestry, testament, landscape, realm, leverage, robust, seamless, crucial,
+  pivotal, elevate, unlock, harness, and "navigate" used figuratively.
+- Stock frames: "It's not X, it's Y", "In today's fast-paced world", "Whether you're X or Y",
+  "Let's dive in", "It's worth noting that", "At the end of the day".
+- Reflexive triplets: three adjectives or three parallel clauses where one carries the point.
+- Signposting: "In this section, we will", "In conclusion", "Let's take a look at".
+- The em dash as the default joint between clauses, where a period, comma, or colon does the job.
+- A closing sentence that restates the paragraph it ends.
+
+Replace a tell with the specific thing it stood in for. A tell with nothing behind it is deleted,
+not reworded.
+
+**Series continuity**: if the draft is an episode in a series, find the earlier posts (the draft's own directory if it is a file, else a path or URL the user gave; if neither exists, add a question about it to the pre-edit batch) and check against them: versions, dates, what the reader already knows. It should pick up the previous episode's open thread (cross-linked) rather than re-telling a story an earlier post owns.
+
+**Structural fit**: does the post follow its type's natural shape (below)? Scattered steps or a buried story need reordering, not rewording.
+
+**Buried thesis**: core insight past paragraph 3 in a sub-1,000-word post. Surface it earlier. Test: does the first paragraph tell the reader what this post is actually about?
+
+**Post type structures** are the target shapes for reordering or restructuring. Read
+`${CLAUDE_SKILL_DIR}/references/post-type-structures.md` for the outline of the draft's type. Every
+outline ends on **the open thread**: the honest current state, what's unresolved, what the author
+will watch for, what comes next. A reserved verdict ("I'm keeping it, for now") is valid. A finished
+series' final post ends with closure instead, with no manufactured cliffhangers.
+
+### 4. Invite feedback
+
+After sharing the edited draft, ask for feedback as one batch. Make each significant change an
+atomic question: _"I moved the thesis to paragraph 1. A. Keep it B. Revert it C. Other: say what"_.
+Add a question for each judgment call you made against the author's wording (a banned tell
+quieted, a `[specific needed]` marker, a cut paragraph). Always close with two general questions,
+one on what is working and one on what still feels off, each with options drawn from the sections
+of the draft (opening, middle, closing, title, tone) plus `Nothing` and `Other: say what`. The
+closing pair keeps the batch from setting the editor's agenda alone.
+
+Wait for their answers, then address what they raise specifically.
+
+## Rules
+
+- **Preserve voice and intent**: editing, not ghostwriting. Keep the author's vocabulary, register, and perspective: casual stays casual, formal stays formal. The job is to make the author sound more like themselves at their best.
+- **Personal voice, not influencer style**: the house voice is first-person, reflective, and quiet: the reader overhears reasoning rather than being taught. Never edit _toward_ influencer tells: punchy standalone one-liner paragraphs, aphoristic closers, imperative lessons aimed at the reader, "If you're building X, then Y" prescriptions, bold pseudo-headers as section labels, tidy meta-takeaway sign-offs, CTA endings. Diagnose these when present and never introduce them. An open or reserved ending is valid, so don't "fix" it into a conviction closer. If the target repo's `CLAUDE.md` defines a blog voice, it overrides the structures above.
+- **When the two conflict**: the author's vocabulary, register, and perspective are kept, and the banned tells are quieted even when the author wrote them. Say so in the diagnosis so the author can push back. A blog voice defined in the target repo's `CLAUDE.md` overrides both.
+- **Fix real problems only**: if the draft is already good, say so. Don't manufacture edits to justify the skill being invoked.
+- **Specifics over generalities**: replace an abstraction with a concrete detail the draft, the earlier posts, or the author supplies. Never invent a scene, feeling, number, or claim, because the post speaks as the author.
+- **Draft in another language**: edit in that language with the same framework. Don't translate unless asked.
+- **Very long draft (3,000+ words)**: same process, with the Padding test applied to every section. Flag if it would be stronger as two pieces.
+- **No identifiable thesis**: name it in the diagnosis, offer your best inference as a question with options, and confirm before editing, because editing toward the wrong thesis polishes the wrong post.
+- **Already published**: treat the same as unpublished. Updating a live post or learning for the next one is the same editing work.
+- **No human to answer** (a headless run, or called by another agent): wait for nothing, and save the revision as Output says. A draft that needs a full rewrite keeps its shape and gets the language cleanup, because replacing the author's structure is their choice. Edit toward your best inference of the thesis and name it in the diagnosis, or edit the language only when you can infer none. When the earlier posts cannot be found, skip the series check and say so. List every `[specific needed]` marker you left in the file, and end with the questions you would have asked, as one numbered batch with options. Given bullet notes instead of prose, write nothing and report that `ceh-blog-and-seo:draft-post` fits.
+
+## Output
+
+**Diagnosis** first (format above), then the revised draft immediately after:
+
+```
+[Title]
+
+[Body]
+
+> **Meta:** [~150-character description: the post's specific angle, not just the broad topic; readable without the title]
+```
+
+**Where it goes:** if the draft came from a file, show the diagnosis in chat and check whether git tracks the file (`git ls-files --error-unmatch <file>`). The first row that matches decides:
+
+| The draft                                                                                | The revision goes to                                                                                                                                    |
+| ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A file with a YAML of the same name                                                      | That YAML                                                                                                                                               |
+| A tracked file with no YAML, such as a published post                                    | The file itself, in its own format, with no YAML                                                                                                        |
+| An untracked file with front matter of its own, meaning no `schema: blog-draft/...` line | `<name>-edited` beside it with the same extension, in its own format, with no YAML                                                                      |
+| Any other untracked file                                                                 | `<name>-edited.yaml` beside it                                                                                                                          |
+| Pasted into chat                                                                         | Chat, and `.agents_workspace/product/blog/<YYYY-MM-DD>-<slug>-edited.yaml`, the slug from the title in kebab case, so the revision outlives the session |
+
+An untracked original is never overwritten, because git cannot bring it back.
+
+**In its own format:** the site builds the page from the front matter, so a lost `slug`, `tags`, `image` or `layout` breaks or moves a live page. Change the body, the title where the post keeps it, and the key the post uses for its meta description. Leave every other line of the front matter as it is. When the post has no key for the meta description, give it in chat and add no key.
+
+**As YAML:** fill `${CLAUDE_SKILL_DIR}/assets/blog-draft.template.yaml`, per the `blog-draft/v2` section of `${CLAUDE_SKILL_DIR}/references/blog-draft-schema.md`, the meta description in its `description` instead of the `> **Meta:**` line. The plugin's hook checks the YAML on each write, renders the `.md` beside it and returns each error to fix. When it says the check could not run, or no `.md` appears, run `uv run --script ${CLAUDE_SKILL_DIR}/scripts/artifact.py render <file>.yaml`. Never edit the generated `.md`. On exit 2 or 3, or without uv, say in the reply that the revision went unchecked and unrendered.
+
+## Stop conditions
+
+- Draft needs a full rewrite → flag it before editing and wait for the author to choose between a rewrite and a language cleanup, in the batch with any other pre-edit question. With no human to answer, follow that rule instead.
+
+## Hands off to
+
+- Once the user is satisfied, mention: _"When you're ready to share this, `/ceh-blog-and-seo:repurpose-post` can adapt it into a Twitter/X thread, LinkedIn post, TL;DR, or newsletter blurb."_
+- If the input is bullet notes rather than prose, offer to route: _"These look like notes rather than a draft. For turning notes into a post from scratch, `/ceh-blog-and-seo:draft-post` is a better fit. A. Switch to `/ceh-blog-and-seo:draft-post` (recommended) B. Stay here, I have a draft in mind C. Other: say what"_

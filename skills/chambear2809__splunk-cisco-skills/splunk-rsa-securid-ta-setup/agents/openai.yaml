@@ -1,0 +1,4 @@
+interface:
+  display_name: "RSA SecurID Splunk Add-on Setup"
+  short_description: "Render RSA SecurID API and syslog onboarding"
+  default_prompt: "Use $splunk-rsa-securid-ta-setup to render RSA SecurID CAS API collection and Authentication Manager syslog handoffs."

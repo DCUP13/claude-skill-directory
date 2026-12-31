@@ -1,0 +1,12 @@
+{
+  "name": "messaging",
+  "sources": [
+    {
+      "origin": "built-in",
+      "skill": "messaging",
+      "files": [
+        "SKILL.md"
+      ]
+    }
+  ]
+}

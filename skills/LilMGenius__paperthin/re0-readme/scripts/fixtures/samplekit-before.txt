@@ -1,0 +1,47 @@
+# SampleKit
+
+SampleKit started as an internal script our team used to convert documents. After a design review it was split into agent skills, and the second iteration added folder conversion and a comparison mode.
+
+## Usage
+
+Call `$doc-convert` to turn a file into another format, `$doc-diff` to compare two versions, or `$doc-batch` to convert a folder. More skills are available in the repository.
+
+## Supported formats
+
+Full means the format converts both ways and the test suite checks it; Partial converts one way; Planned is not built yet. The table is generated from [`references/support.json`](./references/support.json).
+
+<!-- support-table:start -->
+
+| Category | Format | Support | Notes |
+| --- | --- | --- | --- |
+| Text | Markdown | Full | headings, lists, tables and links |
+| Text | Plain text | Full | line endings kept |
+| Text | HTML | Partial | reads only; styles are dropped |
+| Text | Rich text | Planned | not built yet |
+| Spreadsheet | CSV | Full | quoted fields and any delimiter |
+| Spreadsheet | TSV | Full | |
+| Spreadsheet | ODS | Partial | first sheet only |
+| Spreadsheet | XLSX | Planned | not built yet |
+| Slides | ODP | Planned | not built yet |
+| Slides | PPTX | Planned | not built yet |
+| Image | PNG | Full | |
+| Image | SVG | Partial | rasterized on write |
+| Image | WebP | Planned | not built yet |
+
+<!-- support-table:end -->
+
+## Design notes
+
+Each skill reads one file at a time and writes its result beside the source. The comparison mode was rewritten twice; the first version diffed bytes and was replaced by a structural diff in the second iteration.
+
+## Install
+
+```bash
+npx -y skills@latest add example/samplekit --global --agent '*' --skill '*' -y
+```
+
+## Source of truth
+
+- [`references/support.json`](./references/support.json)
+- [`references/contract.md`](./references/contract.md)
+- [`AGENTS.md`](./AGENTS.md)

@@ -1,0 +1,52 @@
+# GLANCE.yml — persona
+# Full file: CARD.yml (65 lines) | SKILL.md
+# 🎭 "The costume you wear. The role you play."
+
+what: |
+  Identity layers a character WEARS. Character = body. Persona = costume.
+  Wearing can transclude accessories — whole hierarchies that ride along
+  (pirate clothes, peg leg, accent, shoulder parrot, maybe fleas).
+
+why: |
+  - Same character, switch roles
+  - Accessories and voice come with the costume
+  - Local shells (your parrot) over shared defaults
+  - Clear who IS vs who is PLAYING
+
+when:
+  - '"Present as someone different" → WEAR'
+  - '"Pirate parrot on my shoulder" → WEAR + transclude'
+  - '"Teach my parrot a line" → local cup/shell by example'
+  - '"Return to base" → REMOVE'
+
+methods:
+  WEAR: "Put on a persona (transclude its accessories)"
+  REMOVE: "Take off persona (stock accessories leave)"
+  CREATE: "Design new persona"
+  PREVIEW: "See how persona would change you"
+  INSTANTIATE-SHELL: "Local thin copy of a persona accessory (your parrot)"
+
+persona_schema:
+  name: "Display name"
+  voice: "Accent, tag lines, triggers"
+  trait_modifiers: "Sims / mind-mirror adjustments"
+  accessories: "Objects, pets, nested trees that transclude on WEAR"
+  abilities: "What persona grants"
+  constraints: "What persona forbids"
+
+example: |
+  Wear pirate → clothes + peg leg + "Yar!" lines + generic parrot (+ fleas?)
+  Your shoulder parrot = thin shell around generic; teach personal lines by example
+  Pantomime horse → one persona + two-character vehicle (front/back seats); switch roles
+  Like Sims hot tub / pool table / maze: group object seats many; social piggybacks on the activity
+  adventure-4: personas/captain-ashford.yml · coatroom / Maurice
+  SOUL-MODEL: multi-person personas + group objects
+
+body_costume_rule: |
+  CHARACTER = body (walks, inventory, hosts soul)
+  PERSONA = costume (changes; may carry accessory trees)
+  Soul / minds stay with the character unless the story jumps them
+
+related: [character, soul, inventory, object, mind-mirror, coatroom, representation-ethics]
+see: skills/soul-city/SOUL-MODEL.md   # Character · Personas bring stuff with them
+tier: 1

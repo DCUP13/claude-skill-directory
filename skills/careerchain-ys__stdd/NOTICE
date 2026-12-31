@@ -1,0 +1,38 @@
+stdd
+Copyright 2026 株式会社CareerChain
+
+This product includes software developed at 株式会社CareerChain
+(https://github.com/careerchain-ys/stdd).
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+----------------------------------------------------------------------
+
+THIRD-PARTY COMPONENTS
+
+The following third-party components are included in this distribution
+and are licensed under their respective licenses.
+
+1. skill-creator
+   Location: .claude/skills/skill-creator/
+   License:  Apache License 2.0
+   Source:   Anthropic (公式 Claude Code skill)
+   Notes:    本リポジトリ発足時のスナップショットに含まれる。MVP リリース時の
+             同梱可否は Phase 2 で再判断する（v2.0 以降にプラグイン化検討）。
+
+2. pstack（考え方の取り込み）
+   Location: packages/core/skills/assessing-change-impact/
+             packages/core/skills/correcting-repeated-mistakes/
+             packages/core/agents/code-reviewer.md / test-reviewer.md / qa-engineer.md
+             packages/core/skills/auto-implement/references/implementation.md / phases.md
+   License:  MIT License
+   Source:   https://github.com/cursor/plugins/tree/main/pstack
+             Copyright (c) 2026 Lauren Tan
+   Notes:    pstack の skill `blast-radius` と `correct` の考え方を、STDD の工程に
+             合わせて日本語で書き直したもの。あわせて `interrogate` と `prove-it-works` の
+             考え方（指摘や完了の主張を、実行して得た結果で裏付ける）を、reviewer・
+             qa-engineer の判定の根拠と、実装の手順に取り込んだ。原文は含まない。

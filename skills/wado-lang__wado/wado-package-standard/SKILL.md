@@ -1,0 +1,20 @@
+---
+name: wado-package-standard
+description: "Applies to creating a package (`wado new`), and to adding, moving or renaming a file or directory in a `package-*/` directory. Read this skill every time, rather than relying on memory of it."
+---
+
+# The Wado Package Standard
+
+[`docs/spec-package-standard.md`](../../../docs/spec-package-standard.md) is
+the standard. Read it first. This skill adds what it asks of an agent.
+
+- The `wado-package-naming` skill says what a package is called.
+- Create a package with `wado new`, never by hand; the `wado-cli` skill says
+  how. Then add the package to the Repository Map in the root `AGENTS.md`.
+- Ask the user before creating a directory the standard does not name. Once
+  approved, the package's `AGENTS.md` says what it holds.
+- A file that moves takes every reference to it along. Grep the whole
+  repository for the old path, not only the package.
+- Every package's `AGENTS.md` names this skill, so a change there loads it.
+- A test moved out of a source file into `tests/` reaches only `pub` and
+  `internal` items. A test that needs a file-private item stays in its file.

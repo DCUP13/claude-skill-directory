@@ -1,0 +1,12 @@
+{
+  "name": "shopping",
+  "sources": [
+    {
+      "origin": "built-in",
+      "skill": "shopping (managed)",
+      "files": [
+        "SKILL.md"
+      ]
+    }
+  ]
+}

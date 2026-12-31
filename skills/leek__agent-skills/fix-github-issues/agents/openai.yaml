@@ -1,0 +1,5 @@
+interface:
+  display_name: "Fix GitHub Issues"
+  short_description: "Verify review-bot findings, land fixes on the default branch, and close the issues"
+policy:
+  allow_implicit_invocation: false

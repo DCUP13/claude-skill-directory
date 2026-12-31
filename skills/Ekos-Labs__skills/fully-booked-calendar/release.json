@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "slug": "fully-booked-calendar",
+  "version": "0.1.0",
+  "accessTier": "free",
+  "executionMode": "hosted",
+  "source": {
+    "kind": "ekos-original",
+    "description": "Written by Ekos Labs. Uses the Ekos MCP connection for steps 4 to 7; no upstream skill files are bundled."
+  },
+  "dependencies": [
+    "Claude, Claude Code, Codex, Cursor or another MCP client with OAuth sign-in",
+    "A free Ekos account for steps 4 to 7"
+  ],
+  "qa": { "runs": [], "dogfood": null, "publicPreview": null, "approvedBy": null, "approvedAt": null }
+}

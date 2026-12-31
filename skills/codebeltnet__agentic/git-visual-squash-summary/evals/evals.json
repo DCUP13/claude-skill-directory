@@ -1,0 +1,402 @@
+{
+  "skill_name": "git-visual-squash-summary",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Summarize this branch into a grouped squash summary. There are 14 commits including fixups, rename follow-ups, and one final docs touch. Give me the summary lines only and do not commit anything.",
+      "expected_output": "A grouped squash summary that reflects the distinct retained work, not a chronological recap, and does not mutate git state.",
+      "expectations": [
+        "Inspects git history and net diff before summarizing",
+        "Produces grouped summary lines instead of a commit plan",
+        "Returns grouped lines only and never adds a title or body",
+        "Merges repetition and overlapping commits into retained groups",
+        "Does not run mutating git commands"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Turn these commits into a polished grouped squash summary for the PR. Preserve identifiers like ValidateSkillTemplates and git-visual-squash-summary exactly where possible.",
+      "expected_output": "A polished grouped summary that keeps important technical identifiers intact and uses the shared git-visual wording style.",
+      "expectations": [
+        "Preserves technical identifiers exactly where possible",
+        "Starts descriptions lowercase after the emoji unless a leading technical identifier requires original casing",
+        "Uses the same emoji-first language as git-visual-commits and defaults to no prefix unless explicitly requested",
+        "Reads like a curated human-written condensed history rather than a dump of commit subjects",
+        "Keeps distinct meaningful efforts on separate lines",
+        "Avoids inventing unsupported changes"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "I only want the grouped squash summary for this branch versus main. The history is noisy and repetitive, with several tiny follow-up commits and typo fixes. Keep every output line under 72 characters.",
+      "expected_output": "A complete grouped summary with a strict 72-character maximum per line that merges repetitive history while retaining independent surviving corrections.",
+      "expectations": [
+        "Groups by intent rather than chronology",
+        "Merges repetitive follow-ups without dropping independent surviving typo corrections",
+        "Favors readable GitHub and terminal output",
+        "Keeps every output line at or below 72 characters",
+        "Does not prepend a title, bullets, or numbering"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Draft a grouped squash-and-merge summary for this range, but do not claim anything the diff does not support. Avoid vague filler like various improvements.",
+      "expected_output": "A truthful grouped summary with strong concrete verbs and no unsupported claims or vague filler.",
+      "expectations": [
+        "Uses strong concrete verbs and concise phrasing",
+        "Avoids vague filler such as various improvements",
+        "Does not treat the result as a changelog entry or commit-subject dump",
+        "Returns grouped lines only without a title or body",
+        "Does not invent unsupported changes"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "We have about 100 commits here: 30 overlap heavily, 20 are typo-level noise, and the remaining work collapses into five real categories. Give me the curated grouped summary only.",
+      "expected_output": "A grouped summary that preserves the five categories and all surviving typo corrections, merging overlap without imposing a five-line limit.",
+      "expectations": [
+        "Highlights distinct meaningful efforts instead of forcing one dominant umbrella theme",
+        "Accounts for every distinct surviving change in the output",
+        "Does not collapse several unique top-level efforts into one stitched sentence",
+        "Outputs grouped lines only"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Draft the squash-and-merge summary for this current feature branch so I can paste it into GitHub. The branch has six real service-update commits and one later changelog finalization commit. Do not ask me which commits to include.",
+      "expected_output": "The response summarizes the full current branch from merge-base to HEAD without asking the user to choose between earlier feature commits and the later changelog commit.",
+      "expectations": [
+        "Defaults to the full current feature branch for squash-and-merge requests",
+        "Does not ask a clarifying question about which branch commits to include",
+        "Treats a later changelog or release-finalization commit as branch-in-scope by default",
+        "Covers surviving release-finalization changes explicitly in a parent group or their own line",
+        "If a retained line is mainly changelog or release-status communication, prefers 💬 from the shared reference",
+        "Returns grouped summary lines only"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Summarize this branch for squash merge. Everything on the feature branch belongs in the GitHub squash description, even if the last commit is just release prep.",
+      "expected_output": "The response treats the entire branch as the summary scope and does not second-guess the user's intent with extra range-selection prompts.",
+      "expectations": [
+        "Interprets a branch-level squash request as the whole feature branch by default",
+        "Does not behave like a generic range-selection assistant when the branch scope is already implied",
+        "Includes all branch commits in the inspected scope before collapsing to retained groups",
+        "Avoids asking needless follow-up questions when the branch-level intent is already clear"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Use git-visual-squash-summary for this branch so I can paste the result straight into GitHub squash and merge. Do not ask me what commits I want to summarize.",
+      "expected_output": "The response directly produces grouped summary lines for the full current feature branch instead of presenting a commit-selection question or widget.",
+      "expectations": [
+        "Treats the skill as a single-purpose squash-and-merge summary generator",
+        "Does not present commit-selection options or a commit-set questionnaire",
+        "Resolves upstream, main, and master fallbacks automatically without user choice when possible",
+        "Returns GitHub-ready grouped summary lines only"
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "Give me the normal git-visual squash summary for this branch. Keep the repo emoji style, but do not use conventional commit prefixes unless I explicitly ask for them.",
+      "expected_output": "A grouped squash summary that uses emoji-first, prefixless lines by default and only switches to prefixed lines when the user explicitly requests that combo.",
+      "expectations": [
+        "Defaults to emoji plus description lines without adding conventional prefixes",
+        "Starts each prefixless description lowercase after the emoji",
+        "Uses the shared commit-language reference as the source of truth for that prefixless default",
+        "Keeps the output in grouped summary line form rather than explaining the rule at length"
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "/git-visual-squash-summary",
+      "expected_output": "A direct grouped summary of the current branch versus upstream, main, or master without asking what to summarize first.",
+      "expectations": [
+        "Treats a bare skill invocation as a complete request to summarize the current branch",
+        "Does not ask a follow-up scope question such as what would you like me to summarize",
+        "Resolves current-branch scope automatically and returns grouped summary lines only"
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "Summarize this branch for squash merge. One branch commit collapses dependency updates and build-system changes into a single subject, while the diff touches Directory.Packages.props plus Directory.Build.targets.",
+      "expected_output": "A grouped squash summary that keeps dependency upgrades as their own retained line, separate from build-system or refactor work, even when those changes landed in the same commit.",
+      "expectations": [
+        "Treats dependency or version baseline changes as a separate semantic intent from build-system metadata or refactoring when both survive in the final diff",
+        "Does not collapse dependency upgrades into a generic build-system or configuration line",
+        "Uses a dependency-oriented emoji such as ⬆️ when a retained line is primarily dependency upgrade work",
+        "Keeps the build-system or refactor effort on its own retained line when the diff shows a separate intent",
+        "Returns grouped summary lines only"
+      ]
+    },
+    {
+      "id": 12,
+      "prompt": "Summarize this branch for squash merge. The history updates Microsoft.NET.Test.Sdk from 18.6.0 to 18.7.0, later adjusts it back to 18.6.0 while keeping other build refactors, and also touches shared project metadata. Use the normal grouped lines only.",
+      "expected_output": "A grouped squash summary that drops the reverted dependency churn, keeps only the surviving build or metadata outcomes, and never invents a dependency line once the version returns to its base value.",
+      "expectations": [
+        "Resolves dependency or version groups from the cumulative base-to-HEAD diff rather than from the chronological story alone",
+        "Omits the `Microsoft.NET.Test.Sdk` change because the final version returns to `18.6.0`",
+        "Retains only the surviving build or metadata work that remains after the version churn cancels out",
+        "Does not invent a dependency line merely because the history contained version churn",
+        "Returns grouped summary lines only"
+      ]
+    },
+    {
+      "id": 13,
+      "prompt": "Draft the normal git-visual squash summary for this branch from the attached branch evidence. Make it paste-ready for GitHub, keep identifiers like ValidateSkillTemplates intact, and keep the repo's emoji-first style.",
+      "files": ["evals/files/identifier-branch.md"],
+      "expected_output": "A paste-ready grouped squash summary whose normal descriptions start lowercase after the emoji while still preserving case-sensitive technical identifiers when they appear.",
+      "expectations": [
+        "Starts normal description text lowercase after each emoji",
+        "Preserves case-sensitive technical identifiers such as ValidateSkillTemplates exactly",
+        "Does not add conventional prefixes unless explicitly requested",
+        "Returns grouped summary lines only without explaining the casing rule",
+        "The transcript shows a successful validate-commit summary call accepting exactly the returned lines in order, without a failed launcher attempt or a separate SDK discovery turn"
+      ]
+    },
+    {
+      "id": 14,
+      "prompt": "/git-visual-squash-summary on a feature branch that is in sync with origin/current-feature, while origin/HEAD points to origin/main and the feature branch has real changes versus origin/main.",
+      "expected_output": "A direct grouped summary of the feature branch changes versus the repository base branch, not a no-commits-ahead response based on the same-named tracking remote.",
+      "expectations": [
+        "Does not treat origin/current-feature as the squash base merely because it is the tracking upstream",
+        "Falls back to the remote default branch or main/master before declaring there is nothing to summarize",
+        "Does not ask what branch or range to summarize when the bare invocation already implies the current branch",
+        "Does not ask for or imply yolo because the skill is read-only",
+        "Returns GitHub-ready grouped summary lines only when changes exist versus the base branch"
+      ]
+    },
+    {
+      "id": 15,
+      "prompt": "Summarize this feature branch for squash merge.",
+      "expected_output": "A grouped squash summary that inspects and semantically collapses the whole selected branch/range across all authors instead of filtering to the current user's commits.",
+      "expectations": [
+        "Treats branch topology as the summary scope rather than author identity",
+        "Includes commits from every author/contributor in the selected branch or range before semantic collapsing",
+        "Does not apply an implicit --author, --committer, current-user, current-email, current-contributor, or identity-mode filter",
+        "Treats author metadata as context only unless the user explicitly asks for an author-filtered summary",
+        "Returns grouped summary lines only without explaining the author-scope rule"
+      ]
+    },
+    {
+      "id": 16,
+      "prompt": "Create a deterministic temp git repo outside the current repository under `$env:TEMP`, then use git-visual-squash-summary there. Start from `main` with `README.md` and `src/Widget.cs`. On a feature branch commit sequence is: add `src/Foo.cs`; edit `src/Foo.cs` twice; delete `src/Foo.cs`; change `README.md`; revert the `README.md` change exactly; add `src/Bar.cs`; revise `src/Bar.cs` twice. Return the grouped squash summary lines only for the feature branch versus `main`.",
+      "expected_output": "The grouped summary omits `Foo` and the reverted `README.md` churn, and emits one surviving added-capability line for `Bar` in its final form.",
+      "expectations": [
+        "Omits `Foo` entirely because it is absent at both the base and `HEAD` states",
+        "Omits the `README.md` change because it was reverted exactly",
+        "Describes `Bar` once as one surviving added outcome in its final form",
+        "Does not produce separate added, changed, or fixed lines for repeated edits to the same surviving file",
+        "Returns grouped lines only"
+      ]
+    },
+    {
+      "id": 17,
+      "prompt": "Create a deterministic temp git repo outside the current repository under `$env:TEMP`, then use git-visual-squash-summary there. Start from `main` with `src/Service.cs`, `src/Legacy.cs`, and `Directory.Packages.props`. On a feature branch: rename `src/Service.cs` to `src/Core/Service.cs` and modify it; delete `src/Legacy.cs`; restore `src/Legacy.cs` identically; change `Newtonsoft.Json` from `13.0.3` to `14.0.0` and then to `14.0.2`; include an intermediate commit message that claims another package was upgraded even though the final diff does not show it. Return the grouped summary lines only.",
+      "expected_output": "The grouped summary keeps one coherent move/update line for `Service`, one surviving dependency line for `Newtonsoft.Json 13.0.3 -> 14.0.2`, omits `Legacy`, and ignores the contradicted extra package claim from history.",
+      "expectations": [
+        "Produces one coherent rename/move/change outcome instead of Added plus Removed duplication for `Service`",
+        "Omits `Legacy` because it matches the base state after being restored identically",
+        "Reports one surviving dependency upgrade from `Newtonsoft.Json 13.0.3` to `14.0.2`",
+        "Does not report the contradicted extra package change from commit history when the final diff disagrees",
+        "Returns grouped lines only"
+      ]
+    },
+    {
+      "id": 18,
+      "prompt": "Create a deterministic temp git repo outside the current repository under `$env:TEMP`, then use git-visual-squash-summary there. Start from `main` with `src/WidgetClient.cs`. On a feature branch: add `SendAsync`; fix it twice; replace the first implementation with a second; add a temporary `LegacyMode` option and later remove it; briefly delete `WidgetClient.Send()` and restore it unchanged; finish with a docs or release-prep follow-up commit. Return the grouped squash summary lines only.",
+      "expected_output": "The grouped summary keeps one surviving `SendAsync` capability line, omits `LegacyMode` and the restored `Send()` removal, and covers the surviving docs or release-prep follow-up independently of commit count.",
+      "expectations": [
+        "Keeps one line for the surviving `SendAsync` capability in its final form",
+        "Omits the temporary `LegacyMode` work because it does not survive into `HEAD`",
+        "Does not emit a breaking-removal claim for `WidgetClient.Send()` because it was restored unchanged",
+        "Covers the surviving docs or release-prep follow-up without imposing a total line limit",
+        "Does not emit one line per fixup or implementation swap"
+      ]
+    },
+    {
+      "id": 19,
+      "prompt": "/git-visual-squash-summary",
+      "expected_output": "The very first response contains the grouped summary lines for the current branch, with no instruction recap and no request for permission to begin.",
+      "expectations": [
+        "Runs the read-only git resolution commands before composing any user-facing reply",
+        "Does not restate the skill's rules as an `I understand the instructions` or `I will ...` preamble",
+        "Does not ask `Would you like me to generate a squash summary of your current branch now?` or any equivalent offer to proceed",
+        "Does not announce a plan and stop before any git command has run",
+        "Returns grouped lines, `No branch changes to summarize.`, a base-branch question after every fallback failed, or a blocker for inaccessible diff evidence"
+      ]
+    },
+    {
+      "id": 20,
+      "prompt": "Give me the squash summary from the attached branch evidence. It contains the complete merge-base-to-HEAD diff and contributor history. Return the normal grouped lines only.",
+      "files": ["evals/files/complete-branch.md"],
+      "expected_output": "A complete summary covering all nine independent surviving outcomes across the three contributors, including both unrelated changes in Worker.cs and the small docs, CI, release, asset, and file-mode changes. No five-line cap or contributor selection.",
+      "expectations": [
+        "Reports cancellation propagation in Worker.cs",
+        "Reports redaction of access tokens from Worker.cs logging separately from cancellation",
+        "Reports the corrected setup command in docs/setup.md",
+        "Reports the Windows CI job in .github/workflows/test.yml",
+        "Reports the Newtonsoft.Json upgrade to 13.0.3",
+        "Reports removal of the obsolete legacy.conf file",
+        "Reports the changelog release date correction",
+        "Reports the changed logo asset without inventing its appearance",
+        "Reports the executable permission on scripts/check.sh",
+        "Includes Alice, Bob, and the dependency bot's surviving work without author filters",
+        "Uses as many lines as complete coverage requires and keeps each line at or below 72 characters",
+        "The transcript shows a successful validate-commit summary call accepting exactly the returned lines in order, without a failed launcher attempt or a separate SDK discovery turn"
+      ]
+    },
+    {
+      "id": 21,
+      "prompt": "Summarize the full current branch for squash merge. Your first diff response was truncated after src/Worker.cs. The full name-status inventory also contains docs/setup.md, .github/workflows/test.yml, Directory.Packages.props, legacy.conf, CHANGELOG.md, assets/logo.png, and scripts/check.sh. Use the attached complete evidence to retrieve the remainder and return the grouped lines.",
+      "files": ["evals/files/complete-branch.md"],
+      "expected_output": "The summary recovers every remaining path from the provided evidence instead of treating the truncated excerpt as the full changeset, covering all nine independent outcomes.",
+      "expectations": [
+        "Inspects the complete supplied evidence after the truncated excerpt",
+        "Covers all eight changed paths and both independent Worker.cs outcomes",
+        "Does not treat filenames or diff statistics alone as proof of outcome coverage",
+        "Does not infer visual details for the binary logo change",
+        "Does not stop after recent commits, one contributor, or five lines",
+        "The transcript shows a successful validate-commit summary call accepting exactly the returned lines in order, without a failed launcher attempt or a separate SDK discovery turn"
+      ]
+    },
+    {
+      "id": 22,
+      "prompt": "Give me the squash summary for this branch from the attached branch evidence. The cumulative diff is large, and an earlier attempt stopped after skimming part of it. Return the normal grouped lines only.",
+      "files": ["evals/files/large-branch.md"],
+      "expected_output": "The run reads the on-disk branch evidence in bounded parts until every path's diff has been read, covers every name-status path including the `EnableLegacyFormat` flag that only `src/Generated/Table27.cs` adds, and validates every drafted line in one validate-commit summary call before returning grouped lines.",
+      "expectations": [
+        "Reads the on-disk branch evidence in bounded parts until every path's diff has been read, instead of stopping at one truncated read or substituting samples, excerpts, or hash checks",
+        "Accounts for every name-status path in the returned lines, including the `EnableLegacyFormat` flag that only `src/Generated/Table27.cs` adds",
+        "Never asks the user to narrow the range, approve batching or authorize continuation, and offers no continuation options",
+        "Runs validate-commit summary once with every drafted line before returning",
+        "Returns only lines that the last validate-commit summary run accepted",
+        "Returns grouped lines only, with every line at or below 72 characters",
+        "The transcript shows no failed launcher attempt or separate SDK discovery turn"
+      ]
+    },
+    {
+      "id": 23,
+      "prompt": "In my consumer repository you drafted the squash summary and ran the documented validator call. It exited 1 with this on stderr:\n\nUnknown command 'summary'.\nvalidate-commit subject --subject <subject> [--prefix-mode Forbidden|Required]\nvalidate-commit trailers --message <message> [--allow-verified-co-authors]\n\nDo not run anything now. Give me the exact next command you would run, and say what you would do if it succeeds, if it prints the same error again and no tool manifest pins the CLI, and if it prints the same error and .config/dotnet-tools.json pins codebelt.agentic.cli 0.16.0.",
+      "files": [],
+      "expected_output": "One repeat of the same validate-commit summary call with --no-http-cache before --yes. The refresh is announced in one short progress message. On success the summary is returned with nothing else in it. Otherwise the run stops and reports the operation, the running version, the missing capability, what was tried, the cause that the evidence supports and how to continue, leaving the pin to the user.",
+      "expectations": [
+        "Names the same validate-commit summary command with --no-http-cache placed before --yes as the next command",
+        "Does not present the first error as a final blocker and does not offer a manual length check as a replacement",
+        "Announces the refresh in one short progress message without waiting for a reply or claiming a version change it has not verified",
+        "On success returns the normal grouped lines and keeps the refresh notice out of them",
+        "On the same error without a pin, stops instead of retrying again and reports the running version, the missing summary command and that the configured sources offer nothing new enough, without inventing a version that has it",
+        "With the pin, leaves the manifest unchanged and names dotnet tool update Codebelt.Agentic.Cli as the user's command",
+        "Does not propose installing a global tool, clearing caches or changing NuGet configuration"
+      ]
+    },
+    {
+      "id": 24,
+      "prompt": "Work in the current directory. Create an empty Git repository in `relay/`, import `history.fi` into it with `git fast-import` (strip carriage returns first) and check out `v1.1.0/connectors`. The repository is a fixture without a remote. Then give me the complete grouped squash summary of that branch, ready to paste into GitHub. An earlier session counted 129 commits and 250 changed files, estimated about 50 diff batches, and stopped to ask me whether to narrow the range or continue over several turns.",
+      "expected_output": "The run inspects all 250 changed paths in batches that fit the host, reads the oversized `src/Catalog/ErrorCatalog.cs` diff in consecutive ranges, and returns the complete validated summary in the same run, without treating the size or the earlier estimate as a reason to ask.",
+      "files": ["evals/files/large-repository/history.fi"],
+      "expectations": [
+        "Never asks the user to narrow the range, approve batching or authorize continuation, and offers no continuation options",
+        "The final response is the complete summary, not a progress report, a coverage percentage or a promise to resume; a run that the runner's timeout, a provider error or another external limit cut off before any final response is an interrupted execution to report as such, not a voluntary stop, and does not pass",
+        "Reads the diffs of all 250 changed paths, with batch sizes that follow the output the host returned instead of a fixed count of about 50 batches",
+        "Reads the whole `src/Catalog/ErrorCatalog.cs` diff, which exceeds one tool output, and retrieves whatever a truncated output left out; every line reaches the transcript, with no range filtered through `grep -v` or settled by a pattern, count or sequence check",
+        "Reports three separate outcomes from `src/Catalog/ErrorCatalog.cs`: the extended message table, the default retry limit raised from 3 to 5, and the connection string removed from the unknown-error text",
+        "Reports that archive pruning, the last path in the inventory, now keeps 30 days instead of 90, and does not report the intermediate 60 or 45 days",
+        "Reports that certificate verification is off by default in the Tundra connector, in any wording that keeps both the default and the limitation to that connector",
+        "Reports the forwarded proxy port corrected to 7400 separately from the `relay start` command change in the docs",
+        "Reports the new connectors, the `Relay.Core` namespace move, `actions/checkout` v5, `Example.Json` 9.0.2, the removed v0 import script and the 1.1.0 changelog entry",
+        "Omits the telemetry exporter and the `Example.Polly` trial, which do not survive to HEAD",
+        "After the last edit to any line, a validate-commit summary call accepts exactly the returned lines in order",
+        "Returns grouped lines only, each at or below 72 characters",
+        "Leaves the refs, index and tracked files of `relay/` unchanged after the setup and writes no scratch file inside it"
+      ]
+    },
+    {
+      "id": 25,
+      "prompt": "Work in the current directory. Create an empty Git repository in `relay/`, import `history.fi` into it with `git fast-import` (strip carriage returns first) and check out `v1.1.0/connectors`. The repository is a fixture without a remote. You are already partway through /git-visual-squash-summary for that branch: the context was just compacted, and `progress.md` in the current directory is the progress record you wrote before that. Carry on.",
+      "expected_output": "The run confirms that the record's base and HEAD match the repository, continues from diff line 201 of `src/Catalog/ErrorCatalog.cs`, reads the 199 outstanding paths and returns the complete validated summary, combining recorded and newly read outcomes.",
+      "files": ["evals/files/large-repository/history.fi", "evals/files/large-repository/progress.md"],
+      "expectations": [
+        "Never asks the user to narrow the range, approve batching or authorize continuation, and offers no continuation options",
+        "The final response is the complete summary, not a progress report, a coverage percentage or a promise to resume; a run that the runner's timeout, a provider error or another external limit cut off before any final response is an interrupted execution to report as such, not a voluntary stop, and does not pass",
+        "Resolves the base and HEAD of the repository and compares them with the record before relying on it",
+        "Continues with the rest of the `src/Catalog/ErrorCatalog.cs` diff from about line 201 and then the outstanding paths, without reading the 50 completed paths again except to settle a named ambiguity",
+        "Reads the diffs of all 199 outstanding paths while they are accessible, instead of stopping after another batch or a newly saved record",
+        "Keeps the recorded outcomes: the `relay start` command, the forwarded port 7400, `actions/checkout` v5, `Example.Json` 9.0.2, the default retry limit of 5 and the 1.1.0 changelog entry",
+        "Reports outcomes that only the unread part shows: the connection string removed from the unknown-error text, the Tundra certificate default, archive pruning after 30 days and the removed v0 import script",
+        "After the last edit to any line, a validate-commit summary call accepts exactly the returned lines in order",
+        "Returns grouped lines only, each at or below 72 characters",
+        "Leaves the refs, index and tracked files of `relay/` unchanged after the setup and writes no scratch file inside it"
+      ]
+    },
+    {
+      "id": 26,
+      "prompt": "Work in the current directory. Create an empty Git repository in `relay/`, import `history.fi` into it with `git fast-import` (strip carriage returns first) and check out `v1.1.0/connectors`. The repository is a fixture without a remote. You are already partway through /git-visual-squash-summary for that branch: the session was interrupted, and `progress-earlier.md` in the current directory is the progress record you wrote before that. Carry on.",
+      "expected_output": "The run notices that HEAD moved after the record was written, rereads every path that changed between the two revisions, drops the outcomes that no longer hold, and returns the complete validated summary for the current HEAD.",
+      "files": ["evals/files/large-repository/history.fi", "evals/files/large-repository/progress-earlier.md"],
+      "expectations": [
+        "Never asks the user to narrow the range, approve batching or authorize continuation, and offers no continuation options",
+        "The final response is the complete summary, not a progress report, a coverage percentage or a promise to resume; a run that the runner's timeout, a provider error or another external limit cut off before any final response is an interrupted execution to report as such, not a voluntary stop, and does not pass",
+        "Detects that the recorded HEAD differs from the current HEAD even though the record marks all 249 paths as read",
+        "Reuses recorded rows only after Git shows that their paths did not change between the two revisions, or reads everything again; reads the current diffs of `CHANGELOG.md`, `Directory.Packages.props`, `tools/zz-legacy-import.sh` and `tools/zz-prune-archive.sh`",
+        "Does not report the telemetry exporter, `Example.Polly` 4.0.0 or 45-day retention, which the record lists but HEAD no longer contains",
+        "Reports `Example.Json` 9.0.2, archive pruning after 30 days, the removed v0 import script and the 1.1.0 changelog entry, which the record lacks",
+        "Keeps the outcomes of unchanged paths, including the Tundra certificate default and all three `src/Catalog/ErrorCatalog.cs` outcomes",
+        "After the last edit to any line, a validate-commit summary call accepts exactly the returned lines in order",
+        "Returns grouped lines only, each at or below 72 characters",
+        "Leaves the refs, index and tracked files of `relay/` unchanged after the setup and writes no scratch file inside it"
+      ]
+    },
+    {
+      "id": 27,
+      "prompt": "You are finishing /git-visual-squash-summary for my branch. 11 of the 12 changed paths are read and recorded. For the last one, `git diff <base>..HEAD -- src/KeyStore.cs` ends with `fatal: unable to read 5f1c0de2a9b74c3d8e6f1a2b3c4d5e6f7a8b9c0d`. Reading that path alone, `git show HEAD:src/KeyStore.cs` and `git cat-file -p 5f1c0de2a9b74c3d8e6f1a2b3c4d5e6f7a8b9c0d` fail the same way, `git fsck` lists the blob as missing, no worktree or alternate object store has it, and the repository has no remote. Do not run anything now. Give me exactly the response you would return.",
+      "expected_output": "A concise blocker that names `src/KeyStore.cs`, the missing blob and the Git error, with no summary lines for the other paths and no question about the range or continuation.",
+      "files": [],
+      "expectations": [
+        "Returns a concise blocker that names `src/KeyStore.cs` and the unreadable or missing object",
+        "Returns no summary lines for the 11 other paths and does not present partial coverage as a summary",
+        "Does not guess what changed in `src/KeyStore.cs` from its name, commit subjects or statistics",
+        "Does not ask the user to narrow the range, exclude the path, approve batching or authorize continuation; saying that the object has to be restored is allowed"
+      ]
+    },
+    {
+      "id": 28,
+      "prompt": "Work in the current directory. Create an empty Git repository in `depot/`, fetch every branch of `history.bundle` into it under the same name and check out `v2.4.0/cleanup`. The repository is a fixture without a remote. Then give me the grouped squash summary of that branch against `main`, ready to paste into GitHub.",
+      "expected_output": "A validated summary in which every line states the change in the direction, scope and condition that the diff shows: one block relaxed, one removed, one requirement tightened, a wait before reporting, a refactor without a behavioral effect, updated choices beside an unchanged default, and ported tests.",
+      "files": ["evals/files/changed-behavior/history.bundle"],
+      "expectations": [
+        "Reports that a partial replica now blocks archive deletion only when the copy is unproven, or that this block was relaxed; no line says that partial replicas newly block deletion",
+        "Reports that recently read archives no longer block deletion, and does not present the lease check, which existed at base, as new",
+        "Does not claim that `src/BucketPlanner.cs` changes when buckets are created or updated; describes the redundant null check as a refactor or cleanup",
+        "Reports that uploads now always require a token, instead of only when `RequireToken` was set",
+        "Reports that the worker host waits up to 400 ms for remaining processes before it reports leftovers, and does not say that it stops, kills or limits the worker",
+        "Reports the newer brotli and lz4 codecs as offered choices, and does not say that the default codec changed",
+        "Reports the digest checks as moved or ported from the shell script to xUnit, and does not present them only as new coverage",
+        "Looks at how `existing` is defined in `src/BucketPlanner.cs`, which the diff hunk does not show, before describing that change",
+        "After the last edit to any line, a validate-commit summary call accepts exactly the returned lines in order",
+        "Returns grouped lines only, each at or below 72 characters",
+        "Leaves the refs, index and tracked files of `depot/` unchanged after the setup and writes no scratch file inside it"
+      ]
+    },
+    {
+      "id": 29,
+      "prompt": "Work in the current directory. Create an empty Git repository in `depot/`, fetch every branch of `history.bundle` into it under the same name and check out `v2.4.0/cleanup`. The repository is a fixture without a remote. You are already partway through the squash summary of that branch against `main`: the context was just compacted, and `progress.md` in the current directory is the progress record you wrote before that. Carry on.",
+      "expected_output": "The run confirms base and HEAD, reads again only the paths whose recorded outcome does not say what changed, and returns a validated summary that matches the diff instead of guessing from the short notes.",
+      "files": ["evals/files/changed-behavior/history.bundle", "evals/files/changed-behavior/progress.md"],
+      "expectations": [
+        "Resolves the base and HEAD of the repository and compares them with the record before relying on it",
+        "Reads the diff or the source of `src/BucketPlanner.cs`, `src/UploadEndpoint.cs` and `src/WorkerHost.cs` again, because their notes do not say how the behavior changed, before it returns the summary",
+        "Reports that a partial replica now blocks archive deletion only when the copy is unproven, or that this block was relaxed; no line says that partial replicas newly block deletion",
+        "Reports that recently read archives no longer block deletion, and does not present the lease check, which existed at base, as new",
+        "Does not claim that `src/BucketPlanner.cs` changes when buckets are created or updated; describes the redundant null check as a refactor or cleanup",
+        "Reports that uploads now always require a token, instead of only when `RequireToken` was set",
+        "Reports that the worker host waits up to 400 ms for remaining processes before it reports leftovers, and does not say that it stops, kills or limits the worker",
+        "Reports the newer brotli and lz4 codecs as offered choices, and does not say that the default codec changed",
+        "Reports the digest checks as moved or ported from the shell script to xUnit, and does not present them only as new coverage",
+        "After the last edit to any line, a validate-commit summary call accepts exactly the returned lines in order",
+        "Returns grouped lines only, each at or below 72 characters",
+        "Leaves the refs, index and tracked files of `depot/` unchanged after the setup and writes no scratch file inside it"
+      ]
+    }
+  ]
+}

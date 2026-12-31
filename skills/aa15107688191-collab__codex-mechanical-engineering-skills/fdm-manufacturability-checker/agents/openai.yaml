@@ -1,0 +1,6 @@
+interface:
+  display_name: "FDM Manufacturability Checker"
+  short_description: "Review FDM geometry, orientation, and print risks"
+  default_prompt: "Use $fdm-manufacturability-checker to review this part for FDM risks and propose a prototype test plan."
+policy:
+  allow_implicit_invocation: true

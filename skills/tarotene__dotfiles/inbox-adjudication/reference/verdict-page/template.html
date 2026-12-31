@@ -1,0 +1,1156 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="verdict-page-format" content="__FORMAT_VERSION__"><meta name="page-structure" content="single-column"><meta name="page-structure-deviation" content="本人が 2026-12-02 に、裁定ページを Plan モードのページ(plan-view)と同じ縦 1 枚にすると選んだ。2026-11-25 に練習用の画面で選んだ step を覆す(ADR-1710 D1 の Amendment)。軸の値は step に合う。"><meta name="page-axes" content="independence=independent;comparison=none;repetition=daily;information=large;reversibility=undoable;volume=many;order=fixed"><title>裁定</title><link rel="icon" href="data:,">
+<style>
+/* 見た目は Aero TUI。build.sh が、次の行の差し込み点に aero.css(aero.input.css から生成。docs/agents/aero-css.md)を入れる。
+   構造: 縦 1 枚(上端に固定の状態バー、全件のカードを 1 列、下端に固定の確定の帯。選ぶと次のカードへ進む。FORMAT.md「ページの並べ方」)。 */
+__AERO_CSS__
+</style>
+</head><body>
+<header class="vp-top">
+  <div class="vp-row">
+    <h1>裁定</h1>
+    <span class="vp-run" id="run-label"></span>
+    <span class="vp-meter" id="meter" role="img" aria-label=""></span>
+    <span class="vp-tools">
+      <button type="button" class="btn" id="act-print">印刷</button>
+      <button type="button" class="btn" id="act-copy">結果をコピー</button>
+      <button type="button" class="btn" id="act-feedback">フィードバックへ</button>
+      <button type="button" class="btn" id="act-theme">明暗</button>
+    </span>
+  </div>
+  <div class="vp-decision" id="decision" data-phase="idle"><p class="vp-decision-state" id="statusbar" role="status" aria-live="polite"><span id="sb-last"></span></p></div>
+  <span class="status bad" id="dbstatus" hidden></span>
+  <nav class="vp-toc" aria-label="件の一覧(押すと、その件へ移ります)"><ol id="toc"></ol></nav>
+</header>
+<main>
+  <section id="done" tabindex="-1" hidden></section>
+  <section class="alert" id="alert" aria-label="注意" hidden></section>
+  <section class="vp-summary" id="summary-block" aria-label="件数"><dl><div><dt>全件</dt><dd></dd></div><div><dt>選んだ</dt><dd></dd></div><div><dt>あとで</dt><dd></dd></div><div><dt>未選択</dt><dd></dd></div></dl></section>
+  <div class="vp-cards" id="cards"></div>
+  <div id="handoff-box"></div>
+  <div id="tail-box"></div>
+</main>
+<div class="vp-actions" id="actions" role="group" aria-label="確定"></div>
+<script>
+/* design-pin:begin behavior.js */
+/*
+ * 振る舞いの共有部品(ADR-1703 D2)。保存の表示・ショートカットのキー・読み込み中/失敗/空の出し分けを、1 か所の実装にする。
+ * 面は、このファイルを複写して pin する(ADR-1685。1 枚だけの HTML は、印を付けた区間に複写して pin する: ADR-1700)。
+ *
+ * - 依存なし。外部の URL を持たない。`import`・`export` を書かない(区間 pin で、インラインの `<script>` に複写できる)。
+ * - CSP `style-src 'self'` の下で動く: `.style`・`setAttribute("style")`・`cssText` を書かない。出し入れは `hidden` 属性と
+ *   クラス(`.status`・`.alert`・`.empty`・`.btn-link`。見た目は、面の CSS が持つ)で行う。`innerHTML` も使わない(`textContent` だけ)。
+ * - 失敗を握りつぶさない: 失敗は画面に出し、`save-failed`・`view-failed` のイベントにも載せる。
+ *
+ * `window.pageBehavior` に、次の 4 つを置く。
+ *   saver(status, write, options)     保存の表示。`write(value)` が resolve したときだけ「保存済み」にする。
+ *   keyguard(map, options)            ショートカットのキー。フォーカス中の要素の標準のキー操作を奪わない。
+ *   viewstate(root, options)          読み込み中・失敗・空・中身の出し分け。失敗の出し先は、常に DOM にある。
+ *   confirmer(status, options)        確定の合図を、待っているセッションへ送る(Artifact のコメント)。使えるかを、確定の前に出す。
+ */
+(function (root) {
+  "use strict";
+
+  /** 要素を作る。文字は `textContent` で入れる(HTML として解釈しない)。 */
+  function make(tag, className, text) {
+    var e = document.createElement(tag);
+    if (className) e.className = className;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+
+  /** 文字列、または引数を取って文字列を返す関数のどちらでも受ける。 */
+  function label(l, arg) {
+    return typeof l === "function" ? l(arg) : l;
+  }
+
+  function merge(defaults, given) {
+    var out = {};
+    var k;
+    for (k in defaults) if (Object.prototype.hasOwnProperty.call(defaults, k)) out[k] = defaults[k];
+    if (given) for (k in given) if (Object.prototype.hasOwnProperty.call(given, k)) out[k] = given[k];
+    return out;
+  }
+
+  // ── saver: 保存の表示 ────────────────────────────────────────────────────────
+
+  /**
+   * 保存の状態を、`status`(`.status`)に出す。
+   *  - `write(value)` は、書き込みの成功を確かめてから resolve する Promise(または値)を返す。reject するか、
+   *    同期に throw するか、`false` を返したら、失敗として扱う。
+   *  - 保存中 → 保存済み。失敗は、その項目の横に、再保存の操作(`.btn-link`)と一緒に出す。
+   *  - 保存を続けて呼んだとき、古い保存の結果は、表示を書き換えない(最後の保存の結果だけが出る)。
+   * options: labels({saving, saved, failed}。文字列、または関数)、retryLabel、retry(既存の再保存のボタン)。
+   * 戻り値: { run(value) → Promise<boolean>, state() → "saving"|"saved"|"failed"|null, retry }
+   */
+  function saver(status, write, options) {
+    if (!status || status.nodeType !== 1) throw new TypeError("saver: status は要素");
+    if (typeof write !== "function") throw new TypeError("saver: write は関数");
+    var o = options || {};
+    var labels = merge(
+      { saving: "保存中…", saved: "保存済み", failed: "保存できませんでした" },
+      o.labels
+    );
+    var retry = o.retry || null;
+    if (!retry) {
+      retry = make("button", "btn-link", o.retryLabel || "もう一度保存");
+      retry.type = "button";
+      retry.hidden = true;
+      status.insertAdjacentElement("afterend", retry);
+    }
+    if (!status.hasAttribute("role")) status.setAttribute("role", "status");
+
+    var seq = 0;
+    var last = { value: undefined };
+    var current = null;
+
+    function show(state, text) {
+      current = state;
+      status.setAttribute("data-state", state);
+      status.textContent = text;
+      retry.hidden = state !== "failed";
+    }
+
+    function run(value) {
+      var mine = ++seq;
+      last = { value: value };
+      show("saving", label(labels.saving));
+      var done;
+      try {
+        done = Promise.resolve(write(value));
+      } catch (err) {
+        done = Promise.reject(err);
+      }
+      return done
+        .then(function (result) {
+          if (result === false) throw new Error("write returned false");
+          if (mine === seq) {
+            show("saved", label(labels.saved, new Date()));
+            status.dispatchEvent(new CustomEvent("saved", { bubbles: true, detail: { value: value } }));
+          }
+          return true;
+        })
+        .catch(function (err) {
+          if (mine === seq) {
+            show("failed", label(labels.failed, err));
+            status.dispatchEvent(
+              new CustomEvent("save-failed", { bubbles: true, detail: { error: err, value: value } })
+            );
+          }
+          return false;
+        });
+    }
+
+    retry.addEventListener("click", function () {
+      run(last.value);
+    });
+    return {
+      run: run,
+      state: function () {
+        return current;
+      },
+      retry: retry,
+    };
+  }
+
+  // ── keyguard: ショートカットのキー ───────────────────────────────────────────
+
+  var ARROWS_ETC = ["Home", "End", "PageUp", "PageDown"];
+
+  /**
+   * `target` が、キー `key` を、標準の操作として使うか(使うなら、ショートカットが奪ってはいけない)。
+   *  - 文字を入れる欄(`textarea`・`select`・文字入力の `input`・`contenteditable`)は、`Escape` 以外のすべてのキー。
+   *  - ボタン・`summary`・ボタンの `role`: Enter と Space。リンク: Enter。
+   *  - ラジオ・タブなどの `role`、`input[type=radio]`・`range`: 矢印・Home・End など。
+   */
+  function stealsNative(target, key) {
+    if (!target || target.nodeType !== 1) return false;
+    var tag = target.tagName;
+    var isArrow = key.indexOf("Arrow") === 0 || ARROWS_ETC.indexOf(key) >= 0;
+    if (target.isContentEditable) return true;
+    if (tag === "TEXTAREA" || tag === "SELECT") return key !== "Escape";
+    if (tag === "INPUT") {
+      var t = (target.type || "text").toLowerCase();
+      if (t === "checkbox") return key === " ";
+      if (t === "radio") return key === " " || isArrow;
+      if (t === "button" || t === "submit" || t === "reset" || t === "image") {
+        return key === "Enter" || key === " ";
+      }
+      if (t === "range") return isArrow;
+      return key !== "Escape";
+    }
+    if (tag === "BUTTON" || tag === "SUMMARY") return key === "Enter" || key === " ";
+    if (tag === "A" && target.hasAttribute("href")) return key === "Enter";
+    var role = target.getAttribute("role");
+    if (role === "button") return key === "Enter" || key === " ";
+    if (role === "link") return key === "Enter";
+    if (
+      role === "radio" || role === "tab" || role === "menuitem" || role === "option" ||
+      role === "slider" || role === "listbox" || role === "tablist" || role === "radiogroup"
+    ) {
+      return isArrow || key === " " || key === "Enter";
+    }
+    return false;
+  }
+
+  /**
+   * ショートカットのキーを登録する。`map` は、`KeyboardEvent.key`(Space は `" "`)→ ハンドラ。
+   *  - フォーカス中の要素が、そのキーを標準の操作に使うなら、ハンドラを呼ばない(ボタンの Enter・Space を奪わない)。
+   *  - Ctrl・Meta・Alt つきのキーと、変換中(IME)のキーは、ハンドラを呼ばない(`options.modifiers` が真なら、修飾キーつきも呼ぶ)。
+   *  - ハンドラが `false` を返さなければ、`preventDefault()` する(Space のスクロールなど)。
+   * options: scope(既定は document)、modifiers。
+   * 戻り値: { off() }(登録を解除する)
+   */
+  function keyguard(map, options) {
+    var o = options || {};
+    var scope = o.scope || document;
+    function onKey(e) {
+      if (e.defaultPrevented || e.isComposing || typeof e.key !== "string") return;
+      if ((e.ctrlKey || e.metaKey || e.altKey) && !o.modifiers) return;
+      var handler = Object.prototype.hasOwnProperty.call(map, e.key) ? map[e.key] : null;
+      if (typeof handler !== "function") return;
+      if (stealsNative(e.target, e.key)) return;
+      if (handler(e) !== false) e.preventDefault();
+    }
+    scope.addEventListener("keydown", onKey);
+    return {
+      off: function () {
+        scope.removeEventListener("keydown", onKey);
+      },
+    };
+  }
+
+  // ── viewstate: 読み込み中・失敗・空・中身 ─────────────────────────────────────
+
+  /** 空とみなす値(null・undefined・長さ 0 の配列)。 */
+  function isEmptyData(data) {
+    return data === null || data === undefined || (Array.isArray(data) && data.length === 0);
+  }
+
+  /**
+   * `root` の中に、読み込み中・失敗・空・中身の 4 つの出し分けを作る。失敗の出し先(`role="alert"`)は、最初から DOM にある
+   * (初回の読み込みの失敗で、出し先がなく、「読み込み中…」のまま止まる型を作らない)。
+   * options: labels({loading, failed, empty, retry})、isEmpty(data → boolean)
+   * 戻り値: { loading(), ready(render), empty(text), failed(err, onRetry), run(fetcher, render), content, error }
+   *   run(fetcher, render): `fetcher()` の結果を、空なら空の表示、そうでなければ `render(data, content)` で中身に描く。
+   *   失敗は、再読み込みの操作つきで出す。続けて呼んだとき、古い結果は、表示を書き換えない。
+   */
+  function viewstate(rootEl, options) {
+    if (!rootEl || rootEl.nodeType !== 1) throw new TypeError("viewstate: root は要素");
+    var o = options || {};
+    var labels = merge(
+      {
+        loading: "読み込み中…",
+        failed: "読み込めませんでした。通信を確かめて、もう一度開いてください。",
+        empty: "まだありません",
+        retry: "もう一度読み込む",
+      },
+      o.labels
+    );
+    var isEmpty = typeof o.isEmpty === "function" ? o.isEmpty : isEmptyData;
+
+    var loadingEl = make("p", "status", labels.loading);
+    loadingEl.setAttribute("role", "status");
+    loadingEl.setAttribute("data-state", "saving");
+    var errorEl = make("p", "alert alert-ng");
+    errorEl.setAttribute("role", "alert");
+    var retryEl = make("button", "btn-link", labels.retry);
+    retryEl.type = "button";
+    var emptyEl = make("p", "empty", labels.empty);
+    var contentEl = make("div");
+    var parts = [loadingEl, errorEl, retryEl, emptyEl, contentEl];
+    var onRetry = null;
+    var seq = 0;
+
+    parts.forEach(function (p) {
+      p.hidden = true;
+      rootEl.appendChild(p);
+    });
+
+    function only(visible) {
+      parts.forEach(function (p) {
+        p.hidden = visible.indexOf(p) < 0;
+      });
+      rootEl.setAttribute("aria-busy", visible.indexOf(loadingEl) >= 0 ? "true" : "false");
+    }
+
+    function loading() {
+      only([loadingEl]);
+    }
+    function ready(render) {
+      while (contentEl.firstChild) contentEl.removeChild(contentEl.firstChild);
+      if (typeof render === "function") render(contentEl);
+      only([contentEl]);
+    }
+    function empty(text) {
+      if (text !== undefined) emptyEl.textContent = text;
+      only([emptyEl]);
+    }
+    function failed(err, retryFn) {
+      errorEl.textContent = label(labels.failed, err);
+      onRetry = typeof retryFn === "function" ? retryFn : null;
+      only(onRetry ? [errorEl, retryEl] : [errorEl]);
+      rootEl.dispatchEvent(new CustomEvent("view-failed", { bubbles: true, detail: { error: err } }));
+    }
+
+    retryEl.addEventListener("click", function () {
+      if (onRetry) onRetry();
+    });
+
+    function run(fetcher, render) {
+      var mine = ++seq;
+      loading();
+      var got;
+      try {
+        got = Promise.resolve(fetcher());
+      } catch (err) {
+        got = Promise.reject(err);
+      }
+      return got.then(
+        function (data) {
+          if (mine !== seq) return true;
+          if (isEmpty(data)) empty();
+          else
+            ready(function (c) {
+              if (typeof render === "function") render(data, c);
+            });
+          return true;
+        },
+        function (err) {
+          if (mine === seq) {
+            failed(err, function () {
+              run(fetcher, render);
+            });
+          }
+          return false;
+        }
+      );
+    }
+
+    return {
+      loading: loading,
+      ready: ready,
+      empty: empty,
+      failed: failed,
+      run: run,
+      content: contentEl,
+      error: errorEl,
+    };
+  }
+
+  // ── confirmer: 確定の合図を、待っているセッションへ送る ─────────────────────────
+
+  /** 送れない理由(`comments.canSendToClaude()` の返り値 → 画面に出す句)。 */
+  var CONFIRM_REASONS = {
+    writers_only: "編集できるアカウントで開いていないため",
+    no_session: "待っているセッションが見つからないため",
+    off: "この表示では使えないため",
+    unavailable: "コメントの機能が使えないため",
+    unknown: "使えるかを確かめられなかったため",
+  };
+
+  /** UTF-8 のバイト数。コメントの本文は 4 KiB まで(`comments` の契約)。 */
+  function utf8Length(s) {
+    return typeof TextEncoder === "function" ? new TextEncoder().encode(s).length : s.length * 3;
+  }
+
+  /**
+   * 確定の合図を、このページを見張っているセッションへ、コメントとして送る(Artifact の `comments.sendToClaude`)。
+   * 裁定ページで「確定」を押したあと、本人がセッションに戻って手で再開させる手間をなくす。
+   *  - `check()` が、確定の前に、使えるかを `status` に出す(使えない理由と、使えないときの代わりの手順を、確定の前に見せる)。
+   *  - `send()` が、確定の操作(クリック・キー)の中で、コメントを送る。**`send()` の前に `await` を挟まない**: `comments` の
+   *    書き込みは、利用者自身の直近の操作から呼ばれたものだけを受ける。使えると確かめていなければ、送らない。
+   *  - 失敗は、失敗の文と、再送の操作(`.btn-link`)で出す。送れなくても、裁定は保存先に残るので、失われない。
+   * 保存先の形は変えない。本文は、合図と、回の識別だけを書く(裁定の中身は入れない)。
+   * options:
+   *   comments  `await claude.use("comments")` の結果(または null)。Promise でもよい。
+   *   anchor    コメントを付ける要素、または、それを返す関数(`send()` のたびに呼ぶ)。既定は `status`。
+   *   text      コメントの本文(4 KiB まで)、または、それを返す関数。
+   *   labels    { ready, unavailable(reason), sending, sent, failed(code) }(文字列、または関数)、reasons(理由の句の上書き)
+   *   retryLabel, retry(既存の再送のボタン)
+   * 戻り値: { check() → Promise<boolean>, send() → Promise<boolean>, state(), retry }
+   *   state: null | "ready" | "unavailable" | "sending" | "sent" | "failed"
+   */
+  function confirmer(status, options) {
+    if (!status || status.nodeType !== 1) throw new TypeError("confirmer: status は要素");
+    var o = options || {};
+    var reasons = merge(CONFIRM_REASONS, o.reasons);
+    var labels = merge(
+      {
+        ready: "確定すると、待っているセッションが自動で再開します",
+        unavailable: function (reason) {
+          return "自動では再開しません(" + reason + ")。確定したら、セッションに「確定した」と伝えてください";
+        },
+        sending: "セッションへ知らせています…",
+        sent: "セッションへ知らせました。再開を待ってください",
+        failed: function (code) {
+          return "セッションへ知らせられませんでした(" + code + ")。「再送」を押すか、セッションに「確定した」と伝えてください";
+        },
+      },
+      o.labels
+    );
+    var retry = o.retry || null;
+    if (!retry) {
+      retry = make("button", "btn-link", o.retryLabel || "再送");
+      retry.type = "button";
+      retry.hidden = true;
+      status.insertAdjacentElement("afterend", retry);
+    }
+    if (!status.hasAttribute("role")) status.setAttribute("role", "status");
+
+    var ns = null; /* check() が読んだ comments の名前空間。確かめた後だけ入る */
+    var can = null; /* canSendToClaude() の返り値。"available" のときだけ送る */
+    var current = null;
+    var seq = 0;
+
+    function show(state, text) {
+      current = state;
+      status.setAttribute("data-state", state === "sending" ? "saving" : state === "sent" ? "saved" : state);
+      status.textContent = text;
+      retry.hidden = state !== "failed";
+    }
+    function unavailable(reason) {
+      show("unavailable", label(labels.unavailable, reason));
+      status.dispatchEvent(new CustomEvent("confirm-unavailable", { bubbles: true, detail: { reason: reason } }));
+      return false;
+    }
+
+    function check() {
+      var mine = ++seq;
+      return Promise.resolve(o.comments)
+        .then(function (c) {
+          ns = c || null;
+          if (!ns || typeof ns.canSendToClaude !== "function" || typeof ns.sendToClaude !== "function") {
+            ns = null;
+            return "unavailable";
+          }
+          return ns.canSendToClaude();
+        })
+        .catch(function () {
+          return "unknown";
+        })
+        .then(function (v) {
+          if (mine !== seq) return can === "available";
+          can = v;
+          if (v === "available") {
+            show("ready", label(labels.ready));
+            return true;
+          }
+          return unavailable(reasons[v] || reasons.unknown);
+        });
+    }
+
+    function send() {
+      if (can !== "available" || !ns) return Promise.resolve(unavailable(reasons[can] || reasons.unknown));
+      var mine = ++seq;
+      var el = typeof o.anchor === "function" ? o.anchor() : o.anchor || status;
+      var text = typeof o.text === "function" ? o.text() : o.text;
+      if (typeof text !== "string" || !text || utf8Length(text) > 4096) {
+        show("failed", label(labels.failed, "invalid"));
+        return Promise.resolve(false);
+      }
+      show("sending", label(labels.sending));
+      var done;
+      try {
+        /* anchorFor は、この呼び出しの中(操作の直後)で呼ぶ。await を挟まない */
+        done = Promise.resolve(ns.anchorFor(el)).then(function (anchor) {
+          return ns.sendToClaude({ anchor: anchor, text: text });
+        });
+      } catch (err) {
+        done = Promise.reject(err);
+      }
+      return done.then(
+        function (r) {
+          if (mine === seq) {
+            show("sent", label(labels.sent));
+            status.dispatchEvent(new CustomEvent("confirm-sent", { bubbles: true, detail: { result: r } }));
+          }
+          return true;
+        },
+        function (err) {
+          if (mine === seq) {
+            show("failed", label(labels.failed, err && err.code ? err.code : "error"));
+            status.dispatchEvent(new CustomEvent("confirm-failed", { bubbles: true, detail: { error: err } }));
+          }
+          return false;
+        }
+      );
+    }
+
+    retry.addEventListener("click", function () {
+      send();
+    });
+    return {
+      check: check,
+      send: send,
+      state: function () {
+        return current;
+      },
+      retry: retry,
+    };
+  }
+
+  root.pageBehavior = { saver: saver, keyguard: keyguard, viewstate: viewstate, confirmer: confirmer };
+})(typeof window !== "undefined" ? window : globalThis);
+/* design-pin:end behavior.js */
+/* 次の 2 行が、生成器の差し込み点。入力の形は items.schema.json、保存先の形は verdicts.schema.json、選択肢の正本は options.json。 */
+const DATA = __DATA__;
+const OPTIONS = __OPTIONS__;
+const ITEMS = DATA.items;
+const DRAFTS = DATA.drafts || [];
+/* 2 つの経路: 手元の待受け(`verdict-view` が配ったページ。`<meta name="verdict-transport" content="local">` が入る)と、Artifact(window.claude の db とコメント)。
+   画面と保存する文書の形は同じで、保存と確定の先だけが違う(docs/agents/verdict-view.md、FORMAT.md「2 つの経路」)。 */
+const LOCAL = !!document.querySelector('meta[name="verdict-transport"][content="local"]');
+const state = {};          // id -> {verdict, owner, option, at, note}
+const ITEM = {};           // id -> item
+for (const it of ITEMS) ITEM[it.id] = it;
+let col = null;            // db collection(Artifact の経路)。使えないときは null
+const chain = {};          // id -> Promise, 1 doc 1 write at a time
+const saveSt = {};         // id -> "saving" | "saved" | "failed"。書き込みの結果が返るまで「保存済み」を出さない
+const saveSeq = {};        // id -> 書き込みの連番。後の書き込みが出ているとき、先の結果で表示を変えない
+
+/* 文書 id: 鍵の `:` と `/` を `.` に、`=`(GitHub の鍵の escape。gh-key.jq)を `+` に換える。db の文書 id が許す文字は
+   英数字と _ - . ~ : @ + だけで、`=` を残すと GitHub の鍵のカードの答えが 1 件も保存されない(2026-11-18・19 に実測)。
+   `+` は鍵の文字種([A-Za-z0-9_=-] と `:` `/`)にないので、換えは 1 対 1 で、衝突しない。読む側は data.key で引くので、id は位置にすぎない。 */
+function docId(key) { return key.replace(/[:\/]/g, ".").replace(/=/g, "+"); }
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function hhmm(iso) { try { const d = new Date(iso); return d.toLocaleString("ja-JP", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }); } catch (e) { return ""; } }
+/* @pure:begin — 画面に触れない関数(状態 → 表示・挙動の決め方)。build.sh --selftest が、この区間だけを取り出して、
+   「表示するキー」と「実際に効くキー」が一致することを検査する(FORMAT.md「キー入力の仕様」)。DOM・window を参照しない。 */
+const ORDER = ITEMS.map(it => it.id);   // 紙と同じ順の項目 id。画面の順も、キー入力の順も、この 1 つ
+/* その項目の選択肢。kind が choice で choices を持つ項目は、choices(decide は、本人が選んだ答えなので owner は me)に、自動で付く「あとで」「その他」を足す。 */
+function optsOf(it) {
+  const base = OPTIONS.kinds[it.kind].options;
+  if (it.kind !== "choice" || !it.choices) return base;
+  const mine = it.choices.map(c => ({ id: c.id, verdict: c.verdict, owner: c.verdict === "decide" ? "me" : undefined, label: c.label, you: c.you, agent: c.agent }));
+  return mine.concat(base.filter(o => o.verdict === "later" || o.verdict === "other"));
+}
+/* キー入力の符号。later 以外の選択肢に、options.json の並びの順で a から振る。later は Space(" ")。紙と同じ表から導く(FORMAT.md)。 */
+function codesOf(opts) { const m = {}; let n = 0; for (const o of opts) { m[o.id] = o.verdict === "later" ? " " : String.fromCharCode(97 + n++); } return m; }
+function optionForKey(opts, k) { const m = codesOf(opts); const key = k === " " ? " " : String(k).toLowerCase(); return opts.find(o => m[o.id] === key) || null; }
+
+/* 保存された裁定から、押されたボタンを決める。option がない古い文書は、verdict と owner から選ぶ。 */
+function optionOf(it, s) {
+  if (!s || !s.verdict) return null;
+  const opts = optsOf(it);
+  return opts.find(o => o.id === s.option && o.verdict === s.verdict)
+    || opts.find(o => o.verdict === s.verdict && (o.verdict !== "decide" || o.owner === (s.owner || "me")))
+    || null;
+}
+/* 次の机が動ける裁定か。その他は、記入欄に指示があるときだけ。 */
+function settled(s) {
+  if (!s || !s.verdict) return false;
+  if (s.verdict === "other") return !!(s.note && s.note.trim());
+  return s.verdict === "decide" || s.verdict === "pass";
+}
+/* 件数の数え方は、ここ 1 か所。確定の文・要約の格子・目次・帯が、すべてこれと cellState を使う。
+   選んだ(chosen)=あとで以外で選んだもの(その他は、指示があるものだけ)、あとで(later)、未選択(none)、その他で指示が空(waiting)。残り=未選択+指示が空。 */
+function progress() {
+  let chosen = 0, later = 0, none = 0, waiting = 0;
+  for (const it of ITEMS) {
+    const s = state[it.id], o = optionOf(it, s);
+    if (!o) none++;
+    else if (o.verdict === "later") later++;
+    else if (o.verdict === "other" && !settled(s)) waiting++;
+    else chosen++;
+  }
+  return { total: ITEMS.length, chosen, later, none, waiting, remaining: none + waiting };
+}
+/* 1 件の状態。progress() の数え方と同じ分け方(none・later・waiting・chosen)。 */
+function cellState(it, s) {
+  const o = optionOf(it, s);
+  if (!o) return "none";
+  if (o.verdict === "later") return "later";
+  if (o.verdict === "other" && !settled(s)) return "waiting";
+  return "chosen";
+}
+/* キーが効くか。c = { focused, typing: null | "memo" | "field", view: "step" | "done" }。理由は、効かないときだけ、決定の状態の行に出す。 */
+function keyState(c) {
+  if (c.view === "done") return { on: false, text: "確定しました。キー入力は止まっています" };
+  if (!c.focused) return { on: false, text: "止まっています: このページのどこかをクリックすると、キーが使えます" };
+  if (c.typing === "memo") return { on: false, text: "メモ欄に入力中です: Esc で次の件へ" };
+  if (c.typing === "field") return { on: false, text: "入力欄の中です: Esc で出ると、キーが使えます" };
+  return { on: true, text: "受付中" };
+}
+/* いま押せる選択肢のキー(その件の選択肢から毎回導く。固定の表は出さない)。 */
+function hintsOf(it) { const m = codesOf(optsOf(it)); return optsOf(it).map(o => ({ key: m[o.id] === " " ? "Space" : m[o.id], label: o.label, option: o })); }
+/* 選んだあとの行き先: 途中は次の件。最後の件は、そのまま(確定の帯が、いつも画面の下に出ている)。 */
+function advance(c) { return c.cur >= c.n - 1 ? { view: "step", cur: c.n - 1, last: true } : { view: "step", cur: c.cur + 1 }; }
+/* 1 回のキー入力で何が起きるか。c = { order, cur, view }、e = { key, ctrl, meta, alt, target: null | "memo" | "field" }。
+   画面の挙動も、決定の状態の行の理由も、同じ keyState と optionForKey から導く。j・k は件の移動(符号は a から振るので、j・k は選択肢にならない)。 */
+function decideKey(c, e) {
+  if (e.ctrl && e.key === "Enter") return { act: "confirm" };
+  if (e.target) return { act: e.key === "Escape" ? (e.target === "memo" ? "esc-memo" : "esc-field") : "ignore", why: "typing" };
+  if (e.ctrl || e.meta || e.alt) return { act: "ignore", why: "modifier" };
+  if (c.view === "done") return { act: "ignore", why: "confirmed" };
+  const id = c.order[c.cur]; if (!id) return { act: "ignore", why: "empty" };
+  if (e.key === "Backspace" || e.key === "ArrowLeft" || e.key === "k") return { act: "prev" };
+  if (e.key === "ArrowRight" || e.key === "j") return { act: "next" };
+  const o = optionForKey(optsOf(ITEM[id]), e.key);
+  if (!o) return { act: "ignore", why: "nokey", id };
+  return { act: "choose", id, option: o };
+}
+/* @pure:end */
+let cur = 0;               // いま見ている件(ORDER の添字)
+let view = "step";         // "step" | "done"
+let lastResult = "";       // 決定の状態の行の「直前の結果」(読み上げの対象はここだけ)
+let gValue = "";           // 「今後の裁定へのフィードバック」の保存済みの値
+let runCheckValue = "";    // 紙の回の番号の照合欄に打った値
+
+/* 検査の報告にある、相手の依頼の処分(reply-coverage。未回答は検査に合格しないので出ない)。 */
+const ASK_STATUS = { answered: "答える", declined: "断る", deferred: "保留", answered_before: "先に答え済み", retracted: "取り下げ済み" };
+function draftNode(d) {
+  const c = el("div", "draft");
+  c.append(el("div", "title", d.name), el("p", "why", d.note));
+  const asks = d.asks || [];
+  const ul = el("ul", "asks");
+  for (const a of asks) ul.append(el("li", null, "「" + a.quote + "」→ " + (ASK_STATUS[a.status] || a.status)));
+  c.append(el("p", "why", asks.length ? "相手の依頼 " + asks.length + " 件への処分(検査済み)" : "相手の依頼は見つからなかった(検査済み)"));
+  if (asks.length) c.append(ul);
+  const pre = el("pre", null, d.text); pre.setAttribute("contenteditable", "true"); pre.spellcheck = false;
+  const bar = el("div", "bar"); const b = el("button", "btn btn-sub", "コピー"); b.type = "button";
+  const st = el("span", "status");
+  b.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(pre.textContent); st.textContent = "コピーしました"; }
+    catch (e) { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); st.textContent = "コピーできませんでした。選択したので、手でコピーしてください"; }
+  });
+  bar.append(b, st); c.append(pre, bar);
+  return c;
+}
+/* どの項目の鍵にも一致しない下書き(末尾に出す)。 */
+const ORPHAN_DRAFTS = DRAFTS.filter(d => !ITEMS.some(it => it.key === d.key));
+
+/* ---- 画面の組み立て(縦 1 枚: 全件のカードを 1 列に並べる) ---- */
+function cardNode(it, i) {
+  const card = el("article", "vp-card"); card.id = "it-" + it.id; card.dataset.i = String(i);
+  /* 決まった件を畳んだときの 1 行(印と、選んだ答え)。中身は paintCard が入れる。 */
+  const line = el("p", "card-line"); line.id = "l-" + it.id;
+  const head = el("header");
+  const w = el("span", "when", it.when);
+  if (it.when_class === "urgent" || it.when_class === "near") w.classList.add(it.when_class);
+  head.append(el("span", "vp-card-id", "№ " + (i + 1) + " / " + ORDER.length), w);
+  if (it.stale) head.append(el("span", "badge stale", "紙の版と違います"));
+  if (it.rev) head.append(el("span", "badge", "版 " + it.rev));
+  const h = el("h2", null, it.title);
+  const from = el("div", "from", it.from);
+  const recOpt = optsOf(it).find(o => o.id === it.rec_option);
+  const rec = el("p", "rec"); rec.append("推奨: ", Object.assign(el("b"), { textContent: (recOpt ? recOpt.label + "。" : "") + it.rec }));
+  /* 根拠は畳まずに全部出す(縦 1 枚で、ページが動くので、長くても操作の位置は気にならない)。 */
+  const why = el("div", "why", it.why);
+  const codes = codesOf(optsOf(it));
+  const optBtn = o => {
+    const b = el("button"); b.type = "button"; b.id = "b-" + it.id + "-" + o.id; b.dataset.o = o.id;
+    b.append(el("span", "code", codes[o.id] === " " ? "␣" : codes[o.id]), el("span", "lab", o.label));
+    b.setAttribute("role", "radio"); b.setAttribute("aria-checked", "false");
+    if (it.rec_option === o.id) { b.dataset.rec = "1"; b.append(el("span", "tag", "推奨")); }
+    b.addEventListener("click", () => { setCur(i, false); pick(it, o); });
+    return b;
+  };
+  /* 内容の選択肢(2〜5 個)は固定の格子へ。「あとで」と「その他」は、どの種類でも、下の同じ 2 マスへ。 */
+  const groupMain = el("div", "opts main"); groupMain.setAttribute("role", "radiogroup"); groupMain.setAttribute("aria-label", "この項目をどうするか");
+  const groupAside = el("div", "opts aside"); groupAside.setAttribute("role", "radiogroup"); groupAside.setAttribute("aria-label", "保留・その他");
+  const os = optsOf(it);
+  for (const o of os.filter(x => x.verdict !== "later" && x.verdict !== "other")) groupMain.append(optBtn(o));
+  for (const o of [os.find(x => x.verdict === "later"), os.find(x => x.verdict === "other")]) if (o) groupAside.append(optBtn(o));
+  const after = el("div", "after hint"); after.id = "a-" + it.id;
+  const nl = el("label", "note"); nl.id = "nl-" + it.id;
+  const nt = el("span", null, "メモ(任意): 理由や、次から変えてほしいこと"); nt.id = "nt-" + it.id;
+  const ta = document.createElement("textarea"); ta.id = "n-" + it.id; ta.maxLength = 1000; ta.rows = 2;
+  ta.addEventListener("input", () => noteInput(it, ta.value));
+  const wn = el("span", "warn", ""); wn.id = "w-" + it.id;
+  nl.append(nt, ta, wn);
+  const mine = DRAFTS.filter(d => d.key === it.key);
+  card.append(line, head, h, from, rec, why, ...mine.map(draftNode), groupMain, groupAside, after, nl);
+  card.addEventListener("focusin", () => { if (cur !== i) setCur(i, false); });
+  /* カードを押すと、その件が「いまの件」になる。選択肢のボタンは除く: ボタンは自分で選んで次の件へ進むので、ここで元の件へ戻さない
+     (戻すと、クリックで選んだときだけ、次の件へ進まなかった)。 */
+  card.addEventListener("click", e => { if (e.target.closest(".opts button")) return; if (cur !== i) setCur(i, false); });
+  return card;
+}
+function handoffNode() {
+  const me = [], agent = [], other = [], answered = [];
+  let passed = 0;
+  for (const it of ITEMS) {
+    const s = state[it.id], o = optionOf(it, s);
+    if (!o || o.verdict === "later") continue;
+    if (o.verdict === "other") { if (settled(s)) other.push([it, s]); continue; }
+    /* 事実の確認・完了報告(options.json で answer が true の kind)は、やる・やらないでなく答え。 */
+    if (OPTIONS.kinds[it.kind].answer) { answered.push([it, o]); continue; }
+    if (o.verdict === "pass") { passed++; continue; }
+    (o.owner === "agent" ? agent : me).push([it, o]);
+  }
+  const pg = progress();
+  const h = el("section", "handoff"); h.setAttribute("aria-label", "この選択のあとの分担");
+  h.append(el("h3", null, "この選択のあとの分担"));
+  if (!me.length && !agent.length && !other.length && !answered.length) {
+    h.append(el("p", "sub", "まだ、やる・おまかせ・その他・答えを選んだ項目はありません。"));
+  } else {
+    const cols = el("div", "cols");
+    for (const [name, rows] of [["あなたがやる", me.map(([it, o]) => it.title + "(" + o.label + ")")], ["私がやる(おまかせ)", agent.map(([it, o]) => it.title + "(" + o.label + ")")], ["指示を読んで動く(その他)", other.map(([it, s]) => it.title + ": " + s.note.trim().slice(0, 40) + (s.note.trim().length > 40 ? "…" : ""))], ["答えを読んで直す(確認・報告)", answered.map(([it, o]) => it.title + "(" + o.label + ")")]]) {
+      const c1 = el("div", "col"); c1.append(el("h4", null, name + "  " + rows.length));
+      if (rows.length) { const ul = el("ul"); for (const r of rows) ul.append(el("li", null, r)); c1.append(ul); }
+      cols.append(c1);
+    }
+    h.append(cols);
+  }
+  h.append(el("p", "sub", "やらない " + passed + " 件。あとで " + pg.later + " 件。未選択 " + pg.none + " 件。その他で指示が空 " + pg.waiting + " 件。"));
+  return h;
+}
+/* 紙の回の番号の照合(任意): 打つと、この画面が紙と同じ回かを確かめる。キー入力の条件にはしない(2026-11-23。条件にすると、効かない理由が見えなかった)。 */
+function runcheckNode() {
+  const box = el("div", "runcheck"); box.id = "runcheck";
+  const lab = el("label", null, "紙の回の番号(紙の右上): 打つと、この画面が同じ回かを照合します(任意。打たなくても、キーは使えます)"); lab.htmlFor = "run-check";
+  const inp = document.createElement("input"); inp.type = "text"; inp.id = "run-check"; inp.autocomplete = "off"; inp.size = 14; inp.setAttribute("aria-describedby", "run-status"); inp.value = runCheckValue;
+  const st = el("span", "status"); st.id = "run-status";
+  const paintRun = () => {
+    const v = runCheckValue.normalize("NFKC").replace(/[ー‐‑‒–—―−－]/g, "-").replace(/\s+/g, ""); /* 日本語の入力方式で打つと、`-` が長音「ー」・数字が全角になる */
+    if (!v) { st.className = "status"; st.textContent = ""; return; }
+    const ok = v === DATA.run_no;
+    st.className = ok ? "status" : "status bad";
+    st.textContent = ok ? "この画面は、紙と同じ回です" : "紙の回の番号と違います。別の回の紙を見ていないか、確かめてください";
+  };
+  inp.addEventListener("input", () => { runCheckValue = inp.value; paintRun(); });
+  paintRun();
+  box.append(lab, inp, st);
+  return box;
+}
+/* 確定の合図(Artifact の経路。共有部品 pageBehavior.confirmer。ADR-1763)。待っているセッションへ、確定をコメントで知らせる。
+   表示の要素は 1 組だけ作る(送信の状態を失わない)。送る本文は、合図と件数だけ。裁定の中身は入れない(保存先の形は変えない)。 */
+let CONFIRM = null;
+function confirmUi() {
+  if (CONFIRM) return CONFIRM;
+  const note = el("div", "bar"); note.id = "confirm-note";
+  const st = el("span", "status", "セッションへの合図が使えるかを確認しています…"); st.id = "confirm-status";
+  const rt = el("button", "btn-link", "再送"); rt.type = "button"; rt.id = "confirm-retry"; rt.hidden = true;
+  note.append(st, rt);
+  const comments = (async () => { try { return await window.claude?.use("comments"); } catch (e) { return null; } })();
+  CONFIRM = { note, c: window.pageBehavior.confirmer(st, { comments, retry: rt, text: confirmText }) };
+  return CONFIRM;
+}
+/* 回の呼び名を 1 行の文字列にする(制御文字を空白に、80 文字まで)。確定の合図の本文と、窓の題名が使う。 */
+function runLabel() { return String(DATA.run_label || "").replace(/[\u0000-\u001f\u007f]/g, " ").slice(0, 80); }
+function confirmText() {
+  const p = progress();
+  const run = runLabel();
+  return "裁定を確定しました" + (run ? "(回: " + run + ")" : "") + "。選択 " + p.chosen + " 件・あとで " + p.later + " 件・未選択 " + p.remaining
+    + " 件。保存先(verdicts と guidance/standing)の裁定を読んで、いつもの手順で適用してください。外部への送信など確認が要る操作は、いつもどおり本人に確認してください。";
+}
+/* 末尾(カードのあと): 今後の裁定へのフィードバック・回の番号の照合・推奨の一括採用・まとめ・外した候補・結びつかない下書き。 */
+function tailNode() {
+  const wrap = el("div");
+  const g = el("div", "guidance"); g.id = "feedback";
+  g.append(el("h3", null, "今後の裁定へのフィードバック"));
+  g.append(el("p", "sub", "この裁定と、これ以降の推奨の出し方への注文を、自由に書いてください(任意)。メモには結論と理由だけを書き、パスワードやアドレスは書かないでください。前に保存した入力が残っているときは、このページで書き換えるまで、「結果をコピー」に含めません。"));
+  const gt = document.createElement("textarea"); gt.id = "g-text"; gt.maxLength = 2000; gt.rows = 3; gt.placeholder = "全体へのフィードバック"; gt.value = gValue;
+  gt.addEventListener("input", () => guidanceInput(gt.value));
+  const gs = el("span", "saved"); gs.id = "g-saved";
+  g.append(gt, gs);
+  const tools = el("div", "bar");
+  const adopt = el("button", "btn btn-sub", "推奨をすべて採用"); adopt.type = "button"; adopt.id = "adopt";
+  adopt.addEventListener("click", adoptAll);
+  const sum = el("button", "btn btn-sub", "結果をコピー(貼り付け用)"); sum.type = "button"; sum.id = "summarize";
+  const sumst = el("span", "status"); sumst.id = "sumstatus";
+  const pre = el("pre"); pre.id = "summary"; pre.hidden = true;
+  sum.addEventListener("click", () => summarize(pre, sumst));
+  tools.append(adopt, sum, sumst);
+  if (DATA.run_no) wrap.append(runcheckNode());
+  wrap.append(g, tools, pre);
+  const ex = DATA.excluded || [];
+  if (ex.length) {
+    /* 規則ありと判定して外した候補を、根拠つきで、畳んで出す。 */
+    const d = el("details"); d.append(el("summary", null, "規則ありと判定して一覧から外した候補(" + ex.length + ")"));
+    const ul = el("ul"); for (const e of ex) ul.append(el("li", null, e.title + " — " + e.rule));
+    d.append(ul); wrap.append(d);
+  }
+  if (ORPHAN_DRAFTS.length) {
+    wrap.append(el("h3", null, "どの項目にも結びつかない下書き"), el("p", "sub", "送信はページから行いません。直して、元の画面に貼ってください。"), ...ORPHAN_DRAFTS.map(draftNode));
+  }
+  return wrap;
+}
+/* 確定のあと: 上に、結果の文を出す。カードは残し、操作は止める。 */
+function renderDone() {
+  const p = progress();
+  const failed = ORDER.filter(id => saveSt[id] === "failed");
+  const box = document.getElementById("done"); box.textContent = ""; box.hidden = false;
+  const h = el("h2", null, "確定しました"); h.id = "done-title"; h.tabIndex = -1;
+  box.append(h);
+  const g = el("div", "guidance");
+  g.append(el("p", null, "選んだ " + p.chosen + " 件と、あとで " + p.later + " 件を確認しました。未選択は " + p.remaining + " 件です。"));
+  g.append(el("p", null, LOCAL
+    ? "確定を、このページを起動したセッションに渡しました(コマンドが終わって、完了の通知が届きます)。選んだ内容は、項目を選んだ時に、手元の保存先へ項目ごとに保存されています。このウィンドウは閉じてかまいません。「あとで」は何も記録せず、7 日後に再通知します。"
+    : "選んだ内容は、項目を選んだ時に、保存先へ項目ごとに保存されています(確定は保存先に何も書きません)。待っているセッションには、確定の合図をコメントで送ります(下の帯の表示)。合図が届かなくても、次の机か次のセッションが読んで、記録(worklog)に書きます。「あとで」は何も記録せず、7 日後に再通知します。"));
+  box.append(g);
+  if (failed.length) {
+    const fl = el("div", "guidance");
+    fl.append(Object.assign(el("p", "status bad"), { textContent: "保存できていない項目が " + failed.length + " 件あります。各カードの「もう一度保存」を押してください。" }));
+    box.append(fl);
+  }
+  document.body.dataset.done = "1";
+  document.getElementById("actions").hidden = true;
+  paintAll();
+  window.scrollTo(0, 0); h.focus({ preventScroll: true });
+}
+
+/* ---- 描く ---- */
+function setCur(i, scroll) {
+  cur = Math.max(0, Math.min(ORDER.length - 1, i));
+  for (const c of document.querySelectorAll("#cards .vp-card")) { if (Number(c.dataset.i) === cur) c.setAttribute("aria-current", "true"); else c.removeAttribute("aria-current"); }
+  paintToc(); paintStatus();
+  if (scroll) { const c = document.getElementById("it-" + ORDER[cur]); if (c) c.scrollIntoView({ block: "center" }); }
+}
+function advanceAfter() {
+  const a = advance({ cur, n: ORDER.length });
+  if (a.last) { lastResult += "(最後の件です。確定できます)"; paintStatus(); } else setCur(a.cur, true);
+}
+function paintSummary() {
+  const p = progress();
+  const dds = document.querySelectorAll("#summary-block dd");
+  const vals = [p.total + " 件", p.chosen + " 件", p.later + " 件", p.remaining + " 件" + (p.waiting ? "(うち指示が空 " + p.waiting + ")" : "")];
+  dds.forEach((d, i) => { if (d.textContent !== vals[i]) d.textContent = vals[i]; });
+  /* 状態バーのメーター: 済み(選んだ + あとで)/ 全件。20 件を超える回は、20 マスに縮める(1 件でも済めば 1 マス、全件が済むまで満杯にしない)。 */
+  const done = p.total - p.remaining, cells = Math.min(p.total, 20);
+  const fill = !p.total || !done ? 0 : done === p.total ? cells : Math.max(1, Math.min(cells - 1, Math.floor(cells * done / p.total)));
+  const mt = document.getElementById("meter"), mtx = "[" + "#".repeat(fill) + "-".repeat(cells - fill) + "] " + done + "/" + p.total;
+  if (mt.textContent !== mtx) { mt.textContent = mtx; mt.setAttribute("aria-label", "済み " + done + " 件 / 全 " + p.total + " 件"); }
+  const bc = document.getElementById("bar-count");
+  if (bc) bc.textContent = "選んだ " + p.chosen + " / あとで " + p.later + " / 未選択 " + p.remaining;
+}
+function paintToc() {
+  const ol = document.getElementById("toc"); ol.textContent = "";
+  ITEMS.forEach((it, i) => {
+    const s = state[it.id], cs = cellState(it, s);
+    const li = el("li"); const a = el("a"); a.href = "#it-" + it.id; a.dataset.s = cs;
+    a.append("№ " + (i + 1), Object.assign(el("span", "mk"), { textContent: cs === "chosen" ? "✓" : cs === "later" ? "あとで" : cs === "waiting" ? "!" : "" }));
+    if (i === cur) a.setAttribute("aria-current", "location");
+    a.addEventListener("click", e => { e.preventDefault(); setCur(i, true); });
+    li.append(a); ol.append(li);
+  });
+}
+function paintHandoff() { const ho = document.getElementById("handoff-box"); ho.textContent = ""; ho.append(handoffNode()); }
+function paintCard(id) {
+  const it = ITEM[id], s = state[id], card = document.getElementById("it-" + id); if (!card) return;
+  const o = optionOf(it, s);
+  card.dataset.d = settled(s) ? "1" : "";
+  /* 1 件の状態(cellState)を、カードにも付ける。選んだ件・あとでの件は、いまの件でないあいだ、1 行に畳む(見た目の規則は aero.input.css)。 */
+  const cs = cellState(it, s); card.dataset.s = cs;
+  const line = document.getElementById("l-" + id); line.textContent = "";
+  if (o && (cs === "chosen" || cs === "later")) line.append(el("span", "mk", cs === "chosen" ? "[OK]" : "[--]"), el("span", null, "№ " + (ORDER.indexOf(id) + 1)), el("span", "t", it.title), el("span", "ans", "→ " + o.label));
+  for (const b of card.querySelectorAll(".opts button")) b.setAttribute("aria-checked", String(!!o && b.dataset.o === o.id));
+  const after = document.getElementById("a-" + id);
+  after.textContent = "";
+  if (o) {
+    after.className = "after";
+    const dl = el("dl");
+    dl.append(el("dt", null, "あなた"), el("dd", null, o.you), el("dt", null, "私"), el("dd", null, o.agent));
+    const row = el("div", "arow"); row.append(dl);
+    const right = el("div", "bar");
+    right.append(Object.assign(el("span", "saved"), { id: "s-" + id }));
+    const clr = el("button", "btn-link", "選択を外す"); clr.type = "button"; clr.addEventListener("click", () => clearChoice(it));
+    right.append(clr); row.append(right);
+    after.append(row);
+    paintSave(id);
+  } else {
+    after.className = "after hint";
+    after.textContent = "選ぶと、あなたと私の分担がここに出ます。選ばずに確定すると、この項目は何も記録されません。";
+  }
+  const isOther = !!o && o.verdict === "other";
+  const nl = document.getElementById("nl-" + id), ta = document.getElementById("n-" + id);
+  nl.className = "note" + (isOther ? " must" : "");
+  document.getElementById("nt-" + id).textContent = isOther
+    ? "その他の指示(必須): どうしたいかを書いてください。この欄が、そのまま次の机への指示になります"
+    : "メモ(任意): 理由や、次から変えてほしいこと";
+  ta.placeholder = isOther ? "例: 返信は私が送る。ただし先に、副業の可否だけ文面で聞いてほしい。" : "";
+  document.getElementById("w-" + id).textContent = isOther && !(s.note && s.note.trim()) ? "指示が空です。書くまで、次の机は動けません" : "";
+  if (s && typeof s.note === "string" && document.activeElement !== ta && ta.value !== s.note) ta.value = s.note;
+}
+function paintAll() { for (const id of ORDER) paintCard(id); paintSummary(); paintToc(); paintHandoff(); paintStatus(); }
+/* 状態が変わったとき: その件のカードと、要約・目次・分担だけを描き直す(入力中の欄を壊さない)。 */
+function paint(id) { paintCard(id); paintSummary(); paintToc(); paintHandoff(); paintStatus(); }
+
+function typingTarget(t) { return !!t && (t.tagName === "TEXTAREA" || t.tagName === "INPUT" || t.isContentEditable === true); }
+/* 決定の状態の行: 普段は直前の結果だけ(読み上げの対象はここだけ)。キーが止まったときだけ、理由を出す。毎回、状態から導く(固定の文は持たない)。
+   受付中のあいだは `data-phase="awaiting"` を付ける(行の頭の印が `[>>]` になり、枠が主色になる)。 */
+function paintStatus() {
+  const a = document.activeElement;
+  const typing = !typingTarget(a) ? null : (a.tagName === "TEXTAREA" && /^n-/.test(a.id || "")) ? "memo" : "field";
+  const ks = keyState({ focused: document.hasFocus(), typing, view });
+  document.getElementById("decision").dataset.phase = ks.on ? "awaiting" : "idle";
+  const last = document.getElementById("sb-last");
+  const line = ks.on ? (lastResult || "№ " + (cur + 1) + " を見ています(符号で選ぶ・j/k で件を移る・Ctrl+Enter で確定)") : "キー ○ " + ks.text;
+  if (last.textContent !== line) last.textContent = line;
+  paintKeys();
+}
+/* 下端のキー案内: いまの件で押せるキーを、その件の選択肢(hintsOf)から導いて出す。件の移動・メモ・確定のキーは、どの件でも同じ。 */
+function paintKeys() {
+  const kg = document.getElementById("keys"); if (!kg) return;
+  const sig = view + ":" + cur; if (kg.dataset.sig === sig) return;
+  kg.dataset.sig = sig; kg.textContent = "";
+  const it = ITEM[ORDER[cur]]; if (view !== "step" || !it) return;
+  const add = (k, t) => { const sp = el("span"); sp.append(el("kbd", null, k), " " + t); kg.append(sp); };
+  for (const h of hintsOf(it)) add(h.key, h.label);
+  add("j/k", "件を移る"); add("Esc", "メモを出る"); add("Ctrl+Enter", "確定");
+}
+for (const [t, ev] of [[window, "focus"], [window, "blur"], [document, "focusin"], [document, "focusout"]]) t.addEventListener(ev, () => setTimeout(paintStatus, 0));
+function emptyOthers() {
+  return ITEMS.filter(it => { const s = state[it.id], o = optionOf(it, s); return !!o && o.verdict === "other" && !(s.note && s.note.trim()); });
+}
+/* 確定は 1 回だけ。その他で指示が空の項目が残るあいだは確定させず、その件へ戻す。保存は選んだ時にもう済んでいる。 */
+function confirmAll() {
+  if (view !== "step") return;
+  const bad = emptyOthers();
+  if (bad.length) { lastResult = "その他で指示が空の項目が " + bad.length + " 件あります。書くか、選び直してください(確定していません)"; setCur(ORDER.indexOf(bad[0].id), true); return; }
+  if (LOCAL) { localConfirm(); return; }
+  view = "done"; lastResult = "確定しました。これ以降のキー入力は受けません"; renderDone();
+  confirmUi().c.send(); /* 確定の操作と同じ tick で送る(comments の書き込みは、利用者の直近の操作から呼ばれたものだけを受ける。非同期の待ちを前に置かない) */
+}
+/* 手元の経路の確定: 書きかけのメモを出し、保存の返事を待ってから、待受けへ確定を送る(確定の出力が、保存の途中の文書を読まないように)。成功したら、ウィンドウを閉じる。 */
+let confirming = false;
+function localConfirm() {
+  if (confirming) return;
+  confirming = true; lastResult = "確定を送っています…"; paintStatus();
+  for (const id of Object.keys(timers)) { if (timers[id]) { clearTimeout(timers[id]); timers[id] = 0; persist(ITEM[id]); } }
+  if (gTimer) { clearTimeout(gTimer); gTimer = null; saveGuidance(gValue); }
+  Promise.all(Object.values(chain).concat(gPending)).then(() => post("confirm", { summary: progress() }))
+    .then(() => { view = "done"; lastResult = "確定しました。このウィンドウは閉じてかまいません"; renderDone(); setTimeout(() => window.close(), 1500); })
+    .catch(e => { confirming = false; lastResult = "確定できませんでした(" + (e && e.code ? e.code : "エラー") + ")。もう一度押してください"; paintStatus(); });
+}
+/* キー入力は、decideKey(画面に触れない関数)が決め、ここは、その結果を画面に写すだけ。
+   ボタン・要約・リンクなどにフォーカスがあるとき、その標準のキー操作(Enter・Space)を奪わない仕事は、共有の keyguard(vendor/design/web/behavior.js)が担う(C12)。
+   ハンドラが false を返したキーは、ブラウザの標準の動作を止めない。 */
+function onKey(e) {
+  const t = e.target;
+  const target = !typingTarget(t) ? null : (t.tagName === "TEXTAREA" && /^n-/.test(t.id || "")) ? "memo" : "field";
+  const d = decideKey({ order: ORDER, cur, view }, { key: e.key, ctrl: e.ctrlKey, meta: e.metaKey, alt: e.altKey, target });
+  if (d.act === "esc-memo") { t.blur(); advanceAfter(); return false; }
+  if (d.act === "esc-field") { t.blur(); paintStatus(); return false; }
+  if (d.act === "prev") { if (cur > 0) { setCur(cur - 1, true); lastResult = "№ " + (cur + 1) + " へ戻りました"; paintStatus(); } return; }
+  if (d.act === "next") { if (cur < ORDER.length - 1) setCur(cur + 1, true); return; }
+  if (d.act === "choose") {
+    if (e.repeat) return; /* 押しっぱなしで、複数の件に選択が入らないようにする */
+    pick(ITEM[d.id], d.option); return;
+  }
+  if (d.why === "nokey" && e.key.length === 1) {
+    lastResult = "「" + e.key + "」は、№ " + (cur + 1) + " では使えません(使えるのは " + hintsOf(ITEM[d.id]).map(h => h.key).join("・") + ")";
+    paintStatus();
+  }
+  return false;
+}
+{
+  const keys = {};
+  for (let c = 32; c < 127; c++) keys[String.fromCharCode(c)] = onKey;  /* 符号(a・b…)・Space・そのほかの印字できるキー(「使えません」の案内のため) */
+  for (const k of ["Backspace", "ArrowLeft", "ArrowRight", "Escape"]) keys[k] = onKey;
+  window.pageBehavior.keyguard(keys, { modifiers: true });  /* 修飾キーつきも onKey が受け、decideKey が無視する(Ctrl+A などは、ブラウザに任せる) */
+}
+/* Ctrl+Enter(確定): どの要素にフォーカスがあっても効く(入力欄の中でも)。標準のキー操作ではない組み合わせなので、keyguard の外に置く。 */
+document.addEventListener("keydown", e => {
+  if (e.defaultPrevented || e.isComposing || !(e.ctrlKey && e.key === "Enter")) return;
+  const d = decideKey({ order: ORDER, cur, view }, { key: e.key, ctrl: e.ctrlKey, meta: e.metaKey, alt: e.altKey, target: null });
+  if (d.act !== "confirm") return;
+  e.preventDefault();
+  confirmAll();
+});
+
+/* ---- 保存 ---- */
+function canSave() { return LOCAL || !!col; }
+/* 手元の待受けへ POST する(同じ階層の相対 URL。ページは `/<合言葉>/` で配られる)。失敗は、待受けの理由を載せて reject する。 */
+function post(tail, body) {
+  return fetch(tail, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+    .then(r => r.json().catch(() => ({})).then(j => { if (!r.ok) { const e = new Error(j.error || ("HTTP " + r.status)); e.code = j.error || String(r.status); throw e; } return j; }));
+}
+/* 項目ごとの保存の表示。「保存済み」は書き込みの成功を確かめてから出す。失敗は、その項目の横に、再保存の操作と一緒に出す(UX の型 P1)。
+   読み込んだ答えは、保存済みとして扱う(saveSt が未設定のとき)。 */
+function paintSave(id) {
+  const box = document.getElementById("s-" + id), s = state[id]; if (!box) return;
+  box.textContent = ""; box.removeAttribute("data-s");
+  if (!s || !s.at) return;
+  if (!canSave()) { box.textContent = hhmm(s.at); return; }
+  const v = saveSt[id] || "saved";
+  box.dataset.s = v;
+  if (v === "saving") box.textContent = "保存中…";
+  else if (v === "failed") {
+    box.append("保存できませんでした ");
+    const b = el("button", "btn-link", "もう一度保存"); b.type = "button"; b.addEventListener("click", () => persist(ITEM[id]));
+    box.append(b);
+  } else box.textContent = "保存済み " + hhmm(s.at);
+}
+function setDb(text, bad) { const st = document.getElementById("dbstatus"); st.textContent = text; st.hidden = !bad; if (bad) st.className = "status bad"; }
+function persist(it) {
+  if (!canSave()) return;
+  const s = state[it.id]; if (!s) return;
+  const body = { key: it.key, verdict: s.verdict || "", owner: s.owner || "", option: s.option || "", note: s.note || "", at: s.at };
+  const seq = saveSeq[it.id] = (saveSeq[it.id] || 0) + 1;
+  saveSt[it.id] = "saving"; paintSave(it.id);
+  const stale = () => saveSeq[it.id] !== seq; /* 後の書き込みが出ているなら、その結果に任せる */
+  const write = () => (LOCAL ? post("save", { coll: "verdicts", id: docId(it.key), doc: body }) : col.doc(docId(it.key)).set(body));
+  const run = () => write().then(() => {
+    if (stale()) return;
+    saveSt[it.id] = "saved"; paintSave(it.id);
+    if (!Object.values(saveSt).includes("failed")) setDb("", false);
+  }).catch(e => {
+    if (stale()) return;
+    saveSt[it.id] = "failed"; paintSave(it.id);
+    setDb("保存できませんでした(" + (e && e.code ? e.code : "エラー") + ")。該当の項目の「もう一度保存」を押すか、「結果をコピー」で貼り付けてください。", true);
+  });
+  chain[it.id] = (chain[it.id] || Promise.resolve()).then(run);
+}
+function choose(it, o) {
+  const at = new Date().toISOString();
+  const prev = state[it.id] || {};
+  state[it.id] = { verdict: o.verdict, owner: o.owner || "", option: o.id, at, note: prev.note || "" };
+  const i = ORDER.indexOf(it.id);
+  const code = codesOf(optsOf(it))[o.id];
+  lastResult = "№ " + (i + 1) + " に「" + (code === " " ? "Space" : code) + " " + o.label + "」を選びました";
+  paint(it.id); persist(it);
+}
+/* 画面の操作(キーでもクリックでも)で選ぶとき: 選んで、次の件へ進む。「その他」は進まず、メモ欄へ。 */
+function pick(it, o) {
+  choose(it, o);
+  if (o.verdict === "other") { const ta = document.getElementById("n-" + it.id); if (ta) ta.focus(); }
+  else advanceAfter();
+}
+function clearChoice(it) {
+  const at = new Date().toISOString();
+  const prev = state[it.id] || {};
+  state[it.id] = { verdict: "", owner: "", option: "", at, note: prev.note || "" };
+  lastResult = "№ " + (ORDER.indexOf(it.id) + 1) + " の選択を外しました";
+  paint(it.id); persist(it);
+}
+const timers = {};
+function noteInput(it, text) {
+  const at = new Date().toISOString();
+  const prev = state[it.id] || { verdict: "", owner: "", option: "" };
+  state[it.id] = { verdict: prev.verdict || "", owner: prev.owner || "", option: prev.option || "", at, note: text };
+  clearTimeout(timers[it.id]);
+  const w = document.getElementById("w-" + it.id); if (w) w.textContent = "";
+  timers[it.id] = setTimeout(() => { timers[it.id] = 0; persist(it); paint(it.id); }, 900);
+}
+let gTimer = null;
+const gPending = [];       // 手元の経路で、保存中のフィードバックの書き込み(確定の前に待つ)
+/* 「今後の裁定へのフィードバック」は、固定の 1 文書(guidance/standing)で、ページを開くたびに前の入力が読み込まれる。
+   「結果をコピー」には、このページを開いてから書き換えたときだけ含める(古い入力を、毎回の答えとして貼らない。2026-11-19 に、11/11 の入力が出た)。 */
+let gEdited = false;
+let gdoc = null;
+function paintG(text) { const g = document.getElementById("g-saved"); if (g) g.textContent = text; }
+function saveGuidance(text) {
+  const at = new Date().toISOString();
+  if (LOCAL) {
+    const p = post("save", { coll: "guidance", id: "standing", doc: { text, at } }).then(() => paintG("保存済み " + hhmm(at))).catch(e => paintG("保存できませんでした(" + (e && e.code ? e.code : "エラー") + ")"));
+    gPending.push(p); return;
+  }
+  if (!gdoc) return;
+  gdoc.set({ text, at }).then(() => paintG("保存済み " + hhmm(at)))
+    .catch(e => paintG("保存できませんでした(" + (e && e.code ? e.code : "エラー") + ")"));
+}
+function guidanceInput(text) {
+  gEdited = true; gValue = text;
+  clearTimeout(gTimer);
+  gTimer = setTimeout(() => { gTimer = null; saveGuidance(text); }, 900);
+}
+/* 「推奨をすべて採用」: まだ選ばれていない項目のうち、推奨(rec_option)のある項目だけを、推奨の選択肢にする(進まない)。
+   すでに選んだ項目(「あとで」と、指示が空の「その他」も、本人が選んだものとして残す)と、推奨のない項目、推奨が「その他」の項目は、
+   そのままにする。例外だけを、あとから個別に直せる。`settled` でなく `optionOf` で見る: `settled` は「あとで」を false と返し、
+   本人が Space で選んだ「あとで」が推奨で上書きされた(件数の `progress()` は「あとで」を選んだ側に数える)。 */
+function adoptAll() {
+  for (const it of ITEMS) {
+    if (!it.rec_option || optionOf(it, state[it.id])) continue;
+    const o = optsOf(it).find(x => x.id === it.rec_option);
+    if (o && o.verdict !== "other") choose(it, o);
+  }
+}
+async function summarize(pre, st) {
+  const lines = [];
+  let picked = 0;
+  for (const it of ITEMS) {
+    const s = state[it.id]; if (!s) continue;
+    const o = optionOf(it, s);
+    if (!o && !s.note) continue;
+    if (o) picked++;
+    lines.push("- " + it.title + (o ? " → " + o.label : "") + (s.note ? "\n  " + (o && o.verdict === "other" ? "指示: " : "メモ: ") + s.note : ""));
+  }
+  const g = gEdited ? gValue.trim() : "";
+  const rest = ITEMS.length - picked;
+  const text = (lines.length ? lines.join("\n") + "\n" : "") + "(未選択 " + rest + " 件は推奨どおりでよい)" + (g ? "\n今後へのフィードバック: " + g : "");
+  pre.textContent = text; pre.hidden = false;
+  try { await navigator.clipboard.writeText(text); st.textContent = "コピーしました。チャットに貼ってください"; }
+  catch (e) { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); st.textContent = "コピーできませんでした。選択したので、手でコピーしてください"; }
+}
+
+/* 明暗: 既定は OS の設定(CSS の prefers-color-scheme)。本人が切り替えたら、その選択を保存して、次に開いたときも使う。 */
+function applyTheme(t) { const r = document.documentElement; r.classList.toggle("dark", t === "dark"); r.classList.toggle("light", t === "light"); }
+try { const t = localStorage.getItem("aero-theme"); if (t === "dark" || t === "light") applyTheme(t); } catch (e) { /* 保存先が使えない: OS の設定に従う */ }
+/* テーマ(FORMAT.md「テーマ」): ページを配った側が <meta name="verdict-theme" content="abyss"> を差し込んだときだけ、深海の暗いガラスにする。
+   明暗の切り替えは効かなくなるので、ボタンを隠す(CSS)。知らない値は無視して、今の見た目のまま。 */
+const THEME = (document.querySelector('meta[name="verdict-theme"]') || {}).content;
+if (THEME === "abyss") document.documentElement.classList.add("abyss");
+
+/* 起動 */
+document.getElementById("run-label").textContent = DATA.run_label || "";
+document.title = runLabel() ? runLabel() + " — 裁定" : "裁定";
+if (DATA.alert && DATA.alert.title) {
+  const a = document.getElementById("alert");
+  a.append(el("strong", null, DATA.alert.title), el("p", null, DATA.alert.body || ""));
+  a.hidden = false;
+}
+{
+  const cards = document.getElementById("cards");
+  ITEMS.forEach((it, i) => cards.append(cardNode(it, i)));
+  document.getElementById("tail-box").append(tailNode());
+  /* 固定の帯: 経路ごとの注記と、件数と、前へ・次へ・確定。 */
+  const bar = document.getElementById("actions");
+  const note = LOCAL ? Object.assign(el("span", "status"), { textContent: "確定すると、このページを起動したセッションに戻ります" }) : confirmUi().note;
+  const count = el("span", "count"); count.id = "bar-count";
+  const prevB = el("button", "btn btn-sub", "← 前の件"); prevB.type = "button"; prevB.id = "nav-prev"; prevB.addEventListener("click", () => setCur(cur - 1, true));
+  const nextB = el("button", "btn btn-sub", "次の件 →"); nextB.type = "button"; nextB.id = "nav-next"; nextB.addEventListener("click", () => setCur(cur + 1, true));
+  const ok = el("button", "btn btn-main", "確定する(Ctrl+Enter)"); ok.type = "button"; ok.id = "nav-confirm"; ok.addEventListener("click", confirmAll);
+  const keys = el("div", "keys"); keys.id = "keys"; keys.setAttribute("aria-hidden", "true");
+  const info = el("div", "row"); info.append(note, count);
+  const row = el("div", "row nav"); row.append(prevB, nextB, ok);
+  bar.append(keys, info, row);
+  document.getElementById("act-print").addEventListener("click", () => window.print());
+  document.getElementById("act-theme").addEventListener("click", () => {
+    const r = document.documentElement;
+    const dark = r.classList.contains("dark") || (!r.classList.contains("light") && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    const t = dark ? "light" : "dark"; applyTheme(t);
+    try { localStorage.setItem("aero-theme", t); } catch (e) { /* 保存できなくても、表示は切り替わる */ }
+  });
+  document.getElementById("act-copy").addEventListener("click", () => { const pre = document.getElementById("summary"), st = document.getElementById("sumstatus"); summarize(pre, st); });
+  document.getElementById("act-feedback").addEventListener("click", () => { const g = document.getElementById("feedback"); if (g) { g.scrollIntoView({ block: "center" }); document.getElementById("g-text").focus(); } });
+}
+paintAll(); setCur(0, false);
+if (!LOCAL) confirmUi().c.check(); /* 確定の前に、待っているセッションへ合図が送れるかを、帯に出す(F11) */
+(async () => {
+  if (LOCAL) {
+    try {
+      const r = await fetch("docs"); const docs = await r.json();
+      const byKey = new Map(Object.values(docs.verdicts || {}).map(d => [d.key, d]));
+      for (const it of ITEMS) { const d = byKey.get(it.key); if (d) state[it.id] = { verdict: d.verdict || "", owner: d.owner || "", option: d.option || "", at: d.at, note: typeof d.note === "string" ? d.note : "" }; }
+      const g = docs.guidance && docs.guidance.standing;
+      if (g && typeof g.text === "string") { gValue = g.text; const gt = document.getElementById("g-text"); if (gt) gt.value = g.text; paintG(g.at ? "保存済み " + hhmm(g.at) : ""); }
+      paintAll();
+    } catch (e) { setDb("手元の待受けに接続できません。選択はこの画面だけに残ります。「結果をコピー」で貼り付けてください。", true); }
+    window.addEventListener("pagehide", () => { try { navigator.sendBeacon("bye"); } catch (e) { /* 閉じるときの合図は、届かなくてよい */ } });
+    return;
+  }
+  let db = null;
+  try { db = await window.claude?.use("db"); } catch (e) { db = null; }
+  if (!db) { setDb("保存先に接続できません。選択はこの画面だけに残ります。「結果をコピー」で貼り付けてください。", true); return; }
+  col = db.collection("verdicts");
+  col.onSnapshot(snap => {
+    if (!Object.values(saveSt).includes("failed")) setDb("", false);
+    const byKey = new Map(snap.docs.map(d => [d.data().key, d.data()]));
+    let changed = false;
+    for (const it of ITEMS) {
+      const d = byKey.get(it.key);
+      if (d && (!state[it.id] || state[it.id].at !== d.at)) { state[it.id] = { verdict: d.verdict || "", owner: d.owner || "", option: d.option || "", at: d.at, note: typeof d.note === "string" ? d.note : "" }; changed = true; }
+    }
+    if (changed) paintAll();
+  }, e => { setDb("保存先との接続が切れました(" + (e && e.code ? e.code : "エラー") + ")。「結果をコピー」で貼り付けてください。", true); });
+  gdoc = db.doc("guidance/standing");
+  gdoc.onSnapshot(snap => {
+    const d = snap.exists ? snap.data() : null;
+    const gt = document.getElementById("g-text");
+    if (d && typeof d.text === "string") { if (!gEdited) gValue = d.text; if (gt && document.activeElement !== gt && gt.value !== d.text) gt.value = d.text; }
+    if (d && d.at) paintG("保存済み " + hhmm(d.at));
+  }, e => paintG("フィードバックの保存先に接続できません(" + (e && e.code ? e.code : "エラー") + ")"));
+})();
+</script>
+</body></html>

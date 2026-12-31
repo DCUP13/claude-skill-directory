@@ -1,0 +1,25 @@
+{
+  "name": "launch-plan",
+  "exact_copy": true,
+  "sources": [
+    {
+      "origin": "template",
+      "template": "marketing-project-manager",
+      "skill": "plan",
+      "category": "Marketing",
+      "exact_copy": true,
+      "appearances": [
+        "marketing-project-manager"
+      ],
+      "files": [
+        "SKILL.md"
+      ],
+      "sha256": {
+        "SKILL.md": "ab514fbe6731644ed9c417196ba26e0455ea3795c9673084bdabe93755c9b1a1"
+      }
+    }
+  ],
+  "replaces": [
+    "launch-planning"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "job-search",
+  "sources": [
+    {
+      "origin": "built-in",
+      "skill": "job-search (managed)",
+      "files": [
+        "SKILL.md"
+      ]
+    }
+  ]
+}

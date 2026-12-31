@@ -1,0 +1,7 @@
+{
+  "decisions": [
+    { "id": "c0001", "action": "replace", "suggested": "Claude" },
+    { "id": "c0002", "action": "keep" },
+    { "segment_id": 17, "original": "Grok 46", "suggested": "Grok 4.6" }
+  ]
+}

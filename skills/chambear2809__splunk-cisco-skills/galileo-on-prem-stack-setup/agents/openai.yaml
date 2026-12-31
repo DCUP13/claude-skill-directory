@@ -1,0 +1,6 @@
+interface:
+  display_name: "SAO On-Prem Stack Setup (Deprecated)"
+  short_description: "Deprecated alias; use SAO on-prem stack setup"
+  default_prompt: "Note: $galileo-on-prem-stack-setup is deprecated; use $splunk-agent-observability-on-prem-stack-setup instead."
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,12 @@
+{
+  "name": "sign-in",
+  "sources": [
+    {
+      "origin": "built-in",
+      "skill": "sign-in (managed)",
+      "files": [
+        "SKILL.md"
+      ]
+    }
+  ]
+}

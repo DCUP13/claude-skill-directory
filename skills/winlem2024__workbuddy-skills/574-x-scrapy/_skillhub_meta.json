@@ -1,0 +1,14 @@
+{
+  "slug": "x-scrapy",
+  "name": "x-scrapy",
+  "version": "1.0.1",
+  "description_zh": "XScrapy是一款AI驱动的通用爬虫引擎，能够零配置地从任意URL自动识别页面类型（如电商、新闻、社交、论坛、文档等），并提取标题、正文、价格、评论、图片等结构化数据，以标准化JSON格式输出；它内置反检测机制、代理轮换、分页处理与去重功能，支持CLI命令行、Python API及快速单页提取等多种使用方式，并可选用AI模型进行智能解析以提升复杂页面的提取准确度，同时提供完整的元数据（如置信度评分、爬取时间等）以确保数据质量与合规性。",
+  "category": "data-analysis",
+  "source": "community",
+  "downloads": 820,
+  "requires_api_key": true,
+  "official_url": "https://skillhub.cn/skills/x-scrapy",
+  "screenshot_rank": 51,
+  "sha256": "b1c5d6ee7de7d6e162a95bc795fa09bf0ceaf3c30bfcc7dfffd83f22e00dc8bd",
+  "imported_at": "2026-07-22"
+}

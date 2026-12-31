@@ -1,0 +1,18 @@
+{
+  "name": "exa-fetch",
+  "sources": [
+    {
+      "origin": "plugin",
+      "plugin": "5636-exa",
+      "skill": "exa-fetch",
+      "folder": "5636-exa/skills/exa-fetch/",
+      "upstream": "https://github.com/exa-labs/exa-cursor-plugin/tree/0c6bb4c04067971681f5777606acb60a71ed7270/skills/exa-fetch",
+      "files": [
+        "SKILL.md"
+      ],
+      "sha256": {
+        "SKILL.md": "e69288c1a896dc99d0f9753a3cbfc8540c2e22dc42a80bd40d5af2337b1ab42d"
+      }
+    }
+  ]
+}

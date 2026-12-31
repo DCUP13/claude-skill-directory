@@ -1,0 +1,342 @@
+"""FastAPI router with explicit schemas and RFC 9457 problem details.
+
+Copy into ``src/<package>/presentation/orders_api.py``. The router depends only on
+an application-service port; the composition root stores the wired service on
+``app.state.orders`` and calls ``install_problem_handlers(app)``. Return annotations
+are the response models, so no route repeats them in ``response_model=``.
+A service built from ``kit-fastapi-service`` uses its ``problems.py`` instead of
+the local ``problem_response``.
+
+Extend:
+    Add one exception class, one ``_*_problem`` handler that calls
+    ``problem_response`` with a new ``code``, and one ``add_exception_handler`` line.
+"""
+
+import logging
+from collections.abc import Mapping
+from datetime import datetime
+from http import HTTPStatus
+from typing import Annotated, Final, Literal, Protocol
+from uuid import uuid4
+
+from fastapi import (
+    APIRouter,
+    Depends,
+    FastAPI,
+    Header,
+    Query,
+    Request,
+    Response,
+    status,
+)
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+from pydantic import BaseModel, ConfigDict, Field
+from starlette.exceptions import HTTPException
+
+PROBLEM_MEDIA_TYPE: Final[str] = "application/problem+json"
+PROBLEM_BASE: Final[str] = "https://api.example.com/problems"
+
+_MAX_ORDER_LINES = 100
+_MAX_ORDER_NOTE_CHARS = 500
+_DEFAULT_PAGE_SIZE_ORDERS = 20
+_MAX_PAGE_SIZE_ORDERS = 100
+_MAX_IDEMPOTENCY_KEY_CHARS = 255
+_HTTP_UNPROCESSABLE_CONTENT_STATUS_CODE = 422
+
+logger = logging.getLogger(__name__)
+
+OrderStatus = Literal["draft", "confirmed", "cancelled"]
+
+
+class MoneyOut(BaseModel):
+    """Money as a decimal string plus ISO 4217 code."""
+
+    amount: str = Field(pattern=r"^-?[0-9]+\.[0-9]{2}$")
+    currency: str = Field(pattern=r"^[A-Z]{3}$")
+
+
+class OrderLineIn(BaseModel):
+    """One requested line."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    sku: str = Field(min_length=1)
+    quantity: int = Field(ge=1)
+
+
+class OrderCreateIn(BaseModel):
+    """Request body for creating a draft order."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    customer_id: str = Field(min_length=1)
+    currency: str = Field(pattern=r"^[A-Z]{3}$")
+    lines: list[OrderLineIn] = Field(min_length=1, max_length=_MAX_ORDER_LINES)
+    note: str | None = Field(default=None, max_length=_MAX_ORDER_NOTE_CHARS)
+
+
+class OrderOut(BaseModel):
+    """Public order representation; internal fields are never exposed."""
+
+    id: str
+    status: OrderStatus
+    total: MoneyOut
+    created_at: datetime
+
+
+class OrderPageOut(BaseModel):
+    """One page of orders with an opaque continuation cursor."""
+
+    items: list[OrderOut]
+    next_cursor: str | None
+    has_more: bool
+
+
+class OrderNotFoundError(LookupError):
+    """Raised by the service when an order does not exist."""
+
+
+class IdempotencyConflictError(Exception):
+    """Raised by the service when a key is reused with a different body."""
+
+
+class OrderService(Protocol):
+    """Application port used by this router."""
+
+    def create(self, request: OrderCreateIn, /, *, idempotency_key: str) -> OrderOut:
+        """Create a draft order, replaying the stored result for a repeated key.
+
+        Args:
+            request (OrderCreateIn): Validated customer, currency, lines and note.
+            idempotency_key (str): Replay key; reuse with a different body raises
+                ``IdempotencyConflictError``.
+        """
+        ...
+
+    def get(self, order_id: str, /) -> OrderOut:
+        """Return one order or raise ``OrderNotFoundError``."""
+        ...
+
+    def list_page(
+        self, *, limit: int, cursor: str | None, status: OrderStatus | None
+    ) -> OrderPageOut:
+        """Return one page; raise ``ValueError`` for an invalid cursor.
+
+        Args:
+            limit (int): Maximum orders to include.
+            cursor (str | None): Opaque continuation token, or None for the first page.
+            status (OrderStatus | None): Optional order-status filter.
+        """
+        ...
+
+
+router = APIRouter(prefix="/orders", tags=["orders"])
+
+
+def orders_service(request: Request) -> OrderService:
+    """Resolve the wired service; tests override this dependency."""
+    service: OrderService = request.app.state.orders
+    return service
+
+ServiceDep = Annotated[OrderService, Depends(orders_service)]
+PageLimit = Annotated[int, Query(ge=1, le=_MAX_PAGE_SIZE_ORDERS)]
+PageCursor = Annotated[str | None, Query()]
+StatusFilter = Annotated[OrderStatus | None, Query(alias="status")]
+IdempotencyKey = Annotated[
+    str, Header(alias="Idempotency-Key", max_length=_MAX_IDEMPOTENCY_KEY_CHARS)
+]
+
+
+@router.get("", operation_id="listOrders")
+def list_orders(
+    service: ServiceDep,
+    limit: PageLimit = _DEFAULT_PAGE_SIZE_ORDERS,
+    cursor: PageCursor = None,
+    order_status: StatusFilter = None,
+) -> OrderPageOut:
+    """List orders newest first using cursor pagination.
+
+    Args:
+        service (ServiceDep): Injected application service supplying the page.
+        limit (PageLimit): Validated page-size bound from the query string.
+        cursor (PageCursor): Opaque continuation token, or None to start.
+        order_status (StatusFilter): Optional filter from the ``status`` query.
+    """
+    try:
+        return service.list_page(limit=limit, cursor=cursor, status=order_status)
+    except ValueError as error:
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, detail="invalid cursor") from error
+
+
+@router.post(
+    "",
+    operation_id="createOrder",
+    status_code=status.HTTP_201_CREATED,
+    responses={
+        status.HTTP_409_CONFLICT: {"description": "Key in use"},
+        _HTTP_UNPROCESSABLE_CONTENT_STATUS_CODE: {"description": "Invalid"},
+    },
+)
+def create_order(
+    body: OrderCreateIn,
+    response: Response,
+    service: ServiceDep,
+    idempotency_key: IdempotencyKey,
+) -> OrderOut:
+    """Create a draft order; retries with the same key return the same order.
+
+    Args:
+        body (OrderCreateIn): Validated draft-order request.
+        response (Response): Response whose Location header is set to the order URL.
+        service (ServiceDep): Injected application service owning creation and replay.
+        idempotency_key (IdempotencyKey): Required header used for replay.
+    """
+    order = service.create(body, idempotency_key=idempotency_key)
+    response.headers["Location"] = f"{router.prefix}/{order.id}"
+    return order
+
+
+@router.get(
+    "/{order_id}",
+    operation_id="getOrder",
+    responses={status.HTTP_404_NOT_FOUND: {"description": "Missing"}},
+)
+def get_order(order_id: str, service: ServiceDep) -> OrderOut:
+    """Fetch one order.
+
+    Args:
+        order_id (str): Order identifier captured from the URL path.
+        service (ServiceDep): Injected service that returns the order or raises
+            ``OrderNotFoundError``.
+    """
+    return service.get(order_id)
+
+
+def install_problem_handlers(app: FastAPI) -> None:
+    """Render every error as problem details, including framework errors."""
+    app.add_exception_handler(OrderNotFoundError, _not_found_problem)
+    app.add_exception_handler(IdempotencyConflictError, _idempotency_problem)
+    app.add_exception_handler(RequestValidationError, _validation_problem)
+    app.add_exception_handler(HTTPException, _http_problem)
+    app.add_exception_handler(Exception, _internal_problem)
+
+
+def problem_response(
+    *,
+    status: HTTPStatus,
+    code: str,
+    title: str | None = None,
+    detail: str | None = None,
+    problem_type: str = "about:blank",
+    extensions: Mapping[str, object] | None = None,
+    headers: Mapping[str, str] | None = None,
+) -> JSONResponse:
+    """Build an RFC 9457 response, logging exactly one record for it.
+
+    Args:
+        status (HTTPStatus): HTTP status used in both the response and problem body.
+        code (str): Stable snake_case code clients branch on.
+        title (str | None): Stable summary; defaults to the status phrase.
+        detail (str | None): Caller-safe explanation; generic for 5xx.
+        problem_type (str): Problem type URI; defaults to ``about:blank``.
+        extensions (Mapping[str, object] | None): Extra members such as ``errors``.
+        headers (Mapping[str, str] | None): Response headers to keep.
+    """
+    instance = f"urn:uuid:{uuid4()}"
+    body: dict[str, object] = {
+        "type": problem_type,
+        "title": title or status.phrase,
+        "status": int(status),
+    }
+    if detail is not None:
+        body["detail"] = detail
+    body |= {"instance": instance, "code": code, **(extensions or {})}
+    logger.log(
+        logging.ERROR if status >= HTTPStatus.INTERNAL_SERVER_ERROR else logging.WARNING,
+        "problem %d %s",
+        int(status),
+        code,
+        extra={
+            "event": "http.problem",
+            "http_status": int(status),
+            "problem_code": code,
+            "instance": instance,
+        },
+    )
+    return JSONResponse(
+        body,
+        status_code=int(status),
+        media_type=PROBLEM_MEDIA_TYPE,
+        headers={**(headers or {}), "Cache-Control": "no-store"},
+    )
+
+
+async def _not_found_problem(request: Request, error: Exception) -> JSONResponse:
+    return problem_response(
+        status=HTTPStatus.NOT_FOUND,
+        code="order_not_found",
+        title="Order not found",
+        problem_type=f"{PROBLEM_BASE}/not-found",
+    )
+
+
+async def _idempotency_problem(request: Request, error: Exception) -> JSONResponse:
+    return problem_response(
+        status=HTTPStatus.UNPROCESSABLE_CONTENT,
+        code="idempotency_mismatch",
+        title="Idempotency key reused with a different request",
+        problem_type=f"{PROBLEM_BASE}/idempotency-mismatch",
+    )
+
+
+async def _validation_problem(request: Request, error: Exception) -> JSONResponse:
+    assert isinstance(error, RequestValidationError)
+    errors = [
+        {
+            "pointer": "".join(f"/{_escape(part)}" for part in item["loc"][1:]),
+            "message": str(item["msg"]),
+        }
+        for item in error.errors()
+    ]
+    return problem_response(
+        status=HTTPStatus.UNPROCESSABLE_CONTENT,
+        code="validation_failed",
+        title="Request validation failed",
+        problem_type=f"{PROBLEM_BASE}/validation",
+        detail=f"{len(errors)} field(s) are invalid.",
+        extensions={"errors": errors},
+    )
+
+
+async def _http_problem(request: Request, error: Exception) -> JSONResponse:
+    assert isinstance(error, HTTPException)
+    http_status = HTTPStatus(error.status_code)
+    is_client_error = http_status < HTTPStatus.INTERNAL_SERVER_ERROR
+    has_custom_detail = isinstance(error.detail, str) and error.detail != http_status.phrase
+    return problem_response(
+        status=http_status,
+        code=http_status.name.lower(),
+        detail=str(error.detail) if has_custom_detail and is_client_error else None,
+        headers=error.headers,
+    )
+
+
+async def _internal_problem(request: Request, error: Exception) -> JSONResponse:
+    logger.error(
+        "unhandled %s %s",
+        request.method,
+        request.url.path,
+        exc_info=error,
+        extra={"event": "http.unhandled_error"},
+    )
+    return problem_response(
+        status=HTTPStatus.INTERNAL_SERVER_ERROR,
+        code="internal_error",
+        detail="The request could not be completed.",
+    )
+
+
+def _escape(part: object) -> str:
+    """Escape one location part as an RFC 6901 JSON Pointer token."""
+    return str(part).replace("~", "~0").replace("/", "~1")

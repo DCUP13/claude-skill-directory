@@ -1,0 +1,268 @@
+Shodh
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes software derived from the following projects, each
+licensed under the Apache License, Version 2.0
+(http://www.apache.org/licenses/LICENSE-2.0).
+
+OpenAI Codex
+https://github.com/openai/codex, commit 67f0994b532b8740f14b5b738af7b7b2a915b1d6
+Copyright 2025 OpenAI
+- crates/shodh-rag/src/harness/run_command/seatbelt_base_policy.sbpl is
+  codex-rs/sandboxing/src/seatbelt_base_policy.sbpl, with a notice added.
+- crates/shodh-rag/src/harness/run_command/seatbelt.rs follows the profile
+  layout and parameter passing of codex-rs/sandboxing/src/seatbelt.rs and
+  the network policy of codex-rs/sandboxing/src/seatbelt_network_policy.sbpl
+  (here: no network at all).
+Codex's NOTICE reads:
+  OpenAI Codex
+  Copyright 2025 OpenAI
+
+Anthropic sandbox-runtime
+https://github.com/anthropic-experimental/sandbox-runtime, commit 98a4016d27609ed34dd1fb43d23ed6efb6eeeb77
+Copyright 2025 Anthropic
+- crates/shodh-rag/src/harness/run_command/seatbelt.rs follows the read-rule
+  layering (allow, deny, re-allow, deny again) and the directory metadata
+  allowance for realpath of src/sandbox/macos-sandbox-utils.ts.
+
+rtk (Rust Token Killer)
+https://github.com/rtk-ai/rtk, tag v1.1.0
+Copyright 2026 RTK AI Labs
+- crates/shodh-rag/src/harness/compress/mod.rs takes these ideas from rtk's
+  Apache-2.0 code, and only these: filtering a command's output by the
+  program that ran, dropping that program's success lines while keeping its
+  failures (src/cmds/rust/cargo_cmd.rs, src/cmds/python/pytest_cmd.rs,
+  src/cmds/js/vitest_cmd.rs, src/cmds/go/go_cmd.rs); grouping grep matches
+  under their file (src/cmds/system/pipe_cmd.rs); and returning the output
+  unchanged when filtering would not shorten it (src/core/guard.rs). The
+  code is Shodh's own; no rtk source is copied. rtk's compression engine
+  (engine/, rtk-engine) is under the Business Source License 1.1, not
+  Apache-2.0; nothing of it is used. rtk ships no NOTICE file.
+
+Elephant-Goldfish Model (EGM)
+https://github.com/google/elephant-goldfish-model, commit e9e1f06aa4e26e95cd4ed37210a0632202c429e9
+(Its README: "This is not an officially supported Google product.")
+- crates/shodh-rag/skills/plan-before-building/SKILL.md is adapted from the
+  skills egm-brainstorm and egm-draft, and
+  crates/shodh-rag/skills/fresh-eyes-review/SKILL.md from egm-review and
+  egm-resolve. Changed: condensed and merged with the superpowers and ECC
+  skills below, and the goldfish review runs on Shodh's own stateless
+  reviewer (review_code) instead of spawned agents. Only instruction text is
+  used; none of EGM's Python tooling. The licence text is kept in
+  crates/shodh-rag/skills/licenses/elephant-goldfish-model-Apache-2.0.txt
+  and beside each skill that uses it. EGM ships no NOTICE file.
+
+impeccable
+https://github.com/pbakaus/impeccable, commit a90602e9f6fed600d6d9b18cf78275d66cac7a6c
+Copyright 2025 Paul Bakaus
+- crates/shodh-rag/src/design_check/ (the design check of UI files) ports
+  the rules of impeccable's source-text detector
+  (crates/detect/src/regex_matchers.rs and the rule registry,
+  crates/foundation/src/registry.rs): the rule ids, names and descriptions
+  are impeccable's, word for word, and the detectors follow its tokens and
+  thresholds, including side-tab's gate (a stripe is reported only on a box
+  rounded away from it). Changed: a new Rust implementation over source text
+  only (no rendered-page or browser checks); some rules narrowed to what
+  source text can show (side-tab reads the radius of the element's own
+  classes, or of every CSS rule of the same file with its selector, not of
+  rules in other files, and its
+  Tailwind form also skips blockquote, nav, pre, code, a, input and span,
+  which impeccable exempts only in CSS); gradient-text, ai-color-palette and
+  overused-font lowered to advisory, since a user may ask for exactly that;
+  a suggested fix added to every rule; and Shodh's own accessibility and
+  consistency rules added beside them. No impeccable code or script is run
+  or bundled.
+- crates/shodh-rag/skills/design-polish/SKILL.md is adapted from the
+  commands polish and audit (skill/reference/polish.md and audit.md).
+  Changed: condensed into one order of work around Shodh's design_check
+  tool, with the user's interface rules added. The licence text is kept in
+  crates/shodh-rag/skills/licenses/impeccable-Apache-2.0.txt and beside the
+  skill. impeccable's NOTICE.md credits ehmo/platform-design-skills (MIT)
+  for its iOS and Android references, which Shodh does not use.
+
+Third-party components distributed with the app (not under Apache-2.0)
+
+The phone app's typeface: Inter (SIL Open Font License 1.1)
+The phone app (mobile/, Android and iPhone) bundles Inter, https://github.com/rsms/inter,
+Copyright 2016 The Inter Project Authors, through the package
+@fontsource-variable/inter 5.3.0, https://github.com/fontsource/font-files.
+Unchanged. Its licence text is kept in mobile/licenses/Inter-OFL-1.1.txt.
+
+Code mode's bundled skills (MIT License)
+The skills in crates/shodh-rag/skills/ are rewritten from these projects,
+whose MIT licence texts are kept in crates/shodh-rag/skills/licenses/ and
+beside each skill that uses them:
+- superpowers, https://github.com/obra/superpowers, commit
+  22f0b463e7a5e579904dd6211a520321035526f7, Copyright (c) 2025 Jesse
+  Vincent: brainstorming and writing-plans
+  (skills/plan-before-building/SKILL.md), test-driven-development
+  (skills/test-first/SKILL.md), systematic-debugging
+  (skills/debug-systematically/SKILL.md), verification-before-completion
+  (skills/verify-before-done/SKILL.md), requesting-code-review and
+  receiving-code-review (skills/fresh-eyes-review/SKILL.md).
+- ECC, https://github.com/affaan-m/ECC, commit
+  d2ef2680594f9a17526a6e1a2e18b3d242c5d17b, Copyright (c) 2026 Affaan
+  Mustafa: search-first (skills/plan-before-building/SKILL.md), tdd-workflow
+  (skills/test-first/SKILL.md), verification-loop
+  (skills/verify-before-done/SKILL.md).
+
+Code mode's code map and design check: tree-sitter, its grammars and the
+Tailwind palette (MIT License)
+Compiled into the app (crates/shodh-rag/src/code_map/ and
+crates/shodh-rag/src/design_check/) to read source files:
+- tree-sitter 0.25.10, https://github.com/tree-sitter/tree-sitter, Copyright
+  (c) 2018-2024 Max Brunsfeld
+- tree-sitter-language 0.1.9, https://github.com/tree-sitter/tree-sitter,
+  Copyright (c) 2018 Max Brunsfeld
+- tree-sitter-rust 0.24.2, https://github.com/tree-sitter/tree-sitter-rust,
+  Copyright (c) 2017 Maxim Sokolov
+- tree-sitter-typescript 0.23.2,
+  https://github.com/tree-sitter/tree-sitter-typescript, Copyright (c) 2017
+  Max Brunsfeld
+- tree-sitter-javascript 0.25.0,
+  https://github.com/tree-sitter/tree-sitter-javascript, Copyright (c) 2014
+  Max Brunsfeld
+- tree-sitter-python 0.25.0, https://github.com/tree-sitter/tree-sitter-python,
+  Copyright (c) 2016 Max Brunsfeld
+- tree-sitter-go 0.25.0, https://github.com/tree-sitter/tree-sitter-go,
+  Copyright (c) 2014 Max Brunsfeld
+- tree-sitter-html 0.23.2 (the design check: HTML, and Vue and Svelte
+  templates), https://github.com/tree-sitter/tree-sitter-html, Copyright
+  (c) 2014 Max Brunsfeld
+- tree-sitter-css 0.25.0 (the design check: CSS, SCSS and Less),
+  https://github.com/tree-sitter/tree-sitter-css, Copyright (c) 2018 Max
+  Brunsfeld
+- Tailwind CSS's default colour palette (the hex values of
+  src/public/colors.js at v3.4.17), https://github.com/tailwindlabs/tailwindcss,
+  Copyright (c) Tailwind Labs, Inc.: crates/shodh-rag/src/design_check/tailwind.rs,
+  which the design check's contrast of Tailwind colour classes reads.
+- streaming-iterator 0.1.9 (a dependency of tree-sitter),
+  https://github.com/sfackler/streaming-iterator, Copyright (c) 2016 Steven
+  Fackler, MIT or Apache-2.0, used under MIT.
+- ignore 0.4.34 and globset 0.4.21 (the code map's folder walk outside
+  git, which honours .gitignore), https://github.com/BurntSushi/ripgrep,
+  Copyright (c) 2015 Andrew Gallant, Unlicense or MIT, used under MIT.
+- bstr 1.13.1 (a dependency of globset), https://github.com/BurntSushi/bstr,
+  Copyright (c) 2018-2019 Andrew Gallant, MIT or Apache-2.0, used under MIT.
+Each is licensed under these terms:
+  Permission is hereby granted, free of charge, to any person obtaining a
+  copy of this software and associated documentation files (the
+  "Software"), to deal in the Software without restriction, including
+  without limitation the rights to use, copy, modify, merge, publish,
+  distribute, sublicense, and/or sell copies of the Software, and to permit
+  persons to whom the Software is furnished to do so, subject to the
+  following conditions:
+  The above copyright notice and this permission notice shall be included
+  in all copies or substantial portions of the Software.
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+  FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+  DEALINGS IN THE SOFTWARE.
+tree-sitter's runtime includes ICU's UTF-8 and UTF-16 macros
+(lib/src/unicode/ of tree-sitter 0.25.10), under this licence:
+  COPYRIGHT AND PERMISSION NOTICE (ICU 58 and later)
+  Copyright © 1991-2019 Unicode, Inc. All rights reserved.
+  Distributed under the Terms of Use in https://www.unicode.org/copyright.html.
+  Permission is hereby granted, free of charge, to any person obtaining
+  a copy of the Unicode data files and any associated documentation
+  (the "Data Files") or Unicode software and any associated documentation
+  (the "Software") to deal in the Data Files or Software
+  without restriction, including without limitation the rights to use,
+  copy, modify, merge, publish, distribute, and/or sell copies of
+  the Data Files or Software, and to permit persons to whom the Data Files
+  or Software are furnished to do so, provided that either
+  (a) this copyright and permission notice appear with all copies
+  of the Data Files or Software, or
+  (b) this copyright and permission notice appear in associated
+  Documentation.
+  THE DATA FILES AND SOFTWARE ARE PROVIDED "AS IS", WITHOUT WARRANTY OF
+  ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+  WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+  NONINFRINGEMENT OF THIRD PARTY RIGHTS.
+  IN NO EVENT SHALL THE COPYRIGHT HOLDER OR HOLDERS INCLUDED IN THIS
+  NOTICE BE LIABLE FOR ANY CLAIM, OR ANY SPECIAL INDIRECT OR CONSEQUENTIAL
+  DAMAGES, OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE,
+  DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
+  TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
+  PERFORMANCE OF THE DATA FILES OR SOFTWARE.
+  Except as contained in this notice, the name of a copyright holder
+  shall not be used in advertising or otherwise to promote the sale,
+  use or other dealings in these Data Files or Software without prior
+  written authorization of the copyright holder.
+The code map's design (per-file symbols, references and imports, resolved
+across the project when asked) follows codanna
+(https://github.com/bartolli/codanna, Apache-2.0) and code-review-graph
+(https://github.com/tirth8205/code-review-graph). No code of either is used.
+
+ONNX Runtime
+https://github.com/microsoft/onnxruntime
+Copyright (c) Microsoft Corporation. Licensed under the MIT License.
+Linked statically into the app, from the prebuilt libraries of the ort-sys
+crate (ort.pyke.io).
+
+Microsoft DirectX Machine Learning (DirectML), DirectML.dll (Windows only)
+https://www.nuget.org/packages/Microsoft.AI.DirectML/1.15.4/License
+Copyright (c) Microsoft Corporation. Microsoft proprietary software,
+distributed with the Windows installer under the Microsoft Software License
+Terms for DirectML (section 1(a) permits distributing it in applications
+that run on Windows), not under Apache-2.0. Its terms (section 2(a)) say it
+may collect information about you and your use of the software and send it
+to Microsoft, and that not all of this can be turned off. Shodh uses it only
+while "Use the graphics card for search" is on.
+
+OfficeOxide
+https://github.com/yfedoseev/office_oxide, version 0.1.10
+Copyright (c) 2026 Yury Fedoseev and the OfficeOxide project contributors.
+MIT or Apache-2.0, used under MIT. Shodh uses its legacy Word (.doc) and
+PowerPoint (.ppt) readers (crates/shodh-rag/src/processing/formats.rs).
+"OfficeOxide" and "office_oxide" are trademarks of Yury Fedoseev.
+Licensed under these terms:
+  Permission is hereby granted, free of charge, to any person obtaining a
+  copy of this software and associated documentation files (the
+  "Software"), to deal in the Software without restriction, including
+  without limitation the rights to use, copy, modify, merge, publish,
+  distribute, sublicense, and/or sell copies of the Software, and to permit
+  persons to whom the Software is furnished to do so, subject to the
+  following conditions:
+  The above copyright notice and this permission notice shall be included
+  in all copies or substantial portions of the Software.
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+  FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+  DEALINGS IN THE SOFTWARE.
+
+Phonon 31M English (gradium/phonon-31m-en) and two Phonon voices
+https://huggingface.co/gradium/phonon-31m-en, commit a924866d9e6e2ad91fc3c797d3ef28587f021026
+https://huggingface.co/gradium/phonon-voices, commit 6eb682034a8b7ddf8b0cc14664975b93f1bcb403
+By Gradium, licensed under the Apache License, Version 2.0. Not part of the
+installer: Shodh downloads the model and the voices Priya (jFWJL3QSYTW93PXP)
+and Aditya (jVVCNYgum8HHwQ3e) unchanged when the user asks for the voice
+(crates/shodh-rag/src/voice/mod.rs). The model's page credits Pocket TTS and
+the Mimi codec, both by Kyutai, which it builds on.
+
+ptts and xn (the runtime of the voice)
+https://github.com/gradium-ai/xn-ptts, ptts 0.10.2; xn 0.2.16
+Licensed under the MIT License or the Apache License, Version 2.0; used here
+under Apache-2.0, unchanged. Compiled into the app.
+
+Parakeet TDT 0.6B v2 (nvidia/parakeet-tdt-0.6b-v2), as 8-bit ONNX files
+https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2
+https://huggingface.co/istupakov/parakeet-tdt-0.6b-v2-onnx, commit 13288b36e8b7a7e90d46f10cae60d9c5ec7b1d45
+By NVIDIA, licensed under the Creative Commons Attribution 4.0 International
+License (https://creativecommons.org/licenses/by/4.0/), without warranties.
+Changed from NVIDIA's model by the second page's author: converted to ONNX
+and its weights reduced to 8 bits. Not part of the installer: Shodh downloads
+those files, unchanged, when the user asks for listening
+(crates/shodh-rag/src/listen/mod.rs). NVIDIA does not endorse Shodh.
+
+xn-gemm (matrix products for xn)
+https://crates.io/crates/xn-gemm, version 0.20.2, a fork of gemm
+Copyright (c) 2021 sarah
+Licensed under the MIT License, whose terms are those given under OfficeOxide
+above. Compiled into the app, unchanged.

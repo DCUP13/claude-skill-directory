@@ -1,0 +1,5 @@
+interface:
+  display_name: "architecture"
+  short_description: "Place features, deepen modules, design interfaces or refactor"
+policy:
+  allow_implicit_invocation: false

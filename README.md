@@ -1,15 +1,15 @@
 # Claude Skill Directory
 
-A large, searchable collection of public Claude skills: **29,916 skills from 804 GitHub repositories**, ready to copy, plus links to **230,493 more**.
+A large, searchable collection of public Claude skills: **70,792 skills from 3,672 GitHub repositories**, ready to copy, plus links to **222,101 more**.
 
-Collected December 30, 2026 by checking 14,144 public GitHub repositories named by skill directories and curated lists, including skills.sh, VoltAgent, ComposioHQ, Chat2AnyLLM, AgentSkillsHub and the Kortix skills index. Exact duplicates were removed.
+Collected December 30 and 31, 2026 by checking more than 17,000 public GitHub repositories named by skill directories and curated lists, including skills.sh, VoltAgent, ComposioHQ, Chat2AnyLLM, AgentSkillsHub, the Kortix skills index and majiayu000/claude-skill-registry. Exact duplicates were removed.
 
 ## Find a skill
 
 - [`catalog/skills.csv`](catalog/skills.csv) lists every skill in this repo with its description, source, license and folder.
 - [`catalog/more-skills/`](catalog/more-skills) lists skills that were found but not copied, with their repo, path and the reason, split by the first letter of the repo owner.
 
-For an even bigger, unfiltered mirror, see [majiayu000/claude-skill-registry](https://github.com/majiayu000/claude-skill-registry), which holds over 300,000 skill files that are not listed here.
+[majiayu000/claude-skill-registry](https://github.com/majiayu000/claude-skill-registry) holds over 300,000 more skill files. The ones it marks as free to copy were added here from their original repositories, minus duplicates. Most of the rest have no license that clearly allows copying, so they are not listed here.
 
 From a terminal:
 
@@ -33,7 +33,7 @@ Install only what you need. Claude reads the name and description of every insta
 
 These skills were written by third parties and nobody has reviewed them all by hand. A skill can tell Claude to run commands on your computer, so read its `SKILL.md` and scripts first.
 
-An automated scan left out 41 skills with possible leaked keys, reverse shells or similar patterns. Many of those are ordinary security training material, and a scan cannot prove the rest are safe. The `has_scripts` and `mentions_curl_pipe_shell` columns in the catalog show which skills deserve a closer look.
+An automated scan left out 67 skills with possible leaked keys, reverse shells or similar patterns. Many of those are ordinary security training material, and a scan cannot prove the rest are safe. The `has_scripts` and `mentions_curl_pipe_shell` columns in the catalog show which skills deserve a closer look.
 
 ## Well-known sources
 
@@ -73,7 +73,7 @@ An automated scan left out 41 skills with possible leaked keys, reverse shells o
 | [stripe/ai](https://github.com/stripe/ai) | 11 | [open](skills/stripe__ai) |
 | [expo/skills](https://github.com/expo/skills) | 25 | [open](skills/expo__skills) |
 
-All 804 sources are in `skills/`, one folder each, named `owner__repo`.
+All 3,672 sources are in `skills/`, one folder each, named `owner__repo`.
 
 ## Licenses
 

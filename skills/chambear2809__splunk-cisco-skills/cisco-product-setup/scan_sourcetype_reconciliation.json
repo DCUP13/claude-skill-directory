@@ -1,0 +1,500 @@
+{
+  "entries": [
+    {
+      "added_sourcetypes": [
+        "cisco:catalyst:syslog"
+      ],
+      "change_kind": "addition",
+      "current_sourcetypes_sha256": "960e71d6c58470e760e8c17455f62eb8e17cf0e90a94766fbfbd8d823bb22f41",
+      "evidence": [
+        {
+          "path": "skills/cisco-catalyst-ta-setup/reference.md",
+          "required_tokens": [
+            "cisco:catalyst:syslog"
+          ]
+        }
+      ],
+      "owner_skills": [
+        "cisco-catalyst-ta-setup",
+        "cisco-enterprise-networking-setup"
+      ],
+      "previous_sourcetypes_sha256": "09d1899e8cb613594dc5bd5663a2adac97173e0a9f29267c9a0ef9e81bca90db",
+      "product_id": "cisco_access_points",
+      "removed_sourcetypes": [],
+      "resolution": "Verify cisco:catalyst:syslog for a known Cisco Access Points (AP) sender separately from shared Catalyst Center polling and dashboard evidence."
+    },
+    {
+      "added_sourcetypes": [
+        "cisco:dc:aci:custom"
+      ],
+      "change_kind": "addition",
+      "current_sourcetypes_sha256": "890af7d4ec8b5895ff6b13d1e626dd60b9b1abb427322a6a79575e14f16b5189",
+      "evidence": [
+        {
+          "path": "skills/cisco-dc-networking-setup/reference.md",
+          "required_tokens": [
+            "cisco:dc:aci:custom"
+          ]
+        }
+      ],
+      "owner_skills": [
+        "cisco-dc-networking-setup"
+      ],
+      "previous_sourcetypes_sha256": "4f9ea1ab8398be9884441fc2c67ab016f960daccc662e66a3ecef430518b4f91",
+      "product_id": "cisco_aci",
+      "removed_sourcetypes": [],
+      "resolution": "Preserve the reviewed ACI route. Inspect custom input and parser support separately before counting custom events."
+    },
+    {
+      "added_sourcetypes": [
+        "cisco:catalyst:syslog"
+      ],
+      "change_kind": "addition",
+      "current_sourcetypes_sha256": "960e71d6c58470e760e8c17455f62eb8e17cf0e90a94766fbfbd8d823bb22f41",
+      "evidence": [
+        {
+          "path": "skills/cisco-catalyst-ta-setup/reference.md",
+          "required_tokens": [
+            "cisco:catalyst:syslog"
+          ]
+        }
+      ],
+      "owner_skills": [
+        "cisco-catalyst-ta-setup",
+        "cisco-enterprise-networking-setup"
+      ],
+      "previous_sourcetypes_sha256": "09d1899e8cb613594dc5bd5663a2adac97173e0a9f29267c9a0ef9e81bca90db",
+      "product_id": "cisco_asr",
+      "removed_sourcetypes": [],
+      "resolution": "Verify cisco:catalyst:syslog for a known Cisco Aggregation Services Routers (ASR) sender separately from shared Catalyst Center polling and dashboard evidence."
+    },
+    {
+      "added_sourcetypes": [
+        "cisco:catalyst:client",
+        "cisco:catalyst:clienthealth",
+        "cisco:catalyst:compliance",
+        "cisco:catalyst:devicehealth",
+        "cisco:catalyst:issue",
+        "cisco:catalyst:networkhealth",
+        "cisco:catalyst:securityadvisory",
+        "cisco:dnac:ap:position",
+        "cisco:dnac:application:inventory",
+        "cisco:dnac:compliance:report",
+        "cisco:dnac:custom",
+        "cisco:dnac:event",
+        "cisco:dnac:inventory:report",
+        "cisco:dnac:report",
+        "cisco:dnac:sitehealth"
+      ],
+      "change_kind": "addition",
+      "current_sourcetypes_sha256": "56a1428df7ffcfe8b1bce34dba0aebe90fe3e95d1d0de6a5ea838685a02bd918",
+      "evidence": [
+        {
+          "path": "skills/cisco-catalyst-ta-setup/reference.md",
+          "required_tokens": [
+            "cisco:catalyst:client",
+            "cisco:catalyst:clienthealth",
+            "cisco:catalyst:compliance",
+            "cisco:catalyst:devicehealth",
+            "cisco:catalyst:issue",
+            "cisco:catalyst:networkhealth",
+            "cisco:catalyst:securityadvisory",
+            "cisco:dnac:ap:position",
+            "cisco:dnac:application:inventory",
+            "cisco:dnac:compliance:report",
+            "cisco:dnac:custom",
+            "cisco:dnac:event",
+            "cisco:dnac:inventory:report",
+            "cisco:dnac:report",
+            "cisco:dnac:sitehealth"
+          ]
+        }
+      ],
+      "owner_skills": [
+        "cisco-catalyst-ta-setup",
+        "cisco-enterprise-networking-setup"
+      ],
+      "previous_sourcetypes_sha256": "51ec2166fd8dbd13342ed31097873b3434bded1125c6d5314faf3a50abfcc1c9",
+      "product_id": "cisco_catalyst_center",
+      "removed_sourcetypes": [],
+      "resolution": "Compare the Catalyst aliases, reports and unqualified custom type with actual DNAC inputs and the dashboard macros before accepting coverage."
+    },
+    {
+      "added_sourcetypes": [
+        "cisco:firewall:logs",
+        "cisco:sdwan:access:logs",
+        "cisco:sdwan:custom",
+        "cisco:sdwan:firewall:logs",
+        "cisco:sdwan:insecureconfig",
+        "cisco:sdwan:realtime",
+        "cisco:sdwan:securityadvisory",
+        "cisco:sdwan:sytem:logs",
+        "cisco:sgacl:logs"
+      ],
+      "change_kind": "addition",
+      "current_sourcetypes_sha256": "ee118f9af12a6b3b7d10f99ed5a6a7bf6d1d98905d1ef6ad983df187e7743f2c",
+      "evidence": [
+        {
+          "path": "skills/cisco-catalyst-ta-setup/reference.md",
+          "required_tokens": [
+            "cisco:firewall:logs",
+            "cisco:sdwan:access:logs",
+            "cisco:sdwan:custom",
+            "cisco:sdwan:firewall:logs",
+            "cisco:sdwan:insecureconfig",
+            "cisco:sdwan:realtime",
+            "cisco:sdwan:securityadvisory",
+            "cisco:sdwan:sytem:logs",
+            "cisco:sgacl:logs"
+          ]
+        }
+      ],
+      "owner_skills": [
+        "cisco-catalyst-ta-setup",
+        "cisco-enterprise-networking-setup"
+      ],
+      "previous_sourcetypes_sha256": "a703af835fc6f69c5b3be92569d88e4453c86a465b37521c42b8fbc9ddb92c09",
+      "product_id": "cisco_catalyst_sdwan",
+      "removed_sourcetypes": [],
+      "resolution": "Retain the upstream spelling for discovery, then verify normalized log types and distinguish syslog senders from polled SD-WAN sources."
+    },
+    {
+      "added_sourcetypes": [
+        "cisco:catalyst:syslog"
+      ],
+      "change_kind": "addition",
+      "current_sourcetypes_sha256": "960e71d6c58470e760e8c17455f62eb8e17cf0e90a94766fbfbd8d823bb22f41",
+      "evidence": [
+        {
+          "path": "skills/cisco-catalyst-ta-setup/reference.md",
+          "required_tokens": [
+            "cisco:catalyst:syslog"
+          ]
+        }
+      ],
+      "owner_skills": [
+        "cisco-catalyst-ta-setup",
+        "cisco-enterprise-networking-setup"
+      ],
+      "previous_sourcetypes_sha256": "09d1899e8cb613594dc5bd5663a2adac97173e0a9f29267c9a0ef9e81bca90db",
+      "product_id": "cisco_catalyst_switches",
+      "removed_sourcetypes": [],
+      "resolution": "Verify cisco:catalyst:syslog for a known Cisco Catalyst Switches (IOS) sender separately from shared Catalyst Center polling and dashboard evidence."
+    },
+    {
+      "added_sourcetypes": [
+        "cisco:crossworkassurance"
+      ],
+      "change_kind": "addition",
+      "current_sourcetypes_sha256": "73b72d1aedea021c00991ac6b4f2e229eac6a455bc51da625518bd4dc9076d4e",
+      "evidence": [
+        {
+          "path": "skills/cisco-product-setup/reference.md",
+          "required_tokens": [
+            "cisco:crossworkassurance"
+          ]
+        }
+      ],
+      "owner_skills": [
+        "splunk-hec-service-setup"
+      ],
+      "previous_sourcetypes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "product_id": "cisco_crosswork_assurance",
+      "removed_sourcetypes": [],
+      "resolution": "Route Enterprise alerts through the HEC render workflow and verify policy-specific events. Keep exporter configuration with the operator."
+    },
+    {
+      "added_sourcetypes": [
+        "cisco:catalyst:syslog"
+      ],
+      "change_kind": "addition",
+      "current_sourcetypes_sha256": "960e71d6c58470e760e8c17455f62eb8e17cf0e90a94766fbfbd8d823bb22f41",
+      "evidence": [
+        {
+          "path": "skills/cisco-catalyst-ta-setup/reference.md",
+          "required_tokens": [
+            "cisco:catalyst:syslog"
+          ]
+        }
+      ],
+      "owner_skills": [
+        "cisco-catalyst-ta-setup",
+        "cisco-enterprise-networking-setup"
+      ],
+      "previous_sourcetypes_sha256": "09d1899e8cb613594dc5bd5663a2adac97173e0a9f29267c9a0ef9e81bca90db",
+      "product_id": "cisco_crs",
+      "removed_sourcetypes": [],
+      "resolution": "Verify cisco:catalyst:syslog for a known Cisco Carrier Routing System (CRS) sender separately from shared Catalyst Center polling and dashboard evidence."
+    },
+    {
+      "added_sourcetypes": [
+        "cisco:cybervision:custom"
+      ],
+      "change_kind": "addition",
+      "current_sourcetypes_sha256": "ce7c55883a581737ed005e068d9b2180c60f293af0c1fd0b6839e2bb7a264f37",
+      "evidence": [
+        {
+          "path": "skills/cisco-catalyst-ta-setup/reference.md",
+          "required_tokens": [
+            "cisco:cybervision:custom"
+          ]
+        }
+      ],
+      "owner_skills": [
+        "cisco-catalyst-ta-setup",
+        "cisco-enterprise-networking-setup"
+      ],
+      "previous_sourcetypes_sha256": "849da67d8bfb6ff60948a1f28a505b0a51c952ea3ea49d7fc388adb72d8f3033",
+      "product_id": "cisco_cyber_vision",
+      "removed_sourcetypes": [],
+      "resolution": "Inventory the unqualified custom name alongside the reviewed REST wildcard. Verify the emitted type for the selected Cyber Vision source."
+    },
+    {
+      "added_sourcetypes": [
+        "cisco:ise",
+        "cisco:ise:custom",
+        "cisco:ise:dataconnect",
+        "cisco:ise:endpoint_context",
+        "cisco:ise:ers",
+        "cisco:ise:guest",
+        "cisco:ise:monitoring",
+        "cisco:ise:policy",
+        "cisco:ise:pxgrid",
+        "cisco:ise:threat",
+        "cisco:ise:vulnerability"
+      ],
+      "change_kind": "addition",
+      "current_sourcetypes_sha256": "4b37e850aae7a3ba329a52506c08ed42d92e2af38e79984bdb735d6b7e02d35c",
+      "evidence": [
+        {
+          "path": "skills/cisco-catalyst-ta-setup/reference.md",
+          "required_tokens": [
+            "cisco:ise",
+            "cisco:ise:custom",
+            "cisco:ise:dataconnect",
+            "cisco:ise:endpoint_context",
+            "cisco:ise:ers",
+            "cisco:ise:guest",
+            "cisco:ise:monitoring",
+            "cisco:ise:policy",
+            "cisco:ise:pxgrid",
+            "cisco:ise:threat",
+            "cisco:ise:vulnerability"
+          ]
+        }
+      ],
+      "owner_skills": [
+        "cisco-catalyst-ta-setup",
+        "cisco-enterprise-networking-setup"
+      ],
+      "previous_sourcetypes_sha256": "dab4ba13a7661b59e9e472e89a360366aba66078476b6968661b42410815fa66",
+      "product_id": "cisco_ise",
+      "removed_sourcetypes": [],
+      "resolution": "Check ISE source families against the configured account and transport. Keep compatibility labels separate from validated parser outputs."
+    },
+    {
+      "added_sourcetypes": [
+        "cisco:catalyst:syslog"
+      ],
+      "change_kind": "addition",
+      "current_sourcetypes_sha256": "960e71d6c58470e760e8c17455f62eb8e17cf0e90a94766fbfbd8d823bb22f41",
+      "evidence": [
+        {
+          "path": "skills/cisco-catalyst-ta-setup/reference.md",
+          "required_tokens": [
+            "cisco:catalyst:syslog"
+          ]
+        }
+      ],
+      "owner_skills": [
+        "cisco-catalyst-ta-setup",
+        "cisco-enterprise-networking-setup"
+      ],
+      "previous_sourcetypes_sha256": "09d1899e8cb613594dc5bd5663a2adac97173e0a9f29267c9a0ef9e81bca90db",
+      "product_id": "cisco_isr",
+      "removed_sourcetypes": [],
+      "resolution": "Verify cisco:catalyst:syslog for a known Cisco Integrated Services Routers (ISR) sender separately from shared Catalyst Center polling and dashboard evidence."
+    },
+    {
+      "added_sourcetypes": [
+        "cisco:dc:mds:alarm",
+        "cisco:dc:mds:congestion",
+        "cisco:dc:mds:custom",
+        "cisco:dc:mds:inventory",
+        "cisco:dc:mds:performance",
+        "cisco:dc:mds:san_analytics",
+        "cisco:dc:mds:syslog"
+      ],
+      "change_kind": "addition",
+      "current_sourcetypes_sha256": "12fcf7cf09c7c01d644a4c7fb6662bb006c682ef5fe846fa16cb18534cb9a32b",
+      "evidence": [
+        {
+          "path": "skills/cisco-dc-networking-setup/reference.md",
+          "required_tokens": [
+            "cisco:dc:mds:alarm",
+            "cisco:dc:mds:congestion",
+            "cisco:dc:mds:custom",
+            "cisco:dc:mds:inventory",
+            "cisco:dc:mds:performance",
+            "cisco:dc:mds:san_analytics",
+            "cisco:dc:mds:syslog",
+            "mds_san_command_center"
+          ]
+        }
+      ],
+      "owner_skills": [
+        "cisco-dc-networking-setup"
+      ],
+      "previous_sourcetypes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "product_id": "cisco_mds_switches",
+      "removed_sourcetypes": [],
+      "resolution": "Hand off MDS SAN inputs and the command center to staged review of app 7777. The pinned collector cannot configure MDS."
+    },
+    {
+      "added_sourcetypes": [
+        "meraki:custom",
+        "meraki:syslog",
+        "meraki:syslog:airmarshal",
+        "meraki:syslog:events",
+        "meraki:syslog:flows",
+        "meraki:syslog:security",
+        "meraki:syslog:unknown",
+        "meraki:syslog:urls"
+      ],
+      "change_kind": "addition",
+      "current_sourcetypes_sha256": "a9d1cd6b0a29253c99ab141ed3f8304ff822a38d0fef1e853cc790d8d68bd0ef",
+      "evidence": [
+        {
+          "path": "skills/cisco-meraki-ta-setup/reference.md",
+          "required_tokens": [
+            "meraki:custom",
+            "meraki:syslog",
+            "meraki:syslog:airmarshal",
+            "meraki:syslog:events",
+            "meraki:syslog:flows",
+            "meraki:syslog:security",
+            "meraki:syslog:unknown",
+            "meraki:syslog:urls"
+          ]
+        }
+      ],
+      "owner_skills": [
+        "cisco-meraki-ta-setup",
+        "cisco-enterprise-networking-setup"
+      ],
+      "previous_sourcetypes_sha256": "5df1d4a30b19aa18ff2f20e473ec734a048c5614e8d002134131abbed1e8e063",
+      "product_id": "cisco_meraki",
+      "removed_sourcetypes": [],
+      "resolution": "Check the API custom family separately from device syslog. Verify subtype routing and investigate unknown events before accepting dashboard coverage."
+    },
+    {
+      "added_sourcetypes": [
+        "cisco:dc:nexus9k:custom"
+      ],
+      "change_kind": "addition",
+      "current_sourcetypes_sha256": "6f7010e5a9d95cc9e406816ede8c3dd7ceb995ebd5a9c9940018bfc0bb5f7f13",
+      "evidence": [
+        {
+          "path": "skills/cisco-dc-networking-setup/reference.md",
+          "required_tokens": [
+            "cisco:dc:nexus9k:custom"
+          ]
+        }
+      ],
+      "owner_skills": [
+        "cisco-dc-networking-setup"
+      ],
+      "previous_sourcetypes_sha256": "edcf286feb26e201e4fe5a6f816380b43efefea1bd12884124bc1819f4b124a4",
+      "product_id": "cisco_nexus",
+      "removed_sourcetypes": [],
+      "resolution": "Keep the Nexus 9K workflow and verify custom events against the staged package and the selected source."
+    },
+    {
+      "added_sourcetypes": [
+        "cisco:dc:nd:custom",
+        "cisco:dc:nd:fabrics",
+        "cisco:dc:nd:operational",
+        "cisco:dc:nd:switches"
+      ],
+      "change_kind": "addition",
+      "current_sourcetypes_sha256": "d1e4a1873145907540be02b1d81cfddb44c6f349f4a5e567bc5066f58b4d42ab",
+      "evidence": [
+        {
+          "path": "skills/cisco-dc-networking-setup/reference.md",
+          "required_tokens": [
+            "cisco:dc:nd:custom",
+            "cisco:dc:nd:fabrics",
+            "cisco:dc:nd:operational",
+            "cisco:dc:nd:switches"
+          ]
+        }
+      ],
+      "owner_skills": [
+        "cisco-dc-networking-setup"
+      ],
+      "previous_sourcetypes_sha256": "68b1921c71d157515b883590268caf8f9c1f82470570cc3e7cc6d35583deb075",
+      "product_id": "cisco_nexus_dashboard",
+      "removed_sourcetypes": [],
+      "resolution": "Reconcile fabrics and switches with the installed input specs. Stage custom and operational sources separately and verify the dashboard searches."
+    },
+    {
+      "added_sourcetypes": [
+        "cisco:dc:hyperfabric:audit",
+        "cisco:dc:hyperfabric:custom",
+        "cisco:dc:hyperfabric:inventory",
+        "cisco:dc:hyperfabric:notification",
+        "cisco:dc:hyperfabric:performance"
+      ],
+      "change_kind": "addition",
+      "current_sourcetypes_sha256": "d320ccc118fa8a5c9ef87fb6a81871e87ebb0b80d115ca78a70229149bc92451",
+      "evidence": [
+        {
+          "path": "skills/cisco-dc-networking-setup/reference.md",
+          "required_tokens": [
+            "cisco:dc:hyperfabric:audit",
+            "cisco:dc:hyperfabric:custom",
+            "cisco:dc:hyperfabric:inventory",
+            "cisco:dc:hyperfabric:notification",
+            "cisco:dc:hyperfabric:performance",
+            "nexus_hyperfabric_command_center"
+          ]
+        }
+      ],
+      "owner_skills": [
+        "cisco-dc-networking-setup"
+      ],
+      "previous_sourcetypes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "product_id": "cisco_nexus_hyperfabric",
+      "removed_sourcetypes": [],
+      "resolution": "Hand off Hyperfabric inputs, authentication and the command center to staged review of app 7777. No 1.x account type is interchangeable."
+    },
+    {
+      "added_sourcetypes": [
+        "cisco:catalyst:syslog"
+      ],
+      "change_kind": "addition",
+      "current_sourcetypes_sha256": "960e71d6c58470e760e8c17455f62eb8e17cf0e90a94766fbfbd8d823bb22f41",
+      "evidence": [
+        {
+          "path": "skills/cisco-catalyst-ta-setup/reference.md",
+          "required_tokens": [
+            "cisco:catalyst:syslog"
+          ]
+        }
+      ],
+      "owner_skills": [
+        "cisco-catalyst-ta-setup",
+        "cisco-enterprise-networking-setup"
+      ],
+      "previous_sourcetypes_sha256": "09d1899e8cb613594dc5bd5663a2adac97173e0a9f29267c9a0ef9e81bca90db",
+      "product_id": "cisco_wlc",
+      "removed_sourcetypes": [],
+      "resolution": "Verify cisco:catalyst:syslog for a known Cisco Wireless LAN Controller (WLC) sender separately from shared Catalyst Center polling and dashboard evidence."
+    }
+  ],
+  "previous_source_catalog_version": "2026_08_01_2130",
+  "reviewed_date": "2026-12-15",
+  "schema_version": 2,
+  "source_catalog_version": "2026_11_08_0352",
+  "unchanged_products_sourcetypes_sha256": "0916c1597f8e68de8667ccca3164d7953f07868b609dd7c3fe0869213215351e"
+}

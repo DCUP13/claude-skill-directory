@@ -1,0 +1,18 @@
+{
+  "name": "slack-docs",
+  "sources": [
+    {
+      "origin": "plugin",
+      "plugin": "674-slack",
+      "skill": "slack-docs",
+      "folder": "674-slack/skills/slack-docs/",
+      "upstream": "https://github.com/slackapi/slack-mcp-plugin/tree/64c3f33fa13beb98c96d736390f80f3454a93a88/skills/slack-docs",
+      "files": [
+        "SKILL.md"
+      ],
+      "sha256": {
+        "SKILL.md": "e77cf7647c45a8751b3ccd1219d1cdf459fcf561bc02f77330accf987526941e"
+      }
+    }
+  ]
+}

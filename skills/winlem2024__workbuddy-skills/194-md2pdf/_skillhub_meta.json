@@ -1,0 +1,14 @@
+{
+  "slug": "md2pdf",
+  "name": "Markdown转换PDF",
+  "version": "1.0.0",
+  "description_zh": ">将Markdown格式转换为PDF格式",
+  "category": "office-efficiency",
+  "source": "community",
+  "downloads": 829,
+  "requires_api_key": false,
+  "official_url": "https://skillhub.cn/skills/md2pdf",
+  "screenshot_rank": 67,
+  "sha256": "3b3132435427a6b00c00c55d3c51b8450b738669e3f3686018934b25050b28e0",
+  "imported_at": "2026-07-22"
+}

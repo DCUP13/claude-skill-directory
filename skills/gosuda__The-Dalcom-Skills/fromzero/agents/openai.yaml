@@ -1,0 +1,5 @@
+interface:
+  display_name: "Fromzero"
+  short_description: "Use when discarding a committed greenfield attempt to restart on a fresh branch from verified requirements only."
+policy:
+  allow_implicit_invocation: true

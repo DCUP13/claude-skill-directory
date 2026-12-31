@@ -1,0 +1,1431 @@
+/* Font Awesome */
+
+.fa.disabled {
+    opacity: 0.2;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.collapsed {
+    display: none;
+}
+
+.float-end,
+.float-right {
+    float: right;
+}
+
+/* OpenStreetMap */
+
+.pair-osm-map {
+    --pair-osm-bg: var(--bs-tertiary-bg, #eef3f8);
+    --pair-osm-border: var(--bs-border-color, #dce4ef);
+    --pair-osm-marker-bg: var(--bs-primary, #0d6efd);
+    --pair-osm-marker-border: #ffffff;
+    --pair-osm-marker-color: #ffffff;
+    --pair-osm-marker-focus: var(--bs-primary, #0d6efd);
+    --pair-osm-marker-shadow: 0 10px 18px rgba(15, 23, 42, 0.22);
+    --pair-osm-muted: var(--bs-secondary-color, #64748b);
+    --pair-osm-panel-bg: rgba(255, 255, 255, 0.9);
+    --pair-osm-panel-shadow: 0 6px 14px rgba(15, 23, 42, 0.08);
+    color: var(--bs-body-color, #172033);
+}
+
+.pair-osm-map__canvas {
+    background: var(--pair-osm-bg);
+    border: 1px solid var(--pair-osm-border);
+    border-radius: 8px;
+    min-height: 320px;
+    overflow: hidden;
+    position: relative;
+}
+
+.pair-osm-map__tiles,
+.pair-osm-map__markers {
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
+}
+
+.pair-osm-map__tiles img {
+    height: 256px;
+    left: 0;
+    max-width: none;
+    position: absolute;
+    top: 0;
+    user-select: none;
+    width: 256px;
+}
+
+.pair-osm-map__marker {
+    align-items: center;
+    background: var(--pair-osm-marker-bg);
+    border: 2px solid var(--pair-osm-marker-border);
+    border-radius: 999px;
+    box-shadow: var(--pair-osm-marker-shadow);
+    color: var(--pair-osm-marker-color);
+    display: inline-flex;
+    font-size: 0.72rem;
+    font-weight: 700;
+    height: 1.75rem;
+    justify-content: center;
+    line-height: 1;
+    min-width: 1.75rem;
+    padding: 0 0.35rem;
+    pointer-events: auto;
+    position: absolute;
+    text-decoration: none;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+}
+
+.pair-osm-map__marker:hover,
+.pair-osm-map__marker:focus-visible {
+    color: var(--pair-osm-marker-color);
+    outline: 2px solid color-mix(in srgb, var(--pair-osm-marker-focus) 46%, transparent);
+    outline-offset: 2px;
+    text-decoration: none;
+    transform: translate(-50%, -50%) scale(1.08);
+}
+
+.pair-osm-map__status {
+    background: var(--pair-osm-panel-bg);
+    border: 1px solid var(--pair-osm-border);
+    border-radius: 6px;
+    box-shadow: var(--pair-osm-panel-shadow);
+    color: var(--pair-osm-muted);
+    font-size: 0.82rem;
+    left: 50%;
+    padding: 0.42rem 0.62rem;
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 3;
+}
+
+.pair-osm-map__attribution {
+    background: var(--pair-osm-panel-bg);
+    border-radius: 4px 0 0 0;
+    bottom: 0;
+    color: var(--pair-osm-muted);
+    font-size: 0.68rem;
+    line-height: 1.2;
+    padding: 0.28rem 0.42rem;
+    position: absolute;
+    right: 0;
+    z-index: 3;
+}
+
+.pair-osm-map__attribution a {
+    color: inherit;
+}
+
+html[data-bs-theme="dark"] .pair-osm-map,
+body[data-bs-theme="dark"] .pair-osm-map {
+    --pair-osm-bg: var(--bs-tertiary-bg, #1d232b);
+    --pair-osm-border: var(--bs-border-color, #3a4552);
+    --pair-osm-marker-border: rgba(255, 255, 255, 0.9);
+    --pair-osm-muted: var(--bs-secondary-color, #aab7c5);
+    --pair-osm-panel-bg: rgba(23, 28, 34, 0.9);
+    --pair-osm-panel-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+}
+
+@media (prefers-color-scheme: dark) {
+
+    html:not([data-bs-theme="light"]) .pair-osm-map {
+        --pair-osm-bg: var(--bs-tertiary-bg, #1d232b);
+        --pair-osm-border: var(--bs-border-color, #3a4552);
+        --pair-osm-marker-border: rgba(255, 255, 255, 0.9);
+        --pair-osm-muted: var(--bs-secondary-color, #aab7c5);
+        --pair-osm-panel-bg: rgba(23, 28, 34, 0.9);
+        --pair-osm-panel-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+    }
+
+}
+
+/* LogBar */
+
+#logbar {
+    --pair-logbar-accent: var(--logbar-accent, #2856de);
+    --pair-logbar-accent-text: var(--logbar-accent-text, #ffffff);
+    --pair-logbar-api: var(--logbar-api, #2868d9);
+    --pair-logbar-bg: var(--logbar-bg, var(--bs-card-bg, #ffffff));
+    --pair-logbar-bg-card: var(--logbar-bg-card, var(--bs-tertiary-bg, #f8fafc));
+    --pair-logbar-bg-card-strong: var(--logbar-bg-card-strong, #eef2f7);
+    --pair-logbar-bg-soft: var(--logbar-bg-soft, var(--bs-tertiary-bg, #f4f7fb));
+    --pair-logbar-border: var(--logbar-border, var(--bs-border-color, #dce4ef));
+    --pair-logbar-border-soft: var(--logbar-border-soft, rgba(15, 23, 42, 0.08));
+    --pair-logbar-error: var(--logbar-error, #c44f5f);
+    --pair-logbar-header-bg: var(--logbar-header-bg, linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, var(--pair-logbar-bg) 100%));
+    --pair-logbar-ok: var(--logbar-ok, #1a8b61);
+    --pair-logbar-query: var(--logbar-query, #17804a);
+    --pair-logbar-shadow: var(--logbar-shadow, 0 14px 30px rgba(15, 23, 42, 0.08));
+    --pair-logbar-text: var(--logbar-text, var(--bs-body-color, #172033));
+    --pair-logbar-muted: var(--logbar-muted, var(--bs-secondary-color, #647286));
+    --pair-logbar-timeline-bg: var(--logbar-timeline-bg, rgba(15, 23, 42, 0.08));
+    --pair-logbar-timeline-fill: var(--logbar-timeline-fill, #7892b5);
+    --pair-logbar-warning: var(--logbar-warning, #b86f17);
+    color: var(--pair-logbar-text);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* Map public theme hooks to internal defaults so apps can override LogBar from :root. */
+html[data-bs-theme="dark"] #logbar,
+body[data-bs-theme="dark"] #logbar {
+    --pair-logbar-accent: var(--logbar-accent, #8fb6ff);
+    --pair-logbar-accent-text: var(--logbar-accent-text, #121820);
+    --pair-logbar-api: var(--logbar-api, #72aee6);
+    --pair-logbar-bg: var(--logbar-bg, #171c22);
+    --pair-logbar-bg-card: var(--logbar-bg-card, #232a32);
+    --pair-logbar-bg-card-strong: var(--logbar-bg-card-strong, #2d3540);
+    --pair-logbar-bg-soft: var(--logbar-bg-soft, #1d232b);
+    --pair-logbar-border: var(--logbar-border, #3a4552);
+    --pair-logbar-border-soft: var(--logbar-border-soft, rgba(255, 255, 255, 0.08));
+    --pair-logbar-error: var(--logbar-error, #f06a61);
+    --pair-logbar-header-bg: var(--logbar-header-bg, linear-gradient(180deg, #202832 0%, var(--pair-logbar-bg) 100%));
+    --pair-logbar-ok: var(--logbar-ok, #72c68b);
+    --pair-logbar-query: var(--logbar-query, #78c88a);
+    --pair-logbar-shadow: var(--logbar-shadow, 0 12px 28px rgba(0, 0, 0, 0.18));
+    --pair-logbar-text: var(--logbar-text, #edf2f7);
+    --pair-logbar-muted: var(--logbar-muted, #aab7c5);
+    --pair-logbar-timeline-bg: var(--logbar-timeline-bg, rgba(255, 255, 255, 0.09));
+    --pair-logbar-timeline-fill: var(--logbar-timeline-fill, #7892b5);
+    --pair-logbar-warning: var(--logbar-warning, #f0b95d);
+}
+
+@media (prefers-color-scheme: dark) {
+
+    html:not([data-bs-theme="light"]) #logbar {
+        --pair-logbar-accent: var(--logbar-accent, #8fb6ff);
+        --pair-logbar-accent-text: var(--logbar-accent-text, #121820);
+        --pair-logbar-api: var(--logbar-api, #72aee6);
+        --pair-logbar-bg: var(--logbar-bg, #171c22);
+        --pair-logbar-bg-card: var(--logbar-bg-card, #232a32);
+        --pair-logbar-bg-card-strong: var(--logbar-bg-card-strong, #2d3540);
+        --pair-logbar-bg-soft: var(--logbar-bg-soft, #1d232b);
+        --pair-logbar-border: var(--logbar-border, #3a4552);
+        --pair-logbar-border-soft: var(--logbar-border-soft, rgba(255, 255, 255, 0.08));
+        --pair-logbar-error: var(--logbar-error, #f06a61);
+        --pair-logbar-header-bg: var(--logbar-header-bg, linear-gradient(180deg, #202832 0%, var(--pair-logbar-bg) 100%));
+        --pair-logbar-ok: var(--logbar-ok, #72c68b);
+        --pair-logbar-query: var(--logbar-query, #78c88a);
+        --pair-logbar-shadow: var(--logbar-shadow, 0 12px 28px rgba(0, 0, 0, 0.18));
+        --pair-logbar-text: var(--logbar-text, #edf2f7);
+        --pair-logbar-muted: var(--logbar-muted, #aab7c5);
+        --pair-logbar-timeline-bg: var(--logbar-timeline-bg, rgba(255, 255, 255, 0.09));
+        --pair-logbar-timeline-fill: var(--logbar-timeline-fill, #7892b5);
+        --pair-logbar-warning: var(--logbar-warning, #f0b95d);
+    }
+
+}
+
+#logbar.logbar-shell:not(.logbar-shell-bootstrap) {
+    background: var(--pair-logbar-bg);
+    border: 1px solid var(--pair-logbar-border);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+#logbar.logbar-shell-bootstrap {
+    --pair-logbar-accent: var(--bs-primary, #2856de);
+    --pair-logbar-accent-text: #ffffff;
+    --pair-logbar-api: var(--bs-info, #2868d9);
+    --pair-logbar-bg: var(--bs-card-bg, #ffffff);
+    --pair-logbar-bg-card: var(--bs-tertiary-bg, #f8fafc);
+    --pair-logbar-bg-card-strong: var(--bs-secondary-bg, #eef2f7);
+    --pair-logbar-bg-soft: var(--bs-tertiary-bg, #f4f7fb);
+    --pair-logbar-border: var(--bs-card-border-color, var(--bs-border-color, #dce4ef));
+    --pair-logbar-border-soft: var(--bs-border-color, rgba(15, 23, 42, 0.08));
+    --pair-logbar-error: var(--bs-danger, #c44f5f);
+    --pair-logbar-header-bg: var(--bs-card-cap-bg, transparent);
+    --pair-logbar-ok: var(--bs-success, #1a8b61);
+    --pair-logbar-query: var(--bs-success, #17804a);
+    --pair-logbar-shadow: none;
+    --pair-logbar-text: var(--bs-card-color, var(--bs-body-color, #172033));
+    --pair-logbar-muted: var(--bs-secondary-color, #647286);
+    --pair-logbar-timeline-bg: var(--bs-secondary-bg, rgba(15, 23, 42, 0.08));
+    --pair-logbar-timeline-fill: var(--bs-secondary-color, #7892b5);
+    --pair-logbar-warning: var(--bs-warning, #b86f17);
+    overflow: hidden;
+}
+
+#logbar.logbar-shell-bulma {
+    box-shadow: none;
+    color: var(--pair-logbar-text);
+}
+
+#logbar.logbar-shell-native {
+    margin-top: 3rem;
+}
+
+#logbar .logbar-header {
+    background: var(--pair-logbar-header-bg);
+    border-color: var(--pair-logbar-border);
+    box-shadow: var(--pair-logbar-shadow);
+    color: var(--pair-logbar-text);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+
+/* Keep the v4 inspector layout isolated from legacy app #logbar .card-header rules. */
+#logbar[data-logbar-root] .logbar-header.card-header {
+    align-items: stretch;
+    display: block;
+    justify-content: initial;
+    padding: 1rem;
+}
+
+#logbar .logbar-titlebar {
+    align-items: center;
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+    margin-bottom: 0.65rem;
+}
+
+#logbar .logbar-titlebar h4 {
+    color: var(--pair-logbar-text);
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0;
+}
+
+#logbar .logbar-heading {
+    min-width: 0;
+}
+
+#logbar .logbar-route {
+    color: var(--pair-logbar-muted);
+    font-size: 0.76rem;
+    margin-top: 0.18rem;
+}
+
+#logbar .logbar-context {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.38rem;
+    margin-top: 0.48rem;
+}
+
+#logbar .logbar-context-item {
+    align-items: center;
+    background: var(--pair-logbar-bg-soft);
+    border: 1px solid var(--pair-logbar-border-soft);
+    border-radius: 6px;
+    box-sizing: border-box;
+    display: inline-flex;
+    gap: 0.32rem;
+    min-height: 2rem;
+    min-width: 0;
+    padding: 0.4rem 0.52rem;
+}
+
+#logbar .logbar-context-label {
+    color: var(--pair-logbar-muted);
+    font-size: 0.62rem;
+    font-weight: 750;
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+#logbar .logbar-context-value {
+    color: var(--pair-logbar-text);
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 750;
+    line-height: 1;
+    max-width: 14rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#logbar .logbar-context-item.request .logbar-context-value {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+
+#logbar .logbar-context-copy {
+    align-items: center;
+    appearance: none;
+    background: transparent;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    font: inherit;
+    line-height: 1;
+    margin: 0;
+    padding: 0;
+}
+
+#logbar .logbar-context-copy:hover .logbar-context-value,
+#logbar .logbar-context-copy:focus-visible .logbar-context-value {
+    color: var(--pair-logbar-accent);
+}
+
+#logbar .logbar-context-copy.copied .logbar-context-value {
+    color: var(--pair-logbar-ok);
+}
+
+#logbar .logbar-toggle {
+    align-items: center;
+    background: var(--pair-logbar-bg-card);
+    border: 1px solid var(--pair-logbar-border);
+    border-radius: 6px;
+    color: var(--pair-logbar-text);
+    cursor: pointer;
+    display: inline-flex;
+    flex: 0 0 auto;
+    font-size: 0.82rem;
+    font-weight: 650;
+    gap: 0.4rem;
+    min-height: 2rem;
+    padding: 0.32rem 0.68rem;
+}
+
+/* Adds fa-caret-down icon. */
+#logbar .logbar-toggle.expanded::after {
+    content: "\f0d7";
+    font-family: "Font Awesome 6 Pro", "Font Awesome 6 Free";
+    font-size: 1rem;
+}
+
+/* Adds fa-caret-right icon. */
+#logbar .logbar-toggle:not(.expanded)::after {
+    content: "\f0da";
+    font-family: "Font Awesome 6 Pro", "Font Awesome 6 Free";
+    font-size: 1rem;
+}
+
+#logbar .logbar-metrics {
+    display: grid;
+    gap: 0.45rem;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    user-select: none;
+}
+
+#logbar .logbar-metric {
+    background: var(--pair-logbar-bg-card);
+    border: 1px solid var(--pair-logbar-border);
+    border-radius: 7px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 4.25rem;
+    min-width: 0;
+    padding: 0.5rem 0.65rem;
+}
+
+#logbar .logbar-metric-label,
+#logbar .logbar-query-cell small {
+    color: var(--pair-logbar-muted);
+    display: block;
+    font-size: 0.67rem;
+    font-weight: 700;
+    line-height: 1.15;
+    text-transform: uppercase;
+}
+
+#logbar .logbar-metric-value {
+    display: block;
+    font-size: 1.05rem;
+    font-weight: 750;
+    line-height: 1.25;
+    margin-top: 0.22rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#logbar .logbar-metric-subtext {
+    color: var(--pair-logbar-muted);
+    display: block;
+    font-size: 0.72rem;
+    line-height: 1.25;
+    margin-top: 0.16rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#logbar .logbar-metric.database {
+    cursor: pointer;
+}
+
+#logbar .logbar-metric.warning {
+    border-color: var(--pair-logbar-warning);
+    box-shadow: inset 0 0 0 1px rgba(240, 185, 93, 0.18);
+}
+
+#logbar .logbar-metric.error {
+    border-color: var(--pair-logbar-error);
+    box-shadow: inset 0 0 0 1px rgba(240, 106, 97, 0.18);
+}
+
+#logbar .logbar-metric.correlation .logbar-metric-value {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    font-size: 0.92rem;
+}
+
+#logbar .logbar-body {
+    background: var(--pair-logbar-bg);
+    border-top: 1px solid var(--pair-logbar-border);
+    color: var(--pair-logbar-text);
+    padding: 0.85rem;
+}
+
+/* Keep body spacing owned by the inspector when old themes still target .card-body. */
+#logbar[data-logbar-root] .logbar-body.card-body {
+    padding: 0.85rem;
+}
+
+#logbar .logbar-diagnostic-banner {
+    align-items: flex-start;
+    background: var(--pair-logbar-bg-card);
+    border: 1px solid var(--pair-logbar-border);
+    border-left: 4px solid var(--pair-logbar-ok);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.24rem;
+    margin-bottom: 0.75rem;
+    padding: 0.72rem 0.85rem;
+}
+
+#logbar .logbar-diagnostic-title {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+#logbar .logbar-diagnostic-banner strong {
+    color: var(--pair-logbar-text);
+    font-size: 1rem;
+    line-height: 1.25;
+}
+
+#logbar .logbar-diagnostic-banner span {
+    color: var(--pair-logbar-muted);
+    font-size: 0.86rem;
+    line-height: 1.45;
+}
+
+#logbar .logbar-severity-badge {
+    border: 1px solid var(--pair-logbar-border);
+    border-radius: 999px;
+    color: var(--pair-logbar-muted);
+    display: inline-flex;
+    font-size: 0.62rem;
+    font-weight: 800;
+    line-height: 1.1;
+    padding: 0.16rem 0.42rem;
+    text-transform: uppercase;
+}
+
+#logbar .logbar-severity-badge.logbar-severity-ok {
+    border-color: rgba(26, 139, 97, 0.36);
+    color: var(--pair-logbar-ok);
+}
+
+#logbar .logbar-severity-badge.logbar-severity-warning {
+    border-color: rgba(240, 185, 93, 0.5);
+    color: var(--pair-logbar-warning);
+}
+
+#logbar .logbar-severity-badge.logbar-severity-error {
+    border-color: rgba(240, 106, 97, 0.5);
+    color: var(--pair-logbar-error);
+}
+
+#logbar .logbar-diagnostic-banner.logbar-severity-warning {
+    background: rgba(240, 185, 93, 0.12);
+    border-color: rgba(240, 185, 93, 0.42);
+    border-left-color: var(--pair-logbar-warning);
+}
+
+#logbar .logbar-diagnostic-banner.logbar-severity-error {
+    background: rgba(240, 106, 97, 0.12);
+    border-color: rgba(240, 106, 97, 0.42);
+    border-left-color: var(--pair-logbar-error);
+}
+
+#logbar .logbar-tabs,
+#logbar .logbar-filters {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+}
+
+#logbar .logbar-tabs {
+    border-bottom: 1px solid var(--pair-logbar-border);
+    margin-bottom: 0.68rem;
+    padding-bottom: 0.48rem;
+}
+
+#logbar .logbar-tabs button {
+    background: transparent;
+    border: 1px solid var(--pair-logbar-border);
+    border-radius: 999px;
+    color: var(--pair-logbar-text);
+    cursor: pointer;
+    font-size: 0.82rem;
+    font-weight: 650;
+    min-height: 2.15rem;
+    padding: 0.38rem 0.82rem;
+}
+
+#logbar .logbar-tabs button.active {
+    background: var(--pair-logbar-accent);
+    border-color: var(--pair-logbar-accent);
+    color: var(--pair-logbar-accent-text);
+}
+
+#logbar .logbar-filters {
+    background: var(--pair-logbar-bg-soft);
+    border: 1px solid var(--pair-logbar-border);
+    border-radius: 8px;
+    margin-bottom: 0.82rem;
+    padding: 0.62rem;
+}
+
+#logbar .logbar-filters label {
+    align-items: center;
+    color: var(--pair-logbar-muted);
+    display: inline-flex;
+    font-size: 0.75rem;
+    font-weight: 700;
+    gap: 0.38rem;
+    text-transform: uppercase;
+}
+
+#logbar .logbar-filters input,
+#logbar .logbar-filters select {
+    background: var(--pair-logbar-bg-card);
+    border: 1px solid var(--pair-logbar-border);
+    border-radius: 6px;
+    color: var(--pair-logbar-text);
+    font-size: 0.82rem;
+    min-height: 2.25rem;
+    padding: 0.36rem 0.6rem;
+}
+
+#logbar .logbar-search input {
+    min-width: min(22rem, 70vw);
+}
+
+#logbar .logbar-filter-toggle {
+    background: var(--pair-logbar-bg-card);
+    border: 1px solid var(--pair-logbar-border);
+    border-radius: 999px;
+    cursor: pointer;
+    min-height: 2.25rem;
+    padding: 0.35rem 0.68rem;
+}
+
+#logbar .logbar-filter-toggle input {
+    accent-color: var(--pair-logbar-accent);
+    background: transparent;
+    border: 0;
+    height: 1rem;
+    min-height: auto;
+    padding: 0;
+    width: 1rem;
+}
+
+#logbar .logbar-filter-toggle span {
+    color: var(--pair-logbar-text);
+    font-size: 0.78rem;
+    text-transform: none;
+}
+
+#logbar .logbar-section-title {
+    color: var(--pair-logbar-muted);
+    font-size: 0.74rem;
+    font-weight: 750;
+    margin: 1rem 0 0.55rem;
+    text-transform: uppercase;
+}
+
+#logbar .logbar-findings {
+    display: grid;
+    gap: 0.65rem;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+#logbar .logbar-findings > li {
+    display: flex;
+    min-width: 0;
+}
+
+#logbar .logbar-finding-card {
+    appearance: none;
+    background: var(--pair-logbar-bg-card);
+    border: 1px solid var(--pair-logbar-border);
+    border-left: 4px solid var(--pair-logbar-muted);
+    border-radius: 8px;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    padding: 0.78rem 0.85rem;
+    text-align: left;
+    width: 100%;
+}
+
+#logbar .logbar-finding-card.logbar-severity-warning {
+    background: rgba(240, 185, 93, 0.10);
+    border-color: rgba(240, 185, 93, 0.34);
+    border-left-color: var(--pair-logbar-warning);
+}
+
+#logbar .logbar-finding-card.logbar-severity-error {
+    background: rgba(240, 106, 97, 0.10);
+    border-color: rgba(240, 106, 97, 0.34);
+    border-left-color: var(--pair-logbar-error);
+}
+
+#logbar .logbar-finding-card:hover,
+#logbar .logbar-finding-card:focus-visible {
+    box-shadow: inset 0 0 0 1px var(--pair-logbar-accent);
+    outline: 0;
+}
+
+#logbar .logbar-finding-meta {
+    align-items: center;
+    display: flex;
+    gap: 0.45rem;
+    justify-content: space-between;
+    margin-bottom: 0.42rem;
+}
+
+#logbar .logbar-finding-action {
+    color: var(--pair-logbar-accent);
+    font-size: 0.72rem;
+    font-weight: 750;
+}
+
+#logbar .logbar-finding-card strong,
+#logbar .logbar-finding-card > span:not(.logbar-finding-meta) {
+    display: block;
+}
+
+#logbar .logbar-finding-card strong {
+    font-size: 0.9rem;
+}
+
+#logbar .logbar-finding-card > span:not(.logbar-finding-meta) {
+    color: var(--pair-logbar-muted);
+    font-size: 0.82rem;
+    line-height: 1.42;
+    margin-top: 0.18rem;
+}
+
+#logbar .logbar-event,
+#logbar .logbar-query-occurrence {
+    align-items: start;
+    border-bottom: 1px solid var(--pair-logbar-border-soft);
+    display: grid;
+    font-size: 0.82rem;
+    gap: 0.55rem;
+    grid-template-columns: 4.8rem 5.2rem minmax(12rem, 1fr);
+    line-height: 1.45;
+    padding: 0.48rem 0;
+    text-align: left;
+    word-break: break-word;
+}
+
+#logbar code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+
+#logbar .logbar-event-type,
+#logbar .logbar-duration {
+    color: var(--pair-logbar-muted);
+    font-size: 0.7rem;
+    font-weight: 750;
+    text-transform: uppercase;
+}
+
+#logbar .logbar-duration {
+    background-color: var(--pair-logbar-bg-soft);
+    border-radius: 2px;
+    justify-self: start;
+    padding: 1px 5px;
+}
+
+#logbar .logbar-event-subtext {
+    color: var(--pair-logbar-muted);
+}
+
+#logbar .logbar-event-message > span,
+#logbar .logbar-timeline-text > span {
+    display: block;
+    min-width: 0;
+}
+
+#logbar .logbar-event-meta {
+    color: var(--pair-logbar-muted);
+    display: block;
+    font-size: 0.68rem;
+    line-height: 1.35;
+    margin-top: 0.12rem;
+}
+
+#logbar .logbar-type-api .logbar-event-type {
+    color: var(--pair-logbar-api);
+}
+
+#logbar .logbar-type-query .logbar-event-type {
+    color: var(--pair-logbar-query);
+}
+
+#logbar .logbar-type-warning .logbar-event-type,
+#logbar .logbar-slow .logbar-duration {
+    color: var(--pair-logbar-warning);
+}
+
+#logbar .logbar-type-error .logbar-event-type {
+    color: var(--pair-logbar-error);
+}
+
+#logbar .logbar-body:not(.logbar-show-queries) .logbar-event.logbar-type-query {
+    display: none;
+}
+
+#logbar .logbar-query-issues {
+    display: grid;
+    gap: 0.55rem;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    margin-bottom: 0.75rem;
+}
+
+#logbar .logbar-query-issue {
+    appearance: none;
+    background: rgba(240, 185, 93, 0.10);
+    border: 1px solid rgba(240, 185, 93, 0.34);
+    border-left: 4px solid var(--pair-logbar-warning);
+    border-radius: 8px;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    min-width: 0;
+    padding: 0.58rem 0.7rem;
+    text-align: left;
+}
+
+#logbar .logbar-query-issue:hover,
+#logbar .logbar-query-issue:focus-visible {
+    box-shadow: inset 0 0 0 1px var(--pair-logbar-accent);
+    outline: 0;
+}
+
+#logbar .logbar-query-issue strong,
+#logbar .logbar-query-issue > span:not(.logbar-severity-badge) {
+    display: block;
+}
+
+#logbar .logbar-query-issue strong {
+    font-size: 0.84rem;
+    line-height: 1.25;
+    margin-top: 0.36rem;
+}
+
+#logbar .logbar-query-issue > span:not(.logbar-severity-badge) {
+    color: var(--pair-logbar-muted);
+    font-size: 0.76rem;
+    line-height: 1.35;
+    margin-top: 0.12rem;
+}
+
+#logbar .logbar-query-table {
+    font-size: 0.8rem;
+    overflow-x: auto;
+}
+
+#logbar .logbar-query-head,
+#logbar .logbar-query-summary {
+    display: grid;
+    gap: 0.55rem;
+    grid-template-columns: 4.3rem 5.2rem 4.5rem 5.3rem 7.5rem minmax(18rem, 1fr);
+    min-width: 48rem;
+}
+
+#logbar .logbar-query-head {
+    color: var(--pair-logbar-muted);
+    font-weight: 700;
+    padding: 0.4rem 0.8rem;
+    text-transform: uppercase;
+}
+
+#logbar .logbar-query-group {
+    background: var(--pair-logbar-bg-card);
+    border: 1px solid var(--pair-logbar-border);
+    border-radius: 8px;
+    margin-bottom: 0.55rem;
+    min-width: 48rem;
+    overflow: hidden;
+}
+
+#logbar .logbar-query-group.logbar-query-duplicate {
+    border-color: var(--pair-logbar-warning);
+}
+
+#logbar .logbar-query-group.logbar-query-duplicate-over-budget {
+    background: rgba(240, 185, 93, 0.08);
+}
+
+#logbar .logbar-query-group.logbar-query-expensive {
+    box-shadow: inset 0 0 0 1px rgba(240, 185, 93, 0.18);
+}
+
+#logbar .logbar-query-group.logbar-query-error {
+    border-color: var(--pair-logbar-error);
+    box-shadow: inset 0 0 0 1px rgba(196, 79, 95, 0.18);
+}
+
+#logbar .logbar-query-summary {
+    align-items: center;
+    cursor: default;
+    list-style: none;
+    padding: 0.65rem 0.8rem;
+    position: relative;
+}
+
+#logbar .logbar-query-summary::-webkit-details-marker {
+    display: none;
+}
+
+#logbar .logbar-query-cell strong {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.25;
+    margin-top: 0.12rem;
+}
+
+#logbar .logbar-query-cell small {
+    font-weight: 600;
+}
+
+#logbar .logbar-query-cell:first-child strong {
+    font-weight: 650;
+}
+
+#logbar .logbar-query-sql {
+    align-items: center;
+    display: grid;
+    gap: 0.32rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+    min-width: 0;
+}
+
+#logbar .logbar-query-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.28rem;
+    grid-column: 1 / -1;
+    margin-bottom: 0.28rem;
+}
+
+#logbar .logbar-query-badge {
+    border: 1px solid var(--pair-logbar-border);
+    border-radius: 999px;
+    color: var(--pair-logbar-muted);
+    display: inline-flex;
+    font-size: 0.62rem;
+    font-weight: 800;
+    line-height: 1.1;
+    padding: 0.14rem 0.38rem;
+    text-transform: uppercase;
+}
+
+#logbar .logbar-query-badge-duplicate,
+#logbar .logbar-query-badge-slow,
+#logbar .logbar-query-badge-total {
+    border-color: rgba(240, 185, 93, 0.5);
+    color: var(--pair-logbar-warning);
+}
+
+#logbar .logbar-query-badge-error {
+    border-color: rgba(196, 79, 95, 0.5);
+    color: var(--pair-logbar-error);
+}
+
+#logbar .logbar-sql-preview,
+#logbar .logbar-query-occurrence code {
+    color: var(--pair-logbar-text);
+    font-weight: 450;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#logbar.logbar-shell-native [data-logbar-query-detail-toggle] {
+    align-items: center;
+    appearance: none;
+    background: transparent;
+    border: 1px solid var(--pair-logbar-border);
+    border-radius: 999px;
+    color: var(--pair-logbar-muted);
+    cursor: pointer;
+    display: inline-flex;
+    font-size: 0.72rem;
+    font-weight: 650;
+    height: 1.35rem;
+    justify-content: center;
+    line-height: 1;
+    min-width: 1.65rem;
+    padding: 0 0.34rem 0.12rem;
+}
+
+#logbar.logbar-shell-native [data-logbar-query-detail-toggle]:hover,
+#logbar.logbar-shell-native [data-logbar-query-detail-toggle]:focus-visible {
+    border-color: var(--pair-logbar-accent);
+    color: var(--pair-logbar-accent);
+    outline: 0;
+}
+
+#logbar.logbar-shell-native [data-logbar-query-detail-toggle].logbar-query-detail-toggle-warning {
+    border-color: var(--pair-logbar-warning);
+    color: var(--pair-logbar-warning);
+}
+
+#logbar.logbar-shell-native [data-logbar-query-detail-toggle].logbar-query-detail-toggle-danger {
+    border-color: var(--pair-logbar-error);
+    color: var(--pair-logbar-error);
+}
+
+#logbar.logbar-shell-native [data-logbar-query-detail-toggle].active,
+#logbar.logbar-shell-native .logbar-query-group[open] [data-logbar-query-detail-toggle] {
+    background: var(--pair-logbar-accent);
+    border-color: var(--pair-logbar-accent);
+    color: var(--pair-logbar-accent-text);
+}
+
+#logbar.logbar-shell-native [data-logbar-query-detail-toggle].logbar-query-detail-toggle-warning.active,
+#logbar.logbar-shell-native .logbar-query-group[open] [data-logbar-query-detail-toggle].logbar-query-detail-toggle-warning {
+    background: var(--pair-logbar-warning);
+    border-color: var(--pair-logbar-warning);
+    color: var(--pair-logbar-accent-text);
+}
+
+#logbar.logbar-shell-native [data-logbar-query-detail-toggle].logbar-query-detail-toggle-danger.active,
+#logbar.logbar-shell-native .logbar-query-group[open] [data-logbar-query-detail-toggle].logbar-query-detail-toggle-danger {
+    background: var(--pair-logbar-error);
+    border-color: var(--pair-logbar-error);
+    color: var(--pair-logbar-accent-text);
+}
+
+#logbar .logbar-query-occurrences {
+    border-top: 1px solid var(--pair-logbar-border);
+    padding: 0.55rem 0.8rem 0.7rem;
+}
+
+#logbar .logbar-query-occurrences:empty {
+    display: none;
+}
+
+#logbar .logbar-query-fullsql-wrap {
+    position: relative;
+}
+
+#logbar .logbar-query-fullsql {
+    background: var(--pair-logbar-bg-soft);
+    border: 1px solid var(--pair-logbar-border-soft);
+    border-radius: 6px;
+    color: var(--pair-logbar-text);
+    font-size: 0.78rem;
+    line-height: 1.45;
+    margin: 0 0 0.55rem;
+    max-height: 14rem;
+    overflow: auto;
+    padding: 0.65rem 2.35rem 0.65rem 0.65rem;
+    white-space: pre-wrap;
+}
+
+#logbar .logbar-query-copy {
+    align-items: center;
+    appearance: none;
+    background: var(--pair-logbar-bg-card);
+    border: 1px solid var(--pair-logbar-border);
+    border-radius: 6px;
+    color: var(--pair-logbar-muted);
+    cursor: pointer;
+    display: inline-flex;
+    height: 1.55rem;
+    justify-content: center;
+    position: absolute;
+    right: 0.45rem;
+    top: 0.45rem;
+    width: 1.55rem;
+    z-index: 1;
+}
+
+#logbar .logbar-query-copy span::before {
+    content: "\f0c5";
+    font-family: "Font Awesome 6 Pro", "Font Awesome 6 Free";
+    font-size: 0.78rem;
+}
+
+#logbar .logbar-query-copy:hover,
+#logbar .logbar-query-copy:focus-visible,
+#logbar .logbar-query-copy.copied {
+    border-color: var(--pair-logbar-accent);
+    color: var(--pair-logbar-accent);
+    outline: 0;
+}
+
+#logbar .logbar-query-occurrence {
+    grid-template-columns: 5.2rem 5rem minmax(14rem, 1fr);
+}
+
+#logbar .logbar-timeline-row {
+    align-items: center;
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: 9rem minmax(12rem, 1fr) minmax(14rem, 1.2fr);
+    margin-bottom: 0.52rem;
+}
+
+#logbar .logbar-timeline-label {
+    color: var(--pair-logbar-text);
+    font-size: 0.76rem;
+}
+
+#logbar .logbar-timeline-label span,
+#logbar .logbar-timeline-label strong {
+    display: block;
+}
+
+#logbar .logbar-timeline-track {
+    background: var(--pair-logbar-timeline-bg);
+    border-radius: 999px;
+    height: 0.78rem;
+    overflow: hidden;
+    position: relative;
+}
+
+#logbar .logbar-timeline-track span {
+    background: var(--pair-logbar-timeline-fill);
+    bottom: 0;
+    display: block;
+    position: absolute;
+    top: 0;
+}
+
+#logbar .logbar-slow .logbar-timeline-track span {
+    background-color: var(--pair-logbar-warning);
+}
+
+#logbar .logbar-timeline-row.logbar-type-query .logbar-timeline-track span {
+    background: var(--pair-logbar-query);
+}
+
+#logbar .logbar-timeline-row.logbar-type-error .logbar-timeline-track span {
+    background: var(--pair-logbar-error);
+}
+
+#logbar .logbar-timeline-row.logbar-type-warning .logbar-timeline-track span {
+    background: var(--pair-logbar-warning);
+}
+
+#logbar .logbar-timeline-row.logbar-slow .logbar-timeline-track span {
+    background: var(--pair-logbar-warning);
+}
+
+#logbar .logbar-timeline-text {
+    color: var(--pair-logbar-muted);
+    font-size: 0.8rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#logbar .logbar-timeline-text > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#logbar .logbar-empty {
+    color: var(--pair-logbar-muted);
+    font-size: 0.8rem;
+    padding: 0.75rem 0;
+}
+
+@media (max-width: 900px) {
+    #logbar .logbar-titlebar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    #logbar .logbar-toggle {
+        justify-content: center;
+    }
+
+    #logbar .logbar-query-head,
+    #logbar .logbar-query-summary,
+    #logbar .logbar-query-occurrence,
+    #logbar .logbar-timeline-row,
+    #logbar .logbar-event {
+        grid-template-columns: 1fr;
+        min-width: 0;
+    }
+
+    #logbar .logbar-query-head {
+        display: none;
+    }
+
+    #logbar .logbar-query-group {
+        min-width: 0;
+    }
+
+    #logbar .logbar-query-table {
+        overflow-x: visible;
+    }
+}
+
+.list-filter {
+	background-color: rgba(242, 242, 242, 1);
+	border-radius: 3px;
+    display: inline-flex;
+    justify-content: space-around;
+	margin: 1rem 0 3rem;
+	padding: 0.6rem 0.2rem;
+    width: 100%;
+}
+
+.list-filter .active {
+	font-weight: 600;
+}
+
+.required-field::after {
+    content: "*";
+    margin-left: .25em;
+    margin-right: .5em;
+}
+
+/* Pair form validation */
+
+[data-pair-validate] {
+    --pair-validation-border: var(--bs-form-invalid-border-color, var(--bs-danger, #b42318));
+    --pair-validation-color: var(--bs-form-invalid-color, var(--bs-danger-text-emphasis, #b42318));
+    --pair-validation-focus: var(--bs-focus-ring-color, Highlight);
+    --pair-validation-summary-bg: var(--bs-tertiary-bg, #f8f9fa);
+    --pair-validation-summary-border: var(--pair-validation-border);
+}
+
+[data-pair-validate] .pair-validation-invalid,
+[data-pair-validate] .is-invalid {
+    border-color: var(--pair-validation-border);
+}
+
+[data-pair-validate] .pair-validation-invalid:focus,
+[data-pair-validate] .pair-validation-invalid:focus-visible,
+[data-pair-validate] .is-invalid:focus,
+[data-pair-validate] .is-invalid:focus-visible {
+    border-color: var(--pair-validation-border);
+    outline: 2px solid var(--pair-validation-focus);
+    outline-offset: 2px;
+}
+
+[data-pair-validate] .select2-container .select2-selection.pair-validation-invalid,
+[data-pair-validate] .nice-select.pair-validation-invalid {
+    border-color: var(--pair-validation-border);
+}
+
+.pair-validation-error {
+    color: var(--pair-validation-color);
+    display: block;
+    font-size: .875em;
+    line-height: 1.4;
+    margin-top: .375rem;
+}
+
+.pair-validation-summary {
+    background: var(--pair-validation-summary-bg);
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-inline-start: .25rem solid var(--pair-validation-summary-border);
+    border-radius: var(--bs-border-radius, .375rem);
+    color: var(--bs-body-color, inherit);
+    margin-bottom: 1rem;
+    padding: 1rem;
+    scroll-margin-top: 5rem;
+}
+
+.pair-validation-summary:focus-visible {
+    outline: 2px solid var(--pair-validation-focus);
+    outline-offset: 2px;
+}
+
+.pair-validation-summary__title {
+    color: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 0 0 .5rem;
+}
+
+.pair-validation-summary ul {
+    margin: 0;
+    padding-inline-start: 1.25rem;
+}
+
+.pair-validation-summary a {
+    color: var(--bs-link-color, LinkText);
+}
+
+[data-pair-validate] input,
+[data-pair-validate] select,
+[data-pair-validate] textarea,
+[data-pair-validate] .select2-container,
+[data-pair-validate] .nice-select {
+    scroll-margin-top: 5rem;
+}
+
+.pair-visually-hidden {
+    border: 0 !important;
+    clip: rect(0, 0, 0, 0) !important;
+    clip-path: inset(50%) !important;
+    height: 1px !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    padding: 0 !important;
+    position: absolute !important;
+    white-space: nowrap !important;
+    width: 1px !important;
+}
+
+@media (prefers-contrast: more) {
+
+    [data-pair-validate] .pair-validation-invalid,
+    [data-pair-validate] .is-invalid {
+        border-width: 2px;
+    }
+
+    .pair-validation-error {
+        font-weight: 600;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    [data-pair-validate] *,
+    .pair-validation-summary {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+
+}
+
+@media (forced-colors: active) {
+
+    [data-pair-validate] .pair-validation-invalid,
+    [data-pair-validate] .is-invalid {
+        border: 2px solid CanvasText;
+    }
+
+    [data-pair-validate] .pair-validation-invalid:focus,
+    [data-pair-validate] .pair-validation-invalid:focus-visible,
+    [data-pair-validate] .is-invalid:focus,
+    [data-pair-validate] .is-invalid:focus-visible,
+    .pair-validation-summary:focus-visible {
+        outline: 2px solid Highlight;
+    }
+
+    .pair-validation-error,
+    .pair-validation-summary {
+        color: CanvasText;
+    }
+
+}
+
+/* Toggle Switch */
+
+.toggle {
+    align-items: center;
+    cursor: pointer;
+    display: inline-flex;
+    gap: .6rem;
+    user-select: none;
+}
+
+.toggle input {
+    height: 1px;
+    opacity: 0;
+    position: absolute;
+    width: 1px;
+}
+
+.toggle .track {
+    background: #d1d1d6;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .06);
+    flex: 0 0 44px;
+    height: 28px;
+    position: relative;
+    transition: background .18s ease;
+    width: 44px;
+}
+
+.toggle .track::after {
+    background: #fff;
+    border-radius: 999px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, .18);
+    content: "";
+    height: 24px;
+    left: 2px;
+    position: absolute;
+    top: 2px;
+    transition: transform .18s ease;
+    width: 24px;
+}
+
+.toggle input:checked+.track {
+    background: var(--primary);
+}
+
+.toggle input:checked+.track::after {
+    transform: translateX(16px);
+}
+
+.toggle input:focus-visible+.track {
+    outline: 3px solid rgba(47, 129, 247, .35);
+    outline-offset: 2px;
+}
+
+.toggle:has(input:disabled) {
+    cursor: not-allowed;
+    opacity: .55;
+}
+
+.toggle:has(input[readonly]) {
+    cursor: default;
+    opacity: .55;
+    pointer-events: none;
+}
+
+.toggle .label {
+    margin-left: .25rem;
+}
+
+@media print {
+
+    body {
+        background: transparent;
+        color: black;
+    }
+
+    #logbar {
+        display: none;
+    }
+
+}

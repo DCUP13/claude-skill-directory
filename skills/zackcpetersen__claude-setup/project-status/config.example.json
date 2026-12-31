@@ -1,0 +1,65 @@
+{
+  "title": "My Project Status",
+  "tracker_url": "https://FILL-IN.atlassian.net/browse/",
+  "github_org": "FILL-IN",
+  "source_note": "Snapshot from my project notes.",
+  "artifact_url": "",
+  "tz": "",
+  "inbox": {
+    "cap": 7,
+    "home_count": 3,
+    "stale_days": 7,
+    "github_orgs": [],
+    "review_teams": [],
+    "slack_triage_log": "~/.claude/slack-poll-triage.jsonl",
+    "slack_lookback_days": 3,
+    "slack_url": "",
+    "effort_defaults": {},
+    "no_ci_repos": []
+  },
+  "feeds": {
+    "every_minutes": 15,
+    "hours": "08:00-18:00",
+    "days": "Mon-Fri"
+  },
+  "links": {
+    "patterns": [],
+    "ticket_keys": [],
+    "repos": []
+  },
+  "stats": {
+    "org": "",
+    "team_slug": "",
+    "team_members": [],
+    "repos_include": [],
+    "repos_skip": [],
+    "repo_groups": {},
+    "bots": [],
+    "business_hours_clock": false,
+    "keep_days": 100,
+    "min_remaining": 1000,
+    "schedule": "06:30"
+  },
+  "brand": {
+    "_note": "logo shows in the light theme, logo_dark in the dark theme; a missing variant hides the logo there",
+    "logo": "",
+    "logo_dark": "",
+    "name": "Example Co"
+  },
+  "shelf": {"source": "", "cap": 12, "stale_days": 14},
+  "motion": "lively",
+  "theme": {
+    "light": {
+      "--canvas": "#F3F5F7",
+      "--rail": "#1F2A37",
+      "--accent": "#2F7FBF",
+      "--strong": "#1F2A37"
+    },
+    "dark": {
+      "--canvas": "#0E141B",
+      "--rail": "#070B10",
+      "--accent": "#4C9BD8",
+      "--strong": "#EEF2F6"
+    }
+  }
+}

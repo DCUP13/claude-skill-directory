@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "id": "pink-phosphor",
+  "version": "1.0.0",
+  "label": "Pink Phosphor",
+  "traits": {
+    "medium": "magenta long-exposure photograph",
+    "palette": [
+      "#0A0617",
+      "#531D84",
+      "#E50071",
+      "#FF5FA7",
+      "#FFD3DE"
+    ],
+    "texture": "Fine analog grain, luminous pink halation and violet ghost edges",
+    "composition": "Balance a crisp focal contour with one soft directional light trail and generous black space",
+    "lighting": "Intense rose highlights fading through violet into deep black"
+  },
+  "avoid": [
+    "rainbow neon clutter",
+    "brand marks",
+    "unrequested lettering"
+  ],
+  "review_checks": [
+    "The light trail follows a clear direction",
+    "The subject remains recognizable at the intended size",
+    "Check any requested text character by character"
+  ],
+  "limitations": [
+    "Simulated motion blur can obscure fine features."
+  ]
+}

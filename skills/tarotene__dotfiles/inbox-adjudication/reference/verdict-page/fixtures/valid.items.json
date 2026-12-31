@@ -1,0 +1,215 @@
+{
+  "format_version": 9,
+  "run_label": "テスト回",
+  "run_no": "20260101-1",
+  "alert": {
+    "title": "期限が近い項目があります",
+    "body": "架空の注意文です。"
+  },
+  "items": [
+    {
+      "id": "a1",
+      "key": "gmail:thread0001/msg0001",
+      "kind": "task",
+      "rec_option": "do-me",
+      "when": "至急",
+      "when_class": "urgent",
+      "title": "架空の更新手続きの確認",
+      "from": "架空のサービス A",
+      "rec": "期限が近いので、先に済ませる",
+      "why": "例の日付に期限がある、という架空の要旨。\n2 行目の根拠。"
+    },
+    {
+      "id": "b2",
+      "key": "linkedin:conv0002=/20260101T0900",
+      "kind": "reply",
+      "rec_option": "skip",
+      "when": "早めに",
+      "when_class": "near",
+      "title": "架空のスカウトへの返事",
+      "from": "架空の会社 B",
+      "rec": "条件が合わない",
+      "why": "架空の理由。"
+    },
+    {
+      "id": "c3",
+      "key": "lapras:conv0003/20260102T1000",
+      "kind": "notice",
+      "rec_option": "known",
+      "when": "期限なし",
+      "title": "架空のサインインの通知",
+      "from": "架空のサービス C",
+      "rec": "同じ時刻に本人の作業がある",
+      "why": "架空の理由。"
+    },
+    {
+      "id": "d4",
+      "key": "none:fact0004/20260103T0900",
+      "kind": "fact",
+      "rec_option": "yes",
+      "when": "期限なし",
+      "title": "架空の荷物は、もう受け取れたか",
+      "from": "架空の配送 D",
+      "rec": "配送完了の通知が出ているので、受け取れた見込み",
+      "why": "答えで、返信の下書きに「受け取りました」と書くかが変わる。"
+    },
+    {
+      "id": "e5",
+      "key": "none:report0005/20260103T0900",
+      "kind": "report",
+      "when": "早めに",
+      "when_class": "near",
+      "title": "架空のフィルタの反映は済んだか",
+      "from": "架空の設定 E",
+      "rec": "本人が前回、自分でやると決めた作業",
+      "why": "済んだなら、次の机が読み戻して記録を閉じる。"
+    },
+    {
+      "id": "s1",
+      "key": "none:sender0001/inbox",
+      "kind": "sender",
+      "rec_option": "reading",
+      "when": "今回",
+      "when_class": "",
+      "title": "架空のニュースレター送信元 C",
+      "from": "差出人(週 2 通、10 回受信)",
+      "rec": "読み物にして、受信箱を空に保つ",
+      "why": "架空の根拠。直近 10 通のうち 10 通が本文に返信の要求を含まない配信。"
+    },
+    {
+      "id": "p1",
+      "key": "gh:example=2fsample=2eapp/42",
+      "kind": "pr",
+      "rec_option": "merge-me",
+      "rev": "a1b2c3d4",
+      "stale": true,
+      "when": "今回",
+      "title": "架空の PR の裁定",
+      "from": "架空のリポジトリ",
+      "rec": "CI が緑で、レビューも済んでいる",
+      "why": "架空の根拠。",
+      "source": {
+        "ref": "gh-json:example/sample.app#42",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "text": "FULLTEXT-SENTINEL-DO-NOT-RENDER 原文の全文は、HTML の裁定ページに載せない。"
+      }
+    },
+    {
+      "id": "g1",
+      "key": "gh:example=2fsample/n123",
+      "kind": "gh-notice",
+      "rec_option": "read",
+      "when": "期限なし",
+      "title": "架空の GitHub の通知",
+      "from": "架空のリポジトリ",
+      "rec": "既読にして置く",
+      "why": "架空の根拠。"
+    },
+    {
+      "id": "h1",
+      "key": "gh:example=2fsample/7",
+      "kind": "shelf",
+      "rec_option": "shelve",
+      "when": "外部の期限が 14 日以内",
+      "title": "架空の棚の補充",
+      "from": "棚の外の自分のボール",
+      "rec": "期限が近いので、棚に上げる",
+      "why": "架空の根拠。"
+    },
+    {
+      "id": "x2",
+      "key": "none:exam-sample/exam",
+      "kind": "exam",
+      "rec_option": "decline",
+      "when": "申込の最終週",
+      "title": "架空の試験の関門",
+      "from": "架空の学習用リポジトリ",
+      "rec": "計画の 80% に届かないので、見送る",
+      "why": "架空の根拠。"
+    },
+    {
+      "id": "m1",
+      "key": "none:model-p1/property",
+      "kind": "property",
+      "rec_option": "approve",
+      "when": "レビュー",
+      "title": "架空の性質: 紙に載った項目は回の終わりに処分を持つ",
+      "from": "形式モデル",
+      "rec": "反例が見つからず、到達性も確かめた",
+      "why": "架空の根拠。"
+    },
+    {
+      "id": "l12",
+      "key": "none:choice0012/20260104T0900",
+      "kind": "choice",
+      "rec_option": "adopt",
+      "when": "期限なし",
+      "title": "架空の候補 A を採用するか",
+      "from": "架空の候補 A",
+      "rec": "条件が合うので採用してよい",
+      "why": "既定の 2 択(採用する・採用しない)の見本。"
+    },
+    {
+      "id": "m13",
+      "key": "none:choice0013/20260104T1000",
+      "kind": "choice",
+      "rec_option": "go",
+      "choices": [
+        {
+          "id": "go",
+          "label": "GO",
+          "verdict": "decide",
+          "you": "なし(選ぶだけ)",
+          "agent": "PR にする"
+        },
+        {
+          "id": "fix",
+          "label": "修正",
+          "verdict": "decide",
+          "you": "下の欄に、直す点を書く",
+          "agent": "直してから PR にする"
+        },
+        {
+          "id": "exclude",
+          "label": "除外",
+          "verdict": "pass",
+          "you": "なし(選ぶだけ)",
+          "agent": "この指摘は PR にしない"
+        },
+        {
+          "id": "exempt",
+          "label": "exempt",
+          "verdict": "pass",
+          "you": "なし(選ぶだけ)",
+          "agent": "この指摘は、理由つきで検査の対象から外す"
+        }
+      ],
+      "when": "期限なし",
+      "title": "架空の監査の指摘: 設定のずれ",
+      "from": "架空のリポジトリ X",
+      "rec": "GO(そのまま PR にする)",
+      "why": "項目が選択肢を持つ型の見本(監査の一括レビュー)。"
+    }
+  ],
+  "drafts": [
+    {
+      "name": "架空の会社 B への断り",
+      "note": "元の画面に貼る",
+      "key": "linkedin:conv0002=/20260101T0900",
+      "text": "お世話になっております。\nご連絡ありがとうございます。\n今回は見送らせてください。",
+      "thread": "linkedin:conv0002",
+      "asks": [
+        {
+          "quote": "来週の火曜日 10 時、または水曜日 15 時はいかがでしょう。",
+          "status": "answered"
+        }
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "title": "架空の送信元 D",
+      "rule": "架空のルール(既存のフィルタ「領収書」に当たる)"
+    }
+  ]
+}

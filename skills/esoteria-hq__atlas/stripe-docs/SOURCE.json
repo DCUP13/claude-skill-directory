@@ -1,0 +1,18 @@
+{
+  "name": "stripe-docs",
+  "sources": [
+    {
+      "origin": "plugin",
+      "plugin": "408-stripe",
+      "skill": "stripe-docs",
+      "folder": "408-stripe/skills/stripe-docs/",
+      "upstream": "https://github.com/stripe/ai/tree/e4856d5f871fb9c347db2ce8e5a96f6513393d11/providers/cursor/plugin/skills/stripe-docs",
+      "files": [
+        "SKILL.md"
+      ],
+      "sha256": {
+        "SKILL.md": "af38e784edcdb2f1b273825705c749c1fb3a2614a25875d0705abde02eaa603f"
+      }
+    }
+  ]
+}

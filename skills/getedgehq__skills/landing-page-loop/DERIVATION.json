@@ -1,0 +1,35 @@
+{
+ "slug": "landing-page-loop",
+ "source_path": "GetEdge original (written 2026-10-23; no upstream)",
+ "note": "Original GetEdge work, generalised from how the getedge.cc homepage was built and shipped (design kit to live homepage, 2026-10-15 to 2026-10-22). Instructions only: no scripts beyond the short inline examples, no network calls, no credentials, no personal data. No EVALS.md ships yet, so no benefit over an agent without the Skill is claimed.",
+ "license": {
+  "spdx": "Apache-2.0",
+  "licensed_work": "the whole of this bundle: every file listed in copy_files, and this record",
+  "copyright_holder": "Floom",
+  "license_file": "LICENSE",
+  "license_file_sha256": "d0d0b1377c7be4c0094f0a1e0a84c4bb2c4d3c2a4d1c0355eb7cfe118d3bf1f1",
+  "applied": "2026-10-23",
+  "note": "Floom owns this bundle and licenses it to you under Apache-2.0. The licence terms in LICENSE are the upstream Apache-2.0 bytes unmodified; only the appendix copyright line names the holder."
+ },
+ "hash_scope": "Each hash below is taken over the file list beside it, as path:sha256 in path order. copy_files does not list DERIVATION.json, because a record cannot contain its own hash.",
+ "copy_files": [
+  {
+   "path": "LICENSE",
+   "sha256": "d0d0b1377c7be4c0094f0a1e0a84c4bb2c4d3c2a4d1c0355eb7cfe118d3bf1f1",
+   "size_bytes": 10756
+  },
+  {
+   "path": "SKILL.md",
+   "sha256": "fce495302a56a7ea522d59b4dc565755eed7b2be4caa097b185e5e677a7d5157",
+   "size_bytes": 8652
+  },
+  {
+   "path": "agents/openai.yaml",
+   "sha256": "ba9073324dafe60675bd10a1c1c05896f5048c0a2d82e8c7e4f087d12ef98ed2",
+   "size_bytes": 433
+  }
+ ],
+ "copy_files_sha256": "e736898a870347d3b6d090728987fc0a187f838187da0ae530db65e2d96a94bb",
+ "dropped_files": [],
+ "edits": []
+}

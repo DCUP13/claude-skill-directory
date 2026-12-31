@@ -1,0 +1,4 @@
+Athletic Male Base Mesh by Mint, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), https://mint.gg/free-3d-models/athletic-male-base-mesh. Body mesh extracted, rigged and reshaded.
+human-muscle-rig © 2026 Robin Neubauer, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Adapted from BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International (https://dbarchive.biosciencedbc.jp/en/bodyparts3d/).
+https://github.com/robin38n/human-muscle-rig/releases/tag/v1.0.0
+Selected bone meshes, joints and shoulder axes extracted from v1.0.0. Geometry was fitted to the body mesh, animated and shaded for this illustration.

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Proof Driven"
+  short_description: "Use when property-based testing or formal theorem proving (Lean or equivalent) requires zero unproven obligations inside explicit complexity and compute budgets."
+policy:
+  allow_implicit_invocation: true

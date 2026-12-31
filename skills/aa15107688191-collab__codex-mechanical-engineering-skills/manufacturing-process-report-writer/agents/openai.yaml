@@ -1,0 +1,6 @@
+interface:
+  display_name: "Manufacturing Process Report Writer"
+  short_description: "Draft traceable mechanical manufacturing reports"
+  default_prompt: "Use $manufacturing-process-report-writer to turn these project notes into a structured manufacturing report without inventing data."
+policy:
+  allow_implicit_invocation: true

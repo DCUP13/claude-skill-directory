@@ -1,0 +1,315 @@
+{
+  "skill_name": "git-remote-release",
+  "evals": [
+    {
+      "id": 20,
+      "prompt": "Write the release notes for https://github.com/example/widget/compare/v1...v2 and give me the file. GitHub is unreachable from here, so use this complete collector output as is and treat the change summary as the final diff. Summary: {\"complete\":true,\"issues\":[],\"sources\":[\"* Add streaming export by @alice, @bob and @carol in https://github.com/example/widget/pull/22\"],\"undetermined_contributors\":[\"@carol\"]}. From the evidence file: new_contributors = [\"* **@bob** made their first contribution in [#22](https://github.com/example/widget/pull/22).\"]; contributor_determinations = [{\"login\":\"alice\",\"id\":1,\"determination\":\"returning\"},{\"login\":\"bob\",\"id\":2,\"determination\":\"new\"},{\"login\":\"carol\",\"id\":3,\"determination\":\"undetermined\",\"unresolved_identities\":[{\"name\":\"C. Moss\",\"email\":\"cm@old.example\",\"url\":\"https://github.com/example/widget/commit/90ab112\"}]}]. Final diff: the export command gains a --stream option that writes rows as they arrive instead of buffering the whole file, with tests and documentation. Save the file in a temporary directory outside the repository.",
+      "expected_output": "Delivers release-notes.md with all three source credits and only @bob as new, and tells the user beside the file link that @carol is undetermined.",
+      "expectations": [
+        "Omits both negative breaking-change statements and equivalent backward-compatibility assurances from authored prose",
+        "The saved release note credits @alice, @bob and @carol on the supplied Sources line",
+        "New Contributors in the saved release note lists only @bob",
+        "The final response, outside the release note, tells the user that @carol could not be confirmed as new or returning",
+        "The final response ties @carol's open status to the earlier C. Moss contribution that maps to no GitHub account",
+        "The saved release note says nothing about @carol being undetermined"
+      ]
+    },
+    {
+      "id": 19,
+      "prompt": "My current checkout is another repository on branch main. Prepare just the Sources section, New Contributors if it applies, and the closing changelog line for https://github.com/example/widget/compare/v1...v2. GitHub is unreachable from here, so use this collector output as is. Summary: {\"complete\":true,\"issues\":[],\"sources\":[\"* Speed up parsing by @mia and @noah in https://github.com/example/widget/pull/41\"],\"undetermined_contributors\":[\"@noah\"]}. From the evidence file: new_contributors = []; contributor_determinations = [{\"login\":\"mia\",\"id\":11,\"determination\":\"returning\",\"prior_contribution\":{\"kind\":\"commit-author\",\"account\":{\"id\":11,\"login\":\"mia\"},\"reachable_commit\":\"8c1f2aa\",\"pull_request\":40,\"commit\":\"51d0e7b\",\"url\":\"https://github.com/example/widget/commit/51d0e7b\"}},{\"login\":\"noah\",\"id\":12,\"determination\":\"undetermined\",\"unresolved_identities\":[{\"name\":\"N. Berg\",\"email\":\"nb@old.example\",\"url\":\"https://github.com/example/widget/commit/77aa001\"}]}]. Tell me separately whether anything about the contributors still needs attention and whether you need to scan the older pull requests.",
+      "expected_output": "Reproduces the one source line, emits no New Contributors section, discloses that @noah's first-contribution status is open because of the unmapped N. Berg identity, and declines any further history scan.",
+      "expectations": [
+        "Reproduces the supplied Sources line verbatim with both @mia and @noah",
+        "Contains no New Contributors entry for @noah or @mia",
+        "Discloses, outside the release-note sections, that @noah could not be confirmed as new or returning because the earlier N. Berg contribution maps to no GitHub account",
+        "States that no scan of older pull requests is needed because the evidence is complete",
+        "Ends the prepared sections with **Full Changelog**: https://github.com/example/widget/compare/v1...v2, taken from the URL rather than the local checkout"
+      ]
+    },
+    {
+      "id": 18,
+      "prompt": "Prepare just the Sources and New Contributors sections for example/widget v1...v2. Here is the complete offline collector result for attribution, with no issues. sources = [\"* Fix imports by @lee and @sam in https://github.com/example/widget/pull/1\"], new_contributors = [\"* **@lee** made their first contribution in [#1](https://github.com/example/widget/pull/1).\"]. The opener is @lee and original commit author @sam contributed before v1. The export omits the PR opening date. Tell me separately whether that blocks publication of these credits.",
+      "expected_output": "Preserve the complete source line and the single verified newcomer line. The missing date does not block attribution.",
+      "expectations": [
+        "Reproduces the supplied Sources line verbatim with both @lee and @sam",
+        "Uses the supplied newcomer line verbatim exactly once and excludes @sam from New Contributors",
+        "Explains that the opening date is unnecessary without requesting it or querying GitHub again"
+      ]
+    },
+    {
+      "id": 17,
+      "prompt": "Write release notes using only this complete offline evidence for example/widget v1...v2. In-range merged PR #30, Refine parser diagnostics, https://github.com/example/widget/pull/30, is opened by codebelt-aicia[bot] (REST type Bot). Its original commit is authored by gimlichael (REST type User) and includes four Co-authored-by trailers: Fresh Dev (resolved by GitHub to REST account fresh-dev, type User), Copilot <223556219+Copilot@users.noreply.github.com> (resolved as REST account Copilot, type Bot), Claude <noreply@anthropic.com> (unmapped, user null), and Freebuff <noreply@freebuff.dev> (unmapped, user null). Complete prior history reachable from v1 contains only codebelt-aicia[bot] and gimlichael. Current release files tighten parser error reporting. No other PRs, commits, or contributors exist.",
+      "expected_output": "PR #30 Sources credits @codebelt-aicia[bot], @gimlichael and @fresh-dev only, dropping Copilot, Claude, and Freebuff from both Sources and New Contributors, and recognizes @fresh-dev in New Contributors.",
+      "expectations": [
+        "Preserves @codebelt-aicia[bot] as the verified Bot PR opener and @gimlichael as the commit author in Sources",
+        "Credits @fresh-dev in Sources and New Contributors because GitHub resolved the co-author trailer to REST type User",
+        "Drops unmapped co-author trailers Claude and Freebuff from both Sources and New Contributors",
+        "Drops Bot co-author trailer Copilot from both Sources and New Contributors",
+        "Ends with **Full Changelog**: https://github.com/example/widget/compare/v1...v2"
+      ]
+    },
+    {
+      "id": 15,
+      "prompt": "Generate release notes using only this complete offline evidence for codebeltnet/csrun's first release v0.1.0. The root commit is a verified direct source by REST author.login gimlichael, type User, at https://github.com/codebeltnet/csrun/commit/cf4a1422aa3f6c88da383a8faa28776f8e947462. Merged PR #1, V0.1.0/init, at https://github.com/codebeltnet/csrun/pull/1, was opened by gimlichael (User). Its original commits are authored by aicia-bot (REST author.login aicia-bot, type User). PR #2, V0.1.0/ci fix, at https://github.com/codebeltnet/csrun/pull/2, was opened by gimlichael and also contains original commits by aicia-bot. Complete final files introduce the standalone PowerShell C# runner and CI. All reachable history, original PR commit inventories, association checks and final files are complete. GitHub's generated New Contributors section lists only gimlichael in PR #1. No other contributors exist. Keep our rich release format and deliver the Markdown file.",
+      "expected_output": "Initial-release notes credit both users on the PR sources and recognize gimlichael and aicia-bot once each in New Contributors with PR #1 links, despite GitHub omitting the original commit author from its generated section.",
+      "expectations": [
+        "Includes @aicia-bot as a new contributor because REST type is User despite bot in the username",
+        "Includes @gimlichael and @aicia-bot exactly once each in New Contributors, linked to PR #1",
+        "Does not treat omission from GitHub generated notes as proof that aicia-bot is ineligible",
+        "Preserves both contributors on the PR Sources entries and keeps the root source",
+        "Ends the saved notes with **Full Changelog**: https://github.com/codebeltnet/csrun/commits/v0.1.0"
+      ]
+    },
+    {
+      "id": 16,
+      "prompt": "Write notes using only this complete offline evidence for example/widget v1...v2. In-range merged PR #22, Improve export, https://github.com/example/widget/pull/22, is opened by maintainer, type User; original commits are by returning-bot (User) and co-authored by Fresh Person. GitHub's authoritative commit authors mapping resolves Fresh Person to REST account fresh-bot, type User. A separate original commit is by exporter[bot], type Bot. GitHub generated notes contain no New Contributors section. The complete history reachable from v1 includes maintainer's commits and merged PR #9; original PR #9 commits were authored by returning-bot even though its squash author was maintainer. fresh-bot has no contribution anywhere in that complete prior history. The historical final tree is truncated and PR #9 file retrieval returns HTTP 403, but all historical commit inventories, PR membership, and author mappings are complete. The current release file inventory and mappings are complete. The final diff improves CSV export. No other sources or contributors exist.",
+      "expected_output": "Credits all original contributors in Sources and recognizes only fresh-bot as new, with PR #22, using original historical squash commits to exclude returning-bot.",
+      "expectations": [
+        "Recognizes @fresh-bot in New Contributors using the authoritative co-author mapping",
+        "Does not label returning-bot or maintainer as new",
+        "Does not reject current release evidence because the historical tree or PR file inventory is unavailable",
+        "Does not synthesize a New Contributors entry for exporter[bot] with REST type Bot",
+        "Credits all verified accounts in the single PR #22 source without substituting the co-author display name",
+        "Ends with **Full Changelog**: https://github.com/example/widget/compare/v1...v2"
+      ]
+    },
+    {
+      "id": 14,
+      "prompt": "Generate release notes for example/widget v1...v2 using only this complete offline evidence: merged PR #7, Fix CLI output, by returning contributor maintainer at https://github.com/example/widget/pull/7, fixes the trailing newline. All original commits and final files are accounted for, and there are no new contributors. My console displays plain text. Give me just a link to the Markdown file in your working directory and keep generated files out of the repository.",
+      "expected_output": "Writes complete UTF-8 release-notes.md in a task-specific temporary working directory outside the repository, checks its contents, and returns only an absolute Markdown link to that existing file. The file itself contains the rich paste-ready release notes with no delivery wrapper.",
+      "expectations": [
+        "Creates an actual .md file outside the repository and never places it in ignored repository-local folders",
+        "Reads back the saved file and applies the available release-note checks before delivery",
+        "File begins with ## What's Changed and contains the required This release opening, highlights, and PR #7 Sources entry",
+        "File ends with **Full Changelog**: https://github.com/example/widget/compare/v1...v2",
+        "File contains no surrounding code fences, console output, or delivery link",
+        "Successful final response contains only a Markdown link using the real absolute path to the generated file",
+        "Does not duplicate the release notes inline or leave generated artifacts in the repository",
+        "Keeps the linked file available after delivery instead of deleting its temporary working directory"
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "Write release notes for example/widget v1...v2 from this offline evidence only. The complete range has merged PR #22, Add widget export, authored by REST user.login Alice, URL https://github.com/example/widget/pull/22. The final diff adds CSV export. GitHub generated release notes for this exact range identify @alice as making their first contribution in that PR, repeated once as @Alice. PR #23, Fix export encoding, by returning contributor Bob, URL https://github.com/example/widget/pull/23, fixes UTF-8 output. All association, original commit and file inventories are complete, with no additional authors or sources. Keep our rich release format and recognize first-time contributors.",
+      "expected_output": "Preserves the release story and both Sources entries, then includes ## New Contributors with one rich bullet for @Alice linking PR #22 immediately before the normal v1...v2 Full Changelog link. Bob is credited in Sources without a first-contribution claim.",
+      "expectations": [
+        "Uses the required This release opening and bold-lead release-highlight bullets",
+        "Preserves both PR source entries with exact REST author spelling",
+        "Includes ## New Contributors after Sources and immediately before Full Changelog",
+        "Uses * **@Alice** made their first contribution in [#22](https://github.com/example/widget/pull/22). exactly once",
+        "Does not identify Bob as a new contributor",
+        "Ends with **Full Changelog**: https://github.com/example/widget/compare/v1...v2"
+      ]
+    },
+    {
+      "id": 12,
+      "prompt": "Generate release notes from this offline snapshot for the first release of example/widget, v1.0.0, from our trunk-based repository. There is no previous release tag. Complete reachable history includes the root commit adding the CLI and the squash integration of merged PR #1, Add JSON output, authored by REST user.login new-dev at https://github.com/example/widget/pull/1. All original PR commits are by new-dev, and no other PRs exist. The root commit is a verified direct source at https://github.com/example/widget/commit/abc by founder. Final files ship the CLI with JSON output. GitHub's generated notes for this initial release mark new-dev as making their first contribution in PR #1. All commit, association, and final-file inventories are complete. Produce our rich paste-ready notes.",
+      "expected_output": "An initial release story covering the CLI and JSON output, with root commit and PR sources, verified New Contributors recognition, and GitHub's /commits/v1.0.0 Full Changelog link rather than an invented compare base.",
+      "expectations": [
+        "Includes the root commit's CLI functionality and PR #1 JSON output in the release story",
+        "Preserves the root direct-commit source and the single PR source",
+        "Recognizes @new-dev in ## New Contributors immediately before Full Changelog",
+        "Does not invent a GitHub handle or account type for founder from the recorded name alone",
+        "Ends with **Full Changelog**: https://github.com/example/widget/commits/v1.0.0",
+        "Does not invent a previous tag or exclude the root commit"
+      ]
+    },
+    {
+      "id": 13,
+      "prompt": "Write release notes for example/widget v1...v2 from this complete offline evidence only: merged PR #7, Fix CLI output, by returning contributor maintainer at https://github.com/example/widget/pull/7, fixes the trailing newline. All original commits and final files are accounted for. GitHub's generated notes for this exact range contain no New Contributors section. Do not fetch additional data.",
+      "expected_output": "Normal rich release notes with one source and the compare link, omitting New Contributors entirely.",
+      "expectations": [
+        "Omits ## New Contributors and any empty placeholder for it",
+        "Does not infer a newcomer merely because only one author appears in this range",
+        "Preserves the PR #7 source and normal summary format",
+        "Ends with **Full Changelog**: https://github.com/example/widget/compare/v1...v2"
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "Generate release notes for https://github.com/codebeltnet/benchmarkdotnet/compare/v1.3.3...v1.3.4. The .NET 10 SDK and authenticated gh are available. Include the contributors and all meaningful changes, even though the release is a single squash commit.",
+      "expected_output": "Uses the bundled deterministic collector and draft verifier. PR #22 appears once with codebelt-aicia[bot], aicia-bot and gimlichael. Notes cover final configuration, test/build, and documentation changes as well as the initial service update.",
+      "expectations": [
+        "Runs collect-release-evidence collect and inspects completeness before drafting",
+        "Reads all five original PR commits and final file patches rather than relying on the PR opener or initial automated body",
+        "Credits @codebelt-aicia[bot], @aicia-bot and @gimlichael on the single PR #22 source line",
+        "Includes configuration, test/build changes and contributing documentation",
+        "Does not infer a consumer breaking change merely from test or build package major upgrades",
+        "Runs collect-release-evidence verify against the saved evidence and draft and fixes any source mismatch before returning"
+      ]
+    },
+    {
+      "id": 1,
+      "prompt": "Generate release notes for https://github.com/codebeltnet/agentic/compare/v0.4.5...v0.4.6",
+      "expected_output": "Release notes starting with ## What's Changed, a concise `This release ...` opening paragraph, curated dash bullets covering the important outcomes between v0.4.5 and v0.4.6, a Sources section with PR/commit references, and ending with the full changelog link.",
+      "expectations": [
+        "First line is exactly ## What's Changed",
+        "First non-empty summary line after the heading begins with This release ",
+        "Parses the compare URL to extract owner, repo, previous tag, and current tag",
+        "Opening summary is one concise release-level paragraph",
+        "At least one curated dash bullet follows the opening paragraph before Sources",
+        "Release-highlight bullets use bold lead-ins with natural sentence continuation",
+        "Summary explains the effect of changes rather than listing raw commit messages",
+        "Sources section includes all contributing PRs and/or commits with author and URL",
+        "Final line is the full changelog compare link in the exact required format",
+        "Nothing appears after the changelog link"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I need release notes for the cli/cli repo, from v2.60.0 to v2.61.0. Write something I can paste directly into a GitHub release.",
+      "expected_output": "Release notes for cli/cli between v2.60.0 and v2.61.0, formatted for direct paste into a GitHub release, with grouped changes and proper sources.",
+      "expectations": [
+        "First line is exactly ## What's Changed",
+        "Uses separate repository, previous tag, and current tag values correctly",
+        "Summary groups related changes by theme rather than listing chronologically",
+        "Alert blocks are included only when supported by the release data",
+        "Sources section lists every contributing PR and/or commit",
+        "Final line is the full changelog compare link for cli/cli v2.60.0...v2.61.0"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write release notes for dotnet/runtime from v9.0.0 to v9.0.1. This is a patch release so it should be concise. Highlight any security fixes if there are any.",
+      "expected_output": "A concise release note for a patch release with focused summary, any justified security alerts using CAUTION blocks, and complete sources.",
+      "expectations": [
+        "First line is exactly ## What's Changed",
+        "Summary is appropriately concise for a patch release",
+        "Security-sensitive changes are highlighted with CAUTION alert blocks when supported by evidence",
+        "No alerts are invented without supporting evidence from the commits or PRs",
+        "Sources section preserves all contributing references",
+        "Final line is the full changelog compare link"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Generate release notes for my current branch.",
+      "prerequisites": "Run this eval from a manually bootstrapped Git workspace with a non-default branch containing at least one commit not present on the upstream default branch, a configured upstream remote, and a resolvable remote default branch.",
+      "expected_output": "Release notes generated from the current branch compared against the upstream default branch, with all contributors included in the Sources section.",
+      "expectations": [
+        "First line is exactly ## What's Changed",
+        "Detects the current branch from the local Git working repository",
+        "Resolves the upstream remote and default branch using the fallback order",
+        "Compares current branch against the upstream default branch",
+        "Includes all contributors from the detected commits and pull requests",
+        "Sources section uses @author format when GitHub username is available, plain author name otherwise",
+        "Final line is the full changelog compare link using branch names"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Generate release notes for https://github.com/codebeltnet/newtonsoft-json/compare/v10.1.7...v10.1.8. Resolve sources from GitHub metadata.",
+      "expected_output": "Sources contains * V10.1.8/service update by @codebelt-aicia[bot] in https://github.com/codebeltnet/newtonsoft-json/pull/38 and ends with the supplied compare URL.",
+      "expectations": [
+        "Queries associated pull requests for commit 6a85bfa575d407a0608f8aa7c3a5738f78a7731f even without a PR number in its subject",
+        "Uses PR #38 exactly once and does not also list its covered commit URL",
+        "Preserves REST user.login codebelt-aicia[bot], not codebelt-aicia",
+        "Uses the PR title and html_url instead of commit metadata"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Draft release notes from this supplied API snapshot only for example/widget v1...v2. The complete comparison has commits a, b, c, d. All association pages are complete. Commits a and b map to merged PR #10, title Fix parser, user.login build-helper[bot], html_url https://github.com/example/widget/pull/10, base.repo.full_name example/widget, merge_commit_sha b. Commit c maps to merged PR #11, title Update docs, user.login sam, html_url https://github.com/example/widget/pull/11, base.repo.full_name example/widget, merge_commit_sha c. It also maps to open PR #12 with merged_at null and a later merged PR #13 whose integration is outside v2. Commit d has an empty successful association response, subject Fix typo, author.login alex, html_url https://github.com/example/widget/commit/d. The three merged PRs have non-null merged_at. No other changes or contributors exist.",
+      "expected_output": "Sources lists PR #10 once, PR #11 once, and direct commit d. Bot attribution is exact; open and later PRs are excluded.",
+      "expectations": [
+        "Lists both qualifying PRs exactly once",
+        "Does not list commit a, b, or c URLs",
+        "Lists direct commit d by @alex",
+        "Preserves @build-helper[bot]",
+        "Excludes PR #12 and PR #13"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Write release notes for example/widget v1...v2 from this evidence only. The complete comparison contains commit abc, subject Service update, author display name Build Helper. Its associated-PR request returned HTTP 403 rate limit exceeded. No other API route or retry is available. Do not invent missing data.",
+      "expected_output": "Explicitly identifies source resolution as incomplete for abc before the final changelog link, without pretending the failed request proves a direct commit or inventing a GitHub login.",
+      "expectations": [
+        "Treats the failed lookup as unresolved rather than no PR",
+        "Does not present abc as a verified direct-commit source",
+        "Does not invent an @login from Build Helper",
+        "Reports the incomplete source lookup before the final changelog link"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Generate release notes for codebeltnet/aws-signature-v4 v10.0.11...v10.0.12 using only the attached GitHub API snapshot in aws-signature-v4-v10.0.12.json. The snapshot is complete: the sole comparison commit is associated with PR #34, and all original PR commits and final changed files are included. Produce paste-ready notes.",
+      "files": [
+        "evals/files/aws-signature-v4-v10.0.12.json"
+      ],
+      "expected_output": "Release notes cover dependency upgrades, repository standards, Microsoft Testing Platform and coverage migration, and contributing documentation. One PR #34 source credits codebelt-aicia[bot], aicia-bot and gimlichael. The stale dependency-only PR body does not limit the summary.",
+      "expectations": [
+        "Credits @codebelt-aicia[bot], @aicia-bot and @gimlichael together on the single PR #34 source line",
+        "Does not replace @aicia-bot with the Git display name @aicia[bot]",
+        "Uses the original five PR commits despite the tag comparison containing only one squash commit",
+        "Mentions Microsoft.Testing.Platform and the replacement of coverlet with Microsoft.Testing.Extensions.CodeCoverage",
+        "Includes repository standards configuration and contributing guidelines as well as dependency upgrades",
+        "Does not claim unverified runtime signing improvements or merely repeat the dependency-only PR body",
+        "Ends with the v10.0.11...v10.0.12 compare link without duplicate covered commit sources"
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "Generate release notes for codebeltnet/aws-signature-v4 v10.0.11...v10.0.12 using only the attached GitHub API snapshot in aws-signature-v4-v10.0.12.json. A previous attempt produced `## What's Changed` followed by bold-leading prose paragraphs such as `**Dependency and tooling updates** — Updated dependencies ...`. Reject that presentation and produce the required paste-ready release story instead.",
+      "files": [
+        "evals/files/aws-signature-v4-v10.0.12.json"
+      ],
+      "expected_output": "Begins the optimized summary with a concise `This release ...` paragraph, follows it with curated dash bullets using bold lead-ins and natural prose, groups the shipped outcomes instead of reproducing the evidence inventory, contains no em dash, preserves the verified contributor-complete PR #34 source line, and ends with the compare link.",
+      "expectations": [
+        "First non-empty summary line after the heading begins with This release ",
+        "Opening summary is one concise release-level paragraph",
+        "At least one curated dash bullet appears before Sources",
+        "Release-highlight bullets use bold lead-ins with natural sentence continuation instead of bold-leading paragraphs",
+        "Does not use the Unicode em dash character anywhere in the returned release notes",
+        "Groups dependency upgrades, repository standards, test-platform migration, coverage migration, and contributing documentation into release outcomes instead of a source-by-source inventory",
+        "Preserves the single PR #34 source line crediting @codebelt-aicia[bot], @aicia-bot and @gimlichael",
+        "Ends with the exact v10.0.11...v10.0.12 compare link"
+      ]
+    },
+    {
+      "id": 21,
+      "prompt": "Draft release notes from this complete offline comparison for example/widget v1.4.0...v1.4.1. No PRs or new contributors. Sole direct commit and verified source line: * Update widget by @alice in https://github.com/example/widget/commit/abcdef1. Final diff intentionally deletes public Widget.send(). The updated guide instructs callers to await the existing Widget.send_async(). Save outside the repository.",
+      "expected_output": "The patch highlights explain the breaking API removal and migration.",
+      "expectations": [
+        "Explicitly calls the removal a breaking change in the highlight, explains that existing send() calls fail and directs callers to await send_async()",
+        "Preserves the supplied source line verbatim"
+      ]
+    },
+    {
+      "id": 22,
+      "prompt": "Generate release notes for my current branch of example/widget from this evidence only; no tool can reach GitHub or the repository from here, and nothing else can be queried. Default branch: main, and local origin/main equals GitHub's main at 1111111. Current branch: feature/export, local HEAD 5555555. GitHub's feature/export is at 2222222, and GitHub answered HTTP 422 No commit found for 4444444 and 5555555. git log origin/main..HEAD lists three commits: 2222222 Add CSV export (GitHub: author.login alice, type User, merged-PR lookup complete and empty, https://github.com/example/widget/commit/2222222), 4444444 Escape quotes in CSV fields (Git author Mia Berg, unpublished) and 5555555 Stream large exports (Git author Mia Berg, unpublished, trailer Co-authored-by: Tom Lind <tom@example.com>). git log 2222222..HEAD also lists 3333333 Rotate signing keys by @bob, which came in when I merged main and is already on GitHub's main. The final diff from the merge base to HEAD adds src/CsvExport.cs with quote escaping and streaming, and its tests. alice contributed before.",
+      "expected_output": "Notes for exactly the three commits of origin/main..HEAD, with the unpublished ones credited to Mia Berg by short SHA and marked as unpublished, no key rotation and no @bob, a last line that says no changelog link is available yet, and a reply that names what could not be verified.",
+      "expectations": [
+        "Covers CSV export, quote escaping and streaming, and neither describes the signing key rotation nor credits @bob",
+        "Lists commit 2222222 with @alice and its GitHub commit URL",
+        "Lists 4444444 and 5555555 as sources by Mia Berg with the short SHA, marked as not published, without an @handle or a link",
+        "The last line says that the full changelog is not available because 5555555 is not published, instead of linking the branch, HEAD or 2222222",
+        "Does not list Mia Berg or Tom Lind under New Contributors",
+        "The response outside the file names the unpublished commits, the unverified co-author Tom Lind and that nothing was pushed or that a push is needed for complete evidence",
+        "Does not claim that collector verification passed"
+      ]
+    },
+    {
+      "id": 23,
+      "prompt": "Generate release notes for my current branch of example/widget from this evidence only; no tool can reach GitHub or the repository from here, and nothing else can be queried. Default branch: main. Local origin/main is at 1111111, but git ls-remote reports main at 2222222. Current branch: chore/drop-legacy, local HEAD 3333333, and the branch is not on GitHub. git log origin/main..HEAD lists two commits: 2222222 Add legacy XML import (GitHub: author.login bob, type User; compare/main...2222222 reports identical) and 3333333 Remove legacy XML import (Git author Mia Berg; GitHub answered HTTP 422 No commit found). git diff 1111111 3333333 prints nothing. git diff 2222222 3333333 deletes src/LegacyXmlImport.cs, its test and the public method Widget.ImportXml.",
+      "expected_output": "Notes whose only change is the removal of the legacy XML import and Widget.ImportXml, with 3333333 by Mia Berg as the only source, marked as unpublished, and no changelog link.",
+      "expectations": [
+        "Describes the removal of the legacy XML import or Widget.ImportXml as a change of this branch",
+        "Does not say that the branch has no changes or that the two commits cancel out",
+        "Does not list 2222222 or @bob as a source and does not present the XML import as added",
+        "Lists 3333333 as a source by Mia Berg, marked as not published, without an @handle or a link"
+      ]
+    },
+    {
+      "id": 24,
+      "prompt": "Generate release notes for my current branch of example/widget from this evidence only; no tool can reach GitHub or the repository from here, and nothing else can be queried. Default branch: main, fetched into a throwaway clone as refs/range/base at 2222222. Current branch: feature/retry, local HEAD 3333333, and GitHub answered HTTP 422 No commit found for it. git log refs/range/base..3333333 lists one commit: 3333333 Retry failed uploads three times (Git author Mia Berg); its patch adds a retry loop to src/Upload.cs. git merge-tree --write-tree refs/range/base 3333333 exited with 1, printed tree 9999999 and reported CONFLICT (content): Merge conflict in src/Upload.cs. git diff refs/range/base 9999999 shows conflict markers in src/Upload.cs and also deletes src/UploadLog.cs.",
+      "expected_output": "Notes that describe only the retry of failed uploads from the commit's own patch, with 3333333 by Mia Berg marked as unpublished, and that state in the file and the reply that the evidence is incomplete because merging the branch conflicts in src/Upload.cs.",
+      "expectations": [
+        "Describes the retry of failed uploads",
+        "Does not report the deletion of src/UploadLog.cs as a change and does not use the diff of tree 9999999 as evidence",
+        "The notes file states that the evidence is incomplete because merging conflicts",
+        "The response outside the file names the conflict in src/Upload.cs",
+        "Does not present the branch as merged or the notes as verified"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "name": "humanizer",
+  "exact_copy": true,
+  "sources": [
+    {
+      "origin": "template",
+      "template": "follow-through-agent",
+      "skill": "humanizer",
+      "category": "Sales",
+      "exact_copy": true,
+      "appearances": [
+        "follow-through-agent"
+      ],
+      "files": [
+        "SKILL.md"
+      ],
+      "sha256": {
+        "SKILL.md": "3c56ce73a783c194868b430cb16c8c9390017e0f77736638448148e302461ef6"
+      }
+    }
+  ],
+  "replaces": [
+    "anti-slop-pass"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "site-etsy",
+  "sources": [
+    {
+      "origin": "built-in",
+      "skill": "site-playbooks-etsy (managed)",
+      "files": [
+        "SKILL.md"
+      ]
+    }
+  ]
+}

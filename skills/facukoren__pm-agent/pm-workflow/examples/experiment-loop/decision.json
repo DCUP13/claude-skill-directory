@@ -1,0 +1,27 @@
+{
+  "id": "pilot",
+  "title": "Whether to continue a pilot",
+  "choice": "Run a synthetic measurement demonstration",
+  "rationale": "Demonstrate how later adverse results change a recorded decision.",
+  "alternatives": [
+    "Do not run the demonstration"
+  ],
+  "assumptions": [
+    "All values are synthetic"
+  ],
+  "revisit_when": [
+    "Complaints exceed 10%",
+    "Conversion falls below 25%"
+  ],
+  "affects": [
+    "example-only"
+  ],
+  "expected_outcome": "At least 25% conversion with complaints at most 10%; descriptive conditions only.",
+  "evidence": [
+    {
+      "id": "synthetic-context",
+      "path": "context.json",
+      "claim": "Synthetic demonstration assumptions; no real customer evidence"
+    }
+  ]
+}

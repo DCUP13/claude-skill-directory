@@ -1,0 +1,35 @@
+{
+  "name": "pull-request-skill",
+  "version": "1.0.0",
+  "description": "Pull Request review exporter and issue resolver for CodeRabbit AI comments",
+  "author": "marcio",
+  "main": "run.js",
+  "type": "module",
+  "scripts": {
+    "setup": "bun install",
+    "download": "bun run pr-review.ts",
+    "download-pr": "bun run pr-review.ts"
+  },
+  "keywords": [
+    "pull-request",
+    "code-review",
+    "coderabbit",
+    "github",
+    "claude-skill"
+  ],
+  "dependencies": {
+    "@octokit/graphql": "^9.0.3",
+    "@octokit/plugin-retry": "^8.0.3",
+    "@octokit/plugin-throttling": "^11.0.3",
+    "@octokit/rest": "^22.0.1",
+    "@octokit/types": "^16.0.0",
+    "@types/node": "^24.10.1",
+    "dotenv": "^17.2.3",
+    "winston": "^3.18.3",
+    "zod": "^4.1.13"
+  },
+  "engines": {
+    "bun": ">=1.0.0"
+  },
+  "license": "MIT"
+}

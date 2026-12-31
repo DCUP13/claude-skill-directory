@@ -1,0 +1,4 @@
+interface:
+  display_name: "Issue Plan"
+  short_description: "Plan tasks in the current session"
+  default_prompt: "Use $issueplan to plan this task in the current session."

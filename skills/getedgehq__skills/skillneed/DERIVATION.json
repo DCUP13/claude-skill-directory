@@ -1,0 +1,56 @@
+{
+  "slug": "skillneed",
+  "source_paths": [
+    "[private source archive]/skillneed-1-build-and-launch.zip"
+  ],
+  "note": "Authored directly for GetEdge. The supplied build-and-launch kit informed the decision contract and evaluation plan; this public Skill was rewritten as portable agent guidance and does not include or claim a trained model.",
+  "license": {
+    "spdx": "Apache-2.0",
+    "licensed_work": "the complete skillneed bundle, including this derivation record",
+    "copyright_holder": "Floom",
+    "license_file": "LICENSE",
+    "license_file_sha256": "d0d0b1377c7be4c0094f0a1e0a84c4bb2c4d3c2a4d1c0355eb7cfe118d3bf1f1",
+    "applied": "2026-09-19",
+    "note": "Published as working guidance. The preregistered v4 evaluation resolves a positive Skill-package effect; no proprietary weights, trained-model, or automatic-install claim is asserted."
+  },
+  "copy_files": [
+    {
+      "path": "EVALS.md",
+      "sha256": "51790cf783bd4195b245740d787ffad307efa1034b4d158eec687536f4bd35b1",
+      "size_bytes": 4606
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "d0d0b1377c7be4c0094f0a1e0a84c4bb2c4d3c2a4d1c0355eb7cfe118d3bf1f1",
+      "size_bytes": 10756
+    },
+    {
+      "path": "SKILL.md",
+      "sha256": "ba07fac79824f00187b0237cc0dd379d4ce2066ef38046d1bfb053795324d29e",
+      "size_bytes": 3622
+    },
+    {
+      "path": "agents/openai.yaml",
+      "sha256": "df883884fed01f3fd5435c2c83c0ba8f02cc41dfba5e807b9cce255dab274f8c",
+      "size_bytes": 231
+    }
+  ],
+  "copy_files_sha256": "00a2521955f5b85c072ec96d971439e760aff7abe34edc520b8c4c100328aa2a",
+  "edits": [
+    {
+      "date": "2026-09-19",
+      "file": "EVALS.md",
+      "why": "Added the initial controlled smoke evaluation and its limitations after the candidate was run against the same agent without the Skill."
+    },
+    {
+      "date": "2026-09-19",
+      "file": "SKILL.md and EVALS.md",
+      "why": "Fixed failure modes found in development runs and recorded the preregistered six-task held-out evaluation, including unresolved intervals and activation limitations."
+    },
+    {
+      "date": "2026-09-20",
+      "file": "EVALS.md and evals/skillneed/edge-skill-bench-v4-expanded",
+      "why": "Published the preregistered 20-task expanded evaluation, complete machine-readable evidence, integrity checks, resolved task-family intervals, and the measured installed-discovery limitation."
+    }
+  ]
+}

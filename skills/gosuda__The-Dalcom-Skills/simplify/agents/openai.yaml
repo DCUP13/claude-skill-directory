@@ -1,0 +1,5 @@
+interface:
+  display_name: "Simplify"
+  short_description: "Use when simplifying or autodecomplexifying a diff, branch, module, file set, or dependency slice while preserving required consumer behavior, collapsing real state-space entropy, dead code, unused settings, defensive interior clutter, and shallow wrappers, or routing deeper cuts to their owner."
+policy:
+  allow_implicit_invocation: true

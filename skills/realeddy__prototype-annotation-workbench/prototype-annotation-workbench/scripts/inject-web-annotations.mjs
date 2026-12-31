@@ -1,0 +1,242 @@
+import fs from "node:fs";
+import path from "node:path";
+import { analyzeAnnotationQuality, attributeValuesOnMarkedElements, countElementsWithAttribute } from "./annotation-quality.mjs";
+import { CSS_START, UI_START, UI_END, refreshWebAnnotationFramework, webHostHtml } from "./web-annotation-framework.mjs";
+
+const cliArgs = process.argv.slice(2);
+const migrateLegacy = cliArgs.includes("--migrate-legacy");
+const allowQualityWarnings = cliArgs.includes("--allow-quality-warnings");
+const positionalArgs = cliArgs.filter(arg => !arg.startsWith("--"));
+const targetArg = positionalArgs[0];
+const dataArg = positionalArgs[1];
+
+if (!targetArg) {
+  console.error("用法：node inject-web-annotations.mjs <目标HTML> [标注数据JSON] [--migrate-legacy]");
+  process.exit(1);
+}
+
+const targetPath = path.resolve(targetArg);
+if (!fs.existsSync(targetPath)) {
+  console.error(`目标 HTML 不存在：${targetPath}`);
+  process.exit(1);
+}
+
+function removeElementById(html, id) {
+  const escapedId = id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const openingPattern = new RegExp(`<([a-zA-Z][\\w:-]*)\\b[^>]*\\bid=["']${escapedId}["'][^>]*>`, "i");
+  const opening = openingPattern.exec(html);
+  if (!opening) return { html, removed: false };
+  const tagName = opening[1];
+  const tokenPattern = new RegExp(`<\\/?${tagName}\\b[^>]*>`, "gi");
+  tokenPattern.lastIndex = opening.index;
+  let depth = 0;
+  let token;
+  while ((token = tokenPattern.exec(html))) {
+    const closing = /^<\//.test(token[0]);
+    const selfClosing = /\/>$/.test(token[0]);
+    if (closing) depth -= 1;
+    else if (!selfClosing) depth += 1;
+    if (depth === 0) {
+      return {
+        html: html.slice(0, opening.index) + html.slice(tokenPattern.lastIndex),
+        removed: true
+      };
+    }
+  }
+  throw new Error(`旧版标注元素未闭合：#${id}`);
+}
+
+function removeLegacyAnonymousRuntimes(source) {
+  let removedAnonymousRuntime = 0;
+  const html = source.replace(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi, (full, attributes, content) => {
+    if (/\bid\s*=/.test(attributes)) return full;
+    const legacyRuntime = content.includes("prototypeAnnotationData")
+      && content.includes("protoWebLauncher")
+      && content.includes("renderMarkers");
+    if (!legacyRuntime) return full;
+    removedAnonymousRuntime += 1;
+    return "";
+  });
+  return { html, removedAnonymousRuntime };
+}
+
+function migrateLegacyFramework(source) {
+  let migrated = source;
+  const removedIds = [];
+  for (const id of [
+    "protoWebReviewWorkspace",
+    "prototypeAnnotationRoot",
+    "protoWebReviewModeRuntime",
+    "protoWebWebAnnotationRuntime",
+    "protoWebMarkedVendor",
+    "protoWebMermaidVendor",
+    "protoWebWebAnnotationStyles"
+  ]) {
+    const result = removeElementById(migrated, id);
+    migrated = result.html;
+    if (result.removed) removedIds.push(id);
+  }
+  const anonymousCleanup = removeLegacyAnonymousRuntimes(migrated);
+  migrated = anonymousCleanup.html;
+  if (!removedIds.includes("prototypeAnnotationRoot")) throw new Error("旧版 Web 标注迁移失败：找不到 #prototypeAnnotationRoot");
+  return { html: migrated, removedIds, removedAnonymousRuntime: anonymousCleanup.removedAnonymousRuntime };
+}
+
+function wrapBodyContentsAsAppRoot(source) {
+  const bodyOpen = /<body\b[^>]*>/i.exec(source);
+  const bodyCloseIndex = source.toLowerCase().lastIndexOf("</body>");
+  if (!bodyOpen || bodyCloseIndex < bodyOpen.index) throw new Error("旧版 Web 标注迁移失败：HTML body 不完整");
+  const contentStart = bodyOpen.index + bodyOpen[0].length;
+  return source.slice(0, contentStart)
+    + '\n<div data-proto-app data-proto-platform="web" style="width:100%;min-height:100%;">'
+    + source.slice(contentStart, bodyCloseIndex)
+    + "\n</div>\n"
+    + source.slice(bodyCloseIndex);
+}
+
+function validateData(data) {
+  if (!data || typeof data !== "object" || Array.isArray(data)) throw new Error("标注数据必须是 JSON 对象");
+  if (!Array.isArray(data.annotations)) throw new Error("标注数据缺少 annotations 数组");
+  if (!Array.isArray(data.globalSections)) throw new Error("标注数据缺少 globalSections 数组");
+  if (data.scopes !== undefined) {
+    if (!Array.isArray(data.scopes)) throw new Error("scopes 必须是数组");
+    const ids = new Set();
+    for (const scope of data.scopes) {
+      if (!scope || typeof scope.id !== "string" || !/^(page|drawer|modal|dialog):[a-zA-Z0-9_-]+$/.test(scope.id)
+        || typeof scope.title !== "string" || !scope.title.trim()
+        || typeof scope.target !== "string" || !scope.target.trim()
+        || typeof scope.route !== "string" || (!scope.id.startsWith("page:") && !scope.route.trim())) {
+        throw new Error("自定义作用域必须包含有效的 id、title、target 和 route");
+      }
+      if (ids.has(scope.id)) throw new Error(`自定义作用域 id 重复：${scope.id}`);
+      ids.add(scope.id);
+    }
+  }
+  if (data.review !== undefined) {
+    if (!data.review || typeof data.review !== "object" || Array.isArray(data.review)) throw new Error("review 必须是对象");
+    for (const field of ["designWidth", "designHeight"]) {
+      if (data.review[field] !== undefined && (!Number.isFinite(Number(data.review[field])) || Number(data.review[field]) <= 0)) {
+        throw new Error(`review.${field} 必须是正数`);
+      }
+    }
+  }
+
+  const annotationIds = new Set();
+  for (const note of data.annotations) {
+    if (!note.id || !note.scope || !note.target || !note.title) throw new Error("每条页面标注必须包含 id、scope、target、title");
+    if (typeof note.content !== "string") throw new Error(`页面标注 ${note.id} 的 content 必须是字符串`);
+    if (!Number.isFinite(Number(note.x)) || Number(note.x) < 0 || Number(note.x) > 1) throw new Error(`页面标注 ${note.id} 的 x 必须在 0–1 之间`);
+    if (!Number.isFinite(Number(note.y)) || Number(note.y) < 0 || Number(note.y) > 1) throw new Error(`页面标注 ${note.id} 的 y 必须在 0–1 之间`);
+    if (annotationIds.has(note.id)) throw new Error(`页面标注 id 重复：${note.id}`);
+    annotationIds.add(note.id);
+  }
+
+  const sectionIds = new Set();
+  for (const section of data.globalSections) {
+    if (!section.id || !section.title || typeof section.content !== "string") throw new Error("每个全局说明栏目必须包含 id、title、content");
+    if (sectionIds.has(section.id)) throw new Error(`全局说明栏目 id 重复：${section.id}`);
+    sectionIds.add(section.id);
+  }
+  return data;
+}
+
+function readExistingData(html) {
+  const match = html.match(/<script\s+id=["']prototypeAnnotationData["']\s+type=["']application\/json["'][^>]*>([\s\S]*?)<\/script>/i);
+  if (!match) return null;
+  return { match: match[0], data: validateData(JSON.parse(match[1])) };
+}
+
+let html = fs.readFileSync(targetPath, "utf8");
+if (!/<\/head>/i.test(html) || !/<\/body>/i.test(html)) throw new Error("目标文件不是完整 HTML 文档");
+const sourceExistingData = readExistingData(html);
+let migrationReport = null;
+if (/\bid=["']prototypeAnnotationRoot["']/i.test(html) && !html.includes(UI_START)) {
+  if (!migrateLegacy) {
+    throw new Error("目标 HTML 已存在未受区块标记管理的 prototypeAnnotationRoot；确认来源后使用 --migrate-legacy 迁移");
+  }
+  const migration = migrateLegacyFramework(html);
+  html = migration.html;
+  migrationReport = {
+    removedIds: migration.removedIds,
+    removedAnonymousRuntime: migration.removedAnonymousRuntime
+  };
+  if (countElementsWithAttribute(html, "data-proto-app") === 0) {
+    html = wrapBodyContentsAsAppRoot(html);
+    migrationReport.wrappedAppRoot = true;
+  }
+}
+const anonymousRuntimeCleanup = removeLegacyAnonymousRuntimes(html);
+html = anonymousRuntimeCleanup.html;
+
+let suppliedData = null;
+if (dataArg) {
+  const dataPath = path.resolve(dataArg);
+  suppliedData = validateData(JSON.parse(fs.readFileSync(dataPath, "utf8")));
+}
+
+const currentExistingData = readExistingData(html);
+const existingData = currentExistingData || sourceExistingData;
+const hostAuditHtml = webHostHtml(html);
+const hostZIndexes = Array.from(hostAuditHtml.matchAll(/z-index\s*:\s*(-?\d+)/gi), match => Number(match[1])).filter(Number.isFinite);
+const hostMaxDeclaredZIndex = hostZIndexes.length ? Math.max(...hostZIndexes) : 0;
+const nativeDialogs = (hostAuditHtml.match(/<dialog\b/gi) || []).length;
+const reviewAppRoots = countElementsWithAttribute(hostAuditHtml, "data-proto-app");
+const reviewPortalRoots = countElementsWithAttribute(hostAuditHtml, "data-proto-portal");
+if (reviewAppRoots !== 1) throw new Error(`Web 业务根节点 data-proto-app 必须且只能有一个，当前发现 ${reviewAppRoots} 个`);
+const reviewPlatforms = attributeValuesOnMarkedElements(hostAuditHtml, "data-proto-app", "data-proto-platform");
+if (reviewPlatforms[0] !== "web") {
+  throw new Error(`Web 业务根节点必须声明 data-proto-platform="web"，当前为 ${reviewPlatforms[0] || "未声明"}`);
+}
+const reviewModeContract = "standard";
+const data = suppliedData || existingData?.data || validateData({
+  prototypeId: path.basename(targetPath, path.extname(targetPath)),
+  version: 1,
+  globalMeta: { name: "原型说明", version: "V0.1", updatedAt: new Date().toISOString().slice(0, 10) },
+  globalSections: [],
+  annotations: []
+});
+const qualityReport = analyzeAnnotationQuality(data, { platform: "web" });
+if (qualityReport.status !== "pass" && !(allowQualityWarnings && qualityReport.status === "warning")) {
+  console.error(JSON.stringify({ annotationQuality: qualityReport }, null, 2));
+  throw new Error(`Web 标注质量检查未通过（${qualityReport.status}），已停止注入；请修复上方报告中的全部问题`);
+}
+const dataScript = `<script id="prototypeAnnotationData" type="application/json">\n${JSON.stringify(data, null, 2)}\n</script>`;
+
+if (currentExistingData) {
+  html = html.replace(currentExistingData.match, () => dataScript);
+}
+
+html = refreshWebAnnotationFramework(html);
+
+if (!currentExistingData) {
+  const uiEndIndex = html.indexOf(UI_END) + UI_END.length;
+  html = html.slice(0, uiEndIndex) + `\n${dataScript}` + html.slice(uiEndIndex);
+}
+
+const counts = {
+  root: (html.match(/id=["']prototypeAnnotationRoot["']/g) || []).length,
+  data: (html.match(/id=["']prototypeAnnotationData["']/g) || []).length,
+  runtime: (html.match(/id=["']protoWebWebAnnotationRuntime["']/g) || []).length
+};
+if (counts.root !== 1 || counts.data !== 1 || counts.runtime !== 1) {
+  throw new Error(`注入结果数量异常：${JSON.stringify(counts)}`);
+}
+
+fs.writeFileSync(targetPath, html, "utf8");
+console.log(JSON.stringify({
+  target: targetPath,
+  bytes: Buffer.byteLength(html),
+  annotations: data.annotations.length,
+  globalSections: data.globalSections.length,
+  annotationQuality: qualityReport,
+  qualityWarningsAccepted: allowQualityWarnings && qualityReport.status === "warning",
+  hostMaxDeclaredZIndex,
+  nativeDialogs,
+  reviewModeContract,
+  reviewAppRoots,
+  reviewPortalRoots,
+  migratedLegacyFramework: Boolean(migrationReport),
+  migrationReport,
+  removedLegacyAnonymousRuntimes: anonymousRuntimeCleanup.removedAnonymousRuntime,
+  updatedExistingFramework: html.includes(CSS_START)
+}, null, 2));

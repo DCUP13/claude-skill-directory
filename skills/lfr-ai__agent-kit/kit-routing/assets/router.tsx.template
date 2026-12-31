@@ -1,0 +1,182 @@
+// src/app/router.tsx
+// Code-based TanStack Router tree. The root layout renders the standard app
+// shell so navigation stays visible. Route error and not-found components
+// render inside that layout; the root route's own error component is the last
+// resort when the layout itself fails.
+import type { QueryClient } from "@tanstack/react-query";
+import {
+  createRootRouteWithContext,
+  createRoute,
+  createRouter,
+  Link,
+  Outlet,
+  redirect,
+  stripSearchParams,
+  useRouterState,
+  type RouterHistory,
+} from "@tanstack/react-router";
+import type { ReactElement } from "react";
+import { z } from "zod";
+import { ThemeToggle } from "@/components/theme-toggle";
+import {
+  loadOrderDetail,
+  OrderDetailPage,
+} from "@/features/orders/routes/order-detail.route";
+import { AppShell } from "./app-shell";
+import { UserMenu } from "./auth/user-menu";
+import { NotFoundBoundary, RouteErrorBoundary } from "./route-error-boundary";
+import { RouteFocus } from "./route-focus";
+import { ORDER_SEARCH_DEFAULTS, orderSearchSchema, safeReturnTo } from "./search-params";
+
+const APP_NAME = "Example App";
+
+export type Session = Readonly<{ userId: string; displayName: string }>;
+
+export type RouterContext = Readonly<{
+  queryClient: QueryClient;
+  getSession: () => Promise<Session | null>;
+}>;
+
+function RootLayout(): ReactElement {
+  const isPending = useRouterState({ select: (state) => state.status === "pending" });
+  // Link sets aria-current="page" on the active link.
+  return (
+    <>
+      <AppShell
+        brand={<Link to="/">{APP_NAME}</Link>}
+        navigation={<Link to="/orders">Orders</Link>}
+        actions={
+          <>
+            <ThemeToggle />
+            <UserMenu />
+          </>
+        }
+        status={isPending ? "Loading page…" : ""}
+        footerNote={`© ${APP_NAME}`}
+      >
+        <Outlet />
+      </AppShell>
+      <RouteFocus appName={APP_NAME} />
+    </>
+  );
+}
+
+const rootRoute = createRootRouteWithContext<RouterContext>()({
+  component: RootLayout,
+  notFoundComponent: NotFoundBoundary,
+});
+
+const indexRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/",
+  beforeLoad: () => {
+    throw redirect({ to: "/orders", replace: true });
+  },
+});
+
+const signInRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "sign-in",
+  // The return path is validated once here; the page reads a safe value.
+  validateSearch: z.object({
+    returnTo: z
+      .string()
+      .optional()
+      .catch(undefined)
+      .transform((value) => safeReturnTo(value)),
+  }),
+  staticData: { title: "Sign in" },
+}).lazy(() =>
+  import("@/features/auth/routes/sign-in.lazy").then((module) => module.Route),
+);
+
+// Pathless layout: a navigation aid that redirects before any child loader
+// runs. The API still authorizes every request.
+const authenticatedRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  id: "authenticated",
+  beforeLoad: async ({ context, location }) => {
+    const session = await context.getSession();
+    if (session === null) {
+      throw redirect({
+        to: "/sign-in",
+        search: { returnTo: safeReturnTo(location.href) },
+      });
+    }
+    return { session };
+  },
+});
+
+const ordersRoute = createRoute({
+  getParentRoute: () => authenticatedRoute,
+  path: "orders",
+  validateSearch: orderSearchSchema,
+  search: { middlewares: [stripSearchParams(ORDER_SEARCH_DEFAULTS)] },
+  staticData: { title: "Orders" },
+}).lazy(() =>
+  import("@/features/orders/routes/orders-list.lazy").then((module) => module.Route),
+);
+
+const orderDetailRoute = createRoute({
+  getParentRoute: () => authenticatedRoute,
+  path: "orders/$orderId",
+  staticData: { title: "Order details" },
+  loader: ({ context, params }) => loadOrderDetail(context.queryClient, params.orderId),
+  component: OrderDetailPage,
+});
+
+const routeTree = rootRoute.addChildren([
+  indexRoute,
+  signInRoute,
+  authenticatedRoute.addChildren([ordersRoute, orderDetailRoute]),
+]);
+
+// The return type stays inferred: it carries the typed route tree to Register.
+export function createAppRouter(context: RouterContext, history?: RouterHistory) {
+  return createRouter({
+    routeTree,
+    context,
+    ...(history === undefined ? {} : { history }),
+    // Served below a sub-path? Set basepath to Vite's `base` without the
+    // trailing slash, for example "/app".
+    defaultPreload: "intent",
+    // TanStack Query owns freshness, so every load reaches the loader.
+    defaultPreloadStaleTime: 0,
+    scrollRestoration: true,
+    defaultErrorComponent: RouteErrorBoundary,
+    defaultNotFoundComponent: NotFoundBoundary,
+  });
+}
+
+declare module "@tanstack/react-router" {
+  interface Register {
+    router: ReturnType<typeof createAppRouter>;
+  }
+  interface StaticDataRouteOption {
+    title?: string;
+  }
+}
+
+// src/main.tsx wiring, after runtime config has loaded. UserMenu in the shell
+// reads useAuth, so AuthProvider (kit-client-auth) wraps the router:
+//   const source = createBffSessionSource();   // toolkit runtime /auth/* defaults
+//   const getSession = async () => {
+//     const user = await source.loadUser(new AbortController().signal);
+//     return user && { userId: user.id, displayName: user.name };
+//   };
+//   const router = createAppRouter({ queryClient, getSession });
+//   // API calls through kit-state-data reuse the session CSRF token from `me`:
+//   const authFetch = createAuthFetch({
+//     allowedOrigins: [window.location.origin],
+//     getCsrfToken: source.csrfToken,
+//     renew: async () => (await source.loadUser(new AbortController().signal)) !== null,
+//     onSessionExpired: () => queryClient.clear(),
+//   });
+//   // createHttpClient({ ..., fetchImpl: authFetch })
+//   root.render(
+//     <QueryClientProvider client={queryClient}>
+//       <AuthProvider source={source} onSignedOut={() => queryClient.clear()}>
+//         <RouterProvider router={router} />   // import from "@tanstack/react-router"
+//       </AuthProvider>
+//     </QueryClientProvider>,
+//   );

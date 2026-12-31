@@ -1,0 +1,4 @@
+interface:
+  display_name: "去特效"
+  short_description: "去掉指定帧的外来特效并补全身体，整帧可用直接用，否则局部拼接"
+  default_prompt: "使用 $meowa-effect-removal 去掉指定动画帧里的外来特效并补全被遮住的身体；生成整帧可用就直接用，否则只拼可用局部，保留时长与标记，另存为待确认版本给我看。"

@@ -1,0 +1,283 @@
+# experiment_summary.yaml Template
+#
+# This file defines the structure for experiment design in cruijff_kit.
+# All fields marked REQUIRED must be present. OPTIONAL fields can be omitted.
+#
+# =============================================================================
+# EXPERIMENT METADATA
+# =============================================================================
+
+experiment:
+  name: string                     # REQUIRED: Experiment identifier (e.g., "cap_4L_lora_rank_comparison")
+  project: string                  # REQUIRED: Blueprint dir name under blueprints/ (e.g., "capitalization")
+  question: string                 # REQUIRED: Scientific question being addressed
+  date: string                     # REQUIRED: YYYY-MM-DD format
+  hypothesis: string               # OPTIONAL: Expected outcome
+  purpose: string                  # OPTIONAL: Why this experiment matters
+  dir: string                      # REQUIRED: Full path; convention is {scratch}/ck-projects/{project}/{name}/
+
+# =============================================================================
+# TOOL CONFIGURATION
+# =============================================================================
+
+tools:
+  preparation: string              # REQUIRED: "torchtune" (for scaffold routing)
+  evaluation: string               # REQUIRED: "inspect-ai" (for scaffold routing)
+
+# =============================================================================
+# EXPERIMENTAL DESIGN
+# =============================================================================
+
+variables:
+  # OPTIONAL: Parameters that vary across runs
+  # Key = parameter name, Value = list of values to sweep
+  # Key names should match torchtune recipes (for instance, the learning rate is lr)
+  # Example:
+  # lora_rank: [4, 8, 16]
+  # lr: [1e-5, 5e-5]
+  # batch_size: [2, 4, 8]
+
+controls:
+  system_prompt: string            # REQUIRED: single source for the system prompt (use "" for a
+                                   # deliberately blank prompt), shared by training and eval
+                                   # (propagated to eval.yaml). Set it even when blank — an absent
+                                   # value defaults to "" silently. Per-task eval overrides live
+                                   # under evaluation.tasks[].system_prompt.
+  prompt: string                   # Prompt template with {input} placeholder (e.g., "Capitalize: {input}\n")
+  dataset_type: string             # REQUIRED: "chat_completion" (instruct/chat models) |
+                                   # "text_completion" (base models). Read by torchtune (training)
+                                   # and propagated to eval (chat-template choice). Absence is an error at eval.
+  # Common hyperparameters (see param_selection.md for full list)
+  epochs: int                      # REQUIRED: Number of training epochs
+  batch_size: int                  # REQUIRED: Batch size per GPU (even if also in variables)
+  gradient_accumulation_steps: int # REQUIRED: Effective batch = batch_size × this (default 1)
+  validation_during_training: bool # Whether to run validation during training
+  seed: int                        # OPTIONAL: Training seed (default 14). Independent of the eval seed;
+                                   #   both default to 14, so they match unless you set them differently.
+                                   #   Set only when training must use a seed that differs from eval
+                                   #   (e.g. varying training stochasticity per run).
+  # Additional parameters can be added as needed (lora_rank, lr, weight_decay, etc.)
+
+# =============================================================================
+# RESOURCES
+# =============================================================================
+
+models:
+  base:
+    - name: string                 # REQUIRED: Model identifier (e.g., "Llama-3.2-1B-Instruct")
+      path: string                 # REQUIRED: Full path to model directory
+      size_gb: float               # REQUIRED: Model size for disk estimates
+
+
+data:
+  training:
+    path: string                   # REQUIRED: Full path to training dataset
+    dataset_label: string          # REQUIRED: Filename without extension
+    format: string                 # REQUIRED: "json"
+    size_kb: int                   # REQUIRED: Dataset size in KB
+    splits:                        # REQUIRED: Sample counts per split
+      train: int
+      validation: int
+      test: int
+
+  # OPTIONAL: Dataset produced by a generator tool before scaffolding.
+  # When present, scaffold-experiment runs `src/tools/experiment/prepare_data.py`
+  # which dispatches on the `tool:` field to the named generator.
+  # Currently supported tools: "model_organism", "tabular_to_text_gen".
+  # One generator, one dataset per experiment. Multi-dataset support deferred
+  # to a follow-up issue (#436).
+  data_generation:
+    tool: string                   # REQUIRED: Generator identifier.
+                                   # Supported: "model_organism" | "tabular_to_text_gen"
+
+    # ---- model_organism fields (when tool == "model_organism") ----
+    name: string                   # REQUIRED: Dataset identifier (used in logs)
+    input_type: string             # REQUIRED: "bits" | "digits" | "letters"
+    rule: string                   # REQUIRED: see src/tools/model_organisms/rules.py
+    k: int                         # REQUIRED: Sequence length
+    N: int                         # REQUIRED: Number of samples
+    # seed: int                    # REQUIRED: Random seed. Declared in tabular_to_text_gen
+                                   #   section below and shared across generators.
+    design: string                 # REQUIRED: "memorization" | "in_distribution" | "ood"
+    output_path: string            # REQUIRED: Relative to experiment_dir, or absolute
+    fmt: string                    # OPTIONAL: "spaced" (default) | "dense" | "comma" | "tab" | "pipe"
+    rule_kwargs: dict              # OPTIONAL: Extra rule params (e.g. {p: 0.7} for coin)
+    split_ratio: float             # OPTIONAL: Train fraction for in_distribution/ood (default 0.8)
+    ood_tests: list                # REQUIRED when design="ood": list of OOD specs
+
+    # ---- tabular_to_text_gen fields (when tool == "tabular_to_text_gen") ----
+    source: string                 # Full path to source tabular file
+    schema: string                 # Full path to schema YAML in ck-data/schemas/
+    target:
+      column: string               # Target column name (e.g., "PINCP")
+      threshold: float             # For binary classification (use threshold OR mapping)
+      # mapping:                   # For categorical targets
+      #   "value1": "label1"
+      #   "value2": "label2"
+    context: string                # Preamble/system prompt text
+    context_placement: string      # "preamble" or "system_prompt"
+    question: string               # Question appended to each entry
+    split_ratio: float             # REQUIRED: Train fraction of the 3-way split (e.g., 0.7).
+    validation_ratio: float        # REQUIRED: Validation fraction of the 3-way split (e.g., 0.1).
+    seed: int                      # REQUIRED: Random seed. For tabular_to_text_gen,
+                                   #   use the same value across all conditions so the
+                                   #   train/validation/test split is identical in each.
+    subsampling_ratio: float       # OPTIONAL: Fraction of source rows to use (e.g., 0.33 for 33%); default 1
+    missing_value_handling: string # OPTIONAL: "skip" (default) or "include" NaN covariate values
+    missing_value_text: string     # OPTIONAL: Text for missing values when handling is "include" (default: "missing")
+    emit_source_parquet: bool      # OPTIONAL: Write a parquet sidecar of each subsampled DataFrame
+    emit_source_parquet_condition: string  # OPTIONAL (REQUIRED if emit_source_parquet: true):
+                                   #   Name of a single canonical condition to emit the parquet from.
+
+    conditions:                    # Per-condition text generation specs
+      # condition_name:
+      #   features: [COL1, COL2, COL3]
+      #   template: dictionary     # dictionary | narrative | llm_narrative
+      #   template_file: string   # OPTIONAL: Path to existing Jinja2 template file (narrative only).
+                                   #   If omitted for narrative, uses the built-in generic template.
+                                   #   If omitted and style_guidance is set, convert-tabular-to-text
+                                   #   will generate a custom template via the generate-jinja-template agent.
+      #   perturbations: []        # synonym, shorthand, reorder, clause_addition
+      #   style_guidance: string   # OPTIONAL: Style instructions for narrative/llm_narrative
+                                   #   (token density, tone, intended use). Passed to
+                                   #   generate-jinja-template or --style-guidance at generation time.
+      #   one_to_many:             # OPTIONAL: Expand each source row into N copies,
+      #     copies: int            #   REQUIRED: Number of copies per source row (>= 1).
+      #     perturbation: string   #   REQUIRED: Which perturbation to vary per copy
+                                   #   (synonym, shorthand, reorder, or clause_addition).
+                                   #   MUST NOT also appear in the condition's top-level
+                                   #   perturbations list. Incompatible with llm_narrative template.
+
+output:
+  wandb_project: string            # REQUIRED: Weights & Biases project name
+
+# =============================================================================
+# RUNS DEFINITION
+# =============================================================================
+
+runs:
+  # REQUIRED: List of all runs (fine-tuned + control + eval-only)
+  # Generated from cartesian product of variables + explicit controls
+
+  # Example fine-tuned run:
+  - name: string                   # REQUIRED: Run identifier (used for directory name)
+    type: string                   # REQUIRED: "fine-tuned" | "control" | "eval-only"
+                                   #   fine-tuned: trained in THIS experiment (needs torchtune)
+                                   #   control:    base model evaluated as-is (no training)
+                                   #   eval-only:  pre-existing checkpoint evaluated as-is
+                                   #               (no training; see checkpoint_path below)
+    model: string                  # REQUIRED: Model name (matches models.base[].name)
+    parameters:                    # REQUIRED: Parameter values for this run
+      lora_rank: int               # Include all varied parameters
+      lr: float
+      # Empty dict {} for control and eval-only runs
+      # prompt: string             # OPTIONAL (per-run): overrides controls.prompt for THIS
+      #                            #   run — flows to both training (setup_finetune.yaml) and
+      #                            #   the run's eval cells, so it trains and evaluates on the
+      #                            #   same prompt. Use when prompt is a swept axis across runs;
+      #                            #   for an eval-only prompt sweep prefer evaluation.tasks[].prompt.
+      # checkpoint_path: string    # OPTIONAL (eval-only): absolute path to a pre-existing
+                                   #   checkpoint dir (e.g. .../some_run/artifacts/epoch_0).
+                                   #   Used verbatim as model_path. If omitted, scaffold-inspect
+                                   #   computes {experiment_dir}/{run_name}/artifacts/epoch_{N}.
+    # OPTIONAL (data-generation experiments): which condition provides this
+    # run's training file.
+    # training_condition: string
+
+  # Example control run:
+  - name: string                   # e.g., "Llama-3.2-1B-Instruct_base"
+    type: "control"
+    model: string
+    parameters: {}                 # Empty for control runs
+
+  # Example eval-only run (evaluate an already-trained checkpoint, no retraining):
+  - name: string                   # e.g., "income_rank8_epoch1"
+    type: "eval-only"
+    model: string                  # base model the checkpoint was finetuned from
+    parameters:
+      checkpoint_path: string      # absolute path to the existing checkpoint directory
+
+  # OPTIONAL: Compute estimates (from prior runs via compute_utilization.json)
+  # Only present when design-experiment finds and uses prior compute data.
+  # If omitted, scaffold falls back to default time/resource allocations.
+  #
+  # Per-run compute block (for fine-tuned runs only):
+  #   compute:
+  #     time: "HH:MM:SS"            # Estimated SLURM time limit
+  #     gpus: int                    # Number of GPUs
+  #     mem: "80G"                   # Memory allocation
+
+# =============================================================================
+# EVALUATION CONFIGURATION
+# =============================================================================
+
+evaluation:
+  temperature: float               # OPTIONAL: Sampling temperature. Required ONLY when do_sample: true,
+                                   # where it must be > 0 (HF's TemperatureLogitsWarper does
+                                   # `scores / temperature` and raises ValueError at <= 0). Under the
+                                   # default greedy decoding (do_sample: false) it is inert — dropped by
+                                   # setup_inspect.py — so omit it entirely for deterministic evals.
+  do_sample: bool                  # OPTIONAL: Decoding mode (default: false). False = greedy argmax —
+                                   # deterministic, bitwise-reproducible, no RNG. setup_inspect.py
+                                   # emits `-M do_sample=false` on every eval script when absent.
+                                   # Set true only for sampling-based evals (then temperature is required).
+  seed: int                        # OPTIONAL: Eval seed (default 14). Independent of the training seed;
+                                   # both default to 14, so they match unless you set them differently.
+                                   # Consumed only when do_sample: true — greedy decoding has no sampling
+                                   # RNG, so the seed is inert under the default. The resolved value is
+                                   # still recorded in eval.yaml for provenance.
+  max_tokens: int                  # OPTIONAL: Cap on tokens generated per response.
+                                   # If omitted, the @task function's per-task default applies
+                                   # (5 for ACS / model_organism, 20 for capitalization).
+                                   # Set explicitly when the default is too tight for your scorer.
+  max_connections: int             # OPTIONAL: Ceiling on samples per HF batch (default: 32, matching inspect-ai upstream).
+                                   # For HF local models, this is the upper bound on GPU batch size.
+                                   # Counterintuitively, raising it on variable-length workloads (e.g.
+                                   # verbose ACS prompts) can slow evals down — larger batches pad to
+                                   # the longest sequence and the forward pass goes memory-bound. See
+                                   # issue #318 investigation comment for evidence and discussion.
+  scorers:                           # REQUIRED: Inspect-ai scorer(s) - list of scorers with optional params
+    - name: string                   # REQUIRED: Scorer name (e.g., "match", "includes", "risk_scorer")
+      params:                        # OPTIONAL: Parameters passed to the scorer
+        key: value                   # e.g., option_tokens: ["0", "1"] for risk_scorer
+
+  tasks:
+    # REQUIRED: List of evaluation tasks. Each task expands into one cell per
+    # (run, epoch) at scaffold time — see issue #498 for the per-cell layout.
+    - name: string                 # REQUIRED: Task identifier (e.g., "capitalization")
+      script: string               # REQUIRED: Full path to inspect-ai task script
+      description: string          # REQUIRED: Human-readable task description
+      # Exactly ONE of the following:
+      # dataset: string            # Literal path to an eval dataset file
+      # eval_condition: string     # Name of a condition in data.data_generation.conditions;
+                                   # scaffold-inspect resolves this to
+                                   # {condition}_test_{hash8}.json via
+                                   # cruijff_kit.tabular_to_text_gen.lib.config_hash.resolve_dataset_path
+      # OPTIONAL per-task overrides. When set, override the experiment-wide
+      # values for cells produced from this task. This lets two cells in the
+      # same run carry different prompts (e.g. cue vs. no-cue ablations).
+      # prompt: string             # Overrides controls.prompt for this task. The
+      #                            # eval-side prompt-sweep lever: N tasks, one
+      #                            # script, a different appended sentence each.
+      # system_prompt: string      # Overrides controls.system_prompt for this task
+      # assistant_prefix: string   # Overrides evaluation.assistant_prefix for this task
+
+  # OPTIONAL: Compute estimates for evaluation jobs (from prior runs)
+  # Only present when design-experiment finds and uses prior compute data.
+  # If omitted, scaffold-inspect asks the user for eval time (current default behavior).
+  #
+  # compute:
+  #   time: "HH:MM:SS"              # Estimated SLURM time limit for eval jobs
+  #   gpus: int                      # Number of GPUs
+  #   mem: "80G"                     # Memory allocation
+
+  matrix:
+    # REQUIRED: Which runs evaluate on which tasks at which epochs
+    - run: string                  # REQUIRED: Run name (matches runs[].name)
+      vis_label: string            # OPTIONAL: Label for visualization (defaults to run name)
+                                   # Used to set dynamic task name suffix (e.g., "rank4" -> "capitalization_rank4")
+      tasks: [string]              # REQUIRED: List of task names
+      epochs: [int]                # REQUIRED: List of epoch numbers (0-indexed)
+                                   # Use null for control AND eval-only runs (no training epochs).
+                                   # An eval-only run pins its epoch via checkpoint_path, not here.
+

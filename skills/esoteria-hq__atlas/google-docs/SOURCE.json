@@ -1,0 +1,18 @@
+{
+  "name": "google-docs",
+  "sources": [
+    {
+      "origin": "plugin",
+      "plugin": "45893412-google-docs",
+      "skill": "google-docs",
+      "folder": "45893412-google-docs/skills/google-docs/",
+      "upstream": "https://github.com/cursor/plugins/tree/9580c23696ac8d7abed0c166f2f9918800afb819/third_party/google-docs/skills/google-docs",
+      "files": [
+        "SKILL.md"
+      ],
+      "sha256": {
+        "SKILL.md": "f8f7f49f8c1ada2d7fe22747075cc923fed975b466ec98c2fc758e99591193f2"
+      }
+    }
+  ]
+}

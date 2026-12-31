@@ -1,0 +1,454 @@
+/* PairMotion scopes all styles to explicitly marked controls. */
+[data-pair-motion-stepper] {
+	display: inline-flex;
+	align-items: center;
+	gap: .25rem;
+	font-variant-numeric: tabular-nums;
+}
+[data-pair-motion-stepper] > button {
+	min-inline-size: 2.75rem;
+	min-block-size: 2.75rem;
+	touch-action: manipulation;
+}
+[data-pair-motion-actionbar]:not([hidden]) {
+	position: sticky;
+	inset-block-end: calc(.5rem + env(safe-area-inset-bottom, 0px));
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: .75rem;
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+	::highlight(pair-motion-pending) { color: transparent; text-shadow: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+	/* Let the first rendered style transition to the card's own resting styles. */
+	[data-pair-motion-appear]:not(:focus-within) {
+		transition-property: opacity, translate, scale;
+		transition-duration: calc(var(--pair-motion-appear-duration, 260ms) * var(--pair-motion-duration-factor, 1));
+		transition-timing-function: var(--pair-motion-appear-easing, cubic-bezier(.22, 1, .36, 1));
+	}
+	[data-pair-motion-appear="tilt"]:not(:focus-within) { transition-property: opacity, rotate, scale; }
+	@starting-style {
+		[data-pair-motion-appear]:not(:focus-within) { opacity: var(--pair-motion-appear-opacity, .25); }
+		[data-pair-motion-appear="rise"]:not(:focus-within) { translate: 0 var(--pair-motion-appear-distance, 12px); }
+		[data-pair-motion-appear="zoom"]:not(:focus-within) { scale: var(--pair-motion-appear-scale, .96); }
+		[data-pair-motion-appear="glide"]:not(:focus-within) { translate: calc(-1 * var(--pair-motion-appear-distance, 16px)) 0; }
+		[data-pair-motion-appear="glide"]:dir(rtl):not(:focus-within) { translate: var(--pair-motion-appear-distance, 16px) 0; }
+		[data-pair-motion-appear="tilt"]:not(:focus-within) {
+			rotate: var(--pair-motion-appear-angle, -3deg);
+			scale: var(--pair-motion-appear-scale, .96);
+		}
+	}
+	[data-pair-motion-appear]:focus-within { transition-property: none; }
+
+	[data-pair-motion-boot] [data-pair-motion-prepaint] {
+		--pair-motion-prepaint: active;
+	}
+	[data-pair-motion-boot] [data-pair-motion-prepaint] [data-pair-motion-enter]:not(:focus-within) {
+		opacity: 0;
+	}
+}
+
+/* Place the origin in a positioned host. Particles never take up space or receive input. */
+[data-pair-motion-burst][aria-hidden="true"] {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: 0;
+	height: 0;
+	pointer-events: none;
+}
+[data-pair-motion-burst] > span {
+	position: absolute;
+	width: var(--pair-motion-particle-size, .32rem);
+	aspect-ratio: 1;
+	border-radius: 50%;
+	transform: translate(-50%, -50%);
+	background: var(--pair-motion-particle-color, currentColor);
+	opacity: 0;
+}
+[data-pair-motion-burst] > span:nth-child(even) { background: var(--pair-motion-particle-accent, currentColor); }
+
+[data-pair-motion-counter] {
+	display: inline-grid;
+	justify-items: end;
+	min-inline-size: max(var(--pair-motion-counter-min-width, 0ch), var(--pair-motion-counter-reserved-width, 0em));
+	font-variant-numeric: tabular-nums;
+	white-space: pre;
+}
+
+[data-pair-motion-counter] > [data-pair-motion-value],
+.pair-motion-counter-visual { grid-area: 1 / 1; }
+.pair-motion-counter-running > [data-pair-motion-value] { opacity: 0; }
+.pair-motion-counter-visual {
+	display: flex;
+	justify-content: end;
+	pointer-events: none;
+	user-select: none;
+}
+.pair-motion-reel-window { inline-size: 1ch; block-size: 1lh; overflow: hidden; }
+.pair-motion-reel,
+.pair-motion-reel > span { display: block; }
+
+[data-pair-motion-selection] {
+	position: relative;
+	isolation: isolate;
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: .25rem;
+	max-inline-size: 100%;
+	overflow: clip;
+	padding: .25rem;
+}
+[data-pair-motion-selection][hidden], .pair-motion-selection-indicator[hidden] { display: none; }
+[data-pair-motion-selection="vertical"] { display: flex; flex-flow: column nowrap; }
+[data-pair-motion-selection] > [data-pair-motion-item] {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	gap: .5rem;
+	min-block-size: 2.75rem;
+	padding: .375rem .75rem;
+	border-radius: var(--pair-motion-selection-radius, .375rem);
+}
+[data-pair-motion-selection] > [data-pair-motion-item]:focus-visible,
+[data-pair-motion-selection] > [data-pair-motion-item]:has(> input:focus-visible) {
+	outline: 2px solid var(--pair-motion-focus-color, Highlight);
+	outline-offset: -2px;
+}
+[data-pair-motion-selection]:not(.pair-motion-selection-mounted) > [data-pair-motion-item]:is(
+	[aria-selected="true"],
+	[aria-pressed="true"],
+	[aria-current]:not([aria-current="false"], [aria-current=""]),
+	:has(> input[type="radio"]:checked)
+),
+.pair-motion-selection-indicator {
+	background: var(--pair-motion-selection-fill, color-mix(in srgb, currentColor 14%, transparent));
+}
+.pair-motion-selection-indicator {
+	position: absolute;
+	top: 0;
+	left: 0;
+	border-radius: var(--pair-motion-selection-radius, .375rem);
+	pointer-events: none;
+	transition:
+		transform calc(180ms * var(--pair-motion-duration-factor, 1)) ease-in-out,
+		width calc(180ms * var(--pair-motion-duration-factor, 1)) ease-in-out,
+		height calc(180ms * var(--pair-motion-duration-factor, 1)) ease-in-out;
+}
+
+.pair-motion-selection-instant { transition: none; }
+
+[data-pair-motion-progress] {
+	display: grid;
+	inline-size: 100%;
+}
+[data-pair-motion-progress] > progress,
+.pair-motion-progress-track {
+	grid-area: 1 / 1;
+	inline-size: 100%;
+	block-size: var(--pair-motion-progress-height, .5rem);
+}
+[data-pair-motion-progress] > progress {
+	accent-color: var(--pair-motion-progress-fill, Highlight);
+}
+.pair-motion-progress-mounted > progress { opacity: 0; }
+.pair-motion-progress-track {
+	overflow: hidden;
+	border-radius: var(--pair-motion-progress-radius, 1rem);
+	background: var(--pair-motion-progress-track, color-mix(in srgb, currentColor 14%, transparent));
+	pointer-events: none;
+}
+.pair-motion-progress-fill {
+	display: block;
+	block-size: 100%;
+	background: var(--pair-motion-progress-fill, Highlight);
+	transform-origin: left center;
+	transition: transform calc(180ms * var(--pair-motion-duration-factor, 1)) cubic-bezier(.22, 1, .36, 1);
+}
+.pair-motion-progress-fill:dir(rtl) { transform-origin: right center; }
+
+[data-pair-motion-region],
+[data-pair-motion-disclosure-body] {
+	display: flow-root;
+	box-sizing: border-box;
+}
+[data-pair-motion-region] {
+	min-block-size: var(--pair-motion-region-min-block-size, 0);
+}
+.pair-motion-clipping { overflow: hidden; overflow: clip; }
+[data-pair-motion-disclosure] > summary:has([data-pair-motion-chevron]) { list-style: none; }
+[data-pair-motion-disclosure] > summary:has([data-pair-motion-chevron])::-webkit-details-marker { display: none; }
+[data-pair-motion-disclosure] > summary [data-pair-motion-chevron] {
+	display: inline-block;
+	transition: rotate calc(180ms * var(--pair-motion-duration-factor, 1)) cubic-bezier(.22, 1, .36, 1);
+}
+[data-pair-motion-disclosure][open]:not(.pair-motion-disclosure-closing) > summary [data-pair-motion-chevron] {
+	rotate: 90deg;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	[data-pair-motion-appear] { transition-property: none; }
+	.pair-motion-counter-running > [data-pair-motion-value] { opacity: 1; }
+	.pair-motion-counter-visual { visibility: hidden; }
+	.pair-motion-selection-indicator,
+	.pair-motion-progress-fill,
+	[data-pair-motion-disclosure] > summary [data-pair-motion-chevron] { transition: none; }
+}
+
+@media (forced-colors: active) {
+	.pair-motion-selection-indicator {
+		outline: 2px solid Highlight;
+		outline-offset: -2px;
+	}
+	.pair-motion-progress-mounted > progress { opacity: 1; }
+	.pair-motion-progress-track { visibility: hidden; }
+}
+
+[data-pair-motion-flip] {
+	display: grid;
+	min-inline-size: 0;
+}
+[data-pair-motion-flip] > [data-pair-motion-flip-front],
+[data-pair-motion-flip] > .pair-motion-flip-back {
+	grid-area: 1 / 1;
+	min-inline-size: 0;
+}
+.pair-motion-flip-back {
+	box-sizing: border-box;
+	pointer-events: none;
+	opacity: 0;
+	background: var(--pair-motion-flip-back-background, var(--bs-tertiary-bg, Canvas));
+	border: 1px solid var(--pair-motion-flip-back-border-color, var(--bs-border-color, GrayText));
+	border-radius: var(--pair-motion-flip-back-radius, var(--bs-border-radius, .5rem));
+}
+
+/* Temporary visual layers stay outside the native control and accessibility flow. */
+.pair-motion-leaving {
+	position: fixed;
+	z-index: 20;
+	overflow: hidden;
+	pointer-events: none;
+	background: var(--pair-motion-leaving-background, var(--bs-body-bg, Canvas));
+	border-radius: var(--pair-motion-leaving-radius, .375rem);
+}
+.pair-motion-chart-previous {
+	position: absolute;
+	inset: 0;
+	inline-size: 100%;
+	block-size: 100%;
+	pointer-events: none;
+}
+[data-pair-motion-feedback-icon] {
+	display: inline-grid;
+	place-items: center;
+	inline-size: 1.25em;
+	block-size: 1em;
+}
+[data-pair-motion-feedback-icon] > * { grid-area: 1 / 1; }
+[data-pair-motion-feedback-icon] > [hidden] { display: none; }
+
+/* The native checkbox keeps labels, keyboard operation, forms and forced-color rendering. */
+@media (forced-colors: none) {
+	[data-pair-motion-switch] { display: inline-flex; align-items: center; gap: .65em; position: relative; cursor: pointer; }
+	[data-pair-motion-switch] > input[type="checkbox"] { position: absolute; width: 1px; height: 1px; opacity: 0; }
+	[data-pair-motion-switch] > [data-pair-motion-track] {
+		--pair-motion-thumb: 1.15em;
+		--pair-motion-travel: clamp(.4em, var(--pair-motion-switch-travel, 1.1em), 3em);
+		display: inline-flex;
+		align-items: center;
+		box-sizing: content-box;
+		inline-size: calc(var(--pair-motion-thumb) + var(--pair-motion-travel));
+		padding: .18em;
+		border-radius: 4em;
+		background-color: var(--pair-motion-switch-off, #64748b);
+	}
+	[data-pair-motion-switch] > [data-pair-motion-track]::before {
+		content: '';
+		inline-size: var(--pair-motion-thumb);
+		block-size: var(--pair-motion-thumb);
+		border-radius: 50%;
+		background: var(--pair-motion-switch-thumb, white);
+	}
+	[data-pair-motion-switch="roll"] > [data-pair-motion-track]::before {
+		background-image: radial-gradient(circle at 50% 25%, var(--pair-motion-switch-off, #64748b) 0 10%, transparent 13%);
+	}
+	[data-pair-motion-switch] > input:checked + [data-pair-motion-track] { background-color: var(--pair-motion-switch-on, #176e62); }
+	[data-pair-motion-switch] > input:checked + [data-pair-motion-track]::before { translate: var(--pair-motion-travel) 0; }
+	[data-pair-motion-switch]:dir(rtl) > input:checked + [data-pair-motion-track]::before { translate: calc(-1 * var(--pair-motion-travel)) 0; }
+	[data-pair-motion-switch="roll"] > input:checked + [data-pair-motion-track]::before { rotate: 180deg; }
+	[data-pair-motion-switch] > input:focus-visible + [data-pair-motion-track] { outline: 2px solid var(--pair-motion-focus-color, Highlight); outline-offset: 3px; }
+	[data-pair-motion-switch] > input:disabled + [data-pair-motion-track] { opacity: .55; }
+
+	/* Animate the two ends of the liquid thumb independently within the track. */
+	[data-pair-motion-switch]:is([data-pair-motion-switch="liquid"], [data-pair-motion-switch="relay"]) > [data-pair-motion-track] {
+		position: relative;
+		block-size: var(--pair-motion-thumb);
+	}
+	[data-pair-motion-switch="liquid"] > [data-pair-motion-track]::before {
+		position: absolute;
+		inset-inline: .18em calc(.18em + var(--pair-motion-travel));
+		inline-size: auto;
+		border-radius: 2em;
+	}
+	[data-pair-motion-switch="liquid"] > input:checked + [data-pair-motion-track]::before {
+		inset-inline: calc(.18em + var(--pair-motion-travel)) .18em;
+	}
+	[data-pair-motion-switch]:is([data-pair-motion-switch="liquid"], [data-pair-motion-switch="relay"]) > input:checked + [data-pair-motion-track]::before { translate: none; }
+	[data-pair-motion-switch="relay"] > [data-pair-motion-track]::after {
+		content: '';
+		position: absolute;
+		inset-inline-end: .18em;
+		inline-size: var(--pair-motion-thumb);
+		block-size: var(--pair-motion-thumb);
+		border-radius: 50%;
+		background: var(--pair-motion-switch-thumb, white);
+		opacity: 0;
+		scale: .4;
+	}
+	[data-pair-motion-switch="relay"] > input:checked + [data-pair-motion-track]::before { opacity: 0; scale: .4; }
+	[data-pair-motion-switch="relay"] > input:checked + [data-pair-motion-track]::after { opacity: 1; scale: 1; }
+}
+
+dialog[data-pair-motion-dialog="sheet"] { margin-block: auto 0; inset-block-end: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+	[data-pair-motion-switch] > [data-pair-motion-track],
+	[data-pair-motion-switch] > [data-pair-motion-track]::before {
+		transition-duration: calc(var(--pair-motion-control-duration, 220ms) * var(--pair-motion-duration-factor, 1));
+		transition-property: background-color, translate, rotate;
+		transition-timing-function: ease-in-out;
+	}
+	[data-pair-motion-switch="spring"] > [data-pair-motion-track]::before { transition-timing-function: cubic-bezier(.28, 1.65, .52, 1); }
+	[data-pair-motion-switch="liquid"] > [data-pair-motion-track]::before {
+		transition-property: inset-inline-start, inset-inline-end;
+		transition-timing-function: ease-out, ease-in;
+	}
+	[data-pair-motion-switch="liquid"] > input:checked + [data-pair-motion-track]::before { transition-timing-function: ease-in, ease-out; }
+	[data-pair-motion-switch="relay"] > [data-pair-motion-track]::before,
+	[data-pair-motion-switch="relay"] > [data-pair-motion-track]::after {
+		transition: opacity calc(var(--pair-motion-control-duration, 220ms) * var(--pair-motion-duration-factor, 1)) ease,
+			scale calc(var(--pair-motion-control-duration, 220ms) * var(--pair-motion-duration-factor, 1)) ease-in-out;
+	}
+
+	/* Only the closed/starting pose is authored here; open surfaces keep their own geometry. */
+	dialog[data-pair-motion-dialog], [data-pair-motion-notification] {
+		transition-property: opacity, translate, scale, rotate, display, overlay;
+		transition-duration: calc(var(--pair-motion-control-duration, 260ms) * var(--pair-motion-duration-factor, 1));
+		transition-timing-function: var(--pair-motion-control-easing, cubic-bezier(.22, 1, .36, 1));
+		transition-behavior: allow-discrete;
+	}
+	dialog[data-pair-motion-dialog="lift"] { --pair-motion-away-y: var(--pair-motion-control-distance, 20px); }
+	dialog[data-pair-motion-dialog="sheet"] { --pair-motion-away-y: var(--pair-motion-control-distance, 64px); }
+	dialog[data-pair-motion-dialog="iris"] {
+		--pair-motion-iris: var(--pair-motion-control-focus, 50%) 50%;
+		clip-path: ellipse(150% 150% at var(--pair-motion-iris));
+		transition-property: clip-path, opacity, display, overlay;
+	}
+	dialog[data-pair-motion-dialog="iris"]:not([open]) { clip-path: ellipse(0% 0% at var(--pair-motion-iris)); }
+	[data-pair-motion-notification="unroll"] { transform-origin: center top; --pair-motion-notice-transform: perspective(500px) rotateX(var(--pair-motion-control-angle, -55deg)); }
+	[data-pair-motion-notification="fan"] { transform-origin: 10% 100%; --pair-motion-notice-transform: rotate(var(--pair-motion-control-angle, -12deg)) scale(.9); }
+	[data-pair-motion-notification="fan"]:dir(rtl) { transform-origin: 90% 100%; --pair-motion-notice-transform: rotate(calc(-1 * var(--pair-motion-control-angle, -12deg))) scale(.9); }
+	:is([data-pair-motion-notification="unroll"], [data-pair-motion-notification="fan"]) { transition-property: opacity, transform, display; }
+	:is([data-pair-motion-notification="unroll"], [data-pair-motion-notification="fan"])[hidden] { transform: var(--pair-motion-notice-transform); }
+	dialog[data-pair-motion-dialog="zoom"], [data-pair-motion-notification="pop"] { --pair-motion-away-scale: var(--pair-motion-control-scale, .88); }
+	dialog[data-pair-motion-dialog="fold"] {
+		transform-origin: center 12%;
+		transition-property: opacity, transform, display, overlay;
+		--pair-motion-fold: perspective(700px) rotateX(var(--pair-motion-control-angle, -28deg));
+	}
+	[data-pair-motion-notification="slide"] { --pair-motion-away-x: var(--pair-motion-control-distance, 24px); }
+	[data-pair-motion-notification="slide"]:dir(rtl) { --pair-motion-away-x: calc(-1 * var(--pair-motion-control-distance, 24px)); }
+	[data-pair-motion-notification="drop"] { --pair-motion-away-y: calc(-1 * var(--pair-motion-control-distance, 18px)); }
+	dialog[data-pair-motion-dialog]:not([open]), [data-pair-motion-notification][hidden] {
+		opacity: 0;
+		translate: var(--pair-motion-away-x, 0px) var(--pair-motion-away-y, 0px);
+		scale: var(--pair-motion-away-scale, 1);
+		pointer-events: none;
+	}
+	dialog[data-pair-motion-dialog="fold"]:not([open]) { transform: var(--pair-motion-fold); }
+	dialog[data-pair-motion-dialog]::backdrop {
+		transition-property: opacity, display, overlay;
+		transition-duration: calc(var(--pair-motion-control-duration, 260ms) * var(--pair-motion-duration-factor, 1));
+		transition-behavior: allow-discrete;
+	}
+	dialog[data-pair-motion-dialog]:not([open])::backdrop { opacity: 0; }
+	@starting-style {
+		dialog[data-pair-motion-dialog="iris"][open] { clip-path: ellipse(0% 0% at var(--pair-motion-iris)); }
+		:is([data-pair-motion-notification="unroll"], [data-pair-motion-notification="fan"]):not([hidden]) { transform: var(--pair-motion-notice-transform); }
+		dialog[data-pair-motion-dialog="fold"][open] { transform: var(--pair-motion-fold); }
+		dialog[data-pair-motion-dialog][open]::backdrop { opacity: 0; }
+		dialog[data-pair-motion-dialog][open], [data-pair-motion-notification]:not([hidden]) {
+			opacity: 0;
+			translate: var(--pair-motion-away-x, 0px) var(--pair-motion-away-y, 0px);
+			scale: var(--pair-motion-away-scale, 1);
+		}
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	dialog[data-pair-motion-dialog], dialog[data-pair-motion-dialog]::backdrop, [data-pair-motion-notification],
+	[data-pair-motion-switch] > [data-pair-motion-track], [data-pair-motion-switch] > [data-pair-motion-track]::before,
+	[data-pair-motion-switch] > [data-pair-motion-track]::after { transition-property: none; }
+}
+
+/* The clipping sleeve stays in the flow as the ticket feeds out and retracts. */
+[data-pair-motion-panel="ticket"] { display: grid; grid-template-rows: 1fr; }
+[data-pair-motion-panel="ticket"][inert] { grid-template-rows: 0fr; }
+[data-pair-motion-panel="ticket"] > :first-child { min-height: 0; overflow: hidden; }
+[data-pair-motion-panel="ticket"][inert] > :first-child > :first-child {
+	opacity: 0;
+	transform: translateY(calc(-1 * var(--pair-motion-paper-travel, 75%)));
+}
+@keyframes pair-motion-stamp {
+	from { opacity: 0; scale: 1.28; }
+	75% { opacity: 1; scale: .96; }
+	to { opacity: 1; scale: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+	[data-pair-motion-panel="ticket"] { transition: grid-template-rows var(--pair-motion-control-duration, 400ms) ease-in-out; }
+	[data-pair-motion-panel="ticket"] > :first-child > :first-child {
+		transition: transform var(--pair-motion-control-duration, 400ms) cubic-bezier(.4,0,.2,1), opacity .22s ease-out;
+	}
+	[data-pair-motion-panel="ticket"]:not([inert]) [data-pair-motion-stamp] {
+		animation: pair-motion-stamp .25s ease-out var(--pair-motion-stamp-delay, 220ms) both;
+	}
+}
+[data-pair-motion-grip] { touch-action: none; user-select: none; cursor: grab; }
+[data-pair-motion-grip]:active { cursor: grabbing; }
+@media (prefers-reduced-motion: no-preference) {
+	dialog[data-pair-motion-dialog="sheet"][data-pair-motion-dragging][open] {
+		translate: 0 var(--pair-motion-sheet-offset, 0px);
+		transition-duration: 0s;
+	}
+}
+
+/* Keep the same plotted geometry while opening its visible time window. */
+[data-pair-motion-panel="plot"] {
+	--pair-motion-curve-scale: var(--pair-motion-plot-zoom, 3);
+	--pair-motion-current-height: var(--pair-motion-plot-height, 5.75rem);
+	--pair-motion-plot-time: calc(var(--pair-motion-control-duration, 640ms) * var(--pair-motion-duration-factor, 1));
+	width: var(--pair-motion-plot-width, 100%);
+}
+[data-pair-motion-panel="plot"][data-pair-motion-expanded] {
+	width: 100%;
+	--pair-motion-curve-scale: 1;
+	--pair-motion-current-height: var(--pair-motion-plot-detail-height, clamp(8rem,18vw,12rem));
+}
+[data-pair-motion-plot] { display: block; overflow: hidden; width: 100%; height: var(--pair-motion-current-height); }
+[data-pair-motion-curve] { transform-origin: 0 0; transform: scaleX(var(--pair-motion-curve-scale)); }
+[data-pair-motion-detail] { display: grid; grid-template-rows: 1fr; opacity: 1; }
+[data-pair-motion-detail][inert] { grid-template-rows: 0fr; opacity: 0; }
+[data-pair-motion-detail] > :first-child { min-height: 0; overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+	[data-pair-motion-panel="plot"], [data-pair-motion-plot], [data-pair-motion-curve], [data-pair-motion-detail] {
+		transition-duration: var(--pair-motion-plot-time);
+		transition-timing-function: cubic-bezier(.4,0,.2,1);
+	}
+	[data-pair-motion-panel="plot"] { transition-property: width; }
+	[data-pair-motion-plot] { transition-property: height; }
+	[data-pair-motion-curve] { transition-property: transform; }
+	[data-pair-motion-detail] { transition-property: grid-template-rows, opacity; }
+}

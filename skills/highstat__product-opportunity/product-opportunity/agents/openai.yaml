@@ -1,0 +1,6 @@
+interface:
+  display_name: "Product Opportunity"
+  short_description: "Find, evaluate, and test sellable product ideas with real marketplace data"
+  default_prompt: "Use $product-opportunity to find a small product I can sell online that buyers will find on their own, given my skills, budget, and country."
+policy:
+  allow_implicit_invocation: true

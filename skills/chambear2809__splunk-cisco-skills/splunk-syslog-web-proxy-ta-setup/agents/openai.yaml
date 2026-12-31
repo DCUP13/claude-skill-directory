@@ -1,0 +1,4 @@
+interface:
+  display_name: "Syslog, Web, And Proxy Supported Add-on Setup"
+  short_description: "Render web and proxy supported add-on plans"
+  default_prompt: "Use $splunk-syslog-web-proxy-ta-setup to render web-server monitor profiles and syslog/parser handoffs for supported add-ons."

@@ -1,0 +1,47 @@
+{
+  "name": "browser-pilot-cli",
+  "version": "1.10.0",
+  "description": "Chrome DevTools Protocol browser automation CLI",
+  "main": "dist/cli/cli.js",
+  "bin": {
+    "cdp-browser": "./dist/cli/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "clean": "rm -rf dist",
+    "lint": "eslint src/**/*.ts",
+    "lint:fix": "eslint src/**/*.ts --fix",
+    "type-check": "tsc --noEmit",
+    "bp:run": "node dist/cli/cli.js",
+    "bp:chain": "node dist/cli/cli.js chain",
+    "bp:daemon-start": "node dist/cli/cli.js daemon-start",
+    "bp:daemon-stop": "node dist/cli/cli.js daemon-stop",
+    "bp:daemon-restart": "node dist/cli/cli.js daemon-restart",
+    "bp:daemon-status": "node dist/cli/cli.js daemon-status",
+    "bp:query": "node dist/cli/cli.js query",
+    "bp:regen-map": "node dist/cli/cli.js regen-map",
+    "bp:map-status": "node dist/cli/cli.js map-status"
+  },
+  "keywords": [
+    "cdp",
+    "chrome",
+    "automation",
+    "browser",
+    "scraping"
+  ],
+  "author": "",
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "@types/node": "^24.9.2",
+    "@types/ws": "^8.18.1",
+    "@typescript-eslint/eslint-plugin": "^8.46.3",
+    "@typescript-eslint/parser": "^8.46.3",
+    "eslint": "^9.39.1",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "commander": "^14.0.2",
+    "ws": "^8.18.3"
+  }
+}

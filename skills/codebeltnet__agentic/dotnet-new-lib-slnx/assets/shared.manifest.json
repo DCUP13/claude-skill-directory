@@ -1,0 +1,32 @@
+{
+  "description": "Authoritative inventory of all required shared scaffold assets, including dot-prefixed files and folders. Used to detect installer truncation and drive restoration from upstream.",
+  "upstream": {
+    "repo": "https://github.com/codebeltnet/agentic",
+    "branch": "main",
+    "root": "skills/dotnet-new-lib-slnx/assets/shared"
+  },
+  "files": [
+    ".bot/README.md",
+    ".editorconfig",
+    ".gitattributes",
+    ".github/CODE_OF_CONDUCT.md",
+    ".github/codecov.yml",
+    ".github/CONTRIBUTING.md",
+    ".github/dependabot.yml",
+    ".github/workflows/assurance.yml",
+    ".github/workflows/deploy.yml",
+    ".github/workflows/pr.yml",
+    ".github/workflows/prerelease.yml",
+    ".github/workflows/release.yml",
+    ".github/workflows/verify.yml",
+    ".gitignore",
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "Directory.Build.targets",
+    "Directory.Packages.props",
+    "global.json",
+    "LICENSE",
+    "README.md",
+    "testenvironments.json"
+  ]
+}

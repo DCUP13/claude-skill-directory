@@ -1,0 +1,9 @@
+# Lobbi-Docs/claude
+
+Copied from https://github.com/Lobbi-Docs/claude at commit `f971cbfa27f0d1cd9d885bb9ae0f325dbe90dc27`.
+
+- License: MIT
+- Skills copied: 57
+- Files left out (large media, archives, binaries, hidden files, CLAUDE.md): 0
+
+Folders may be renamed or moved from their original location. File contents are unchanged.

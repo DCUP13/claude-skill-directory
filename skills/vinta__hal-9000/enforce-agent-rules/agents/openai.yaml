@@ -1,0 +1,6 @@
+interface:
+  display_name: "Enforce Agent Rules"
+  short_description: "Turns agent rules a machine can check into tests, lints, settings, hooks, or scripts"
+
+policy:
+  allow_implicit_invocation: false

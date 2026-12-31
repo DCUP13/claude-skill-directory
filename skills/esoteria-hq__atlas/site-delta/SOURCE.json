@@ -1,0 +1,12 @@
+{
+  "name": "site-delta",
+  "sources": [
+    {
+      "origin": "built-in",
+      "skill": "site-playbooks-delta (managed)",
+      "files": [
+        "SKILL.md"
+      ]
+    }
+  ]
+}

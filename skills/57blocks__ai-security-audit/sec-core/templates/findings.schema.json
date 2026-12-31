@@ -1,0 +1,229 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/57blocks/skills/security/findings.schema.json",
+  "title": "57blocks security findings",
+  "type": "object",
+  "required": ["project", "scope", "tools", "findings"],
+  "properties": {
+    "project": {
+      "type": "object",
+      "required": ["name", "domains"],
+      "properties": {
+        "name": { "type": "string" },
+        "client": { "type": "string" },
+        "domains": {
+          "type": "array",
+          "items": { "enum": ["web", "web3-evm", "web3-soroban", "web3-solana", "web3-move", "web3-ton", "ai-llm", "mobile", "wallet-dapp"] }
+        },
+        "protocolTypes": { "type": "array", "items": { "type": "string" } },
+        "language": { "enum": ["en", "zh"], "description": "Language of the text fields and reports, from the sec-init marker; default en" }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "required": ["commit", "date", "paths"],
+      "properties": {
+        "commit": { "type": "string" },
+        "branch": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "paths": { "type": "array", "items": { "type": "string" } },
+        "excluded": { "type": "array", "items": { "type": "string" } },
+        "sharded": { "type": "boolean", "description": "True when the scope was split into shards (sec-audit refs/sharding.md)" },
+        "level": { "enum": ["focused", "full"], "description": "Scan level chosen at Step 0.5 (sec-audit refs/sharding.md §1a)" },
+        "changes": {
+          "type": "object",
+          "description": "Change audit (sec-audit refs/change-mode.md): the reviewed range and its changed files",
+          "required": ["base", "head"],
+          "properties": {
+            "base": { "type": "string" },
+            "head": { "type": "string" },
+            "files": { "type": "array", "items": { "type": "string" } }
+          }
+        }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "description": "Written by sec-core/scripts/coverage.py report from the sub-agents' per-file and per-entry returns",
+      "required": ["threshold", "met", "files", "entryPoints"],
+      "properties": {
+        "level": { "enum": ["focused", "full"], "description": "Scan level the coverage was judged at; focused judges file coverage on the key shards only" },
+        "threshold": { "type": "number", "description": "Percent of in-scope lines that must be read" },
+        "met": { "type": "boolean", "description": "Read lines reach the threshold on the audited shards and every entry point was reviewed" },
+        "allShardsAudited": { "type": "boolean", "description": "False when shards were left out over the shard cap" },
+        "backfillRounds": { "type": "integer" },
+        "files": {
+          "type": "object",
+          "properties": {
+            "total": { "type": "integer" },
+            "read": { "type": "integer" },
+            "entryOnly": { "type": "integer" },
+            "notRead": { "type": "integer" },
+            "notSelected": { "type": "integer", "description": "Files in shards not audited because of the shard cap" },
+            "lines": { "type": "integer" },
+            "readLines": { "type": "integer" },
+            "lineWeightedPct": { "type": "number", "description": "Read lines over all lines in scope" },
+            "auditedLines": { "type": "integer", "description": "Lines in the audited shards (the denominator of auditedPct), not lines read" },
+            "auditedPct": { "type": "number", "description": "Read lines over lines in the audited shards; met is judged on this" },
+            "firstPassPct": { "type": "number", "description": "Lines read in full by first-pass returns (no round) over lines in the audited shards" },
+            "backfillOnlyLines": { "type": "integer", "description": "Lines read in full only by backfill returns" },
+            "tracedOnlyLines": { "type": "integer", "description": "Focused level: lines of the traced (non-key) shards, reviewed from entry points only" }
+          }
+        },
+        "entryPoints": {
+          "type": "object",
+          "properties": {
+            "total": { "type": "integer" },
+            "reviewed": { "type": "integer" },
+            "pct": { "type": ["number", "null"] },
+            "notReviewed": { "type": "array", "items": { "type": "string" } },
+            "unnumbered": { "type": "array", "items": { "type": "string" }, "description": "threatModel.entryPoints lines without an E<n> id; each counts as not reviewed" }
+          }
+        },
+        "shards": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id"],
+            "properties": {
+              "id": { "type": "string" },
+              "paths": { "type": "array", "items": { "type": "string" } },
+              "files": { "type": "integer" },
+              "lines": { "type": "integer" },
+              "riskRank": { "type": "integer" },
+              "selected": { "type": "boolean" }
+            }
+          }
+        },
+        "candidates": {
+          "type": "object",
+          "description": "Candidates the sub-agents' returns list; check_report.py requires each in a ledger.md row with an outcome",
+          "properties": {
+            "reported": { "type": "integer" },
+            "returnsWithout": { "type": "array", "items": { "type": "string" }, "description": "Returns with no usable candidates list" }
+          }
+        },
+        "uncovered": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["path", "status"],
+            "properties": {
+              "path": { "type": "string" },
+              "status": { "enum": ["entry-only", "not-read", "not-selected"], "description": "not-selected: in a shard left out over the shard cap" },
+              "lines": { "type": "integer" }
+            }
+          }
+        }
+      }
+    },
+    "threatModel": {
+      "type": "object",
+      "properties": {
+        "assets": { "type": "array", "items": { "type": "string" } },
+        "privilegedRoles": { "type": "array", "items": { "type": "string" } },
+        "trustBoundaries": { "type": "array", "items": { "type": "string" } },
+        "entryPoints": { "type": "array", "items": { "type": "string" }, "description": "One line per entry point with the principal that can reach it" },
+        "invariants": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["statement"],
+            "properties": {
+              "statement": { "type": "string" },
+              "enforcedAt": { "type": "string", "description": "file:line of the enforcement point, or 'not found'" }
+            }
+          }
+        }
+      }
+    },
+    "tools": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "status"],
+        "properties": {
+          "name": { "type": "string" },
+          "version": { "type": "string" },
+          "status": { "enum": ["ran", "failed", "skipped", "not-applicable"], "description": "skipped = a level: recommended tool was not installed and the fallback was applied" },
+          "rawResults": { "type": "integer", "description": "Every result the tool reported (each gitleaks hit, not unique secrets)" },
+          "truePositives": { "type": "integer", "description": "Raw results that became or were merged into findings" },
+          "dismissedResults": { "type": "integer", "description": "Raw results dismissed after triage; truePositives + dismissedResults = rawResults (check_report.py)" },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "lastIssuedId": { "type": "integer", "description": "Highest SEC number ever issued for this project, kept by assemble_findings.py so ids are never reused" },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "severity", "status", "location", "description", "impact", "recommendation"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^SEC-[0-9]{3}$" },
+          "title": { "type": "string" },
+          "severity": { "enum": ["P0", "P1", "P2", "P3"] },
+          "severityRationale": { "type": "string", "description": "Required for every P0 (which P0 condition in severity.md it meets) and whenever the final level differs from the matched item's default level (reason for the upgrade/downgrade)" },
+          "confidence": { "enum": ["confirmed", "likely", "needs-verification"] },
+          "category": { "type": "string", "description": "Knowledge pack item ID, e.g. EVM-07 / WEB-12 / SOR-03" },
+          "cwe": { "type": "string" },
+          "location": {
+            "type": "array",
+            "items": { "type": "string", "description": "path:line or path:start-end" },
+            "minItems": 1
+          },
+          "description": { "type": "string" },
+          "exploit": { "type": "string", "description": "Exploit path: who calls what and gains what. Required for P0/P1" },
+          "impact": { "type": "string" },
+          "poc": { "type": "string", "description": "PoC test file path or steps" },
+          "recommendation": { "type": "string" },
+          "fixDiff": { "type": "string", "description": "Minimal diff of the suggested fix (shown under the P0/P1 findings of the report)" },
+          "source": { "enum": ["scanner", "manual-review", "scanner+review"] },
+          "scannerRule": { "type": "string" },
+          "cvss": { "type": "string", "pattern": "^CVSS:4\\.0/", "description": "CVSS 4.0 base vector; required for P0/P1 (sec-core severity.md)" },
+          "notRevalidated": { "type": "boolean", "description": "Carried from the previous findings.json because this audit did not read its files in full (coverage.uncovered); still open, not re-checked" },
+          "pocKind": { "enum": ["unit-test", "live", "code-trace", "none"], "description": "How the claim was verified: PoC test, live request against a local instance, fully traced code path, or not verified" },
+          "variantOf": { "type": "string", "description": "ID of the finding this one was found from by variant analysis" },
+          "chain": { "type": "array", "items": { "type": "string" }, "description": "For a chain finding: member finding IDs in attack order" },
+          "previousId": { "type": "string", "description": "In per-finding files only: SEC id of the same root cause in the previous audit; removed at assembly" },
+          "status": { "enum": ["open", "fixed", "accepted-risk", "false-positive"] },
+          "fixCommit": { "type": "string" },
+          "acceptedBy": { "type": "string", "description": "Name of the person accepting the risk; cannot be an AI" },
+          "acceptedReason": { "type": "string" },
+          "reopened": { "type": "string", "description": "In per-finding files only: why an earlier accepted-risk or false-positive record is open again (expired or unowned acceptance, broader impact); removed at assembly" },
+          "verification": { "type": "string", "description": "How the fix was verified (test name / re-run result)" },
+          "fixVerdict": { "enum": ["closed", "partial", "not-fixed", "regressed", "broken-by-fix"], "description": "sec-fix verification verdict for the latest fix attempt" }
+        },
+        "allOf": [
+          { "if": { "properties": { "severity": { "const": "P0" } } }, "then": { "required": ["severityRationale"] } },
+          {
+            "if": { "properties": { "severity": { "enum": ["P0", "P1"] } } },
+            "then": { "required": ["exploit", "cvss"] }
+          },
+          {
+            "if": { "properties": { "status": { "const": "accepted-risk" } } },
+            "then": { "required": ["acceptedBy", "acceptedReason"] }
+          }
+        ]
+      }
+    },
+    "dismissed": {
+      "type": "array",
+      "description": "Suspected issues and scanner false positives dismissed after review, with reasons",
+      "items": {
+        "type": "object",
+        "required": ["summary", "reason", "category"],
+        "properties": {
+          "summary": { "type": "string" },
+          "location": { "type": "string" },
+          "reason": { "type": "string" },
+          "category": {
+            "type": "string",
+            "enum": ["already-protected", "trusted-role", "unreachable", "not-realistic", "defense-in-depth", "by-design", "false-positive", "duplicate", "out-of-scope"],
+            "description": "Kind of reason (sec-audit Step 4); unreachable, not-realistic and defense-in-depth always go to the dismissal review"
+          }
+        }
+      }
+    }
+  }
+}

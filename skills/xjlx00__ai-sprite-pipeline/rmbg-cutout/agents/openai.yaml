@@ -1,0 +1,4 @@
+interface:
+  display_name: "RMBG 抠图（对照）"
+  short_description: "用 RMBG-2.0 或 BiRefNet 对照模型抠图，后处理与默认技能共用；RMBG-2.0 为非商用许可"
+  default_prompt: "使用 $rmbg-cutout 用指定模型处理带背景原片，作为对照另存，并记录模型和参数。"

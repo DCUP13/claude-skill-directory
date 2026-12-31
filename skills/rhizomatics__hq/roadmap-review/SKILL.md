@@ -1,0 +1,37 @@
+---
+name: roadmap-review
+description: Four-monthly review of product roadmaps across the org's repos — items already done, obsoleted by other changes (ours or the platform's), and items whose priority has changed.
+context: fork
+agent: pm
+---
+
+# Four-monthly roadmap review
+
+## Find the roadmaps
+
+For each repo in `products.toml`, look for: the roadmap where `policies/design.md` puts it (flag major projects
+without one), or where it was before (`docs/developer/design/roadmap.md`, `docs/developer/roadmap.md`),
+`ROADMAP.md`, roadmap pages under `docs/` (grep nav in `properdocs.yml`/`zensical.toml`), a roadmap section in the
+README, open milestones (`gh api repos/<org>/<repo>/milestones`), issues labelled `roadmap`/`enhancement` that are
+referenced from those pages, and planning folders (e.g. `planning/`). Skip repos without one, but list them.
+
+## Check each item
+
+- **Done** — shipped: match against CHANGELOG.md, releases, merged PRs, closed issues since the
+  item was written. Cite the release/PR.
+- **Obsolete** — overtaken by another change in our code, or by the platform (check
+  `reports/platform/` and `reports/architecture-review/` since the last roadmap review: e.g. Home Assistant core
+  now does it, a SignalK API made it unnecessary).
+- **Changed priority** — strong demand signals (support themes in `reports/support-review/`,
+  forum mentions, issue reactions `gh api .../issues/<n>/reactions`) or none at all, or the product line's strategy
+  (`strategies/<line>.md`) points towards or away from it.
+- **Missing** — recurring requests or platform opportunities from the reports since the last roadmap review that
+  aren't on the roadmap.
+
+## Output
+
+`reports/roadmaps/YYYY-Qn.md`: per product a table `Item | Where | Verdict (done/obsolete/
+reprioritise/keep) | Evidence | Proposed edit`, then the proposed edits to each roadmap page as
+diffs. Do not edit product repos without approval: file one hq issue per product (labels `roadmap`
++ area) listing the proposed edits and linking back here; once approved there, an agent may open
+the PR.

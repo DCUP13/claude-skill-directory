@@ -1,0 +1,6 @@
+{
+  "kind": "simulation",
+  "samples": 100,
+  "conversion": 40,
+  "complaints": 2
+}

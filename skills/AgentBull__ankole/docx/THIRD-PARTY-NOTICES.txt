@@ -1,0 +1,35 @@
+THIRD-PARTY NOTICES
+
+This Ankole Agent Plugin skill includes modified documentation from OfficeCLI.
+
+Upstream project: iOfficeAI/OfficeCLI
+Upstream URL: https://github.com/iOfficeAI/OfficeCLI
+Upstream commit: 1ced45e900782c5083ed550ddf328ee974e425e7
+License: Apache License 2.0
+License URL: https://github.com/iOfficeAI/OfficeCLI/blob/1ced45e900782c5083ed550ddf328ee974e425e7/LICENSE
+Notice URL: https://github.com/iOfficeAI/OfficeCLI/blob/1ced45e900782c5083ed550ddf328ee974e425e7/NOTICE
+
+Imported source files:
+- SKILL.md <= skills/officecli-docx/SKILL.md (upstream sha256: 1da56ed53a308222ab2516a2974ae98c6703b7d504fa5158348c39a18e85a4f1)
+
+Modifications:
+- Copied upstream SKILL.md content first, then changed Ankole-local frontmatter names so the skill name matches its installed directory.
+- Replaced self-install setup and exact-version checks with the installed Worker runtime and its help.
+- Added Playbook routing; the upstream scene-layer skills live in ../../playbooks with their own notices.
+- Aligned the adapted guidance with OfficeCLI 1.0.144.
+
+Upstream NOTICE:
+
+OfficeCLI
+Copyright 2026 OfficeCLI (https://OfficeCLI.AI)
+
+Created and maintained by goworm.
+
+This product is licensed under the Apache License, Version 2.0.
+You may obtain a copy of the License in the LICENSE file or at
+http://www.apache.org/licenses/LICENSE-2.0
+
+This NOTICE file is part of the required attribution under
+Section 4 of the Apache License, Version 2.0. Redistributions
+of this work, with or without modification, must retain this
+notice.

@@ -1,0 +1,6 @@
+interface:
+  display_name: "SAO On-Prem Air-Gap Setup (Deprecated)"
+  short_description: "Deprecated alias; use SAO on-prem air-gap setup"
+  default_prompt: "Note: $galileo-on-prem-air-gap-setup is deprecated; use $splunk-agent-observability-on-prem-air-gap-setup instead."
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,19 @@
+{
+  "name": "canvas",
+  "sources": [
+    {
+      "origin": "built-in",
+      "skill": "canvas (served by the platform)",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "origin": "built-in",
+      "skill": "canvas sdk/reference.md (served by the platform)",
+      "files": [
+        "references/sdk-reference.md"
+      ]
+    }
+  ]
+}

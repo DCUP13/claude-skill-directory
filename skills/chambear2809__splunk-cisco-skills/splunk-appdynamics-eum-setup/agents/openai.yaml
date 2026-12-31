@@ -1,0 +1,4 @@
+interface:
+  display_name: "Splunk AppDynamics EUM Setup"
+  short_description: "Render AppDynamics EUM, RUM, and Session Replay plans"
+  default_prompt: "Use $splunk-appdynamics-eum-setup to render AppDynamics EUM, RUM, and Session Replay plans."

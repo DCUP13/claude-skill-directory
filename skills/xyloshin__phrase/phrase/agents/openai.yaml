@@ -1,0 +1,4 @@
+interface:
+  display_name: "Phrase"
+  short_description: "Write with the outcome in mind"
+  default_prompt: "Use $phrase to help me write this message for the person, situation, and outcome I have in mind."

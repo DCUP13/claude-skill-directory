@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "id": "off-duty-modern",
+  "version": "1.0.0",
+  "label": "Off Duty Modern",
+  "traits": {
+    "medium": "sunlit lifestyle magazine cover",
+    "palette": [
+      "#0E7699",
+      "#51C5C0",
+      "#F6F1DA",
+      "#FF7036",
+      "#163846"
+    ],
+    "texture": "Fine film grain and slight ink spread along sharp serif edges",
+    "composition": "Use a spacious sky above an off-center holiday snapshot. Reserve room for tightly stacked display type if requested",
+    "lighting": "Brilliant midday sun with crisp shadows and warm highlights"
+  },
+  "avoid": [
+    "dense cover lines",
+    "brand marks",
+    "unrequested lettering"
+  ],
+  "review_checks": [
+    "The horizon separates the image and headline areas",
+    "The subject remains recognizable at the intended size",
+    "Check any requested text character by character"
+  ],
+  "limitations": [
+    "Exact headlines need a separate typesetting pass."
+  ]
+}

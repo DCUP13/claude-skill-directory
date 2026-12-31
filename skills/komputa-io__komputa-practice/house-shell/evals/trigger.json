@@ -1,0 +1,18 @@
+[
+  {"query": "write a bash script that backs up the postgres container nightly with safe temp-file cleanup", "should_trigger": true},
+  {"query": "add a PowerShell 7.4 twin for scripts/install.sh and keep exit behaviour in step", "should_trigger": true},
+  {"query": "the deploy script kept running after a failed command inside $() substitution, fix it", "should_trigger": true},
+  {"query": "write a PreToolUse guard hook that denies unsafe shell commands and sets onFailure to block", "should_trigger": true},
+  {"query": "review this cleanup shell script before I run it on a shared server so it defaults to a dry run", "should_trigger": true},
+  {"query": "set up .shellcheckrc, shfmt via .editorconfig, and PSScriptAnalyzer for this repo", "should_trigger": true},
+  {"query": "the script uses pkill -f to stop a stuck worker and killed another session, how should it stop processes instead?", "should_trigger": true},
+  {"query": "test this bash wrapper with a PATH stub script instead of mocking frameworks and prove the harness can go red", "should_trigger": true},
+  {"query": "pin the GitHub Actions SHAs and add Helm 4 rollback flags to the CI deploy workflow", "should_trigger": false},
+  {"query": "add /alive and /health endpoints and exponential backoff retries to the billing service", "should_trigger": false},
+  {"query": "build a multi-command Python CLI with click, uv.lock, and pyright", "should_trigger": false},
+  {"query": "add a TUnit test and Vogen value object for OrderId in the .NET API", "should_trigger": false},
+  {"query": "where should the discount matching logic live, in the slice handler or a shared domain core?", "should_trigger": false},
+  {"query": "fix the React hydration mismatch and TanStack Query cache invalidation on the settings page", "should_trigger": false},
+  {"query": "which tier and playbook fits migrating our database schema under the practice?", "should_trigger": false},
+  {"query": "turn this recurring PR review finding into a template guard and update the enforcement matrix", "should_trigger": false}
+]

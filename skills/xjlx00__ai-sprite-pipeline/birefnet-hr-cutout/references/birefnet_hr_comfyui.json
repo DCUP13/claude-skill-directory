@@ -1,0 +1,212 @@
+{
+  "last_node_id": 11,
+  "last_link_id": 3,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "LoadImage",
+      "pos": [
+        40,
+        100
+      ],
+      "size": [
+        300,
+        310
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            1
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "input_frame.png",
+        "image"
+      ]
+    },
+    {
+      "id": 2,
+      "type": "BiRefNetRMBG",
+      "title": "BiRefNet-HR / 2048 FP16 / mask shrink 1 px",
+      "pos": [
+        400,
+        100
+      ],
+      "size": [
+        355,
+        365
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            2
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            3
+          ]
+        },
+        {
+          "name": "MASK_IMAGE",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "BiRefNetRMBG"
+      },
+      "widgets_values": [
+        "BiRefNet-HR",
+        1,
+        0,
+        -1,
+        false,
+        false,
+        "Alpha",
+        "#222222"
+      ]
+    },
+    {
+      "id": 9,
+      "type": "SaveImage",
+      "title": "Raw HR RGBA - run sequence finish for final animation",
+      "pos": [
+        840,
+        60
+      ],
+      "size": [
+        330,
+        340
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 2
+        }
+      ],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "cutout_tool/birefnet_hr"
+      ]
+    },
+    {
+      "id": 10,
+      "type": "MaskPreview",
+      "pos": [
+        840,
+        470
+      ],
+      "size": [
+        330,
+        280
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 3
+        }
+      ],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": []
+    },
+    {
+      "id": 11,
+      "type": "Note",
+      "pos": [
+        40,
+        510
+      ],
+      "size": [
+        700,
+        220
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "Game sprite workflow: shared crop + square padding -> HR model -> native mask_offset=-1 (one 3x3 MinFilter) -> restore canvas -> background hole repair -> ONE v5 flow-aligned Alpha stabilization -> spatial bounded despill -> lossless WebP. Current V6 (shared-cutout-v6-shrink1) = approved v5 postprocessing + HR shrink 1 px. The old v6-temporal-edges enhancements stay disabled. refine_foreground=false, mask_blur=0. This graph exports HR RGBA with one-pixel shrink; run pipeline.py prepare/infer/finish for the complete sequence. Do not shrink twice."
+      ]
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "IMAGE"
+    ],
+    [
+      2,
+      2,
+      0,
+      9,
+      0,
+      "IMAGE"
+    ],
+    [
+      3,
+      2,
+      1,
+      10,
+      0,
+      "MASK"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 1,
+      "offset": [
+        0,
+        0
+      ]
+    }
+  },
+  "version": 0.4
+}

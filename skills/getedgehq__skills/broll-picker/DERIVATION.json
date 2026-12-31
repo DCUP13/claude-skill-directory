@@ -1,0 +1,44 @@
+{
+ "slug": "broll-picker",
+ "source_paths": [],
+ "note": "Authored for this release from the team's own working skill. Pure local ranking of an icloud-photos-bridge catalog for scenes without the owner or close-up people; no network calls. No photo, catalog, face cluster id or other personal data from the author's library is bundled. No EVALS.md ships yet, so no benefit over an agent without the Skill is claimed.",
+ "license": {
+  "spdx": "Apache-2.0",
+  "licensed_work": "the whole of this bundle: every file listed in copy_files, and this record",
+  "copyright_holder": "Floom",
+  "license_file": "LICENSE",
+  "license_file_sha256": "d0d0b1377c7be4c0094f0a1e0a84c4bb2c4d3c2a4d1c0355eb7cfe118d3bf1f1",
+  "applied": "2026-10-12",
+  "note": "Floom owns this copy and licenses it to you under Apache-2.0: you may use, modify and redistribute it, subject to that licence's attribution requirement. The licence terms in LICENSE are the upstream Apache-2.0 bytes unmodified; only the appendix copyright line differs, and it names the holder above. This grant applies from the version it appears on. It cannot be withdrawn from a version already fetched, and it says nothing about how well the Skill works. No EVALS.md ships with this Skill yet, so no measured benefit is claimed."
+ },
+ "hash_scope": "Each hash below is taken over the file list beside it, as path:sha256 in path order. copy_files does not list DERIVATION.json, because a record cannot contain its own hash. The published bundle is copy_files PLUS this record, and the hash of that is on the Release, not in here.",
+ "copy_files": [
+  {
+   "path": "LICENSE",
+   "sha256": "d0d0b1377c7be4c0094f0a1e0a84c4bb2c4d3c2a4d1c0355eb7cfe118d3bf1f1",
+   "size_bytes": 10756
+  },
+  {
+   "path": "SKILL.md",
+   "sha256": "62092dd329ac4af9bc1d1526906d796fbd389b8e9a3a37a8493ff5297066a5b6",
+   "size_bytes": 2017
+  },
+  {
+   "path": "agents/openai.yaml",
+   "sha256": "ab84a4477710ec80eb85b282206e647b024e066acefebe4b7c53844dfc6f3ce5",
+   "size_bytes": 355
+  },
+  {
+   "path": "scripts/pick.py",
+   "sha256": "4826cc7693f5dec3fd2a94ef198704cfcc021614c3c6919c7860d4884984f203",
+   "size_bytes": 3109
+  }
+ ],
+ "copy_files_sha256": "5d3e1341ca45744066a86f734d4b22c9aa9cf410cc7f617004125a3ac1872995",
+ "edits": [
+  {
+   "date": "2026-11-03",
+   "summary": "Final sheet written as a single self-contained broll.html."
+  }
+ ]
+}

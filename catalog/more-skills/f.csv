@@ -558,7 +558,6 @@ oauth-protected-resource,fabricioctelles/skills,skills/agent-ready-cloudflare/oa
 personal-agent-protocol,fabricioctelles/skills,skills/agent-ready-cloudflare/personal-agent-protocol,not copied yet
 robots-txt,fabricioctelles/skills,skills/agent-ready-cloudflare/robots-txt,not copied yet
 scan-site,fabricioctelles/skills,skills/agent-ready-cloudflare/scan-site,not copied yet
-search-for-agents,fabricioctelles/skills,skills/agent-ready-cloudflare/search-for-agents,not copied yet
 sitemap,fabricioctelles/skills,skills/agent-ready-cloudflare/sitemap,not copied yet
 ucp,fabricioctelles/skills,skills/agent-ready-cloudflare/ucp,not copied yet
 web-bot-auth,fabricioctelles/skills,skills/agent-ready-cloudflare/web-bot-auth,not copied yet
@@ -719,6 +718,11 @@ triage,fagemx/gstack-game,skills/triage,not copied yet
 unfreeze,fagemx/gstack-game,skills/unfreeze,not copied yet
 3d-ai-storytelling-skill,fahad2bhatti/3d-ai-storytelling-skill,.,not copied yet
 car-game-episode,fahad2bhatti/3d-ai-storytelling-skill,skills/car-game-episode,not copied yet
+dask,fahadaldoseri/mda-marine-system,skills/dask,license does not clearly allow copying: none
+networkx,fahadaldoseri/mda-marine-system,skills/networkx,license does not clearly allow copying: none
+seaborn,fahadaldoseri/mda-marine-system,skills/seaborn,license does not clearly allow copying: none
+statsmodels,fahadaldoseri/mda-marine-system,skills/statsmodels,license does not clearly allow copying: none
+umap-learn,fahadaldoseri/mda-marine-system,skills/umap-learn,license does not clearly allow copying: none
 bd-income-tax-return,fahim-foysal/bd-income-tax-2026-27,skills/bd-income-tax-return,not copied yet
 reelforge,fahmid-juboraj/reelforge,skills/reelforge,not copied yet
 captions,fahniazz/shorts-studio-skills,skills/captions,not copied yet
@@ -737,7 +741,6 @@ run-company,fainir/agent-harness,skills/run-company,not copied yet
 ship,fainir/agent-harness,skills/ship,not copied yet
 ux-ui-review,fainir/agent-harness,skills/ux-ui-review,not copied yet
 workspace,fainir/agent-harness,skills/workspace,not copied yet
-frugal,fainir/frugal,skills/frugal,not copied yet
 plainer-files,fainir/plainer-code,plugins/plainer-files/skills/plainer-files,"not copied yet, repo has no license file"
 plainer-static-wiki,fainir/plainer-code,plugins/plainer-files/skills/plainer-static-wiki,"not copied yet, repo has no license file"
 aliyun-fullstack-deploy,FAIRY123456789/human-edge-agent-skills,skills/aliyun-fullstack-deploy,not copied yet
@@ -758,7 +761,6 @@ trend-to-microbet,FAIRY123456789/human-edge-agent-skills,skills/trend-to-microbe
 vibe-to-spec,FAIRY123456789/human-edge-agent-skills,skills/vibe-to-spec,not copied yet
 voice-dump-to-todo,FAIRY123456789/human-edge-agent-skills,skills/voice-dump-to-todo,not copied yet
 voice-with-temperature,FAIRY123456789/human-edge-agent-skills,skills/voice-with-temperature,not copied yet
-edits,faisalkhanzemi/insta-edits-for-claude,skills/edits,not copied yet
 e2e-dashboard,FaisalNoman/playwright-skills,plugins/e2e-dashboard/skills/e2e-dashboard,not copied yet
 mobile-app-testing,FaisalNoman/playwright-skills,plugins/mobile-app-testing/skills/mobile-app-testing,not copied yet
 playwright-setup,FaisalNoman/playwright-skills,plugins/playwright-setup/skills/playwright-setup,not copied yet
@@ -1141,10 +1143,6 @@ agent-development,fazxes/Claude-code,stubs/downloads/official-plugins/marketplac
 mcp-integration,fazxes/Claude-code,stubs/downloads/official-plugins/marketplaces/claude-plugins-official/plugins/plugin-dev/skills/mcp-integration,"not copied yet, repo has no license file"
 skill-creator,fazxes/Claude-code,stubs/downloads/official-plugins/marketplaces/claude-plugins-official/plugins/skill-creator/skills/skill-creator,"not copied yet, repo has no license file"
 adp,fblgit/artifacts-done-properly,plugins/artifacts-done-properly/skills/adp,not copied yet
-adp-adopt,fblgit/artifacts-done-properly,plugins/artifacts-done-properly/skills/adp-adopt,not copied yet
-adp-catalog,fblgit/artifacts-done-properly,plugins/artifacts-done-properly/skills/adp-catalog,not copied yet
-adp-edit,fblgit/artifacts-done-properly,plugins/artifacts-done-properly/skills/adp-edit,not copied yet
-adp-new,fblgit/artifacts-done-properly,plugins/artifacts-done-properly/skills/adp-new,not copied yet
 docx,fcakyon/claude-codex-settings,plugins/anthropic-office-skills/skills/docx,license does not clearly allow copying: Unrecognised
 pdf,fcakyon/claude-codex-settings,plugins/anthropic-office-skills/skills/pdf,license does not clearly allow copying: Unrecognised
 pptx,fcakyon/claude-codex-settings,plugins/anthropic-office-skills/skills/pptx,license does not clearly allow copying: Unrecognised
@@ -1242,7 +1240,6 @@ pii-and-card-data,felipealvarenga/fintech-skills,skills/pii-and-card-data,not co
 reconciliation,felipealvarenga/fintech-skills,skills/reconciliation,not copied yet
 transaction-classification,felipealvarenga/fintech-skills,skills/transaction-classification,not copied yet
 webhook-handling,felipealvarenga/fintech-skills,skills/webhook-handling,not copied yet
-unslop-ui,felipebasurto/unslop-ui,skills/unslop-ui,not copied yet
 scientific-thinking-general,felipedeso7za4444/scientific-thinking-general,.,"not copied yet, repo has no license file"
 brainstorming,felipemelendez/llm-orchestrator,skills/brainstorming,not copied yet
 cadence,felipemelendez/llm-orchestrator,skills/cadence,not copied yet
@@ -1326,25 +1323,6 @@ ux-designer-mindset,Fergius-Engineering/instincts,skills/ux-designer-mindset,not
 verify-against-code,Fergius-Engineering/instincts,skills/verify-against-code,not copied yet
 seki-danisigi,ferhad24/seki-danisigi-skill,seki-danisigi,"not copied yet, repo has no license file"
 blindfleck,FermainPariz/blindfleck,skills/blindfleck,not copied yet
-cmux-hibernate,fernando-bertholdo/nbstack,plugins/cmux-hibernate/skills/cmux-hibernate,not copied yet
-upstream,fernando-bertholdo/nbstack,plugins/enhanced-planning/upstream,not copied yet
-upstream,fernando-bertholdo/nbstack,plugins/generate-session-prompt/upstream,not copied yet
-board,fernando-bertholdo/nbstack,plugins/multica-ops/skills/board,not copied yet
-upstream,fernando-bertholdo/nbstack,plugins/prompt-master/upstream,not copied yet
-smart-rename,fernando-bertholdo/nbstack,plugins/smart-session-rename-cc/skills/smart-rename,not copied yet
-_coordinator,fernando-bertholdo/nbstack,plugins/ui-excellence/skills/_coordinator,not copied yet
-cro,fernando-bertholdo/nbstack,plugins/ui-excellence/skills/audit/cro,not copied yet
-heuristics,fernando-bertholdo/nbstack,plugins/ui-excellence/skills/audit/heuristics,not copied yet
-copy,fernando-bertholdo/nbstack,plugins/ui-excellence/skills/behavior/copy,not copied yet
-hooked,fernando-bertholdo/nbstack,plugins/ui-excellence/skills/behavior/hooked,not copied yet
-retention,fernando-bertholdo/nbstack,plugins/ui-excellence/skills/behavior/retention,not copied yet
-accessibility,fernando-bertholdo/nbstack,plugins/ui-excellence/skills/foundations/accessibility,not copied yet
-animation-motion,fernando-bertholdo/nbstack,plugins/ui-excellence/skills/foundations/animation-motion,not copied yet
-visual-polish,fernando-bertholdo/nbstack,plugins/ui-excellence/skills/foundations/visual-polish,not copied yet
-web-standards,fernando-bertholdo/nbstack,plugins/ui-excellence/skills/foundations/web-standards,not copied yet
-microinteractions,fernando-bertholdo/nbstack,plugins/ui-excellence/skills/interaction/microinteractions,not copied yet
-refactoring,fernando-bertholdo/nbstack,plugins/ui-excellence/skills/systems/refactoring,not copied yet
-typography,fernando-bertholdo/nbstack,plugins/ui-excellence/skills/systems/typography,not copied yet
 flujo-sdd,fernando-delrio/agentic-engineering-guardrails,skills/flujo-sdd,not copied yet
 montar-guardarrailes,fernando-delrio/agentic-engineering-guardrails,skills/montar-guardarrailes,not copied yet
 saas-crud-completeness,fernando-delrio/saas-claude-toolkit,plugins/saas-toolkit/skills/saas-crud-completeness,not copied yet
@@ -1514,9 +1492,7 @@ api-scaffolding-fastapi-pro,filippolmt/skills,skills/api-scaffolding-fastapi-pro
 api-scaffolding-graphql-architect,filippolmt/skills,skills/api-scaffolding-graphql-architect,not copied yet
 bughunter-autopilot,filippolmt/skills,skills/bughunter-autopilot,not copied yet
 bughunter-chain,filippolmt/skills,skills/bughunter-chain,not copied yet
-bughunter-diff,filippolmt/skills,skills/bughunter-diff,not copied yet
 bughunter-grill-me,filippolmt/skills,skills/bughunter-grill-me,not copied yet
-bughunter-hunt,filippolmt/skills,skills/bughunter-hunt,not copied yet
 bughunter-intel,filippolmt/skills,skills/bughunter-intel,not copied yet
 bughunter-memory-gc,filippolmt/skills,skills/bughunter-memory-gc,not copied yet
 bughunter-pickup,filippolmt/skills,skills/bughunter-pickup,not copied yet
@@ -1535,7 +1511,6 @@ cicd-automation-devops-troubleshooter,filippolmt/skills,skills/cicd-automation-d
 cicd-automation-kubernetes-architect,filippolmt/skills,skills/cicd-automation-kubernetes-architect,not copied yet
 cicd-automation-terraform-specialist,filippolmt/skills,skills/cicd-automation-terraform-specialist,not copied yet
 cicd-automation-workflow-automate,filippolmt/skills,skills/cicd-automation-workflow-automate,not copied yet
-code-review,filippolmt/skills,skills/code-review,not copied yet
 design-taste-frontend,filippolmt/skills,skills/design-taste-frontend,not copied yet
 developer-essentials-monorepo-architect,filippolmt/skills,skills/developer-essentials-monorepo-architect,not copied yet
 diagram-design,filippolmt/skills,skills/diagram-design,not copied yet
@@ -1546,38 +1521,26 @@ diagram-design-import-excalidraw,filippolmt/skills,skills/diagram-design-import-
 diagram-design-import-mermaid,filippolmt/skills,skills/diagram-design-import-mermaid,not copied yet
 diagram-design-import-plantuml,filippolmt/skills,skills/diagram-design-import-plantuml,not copied yet
 diagram-design-profile,filippolmt/skills,skills/diagram-design-profile,not copied yet
-grill-me,filippolmt/skills,skills/grill-me,not copied yet
 grill-with-docs,filippolmt/skills,skills/grill-with-docs,not copied yet
-grilling,filippolmt/skills,skills/grilling,not copied yet
-handoff,filippolmt/skills,skills/handoff,not copied yet
 impeccable-impeccable-documenter,filippolmt/skills,skills/impeccable-impeccable-documenter,not copied yet
 impeccable-impeccable-finish-reviewer,filippolmt/skills,skills/impeccable-impeccable-finish-reviewer,not copied yet
 impeccable-impeccable-manual-edit-applier,filippolmt/skills,skills/impeccable-impeccable-manual-edit-applier,not copied yet
 impeccable-impeccable-motion-reviewer,filippolmt/skills,skills/impeccable-impeccable-motion-reviewer,not copied yet
-implement-spec,filippolmt/skills,skills/implement-spec,not copied yet
 improve-codebase-architecture,filippolmt/skills,skills/improve-codebase-architecture,not copied yet
 kubernetes-operations-kubernetes-architect,filippolmt/skills,skills/kubernetes-operations-kubernetes-architect,not copied yet
 last30days,filippolmt/skills,skills/last30days,not copied yet
 new-terraform-provider,filippolmt/skills,skills/new-terraform-provider,not copied yet
-printing-press,filippolmt/skills,skills/printing-press,not copied yet
 printing-press-polish,filippolmt/skills,skills/printing-press-polish,not copied yet
 printing-press-reprint,filippolmt/skills,skills/printing-press-reprint,not copied yet
 printing-press-score,filippolmt/skills,skills/printing-press-score,not copied yet
 provider-actions,filippolmt/skills,skills/provider-actions,not copied yet
-provider-docs,filippolmt/skills,skills/provider-docs,not copied yet
 provider-test-patterns,filippolmt/skills,skills/provider-test-patterns,not copied yet
-proximo,filippolmt/skills,skills/proximo,not copied yet
-retro,filippolmt/skills,skills/retro,not copied yet
 run-acceptance-tests,filippolmt/skills,skills/run-acceptance-tests,not copied yet
 settings-validator,filippolmt/skills,skills/settings-validator,not copied yet
 shell-scripting-bash-pro,filippolmt/skills,skills/shell-scripting-bash-pro,not copied yet
 shell-scripting-posix-shell-pro,filippolmt/skills,skills/shell-scripting-posix-shell-pro,not copied yet
-subito-listing,filippolmt/skills,skills/subito-listing,not copied yet
 subito-research,filippolmt/skills,skills/subito-research,not copied yet
 taste-copywriting,filippolmt/skills,skills/taste-copywriting,not copied yet
-tdd,filippolmt/skills,skills/tdd,not copied yet
-triage,filippolmt/skills,skills/triage,not copied yet
-wayfinder,filippolmt/skills,skills/wayfinder,not copied yet
 regards-art-direction,filipwojda/regards-skill,skills/regards-art-direction,not copied yet
 regards-interactions,filipwojda/regards-skill,skills/regards-interactions,not copied yet
 Codebase-Intelligence,FilledDown/Codebase-Intelligence,.,not copied yet
@@ -1591,7 +1554,6 @@ fix-with-evidence,finalize/skills,skills/fix-with-evidence,"not copied yet, repo
 make-verify-skill,finalize/skills,skills/make-verify-skill,"not copied yet, repo has no license file"
 prevent-repeated-mistakes,finalize/skills,skills/prevent-repeated-mistakes,"not copied yet, repo has no license file"
 run-tower,finalize/skills,skills/run-tower,"not copied yet, repo has no license file"
-auditor-de-tarifas,financeailab/skills-financas-br,plugins/auditor-de-tarifas/skills/auditor-de-tarifas,not copied yet
 conciliacao-bancaria,financeailab/skills-financas-br,plugins/conciliacao-bancaria/skills/conciliacao-bancaria,not copied yet
 consulta-da-reforma,financeailab/skills-financas-br,plugins/consulta-da-reforma/skills/consulta-da-reforma,not copied yet
 fluxo-de-caixa-direto,financeailab/skills-financas-br,plugins/fluxo-de-caixa-direto/skills/fluxo-de-caixa-direto,not copied yet
@@ -1881,27 +1843,7 @@ firecrawl-parse,firecrawl/cli,skills/firecrawl-parse,license does not clearly al
 firecrawl-research-index,firecrawl/cli,skills/firecrawl-research-index,license does not clearly allow copying: none
 firecrawl-scrape,firecrawl/cli,skills/firecrawl-scrape,license does not clearly allow copying: none
 firecrawl-search,firecrawl/cli,skills/firecrawl-search,license does not clearly allow copying: none
-brand-identity,firecrawl/firecrawl-claude-plugin,skills/brand-identity,not copied yet
-business-contact-research,firecrawl/firecrawl-claude-plugin,skills/business-contact-research,not copied yet
-coupon-codes,firecrawl/firecrawl-claude-plugin,skills/coupon-codes,not copied yet
-design,firecrawl/firecrawl-claude-plugin,skills/design,not copied yet
-enrich-lead,firecrawl/firecrawl-claude-plugin,skills/enrich-lead,not copied yet
-fantasy-sports,firecrawl/firecrawl-claude-plugin,skills/fantasy-sports,not copied yet
-find-leads,firecrawl/firecrawl-claude-plugin,skills/find-leads,not copied yet
 firecrawl,firecrawl/firecrawl-claude-plugin,skills/firecrawl,not copied yet
-firecrawl-deep-research,firecrawl/firecrawl-claude-plugin,skills/firecrawl-deep-research,not copied yet
-flights-and-hotels,firecrawl/firecrawl-claude-plugin,skills/flights-and-hotels,not copied yet
-job-postings,firecrawl/firecrawl-claude-plugin,skills/job-postings,not copied yet
-local-businesses,firecrawl/firecrawl-claude-plugin,skills/local-businesses,not copied yet
-markets-and-filings,firecrawl/firecrawl-claude-plugin,skills/markets-and-filings,not copied yet
-news-coverage,firecrawl/firecrawl-claude-plugin,skills/news-coverage,not copied yet
-prices-and-plans,firecrawl/firecrawl-claude-plugin,skills/prices-and-plans,not copied yet
-property-listings,firecrawl/firecrawl-claude-plugin,skills/property-listings,not copied yet
-read-docs,firecrawl/firecrawl-claude-plugin,skills/read-docs,not copied yet
-read-literature,firecrawl/firecrawl-claude-plugin,skills/read-literature,not copied yet
-seo-audit,firecrawl/firecrawl-claude-plugin,skills/seo-audit,not copied yet
-shopping,firecrawl/firecrawl-claude-plugin,skills/shopping,not copied yet
-video-transcripts,firecrawl/firecrawl-claude-plugin,skills/video-transcripts,not copied yet
 agent-sessions,fireheartjerry/jerry-skills,skills/agent-sessions,not copied yet
 competitive-systems,fireheartjerry/jerry-skills,skills/competitive-systems,not copied yet
 high-agency,fireheartjerry/jerry-skills,skills/high-agency,not copied yet
@@ -1947,7 +1889,6 @@ oma-brainstorm,first-fluke/oh-my-agent,skills/oma-brainstorm,not copied yet
 oma-db,first-fluke/oh-my-agent,skills/oma-db,not copied yet
 oma-debug,first-fluke/oh-my-agent,skills/oma-debug,not copied yet
 oma-design,first-fluke/oh-my-agent,skills/oma-design,not copied yet
-oma-dev-workflow,first-fluke/oh-my-agent,skills/oma-dev-workflow,not copied yet
 oma-docs,first-fluke/oh-my-agent,skills/oma-docs,not copied yet
 oma-explanation,first-fluke/oh-my-agent,skills/oma-explanation,not copied yet
 oma-frontend,first-fluke/oh-my-agent,skills/oma-frontend,not copied yet
@@ -1970,7 +1911,6 @@ oma-skill-creation,first-fluke/oh-my-agent,skills/oma-skill-creation,not copied 
 oma-slide,first-fluke/oh-my-agent,skills/oma-slide,not copied yet
 oma-tf-infra,first-fluke/oh-my-agent,skills/oma-tf-infra,not copied yet
 oma-translation,first-fluke/oh-my-agent,skills/oma-translation,not copied yet
-oma-unslop,first-fluke/oh-my-agent,skills/oma-unslop,not copied yet
 oma-video,first-fluke/oh-my-agent,skills/oma-video,not copied yet
 oma-voice,first-fluke/oh-my-agent,skills/oma-voice,not copied yet
 fiscalapi-carta-porte,FiscalAPI/fiscalapi-ai,skills/fiscalapi-carta-porte,not copied yet
@@ -1989,7 +1929,6 @@ fish-audio-setup,fishaudio/fish-audio-hermes,skills/fish-audio-setup,not copied 
 fish-audio-translate-voice,fishaudio/fish-audio-hermes,skills/fish-audio-translate-voice,not copied yet
 fish-audio-voice-studio,fishaudio/fish-audio-hermes,skills/fish-audio-voice-studio,not copied yet
 skill,Fisher0012/xiaocai-stock-ai,skill,not copied yet
-ai-system-testing,fishzjp/qa-skills,skills/ai-system-testing,not copied yet
 api-testing,fishzjp/qa-skills,skills/api-testing,not copied yet
 automated-e2e-testing,fishzjp/qa-skills,skills/automated-e2e-testing,not copied yet
 bug-analysis,fishzjp/qa-skills,skills/bug-analysis,not copied yet
@@ -2263,6 +2202,9 @@ score-profile,FlorianBruniaux/github-roast-tpc,skills/score-profile,"not copied 
 suggest-keywords,FlorianBruniaux/github-roast-tpc,skills/suggest-keywords,"not copied yet, repo has no license file"
 effect-v4,Floriferous/tipee-tools,.claude/skills/effect-v4,not copied yet
 tipee,Floriferous/tipee-tools,plugins/tipee/skills/tipee,not copied yet
+always-works-testing,FlorinPopaCodes/claude-marketplace,plugins/always-works-testing,license does not clearly allow copying: NonCommercial
+cognitive-load,FlorinPopaCodes/claude-marketplace,plugins/cognitive-load/skills/cognitive-load,license does not clearly allow copying: NonCommercial
+simplicity,FlorinPopaCodes/claude-marketplace,plugins/simplicity-first/skills/simplicity,license does not clearly allow copying: NonCommercial
 flowrpotdevs-animation,Flowerpotqq/Flowrpot-Roblox-Skills,skills/flowrpotdevs-animation,not copied yet
 flowrpotdevs-cinematics,Flowerpotqq/Flowrpot-Roblox-Skills,skills/flowrpotdevs-cinematics,not copied yet
 flowrpotdevs-model,Flowerpotqq/Flowrpot-Roblox-Skills,skills/flowrpotdevs-model,not copied yet
@@ -2813,18 +2755,13 @@ research-ops,Fmarzochi/EGC,skills/workflows/research-ops,not copied yet
 skill-router,Fmarzochi/EGC,skills/workflows/skill-router,not copied yet
 skill-stocktake,Fmarzochi/EGC,skills/workflows/skill-stocktake,not copied yet
 strategic-compact,Fmarzochi/EGC,skills/workflows/strategic-compact,not copied yet
-beautiful-data-viz,fmschulz/omics-skills,skills/beautiful-data-viz,not copied yet
-bio-annotation,fmschulz/omics-skills,skills/bio-annotation,not copied yet
 bio-interdomain-hgt,fmschulz/omics-skills,skills/bio-interdomain-hgt,not copied yet
-bio-logic,fmschulz/omics-skills,skills/bio-logic,not copied yet
-bio-viromics,fmschulz/omics-skills,skills/bio-viromics,not copied yet
 bioinformatics-project,fmschulz/omics-skills,skills/bioinformatics-project,not copied yet
 crossref-lookup,fmschulz/omics-skills,skills/crossref-lookup,not copied yet
 notebooks,fmschulz/omics-skills,skills/notebooks,not copied yet
 omics-pipeline,fmschulz/omics-skills,skills/omics-pipeline,not copied yet
 polars-dovmed,fmschulz/omics-skills,skills/polars-dovmed,not copied yet
 public-db-lookup,fmschulz/omics-skills,skills/public-db-lookup,not copied yet
-tracking-taxonomy-updates,fmschulz/omics-skills,skills/tracking-taxonomy-updates,not copied yet
 czyjesteldorado-search,fn-jakubkarp/crocthejob,.agents/skills/czyjesteldorado-search,not copied yet
 freehire-search,fn-jakubkarp/crocthejob,.agents/skills/freehire-search,not copied yet
 justjoinit-search,fn-jakubkarp/crocthejob,.agents/skills/justjoinit-search,not copied yet
@@ -3022,7 +2959,6 @@ researchforge-run,forger-labs-hq/researchforge,plugins/researchforge/skills/rese
 researchforge-ship,forger-labs-hq/researchforge,plugins/researchforge/skills/researchforge-ship,not copied yet
 researchforge-start,forger-labs-hq/researchforge,plugins/researchforge/skills/researchforge-start,not copied yet
 researchforge-validate,forger-labs-hq/researchforge,plugins/researchforge/skills/researchforge-validate,not copied yet
-overnight,forger-labs-hq/researchforge,src/researchforge/claude/skills/overnight,not copied yet
 audio-design,ForgeyClap/claude-forge,.claude/skills/audio-design,not copied yet
 brainstorming,ForgeyClap/claude-forge,.claude/skills/brainstorming,not copied yet
 camera-systems,ForgeyClap/claude-forge,.claude/skills/camera-systems,not copied yet
@@ -6444,6 +6380,50 @@ documentation-generation,frankxai/agentic-creator-os,skills/technical/documentat
 monitoring-observability,frankxai/agentic-creator-os,skills/technical/monitoring-observability,not copied yet
 security-hardening,frankxai/agentic-creator-os,skills/technical/security-hardening,not copied yet
 video-script,frankxai/agentic-creator-os,skills/video-script,not copied yet
+luminor-rituals,frankxai/arcanea,.claude/skills/arcanea/luminor-rituals,license does not clearly allow copying: Unrecognised
+agent-orchestration,frankxai/arcanea,.claude/skills/community/agent-orchestration,license does not clearly allow copying: Unrecognised
+creative-writing,frankxai/arcanea,.claude/skills/community/creative-writing,license does not clearly allow copying: Unrecognised
+design-systems,frankxai/arcanea,.claude/skills/community/design-systems,license does not clearly allow copying: Unrecognised
+documentation-patterns,frankxai/arcanea,.claude/skills/community/documentation-patterns,license does not clearly allow copying: Unrecognised
+dialogue-mastery,frankxai/arcanea,.claude/skills/creative/dialogue-mastery,license does not clearly allow copying: Unrecognised
+revision-ritual,frankxai/arcanea,.claude/skills/creative/revision-ritual,license does not clearly allow copying: Unrecognised
+scene-craft,frankxai/arcanea,.claude/skills/creative/scene-craft,license does not clearly allow copying: Unrecognised
+api-design,frankxai/arcanea,.claude/skills/development/api-design,license does not clearly allow copying: Unrecognised
+architecture-patterns,frankxai/arcanea,.claude/skills/development/architecture-patterns,license does not clearly allow copying: Unrecognised
+performance-tuning,frankxai/arcanea,.claude/skills/development/performance-tuning,license does not clearly allow copying: Unrecognised
+refactoring-ritual,frankxai/arcanea,.claude/skills/development/refactoring-ritual,license does not clearly allow copying: Unrecognised
+game-development,frankxai/arcanea,.claude/skills/industry/game-development,license does not clearly allow copying: Unrecognised
+startup-building,frankxai/arcanea,.claude/skills/industry/startup-building,license does not clearly allow copying: Unrecognised
+technical-writing,frankxai/arcanea,.claude/skills/industry/technical-writing,license does not clearly allow copying: Unrecognised
+creative-flow,frankxai/arcanea,.claude/skills/meta/creative-flow,license does not clearly allow copying: Unrecognised
+deep-work,frankxai/arcanea,.claude/skills/meta/deep-work,license does not clearly allow copying: Unrecognised
+skill-mastery,frankxai/arcanea,.claude/skills/meta/skill-mastery,license does not clearly allow copying: Unrecognised
+enterprise-orchestration,frankxai/arcanea,.claude/skills/premium/enterprise-orchestration,license does not clearly allow copying: Commercial
+industry-verticals,frankxai/arcanea,.claude/skills/premium/industry-verticals,license does not clearly allow copying: Commercial
+teacher-mentor,frankxai/arcanea,.claude/skills/premium/teacher-mentor,license does not clearly allow copying: Unrecognised
+teacher-team,frankxai/arcanea,.claude/skills/premium/teacher-team,license does not clearly allow copying: Commercial
+visionary-council,frankxai/arcanea,.claude/skills/premium/visionary-council,license does not clearly allow copying: Unrecognised
+visionary-team,frankxai/arcanea,.claude/skills/premium/visionary-team,license does not clearly allow copying: Commercial
+arcanea-canon,frankxai/arcanea,arcanea-skills-opensource/skills/arcanea/arcanea-canon,license does not clearly allow copying: Unrecognised
+arcanea-creator-academy,frankxai/arcanea,arcanea-skills-opensource/skills/arcanea/arcanea-creator-academy,license does not clearly allow copying: Unrecognised
+arcanea-design-system,frankxai/arcanea,arcanea-skills-opensource/skills/arcanea/arcanea-design-system,license does not clearly allow copying: Unrecognised
+arcanea-lore,frankxai/arcanea,arcanea-skills-opensource/skills/arcanea/arcanea-lore,license does not clearly allow copying: Unrecognised
+arcanea-voice,frankxai/arcanea,arcanea-skills-opensource/skills/arcanea/arcanea-voice,license does not clearly allow copying: Unrecognised
+luminor-wisdom,frankxai/arcanea,arcanea-skills-opensource/skills/arcanea/luminor-wisdom,license does not clearly allow copying: Unrecognised
+prompt-craft,frankxai/arcanea,arcanea-skills-opensource/skills/arcanea/prompt-craft,license does not clearly allow copying: Unrecognised
+character-forge,frankxai/arcanea,arcanea-skills-opensource/skills/creative/character-forge,license does not clearly allow copying: Unrecognised
+story-weave,frankxai/arcanea,arcanea-skills-opensource/skills/creative/story-weave,license does not clearly allow copying: Unrecognised
+systematic-debug,frankxai/arcanea,arcanea-skills-opensource/skills/development/systematic-debug,license does not clearly allow copying: Unrecognised
+crown-gate,frankxai/arcanea,packages/aios/skills/crown-gate,SKILL.md has no name or description
+fire-gate,frankxai/arcanea,packages/aios/skills/fire-gate,SKILL.md has no name or description
+flow-gate,frankxai/arcanea,packages/aios/skills/flow-gate,SKILL.md has no name or description
+foundation-gate,frankxai/arcanea,packages/aios/skills/foundation-gate,SKILL.md has no name or description
+heart-gate,frankxai/arcanea,packages/aios/skills/heart-gate,SKILL.md has no name or description
+shift-gate,frankxai/arcanea,packages/aios/skills/shift-gate,SKILL.md has no name or description
+sight-gate,frankxai/arcanea,packages/aios/skills/sight-gate,SKILL.md has no name or description
+source-gate,frankxai/arcanea,packages/aios/skills/source-gate,SKILL.md has no name or description
+unity-gate,frankxai/arcanea,packages/aios/skills/unity-gate,SKILL.md has no name or description
+voice-gate,frankxai/arcanea,packages/aios/skills/voice-gate,SKILL.md has no name or description
 generative-media-director,frankxai/awesome-motion-design-agent-skills,skills/generative-media-director,not copied yet
 motion-director,frankxai/awesome-motion-design-agent-skills,skills/motion-director,not copied yet
 remotion-video-agent,frankxai/awesome-motion-design-agent-skills,skills/remotion-video-agent,not copied yet
@@ -7236,6 +7216,8 @@ virtual-lab-agent,FreedomIntelligence/OpenClaw-Medical-Skills,skills/virtual-lab
 wearable-analysis-agent,FreedomIntelligence/OpenClaw-Medical-Skills,skills/wearable-analysis-agent,"not copied yet, repo has no license file"
 wikipedia-search,FreedomIntelligence/OpenClaw-Medical-Skills,skills/wikipedia-search,"not copied yet, repo has no license file"
 software-copyright-pipeline,Freedy-FA/software-copyright-pipeline,.,not copied yet
+dbos-golang,FreeForCharity/FFC-EX-aariasblueelephant.org,.agent/skills/dbos-golang,license does not clearly allow copying: NonCommercial
+dbos-python,FreeForCharity/FFC-EX-aariasblueelephant.org,.agent/skills/dbos-python,license does not clearly allow copying: NonCommercial
 font-outline-repair,FreekMencke/claude-skills,plugins/freek-local-skills/skills/font-outline-repair,not copied yet
 handoff,FreekMencke/claude-skills,plugins/freek-local-skills/skills/handoff,not copied yet
 seo-audit,FreekMencke/claude-skills,plugins/freek-local-skills/skills/seo-audit,not copied yet
@@ -7687,7 +7669,6 @@ vectorcraft-sticker-offset-border,full-work-plugins/vectorcraft-plugin,skills/ve
 vectorcraft-svg-cleanup,full-work-plugins/vectorcraft-plugin,skills/vectorcraft-svg-cleanup,not copied yet
 vectorcraft-trace-artwork,full-work-plugins/vectorcraft-plugin,skills/vectorcraft-trace-artwork,not copied yet
 vectorcraft-use,full-work-plugins/vectorcraft-plugin,skills/vectorcraft-use,not copied yet
-copywise,fullmamasha/copywise,skills/copywise,not copied yet
 fsb-design,fullselfbrowsing/FSB,.claude/skills/fsb-design,not copied yet
 graphify,fullselfbrowsing/FSB,.claude/skills/graphify,not copied yet
 fsb,fullselfbrowsing/FSB,plugins/grok-bot/skills/fsb,not copied yet
@@ -7895,13 +7876,8 @@ brainstorming,fusengine/agents,plugins/ai-pilot/skills/brainstorming,not copied 
 challenge,fusengine/agents,plugins/ai-pilot/skills/challenge,not copied yet
 code-quality,fusengine/agents,plugins/ai-pilot/skills/code-quality,not copied yet
 connect-tool,fusengine/agents,plugins/ai-pilot/skills/connect-tool,not copied yet
-elicitation,fusengine/agents,plugins/ai-pilot/skills/elicitation,not copied yet
-exploration,fusengine/agents,plugins/ai-pilot/skills/exploration,not copied yet
-fuse-browser-usage,fusengine/agents,plugins/ai-pilot/skills/fuse-browser-usage,not copied yet
 lead-orchestration,fusengine/agents,plugins/ai-pilot/skills/lead-orchestration,not copied yet
 modularize,fusengine/agents,plugins/ai-pilot/skills/modularize,not copied yet
-pr-summary,fusengine/agents,plugins/ai-pilot/skills/pr-summary,not copied yet
-react-effects-audit,fusengine/agents,plugins/ai-pilot/skills/react-effects-audit,not copied yet
 research,fusengine/agents,plugins/ai-pilot/skills/research,not copied yet
 skill-creator,fusengine/agents,plugins/ai-pilot/skills/skill-creator,not copied yet
 sniper-check,fusengine/agents,plugins/ai-pilot/skills/sniper-check,not copied yet
@@ -7914,24 +7890,17 @@ astro-actions,fusengine/agents,plugins/astro-expert/skills/astro-actions,not cop
 astro-assets,fusengine/agents,plugins/astro-expert/skills/astro-assets,not copied yet
 astro-content,fusengine/agents,plugins/astro-expert/skills/astro-content,not copied yet
 astro-db,fusengine/agents,plugins/astro-expert/skills/astro-db,not copied yet
-astro-deployment,fusengine/agents,plugins/astro-expert/skills/astro-deployment,not copied yet
 astro-i18n,fusengine/agents,plugins/astro-expert/skills/astro-i18n,not copied yet
-astro-integrations,fusengine/agents,plugins/astro-expert/skills/astro-integrations,not copied yet
 astro-islands,fusengine/agents,plugins/astro-expert/skills/astro-islands,not copied yet
-astro-security,fusengine/agents,plugins/astro-expert/skills/astro-security,not copied yet
 astro-seo,fusengine/agents,plugins/astro-expert/skills/astro-seo,not copied yet
-astro-starlight,fusengine/agents,plugins/astro-expert/skills/astro-starlight,not copied yet
 astro-styling,fusengine/agents,plugins/astro-expert/skills/astro-styling,not copied yet
 solid-astro,fusengine/agents,plugins/astro-expert/skills/solid-astro,not copied yet
 map-ecosystem,fusengine/agents,plugins/cartographer/skills/map-ecosystem,not copied yet
 breaking-changes,fusengine/agents,plugins/changelog-watcher/skills/breaking-changes,not copied yet
 changelog-scan,fusengine/agents,plugins/changelog-watcher/skills/changelog-scan,not copied yet
 community-pulse,fusengine/agents,plugins/changelog-watcher/skills/community-pulse,not copied yet
-commit-detection,fusengine/agents,plugins/commit-pro/skills/commit-detection,not copied yet
-commit-optimization,fusengine/agents,plugins/commit-pro/skills/commit-optimization,not copied yet
 git-flow,fusengine/agents,plugins/commit-pro/skills/git-flow,not copied yet
 post-commit,fusengine/agents,plugins/commit-pro/skills/post-commit,not copied yet
-design-android,fusengine/agents,plugins/design-expert/skills/design-android,not copied yet
 design-ios,fusengine/agents,plugins/design-expert/skills/design-ios,not copied yet
 design-method,fusengine/agents,plugins/design-expert/skills/design-method,not copied yet
 design-motion,fusengine/agents,plugins/design-expert/skills/design-motion,not copied yet
@@ -7961,8 +7930,6 @@ devops-virtualization,fusengine/agents,plugins/devops-expert/skills/devops-virtu
 go-architecture,fusengine/agents,plugins/go-expert/skills/go-architecture,not copied yet
 go-concurrency,fusengine/agents,plugins/go-expert/skills/go-concurrency,not copied yet
 go-core-idioms,fusengine/agents,plugins/go-expert/skills/go-core-idioms,not copied yet
-go-testing-quality,fusengine/agents,plugins/go-expert/skills/go-testing-quality,not copied yet
-go-tooling-security,fusengine/agents,plugins/go-expert/skills/go-tooling-security,not copied yet
 hermes-chief-of-staff,fusengine/agents,plugins/hermes-expert/skills/hermes-chief-of-staff,not copied yet
 hermes-core,fusengine/agents,plugins/hermes-expert/skills/hermes-core,not copied yet
 hermes-cron,fusengine/agents,plugins/hermes-expert/skills/hermes-cron,not copied yet
@@ -7976,29 +7943,6 @@ hermes-outbound,fusengine/agents,plugins/hermes-expert/skills/hermes-outbound,no
 hermes-rhythm,fusengine/agents,plugins/hermes-expert/skills/hermes-rhythm,not copied yet
 hermes-security,fusengine/agents,plugins/hermes-expert/skills/hermes-security,not copied yet
 hermes-workspace,fusengine/agents,plugins/hermes-expert/skills/hermes-workspace,not copied yet
-fusecore,fusengine/agents,plugins/laravel-expert/skills/fusecore,not copied yet
-laravel-ai-sdk,fusengine/agents,plugins/laravel-expert/skills/laravel-ai-sdk,not copied yet
-laravel-api,fusengine/agents,plugins/laravel-expert/skills/laravel-api,not copied yet
-laravel-architecture,fusengine/agents,plugins/laravel-expert/skills/laravel-architecture,not copied yet
-laravel-attributes,fusengine/agents,plugins/laravel-expert/skills/laravel-attributes,not copied yet
-laravel-auth,fusengine/agents,plugins/laravel-expert/skills/laravel-auth,not copied yet
-laravel-billing,fusengine/agents,plugins/laravel-expert/skills/laravel-billing,not copied yet
-laravel-blade,fusengine/agents,plugins/laravel-expert/skills/laravel-blade,not copied yet
-laravel-eloquent,fusengine/agents,plugins/laravel-expert/skills/laravel-eloquent,not copied yet
-laravel-i18n,fusengine/agents,plugins/laravel-expert/skills/laravel-i18n,not copied yet
-laravel-jsonapi,fusengine/agents,plugins/laravel-expert/skills/laravel-jsonapi,not copied yet
-laravel-livewire,fusengine/agents,plugins/laravel-expert/skills/laravel-livewire,not copied yet
-laravel-migrations,fusengine/agents,plugins/laravel-expert/skills/laravel-migrations,not copied yet
-laravel-permission,fusengine/agents,plugins/laravel-expert/skills/laravel-permission,not copied yet
-laravel-queues,fusengine/agents,plugins/laravel-expert/skills/laravel-queues,not copied yet
-laravel-reverb,fusengine/agents,plugins/laravel-expert/skills/laravel-reverb,not copied yet
-laravel-scout,fusengine/agents,plugins/laravel-expert/skills/laravel-scout,not copied yet
-laravel-stripe-connect,fusengine/agents,plugins/laravel-expert/skills/laravel-stripe-connect,not copied yet
-laravel-testing,fusengine/agents,plugins/laravel-expert/skills/laravel-testing,not copied yet
-laravel-upgrade-v13,fusengine/agents,plugins/laravel-expert/skills/laravel-upgrade-v13,not copied yet
-laravel-vector-search,fusengine/agents,plugins/laravel-expert/skills/laravel-vector-search,not copied yet
-laravel-vite,fusengine/agents,plugins/laravel-expert/skills/laravel-vite,not copied yet
-solid-php,fusengine/agents,plugins/laravel-expert/skills/solid-php,not copied yet
 marketing-compliance,fusengine/agents,plugins/marketing-expert/skills/marketing-compliance,not copied yet
 marketing-connect,fusengine/agents,plugins/marketing-expert/skills/marketing-connect,not copied yet
 marketing-creative,fusengine/agents,plugins/marketing-expert/skills/marketing-creative,not copied yet
@@ -8014,50 +7958,19 @@ marketing-organic-social,fusengine/agents,plugins/marketing-expert/skills/market
 marketing-research,fusengine/agents,plugins/marketing-expert/skills/marketing-research,not copied yet
 marketing-tiktok-ads,fusengine/agents,plugins/marketing-expert/skills/marketing-tiktok-ads,not copied yet
 marketing-tracking,fusengine/agents,plugins/marketing-expert/skills/marketing-tracking,not copied yet
-motion-art-direction,fusengine/agents,plugins/motion-expert/skills/motion-art-direction,not copied yet
 motion-assets,fusengine/agents,plugins/motion-expert/skills/motion-assets,not copied yet
 motion-craft,fusengine/agents,plugins/motion-expert/skills/motion-craft,not copied yet
-motion-method,fusengine/agents,plugins/motion-expert/skills/motion-method,not copied yet
-motion-render,fusengine/agents,plugins/motion-expert/skills/motion-render,not copied yet
-motion-review,fusengine/agents,plugins/motion-expert/skills/motion-review,not copied yet
 better-auth,fusengine/agents,plugins/nextjs-expert/skills/better-auth,not copied yet
 nextjs-16,fusengine/agents,plugins/nextjs-expert/skills/nextjs-16,not copied yet
-nextjs-i18n,fusengine/agents,plugins/nextjs-expert/skills/nextjs-i18n,not copied yet
-nextjs-server-components,fusengine/agents,plugins/nextjs-expert/skills/nextjs-server-components,not copied yet
-nextjs-shadcn,fusengine/agents,plugins/nextjs-expert/skills/nextjs-shadcn,not copied yet
-nextjs-stack,fusengine/agents,plugins/nextjs-expert/skills/nextjs-stack,not copied yet
-nextjs-tanstack-form,fusengine/agents,plugins/nextjs-expert/skills/nextjs-tanstack-form,not copied yet
-nextjs-tanstack-query,fusengine/agents,plugins/nextjs-expert/skills/nextjs-tanstack-query,not copied yet
-nextjs-zustand,fusengine/agents,plugins/nextjs-expert/skills/nextjs-zustand,not copied yet
 prisma-7,fusengine/agents,plugins/nextjs-expert/skills/prisma-7,not copied yet
-solid-nextjs,fusengine/agents,plugins/nextjs-expert/skills/solid-nextjs,not copied yet
-php-ecosystem-reference,fusengine/agents,plugins/php-expert/skills/php-ecosystem-reference,not copied yet
 php-http-psr,fusengine/agents,plugins/php-expert/skills/php-http-psr,not copied yet
-php-language-modern,fusengine/agents,plugins/php-expert/skills/php-language-modern,not copied yet
-php-quality-tooling,fusengine/agents,plugins/php-expert/skills/php-quality-tooling,not copied yet
 php-standards,fusengine/agents,plugins/php-expert/skills/php-standards,not copied yet
 php-testing,fusengine/agents,plugins/php-expert/skills/php-testing,not copied yet
-agent-design,fusengine/agents,plugins/prompt-engineer/skills/agent-design,not copied yet
-guardrails,fusengine/agents,plugins/prompt-engineer/skills/guardrails,not copied yet
-prompt-creation,fusengine/agents,plugins/prompt-engineer/skills/prompt-creation,not copied yet
 prompt-library,fusengine/agents,plugins/prompt-engineer/skills/prompt-library,not copied yet
 prompt-optimization,fusengine/agents,plugins/prompt-engineer/skills/prompt-optimization,not copied yet
-prompt-testing,fusengine/agents,plugins/prompt-engineer/skills/prompt-testing,not copied yet
 react-19,fusengine/agents,plugins/react-expert/skills/react-19,not copied yet
 react-forms,fusengine/agents,plugins/react-expert/skills/react-forms,not copied yet
-react-i18n,fusengine/agents,plugins/react-expert/skills/react-i18n,not copied yet
-react-shadcn,fusengine/agents,plugins/react-expert/skills/react-shadcn,not copied yet
-react-state,fusengine/agents,plugins/react-expert/skills/react-state,not copied yet
-react-tanstack-router,fusengine/agents,plugins/react-expert/skills/react-tanstack-router,not copied yet
 react-testing,fusengine/agents,plugins/react-expert/skills/react-testing,not copied yet
-solid-react,fusengine/agents,plugins/react-expert/skills/solid-react,not copied yet
-rust-async-concurrency,fusengine/agents,plugins/rust-expert/skills/rust-async-concurrency,not copied yet
-rust-core-language,fusengine/agents,plugins/rust-expert/skills/rust-core-language,not copied yet
-rust-ecosystem-crates,fusengine/agents,plugins/rust-expert/skills/rust-ecosystem-crates,not copied yet
-rust-error-handling,fusengine/agents,plugins/rust-expert/skills/rust-error-handling,not copied yet
-rust-testing-quality,fusengine/agents,plugins/rust-expert/skills/rust-testing-quality,not copied yet
-rust-tooling-cicd,fusengine/agents,plugins/rust-expert/skills/rust-tooling-cicd,not copied yet
-rust-web-backend,fusengine/agents,plugins/rust-expert/skills/rust-web-backend,not copied yet
 science-accounting,fusengine/agents,plugins/science-expert/skills/science-accounting,not copied yet
 science-algorithm-design,fusengine/agents,plugins/science-expert/skills/science-algorithm-design,not copied yet
 science-anomaly-detection,fusengine/agents,plugins/science-expert/skills/science-anomaly-detection,not copied yet
@@ -8075,7 +7988,6 @@ science-statistics-forecasting,fusengine/agents,plugins/science-expert/skills/sc
 science-units-geodesy,fusengine/agents,plugins/science-expert/skills/science-units-geodesy,not copied yet
 agentic-security,fusengine/agents,plugins/security-expert/skills/agentic-security,not copied yet
 auth-audit,fusengine/agents,plugins/security-expert/skills/auth-audit,not copied yet
-cve-research,fusengine/agents,plugins/security-expert/skills/cve-research,not copied yet
 dependency-audit,fusengine/agents,plugins/security-expert/skills/dependency-audit,not copied yet
 security-headers,fusengine/agents,plugins/security-expert/skills/security-headers,not copied yet
 security-scan,fusengine/agents,plugins/security-expert/skills/security-scan,not copied yet
@@ -8103,10 +8015,8 @@ seo-video,fusengine/agents,plugins/seo/skills/seo-video,not copied yet
 shadcn-components,fusengine/agents,plugins/shadcn-expert/skills/shadcn-components,not copied yet
 shadcn-detection,fusengine/agents,plugins/shadcn-expert/skills/shadcn-detection,not copied yet
 shadcn-migration,fusengine/agents,plugins/shadcn-expert/skills/shadcn-migration,not copied yet
-shadcn-registries,fusengine/agents,plugins/shadcn-expert/skills/shadcn-registries,not copied yet
 shadcn-theming,fusengine/agents,plugins/shadcn-expert/skills/shadcn-theming,not copied yet
 solid-csharp,fusengine/agents,plugins/solid/skills/solid-csharp,not copied yet
-solid-detection,fusengine/agents,plugins/solid/skills/solid-detection,not copied yet
 solid-generic,fusengine/agents,plugins/solid/skills/solid-generic,not copied yet
 solid-go,fusengine/agents,plugins/solid/skills/solid-go,not copied yet
 solid-java,fusengine/agents,plugins/solid/skills/solid-java,not copied yet
@@ -8115,51 +8025,9 @@ solid-ruby,fusengine/agents,plugins/solid/skills/solid-ruby,not copied yet
 solid-rust,fusengine/agents,plugins/solid/skills/solid-rust,not copied yet
 apple-frameworks,fusengine/agents,plugins/swift-apple-expert/skills/apple-frameworks,not copied yet
 apple-intelligence,fusengine/agents,plugins/swift-apple-expert/skills/apple-intelligence,not copied yet
-build-distribution,fusengine/agents,plugins/swift-apple-expert/skills/build-distribution,not copied yet
 graphics-games,fusengine/agents,plugins/swift-apple-expert/skills/graphics-games,not copied yet
-ios,fusengine/agents,plugins/swift-apple-expert/skills/ios,not copied yet
-ipados,fusengine/agents,plugins/swift-apple-expert/skills/ipados,not copied yet
-macos,fusengine/agents,plugins/swift-apple-expert/skills/macos,not copied yet
-mcp-tools,fusengine/agents,plugins/swift-apple-expert/skills/mcp-tools,not copied yet
 media-vision,fusengine/agents,plugins/swift-apple-expert/skills/media-vision,not copied yet
-solid-swift,fusengine/agents,plugins/swift-apple-expert/skills/solid-swift,not copied yet
-swift-core,fusengine/agents,plugins/swift-apple-expert/skills/swift-core,not copied yet
-swiftui-core,fusengine/agents,plugins/swift-apple-expert/skills/swiftui-core,not copied yet
-tvos,fusengine/agents,plugins/swift-apple-expert/skills/tvos,not copied yet
-visionos,fusengine/agents,plugins/swift-apple-expert/skills/visionos,not copied yet
-watchos,fusengine/agents,plugins/swift-apple-expert/skills/watchos,not copied yet
-tailwindcss-accessibility,fusengine/agents,plugins/tailwindcss/skills/tailwindcss-accessibility,not copied yet
-tailwindcss-backgrounds,fusengine/agents,plugins/tailwindcss/skills/tailwindcss-backgrounds,not copied yet
-tailwindcss-borders,fusengine/agents,plugins/tailwindcss/skills/tailwindcss-borders,not copied yet
-tailwindcss-core,fusengine/agents,plugins/tailwindcss/skills/tailwindcss-core,not copied yet
-tailwindcss-custom-styles,fusengine/agents,plugins/tailwindcss/skills/tailwindcss-custom-styles,not copied yet
-tailwindcss-effects,fusengine/agents,plugins/tailwindcss/skills/tailwindcss-effects,not copied yet
-tailwindcss-interactivity,fusengine/agents,plugins/tailwindcss/skills/tailwindcss-interactivity,not copied yet
-tailwindcss-layout,fusengine/agents,plugins/tailwindcss/skills/tailwindcss-layout,not copied yet
-tailwindcss-responsive,fusengine/agents,plugins/tailwindcss/skills/tailwindcss-responsive,not copied yet
-tailwindcss-sizing,fusengine/agents,plugins/tailwindcss/skills/tailwindcss-sizing,not copied yet
-tailwindcss-spacing,fusengine/agents,plugins/tailwindcss/skills/tailwindcss-spacing,not copied yet
-tailwindcss-transforms,fusengine/agents,plugins/tailwindcss/skills/tailwindcss-transforms,not copied yet
-tailwindcss-typography,fusengine/agents,plugins/tailwindcss/skills/tailwindcss-typography,not copied yet
-tailwindcss-utilities,fusengine/agents,plugins/tailwindcss/skills/tailwindcss-utilities,not copied yet
-tailwindcss-utility-classes,fusengine/agents,plugins/tailwindcss/skills/tailwindcss-utility-classes,not copied yet
-tailwindcss-v4,fusengine/agents,plugins/tailwindcss/skills/tailwindcss-v4,not copied yet
-solid-tanstack-start,fusengine/agents,plugins/tanstack-start-expert/skills/solid-tanstack-start,not copied yet
-start-auth,fusengine/agents,plugins/tanstack-start-expert/skills/start-auth,not copied yet
-start-core,fusengine/agents,plugins/tanstack-start-expert/skills/start-core,not copied yet
-start-deployment,fusengine/agents,plugins/tanstack-start-expert/skills/start-deployment,not copied yet
-start-execution-model,fusengine/agents,plugins/tanstack-start-expert/skills/start-execution-model,not copied yet
-start-middleware,fusengine/agents,plugins/tanstack-start-expert/skills/start-middleware,not copied yet
-start-routing-data,fusengine/agents,plugins/tanstack-start-expert/skills/start-routing-data,not copied yet
-start-server-functions,fusengine/agents,plugins/tanstack-start-expert/skills/start-server-functions,not copied yet
-start-server-routes,fusengine/agents,plugins/tanstack-start-expert/skills/start-server-routes,not copied yet
 ts-config,fusengine/agents,plugins/typescript-expert/skills/ts-config,not copied yet
-ts-language-patterns,fusengine/agents,plugins/typescript-expert/skills/ts-language-patterns,not copied yet
-ts-lint-format,fusengine/agents,plugins/typescript-expert/skills/ts-lint-format,not copied yet
-ts-packaging,fusengine/agents,plugins/typescript-expert/skills/ts-packaging,not copied yet
-ts-runtime-bun,fusengine/agents,plugins/typescript-expert/skills/ts-runtime-bun,not copied yet
-ts-runtime-node,fusengine/agents,plugins/typescript-expert/skills/ts-runtime-node,not copied yet
-ts-testing,fusengine/agents,plugins/typescript-expert/skills/ts-testing,not copied yet
 find-agent-skills,futantan/agent-skills.md,skills/find-agent-skills,"not copied yet, repo has no license file"
 magic-art,FutrixDev/magic-art-skill,skills/magic-art,not copied yet
 legible-explainer,FutureAtoms/karpathy-ladder,skills/legible-explainer,not copied yet

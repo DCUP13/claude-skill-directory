@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "id": "curio-index",
+  "version": "1.0.0",
+  "label": "Curio Index",
+  "traits": {
+    "medium": "collector's flat lay",
+    "palette": [
+      "#F4EAD6",
+      "#1F435D",
+      "#B2402C",
+      "#B4965F",
+      "#83B2A5"
+    ],
+    "texture": "Crisp die-cut edges, worn labels, patina and subtle paper grain",
+    "composition": "Arrange related specimens around one hero object. Vary scale while keeping gaps clear and labels sparse",
+    "lighting": "Soft overhead light with short consistent contact shadows"
+  },
+  "avoid": [
+    "overlapping inventories",
+    "brand marks",
+    "unrequested lettering"
+  ],
+  "review_checks": [
+    "Objects read individually at thumbnail size",
+    "The subject remains recognizable at the intended size",
+    "Check any requested text character by character"
+  ],
+  "limitations": [
+    "Counts and catalog numbers require manual checking."
+  ]
+}

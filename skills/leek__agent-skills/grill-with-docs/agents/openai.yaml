@@ -1,0 +1,5 @@
+interface:
+  display_name: "Grill With Docs"
+  short_description: "Run a grilling session that captures terms in GLOSSARY.md and decisions as ADRs as they land"
+policy:
+  allow_implicit_invocation: false

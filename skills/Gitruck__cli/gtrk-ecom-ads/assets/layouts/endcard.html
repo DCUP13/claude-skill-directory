@@ -1,0 +1,77 @@
+<!--
+版式骨架 · 收尾卡（零槽位满屏卡）——起点，不是成品；长相全部来自 theme.css 的主题变量。
+
+适用内容形态：片尾最后一两句口播把"是什么 + 为什么买 + 多少钱 / 什么规格"收在一起（例如"到手五十九，三种颜色随便挑"）。
+别用：片尾口播只是一句情绪话、没有可落版的信息（让最后一镜产品画面自己收）；
+      想在收尾放产品主视觉（改成带槽位的收尾：照数字卡骨架，底轨产品画面满幅 + 下方衬底，把这里的文字搬过去）；
+      屏上要写口播里没说的话（满屏卡屏上文字只用口播原话；品名口播没说就别上，或改成带槽位的收尾在小签里带）。
+
+结构：整幅纯排版，开窗 0.35 秒内落位：上方一行小字（系列 / 品类，可删）、大字品名、一道强调色短线、
+      两行卖点短句随口播逐句亮起，最后价格或规格落成一枚强调色胶囊。屏上已写着口播内容，说到第一句卖点起字幕隐藏。
+
+要替换的地方：
+  1. 规格段 id / stage / window：用 scaffold 产出的值覆盖，别手改（scaffold 给满屏卡的骨架只有 subs，照它）；
+  2. anchors.k1–k3：两句卖点与价格 / 规格那句的关键词，从原句逐字抄；
+  3. 屏上文本 {{…}}：都从口播原话摘（品名、两句卖点、价格或规格），每行不超过 10 个字；
+  4. 只有一句卖点：删 lo-l2 与 k2，把胶囊上移到 1010；
+  5. #cap 的 class：换成工程字幕同款的字幕类（满屏卡底色是 --bg，若字幕是浅色字，给字幕类加贴字宽的半透明底条，
+     并写 span:empty 去掉空档里的小块，见 /gtrk-composite「字幕底条的空档」）。
+
+槽位怎么绑：零槽位——只有字幕输入 subs，不用也要留着（删掉 build 报 $.slots 必须为非空对象）；MUST NOT 为它造产品或讲者画框。
+指引下单类话术（"点下方链接"）默认不上屏：送审稿共同规则把它列进"不出现"时更不能加。
+横屏（1920×1080）：stage 换 [1920,1080]；整组文字居中，左右各留 240 以上；lo-title 字号可到 128；所有 top 按 1080 高重排
+        （例 小字 250 / 品名 330 / 短线 480 / 卖点 530、610 / 胶囊 720）；#cap 用工程字幕类的横屏位置。
+-->
+<script type="application/x-cp-spec">
+{
+  "id": "cp-wNN",
+  "stage": [1080, 1920],
+  "window": [0, 4],
+  "takeover": ["subtitles", "overlay"],
+  "slots": {
+    "subs": { "bind": { "kind": "text", "source": "subtitles" }, "label": "字幕" }
+  },
+  "anchors": {
+    "k1": ["{{句 id}}", "{{卖点 1 的关键词}}"],
+    "k2": ["{{句 id}}", "{{卖点 2 的关键词}}"],
+    "k3": ["{{句 id}}", "{{价格或规格的说法}}"]
+  }
+}
+</script>
+<style>
+  .lo-kicker { left: 0; top: 560px; width: 1080px; text-align: center; white-space: nowrap;
+    font-family: var(--font); font-weight: 600; font-size: 36px; letter-spacing: .4em; color: var(--muted); }
+  .lo-title { left: 0; top: 640px; width: 1080px; text-align: center; white-space: nowrap;
+    font-family: var(--font-serif); font-weight: 800; font-size: 112px; line-height: 1.15; letter-spacing: .06em; color: var(--ink); }
+  .lo-bar { left: 480px; top: 820px; width: 120px; height: 8px; border-radius: 4px; background: var(--accent); }
+  .lo-line { left: 0; width: 1080px; text-align: center; white-space: nowrap;
+    font-family: var(--font-serif); font-weight: 700; font-size: 60px; letter-spacing: .08em; color: var(--ink); }
+  .lo-offer { top: 1110px; height: 120px; line-height: 120px; padding: 0 56px; border-radius: 60px; white-space: nowrap;
+    background: var(--accent); color: var(--bg); font-family: var(--font-serif); font-weight: 800; font-size: 68px; letter-spacing: .06em; }
+  #cap { left: 60px; width: 960px; top: 1613px; height: auto; white-space: normal; line-height: 1.4; }
+</style>
+<div class="bed"></div>
+<div id="lo-kicker" class="lo-kicker" data-layer="front">{{系列 / 品类（可删）}}</div>
+<div id="lo-title" class="lo-title" data-layer="front">{{品名}}</div>
+<div id="lo-bar" class="lo-bar" data-layer="front"></div>
+<div id="lo-l1" class="lo-line" data-layer="front" style="top: 880px">{{卖点短句 1}}</div>
+<div id="lo-l2" class="lo-line" data-layer="front" style="top: 975px">{{卖点短句 2}}</div>
+<div id="lo-offer" class="lo-offer" data-layer="front">{{价格或规格一句}}</div>
+<div id="cap" class="cap" data-layer="front"></div>
+<script>
+const { A, prog, look, reveal, caption, ease, $ } = CP;
+CP.render = (t) => {
+  const enter = prog(t, 0, 0.35, ease.out);
+  look("lo-kicker", enter);
+  look("lo-title", enter, 0, 30 * (1 - enter), 0.94 + 0.06 * enter);
+  look("lo-bar", prog(t, 0.15, 0.3, ease.out));
+  reveal("lo-l1", prog(t, A("k1") - 0.15, 0.35, ease.out));
+  reveal("lo-l2", prog(t, A("k2") - 0.15, 0.35, ease.out));
+  /* 胶囊按自身宽度水平居中（宽度随文字变） */
+  const offer = $("lo-offer");
+  offer.style.left = Math.round((1080 - offer.offsetWidth) / 2) + "px";
+  const p = prog(t, A("k3") - 0.12, 0.3, ease.out);
+  look(offer, p, 0, 0, 0.85 + 0.15 * p);
+  caption("cap", "subs", t, [], [[A("k1") - 0.3, 999]]);
+};
+</script>

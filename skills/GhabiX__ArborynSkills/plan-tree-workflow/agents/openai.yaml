@@ -1,0 +1,3 @@
+display_name: Plan Tree Workflow
+short_description: Manage complex staged work as a resumable execution tree.
+default_prompt: Use a plan tree for this complex task so progress, gates, and commit slices survive compaction or handoff.

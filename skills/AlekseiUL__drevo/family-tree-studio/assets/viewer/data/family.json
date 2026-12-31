@@ -1,0 +1,527 @@
+{
+  "title": "Семья Листовых",
+  "rootPerson": "mira",
+  "demo": true,
+  "fictional": true,
+  "persons": [
+    {
+      "id": "l1",
+      "name": "Леонид Листов",
+      "birthYear": 1935,
+      "deathYear": 2002,
+      "lifeStatus": "deceased",
+      "confidence": "documented",
+      "place": "Лиственный — вымышленный город",
+      "sourceLabel": "Полностью вымышленный демонстрационный пример",
+      "evidence": [
+        {
+          "claimId": "claim-l1-birth",
+          "statement": "Леонид Листов родился в 1935 году.",
+          "status": "documented",
+          "sources": [
+            {
+              "id": "demo-birth-l1",
+              "title": "Вымышленная запись о рождении",
+              "url": "https://example.invalid/drevo/birth-l1",
+              "locator": "Учебная книга, страница 12, запись 4. Реального документа нет.",
+              "reading": "Учебная строка: «Леонид Листов, 1935 год».",
+              "reasoning": "В демонстрации запись отнесена к этому человеку; реальная идентификация не проводилась.",
+              "information": "primary",
+              "type": "direct"
+            }
+          ],
+          "conflicts": [],
+          "conclusion": {
+            "text": "В вымышленной карточке сохранён год 1935.",
+            "reasoning": "Это учебный пример привязки одного события к записи.",
+            "limitations": "Материалы придуманы и ничего не говорят о реальных людях."
+          }
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "name": "Надежда Листова",
+      "birthYear": 1938,
+      "deathYear": 2012,
+      "lifeStatus": "deceased",
+      "confidence": "reported",
+      "place": "Лиственный — вымышленный город",
+      "sourceLabel": "Полностью вымышленный демонстрационный пример"
+    },
+    {
+      "id": "t1",
+      "name": "Оскар Тестов",
+      "birthYear": 1936,
+      "lifeStatus": "unknown",
+      "confidence": "hypothesis",
+      "place": "Лиственный — вымышленный город",
+      "sourceLabel": "Полностью вымышленный демонстрационный пример"
+    },
+    {
+      "id": "candidate",
+      "name": "Ян Черновик",
+      "birthYear": 1902,
+      "lifeStatus": "unknown",
+      "confidence": "hypothesis",
+      "publicNote": "Учебный кандидат. Связь с семьёй пока не установлена.",
+      "place": "Лиственный — вымышленный город",
+      "sourceLabel": "Полностью вымышленный демонстрационный пример"
+    },
+    {
+      "id": "gleb",
+      "name": "Глеб Листов",
+      "birthYear": 1961,
+      "lifeStatus": "living",
+      "confidence": "reported",
+      "place": "Лиственный — вымышленный город",
+      "sourceLabel": "Полностью вымышленный демонстрационный пример",
+      "dossier": {
+        "biography": "Глеб Листов — полностью вымышленный персонаж учебного дерева. В демонстрационной истории он родился в 1961 году в городе Лиственном, интересовался историей вещей и семейной памятью.\n\nВ этой карточке собраны описание жизни, учебные изображения, документы, расшифровки и отдельные находки. Они показывают устройство продукта и не относятся к реальным людям.",
+        "activity": "1983–1991 · преподавал историю и собирал школьную летопись.\n\n1992–2004 · работал хранителем учебной музейной коллекции: описывал письма, предметы и подписи на фотографиях.\n\n2005–2018 · проводил мастерскую семейной памяти: учил делать копии документов, сохранять оригиналы и записывать происхождение находок. Год начала мастерской в учебных источниках расходится — см. «Находки».\n\nВсе занятия, места и периоды придуманы для демонстрации.",
+        "materials": [
+          {
+            "id": "gleb-workshop",
+            "title": "Мастерская: учебная иллюстрация",
+            "kind": "photo",
+            "description": "Иллюстрация рабочего стола для вымышленной истории Глеба. Это рисунок, созданный для демо, а не фотография человека или реальной мастерской.",
+            "date": "2026-11-11",
+            "sourceId": "",
+            "sourceLabel": "Авторские демонстрационные материалы Древа",
+            "sourceUrl": "",
+            "locator": "Учебная коллекция, DEMO-GL-01. Условный шифр; реального архивного дела нет.",
+            "rights": "Авторский учебный материал Drevo contributors. Лицензия MIT проекта. Не исторический источник.",
+            "path": "assets/materials/gleb-workshop.png",
+            "url": "",
+            "fileName": "gleb-workshop.png",
+            "mediaType": "image/png",
+            "size": 118976,
+            "sha256": "082c05cc0bb8894ecf1815ee05ef3a07841d5c7f128c5067b042c82d08f88bac"
+          },
+          {
+            "id": "gleb-archive-card",
+            "title": "Учебная карточка деятельности",
+            "kind": "document",
+            "description": "Одностраничный PDF с вымышленными этапами работы. Показывает, как хранить и открывать архивный материал рядом с человеком.",
+            "date": "2026-11-11",
+            "sourceId": "",
+            "sourceLabel": "Авторские демонстрационные материалы Древа",
+            "sourceUrl": "",
+            "locator": "Учебная коллекция, DEMO-GL-01. Условный шифр; реального архивного дела нет.",
+            "rights": "Авторский учебный материал Drevo contributors. Лицензия MIT проекта. Не исторический источник.",
+            "path": "assets/materials/gleb-archive-card.pdf",
+            "url": "",
+            "fileName": "gleb-archive-card.pdf",
+            "mediaType": "application/pdf",
+            "size": 13966,
+            "sha256": "6688ca85ac4d69ee6144e6f863df50b3ca8d3c4688de1da5254299c1025d044b"
+          },
+          {
+            "id": "gleb-transcription",
+            "title": "Текст учебной карточки",
+            "kind": "document",
+            "description": "Отдельная набранная расшифровка. OCR и чтение рукописи не выполнялись; текст создан специально для примера.",
+            "date": "2026-11-11",
+            "sourceId": "",
+            "sourceLabel": "Авторские демонстрационные материалы Древа",
+            "sourceUrl": "",
+            "locator": "Учебная коллекция, DEMO-GL-01. Условный шифр; реального архивного дела нет.",
+            "rights": "Авторский учебный материал Drevo contributors. Лицензия MIT проекта. Не исторический источник.",
+            "path": "assets/materials/gleb-transcription.txt",
+            "url": "",
+            "fileName": "gleb-transcription.txt",
+            "mediaType": "text/plain",
+            "size": 1122,
+            "sha256": "096e88136f1e49ca6e1f845fd4a8cceb7cf9d213f34b8936bf352c09467b1c4a"
+          },
+          {
+            "id": "gleb-catalog-link",
+            "title": "Пример ссылки на каталог",
+            "kind": "other",
+            "description": "Учебная внешняя ссылка. Домен example.invalid намеренно не существует; реальный архивный каталог здесь не подразумевается.",
+            "date": "",
+            "sourceId": "",
+            "sourceLabel": "Пример структуры ссылки",
+            "sourceUrl": "",
+            "locator": "Вымышленная запись DEMO-GL-01",
+            "rights": "Внешний учебный указатель; файл не скачивался.",
+            "url": "https://example.invalid/drevo/catalog/DEMO-GL-01"
+          }
+        ],
+        "findings": [
+          {
+            "claimId": "claim-gleb-work",
+            "statement": "В учебной биографии Глеб в 1983–1991 годах преподавал историю.",
+            "status": "documented",
+            "assertionLabel": "Деятельность: преподавание истории, 1983–1991",
+            "sources": [
+              {
+                "id": "demo-gleb-activity",
+                "title": "Учебная карточка деятельности Глеба",
+                "url": "",
+                "locator": "Демонстрационный PDF, страница 1, раздел «Жизнь и деятельность». Реального документа нет.",
+                "reading": "1983–1991 — преподаватель истории.",
+                "reasoning": "Учебная строка прямо называет занятие и период. Файл придуман для демонстрации и ничего не подтверждает о настоящих людях.",
+                "information": "undetermined",
+                "type": "direct",
+                "form": "authored",
+                "accessedAt": "2026-11-11",
+                "negativeScope": ""
+              }
+            ],
+            "conflicts": [],
+            "conclusion": null
+          },
+          {
+            "claimId": "claim-gleb-workshop-date",
+            "statement": "Начало мастерской семейной памяти могло относиться к 2004 или 2005 году.",
+            "status": "hypothesis",
+            "assertionLabel": "Деятельность: год начала мастерской требует уточнения",
+            "sources": [
+              {
+                "id": "demo-gleb-workshop-story",
+                "title": "Вымышленный семейный рассказ",
+                "url": "",
+                "locator": "Учебная заметка 2; запись интервью не существует.",
+                "reading": "В одном придуманном рассказе назван 2004 год, в карточке — 2005.",
+                "reasoning": "Разные годы сохраняются как противоречие. Наличие двух файлов не позволяет выбрать один год автоматически.",
+                "information": "undetermined",
+                "type": "indirect",
+                "form": "authored",
+                "accessedAt": "2026-11-11",
+                "negativeScope": ""
+              }
+            ],
+            "conflicts": [
+              {
+                "description": "Учебный рассказ и карточка называют разные годы начала мастерской: 2004 и 2005.",
+                "status": "open",
+                "resolution": ""
+              }
+            ],
+            "conclusion": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "vera",
+      "name": "Вера Листова",
+      "birthYear": 1964,
+      "lifeStatus": "living",
+      "confidence": "reported",
+      "aliases": [
+        "Вера Тестова"
+      ],
+      "place": "Лиственный — вымышленный город",
+      "sourceLabel": "Полностью вымышленный демонстрационный пример"
+    },
+    {
+      "id": "zoya",
+      "name": "Зоя Тестова",
+      "birthYear": 1968,
+      "lifeStatus": "living",
+      "confidence": "reported",
+      "place": "Лиственный — вымышленный город",
+      "sourceLabel": "Полностью вымышленный демонстрационный пример"
+    },
+    {
+      "id": "mira",
+      "name": "Мира Листова",
+      "birthYear": 1991,
+      "lifeStatus": "living",
+      "confidence": "reported",
+      "place": "Лиственный — вымышленный город",
+      "sourceLabel": "Полностью вымышленный демонстрационный пример",
+      "dossier": {
+        "biography": "Мира — вымышленная главная героиня этого дерева. В учебной истории она собирает семейные воспоминания и помогает подписывать найденные документы.",
+        "activity": "Для примера заполненного досье откройте карточку Глеба Листова: там собраны описание деятельности, иллюстрация, PDF, расшифровка и противоречивые находки.",
+        "materials": [],
+        "findings": []
+      }
+    },
+    {
+      "id": "semen",
+      "name": "Семён Листов",
+      "birthYear": 1994,
+      "lifeStatus": "living",
+      "confidence": "reported",
+      "place": "Лиственный — вымышленный город",
+      "sourceLabel": "Полностью вымышленный демонстрационный пример"
+    }
+  ],
+  "families": [],
+  "relationships": [],
+  "connections": [
+    {
+      "id": "roots-l1-gleb",
+      "a": "l1",
+      "b": "gleb",
+      "type": "parent-child",
+      "confidence": "documented",
+      "claimIds": [
+        "claim-roots-l1-gleb"
+      ],
+      "evidence": [
+        {
+          "claimId": "claim-roots-l1-gleb",
+          "statement": "Леонид Листов назван отцом Глеба Листова.",
+          "status": "documented",
+          "sources": [
+            {
+              "id": "demo-source-roots-l1-gleb",
+              "title": "Вымышленная запись для демонстрации Древа",
+              "url": "https://example.invalid/drevo/roots-l1-gleb",
+              "locator": "Учебная коллекция, запись roots-l1-gleb, строка 1. Реального документа нет.",
+              "reading": "Леонид Листов назван отцом Глеба Листова.",
+              "reasoning": "В этом искусственном примере запись прямо называет двух людей и отношение между ними. В настоящем исследовании нужно отдельно проверить личности и происхождение записи.",
+              "information": "primary",
+              "type": "direct",
+              "form": "authored",
+              "accessedAt": "2026-11-11"
+            }
+          ],
+          "conflicts": [],
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "id": "roots-l2-gleb",
+      "a": "l2",
+      "b": "gleb",
+      "type": "parent-child",
+      "confidence": "reported",
+      "claimIds": [
+        "claim-roots-l2-gleb"
+      ],
+      "evidence": [
+        {
+          "claimId": "claim-roots-l2-gleb",
+          "statement": "Надежда Листова названа матерью Глеба Листова.",
+          "status": "family-story",
+          "sources": [
+            {
+              "id": "demo-source-roots-l2-gleb",
+              "title": "Вымышленная запись для демонстрации Древа",
+              "url": "https://example.invalid/drevo/roots-l2-gleb",
+              "locator": "Учебная коллекция, запись roots-l2-gleb, строка 1. Реального документа нет.",
+              "reading": "Надежда Листова названа матерью Глеба Листова.",
+              "reasoning": "В этом искусственном примере запись прямо называет двух людей и отношение между ними. В настоящем исследовании нужно отдельно проверить личности и происхождение записи.",
+              "information": "undetermined",
+              "type": "direct",
+              "form": "authored",
+              "accessedAt": "2026-11-11"
+            }
+          ],
+          "conflicts": [],
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "id": "trace-t1-vera",
+      "a": "t1",
+      "b": "vera",
+      "type": "parent-child",
+      "confidence": "hypothesis",
+      "claimIds": [
+        "claim-trace-t1-vera"
+      ],
+      "evidence": [
+        {
+          "claimId": "claim-trace-t1-vera",
+          "statement": "Оскар Тестов назван отцом Веры Листовой.",
+          "status": "hypothesis",
+          "sources": [
+            {
+              "id": "demo-source-trace-t1-vera",
+              "title": "Вымышленная запись для демонстрации Древа",
+              "url": "https://example.invalid/drevo/trace-t1-vera",
+              "locator": "Учебная коллекция, запись trace-t1-vera, строка 1. Реального документа нет.",
+              "reading": "В учебной записи встречаются совпадающие имена, но нет достаточных сведений для окончательного отождествления.",
+              "reasoning": "Совпадение допускает такую связь, но не исключает однофамильцев. До проверки второй независимой записи это гипотеза.",
+              "information": "undetermined",
+              "type": "indirect",
+              "form": "authored",
+              "accessedAt": "2026-11-11"
+            }
+          ],
+          "conflicts": [],
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "id": "home-gleb-mira",
+      "a": "gleb",
+      "b": "mira",
+      "type": "parent-child",
+      "confidence": "documented",
+      "claimIds": [
+        "claim-home-gleb-mira"
+      ],
+      "evidence": [
+        {
+          "claimId": "claim-home-gleb-mira",
+          "statement": "Глеб Листов назван отцом Миры Листовой.",
+          "status": "documented",
+          "sources": [
+            {
+              "id": "demo-source-home-gleb-mira",
+              "title": "Вымышленная запись для демонстрации Древа",
+              "url": "https://example.invalid/drevo/home-gleb-mira",
+              "locator": "Учебная коллекция, запись home-gleb-mira, строка 1. Реального документа нет.",
+              "reading": "Глеб Листов назван отцом Миры Листовой.",
+              "reasoning": "В этом искусственном примере запись прямо называет двух людей и отношение между ними. В настоящем исследовании нужно отдельно проверить личности и происхождение записи.",
+              "information": "primary",
+              "type": "direct",
+              "form": "authored",
+              "accessedAt": "2026-11-11"
+            }
+          ],
+          "conflicts": [],
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "id": "home-gleb-semen",
+      "a": "gleb",
+      "b": "semen",
+      "type": "parent-child",
+      "confidence": "reported",
+      "claimIds": [
+        "claim-home-gleb-semen"
+      ],
+      "evidence": [
+        {
+          "claimId": "claim-home-gleb-semen",
+          "statement": "Глеб Листов назван отцом Семёна Листова.",
+          "status": "family-story",
+          "sources": [
+            {
+              "id": "demo-source-home-gleb-semen",
+              "title": "Вымышленная запись для демонстрации Древа",
+              "url": "https://example.invalid/drevo/home-gleb-semen",
+              "locator": "Учебная коллекция, запись home-gleb-semen, строка 1. Реального документа нет.",
+              "reading": "Глеб Листов назван отцом Семёна Листова.",
+              "reasoning": "В этом искусственном примере запись прямо называет двух людей и отношение между ними. В настоящем исследовании нужно отдельно проверить личности и происхождение записи.",
+              "information": "undetermined",
+              "type": "direct",
+              "form": "authored",
+              "accessedAt": "2026-11-11"
+            }
+          ],
+          "conflicts": [],
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "id": "home-vera-mira",
+      "a": "vera",
+      "b": "mira",
+      "type": "parent-child",
+      "confidence": "hypothesis",
+      "claimIds": [
+        "claim-home-vera-mira"
+      ],
+      "evidence": [
+        {
+          "claimId": "claim-home-vera-mira",
+          "statement": "Вера Листова названа матерью Миры Листовой.",
+          "status": "hypothesis",
+          "sources": [
+            {
+              "id": "demo-source-home-vera-mira",
+              "title": "Вымышленная запись для демонстрации Древа",
+              "url": "https://example.invalid/drevo/home-vera-mira",
+              "locator": "Учебная коллекция, запись home-vera-mira, строка 1. Реального документа нет.",
+              "reading": "В учебной записи встречаются совпадающие имена, но нет достаточных сведений для окончательного отождествления.",
+              "reasoning": "Совпадение допускает такую связь, но не исключает однофамильцев. До проверки второй независимой записи это гипотеза.",
+              "information": "undetermined",
+              "type": "indirect",
+              "form": "authored",
+              "accessedAt": "2026-11-11"
+            }
+          ],
+          "conflicts": [
+            {
+              "description": "В одном вымышленном рассказе мать названа Верой, в другом — Валерией. Пока не установлено, это вариант имени или другой человек.",
+              "status": "open",
+              "resolution": ""
+            }
+          ],
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "id": "home-vera-semen",
+      "a": "vera",
+      "b": "semen",
+      "type": "parent-child",
+      "confidence": "reported",
+      "claimIds": [
+        "claim-home-vera-semen"
+      ],
+      "evidence": [
+        {
+          "claimId": "claim-home-vera-semen",
+          "statement": "Вера Листова названа матерью Семёна Листова.",
+          "status": "family-story",
+          "sources": [
+            {
+              "id": "demo-source-home-vera-semen",
+              "title": "Вымышленная запись для демонстрации Древа",
+              "url": "https://example.invalid/drevo/home-vera-semen",
+              "locator": "Учебная коллекция, запись home-vera-semen, строка 1. Реального документа нет.",
+              "reading": "Вера Листова названа матерью Семёна Листова.",
+              "reasoning": "В этом искусственном примере запись прямо называет двух людей и отношение между ними. В настоящем исследовании нужно отдельно проверить личности и происхождение записи.",
+              "information": "undetermined",
+              "type": "direct",
+              "form": "authored",
+              "accessedAt": "2026-11-11"
+            }
+          ],
+          "conflicts": [],
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "id": "sisters",
+      "a": "vera",
+      "b": "zoya",
+      "type": "sibling",
+      "confidence": "reported",
+      "claimIds": [
+        "claim-sisters"
+      ],
+      "evidence": [
+        {
+          "claimId": "claim-sisters",
+          "statement": "Вера Листова и Зоя Тестова названы сёстрами.",
+          "status": "family-story",
+          "sources": [
+            {
+              "id": "demo-source-sisters",
+              "title": "Вымышленная запись для демонстрации Древа",
+              "url": "https://example.invalid/drevo/sisters",
+              "locator": "Учебная коллекция, запись sisters, строка 1. Реального документа нет.",
+              "reading": "Вера Листова и Зоя Тестова названы сёстрами.",
+              "reasoning": "В этом искусственном примере запись прямо называет двух людей и отношение между ними. В настоящем исследовании нужно отдельно проверить личности и происхождение записи.",
+              "information": "undetermined",
+              "type": "direct",
+              "form": "authored",
+              "accessedAt": "2026-11-11"
+            }
+          ],
+          "conflicts": [],
+          "conclusion": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "style-tryon",
+  "sources": [
+    {
+      "origin": "built-in",
+      "skill": "style-tryon",
+      "files": [
+        "SKILL.md",
+        "references/flow.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+[
+  {"query": "our Blazor Server detail page keeps throwing ObjectDisposedException on the DbContext when users click quickly", "should_trigger": true},
+  {"query": "EF Core threw InvalidOperationException saying the retrying execution strategy does not support user-initiated transactions", "should_trigger": true},
+  {"query": "our OpenAPI spec collapsed CreateOrder and UpdateOrder into one shared Request schema", "should_trigger": true},
+  {"query": "the C# integration suite takes four minutes because every test class boots its own Postgres container", "should_trigger": true},
+  {"query": "the build failed with SC021 after someone added snapshot tests in this client repo", "should_trigger": true},
+  {"query": "we're seeing duplicate rows on multi-collection EF includes — should we enable SplitQuery globally on the DbContext?", "should_trigger": true},
+  {"query": "refactor this minimal API endpoint off IResult and stop returning null from the handler when an invoice is missing", "should_trigger": true},
+  {"query": "add the payment SDK to OrderService and wire up locked-mode restores for CI", "should_trigger": true},
+  {"query": "our Avalonia desktop and Android app is crashing on evicted thumbnails and calling Dispatcher.UIThread from a background task", "should_trigger": true},
+  {"query": "add verified desktop app updates and an offline write outbox to our Avalonia client", "should_trigger": true},
+  {"query": "should OrderService stay a modular monolith or split billing into a second service?", "should_trigger": false},
+  {"query": "our .NET worker's nightly sync stopped running and nobody got alerted — how should we monitor missing runs?", "should_trigger": false},
+  {"query": "pin the dotnet SDK container image by digest in the CI build workflow", "should_trigger": false},
+  {"query": "should the discount calculation live in the handler or move into a shared domain core?", "should_trigger": false},
+  {"query": "the Next.js frontend treats a bodyless 401 from our ASP.NET API as success because openapi-fetch leaves error undefined", "should_trigger": false},
+  {"query": "write a shell script that waits for the local Postgres container before seeding test data", "should_trigger": false}
+]

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Quality Assurance"
+  short_description: "Read-only black-box and internal QA review"
+policy:
+  allow_implicit_invocation: false
