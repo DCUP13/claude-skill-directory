@@ -1,0 +1,8 @@
+interface:
+  display_name: "Prompt Master"
+  short_description: "Improve prompts, pick a model"
+  icon_small: "./assets/icon-small.png"
+  icon_large: "./assets/icon-large.png"
+  default_prompt: "pm help"
+policy:
+  allow_implicit_invocation: true

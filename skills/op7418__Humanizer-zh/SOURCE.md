@@ -1,0 +1,9 @@
+# op7418/Humanizer-zh
+
+Copied from https://github.com/op7418/Humanizer-zh at commit `f4518a8eab97b8bfebc66a89d34320a89bef6930`.
+
+- License: MIT
+- Skills copied: 1
+- Files left out (large media, archives, binaries, hidden files, CLAUDE.md): 0
+
+Folders may be renamed or moved from their original location. File contents are unchanged.

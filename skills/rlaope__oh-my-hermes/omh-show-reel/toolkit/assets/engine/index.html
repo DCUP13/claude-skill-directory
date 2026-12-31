@@ -1,0 +1,47 @@
+<!doctype html>
+<!-- MIT; Copyright (c) 2026 Minho Hwang (revfactory).
+ From revfactory/showreel@64521220a2f8e91cb9894400c48c15b7f45205d6 assets/engine/index.html.
+ Modified for OMH: colours come from new_project.py colour options (grey without them), no font is named, the example label
+ style is removed, and the fonts.css link moves after the inline style so the explicit-font tokens win.
+ Full permission/warranty: toolkit/LICENSE.upstream. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>showreel</title>
+<style>
+  /* Colour tokens from the project's settings; change them here per art direction. A segment with its own palette sets it in its scene. */
+  :root {
+    --bg: #8a8a8a;
+    --ink: #1a1a1a;
+    --accent: #444444;
+    --dim: color-mix(in srgb, var(--ink) 55%, transparent);
+  }
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  #wrap { transform-origin: 0 0; }
+  #stage { position: relative; overflow: hidden; background: var(--bg); color: var(--ink);
+           font-kerning: normal; -webkit-font-smoothing: antialiased; word-break: keep-all; }
+  .cam, .top, .scene { position: absolute; inset: 0; }
+  .scene { overflow: hidden; }
+  .a { position: absolute; }                     /* absolute placement helper */
+  .full { position: absolute; inset: 0; }
+  .center { position: absolute; left: 0; right: 0; text-align: center; }
+  .display { font-family: var(--display); line-height: 1.1; }
+  /* preview player, hidden in a render */
+  .player { position: fixed; left: 0; right: 0; bottom: 0; height: 44px; display: flex; gap: 12px; align-items: center;
+            padding: 0 12px; background: #111; color: #bbb; font: 12px/1 Menlo, monospace; }
+  .player .scrub { flex: 1; }
+  /* scene styles go below */
+</style>
+<!-- new_project.py writes fonts.css from the --font files only: one @font-face each, and the --display/--serif/--num/--mono tokens. -->
+<link rel="stylesheet" href="fonts/fonts.css">
+<!-- ES modules: put an import map here, e.g. {"imports":{"three":"./lib/three.module.js"}}, and load scenes with
+     type="module" src="...". Every file it reaches goes into render_files. -->
+</head>
+<body>
+<div id="wrap"><div id="stage"></div></div>
+<script src="timeline.js"></script>  <!-- written by timeline.py (empty until then): narration and cue times -->
+<script src="engine.js"></script>
+<script src="fx.js"></script>
+<script src="scenes.js"></script>
+</body>
+</html>
