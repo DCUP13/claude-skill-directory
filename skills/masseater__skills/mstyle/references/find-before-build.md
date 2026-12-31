@@ -1,0 +1,34 @@
+---
+description: 自作する前に既存のライブラリや手段を探すときに読む。
+---
+
+# 既存の手段を探す
+
+## 探す順序と選び方
+
+定番の手段に載っていない用途でも、いきなり自作せず次の表を上から順に探す。モデルの学習後に公開されたパッケージや非公開パッケージは記憶にないため、実物の一覧を直接当たる。検索結果の要約には一部のパッケージしか出ないので、候補のスコープ配下や `packages/` のディレクトリ一覧まで確かめる。
+
+| 順序 | 探す場所                               | 探し方・選定基準                                                                                                                                                                                                                                                                                              |
+| ---- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1    | ランタイム標準・Effect モジュール      | Web 標準 API と `effect` パッケージのモジュール一覧を直接見る                                                                                                                                                                                                                                                 |
+| 2    | モノレポ内ワークスペース・導入済み依存 | プロンプトに `kogane:` 一覧があれば最優先で読む。[masseater/masseater.dev](github:masseater/masseater.dev) や [masseater/ecosystems](github:masseater/ecosystems) などのモノレポではルートで `grep -h '"description"' */*/package.json` を実行して全ワークスペースを走査し、pnpm がリンクした依存スキルも読む |
+| 3    | masseater の公開パッケージ             | 通常の npm 検索では人気順に埋もれるため `vp pm search maintainer:r_masseater` で一覧し、`https://unpkg.com/<name>/README.md` で用途を確認して未導入でも追加する                                                                                                                                               |
+| 4    | npm 上の既存ライブラリ・生成 SDK       | 標準規格や普及した形式は既存実装がある前提で RFC や W3C、ECMA、ISO の番号や形式名で探し、複数候補があれば保守が続いていて型定義があり依存の少ないものを 1 つ選ぶ                                                                                                                                              |
+
+## 用途別の定番手段
+
+| 用途                                                                             | 使う手段                                                                                                                                                                                                          |
+| -------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 配列・オブジェクト・文字列のユーティリティ（`groupBy`、`chunk`、構造の等価比較） | `Array`、`Record`、`Struct`、`String`、`Equal`                                                                                                                                                                    |
+| 外部入力（URL、メール、日付文字列、JSON 構造）のパースと検証                     | `Schema`                                                                                                                                                                                                          |
+| 環境変数・設定値の読み込み / シークレット保持（ログ秘匿）                        | `Config` / `Redacted`                                                                                                                                                                                             |
+| 日時・タイムゾーン・期間の計算 / cron パースと次回実行算出                       | `DateTime`、`Duration` / `Cron`                                                                                                                                                                                   |
+| リトライとバックオフ                                                             | `Schedule.exponential` + `Schedule.jittered` による `Effect.retry`                                                                                                                                                |
+| 並行数制限やロック、キュー、キャッシュ / 値の形による分岐                        | `Semaphore`、`Queue`、`Cache` / `Match`                                                                                                                                                                           |
+| Base64・Hex 変換 / UUID・乱数・ランダム文字列 / ハッシュ・署名・暗号化           | `effect/encoding`（`Base64`、`Base64Url`、`Hex`） / `crypto.randomUUID`、`Random`、`Hex.encode(crypto.getRandomValues(...))` / `crypto.subtle`                                                                    |
+| CLI 引数・サブコマンド解析 / シェル文字列エスケープ                              | `effect/cli`（`Command`、`Flag`、`Argument`） / `shell-quote`                                                                                                                                                     |
+| YAML / Markdown のパースと変換                                                   | `yaml` / `remark`                                                                                                                                                                                                 |
+| 外部 HTTP のテストモック                                                         | `HttpClient.make` で `HttpClient` を差し込む                                                                                                                                                                      |
+| Effect からの外部 API・SaaS クライアント                                         | 手書きラッパーを作らず (1) 公式 Effect パッケージ → (2) `@distilled.cloud/<service>`（例：`@distilled.cloud/cloudflare`） → (3) `@effect/openapi-generator` の `openapigen` で OpenAPI から生成                   |
+| SQL とマイグレーション / 認証（セッション・パスキー・API キー） / TOTP           | `drizzle-orm` のスキーマと drizzle-kit、クエリは D1 が `drizzle-orm/effect-d1`、Durable Object の SQLite が `drizzle-orm/effect-sqlite-do`（`@effect/sql-sqlite-do` の SqliteClient） / `better-auth` / `otpauth` |
+| 画面のデータ取得と変更                                                           | `plover` の Effect UI のクエリとコマンド（plover を使わない画面も `effect/ui` のクエリとコマンド）                                                                                                                |

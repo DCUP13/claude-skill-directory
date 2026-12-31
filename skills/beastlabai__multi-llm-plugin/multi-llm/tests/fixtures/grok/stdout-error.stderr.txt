@@ -1,0 +1,4 @@
+Error: Internal error: {
+  "message": "API error (status 500 Internal Server Error): The server had an error while processing your request. Sorry about that!",
+  "http_status": 500
+}

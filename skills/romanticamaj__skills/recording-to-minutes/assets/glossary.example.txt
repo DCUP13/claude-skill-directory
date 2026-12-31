@@ -1,0 +1,10 @@
+# Corrections applied after recognition: wrong => right, one per line, top to bottom.
+# Latin words match whole words only (case-sensitive). Start with re: for a Python regex.
+# Order matters: put the longer or more specific phrase first.
+Verso => Vercel
+NCP => MCP
+happy pass => happy path
+Hicksfield => Higgsfield
+re:(?i)cloud code => Claude Code
+# A right-hand side that is also a normal word needs context, or it breaks correct text:
+re:(?<=合到)man(?![a-z]) => main

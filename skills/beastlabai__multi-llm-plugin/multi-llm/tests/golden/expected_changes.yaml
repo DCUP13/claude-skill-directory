@@ -1,0 +1,1016 @@
+# Declared, rationale-carrying allowlist for the instruction-refactor guard.
+#
+# The guard (tests/test_instruction_refactor_guard.py) re-runs the named fixture
+# — tests/fixtures/e2e/plans/auth-feature.md through
+# tests/fixtures/e2e/scenarios/full_workflow.yaml, against mock providers — and
+# diffs the normalized bundle against the baseline captured on the
+# `phase3-pre-refactor` tag (272f946). The acceptable diff threshold is **zero**:
+# identical instructions over pinned mock fixtures must produce a byte-identical
+# normalized bundle, so any diff is an instruction-following change to be
+# explained, not noise.
+#
+# Intentional changes are therefore *declared here*, never discovered by reading a
+# failure. Each entry is a normalized JSON-pointer path (the vocabulary
+# `diff_bundles` reports in) plus a one-line rationale. Two rules keep the file
+# from decaying into a blanket ignore:
+#
+#   1. A diff outside this list fails the guard.
+#   2. An entry that no longer matches anything ALSO fails the guard — a stale
+#      allowlist row is a lie about what the refactor did.
+#
+# `pointer` is matched as a prefix against the reported path, so one entry can
+# cover a subtree (e.g. `/phases/generate-tasks`) without enumerating leaves.
+# `pointer` may not be `/` — a blanket ignore is not expressible on purpose.
+#
+# Phase 3 task 7 shipped with this list EMPTY, which is the strongest possible
+# outcome: the host-neutral rewrite of instructions/*.md (7a), the additive
+# capability data plus `--host` plumbing (7b) and the Claude Code shim cutover
+# (7c) each reproduced the pre-refactor bundle exactly. Nothing about the
+# machinery is vacuous — see `test_allowlist_mechanism_is_not_vacuous`, which
+# drives a synthetic diff through both rules.
+
+changes:
+  - pointer: /phases/review-plan/created_paths
+    rationale: >
+      D4a's compare-and-set is now interprocess: every read-modify-write of
+      `.status.json` holds `{phase}/.status.lock` (utils/status_file.py,
+      `checkpoint_lock`) across the comparison and the atomic replace, because
+      the run's own writers — worker, heartbeat, `status` close-out, `--abort`,
+      `--sweep` — are separate processes that a thread lock cannot serialize.
+      The mutex file is created next to the checkpoint it guards, so the phase
+      writes one more path than the baseline; nothing else about the phase
+      changed. Every entry after it shifts by one index because the bundle
+      flattens lists positionally, which is why this covers the list rather
+      than a leaf.
+  - pointer: /output_root_paths
+    rationale: >
+      The same checkpoint files seen from the plan output root, with the same
+      positional shift: `review-plan/.status.lock` for the mutex above, plus
+      `code-review/.status.json` and `code-review/.status.lock` for the
+      review-code checkpoint declared under
+      `/phases/code-review/created_paths` below. Both fan-out phases in this
+      fixture write a checkpoint now, so both dirs carry a mutex beside one.
+  # ---------------------------------------------------------------------------
+  # L1 (§9.3.d) — canonicalised model specs.
+  #
+  # `resolve_models` used to hand back `--models` / `defaults.models` verbatim,
+  # bare (prefix-less) entries included, and every consumer re-resolved the same
+  # bare string through its *own* `parse_model_spec` — only some of them
+  # anchored. That is what let one `sonnet` become the project's `gemini:sonnet`
+  # in validation and `cursor-agent:sonnet` at the spawn, in one run. It now
+  # resolves each entry once, against the anchor it already accepts, and returns
+  # `provider:model`, so the spec set entering both lanes is closed under
+  # `parse_model_spec` and no later site can change the provider.
+  #
+  # This guard's fixture drives `--models cursor-agent` — a bare spec that
+  # happens to be spelled like a provider name — which resolves against the
+  # fixture's `default_provider: cursor-agent` to `cursor-agent:cursor-agent`.
+  # Same provider, same model, same routing; only the spelling moved. It shows up
+  # in two places, both declared below rather than discovered: model
+  # *attribution* strings copied from the resolved spec list, and the per-model
+  # artifact names, which `sanitize_model_name` derives from the same spec.
+  #
+  # Pointers are leaf-exact on purpose. JSON-pointer prefixes cannot express "any
+  # index", so naming the *field* means naming the leaf; a container-level
+  # pointer (`…/grouped.json/groups`) would also excuse a changed group id or
+  # count, which is precisely what this guard exists to catch. The fixture is
+  # pinned, so these indices do not churn without a deliberate re-capture.
+  # ---------------------------------------------------------------------------
+  - pointer: /phases/apply-fixes/artifacts/orchestrator_output.json/batches/0/fixes/0/models/0
+    rationale: >
+      L1 / §9.3.d — a model *attribution* string copied from the resolved spec
+      list: the fixture's bare `cursor-agent` now reads
+      `cursor-agent:cursor-agent`. See the block comment above.
+  - pointer: /phases/apply-fixes/artifacts/orchestrator_output.json/batches/0/fixes/1/models/0
+    rationale: >
+      L1 / §9.3.d — a model *attribution* string copied from the resolved spec
+      list: the fixture's bare `cursor-agent` now reads
+      `cursor-agent:cursor-agent`. See the block comment above.
+  - pointer: /phases/apply-fixes/artifacts/orchestrator_output.json/batches/1/fixes/0/models/0
+    rationale: >
+      L1 / §9.3.d — a model *attribution* string copied from the resolved spec
+      list: the fixture's bare `cursor-agent` now reads
+      `cursor-agent:cursor-agent`. See the block comment above.
+  - pointer: /phases/apply-fixes/artifacts/orchestrator_output.json/batches/2/fixes/0/models/0
+    rationale: >
+      L1 / §9.3.d — a model *attribution* string copied from the resolved spec
+      list: the fixture's bare `cursor-agent` now reads
+      `cursor-agent:cursor-agent`. See the block comment above.
+  - pointer: /phases/apply-fixes/artifacts/orchestrator_output.json/to_apply/0/models/0
+    rationale: >
+      L1 / §9.3.d — a model *attribution* string copied from the resolved spec
+      list: the fixture's bare `cursor-agent` now reads
+      `cursor-agent:cursor-agent`. See the block comment above.
+  - pointer: /phases/apply-fixes/artifacts/orchestrator_output.json/to_apply/1/models/0
+    rationale: >
+      L1 / §9.3.d — a model *attribution* string copied from the resolved spec
+      list: the fixture's bare `cursor-agent` now reads
+      `cursor-agent:cursor-agent`. See the block comment above.
+  - pointer: /phases/apply-fixes/artifacts/orchestrator_output.json/to_apply/2/models/0
+    rationale: >
+      L1 / §9.3.d — a model *attribution* string copied from the resolved spec
+      list: the fixture's bare `cursor-agent` now reads
+      `cursor-agent:cursor-agent`. See the block comment above.
+  - pointer: /phases/apply-fixes/artifacts/orchestrator_output.json/to_apply/3/models/0
+    rationale: >
+      L1 / §9.3.d — a model *attribution* string copied from the resolved spec
+      list: the fixture's bare `cursor-agent` now reads
+      `cursor-agent:cursor-agent`. See the block comment above.
+  - pointer: /phases/apply-suggestions/artifacts/orchestrator_output.json/batches/0/suggestions/0/models/0
+    rationale: >
+      L1 / §9.3.d — a model *attribution* string copied from the resolved spec
+      list: the fixture's bare `cursor-agent` now reads
+      `cursor-agent:cursor-agent`. See the block comment above.
+  - pointer: /phases/apply-suggestions/artifacts/orchestrator_output.json/batches/1/suggestions/0/models/0
+    rationale: >
+      L1 / §9.3.d — a model *attribution* string copied from the resolved spec
+      list: the fixture's bare `cursor-agent` now reads
+      `cursor-agent:cursor-agent`. See the block comment above.
+  - pointer: /phases/apply-suggestions/artifacts/orchestrator_output.json/batches/2/suggestions/0/models/0
+    rationale: >
+      L1 / §9.3.d — a model *attribution* string copied from the resolved spec
+      list: the fixture's bare `cursor-agent` now reads
+      `cursor-agent:cursor-agent`. See the block comment above.
+  - pointer: /phases/apply-suggestions/artifacts/orchestrator_output.json/batches/3/suggestions/0/models/0
+    rationale: >
+      L1 / §9.3.d — a model *attribution* string copied from the resolved spec
+      list: the fixture's bare `cursor-agent` now reads
+      `cursor-agent:cursor-agent`. See the block comment above.
+  - pointer: /phases/apply-suggestions/artifacts/orchestrator_output.json/to_apply/0/models/0
+    rationale: >
+      L1 / §9.3.d — a model *attribution* string copied from the resolved spec
+      list: the fixture's bare `cursor-agent` now reads
+      `cursor-agent:cursor-agent`. See the block comment above.
+  - pointer: /phases/apply-suggestions/artifacts/orchestrator_output.json/to_apply/1/models/0
+    rationale: >
+      L1 / §9.3.d — a model *attribution* string copied from the resolved spec
+      list: the fixture's bare `cursor-agent` now reads
+      `cursor-agent:cursor-agent`. See the block comment above.
+  - pointer: /phases/apply-suggestions/artifacts/orchestrator_output.json/to_apply/2/models/0
+    rationale: >
+      L1 / §9.3.d — a model *attribution* string copied from the resolved spec
+      list: the fixture's bare `cursor-agent` now reads
+      `cursor-agent:cursor-agent`. See the block comment above.
+  - pointer: /phases/apply-suggestions/artifacts/orchestrator_output.json/to_apply/3/models/0
+    rationale: >
+      L1 / §9.3.d — a model *attribution* string copied from the resolved spec
+      list: the fixture's bare `cursor-agent` now reads
+      `cursor-agent:cursor-agent`. See the block comment above.
+  - pointer: /phases/code-review/artifacts/grouped.json/groups/0/models/0
+    rationale: >
+      L1 / §9.3.d — a model *attribution* string copied from the resolved spec
+      list: the fixture's bare `cursor-agent` now reads
+      `cursor-agent:cursor-agent`. See the block comment above.
+  - pointer: /phases/code-review/artifacts/grouped.json/groups/0/suggestions/0/model
+    rationale: >
+      L1 / §9.3.d — a model *attribution* string copied from the resolved spec
+      list: the fixture's bare `cursor-agent` now reads
+      `cursor-agent:cursor-agent`. See the block comment above.
+  - pointer: /phases/code-review/artifacts/grouped.json/groups/0/suggestions/0/source_model
+    rationale: >
+      L1 / §9.3.d — a model *attribution* string copied from the resolved spec
+      list: the fixture's bare `cursor-agent` now reads
+      `cursor-agent:cursor-agent`. See the block comment above.
+  - pointer: /phases/code-review/artifacts/grouped.json/groups/1/models/0
+    rationale: >
+      L1 / §9.3.d — a model *attribution* string copied from the resolved spec
+      list: the fixture's bare `cursor-agent` now reads
+      `cursor-agent:cursor-agent`. See the block comment above.
+  - pointer: /phases/code-review/artifacts/grouped.json/groups/1/suggestions/0/model
+    rationale: >
+      L1 / §9.3.d — a model *attribution* string copied from the resolved spec
+      list: the fixture's bare `cursor-agent` now reads
+      `cursor-agent:cursor-agent`. See the block comment above.
+  - pointer: /phases/code-review/artifacts/grouped.json/groups/1/suggestions/0/source_model
+    rationale: >
+      L1 / §9.3.d — a model *attribution* string copied from the resolved spec
+      list: the fixture's bare `cursor-agent` now reads
+      `cursor-agent:cursor-agent`. See the block comment above.
+  - pointer: /phases/code-review/artifacts/grouped.json/groups/2/models/0
+    rationale: >
+      L1 / §9.3.d — a model *attribution* string copied from the resolved spec
+      list: the fixture's bare `cursor-agent` now reads
+      `cursor-agent:cursor-agent`. See the block comment above.
+  - pointer: /phases/code-review/artifacts/grouped.json/groups/2/suggestions/0/model
+    rationale: >
+      L1 / §9.3.d — a model *attribution* string copied from the resolved spec
+      list: the fixture's bare `cursor-agent` now reads
+      `cursor-agent:cursor-agent`. See the block comment above.
+  - pointer: /phases/code-review/artifacts/grouped.json/groups/2/suggestions/0/source_model
+    rationale: >
+      L1 / §9.3.d — a model *attribution* string copied from the resolved spec
+      list: the fixture's bare `cursor-agent` now reads
+      `cursor-agent:cursor-agent`. See the block comment above.
+  - pointer: /phases/code-review/artifacts/grouped.json/groups/3/models/0
+    rationale: >
+      L1 / §9.3.d — a model *attribution* string copied from the resolved spec
+      list: the fixture's bare `cursor-agent` now reads
+      `cursor-agent:cursor-agent`. See the block comment above.
+  - pointer: /phases/code-review/artifacts/grouped.json/groups/3/suggestions/0/model
+    rationale: >
+      L1 / §9.3.d — a model *attribution* string copied from the resolved spec
+      list: the fixture's bare `cursor-agent` now reads
+      `cursor-agent:cursor-agent`. See the block comment above.
+  - pointer: /phases/code-review/artifacts/grouped.json/groups/3/suggestions/0/source_model
+    rationale: >
+      L1 / §9.3.d — a model *attribution* string copied from the resolved spec
+      list: the fixture's bare `cursor-agent` now reads
+      `cursor-agent:cursor-agent`. See the block comment above.
+  - pointer: /phases/code-review/artifacts/issues.json/0/model
+    rationale: >
+      L1 / §9.3.d — a model *attribution* string copied from the resolved spec
+      list: the fixture's bare `cursor-agent` now reads
+      `cursor-agent:cursor-agent`. See the block comment above.
+  - pointer: /phases/code-review/artifacts/issues.json/1/model
+    rationale: >
+      L1 / §9.3.d — a model *attribution* string copied from the resolved spec
+      list: the fixture's bare `cursor-agent` now reads
+      `cursor-agent:cursor-agent`. See the block comment above.
+  - pointer: /phases/code-review/artifacts/issues.json/2/model
+    rationale: >
+      L1 / §9.3.d — a model *attribution* string copied from the resolved spec
+      list: the fixture's bare `cursor-agent` now reads
+      `cursor-agent:cursor-agent`. See the block comment above.
+  - pointer: /phases/code-review/artifacts/issues.json/3/model
+    rationale: >
+      L1 / §9.3.d — a model *attribution* string copied from the resolved spec
+      list: the fixture's bare `cursor-agent` now reads
+      `cursor-agent:cursor-agent`. See the block comment above.
+  - pointer: /phases/review-plan/artifacts/grouped.json/groups/0/models/0
+    rationale: >
+      L1 / §9.3.d — a model *attribution* string copied from the resolved spec
+      list: the fixture's bare `cursor-agent` now reads
+      `cursor-agent:cursor-agent`. See the block comment above.
+  - pointer: /phases/review-plan/artifacts/grouped.json/groups/0/suggestions/0/source_model
+    rationale: >
+      L1 / §9.3.d — a model *attribution* string copied from the resolved spec
+      list: the fixture's bare `cursor-agent` now reads
+      `cursor-agent:cursor-agent`. See the block comment above.
+  - pointer: /phases/review-plan/artifacts/grouped.json/groups/1/models/0
+    rationale: >
+      L1 / §9.3.d — a model *attribution* string copied from the resolved spec
+      list: the fixture's bare `cursor-agent` now reads
+      `cursor-agent:cursor-agent`. See the block comment above.
+  - pointer: /phases/review-plan/artifacts/grouped.json/groups/1/suggestions/0/source_model
+    rationale: >
+      L1 / §9.3.d — a model *attribution* string copied from the resolved spec
+      list: the fixture's bare `cursor-agent` now reads
+      `cursor-agent:cursor-agent`. See the block comment above.
+  - pointer: /phases/review-plan/artifacts/grouped.json/groups/2/models/0
+    rationale: >
+      L1 / §9.3.d — a model *attribution* string copied from the resolved spec
+      list: the fixture's bare `cursor-agent` now reads
+      `cursor-agent:cursor-agent`. See the block comment above.
+  - pointer: /phases/review-plan/artifacts/grouped.json/groups/2/suggestions/0/source_model
+    rationale: >
+      L1 / §9.3.d — a model *attribution* string copied from the resolved spec
+      list: the fixture's bare `cursor-agent` now reads
+      `cursor-agent:cursor-agent`. See the block comment above.
+  - pointer: /phases/review-plan/artifacts/grouped.json/groups/3/models/0
+    rationale: >
+      L1 / §9.3.d — a model *attribution* string copied from the resolved spec
+      list: the fixture's bare `cursor-agent` now reads
+      `cursor-agent:cursor-agent`. See the block comment above.
+  - pointer: /phases/review-plan/artifacts/grouped.json/groups/3/suggestions/0/source_model
+    rationale: >
+      L1 / §9.3.d — a model *attribution* string copied from the resolved spec
+      list: the fixture's bare `cursor-agent` now reads
+      `cursor-agent:cursor-agent`. See the block comment above.
+  - pointer: /phases/code-review/created_paths
+    rationale: >
+      Two declared changes land on one positionally-flattened list, and the
+      second renumbers the leaves the first used to name, so this covers the
+      list — the same reason `/phases/review-plan/created_paths` does.
+
+      `review-code` now writes `{phase}/.status.json` at the point in its
+      fan-out where `review_orchestrator_base` already wrote one (after the
+      detach boundary, before the first model), and `status_file` creates
+      `.status.lock` beside it on the first read-modify-write. It wrote neither
+      before, which is exactly why `build_unsanitize_map` found no
+      `models_requested` for this phase, `--reaggregate` fell back to "the
+      sanitized stem IS the identity", and a validate-then-reaggregate run
+      rewrote `grouped.json`'s attribution — moving its bytes and so refusing
+      its own `validation_tasks.json` on the `grouped_sha256` binding. Both new
+      names sort ahead of every other entry, so everything after them shifts by
+      two.
+
+      L1 / §9.3.d, file-name half — `sanitize_model_name` derives the per-model
+      result and log file names from the resolved spec, so `cursor-agent.json`
+      / `log_cursor-agent.txt` become `cursor-agent_cursor-agent.json` /
+      `log_cursor-agent_cursor-agent.txt`. The resume predicate looks for the
+      current name, so a run started before L1 and resumed after it re-runs its
+      bare-spec models once — stated, not discovered. The identical rename in
+      `review-plan` and at the output root falls under the two entries above.
+  - pointer: /phases/code-review/status_shape
+    rationale: >
+      The checkpoint document itself, absent from the baseline because
+      `review-code` wrote none at all: `phase`, `state`, `started_at`,
+      `models_requested`, `models_completed`, `models_failed`, `error`,
+      `updated_at`. Not a shape of this phase's own — it is the field set
+      `review_orchestrator_base` already writes for `review-plan`, mirrored
+      rather than reinvented, because `build_unsanitize_map` reads
+      `models_requested`/`models_completed` out of both and must not meet two
+      documents.
+  - pointer: /phases/code-review/status_steps
+    rationale: >
+      The same write seen as a sequence: `phase=code-review` then
+      `state=models_complete`, where the baseline had no checkpoint to read a
+      sequence out of. It stops one transition short of `review-plan`'s
+      `state=grouping_complete`: the base's later phase-machine transitions are
+      deliberately not mirrored here, since the reaggregation fix needs the
+      recorded specs and the honest "the fan-out finished" state, and nothing
+      reads a `grouping_complete` from this phase.
+  - pointer: /phases/review-plan/status_steps/1
+    rationale: >
+      The phase machine now reaches the terminal word `utils/status_file.py`
+      always documented (`… → validation_pending → complete`) and nothing ever
+      wrote: `run_review_orchestration`, `reaggregate_from_existing_files` and
+      the code-review orchestrator write `state: complete` right after
+      `mark_phase_completed`, so `status` shows a finished run as finished
+      instead of "grouping, models 3/3". The bundle records the checkpoint's
+      final `state`, so the last step reads `complete` where the baseline's
+      last checkpoint the fan-out wrote was `grouping_complete`. No reader
+      gates resume or reaggregate on the word; `state.json`'s
+      `phases_completed` stays the completion record this guard compares.
+
+  # ---------------------------------------------------------------------------
+  # The prior-changes id is now serialized WITH the batch.
+  #
+  # `prior_changes.append` is idempotent on `(id, phase)` — deliberately, so a
+  # re-dispatched batch cannot double its summary. The id it was handed was not
+  # unique per batch: the native path was told to pass `batch.file_key` /
+  # `batch.section_key`, and both batchers emit MANY batches under one such key
+  # (three fixes a batch, the char caps, one batch per security/HIGH fix; a
+  # section that overflows starts a new batch under the same key). Every batch
+  # after the first on a key was therefore skipped with a `Notice:` on stderr and
+  # exit 0, and each later batch read a prior-changes context missing its own
+  # predecessors — the exact "don't redo work" signal the step exists to provide.
+  #
+  # Both batchers' `to_dict()` now carry `prior_changes_id`, computed once in
+  # Python by `prior_changes.entry_id(key, member_ids)` — the content key plus a
+  # digest of the batch's own member ids, so it is unique per batch AND identical
+  # when the same batch is re-materialized (an unstable id would DOUBLE an entry,
+  # which is the failure the idempotency exists to prevent). It is byte-identical
+  # to what `utils/write_phase_bridge` derives for the same batch, so the native
+  # invoker and the Python executor append under the same key.
+  #
+  # The diff is therefore one ADDED key per serialized batch, and nothing else:
+  # no existing value moves, and this fixture's apply-fixes batches carry an empty
+  # `file_key`, which is why they read `batch#<digest>` rather than `<key>#<digest>`.
+  # Pointers are leaf-exact, per the block above: a pointer at `…/batches` would
+  # also excuse a changed batch count or a changed fix, which is what this guard
+  # exists to catch.
+  # ---------------------------------------------------------------------------
+  - pointer: /phases/apply-fixes/artifacts/orchestrator_output.json/batches/0/prior_changes_id
+    rationale: >
+      The batch now serializes its own prior-changes `--id` (apply-fixes); the key
+      is added, nothing existing changed. See the block comment above.
+  - pointer: /phases/apply-fixes/artifacts/orchestrator_output.json/batches/1/prior_changes_id
+    rationale: >
+      The batch now serializes its own prior-changes `--id` (apply-fixes); the key
+      is added, nothing existing changed. See the block comment above.
+  - pointer: /phases/apply-fixes/artifacts/orchestrator_output.json/batches/2/prior_changes_id
+    rationale: >
+      The batch now serializes its own prior-changes `--id` (apply-fixes); the key
+      is added, nothing existing changed. See the block comment above.
+  - pointer: /phases/apply-suggestions/artifacts/orchestrator_output.json/batches/0/prior_changes_id
+    rationale: >
+      The batch now serializes its own prior-changes `--id` (apply-suggestions); the key
+      is added, nothing existing changed. See the block comment above.
+  - pointer: /phases/apply-suggestions/artifacts/orchestrator_output.json/batches/1/prior_changes_id
+    rationale: >
+      The batch now serializes its own prior-changes `--id` (apply-suggestions); the key
+      is added, nothing existing changed. See the block comment above.
+  - pointer: /phases/apply-suggestions/artifacts/orchestrator_output.json/batches/2/prior_changes_id
+    rationale: >
+      The batch now serializes its own prior-changes `--id` (apply-suggestions); the key
+      is added, nothing existing changed. See the block comment above.
+  - pointer: /phases/apply-suggestions/artifacts/orchestrator_output.json/batches/3/prior_changes_id
+    rationale: >
+      The batch now serializes its own prior-changes `--id` (apply-suggestions); the key
+      is added, nothing existing changed. See the block comment above.
+  # ---------------------------------------------------------------------------
+  # 2026-09-16, the review-plan audit of the opencode-host pipeline: the phase's
+  # own result line now hands back the artifacts it wrote (`record_artifacts`
+  # beside `record_output_files`; it used to say `artifacts: []` on a run that
+  # wrote four files), and `state.json.review_phase_completed` is finally set by
+  # `mark_phase_completed("review-plan")` instead of staying False forever.
+  # Keys added / a flag that now reflects the phase; nothing else moved.
+  # ---------------------------------------------------------------------------
+  - pointer: /result_lines/review-plan/artifacts/0
+    rationale: >
+      review-plan's result line now names report.md (it recorded no artifacts
+      before); the file itself is unchanged.
+  - pointer: /result_lines/review-plan/artifacts/1
+    rationale: >
+      review-plan's result line now names report.html; the file itself is unchanged.
+  - pointer: /result_lines/review-plan/artifacts/2
+    rationale: >
+      review-plan's result line now names grouped.json; the file itself is unchanged.
+  - pointer: /state/review_phase_completed
+    rationale: >
+      The flag is now set when the review-plan phase completes; it was seeded
+      False and never written by any code path.
+
+  # ---------------------------------------------------------------------------
+  # 2026-09-16, the apply-suggestions audit of the opencode-host pipeline: the two
+  # unattended decision sites that belong to the apply phases (D6 rows 10 and 11)
+  # are now *recorded* rather than merely taken, and the phase that overwrites a
+  # single markdown file snapshots it before the first batch. Both are additive —
+  # a marker line and a file — and both are gated on `--yes`, which this fixture
+  # passes.
+  # ---------------------------------------------------------------------------
+  - pointer: /markers/apply-suggestions
+    rationale: >
+      Two `[AUTO_RESOLVED]` lines join `[OUTPUT_FILE]`: row 10 (`--yes` implies
+      `--claude-decide`, flipped in the constructor since D5a and until now
+      silent) and row 11 (no user selections were found, so ALL valid items are
+      applied). The fixture runs `--yes`, so both fire; with `--yes` unset neither
+      is announced and the marker list is what it was. The list is covered rather
+      than its leaves because the bundle flattens positionally and `[OUTPUT_FILE]`
+      shifts by two.
+  - pointer: /markers/apply-code-fixes
+    rationale: >
+      The same two rows at the same two sites — they live in the shared
+      `utils/apply_orchestrator_base.py`, so all three apply phases record them.
+  - pointer: /phases/apply-suggestions/created_paths
+    rationale: >
+      The phase now writes `{phase}/backup.md` — the pre-run bytes of the file it
+      is about to overwrite — before the first batch. The only backup on disk used
+      to be review-plan's, taken before the *review*, so the file named "backup"
+      was not a backup of what this phase overwrote. Kept (not re-stamped) when one
+      already exists, so a resumed run cannot bury the pre-run copy under its own
+      half-applied bytes. apply-fixes writes none (no single target) and
+      apply-task-suggestions already had `tasks-backup.md`, so neither phase's
+      path set moves. `/output_root_paths` shifts with it and is already declared
+      above.
+
+  # ---------------------------------------------------------------------------
+  # 2026-09-16, the review-code audit of the opencode-host pipeline (F2/F3/F4):
+  # this lane never got the same `record_artifacts`/HIGH-count fixes the base
+  # review fan-out already had. All three changes are additive — new keys and a
+  # new marker line — driven by the fixture's own HIGH-importance finding.
+  # ---------------------------------------------------------------------------
+  - pointer: /markers/review-code/0
+    rationale: >
+      `[HIGH_PRIORITY_ISSUES]` now prints (F4) — it always should have, the
+      fixture's mock review returns a HIGH finding, but the run never recorded
+      *any* marker for review-code before. The list is covered rather than a
+      leaf because the bundle flattens it positionally.
+  - pointer: /result_lines/review-code/artifacts/0
+    rationale: >
+      review-code's result line now names report.md (F2: it recorded no
+      artifacts before, same defect review-plan already had fixed); the file
+      itself is unchanged.
+  - pointer: /result_lines/review-code/artifacts/1
+    rationale: >
+      review-code's result line now names report.html; the file itself is
+      unchanged.
+  - pointer: /result_lines/review-code/artifacts/2
+    rationale: >
+      review-code's result line now names grouped.json; the file itself is
+      unchanged.
+  - pointer: /result_lines/review-code/artifacts/3
+    rationale: >
+      review-code's result line now names issues.json (F3: `validation.json`
+      and `issues.json` joined `record_output_files`/`record_artifacts`
+      alongside report/report_html/grouped; this fixture's run has no
+      validation.json — validation was never reached — so only issues.json
+      appears here).
+  - pointer: /result_lines/review-code/high_priority_groups/count
+    rationale: >
+      F4: the phase now records the distinct-HIGH-group count on the result
+      line and in `.status.json` (mirroring `consolidation_recommended`)
+      instead of only a bare `print` a detached caller never saw. The fixture's
+      mock review returns findings that group into 2 distinct HIGH groups.
+  # 2026-09-17, the review-phases review (F5): the same fact for every review
+  # lane. review-plan and review-tasks printed `HIGH priority: N` (a count of
+  # suggestions, during validation prep only) and recorded nothing, while
+  # review-code recorded its distinct-HIGH-group count; `aggregate_results`
+  # now records it through the same base helper, so a detached plan review's
+  # result line and checkpoint carry it too. The fixture's mock plan review
+  # returns suggestions that group into 2 distinct HIGH groups. review-tasks
+  # is not in this bundle's phase list, so no entry for it.
+  - pointer: /result_lines/review-plan/high_priority_groups/count
+    rationale: >
+      F5 (review-phases, 2026-09-17): review-plan now records the
+      distinct-HIGH-group count on its result line, as review-code already
+      did. See the block comment above.
+  - pointer: /phases/review-plan/status_shape/high_priority_groups/count
+    rationale: >
+      F5 (review-phases, 2026-09-17): the same count in review-plan's
+      `.status.json`, where `status` reads it. See the block comment above.
+
+  # ---------------------------------------------------------------------------
+  # 2026-09-16, the apply-code-fixes audit of the racing-game pipeline (minor
+  # finding): `write_tasks.json` already carries a `batch_index` per task
+  # (`write_phase_bridge`'s materialization, 0-based, dispatch/array order) but
+  # `orchestrator_output.json`'s own `batches[]` did not, so a native-leg agent
+  # following "for each batch (index N)" had to derive it from array position.
+  # `generate_batch_prompts` now stamps the identical 0-based value onto each
+  # serialized batch. The diff is one ADDED key per batch and nothing else —
+  # apply-suggestions and apply-task-suggestions are untouched (only
+  # apply_code_fixes_orchestrator.py changed).
+  # ---------------------------------------------------------------------------
+  # The pointer index is the BASELINE slot each batch is aligned onto (by its
+  # fixes' titles — see the `@dispatch_order` block below); the value is where
+  # that batch dispatches now, which the F5 reorder moved.
+  - pointer: /phases/apply-fixes/artifacts/orchestrator_output.json/batches/0/batch_index
+    rationale: >
+      The batch now serializes its own dispatch-order `batch_index`; nothing
+      existing changed. Baseline slot 0 is the mixed MEDIUM batch, which
+      dispatches at index 2 since F5. See the block comment above.
+  - pointer: /phases/apply-fixes/artifacts/orchestrator_output.json/batches/1/batch_index
+    rationale: >
+      The batch now serializes its own dispatch-order `batch_index`; nothing
+      existing changed. Baseline slot 1 is the isolated HIGH batch "Define
+      minimum password requirements", which dispatches at index 0 since F5.
+      See the block comment above.
+  - pointer: /phases/apply-fixes/artifacts/orchestrator_output.json/batches/2/batch_index
+    rationale: >
+      The batch now serializes its own dispatch-order `batch_index`; nothing
+      existing changed. Baseline slot 2 is the isolated HIGH batch "Document
+      zero-downtime migration approach", which dispatches at index 1 since F5.
+      See the block comment above.
+  # F5, 2026-09-16, the apply-code-fixes audit: isolated-high-risk batches now
+  # dispatch first, not last.
+  #
+  # `code_fix_batcher.CodeFixBatch.priority_score` is a SUM of its fixes'
+  # importance weights, so three LOW/MEDIUM fixes (1+2+2=5.0) always outranked
+  # one isolated HIGH fix (3.0) under the old `batches.sort(key=lambda b:
+  # -b.priority_score)` — inverting the isolation step 40 lines above it and
+  # dispatching the riskiest, deliberately-isolated edit LAST, on top of every
+  # other batch's edits, rather than first, onto known-good bytes.
+  # `batch_sort_key` now ranks isolation (any high-risk fix in the batch) above
+  # peak importance, above the summed score as a tiebreak, at both sort sites
+  # (the early-return branch and the main one), so they cannot disagree again.
+  #
+  # This fixture's three apply-fixes batches are one mixed MEDIUM batch and
+  # TWO isolated HIGH batches ("Define minimum password requirements",
+  # "Document zero-downtime migration approach" — both `importance: HIGH`, so
+  # both isolated by `is_high_risk_fix`). The baseline dispatched them
+  # [mixed, password, zero-downtime] (the HIGH batches at indices 1 and 2);
+  # since F5 the order is [password, zero-downtime, mixed].
+  #
+  # A reorder is not a reason to excuse every leaf under the list, and an
+  # earlier entry here on the bare `…/batches` pointer did exactly that: it
+  # absorbed 67 leaves — every `fixes[]` field, `prompt`, `priority_score`,
+  # `total_chars` — and would have gone on excusing any future drift under
+  # them. `bundle_compare.diff_bundles` now compares a `batches` list as a
+  # multiset keyed by each batch's fix titles: the fresh list is aligned onto
+  # the baseline's slots, leaves are diffed in place at the baseline's index
+  # (which is why the L1 model-spec, `prior_changes_id` and `batch_index`
+  # entries above keep their indices), and the order itself is reported once,
+  # at the synthetic `@dispatch_order` leaf this entry names.
+  # ---------------------------------------------------------------------------
+  - pointer: /phases/apply-fixes/artifacts/orchestrator_output.json/batches/@dispatch_order
+    rationale: >
+      F5, 2026-09-16 — the `batches` list's dispatch order changed: the two
+      isolated HIGH-risk batches now dispatch first ([password, zero-downtime,
+      mixed]) instead of after the mixed MEDIUM batch. The batches' contents
+      did not change; see the block comment above.
+  # ---------------------------------------------------------------------------
+  # Stage U — the fan-out records what each slot spent.
+  #
+  # `.status.json` gains a `usage` object beside `models_served`: one entry per
+  # model whose adapter could say what its slot cost, written from the same
+  # per-model records `models_served` is built from and read back by
+  # `--reaggregate` (`recorded_usage`), because the per-model `{model}.json` is a
+  # bare suggestion list and would lose every number otherwise. Before this, a
+  # completed slot's usage was parsed out of the provider envelope for the answer
+  # and then discarded, so no artifact of a *successful* run named a token count
+  # or a cost anywhere.
+  #
+  # The fixture drives `--models cursor-agent` against the mock provider, and
+  # cursor-agent declares `usage_support = "partial"`: it reports the four token
+  # counts and no `cost_usd`, which is exactly the four leaves below. The phase's
+  # own instructions, its artifacts and every other key of the checkpoint are
+  # untouched — this is an added key, not a changed one, which is why the
+  # pointer names the new subtree rather than the checkpoint.
+  # ---------------------------------------------------------------------------
+  - pointer: /phases/review-plan/status_shape/usage
+    rationale: >
+      Stage U, 2026-09-17 — the fan-out now writes `usage` to `.status.json`
+      next to `models_served`: `{model_spec: {input_tokens, output_tokens,
+      cached_input_tokens, total_tokens[, cost_usd, tool_uses]}}` for each slot
+      whose adapter reported any, so the report and a later `--reaggregate` can
+      name what the run cost. The mock fixture's `cursor-agent` is a
+      `usage_support: "partial"` adapter, hence these four token leaves and no
+      `cost_usd`. Nothing else in the checkpoint moved, and an adapter that
+      reports nothing still writes no key at all.
+  - pointer: /phases/review-plan/status_shape/round_id
+    rationale: >
+      U81, 2026-11-08 — every review fan-out stamps a random `round_id` into
+      `.status.json` before it replaces any file of the previous round, and the
+      round's task file, `validation.json` and `report.md` record it
+      (utils/review_round.py), so review-code's partial-completion guard and
+      `util resume-state` can tell this round's files from an earlier round's
+      without a file date. An added key; every other key, every artifact and
+      every instruction is untouched (review-code's checkpoint is already
+      declared as a subtree under `/phases/code-review/status_shape`).
+  - pointer: /phases/review-plan/status_shape/models_rejected
+    rationale: >
+      U90, 2026-11-09 — a slot whose safety checks failed has its model recorded
+      under `models_rejected`, so neither a resume, the salvage dispatch nor a
+      `--reaggregate` reads its answer back (utils/review_lane.py,
+      `reject_slot_answer`). The round opening writes the map, empty on a clean
+      run. An added key; nothing else moves.
+  - pointer: /phases/review-plan/status_shape/models_unchecked
+    rationale: >
+      U90, 2026-11-09 — every slot is recorded under `models_unchecked` before it
+      is dispatched and cleared once its checks pass, so an answer whose checks
+      never finished (a cancellation, a deadline, an exception) is withheld in
+      later runs too. Empty after a clean run. An added key; nothing else moves.
+
+  # ---------------------------------------------------------------------------
+  # T2 — `progress` is the one reserved object a FOREGROUND run writes.
+  #
+  # `detach.report_progress` was never a `--detach` check: it read the
+  # module-global `_ACTIVE` run handle and returned early when there was none, so
+  # a foreground run (and a Claude Code native-background run, which is a
+  # foreground run inside a background Bash) wrote nothing for the length of a
+  # fan-out. It now falls back to `status_file.update_progress` when — and only
+  # when — no handle exists; a handle owned by a *different* phase dir is still
+  # dropped, because that is a nested run and not the foreground.
+  #
+  # The guard's fixture runs in the foreground, so its `review-plan` checkpoint
+  # gains the three keys that lane's existing writers already emit under
+  # `--detach`: `step` (the phase-transition sites) and the `models_done` /
+  # `models_total` slot counters. These are ADDED keys under an object that is
+  # display-only — nothing resumes, reaggregates or branches on `progress` — and
+  # `run` stays absent, which is the invariant that actually narrowed: "a
+  # foreground .status.json gains no new keys" became "it gains a `progress`
+  # object and still no `run` object". Every other key of the checkpoint, every
+  # artifact and every instruction is untouched.
+  #
+  # Four pointers rather than the `/phases/review-plan/status_steps` subtree: the
+  # step sequence is a list, so naming its three new indices keeps the entry from
+  # excusing a *changed* `phase=`/`state=` word at indices 0 and 1.
+  # ---------------------------------------------------------------------------
+  - pointer: /phases/review-plan/status_shape/progress
+    rationale: >
+      T2, 2026-09-20 — `report_progress` gained a foreground write path, so a
+      non-detached `review-plan` checkpoint now carries the reserved `progress`
+      object its detached counterpart always had: `step` plus the `models_done`
+      / `models_total` slot counters. Display-only and additive; `run` is still
+      never claimed in the foreground.
+  - pointer: /phases/review-plan/status_steps/2
+    rationale: >
+      T2, 2026-09-20 — `_status_steps` appends one `progress.<key>` name per
+      key, SORTED, after `phase=`/`state=`; index 2 was `progress.models_done`
+      when T2 landed, previously absent because a foreground run wrote no
+      `progress` at all. T4 added three more keys ahead of it in sort order, so
+      what this index names moved — see the T4/T5 block below, which is why the
+      three indices it added are declared there rather than here.
+  - pointer: /phases/review-plan/status_steps/3
+    rationale: >
+      T2, 2026-09-20 — likewise; T2 wrote `progress.models_total` here and T4's
+      new keys shifted it.
+  - pointer: /phases/review-plan/status_steps/4
+    rationale: >
+      T2, 2026-09-20 — likewise; T2 wrote `progress.step` here and T4's new keys
+      shifted it.
+
+  # ---------------------------------------------------------------------------
+  # T4/T5 — the per-model map, and the two `[PROGRESS]` tickers.
+  #
+  # T4 replaced D4a's `fanout_slot_counter` with `progress_tracker.FanoutProgress`:
+  # one in-memory map keyed by model spec, written whole into the reserved
+  # `progress` object on every transition, plus the two counters derived from it
+  # (`models_done` = finished slots, `models_succeeded` = slots that produced a
+  # usable result) and the resolved ticker cadence `interval_s`. T5 added the
+  # phase-scoped second ticker over the window after the fan-out returns.
+  #
+  # Both effects are ADDITIVE and both are display-only. `progress` is not read
+  # by resume, reaggregate or any branch; `run` is still never claimed in the
+  # foreground; every artifact, every instruction and every other checkpoint key
+  # is byte-identical. The fixture's own numbers are what they were — the
+  # mid-run `models_done` is the same number the deleted counter produced, which
+  # is the whole point of consolidating the writer rather than adding one.
+  #
+  # Leaf-exact pointers again, never the `/phases/review-plan/status_steps` or
+  # `/markers/review-plan` subtree: both are positional lists, and a subtree
+  # pointer would also excuse a CHANGED `phase=`/`state=` word at index 0 or 1,
+  # or a marker line that stopped being printed.
+  # ---------------------------------------------------------------------------
+  - pointer: /phases/review-plan/status_steps/5
+    rationale: >
+      T4, 2026-09-20 — the sorted `progress` key list grew from
+      {models_done, models_total, step} to {interval_s, models, models_done,
+      models_succeeded, models_total, step}, so three indices are new. This one
+      is the tail of that list; the names at 2-4 shifted within the declared
+      pointers above.
+  - pointer: /phases/review-plan/status_steps/6
+    rationale: >
+      T4, 2026-09-20 — likewise, one more `progress.<key>` name at the tail.
+  - pointer: /phases/review-plan/status_steps/7
+    rationale: >
+      T4, 2026-09-20 — likewise, the last of the three.
+  - pointer: /markers/review-plan/0
+    rationale: >
+      T4, 2026-09-20 — the fan-out's ticker prints one `[PROGRESS]` line per
+      `progress.interval_s` and one more at teardown stating the run's real
+      totals, in the style of the existing `[SALVAGE_NEEDED]` markers. The
+      fixture run is far shorter than the 30 s interval, so exactly the teardown
+      line lands. review-plan recorded no marker of any kind before, so the list
+      grew from empty and the bundle flattens it positionally.
+  - pointer: /markers/review-plan/1
+    rationale: >
+      T5, 2026-09-20 — the phase-scoped second ticker's own teardown line,
+      printed after the fan-out's ticker has been cancelled and awaited (lifetime
+      rule 1) and carrying the phase's terminal `progress.step`. Same cadence,
+      same prefix, no per-model map and no write.
+  # review-code reaches neither shared helper — `run_all_reviews` is its own
+  # fan-out — so it is wired separately and lands its own two pointers here.
+  - pointer: /markers/review-code/1
+    rationale: >
+      T4, 2026-09-20 — review-code's own fan-out now runs the same ticker, and
+      the fixture run is far shorter than the 30 s interval, so exactly the
+      teardown line lands: one `[PROGRESS]` stating the run's real totals.
+  - pointer: /markers/review-code/2
+    rationale: >
+      T4, 2026-09-20 — positional shift only: `[HIGH_PRIORITY_ISSUES]` (declared
+      at /markers/review-code/0 above) moves down one index now that a
+      `[PROGRESS]` line precedes it in the flattened marker list.
+  # The roster line, 2026-09-20: one more `[PROGRESS]` per fan-out phase, and it
+  # is the FIRST one — `FanoutProgress.seed()` emits it before any task exists.
+  - pointer: /markers/review-plan/2
+    rationale: >
+      2026-09-20 — `seed()` now emits one roster line naming every model the
+      fan-out is over and each slot's budget, so a detached run's log says what
+      it is running instead of opening at whatever the first interval caught.
+      It is the line at index 0; all three of this phase's markers render the
+      same `[PROGRESS]` token, so positionally the flattened list simply grew by
+      one at the tail. Gated on `progress.interval_s > 0`, the same switch the
+      ticker answers, so a run that asked for silence still produces the empty
+      list the baseline recorded.
+  - pointer: /markers/review-code/3
+    rationale: >
+      2026-09-20 — positional shift only: `[HIGH_PRIORITY_ISSUES]` (declared at
+      /markers/review-code/0, and again at /2 when the fan-out ticker's teardown
+      line first preceded it) moves down one more index now that the roster
+      precedes both `[PROGRESS]` teardown lines.
+  # 2026-09-28, review-scope plan §2 (D2.2): review-code writes the scope
+  # manifest and per-file diffs (`review-scope.md`, `diff/`) before it
+  # dispatches. The fixture's base ref is the all-zero sha, which no repository
+  # resolves, so the write degrades exactly as designed — `[DIFF_FAILED]` with
+  # the `--numstat` command's error, then `[DIFF_PARTIAL]` naming the two
+  # tracked files that got no diff file — and the fan-out goes on. Those two
+  # lines now open the marker list, so every earlier-declared marker shifts
+  # down two indices; the new paths land in `/phases/code-review/created_paths`
+  # and `/output_root_paths`, both already covered as whole lists above.
+  - pointer: /markers/review-code/4
+    rationale: >
+      Positional shift only: the second `[PROGRESS]` teardown line moves down
+      two indices behind `[DIFF_FAILED]` and `[DIFF_PARTIAL]` (review-scope
+      plan D2.2).
+  - pointer: /markers/review-code/5
+    rationale: >
+      Positional shift only: `[HIGH_PRIORITY_ISSUES]` moves down two indices
+      behind `[DIFF_FAILED]` and `[DIFF_PARTIAL]` (review-scope plan D2.2).
+  # 2026-10-01, plans/next-phase-command.md T5 (§2.2(1), §2.1's outcome
+  # table): a workflow-phase run that exits 0 with its phase on record ends
+  # with `MULTI_LLM_RESULT.user_next_step` and the `[NEXT_COMMAND]` block above
+  # the result line. Of the guard's five dispatches only the two reviews
+  # qualify: both run `--skip-validation` and record themselves completed. The
+  # three write phases run without `--exec-subagents`, so §2.2(1) excludes
+  # them and their result lines and markers are unchanged. The command is the
+  # claude-code plugin spelling (the checkout's skill root is not an
+  # `install_paths` entry) with the plan path as the dispatch received it,
+  # normalized to `<run-root>` like every other path in the bundle. The marker
+  # is appended after each phase's last marker, so nothing earlier shifts.
+  - pointer: /result_lines/review-plan/user_next_step
+    rationale: >
+      plans/next-phase-command.md T5: review-plan is completed and
+      apply-suggestions pending (no validation.json under --skip-validation,
+      so it is not skipped), so the key is `{"phase": "apply-suggestions",
+      "command": "/multi-llm:multi-llm --apply-suggestions <plan>",
+      "complete": false}`, with no optional phase in between.
+  - pointer: /markers/review-plan/3
+    rationale: >
+      plans/next-phase-command.md T5: the `[NEXT_COMMAND]` line of the same
+      answer, printed on stdout after the phase's last marker.
+  - pointer: /result_lines/review-code/user_next_step
+    rationale: >
+      plans/next-phase-command.md T5: code-review is completed and its
+      grouped.json carries findings, so apply-code-fixes stays pending and the
+      key is `{"phase": "apply-code-fixes", "command": "/multi-llm:multi-llm
+      --apply-code-fixes <plan>", "complete": false}`.
+  - pointer: /markers/review-code/6
+    rationale: >
+      plans/next-phase-command.md T5: the `[NEXT_COMMAND]` line of the same
+      answer, printed on stdout after the phase's last marker.
+
+  - pointer: /phases/apply-fixes/artifacts/orchestrator_output.json/batches/0/prompt
+    rationale: &code_only_rule >
+      Issue 31 of the 2026-10-01 three-host run: every fix-batch prompt now ends
+      its instructions with the "change code only" rule
+      (`code_fix_batcher.CODE_ONLY_RULE`), because a code-fix phase edited the
+      plan and tasks.md to record an "approved deviation" where the reviewers
+      had asked for a code fix. One entry per batch prompt, so nothing else
+      under `batches` is excused.
+  - pointer: /phases/apply-fixes/artifacts/orchestrator_output.json/batches/1/prompt
+    rationale: *code_only_rule
+  - pointer: /phases/apply-fixes/artifacts/orchestrator_output.json/batches/2/prompt
+    rationale: *code_only_rule
+
+  # ---------------------------------------------------------------------------
+  # Issue 18 of the 2026-10-01 three-host run: the judge's persisted names are
+  # host-neutral (`utils/judge_vocab.py`). On Codex the judge was
+  # `codex:gpt-6-astra`, yet everything it left on disk said `claude_*`.
+  # `human_review_config.claude_decide_item_ids` became `judge_decide_item_ids`
+  # in the same place; it is an empty list in this fixture, which flattened to
+  # no leaf until fix round 14, so only the mode value was reported. An empty
+  # container is a leaf of its own now, and the rename shows as the old key
+  # gone and the new one added (the four entries after the mode values).
+  # ---------------------------------------------------------------------------
+  - pointer: /phases/apply-fixes/artifacts/orchestrator_output.json/human_review_config/decision_mode
+    rationale: >
+      `--yes` implies `--agent-decide`, whose mode is now written
+      `judge_auto_decide` (was `claude_auto_decide`). Readers still accept the
+      old spelling through `judge_vocab.canonical_value`.
+  - pointer: /phases/apply-suggestions/artifacts/orchestrator_output.json/human_review_config/decision_mode
+    rationale: >
+      The same rename in apply-suggestions' output, from the shared
+      `ApplyOrchestratorBase.build_human_review_config`.
+  - pointer: /phases/apply-fixes/artifacts/orchestrator_output.json/human_review_config/claude_decide_item_ids
+    rationale: >
+      The same rename: the old key (an empty list here) is gone. Invisible
+      until fix round 14 made an empty list a leaf of the comparison.
+  - pointer: /phases/apply-fixes/artifacts/orchestrator_output.json/human_review_config/judge_decide_item_ids
+    rationale: >
+      The same rename: the new key, an empty list in this fixture.
+  - pointer: /phases/apply-suggestions/artifacts/orchestrator_output.json/human_review_config/claude_decide_item_ids
+    rationale: >
+      The same rename in apply-suggestions' output: the old key is gone.
+  - pointer: /phases/apply-suggestions/artifacts/orchestrator_output.json/human_review_config/judge_decide_item_ids
+    rationale: >
+      The same rename in apply-suggestions' output: the new key.
+
+  # ---------------------------------------------------------------------------
+  # Issue 4 of the 2026-10-04 racing re-run (Claude Code host): a write phase's
+  # orchestrator used to record itself COMPLETED when it emitted its batch
+  # document (apply-suggestions, implement), minutes before the host had
+  # applied anything. The native emit path now records the phase STARTED
+  # (`StateManager.mark_phase_started`, `phases_started.{phase}`), and only
+  # the host's closing `--mark-completed` turns that into a completion. The
+  # fixture dispatches apply-suggestions and apply-code-fixes natively (no
+  # `--exec-subagents`) and never runs their batch loops, so both carry a
+  # started record now; the capture's own completion stamps are untouched.
+  # ---------------------------------------------------------------------------
+  - pointer: /state/phases_started
+    rationale: >
+      The two natively dispatched apply phases (apply-suggestions,
+      apply-code-fixes) record `phases_started.<phase>` at emit time, where
+      the baseline recorded nothing (apply-code-fixes) or a completion the
+      capture then overwrote (apply-suggestions). Timestamps normalize to
+      `<timestamp>`.
+  - pointer: /state_shape/phases_started
+    rationale: >
+      The same two keys in the state-shape view, each a `<str>`.
+  - pointer: /phases/apply-fixes/created_paths
+    rationale: >
+      Issue 3 of the same re-run: the native emit path now materializes the
+      executor's `write_tasks.json` beside `orchestrator_output.json` (the
+      input of `util write-prompt`, which binds each batch's prior-changes
+      context from the scheduler's own seam), so the natively dispatched
+      apply-code-fixes phase writes one more path. apply-suggestions writes
+      it too, under the created-paths entry already declared for it.
+
+  # ---------------------------------------------------------------------------
+  # Scope policy (plans/scope-policy-and-report-tags.md §2, §4).
+  #
+  # Every review round now records its scope policy and scope baseline in
+  # `state.json` under `scope_policy.<review phase>`: the reviewer/validator
+  # policy (`expand`, source `default`, for this fixture's flag-less run) and a
+  # host-computed baseline over the inputs the round already binds (the plan's
+  # `validation-snapshot.md` bytes; review-code's plan and diff endpoints). It is
+  # an added record only: no prompt, verdict, priority, selection or write in the
+  # bundle moved, which is the default-compatibility contract.
+  - pointer: /state/scope_policy
+    rationale: >
+      New per-review-round record (`scope_policy.record_review_round`): policy,
+      its source, the recorded time and the scope baseline (roles, hashes,
+      snapshot name, endpoints, baseline id). Added keys only.
+  - pointer: /state_shape/scope_policy
+    rationale: >
+      The shape view of the same added `state.json` record.
+
+  # ---------------------------------------------------------------------------
+  # REVIEW-5 (code health 2026-11-07): importance is read in either case.
+  #
+  # The fixture's reviewers answer `HIGH`/`MEDIUM`, and the grouper looked those
+  # up in lower-case tables, so every suggestion weighed as LOW in
+  # `priority_score` and ranked as MEDIUM when ordering groups. Through
+  # `utils/importance.py` a HIGH member now weighs 3 and a MEDIUM one 2, and the
+  # two HIGH groups sort ahead of the MEDIUM ones. Every group here is a
+  # singleton, so the set of `group_hash` values is unchanged: groups and
+  # `to_apply` records are compared by their hash (`bundle_compare`), so what
+  # moves is each list's order, every group's score, and the fields that name a
+  # position (`display_label`, a record's `index`, a batch member's `index`).
+  # Old index -> new index: c948ad24 0 -> 2, 1558bbe6 1 -> 0, a4ba6812 2 -> 1;
+  # 64ba7f16 stays 3.
+  # ---------------------------------------------------------------------------
+  - pointer: /phases/review-plan/artifacts/grouped.json/groups/@order
+    rationale: &review5_order >
+      The two HIGH singletons now sort ahead of the MEDIUM one
+      (c948ad24 1558bbe6 a4ba6812 64ba7f16 -> 1558bbe6 a4ba6812 c948ad24
+      64ba7f16); the group hashes are the same set.
+  - pointer: /phases/code-review/artifacts/grouped.json/groups/@order
+    rationale: *review5_order
+  - pointer: /phases/apply-suggestions/artifacts/orchestrator_output.json/to_apply/@order
+    rationale: &review5_selected >
+      The selected groups follow the reordered groups (HIGH first); the same
+      group ids are selected.
+  - pointer: /phases/apply-fixes/artifacts/orchestrator_output.json/to_apply/@order
+    rationale: *review5_selected
+  - pointer: /phases/review-plan/artifacts/grouped.json/groups/0/priority_score
+    rationale: &review5_medium >
+      A MEDIUM member now weighs 2 rather than the LOW 1 the upper-case value
+      fell back to: one model plus 2 (2 -> 3).
+  - pointer: /phases/review-plan/artifacts/grouped.json/groups/1/priority_score
+    rationale: &review5_high >
+      A HIGH member now weighs 3 rather than the LOW 1 the upper-case value
+      fell back to: one model plus 3 (2 -> 4).
+  - pointer: /phases/review-plan/artifacts/grouped.json/groups/2/priority_score
+    rationale: *review5_high
+  - pointer: /phases/review-plan/artifacts/grouped.json/groups/3/priority_score
+    rationale: *review5_medium
+  - pointer: /phases/code-review/artifacts/grouped.json/groups/0/priority_score
+    rationale: *review5_medium
+  - pointer: /phases/code-review/artifacts/grouped.json/groups/1/priority_score
+    rationale: *review5_high
+  - pointer: /phases/code-review/artifacts/grouped.json/groups/2/priority_score
+    rationale: *review5_high
+  - pointer: /phases/code-review/artifacts/grouped.json/groups/3/priority_score
+    rationale: *review5_medium
+  - pointer: /phases/review-plan/artifacts/grouped.json/groups/0/display_label
+    rationale: &review5_label >
+      A group's display label names its position (`G<n>`, members `G<n>S<m>`),
+      so it follows the group to its new place.
+  - pointer: /phases/review-plan/artifacts/grouped.json/groups/0/suggestions/0/display_label
+    rationale: *review5_label
+  - pointer: /phases/review-plan/artifacts/grouped.json/groups/1/display_label
+    rationale: *review5_label
+  - pointer: /phases/review-plan/artifacts/grouped.json/groups/1/suggestions/0/display_label
+    rationale: *review5_label
+  - pointer: /phases/review-plan/artifacts/grouped.json/groups/2/display_label
+    rationale: *review5_label
+  - pointer: /phases/review-plan/artifacts/grouped.json/groups/2/suggestions/0/display_label
+    rationale: *review5_label
+  - pointer: /phases/code-review/artifacts/grouped.json/groups/0/display_label
+    rationale: *review5_label
+  - pointer: /phases/code-review/artifacts/grouped.json/groups/0/suggestions/0/display_label
+    rationale: *review5_label
+  - pointer: /phases/code-review/artifacts/grouped.json/groups/1/display_label
+    rationale: *review5_label
+  - pointer: /phases/code-review/artifacts/grouped.json/groups/1/suggestions/0/display_label
+    rationale: *review5_label
+  - pointer: /phases/code-review/artifacts/grouped.json/groups/2/display_label
+    rationale: *review5_label
+  - pointer: /phases/code-review/artifacts/grouped.json/groups/2/suggestions/0/display_label
+    rationale: *review5_label
+  - pointer: /phases/apply-suggestions/artifacts/orchestrator_output.json/to_apply/0/index
+    rationale: &review5_index >
+      A selected group's `index` is its position in grouped.json, so it follows
+      the group to its new place.
+  - pointer: /phases/apply-suggestions/artifacts/orchestrator_output.json/to_apply/1/index
+    rationale: *review5_index
+  - pointer: /phases/apply-suggestions/artifacts/orchestrator_output.json/to_apply/2/index
+    rationale: *review5_index
+  - pointer: /phases/apply-fixes/artifacts/orchestrator_output.json/to_apply/0/index
+    rationale: *review5_index
+  - pointer: /phases/apply-fixes/artifacts/orchestrator_output.json/to_apply/1/index
+    rationale: *review5_index
+  - pointer: /phases/apply-fixes/artifacts/orchestrator_output.json/to_apply/2/index
+    rationale: *review5_index
+  - pointer: /phases/apply-suggestions/artifacts/orchestrator_output.json/batches/0/suggestions/0/index
+    rationale: &review5_batch_index >
+      Each batch member's group index follows the reordered groups; the batches
+      keep their members and order.
+  - pointer: /phases/apply-suggestions/artifacts/orchestrator_output.json/batches/1/suggestions/0/index
+    rationale: *review5_batch_index
+  - pointer: /phases/apply-suggestions/artifacts/orchestrator_output.json/batches/2/suggestions/0/index
+    rationale: *review5_batch_index
+  - pointer: /phases/apply-fixes/artifacts/orchestrator_output.json/batches/0/fixes/0/index
+    rationale: *review5_batch_index
+  - pointer: /phases/apply-fixes/artifacts/orchestrator_output.json/batches/1/fixes/0/index
+    rationale: *review5_batch_index
+  - pointer: /phases/apply-fixes/artifacts/orchestrator_output.json/batches/2/fixes/0/index
+    rationale: *review5_batch_index
+
+# Example of the shape an entry takes, kept as documentation only (commented, so
+# it is not an active row that would have to match something):
+#
+# changes:
+#   - pointer: /phases/review-plan/status_steps
+#     rationale: >
+#       D4 replaced the host's run_in_background with --detach, so the phase's
+#       .status.json now carries a `run` object and one extra step value.
+
+  - pointer: /phases/implement/artifacts
+    rationale: CH-WRITE-01 creates the phase directory to hold its lifetime lock after prerequisite admission, even when no task is handed out.
+  - pointer: /phases/implement/created_paths
+    rationale: CH-WRITE-01 adds the implement phase .lock before any state write, matching apply and review ownership.
+  - pointer: /phases/implement/exists
+    rationale: The admitted implement invocation now creates its phase directory for its lifetime lock.

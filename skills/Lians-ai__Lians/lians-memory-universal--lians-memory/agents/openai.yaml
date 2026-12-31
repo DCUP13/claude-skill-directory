@@ -1,0 +1,16 @@
+interface:
+  display_name: "Lians Memory"
+  short_description: "More memory, less repetition"
+  default_prompt: "Use $lians-memory to remember this approved project decision for future work."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "lians-memory"
+      description: "Store, recall, and explicitly forget user-approved project memory"
+      transport: "streamable_http"
+      # Canonical live endpoint at build e72fad2c7f98ecf54b6553a90bf8d862046c1abc. Operator OAuth/MCP E2E passed; OpenAI portal testing remains pending. Do not substitute another host.
+      url: "https://mcp.lians.ai/mcp"
+
+policy:
+  allow_implicit_invocation: true

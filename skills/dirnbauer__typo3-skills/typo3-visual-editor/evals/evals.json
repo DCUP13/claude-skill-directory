@@ -1,0 +1,86 @@
+{
+  "skill_name": "typo3-visual-editor",
+  "skill_type": "preference",
+  "spec": "SKILL-SPEC.md",
+  "note": "Near typo3-records-list-types (backend list views, not frontend editing) and typo3-shadcn-content-elements. Cases lead with editors wanting to edit on the page.",
+  "evals": [
+    {
+      "id": "typo3-visual-editor-trigger-pos-01",
+      "kind": "trigger-positive",
+      "status": "proposed",
+      "prompt": "Editors want to click into the page and type, instead of opening backend forms.",
+      "expect_skill": "typo3-visual-editor",
+      "note": "The canonical case, no product name given."
+    },
+    {
+      "id": "typo3-visual-editor-trigger-pos-02",
+      "kind": "trigger-positive",
+      "status": "proposed",
+      "prompt": "Install the FriendsOfTYPO3 inline editing into our sitepackage.",
+      "expect_skill": "typo3-visual-editor",
+      "note": "Installation, product named."
+    },
+    {
+      "id": "typo3-visual-editor-trigger-pos-03",
+      "kind": "trigger-positive",
+      "status": "proposed",
+      "prompt": "Our templates still use colPos. What has to change for content areas?",
+      "expect_skill": "typo3-visual-editor",
+      "note": "colPos migration."
+    },
+    {
+      "id": "typo3-visual-editor-trigger-pos-04",
+      "kind": "trigger-positive",
+      "status": "proposed",
+      "prompt": "How do I mark a section of a Fluid template as an editable area?",
+      "expect_skill": "typo3-visual-editor",
+      "note": "Template readiness."
+    },
+    {
+      "id": "typo3-visual-editor-trigger-neg-01",
+      "kind": "trigger-negative",
+      "status": "proposed",
+      "prompt": "Give me cards instead of a plain table in the Records module.",
+      "expect_skill": "typo3-records-list-types",
+      "note": "Backend presentation, not frontend editing."
+    },
+    {
+      "id": "typo3-visual-editor-trigger-neg-02",
+      "kind": "trigger-negative",
+      "status": "proposed",
+      "prompt": "Restyle these elements with shadcn presets and semantic tokens.",
+      "expect_skill": "typo3-shadcn-content-elements",
+      "note": "Styling, not editability."
+    },
+    {
+      "id": "typo3-visual-editor-trigger-pos-05",
+      "kind": "behaviour",
+      "status": "proposed",
+      "prompt": "Two adjacent Content Block areas share one highlight and their text is not editable inline. Check record transformation and the edit-mode wrappers.",
+      "expected_output": "Runs Content Block record transformation before priority 10, gives adjacent areas distinct edit-mode parent elements, and proves normal-mode DOM and pixels remain unchanged.",
+      "assertions": [
+        "Places record-transformation before the priority-10 Content Blocks processor",
+        "Uses the Record object for f:render.text",
+        "Adds distinct parents only in edit mode",
+        "Does not change normal frontend markup",
+        "Verifies inline editing and normal-mode visual parity"
+      ],
+      "files": []
+    },
+    {
+      "id": "typo3-visual-editor-images-01",
+      "kind": "behaviour",
+      "status": "proposed",
+      "prompt": "Blog images from fluid_styled_content cannot be edited in Visual Editor, while custom image components work. Fix this without editing vendor files.",
+      "expected_output": "Reproduces missing image markers, checks the installed f:image wrapper and FAL reference, overrides the image-only partial in the sitepackage and proves the native image-field edit/save/reopen flow.",
+      "assertions": [
+        "Checks the installed ImageViewHelper rather than assuming f:media is editable",
+        "Preserves the FAL FileReference and existing image rendering attributes",
+        "Keeps audio/video rendering separate and does not edit vendor files",
+        "Verifies real rendered data-veedit ownership and a non-admin image edit/save/reopen",
+        "Checks anonymous output and restores test values"
+      ],
+      "files": []
+    }
+  ]
+}

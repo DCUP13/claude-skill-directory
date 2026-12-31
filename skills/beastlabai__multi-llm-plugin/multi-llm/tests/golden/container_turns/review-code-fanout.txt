@@ -1,0 +1,79 @@
+You are reviewing code changes that implement a feature plan.
+
+## Plan File
+/work/sample-project/plans/auth-feature.md
+
+## Git Base Reference
+c42d568a4006b1c36e18bb33fa820a0aaf03a14c
+
+This is the git commit from when implementation started. The change under review is everything since it.
+
+## Files Changed During Implementation
+Where this list came from: recorded by the implement phase (tracked_files)
+
+- `lans/auth-feature.md` (from task: implementation)
+- `src/auth.py` (from task: implementation)
+
+This list is only the head of the review scope. The full scope is the scope manifest, /work/sample-project/plans/auth-feature/code-review/review-scope.md: a path it lists is in scope whether or not the list above shows it. Ignore any other uncommitted changes in the repo, meaning changes the manifest does not list.
+
+## Implementation Record
+
+(Nothing on record — this plan's implement phase left no summary, task status or change log. Judge the code against the plan alone.)
+
+## Diff Access
+
+You cannot run shell commands. The diff is at /work/sample-project/plans/auth-feature/code-review/diff; read it with your file tools. Do not claim a test passes or fails, because you cannot run it.
+
+The scope manifest at /work/sample-project/plans/auth-feature/code-review/review-scope.md lists every in-scope file with its status, and names each file's diff file (relative to the manifest) and its size. The diff files are the authoritative record of the change: read the manifest first, then each entry's diff file.
+
+## Your Task
+1. Read the plan (see Plan File above) to understand what features and changes were planned, and the implementation requirements and acceptance criteria
+2. For EACH file the scope manifest lists, examine its change in its diff file (under /work/sample-project/plans/auth-feature/code-review/diff). An entry with no diff file says why on its own line
+3. Compare the implementation against the plan requirements, and against the
+   Implementation Record above — a difference the record explains is a decision
+   to weigh, not an unexplained divergence, and work the record says was
+   deferred or skipped is not missing functionality
+4. Identify any issues
+
+Look for:
+- **Bugs**: Logic errors, incorrect behavior, edge cases
+- **Missing functionality**: Plan requirements not implemented
+- **Security issues**: Vulnerabilities, unsafe patterns
+- **Scope creep**: Code that goes beyond what was planned
+- **Quality issues**: Performance problems, code smells
+
+## Working limits
+- This review is stopped after about 20 minutes. Anything unfinished at that point is lost, so write your answer well before then.
+- Do NOT run the project's test suite, builds, linters, installers, or any other long-running command. This is a read-only review. If a finding depends on a test's result, you may run that ONE narrowly scoped test file, and only if you can run commands at all.
+- Do NOT modify, create or delete any file except the output file named below.
+- Do NOT claim that a test passes or fails unless you ran it during this review and saw its result. Say what a test covers, not what it would report.
+
+## Output Format
+Return ONLY a valid JSON array with no additional text. Each issue must have this structure:
+{
+  "title": "Short issue title (5-10 words)",
+  "desc": "Detailed description explaining the problem and recommended fix",
+  "importance": "high",
+  "file": "path/to/file.py",
+  "line_range": [10, 15],
+  "type": "bug",
+  "anchor_text": "exact code snippet identifying the location"
+}
+
+Field requirements:
+- "title": string, concise summary (required)
+- "desc": string, 2-4 sentences explaining problem and fix (required)
+- "importance": exactly "high", "medium", or "low" (required)
+  - high = bugs, security issues, incorrect behavior
+  - medium = missing functionality, significant improvements
+  - low = style issues, minor improvements
+- "file": string, relative path to affected file (required)
+- "line_range": [start, end] line numbers, or null (required)
+- "type": exactly "bug", "missing", "improvement", "style", or "scope" (required)
+- "anchor_text": string, 10-50 char code snippet for locating issue (required)
+
+If no issues are found, return an empty array: []
+
+## Output Location
+CRITICAL: Return your JSON output on stdout as your final message. Do NOT write it to a file — this is a read-only task, and a file write is refused by the sandbox where one runs.
+Your final message must be ONLY the raw JSON array - no markdown, no code blocks, no explanation, no preamble and no closing remarks.

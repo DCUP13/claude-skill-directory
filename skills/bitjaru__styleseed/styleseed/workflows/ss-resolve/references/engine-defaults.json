@@ -1,0 +1,303 @@
+{
+ "schemaVersion": 3,
+ "generatedBy": "scripts/build-evidence-pack.mjs",
+ "measured": false,
+ "components": {
+  "button": {
+   "source": "engine/components/ui/button.tsx",
+   "defaultSize": "md",
+   "sizes": [
+    {
+     "key": "xs",
+     "height": 32,
+     "text": 13,
+     "paddingX": 14
+    },
+    {
+     "key": "sm",
+     "height": 36,
+     "text": 14,
+     "paddingX": 14
+    },
+    {
+     "key": "md",
+     "height": 40,
+     "text": 14,
+     "paddingX": 16
+    },
+    {
+     "key": "lg",
+     "height": 52,
+     "text": 18,
+     "paddingX": 20
+    },
+    {
+     "key": "icon",
+     "height": 40,
+     "text": null,
+     "paddingX": null
+    }
+   ]
+  },
+  "input": {
+   "source": "engine/components/ui/input.tsx",
+   "height": 40,
+   "text": 16,
+   "textFromMd": 14,
+   "paddingX": 12
+  },
+  "select": {
+   "source": "engine/components/ui/select.tsx",
+   "defaultSize": "default",
+   "sizes": [
+    {
+     "key": "default",
+     "height": 40,
+     "text": 14,
+     "paddingX": 12
+    },
+    {
+     "key": "sm",
+     "height": 36,
+     "text": 14,
+     "paddingX": 12
+    }
+   ]
+  },
+  "table": {
+   "source": "engine/components/ui/table.tsx",
+   "headHeight": 40,
+   "headPaddingX": 8,
+   "text": 14
+  }
+ },
+ "recipes": {
+  "default": {
+   "controlRadius": 6,
+   "insetRadius": 6,
+   "surfaceRadius": 10,
+   "sectionGap": 24,
+   "pageGutter": 20,
+   "surfacePadding": 20,
+   "controlHeight": 40,
+   "css": {
+    "--ss-control-height": "40px",
+    "--ss-control-radius": "6px",
+    "--ss-inset-radius": "6px",
+    "--ss-icon-radius": "6px",
+    "--ss-surface-radius": "10px",
+    "--ss-surface-border-width": "1px",
+    "--ss-surface-padding": "20px",
+    "--ss-section-gap": "24px",
+    "--ss-page-gutter": "20px"
+   }
+  },
+  "calm-consumer": {
+   "controlRadius": 999,
+   "insetRadius": 12,
+   "surfaceRadius": 20,
+   "sectionGap": 24,
+   "pageGutter": 24,
+   "surfacePadding": 24,
+   "controlHeight": 40,
+   "css": {
+    "--ss-control-height": "40px",
+    "--ss-control-radius": "999px",
+    "--ss-inset-radius": "12px",
+    "--ss-icon-radius": "10px",
+    "--ss-surface-radius": "20px",
+    "--ss-surface-border-width": "0px",
+    "--ss-surface-padding": "24px",
+    "--ss-section-gap": "24px",
+    "--ss-page-gutter": "24px"
+   }
+  },
+  "native-mobile": {
+   "controlRadius": 12,
+   "insetRadius": 12,
+   "surfaceRadius": 16,
+   "sectionGap": 20,
+   "pageGutter": 20,
+   "surfacePadding": 20,
+   "controlHeight": 44,
+   "css": {
+    "--ss-control-height": "44px",
+    "--ss-control-radius": "12px",
+    "--ss-inset-radius": "12px",
+    "--ss-icon-radius": "999px",
+    "--ss-surface-radius": "16px",
+    "--ss-surface-border-width": "0px",
+    "--ss-surface-padding": "20px",
+    "--ss-section-gap": "20px",
+    "--ss-page-gutter": "20px"
+   }
+  },
+  "enterprise-workbench": {
+   "controlRadius": 3,
+   "insetRadius": 2,
+   "surfaceRadius": 4,
+   "sectionGap": 16,
+   "pageGutter": 24,
+   "surfacePadding": 20,
+   "controlHeight": 36,
+   "css": {
+    "--ss-control-height": "36px",
+    "--ss-control-radius": "3px",
+    "--ss-inset-radius": "2px",
+    "--ss-icon-radius": "2px",
+    "--ss-surface-radius": "4px",
+    "--ss-surface-border-width": "1px",
+    "--ss-surface-padding": "20px",
+    "--ss-section-gap": "16px",
+    "--ss-page-gutter": "24px"
+   }
+  },
+  "developer-platform": {
+   "controlRadius": 5,
+   "insetRadius": 4,
+   "surfaceRadius": 6,
+   "sectionGap": 16,
+   "pageGutter": 20,
+   "surfacePadding": 16,
+   "controlHeight": 36,
+   "css": {
+    "--ss-control-height": "36px",
+    "--ss-control-radius": "5px",
+    "--ss-inset-radius": "4px",
+    "--ss-icon-radius": "4px",
+    "--ss-surface-radius": "6px",
+    "--ss-surface-border-width": "1px",
+    "--ss-surface-padding": "16px",
+    "--ss-section-gap": "16px",
+    "--ss-page-gutter": "20px"
+   }
+  },
+  "commerce-operator": {
+   "controlRadius": 8,
+   "insetRadius": 8,
+   "surfaceRadius": 12,
+   "sectionGap": 20,
+   "pageGutter": 24,
+   "surfacePadding": 20,
+   "controlHeight": 40,
+   "css": {
+    "--ss-control-height": "40px",
+    "--ss-control-radius": "8px",
+    "--ss-inset-radius": "8px",
+    "--ss-icon-radius": "6px",
+    "--ss-surface-radius": "12px",
+    "--ss-surface-border-width": "1px",
+    "--ss-surface-padding": "20px",
+    "--ss-section-gap": "20px",
+    "--ss-page-gutter": "24px"
+   }
+  },
+  "public-service": {
+   "controlRadius": 0,
+   "insetRadius": 0,
+   "surfaceRadius": 0,
+   "sectionGap": 32,
+   "pageGutter": 24,
+   "surfacePadding": 0,
+   "controlHeight": 40,
+   "css": {
+    "--ss-control-height": "40px",
+    "--ss-control-radius": "0px",
+    "--ss-inset-radius": "0px",
+    "--ss-icon-radius": "0px",
+    "--ss-surface-radius": "0px",
+    "--ss-surface-border-width": "0px",
+    "--ss-surface-padding": "0px",
+    "--ss-section-gap": "32px",
+    "--ss-page-gutter": "24px"
+   }
+  },
+  "creative-professional": {
+   "controlRadius": 5,
+   "insetRadius": 4,
+   "surfaceRadius": 6,
+   "sectionGap": 12,
+   "pageGutter": 16,
+   "surfacePadding": 16,
+   "controlHeight": 40,
+   "css": {
+    "--ss-control-height": "40px",
+    "--ss-control-radius": "5px",
+    "--ss-inset-radius": "4px",
+    "--ss-icon-radius": "4px",
+    "--ss-surface-radius": "6px",
+    "--ss-surface-border-width": "1px",
+    "--ss-surface-padding": "16px",
+    "--ss-section-gap": "12px",
+    "--ss-page-gutter": "16px"
+   }
+  },
+  "editorial-authority": {
+   "controlRadius": 2,
+   "insetRadius": 0,
+   "surfaceRadius": 0,
+   "sectionGap": 40,
+   "pageGutter": 24,
+   "surfacePadding": 0,
+   "controlHeight": 40,
+   "css": {
+    "--ss-control-height": "40px",
+    "--ss-control-radius": "2px",
+    "--ss-inset-radius": "0px",
+    "--ss-icon-radius": "0px",
+    "--ss-surface-radius": "0px",
+    "--ss-surface-border-width": "0px",
+    "--ss-surface-padding": "0px",
+    "--ss-section-gap": "40px",
+    "--ss-page-gutter": "24px"
+   }
+  },
+  "expressive-brand": {
+   "controlRadius": 10,
+   "insetRadius": 10,
+   "surfaceRadius": 16,
+   "sectionGap": null,
+   "pageGutter": null,
+   "surfacePadding": null,
+   "controlHeight": 40,
+   "css": {
+    "--ss-control-height": "40px",
+    "--ss-control-radius": "10px",
+    "--ss-inset-radius": "10px",
+    "--ss-icon-radius": "8px",
+    "--ss-surface-radius": "16px",
+    "--ss-surface-border-width": "1px",
+    "--ss-surface-padding": "clamp(20px, 3vw, 40px)",
+    "--ss-section-gap": "clamp(32px, 6vw, 80px)",
+    "--ss-page-gutter": "clamp(20px, 4vw, 48px)"
+   }
+  }
+ },
+ "controlHeight": {
+  "variable": "--ss-control-height",
+  "offsets": [
+   -12,
+   -8,
+   -4,
+   0,
+   4,
+   12
+  ]
+ },
+ "spacingScale": {
+  "rule": "CRAFT-spacing-scale",
+  "values": [
+   4,
+   8,
+   12,
+   16,
+   24,
+   32,
+   40,
+   48,
+   64,
+   80,
+   96
+  ]
+ }
+}

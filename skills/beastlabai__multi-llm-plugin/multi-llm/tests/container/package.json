@@ -1,0 +1,19 @@
+{
+  "name": "mllm-e2e-clis",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Pinned coding-agent CLI set for the containerized E2E harness image.",
+  "dependencies": {
+    "@anthropic-ai/claude-code": "2.1.347",
+    "@deepseek-ai/dsh": "0.3.0-rc.2",
+    "@earendil-works/pi-coding-agent": "1.10.0",
+    "@github/copilot": "1.0.126",
+    "@google/gemini-cli": "0.73.0",
+    "@kilocode/cli": "7.8.40",
+    "@moonshot-ai/kimi-code": "2.10.0",
+    "@openai/codex": "0.177.4",
+    "@opencode/cli": "2.6.7",
+    "@qwen-code/qwen-code": "0.30.1",
+    "cline": "3.0.76"
+  }
+}

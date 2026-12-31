@@ -1,0 +1,40 @@
+<section>
+  <h2>デッキのフォルダには役割の分かれた 4 種類のファイルだけを置く</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>ファイル</th>
+        <th>受け持つ役割</th>
+        <th>ビルド後の扱い</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>outline.ts</code></td>
+        <td>スライドの順序と目次のグループ見出し</td>
+        <td>目次と一覧カードを自動生成</td>
+      </tr>
+      <tr class="focus-row">
+        <td><code>&lt;id&gt;.html</code></td>
+        <td>結論の <code>h2</code> ＋ 証拠の図表 1 つ ＋ <code>aside.notes</code></td>
+        <td>盤面とノート欄に分離して収録</td>
+      </tr>
+      <tr>
+        <td><code>deck.css</code></td>
+        <td><code>1920×1080</code> 盤面全体の配色・余白・文字サイズ</td>
+        <td>単一 HTML 内にインライン展開</td>
+      </tr>
+      <tr>
+        <td>画像ファイル</td>
+        <td>ラスタ画像（SVG はフォント適用のため直接埋め込む）</td>
+        <td>Data URL 化して外部依存ゼロに統合</td>
+      </tr>
+    </tbody>
+  </table>
+  <aside class="notes">
+    <p>
+      用意するのはこの 4 種類だけです。各スライドの HTML には結論を言い切る h2 とそれを裏付ける 1
+      つの図表だけを書き、口頭で話す文章は aside.notes に入れます。
+    </p>
+  </aside>
+</section>

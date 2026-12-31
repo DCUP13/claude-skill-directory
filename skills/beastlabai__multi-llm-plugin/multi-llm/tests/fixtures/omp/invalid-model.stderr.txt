@@ -1,0 +1,3 @@
+Model "stub/nonexistent" not found
+
+Run `omp models find <pattern>` to search, or `omp models` to list all.

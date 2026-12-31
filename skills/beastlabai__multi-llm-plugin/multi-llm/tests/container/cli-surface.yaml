@@ -1,0 +1,719 @@
+# Re-seeded 2026-12-15 after reviewing the updated CLI help. Required options
+# remain present; Grok's hidden --no-auto-update keeps its acceptance probe.
+# Runtime fixes: docs/development/release-gates.md and providers.md.
+#
+# Per-CLI surface contract — the ONE upstream-facing drift signal (C8 part two).
+#
+# WHY THE ARGV GOLDEN IS NOT THIS. Both sides of `expected_argv.yaml` originate in
+# this repository, so it cannot move when upstream does: if a CLI renames or drops
+# a flag, the wrapper keeps logging the argv *we* generate, byte-identical to the
+# expected table, and the assertion stays green while the real binary rejects the
+# call. Read that table as coverage of our own build_command(). THIS file is the
+# half that can see upstream.
+#
+# RE-SEEDED 2026-09-19, after the whole pin set moved to latest. The digest half
+# of this contract is a deprecation notice to READ, so it is not re-seeded as a
+# side effect of moving a pin — and it was read before these rows were written:
+# `seed_cli_surface.py` was run against the rebuilt pinned image and its
+# `missing_options` was empty for every CLI, i.e. **not one option any adapter
+# dispatches disappeared** across 17 simultaneous upgrades, majors included
+# (kimi 0.36.1 -> 2.0.2, grok 0.2.93 -> 1.0.34, gemini 0.25.2 -> 0.60.0, muse
+# 0.1.0-R708.1 -> 1.3.0-R3401.1). grok's `--no-auto-update` reads as missing in
+# the raw probe and is not: it is already recorded in that row's
+# `hidden_options`, still accepted at 1.0.34 (measured, exit 0), merely no longer
+# listed in --help.
+#
+# Two drifts the same sweep DID find, both fixed in redirect.yaml rather than
+# here, because neither was a surface change: gemini 0.60.0 added two
+# non-interactive startup gates (auth-method selection, workspace trust) and grok
+# 1.0.x added a `GET /` reachability probe and renamed its hardcoded
+# session-title model to `grok-4.6`.
+#
+# RE-SEEDED 2026-09-23 for ten pin moves (codex 0.156.1, claude-code 2.1.280,
+# opencode 1.18.32, cline 3.0.64, kilocode 7.7.9, pi 0.87.1, goose 1.52.0, grok
+# 1.0.41, agy 1.2.9, omp 18.2.11). `missing_options` was grok's hidden
+# `--no-auto-update` alone, still accepted at 1.0.41 (exit 0 against a bogus
+# flag's 2). Three help digests moved, each read against the previous binary
+# (whose help reproduced the old digest byte for byte) and each purely additive:
+# claude-code reworded `--bare` and `--safe-mode`; pi lists META_API_KEY; omp
+# added `--system-prompt-template`, four subcommands and three provider keys.
+#
+# RE-SEEDED 2026-09-30 for eighteen pin moves (codex 0.156.1 -> 0.159.2,
+# claude-code 2.1.280 -> 2.1.285, gemini 0.60.0 -> 0.62.0, opencode 1.18.32 ->
+# 1.18.33, cline 3.0.64 -> 3.0.66, kilocode 7.7.9 -> 7.8.1, kimi 2.0.2 -> 2.1.1,
+# copilot 1.0.86 -> 1.0.89, qwen-code 0.24.1 -> 0.24.7, pi 0.87.1 -> 0.99.1,
+# vibe 2.25.5 -> 2.25.8, grok 1.0.41 -> 1.0.44, muse 1.3.0-R3401.1 ->
+# 1.4.1-R4503.1, cursor-agent 2026.09.18-9a7762b -> 2026.09.28-64d2043, agy
+# 1.2.9 -> 1.2.14, omp 18.2.11 -> 18.4.4; aider and goose held). `missing_options`
+# was grok's hidden `--no-auto-update` alone, still accepted at 1.0.44 (exit 0
+# against a bogus flag's 2, both re-verified by hand). Seven help digests moved
+# (agy, claude-code, copilot, cursor-agent, omp, pi, qwen-code), each read in
+# full against the newly installed binary and each purely additive — no option
+# any adapter dispatches disappeared from any of the eighteen. Nothing here
+# needed a code change; the two worth recording for later:
+#
+#   * copilot 1.0.89 documents a new `--reasoning-effort <level>` flag (none,
+#     minimal, low, medium, high, xhigh, max) that CopilotProvider does not
+#     emit yet — a candidate for a future effort-suffix wiring, not a drift.
+#   * qwen-code 0.24.7 marks `--telemetry*`, `--proxy` and `--sandbox-image`
+#     `[deprecated: ... will be removed in a future version]` in its own
+#     --help; none of the three is an option QwenProvider emits.
+#
+# grok's row also drops `--reasoning-effort` from `options:` here (see that
+# row's own comment): it was listed as an unconditional documented option, but
+# GrokProvider only emits it for a `model:effort` suffix and this file's
+# derivation runs with the row's plain `stub-model`, so the flag never appears
+# in a real probe. Handled the way qwen-code's `--max-wall-time` and omp's
+# `--max-time`/`--thinking` already are — named in a comment, asserted nowhere
+# — rather than silently dropped or left asserting a shape the seeder can never
+# reproduce.
+#
+# RE-SEEDED 2026-10-02 for one pin move, opencode 1.18.33 -> 1.18.34 (`make
+# opencode-bump`, the newest release being the only supported one): the help
+# digest and the derived options are unchanged, so only the row's version moved.
+#
+# RE-SEEDED 2026-10-08 for sixteen pin moves (fix round 24: `make
+# e2e-lock-update` plus the archive and PyPI rows by hand, and `make
+# opencode-bump`): codex 0.159.2 -> 0.161.0, claude-code 2.1.285 -> 2.1.293,
+# gemini 0.62.0 -> 0.63.0, opencode 1.18.34 -> 1.18.35, cline 3.0.66 -> 3.0.69,
+# kilocode 7.8.1 -> 7.8.8, copilot 1.0.89 -> 1.0.93, qwen-code 0.24.7 -> 0.25.0,
+# pi 0.99.1 -> 1.1.0, vibe 2.25.8 -> 2.26.0, goose 1.52.0 -> 1.53.0, grok 1.0.44
+# -> 1.0.46, muse 1.4.1-R4503.1 -> 1.4.3-R5018.1, cursor-agent
+# 2026.09.28-64d2043 -> 2026.10.01-e373342, agy 1.2.14 -> 1.3.1, omp 18.4.4 ->
+# 18.8.3 (kimi and aider held). `missing_options` was grok's hidden
+# `--no-auto-update` alone, still accepted at 1.0.46 (exit 0 against a bogus
+# flag's 2, re-verified by hand). Ten help digests moved (agy, claude-code,
+# cline, codex, copilot, muse, omp, pi, qwen-code, vibe); each was read against
+# the newly installed binary, every option an adapter dispatches still documented
+# with the same form, none marked deprecated. codex's row gains `-c`, which every
+# codex argv has carried since dac3372 (`-c features.plugins=false`) and this
+# file had not recorded. Worth knowing, none needing a code change here:
+#
+#   * vibe 2.26.0 makes the "Unified Harness" its default runtime
+#     (`--experimental-harness` is now redundant, `--legacy-harness` forces the
+#     old Python one): the runtime behind VibeProvider's argv changed without a
+#     flag changing.
+#   * qwen-code 0.25.0 marks `-p/--prompt` deprecated (the positional prompt is
+#     preferred) and lists `qwen auth` as removed; QwenProvider uses neither.
+#   * codex 0.161.0 documents `-p/--profile` as config-profile v2 (layering
+#     `$CODEX_HOME/<name>.config.toml`); CodexProvider passes no profile.
+#
+# RE-SEEDED 2026-10-09 for ten pin moves (`make e2e-lock-update` for the npm layer
+# and the grok/muse/omp downloads, goose, agy and vibe by hand): codex 0.161.0 ->
+# 0.162.0, claude-code 2.1.293 -> 2.1.295, cline 3.0.69 -> 3.0.70, copilot 1.0.93
+# -> 1.0.94, vibe 2.26.0 -> 2.26.1, goose 1.53.0 -> 1.54.0, grok 1.0.46 -> 1.0.50,
+# muse 1.4.3-R5018.1 -> 1.4.4-R5419.1, agy 1.3.1 -> 1.3.2, omp 18.8.3 -> 18.8.7
+# (gemini, kilocode, kimi, qwen-code, pi, opencode, aider and cursor-agent held).
+# `missing_options` was grok's hidden `--no-auto-update` alone, still accepted at
+# 1.0.50 (exit 0 against a bogus flag's 2, re-verified by hand). Four help digests
+# moved (cline, muse, omp, vibe); the other six rows moved their version only. Each
+# changed help was diffed against the previous pin's own binary, whose digest
+# reproduced the one recorded here before the diff was read; every option an
+# adapter dispatches is documented in the same form and none is marked
+# deprecated. What changed, none needing a code change here:
+#
+#   * cline 3.0.70: `--retries` takes `<count>` (was `[value]`) and defaults to 3
+#     (was 6), `-k/--key` now also saves the key as the provider's, the reasoning
+#     effort's omitted case follows the level last chosen with `/model`, and the
+#     `dashboard` command is gone; ClineProvider passes none of them.
+#   * muse 1.4.4: `muse exec` gains `-c/--config <KEY=VALUE>` (repeatable, values
+#     are JSON) and names `--effort` as an alias of `--reasoning-effort`;
+#     MuseProvider uses neither.
+#   * omp 18.8.7: the digest moved only because the help opens with the version
+#     banner (`omp v18.8.3` -> `omp v18.8.7`); no option line changed.
+#   * vibe 2.26.1 adds `--time-limit`, `--prompt-file` and `--output-dir`
+#     (export.json plus a session journal on every exit) and documents the
+#     programmatic exit codes: 0 finished, 1 usage or config error, 2
+#     infrastructure failure, 3 stopped by a limit. VibeProvider's docstring says
+#     every failure it measured exits 1 (2.24.1, 2.26.0); whether 2.26.1 now
+#     exits 2 or 3 where it exited 1 was not re-measured here.
+#
+# RE-SEEDED 2026-10-25 for one pin move, opencode 1.19.3 -> 1.19.4 (`make
+# opencode-bump`, the newest release being the only supported one), probed with
+# seed_cli_surface.py against the rebuilt pinned image: the help digest and the
+# derived options are unchanged and `missing_options` is empty, so only the row's
+# version moved.
+#
+# RE-SEEDED 2026-10-30 for opencode 1.19.4 -> 1.19.5 against the rebuilt
+# pinned image. All dispatched options remain documented and the help digest
+# is unchanged; only this row's version moves.
+#
+# RE-SEEDED 2026-11-20 for opencode 1.19.5 -> 1.19.6 (`make opencode-bump`)
+# with seed_cli_surface.py against the rebuilt pinned image, offline: the help
+# digest, help_bytes and derived options are unchanged and `missing_options` is
+# empty, so only this row's version moves.
+#
+# RE-SEEDED 2026-12-22 for opencode 2.6.7 (npm `@opencode/cli`), from the
+# lockfile's own binary, offline. The help was read in full: `--standalone` is new
+# and every opencode argv carries it; `--variant`, `--pure`, `--command` and
+# `--attach` are gone, and no adapter argv names them.
+#
+# Captured 2026-08-14 against the pinned image, offline. `options` is derived from
+# each adapter's own build_command()/build_agent_command() across every profile it
+# declares — never hand-listed — so the contract cannot drift from what we
+# actually dispatch. The derivation runs against a prompt that NAMES AN EXISTING
+# ABSOLUTE PATH, not a bare word: aider's argv is prompt-conditional (`--read
+# <path>` per existing path it finds), so a bare prompt would derive a contract
+# thinner than every aider row really dispatches.
+#
+# `options` also carries, per row, the flags the RIG injects that no adapter ever
+# emits — redirect.yaml's `argv_inject`, which today is muse's `--base-url` alone.
+# Presence is the same question for those: muse has no env var and no config key
+# for the redirect, so if upstream drops the flag every muse container row breaks
+# exactly as if an adapter flag had gone. Each is called out in its row.
+#
+# TWO ASSERTIONS, DELIBERATELY OF DIFFERENT STRENGTHS:
+#   * presence is HARD — every option must still appear in that version's help.
+#     A missing one fails the row naming the CLI, the pinned and installed
+#     versions, and the option that disappeared: a pre-written bug report.
+#   * help_sha256 is SOFT — help text that changed while every option we need
+#     survived is REPORTED, not failed. That is the early warning a deprecation
+#     notice is. codex's `--full-auto` -> `--sandbox workspace-write` is exactly
+#     this class: the argv golden stays green straight through it, while the probe
+#     sees the note appear and then the removal.
+#
+# The invocation is per CLI and is NOT always `<cli> --help`: goose, codex, muse,
+# kilocode and opencode list only subcommands at the top level, so a contract
+# taken there would be made of the wrong text.
+
+# RE-SEEDED 2026-10-22 after seventeen CLI upgrades (aider unchanged).
+# All documented options remain present, and grok's hidden --no-auto-update
+# still passes the bogus-flag control. Reviewed the changed help: no dispatched
+# option was removed; qwen retains its existing deprecated flags. omp 18.12.6
+# now loads natives for --help, so redirect.yaml points PI_NATIVES_DIR at the
+# image's pre-extracted addons. Probes ran offline as uid 10001 with all
+# capabilities dropped; this host's Snap Docker rejects no-new-privileges even
+# for /bin/echo in the official Node base, so the full posture gate is unverified.
+#
+version: 1
+captured_on: "2026-08-14"
+image: mllm-e2e:local
+
+clis:
+  # Captured from the checksummed Vercel 0.0.14 binary, 2026-10-22.
+  - cli: fx
+    binary: fx
+    version: "0.0.20"
+    probe: ok
+    help_invocation: "fx ask --help"
+    help_sha256: "5c77e005ce026b9bb017f5ffca30c70a411a4ca7565106bbad8dade73bce2671"
+    help_bytes: 4389
+    profiles: [generate]
+    subcommands: [ask]
+    options: ["--auto", "--json", "--model", "--no-save"]
+
+  # Captured from the 0.23.4 tag archive's uv-locked install. The adapter's argv
+  # plus the two flags it adds off the default render: `--query-file` (the stdin
+  # transport) and `--reasoning` (a `:effort` suffix). `chat --help` writes into
+  # $HERMES_HOME, which in the probe is the tmpfs $HOME's ~/.hermes.
+  - cli: hermes
+    binary: hermes
+    version: "Hermes Agent v1.0.4 (2026.9.24) · upstream 3158e077"
+    probe: ok
+    help_invocation: "hermes chat --help"
+    help_sha256: "52b4b493b1e8fdd58136c926d82a1fd833f0f6f8da17eda33323d147cf3d5f7d"
+    help_bytes: 7179
+    profiles: [generate]
+    subcommands: []
+    options:
+      - "--format"
+      - "--ignore-rules"
+      - "--max-turns"
+      - "--provider"
+      - "--query-file"
+      - "--reasoning"
+      - "--source"
+      - "--toolsets"
+      - "-m"
+      - "-q"
+
+  # Captured from the pinned npm 0.2.2-rc.5 in the e2e image. The help is the
+  # headless app's own (it boots the profile); NARB_DISABLE_NATIVE_CACHE is the
+  # row's env_extra, without which the native addon cannot load from the noexec
+  # tmpfs and the "help" is a boot failure.
+  - cli: dsh
+    binary: dsh
+    version: "0.3.0-rc.2"
+    probe: ok
+    help_invocation: "dsh --profile headless --help"
+    help_sha256: "a5f9cf88ac874517880438c6b30c76de56b7977b513a42ac804240a5ac9dc7c0"
+    help_bytes: 1539
+    profiles: [generate]
+    subcommands: []
+    options:
+      - "--approval-policy"
+      - "--json"
+      - "--permission-mode"
+      - "--profile"
+
+  # Captured from the checksummed JetBrains 26.11.3 (4171.6) launcher. The help
+  # runs with the row's JAVA_TOOL_OPTIONS (`{home}` is the probe's $HOME): the JVM
+  # ignores $HOME, so without it Junie would write its log under the real home.
+  # The digest skips the launcher's first line (its timestamped log file name;
+  # seed_cli_surface.VOLATILE_HELP_LINES), reseeded 2026-11-26.
+  - cli: junie
+    binary: junie
+    version: "Junie version: 26.12.1 (4289.5)"
+    probe: ok
+    help_invocation: "junie --help"
+    help_sha256: "a9fb457789c1737840fbb57387903a827b5ba24de3843959842bdc042fcde755"
+    help_bytes: 8208
+    profiles: [generate]
+    subcommands: []
+    options:
+      - "--agent-default-location"
+      - "--allowed-tools"
+      - "--command-default-location"
+      - "--config-default-locations"
+      - "--max-steps"
+      - "--mcp-default-locations"
+      - "--model"
+      - "--model-default-locations"
+      - "--output-format"
+      - "--share-anonymous-statistics"
+      - "--skill-default-locations"
+      - "--skip-update-check"
+      - "--task"
+
+
+  # THE ROW WITH NO OTHER COVERAGE AT ALL, and the reason `surface_probe` exists.
+  # agy reaches no stub -- its auth resolves BEFORE the first RPC, and
+  # GEMINI_API_KEY + GOOGLE_API_KEY + GOOGLE_GEMINI_BASE_URL set together were
+  # measured producing a byte-identical auth failure with ZERO requests reaching
+  # a stub -- so it has no provider-lane row, no argv golden and no full-chain
+  # bundle, and unlike cursor-agent it has no live lane either (that needs a
+  # file-store OAuth token nobody has staged yet). This probe is everything this
+  # binary gets, and it costs nothing: offline, credential-free, uid 10001.
+  #
+  # `agy --help` prints to STDERR with stdout EMPTY and exits 0. Both the seeder
+  # and the gate concatenate the two streams, which is what makes this a real
+  # `probe: ok`; reading stdout alone would have self-exempted the row as
+  # `probe: none` -- an honest-looking false statement about a binary that
+  # documents every flag we emit.
+  #
+  # Captured 2026-08-19 against agy 1.1.15, with the row's own
+  # AGY_CLI_DISABLE_AUTO_UPDATE=true. That variable is not decoration here: with
+  # `=1` agy was measured spawning a background updater and rewriting itself
+  # mid-run, and it publishes DAILY -- so a re-seed on a later day is expected to
+  # move both `version` and `help_sha256`, and that movement is upstream cadence,
+  # not a deprecation. Read the help before moving the digest anyway.
+  - cli: agy
+    binary: agy
+    version: "1.5.31"
+    probe: ok
+    help_invocation: "agy --help"
+    help_sha256: "ed10fdb0647cf857fa7f5335731842b6db0dcc34b262533bbc0de30a06aefdae"
+    help_bytes: 3662
+    profiles: [generate]
+    subcommands: []
+    options:
+      - "--dangerously-skip-permissions"
+      - "--model"
+      - "--new-project"
+      - "--output-format"
+      # Derived, not hand-listed: the adapter renders a Go duration from the
+      # caller's resolved timeout (`print_timeout_value`), and the flag is how
+      # agy's own print-mode cutoff is held UNDER the parent's deadline so agy
+      # writes its `status: ERROR` envelope instead of being killed.
+      - "--print-timeout"
+      # NOT a positional prompt: `-p` is the short alias of `--print` and carries
+      # the prompt AS ITS VALUE. Every other CLI in this file takes its prompt
+      # positionally or after `-p` as a separate token, so this is exactly the
+      # spelling an upstream rename would break silently -- the argv golden
+      # compares our argv against our own table and would stay green.
+      - "-p"
+
+  - cli: aider
+    binary: aider
+    version: "aider 0.86.2"
+    probe: ok
+    help_invocation: "aider --help"
+    help_sha256: "78282bb738f1d378d138db8302310a2cdd3542f3cadff38b958bef9178883314"
+    help_bytes: 29760
+    profiles: [generate]
+    options:
+      - "--chat-history-file"
+      - "--input-history-file"
+      - "--message"
+      - "--model"
+      - "--no-analytics"
+      - "--no-auto-commits"
+      - "--no-check-update"
+      - "--no-detect-urls"
+      - "--no-fancy-input"
+      - "--no-gitignore"
+      - "--no-pretty"
+      - "--no-show-model-warnings"
+      - "--no-show-release-notes"
+      - "--no-stream"
+      # Prompt-conditional: one pair per existing absolute path the prompt
+      # names, which is how the plan file reaches the model (aider's own
+      # mention auto-add never matches absolute paths). expected_argv.yaml
+      # asserts it on BOTH aider rows, so it is dispatched on every real run.
+      - "--read"
+
+  - cli: claude-code
+    binary: claude
+    version: "2.1.347 (Claude Code)"
+    probe: ok
+    help_invocation: "claude --help"
+    help_sha256: "f1d16943651f97ba773349c3fe480cdce71262dab4d1b996308e84615a693f49"
+    help_bytes: 22766
+    profiles: [generate, agent-readonly, agent-write]
+    # `--strict-mcp-config` by hand: the read profiles' MCP-off flag
+    # (docs/development/providers.md#claude-code-read-slots), behind the help
+    # gate; documented by 2.1.328's help.
+    options:
+      - "--allowed-tools"
+      - "--disallowed-tools"
+      - "--model"
+      - "--output-format"
+      - "--permission-mode"
+      - "--strict-mcp-config"
+      - "-p"
+
+  - cli: cline
+    binary: cline
+    version: "3.0.76"
+    probe: ok
+    help_invocation: "cline --help"
+    help_sha256: "ce7f3b9607bdb3221d61e096e550b8da98478e6b36c3182f1b19f63f38e67e5a"
+    help_bytes: 4143
+    profiles: [generate]
+    options:
+      - "--json"
+      - "-P"
+      - "-m"
+
+  - cli: codex
+    binary: codex
+    version: "codex-cli 0.177.4"
+    probe: ok
+    help_invocation: "codex exec --help"
+    help_sha256: "1a988791a3a34197fbfd00bec7fd9fa064d233bc12e10526b2ae2db433a85dd5"
+    help_bytes: 4823
+    profiles: [generate, agent-readonly, agent-write]
+    subcommands: [exec]
+    options:
+      - "--ephemeral"
+      - "--json"
+      - "--model"
+      - "--sandbox"
+      - "--skip-git-repo-check"
+      - "-c"                  # `-c features.plugins=false` on every argv since dac3372
+
+  # THE ONE ROW WHOSE ONLY OTHER COVERAGE IS CREDENTIALED. cursor-agent has no
+  # provider-lane row and can never have one (binary protobuf over Connect-RPC —
+  # there is nothing a stub can answer), so the argv golden and the full-chain
+  # bundle are permanently out of reach for it. This probe is not: it needs the
+  # binary and nothing else, runs `--network none` as uid 10001, and costs
+  # nothing. It is also the exact signal the `--mode ask` regression needed —
+  # `--mode` disappearing, or its `ask` value changing meaning, is what breaks an
+  # adapter that declares `supports_file_output = False` *because* of it.
+  #
+  # `--trust` and `--mode` are additionally gated at spawn time: the adapter reads
+  # this same help before it will emit them and refuses the slot (`version-too-
+  # low`) if either is absent. So this row failing and every cursor slot refusing
+  # are the same event, seen a build earlier.
+  # THE ROW THAT WAS DROPPED BY HAND, and the reason it was. copilot's npm entry
+  # point is a loader that self-extracts its native runtime into
+  # $XDG_CACHE_HOME; the image pre-warms /opt/mllm/copilot-cache and
+  # redirect.yaml's row pins the variable there, but this probe used to run with
+  # the ambient environment — so the loader landed on the noexec tmpfs $HOME and
+  # printed `Failed to load package index ... Native addon "runtime" not found`.
+  # 2.3 KB of error text, all nine options "missing".
+  #
+  # It could not self-exempt either: `probe: none` is recorded only when the help
+  # invocation produces NO output, and an error message is output. So the row
+  # that would have failed the presence assertion was removed by hand, and the
+  # one proprietary CLI in the image — the only one whose help we cannot read on
+  # a developer's laptop — was left with no upstream drift signal at all.
+  #
+  # The probe now passes the row's own `env_extra` (and nothing else), which is
+  # what makes this a real `probe: ok` row rather than an honest-looking
+  # `probe: none` that would have been a false statement.
+  - cli: copilot
+    binary: copilot
+    version: "GitHub Copilot CLI 1.0.126."
+    probe: ok
+    help_invocation: "copilot --help"
+    help_sha256: "384d851a45a4c4cf7b50685d7d9d3c13107f11d0258a49d2ad79d74bbcb56381"
+    help_bytes: 17671
+    profiles: [generate]
+    subcommands: []
+    options:
+      - "--disable-builtin-mcps"
+      - "--log-level"
+      - "--model"
+      - "--no-ask-user"
+      - "--no-auto-update"
+      - "--no-custom-instructions"
+      - "--output-format"
+      - "--stream"
+      - "-p"
+
+  - cli: cursor-agent
+    binary: cursor-agent
+    version: "2026.12.14-b001b4d"
+    probe: ok
+    help_invocation: "cursor-agent --help"
+    help_sha256: "53b4866eb825de38f4269c1df9b81b81116a12e9a28dd09494d9d518c95f7c13"
+    help_bytes: 6013
+    profiles: [generate]
+    subcommands: []
+    options:
+      - "--mode"
+      - "--model"
+      - "--output-format"
+      - "--print"
+      - "--trust"
+
+  - cli: gemini
+    binary: gemini
+    version: "0.73.0"
+    probe: ok
+    help_invocation: "gemini --help"
+    help_sha256: "bb8573089b86c54dfb5fb38f701910f446988998df8f49f797a6f5ccc19f1807"
+    help_bytes: 4134
+    profiles: [generate]
+    options:
+      - "--model"
+      - "--output-format"
+
+  - cli: goose
+    binary: goose
+    version: "1.63.0"
+    probe: ok
+    help_invocation: "goose run --help"
+    help_sha256: "a5d70b2cf45c1c3c25a6d42a06ea645559cdbc069dea51e0f6ecba3c98782bf5"
+    help_bytes: 4375
+    profiles: [generate]
+    subcommands: [run]
+    options:
+      - "--max-turns"
+      - "--model"
+      - "--no-profile"
+      - "--no-session"
+      - "--output-format"
+      - "--provider"
+      - "--with-builtin"
+      - "-q"
+      - "-t"
+
+  - cli: grok
+    binary: grok
+    version: "grok 1.0.112 (87734434fd21)"
+    probe: ok
+    help_invocation: "grok --help"
+    help_sha256: "498d93312830094144703ba93efb4968653a6383bd76a1b5ee380306afaa4afc"
+    help_bytes: 5656
+    profiles: [generate]
+    options:
+      - "--always-approve"
+      - "--output-format"
+      - "-m"
+      - "-p"
+      # NOT listed, deliberately, matching qwen-code's `--max-wall-time` and
+      # omp's `--max-time`/`--thinking` below: `--reasoning-effort` is emitted
+      # only when `split_reasoning_effort(model, REASONING_EFFORTS)` finds a
+      # `model:effort` suffix (GrokProvider.build_command), and this file's
+      # derivation runs with redirect.yaml's plain `model_arg: "stub-model"` —
+      # deliberately chosen there so this row's model matches every other
+      # row's, per that file's own comment — which carries no suffix, so the
+      # flag never appears in a real probe. It IS documented at 1.0.44
+      # ("--reasoning-effort <EFFORT> ... [aliases: --effort]") and its form is
+      # pinned by test_provider_grok.py's test_grok_build_command_all_reasoning_
+      # efforts, which derives the exact `-m <base> --reasoning-effort
+      # <effort>` argv for every accepted suffix.
+    hidden_options:
+      # Accepted by the binary but ABSENT from its help. Asserted by
+      # acceptance rather than by presence: `grok --no-auto-update --help`
+      # exits 0 while a bogus flag exits 2, so the CLI does validate flags
+      # and acceptance is meaningful evidence. If upstream ever REMOVES it,
+      # the accept-probe flips to rejected and the row fails — which a
+      # presence-only contract could never catch, since it is already absent.
+      - "--no-auto-update"
+
+  - cli: kimi
+    binary: kimi
+    version: "2.10.0"
+    probe: ok
+    help_invocation: "kimi --help"
+    help_sha256: "7dd53f5884409733b4b39ee5eff98e9bd175f72a88b07a5120b718e2732c4990"
+    help_bytes: 3586
+    profiles: [generate]
+    subcommands: []
+    options:
+      - "--output-format"
+      - "-p"
+
+  - cli: qwen-code
+    binary: qwen
+    version: "0.30.1"
+    probe: ok
+    # NOT `qwen --help`: five of the options this adapter emits are HIDDEN and
+    # absent from the visible help, and qwen returns 0 for a bogus flag whenever
+    # --help is present -- which makes the `hidden_options` route vacuous (its
+    # own control catches that). An unknown argument without --help dumps the
+    # complete option list deterministically, so that is the surface probed.
+    # See the redirect.yaml row for the full reasoning.
+    help_invocation: "qwen --mllm-force-full-help"
+    help_sha256: "bec87ffaade854983ebc5d9da3d306bdc90db370cbfcb69554a9ccbd9f43d0a2"
+    help_bytes: 12343
+    profiles: [generate]
+    subcommands: []
+    options:
+      - "--bare"
+      - "--chat-recording"
+      - "--max-session-turns"
+      - "--max-tool-calls"
+      - "-m"
+      - "-o"
+      # NOT listed, deliberately: `--max-wall-time` is emitted only when the
+      # caller passes a timeout, and seed_cli_surface derives this list from
+      # `build_command()` with `timeout_s=None` (§1's guard -- that call renders
+      # argv byte-identical to omitting the keyword). It IS documented by the
+      # probed surface, and its presence is pinned by expected_argv.yaml's
+      # `<timeout>` placeholder plus test_provider_qwen_code.py's derivation table.
+
+  - cli: kilocode
+    binary: kilocode
+    version: "7.8.40"
+    probe: ok
+    help_invocation: "kilocode run --help"
+    help_sha256: "4fff43529130e190fee0b7336c8187fe31298d364ffbaf25d50caa237e2a3300"
+    help_bytes: 3261
+    profiles: [generate]
+    subcommands: [run]
+    options:
+      - "--auto"
+      - "-m"
+
+  - cli: muse
+    binary: muse
+    version: "Muse Code 1.4.28 (1.4.28-R10562.1)"
+    probe: ok
+    help_invocation: "muse exec --help"
+    help_sha256: "88c813c86d723e28b8d92f803561f0386b50ea6a36077499144157d6f5287de6"
+    help_bytes: 4547
+    profiles: [generate]
+    subcommands: [exec]
+    options:
+      # RIG-INJECTED, not emitted by MuseProvider.build_command: this row's ONLY
+      # redirect mechanism is argv (six config keys across auth.json and
+      # settings.json were proved negative), so redirect.yaml's `argv_inject`
+      # adds it after `exec` and the wrapper is the one place it comes from.
+      # Unprobed, it would be the single unasserted link in every muse row.
+      - "--base-url"
+      - "--disable-approval"
+      - "--disable-sandbox"
+      - "--json"
+      - "--model"
+
+  - cli: opencode
+    binary: opencode
+    version: "opencode v2.6.7"
+    probe: ok
+    help_invocation: "opencode run --help"
+    help_sha256: "3d1a1381cf050735504ae3a8a4b2e05f9b2467549f91821d282b64e2871d5336"
+    help_bytes: 1999
+    profiles: [generate, agent-readonly, agent-write]
+    subcommands: [run]
+    options:
+      - "--agent"
+      - "--format"
+      - "--log-level"
+      - "--model"
+      - "--print-logs"
+      - "--standalone"
+
+  - cli: pi
+    binary: pi
+    version: "1.10.0"
+    probe: ok
+    help_invocation: "pi --help"
+    help_sha256: "4f265c1b715fd30b666f604415096454d0f3856e0139a63d832bdcb3c72c0431"
+    help_bytes: 11437
+    profiles: [generate]
+    # `--mode` since plan §7 (T7.9, hand edit): `pi --help` at 0.87.1 documents
+    # it ("Output mode: text (default), json, or rpc"); the help sha was
+    # unchanged at the time. `--tools` since review-run-scope-salvage-and-
+    # failure-visibility T3.1, also by hand: `--tools, -t <tools>  Comma-
+    # separated allowlist of tool names to enable` at 0.87.1, help sha likewise
+    # unchanged then. Both re-verified present, same wording, at 0.99.1 — the
+    # 2026-09-30 re-seed moved the digest for unrelated reasons (new flags like
+    # `--skill`, `--prompt-template`, `--use-theme`, `--fork`, `--offline`, and
+    # a longer provider-env-var list, none of them options this adapter emits).
+    # `--no-mcp` since fix round 24 (pi 1.1.0: "Disable built-in MCP support:
+    # no servers connect and no MCP tools"), which PiProvider now passes because
+    # 1.1.0's `--tools` keeps MCP tools; the 1.1.0 digest above already has it.
+    options:
+      - "--mode"
+      - "--model"
+      - "--no-mcp"
+      - "--no-session"
+      - "--tools"
+      - "-p"
+    # HAND-KEPT, never seeded: the accepted FORM of an option whose value format
+    # is load-bearing, as a phrase the help line introducing it must contain.
+    # Presence alone is not enough for `--tools`: pi drops unknown tool names
+    # silently, so if upstream changed the separator, PiProvider's one
+    # comma-joined value would become a single unknown name and pi would review
+    # with no tools at all while every presence check stayed green. Checked as
+    # hard as presence (tests/test_container_cli_surface.py).
+    option_forms:
+      "--tools": "Comma-separated"
+
+  # vibe. Every option this adapter emits is in the VISIBLE help (the seeder
+  # reported `missing_options: []`), so unlike qwen-code this row needs no
+  # forced-full-help invocation. Note the absence of a model option: vibe has no
+  # `--model` flag at all, and the alias travels in VIBE_ACTIVE_MODEL.
+  - cli: vibe
+    binary: vibe
+    version: "vibe 3.2.3"
+    probe: ok
+    help_invocation: "vibe --help"
+    help_sha256: "cfc65c6ec8763aa62cc855004287b0784659e21c85ef49f1302f8fe21d29dc36"
+    help_bytes: 4464
+    profiles: [generate]
+    options:
+      - "--agent"
+      - "--max-price"
+      - "--max-turns"
+      - "--output"
+      - "-p"
+
+  # omp. `pi --help` and this one describe two different products now: omp's is
+  # 15,004 bytes against pi's 10,307 (2026-09-30), and every flag this adapter
+  # adds over pi's argv (`--mode`, `--config`, `--approval-mode`, `--tools`,
+  # `--cwd`) is documented there, so the seeder reported `missing_options: []`
+  # and this row needs no forced-full-help invocation.
+  #
+  # TWO FLAGS THE ADAPTER EMITS ARE DELIBERATELY ABSENT from this list, and their
+  # absence is the seeder's rule rather than an oversight: the contract is
+  # derived from `build_command(prompt, model)` with no slot timeout and no
+  # effort, so `--max-time` and `--thinking` — both CONDITIONAL emissions, both
+  # documented at 18.2.2 (and still at 18.4.4) — never appear in the derivation.
+  # They are not unguarded: `OmpProvider.build_command` runs `missing_flags`
+  # over exactly the set THAT call will emit before it assembles anything, and
+  # refuses the dispatch by the name of the flag a build lacks
+  # (`OmpFlagsUnconfirmed`). So a rename upstream is a named launch failure
+  # rather than a silent argv, which is the same guarantee this row gives for
+  # the eight below.
+  - cli: omp
+    binary: omp
+    version: "omp/19.6.1"
+    probe: ok
+    help_invocation: "omp --help"
+    help_sha256: "7baea19be0262e4824a4beccbf6c90217a85b95fb941ea5975fff11823defa85"
+    help_bytes: 22281
+    profiles: [generate]
+    options:
+      - "--approval-mode"
+      - "--config"
+      - "--cwd"
+      - "--mode"
+      - "--model"
+      - "--no-session"
+      - "--tools"
+      - "-p"

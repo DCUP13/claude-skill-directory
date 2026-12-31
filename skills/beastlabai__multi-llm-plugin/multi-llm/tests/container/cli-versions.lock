@@ -1,0 +1,691 @@
+# The image's pin set, and the evidence the build checks itself against (C9).
+#
+# A version string is not a reproducible build, so this file is not a list of CLI
+# versions. It is the whole set of inputs that can move between two builds of
+# tests/container/Dockerfile, each pinned at the depth that actually closes its
+# own drift:
+#
+#   base image        FROM ...@sha256:...          never a tag
+#   platform          the --platform the Makefile passes, restated here
+#   node + npm        whatever the base digest ships -- ASSERTED, never assumed
+#   uv                version + the release artifact's sha256, verified before it runs
+#   npm CLIs          exact version + registry integrity, via `npm ci` against the
+#                     committed package-lock.json -- never a bare `@x.y.z`, which
+#                     re-resolves the transitive tree and trusts whatever tarball
+#                     the registry serves today
+#   PyPI CLIs         a `--generate-hashes` requirements file, `--require-hashes`
+#   direct downloads  URL + sha256, verified before use
+#   the skill's env   `uv sync --locked` against the committed uv.lock
+#
+# AND THE BUILD VERIFIES WHAT IT ACTUALLY INSTALLED. verify_versions.py runs every
+# `verify.command` below in the final build layer, extracts a version with that
+# row's own `verify.pattern`, and fails the build on any mismatch -- including for
+# a CLI whose installer resolved a version we did not name. A pin is a request;
+# this check is the evidence, and it is what makes the version column of a drift
+# report trustworthy rather than a restatement of what we asked for.
+#
+# ROW FIELDS
+#   id          the row's name in a drift report
+#   binary      the name it answers to on PATH (/opt/mllm/bin/<binary>)
+#   install     npm | pypi | download | base | archive
+#   version     the pinned version, exactly as `verify.pattern` recovers it
+#   verify      {command, pattern} -- or `none` with a `reason`, so a CLI with no
+#               machine-readable version surface is a visible gap rather than one
+#               assumed away
+#   enforce     false = recorded in the drift report but never fails the build.
+#               Used only for the two Debian packages, whose patch versions move
+#               on a security update nobody chose; the drift target is the CLIs.
+#
+# MLLM_PIN_MODE=latest inverts exactly ONE thing: the `clis` rows resolve at
+# @latest and are recorded rather than enforced. base_image, platform, toolchain
+# and every artifact checksum stay pinned, which is what makes a red drift run
+# point at the CLI that moved rather than at a base-image change nobody chose.
+
+version: 1
+
+# Recorded here as well as passed on the command line: an arm64 developer and an
+# amd64 machine would otherwise compare goldens produced by different binaries,
+# and the run record (C10) has to be able to say which one it was.
+platform: linux/amd64
+arch: x86_64
+
+base_image:
+  ref: docker.io/library/node:24-bookworm-slim
+  # The multi-arch INDEX digest. `--platform` selects the child manifest from it,
+  # so this one line plus the platform above name exactly one set of bytes.
+  digest: "sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8"
+  amd64_manifest_digest: "sha256:987aaf3d2df4ec9686fff519d7a4f88b30843b1eed8576c14a045db49fcced96"
+  debian_version: "12.15"
+
+# Fetched by URL + sha256 and verified BEFORE they execute. The uv installer
+# script would otherwise be a live remote input running as root.
+artifacts:
+  fx:
+    version: "0.0.20"
+    url: "https://github.com/vercel-labs/fx/releases/download/v0.0.20/fx-linux-x86_64.tar.gz"
+    sha256: "20bd61ac3d0558344d540f114d05088fc9f9f4cfeacfed394e785c9ac5af684a"
+    releases_url: "https://api.github.com/repos/vercel-labs/fx/releases/latest"
+    member: "fx"
+  junie:
+    version: "26.12.1"
+    url: "https://github.com/JetBrains/junie/releases/download/4289.5/junie-release-4289.5-linux-amd64.zip"
+    sha256: "0d9bfa5429e834d079dde4450d19b5296534ba9e6b5eccaa38b72539b6edf082"
+    releases_url: "https://raw.githubusercontent.com/jetbrains-junie/junie/main/update-info.jsonl"
+  hermes:
+    version: "1.0.4"
+    # The tag's source archive (the release has no assets); `uv sync --locked`
+    # installs it against the uv.lock it carries. `commit` is the tag's, for the
+    # install stamp `hermes --version` reads.
+    url: "https://github.com/NousResearch/hermes-agent/archive/refs/tags/v1.0.4.tar.gz"
+    sha256: "58ea134a2a8805555c71f23abbcd95693c4d84e007138a14f2894c5c24d64b5a"
+    commit: "3158e0779add50282a6fa69e16e4eb2a26a9a623"
+    releases_url: "https://api.github.com/repos/NousResearch/hermes-agent/releases/latest"
+  uv:
+    version: "0.13.5"
+    url: "https://github.com/astral-sh/uv/releases/download/0.13.5/uv-x86_64-unknown-linux-gnu.tar.gz"
+    sha256: "f68d291c75783122dad58ab77def0e13f3233f358731db5d6d7e8715603b928f"
+  goose:
+    version: "1.63.0"
+    url: "https://github.com/aaif-goose/goose/releases/download/v1.63.0/goose-x86_64-unknown-linux-gnu.tar.bz2"
+    sha256: "0d05907fc27413e74c9b1cde6d53a3756aeffac6f2ceca17eb161e7030a4ea6e"
+  grok:
+    version: "1.0.112"
+    url: "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.112-linux-x86_64"
+    sha256: "ceafd11e39f97a608b7ff467bc7830a4f2102ae5ca2465445f032c12e2233145"
+  muse:
+    version: "1.4.28-R10562.1"
+    # The `muse` on a developer's PATH is a bash LAUNCHER that phones
+    # api.meta.ai on every invocation and updates itself synchronously and
+    # fatally. The image installs the artifact the launcher would have
+    # downloaded, from the same public channel, and never installs the launcher
+    # -- which is what makes `muse --version` answer under --network none.
+    # Meta publishes the sha256 in the channel manifest; this is that value,
+    # confirmed byte-for-byte against a fetched artifact.
+    url: "https://lookaside.facebook.com/lookaside/muse/download/?channel=muse&version=1.4.28-R10562.1&file=muse-x86-linux"
+    sha256: "987080744b3928c3dd9b6ad1165632991b089c044609af7daec1efcd303d4202"
+    manifest_url: "https://lookaside.facebook.com/lookaside/muse/download/?channel=muse&version=1.4.28-R10562.1&file=manifest.json"
+    channel_url: "https://api.meta.ai/muse-code/channels/muse-stable"
+  cursor-agent:
+    version: "2026.12.14-b001b4d"
+    # The documented install is `curl https://cursor.com/install | bash` -- a
+    # live remote input executing as root, which is the one shape this file
+    # exists to refuse. And the refusal is not merely stylistic: that script is
+    # SERVER-RENDERED, and the version is baked into its body as a literal
+    # `DOWNLOAD_URL=.../lab/<version>/linux/x64/agent-cli-package.tar.gz`. The
+    # URL never changes; what it installs does. Piping it into a shell would
+    # therefore pin nothing at all, so the installer is never run and the
+    # tarball it would have fetched is named here by its own bytes instead.
+    #
+    # Cursor publishes no checksum anywhere, so unlike muse's this sha256 is
+    # OURS: measured over the fetched artifact (182,613,962 bytes, content-type
+    # application/x-tar), and re-confirmable by re-fetching the same URL.
+    #
+    # One tarball, one root directory (`dist-package/`), hence
+    # `--strip-components=1`. 555 MiB unpacked, of which 129 MB is a second
+    # bundled node -- see the Dockerfile's §7 block for what that buys.
+    url: "https://downloads.cursor.com/lab/2026.12.14-b001b4d/linux/x64/agent-cli-package.tar.gz"
+    sha256: "0459f82c985ffd352d80fcdcfd0bd2eb2e7b6de430a99d18e836d4b8c0581aa0"
+    # Where `latest` mode re-reads the version, the way muse re-reads its
+    # channel: the URL above is grepped back out of this script's body.
+    installer_url: "https://cursor.com/install"
+  agy:
+    version: "1.5.31"
+    # Google's Antigravity CLI. Like muse's and unlike cursor-agent's, this
+    # sha256 is UPSTREAM'S OWN: the GitHub release API publishes a `digest` per
+    # asset, so the value below is what Google says the bytes are, not what we
+    # measured after fetching them. The build still checks it -- an upstream
+    # digest is a claim until sha256sum --check --strict agrees.
+    #
+    # 61,986,443 bytes compressed -> 211,841,256 unpacked: +202 MiB of layer,
+    # second only to cursor-agent's 555, and the reason this row needs a stated
+    # justification rather than "it was easy to add". What it buys is the
+    # cli-surface help-drift probe (C8) -- see the `clis` row below.
+    #
+    # ONE MEMBER, named `antigravity`, at the ROOT of the tarball: no directory
+    # to strip, hence no --strip-components anywhere in its install, and the
+    # install renames it to `agy` -- the name providers.yaml configures, the
+    # adapter dispatches and the wrapper symlink answers to.
+    #
+    # Needs no runtime this image does not already have: a dynamically linked
+    # glibc binary, satisfied by node:24-bookworm-slim. No bundled node (unlike
+    # cursor-agent), no second interpreter (unlike vibe).
+    #
+    # RELEASES DAILY -- 1.1.15 on 2026-08-19, 1.2.7 on 2026-09-19, measured a
+    # day apart. This pin is one to re-confirm on the day a Dockerfile change
+    # lands, the way kimi's and qwen-code's notes already say of theirs, and it
+    # is the reason the auto-update opt-out below is load-bearing rather than
+    # tidy: a self-updating binary on a daily channel unpins itself within a day.
+    url: "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.31/agy_cli_linux_x64.tar.gz"
+    sha256: "5aa8b7ef5fe9c5d008bfceeb9db6ad9519f5a4be4b32d15711e5991e9138d076"
+    # The single tarball member, named here rather than discovered by the RUN:
+    # `tar -xzf` into /tmp and then `install /tmp/<member>` is only correct while
+    # the member is what this file says it is, and a renamed member would
+    # otherwise fail with a bare "no such file" naming a path nobody wrote.
+    member: "antigravity"
+    # Where `latest` mode re-reads the version, the way muse re-reads its channel
+    # and cursor-agent greps its server-rendered installer: the release API's
+    # `tag_name`. It is also where the `digest` above comes from.
+    releases_url: "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/latest"
+  omp:
+    version: "19.6.1"
+    # oh-my-pi's release asset. Like agy's and muse's and unlike cursor-agent's,
+    # this sha256 is UPSTREAM'S OWN: the release page publishes a
+    # SHA256SUMS.txt naming this value against `omp-linux-x64`. Confirmed on
+    # 2026-09-17 to agree with `sha256sum` over the fetched file -- an upstream
+    # digest is a claim until --check --strict says otherwise, which is what the
+    # build layer does with it.
+    #
+    # WHY A DOWNLOAD AND NOT THE NPM LAYER: `@oh-my-pi/pi-coding-agent` requires
+    # Bun >= 1.3.14 and does not run under node at all, so `npm ci` cannot
+    # install it into this image. The release asset is a Bun single-file ELF
+    # linked against libc/libm/libdl/libpthread only, which bookworm-slim's
+    # glibc 2.36 runs with nothing added.
+    #
+    # COST: 252,405,216 bytes of binary -- now second to cursor-agent's 174 MiB
+    # unpacked -- PLUS 346 MB of native addons the binary extracts on its first
+    # agent run. Those are pre-extracted into /opt/mllm/omp-natives by the same
+    # build layer and pointed at per exec by redirect.yaml's `seed_links`,
+    # because the alternative is 346 MB of tmpfs and 3.6 s in every
+    # per-invocation $HOME. So this row is ~600 MB of image and needs the stated
+    # justification the way agy's does: it is the first CLI whose fan-out
+    # default delivers the prompt on STDIN, which is the transport a 200 KB
+    # review prompt needs and which no other row exercises.
+    #
+    # The version appears EXACTLY ONCE in the URL (`/v18.2.2/`), which is what
+    # lets `lock_update.retarget_url` move this row under
+    # `make e2e-image-latest`; `install: download` then keeps the fetched file
+    # unchanged, so `plan_artifacts` recovers the new digest by hashing
+    # /opt/mllm/real/omp out of the @latest image.
+    url: "https://github.com/can1357/oh-my-pi/releases/download/v19.6.1/omp-linux-x64"
+    sha256: "ce184ced5af38482d20be7ae5dabe8080ef175e30c1befe7cd6667887bd255a3"
+    # Where `latest` mode re-reads the version: the release API's `tag_name`,
+    # which carries a leading `v` this row's version does not.
+    releases_url: "https://api.github.com/repos/can1357/oh-my-pi/releases/latest"
+  python312:
+    version: "3.12.15"
+    # vibe's interpreter, NOT the product's -- `mistral-vibe` needs >=3.12 and
+    # the base image ships 3.11.2. Pinned and hashed like every other download
+    # because `UV_PYTHON_DOWNLOADS=never` is set in the Dockerfile: uv is
+    # forbidden from fetching one, and an unhashed build-time interpreter would
+    # be the unpinned remote input C9 exists to prevent.
+    #
+    # `install_only_stripped`, not `install_only`: 99 MB unpacked against 333 MB,
+    # and nothing in this image debugs CPython. Both were measured building the
+    # venv and answering `vibe --version`.
+    url: "https://github.com/astral-sh/python-build-standalone/releases/download/20261021/cpython-3.12.15%2B20261021-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz"
+    sha256: "6d7521138fd33afddc1ccd08abb007d9a2829e38117c2576f9efdc0ec73ce772"
+  python314:
+    version: "3.14.9"
+    # Hermes's interpreter, for the same reason as python312: its uv.lock needs
+    # 3.14 and `UV_PYTHON_DOWNLOADS=never` forbids uv fetching one. Same
+    # python-build-standalone release, same stripped build.
+    url: "https://github.com/astral-sh/python-build-standalone/releases/download/20261021/cpython-3.14.9%2B20261021-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz"
+    sha256: "561e91c1cadf30e84aec94d1917384ae3267e5f3e6e135e51fd1578bb19f4064"
+
+# The runtime under every CLI at once. A base-digest bump moves all of it, which
+# is exactly why these are asserted rather than assumed to follow from the digest.
+toolchain:
+  - id: node
+    binary: node
+    install: base
+    version: "24.24.0"
+    verify:
+      command: ["node", "--version"]
+      pattern: "^v(?P<version>\\d+\\.\\d+\\.\\d+)$"
+  - id: npm
+    binary: npm
+    install: base
+    version: "11.21.3"
+    verify:
+      command: ["npm", "--version"]
+      pattern: "^(?P<version>\\d+\\.\\d+\\.\\d+)$"
+  - id: uv
+    binary: uv
+    install: download
+    version: "0.13.5"
+    verify:
+      command: ["uv", "--version"]
+      pattern: "^uv (?P<version>\\S+)"
+  # Debian's own, recorded so a drift report can name them, never enforced: a
+  # security rebuild of git inside bookworm is not a signal about a coding-agent
+  # CLI, and failing a build on it would train people to ignore this file.
+  - id: python3
+    binary: python3
+    install: base
+    version: "3.11.2"
+    enforce: false
+    verify:
+      command: ["python3", "--version"]
+      pattern: "^Python (?P<version>\\S+)$"
+  - id: git
+    binary: git
+    install: base
+    version: "2.39.5"
+    enforce: false
+    verify:
+      command: ["git", "--version"]
+      pattern: "^git version (?P<version>\\S+)"
+  # Added moving the codex pin to 0.159.2: its managed app-server daemon shells
+  # out to `ps` to record its own pid, and bookworm-slim ships no procps.
+  - id: procps
+    binary: ps
+    install: base
+    version: "4.0.2"
+    enforce: false
+    verify:
+      command: ["ps", "--version"]
+      pattern: "^ps from procps-ng (?P<version>\\S+)$"
+
+# The drift target -- which is NOT the same set as the provider lane, and this is
+# the file where the two part company.
+#
+# Most rows here are CLIs Phase 1 verified as redirectable at a local stub, and
+# for those the two sets coincide: the row is in the image, and an offline
+# provider row drives it. `cursor-agent` is the exception, and it is in the image
+# anyway.
+#
+# It cannot be stubbed. Not "stubbing it is expensive" -- there is nothing to
+# write. It talks to its own endpoint in binary protobuf over Connect-RPC, so a
+# stub would have to reimplement an undocumented wire format that is not JSON and
+# not inspectable from a call log, and would then be asserting our reconstruction
+# of Cursor's protocol rather than Cursor's CLI. Every other row in this file
+# reaches a stub by moving one base-URL environment variable; this one has no
+# such seam at any price.
+#
+# What it IS installed for is the two consumers that need the genuine binary and
+# no backend that answers:
+#
+#   the credentialed live lane   `live_provider.py` deliberately bypasses the
+#                                PATH wrapper and execs /opt/mllm/real/<binary>
+#                                against the real vendor, so a CLI with no stub
+#                                is exactly as runnable there as any other.
+#   the cli-surface probe        `seed_cli_surface.py` runs the recorded `--help`
+#                                invocation against /opt/mllm/real/<binary>,
+#                                offline, and diffs the flag surface our adapter
+#                                builds argv against. Help text drifts silently
+#                                and breaks a build_command nobody edited; that
+#                                probe is the only thing that catches it, and it
+#                                needs the real binary and nothing else.
+#
+# Both read the binary directly, which is why a row with no stub is still worth
+# 555 MiB of layer. `cursor-agent` keeps its fake-binary (C5) row for the
+# mock-based suite -- that lane is a host-side mock and is unaffected by what the
+# image contains.
+#
+# `agy` is the SECOND such row, and it used to be recorded here as staying out:
+# "no stub AND no live credential leaves nothing in this image for it to do".
+# The first half of that is permanent and re-measured (its auth resolves before
+# the first RPC, and GEMINI_API_KEY + GOOGLE_API_KEY + GOOGLE_GEMINI_BASE_URL
+# together produce a byte-identical auth failure with ZERO requests reaching a
+# stub); the conclusion drawn from it was wrong. The help-drift probe is the
+# second consumer above, it needs the binary and nothing else, and agy's adapter
+# emits six options and a `-p` whose prompt-carrying spelling is unusual enough
+# that it is exactly the surface a silent upstream rename would break. So agy is
+# IN, for the surface probe alone: `lane: fake` in redirect.yaml, no
+# provider-lane row, no argv golden, no full-chain bundle.
+clis:
+  - id: fx
+    binary: fx
+    install: archive
+    artifact: fx
+    version: "0.0.20"
+    verify:
+      command: ["fx", "--version"]
+      pattern: "^(?P<version>\\d+\\.\\d+\\.\\d+)$"
+    note: >-
+      vercel-labs/fx, not the unrelated npm JSON viewer. Identity is asserted
+      separately with ask --help and all required flags in the install layer.
+      FX_AUTO_UPGRADE=0 is repeated in the wrapper's redirect environment.
+
+  - id: junie
+    binary: junie
+    install: archive
+    artifact: junie
+    version: "26.12.1"
+    verify:
+      command: ["junie", "--version"]
+      pattern: "^Junie version: (?P<version>\\d+\\.\\d+\\.\\d+) \\("
+    note: >-
+      JetBrains Junie, a proprietary jpackage app (c) JetBrains, unpacked from a
+      release zip into /opt/mllm/junie-app with the launcher linked as
+      /opt/mllm/real/junie. Build 4171.6 is marketing version 26.11.3. The JVM
+      ignores $HOME, so every call sets JUNIE_HOME and JAVA_TOOL_OPTIONS
+      (-Duser.home); verify_versions.py does so for the version call.
+
+  - id: hermes
+    binary: hermes
+    install: archive
+    artifact: hermes
+    version: "1.0.4"
+    verify:
+      command: ["hermes", "--version"]
+      pattern: "^Hermes Agent v(?P<version>\\d+\\.\\d+\\.\\d+) "
+    note: >-
+      Nous Research Hermes Agent, the tag's source archive under /opt/mllm/hermes
+      with a uv-locked venv on the pinned Python 3.14 and its console script
+      linked as /opt/mllm/real/hermes. `--version` writes into $HERMES_HOME, so
+      verify_versions.py points it at the scratch home.
+
+  - id: codex
+    binary: codex
+    install: npm
+    package: "@openai/codex"
+    version: "0.177.4"
+    verify:
+      command: ["codex", "--version"]
+      pattern: "^codex-cli (?P<version>\\S+)$"
+    note: >-
+      reads $CODEX_HOME and exits 1 when that directory does not EXIST, so the
+      verify layer and every row have to create it before the first call.
+
+  - id: claude-code
+    binary: claude
+    install: npm
+    package: "@anthropic-ai/claude-code"
+    version: "2.1.347"
+    verify:
+      command: ["claude", "--version"]
+      pattern: "^(?P<version>\\d+\\.\\d+\\.\\d+) \\(Claude Code\\)$"
+
+  - id: gemini
+    binary: gemini
+    install: npm
+    package: "@google/gemini-cli"
+    version: "0.73.0"
+    verify:
+      command: ["gemini", "--version"]
+      pattern: "^(?P<version>\\d+\\.\\d+\\.\\d+)$"
+
+  - id: opencode
+    binary: opencode
+    install: npm
+    package: "@opencode/cli"
+    version: "2.6.7"
+    verify:
+      command: ["opencode", "--version"]
+      pattern: "^opencode v(?P<version>\\d+\\.\\d+\\.\\d+)$"
+
+  - id: cline
+    binary: cline
+    install: npm
+    package: "cline"
+    version: "3.0.76"
+    verify:
+      command: ["cline", "--version"]
+      pattern: "^(?P<version>\\d+\\.\\d+\\.\\d+)$"
+    note: >-
+      AUTO-UPDATES ITSELF -- observed rewriting the global node_modules from
+      3.0.39 to 3.0.55 mid-spike, which would silently unpin the image on first
+      use. CLINE_NO_AUTO_UPDATE=1 is set image-wide, and the read-only root is
+      the second layer under it. It also spawns a background hub daemon and makes
+      ~10 outbound connects on `--version` alone (8.7 s when egress is
+      blackholed), so its verify call is the slow one.
+
+  - id: kilocode
+    binary: kilocode
+    install: npm
+    package: "@kilocode/cli"
+    version: "7.8.40"
+    verify:
+      command: ["kilocode", "--version"]
+      pattern: "^(?P<version>\\d+\\.\\d+\\.\\d+)$"
+    note: >-
+      fetches a 3.6 MB models.dev catalog on a fresh $HOME; best-effort, and
+      absent under --network none.
+
+  - id: kimi
+    binary: kimi
+    install: npm
+    package: "@moonshot-ai/kimi-code"
+    version: "2.10.0"
+    verify:
+      command: ["kimi", "--version"]
+      pattern: "^(?P<version>\\d+\\.\\d+\\.\\d+)$"
+    note: >-
+      moved 0.33.0 -> 0.36.1 in three days, so this pin is one to re-confirm
+      rather than a range to trust. node-pty is an OPTIONAL dependency and skips
+      harmlessly, so the install needs no compiler (3 packages, ~8 s). Issues no
+      catalog GET: a clean dispatch is exactly one completion POST.
+
+  - id: copilot
+    binary: copilot
+    install: npm
+    package: "@github/copilot"
+    version: "1.0.126"
+    verify:
+      command: ["copilot", "--version"]
+      # MEASURED, and the anchoring is the whole point: `copilot --version`
+      # prints `GitHub Copilot CLI 1.0.80.` -- trailing period included -- AND a
+      # second line, "Run 'copilot update' to check for updates." A pattern
+      # anchored to end-of-output would therefore never match, however right the
+      # version part was.
+      pattern: "GitHub Copilot CLI (?P<version>\\d+\\.\\d+\\.\\d+)\\."
+    note: >-
+      PROPRIETARY (GitHub EULA), and the only non-open-source CLI in this image
+      -- named in the README disclaimer per harness-expansion.md §7.3. Tolerable
+      only because the image is build-local: both tags carry no registry
+      component so `docker push` fails by construction, and CI builds no image.
+      If the image or a CI layer cache ever becomes something published, this row
+      has to be revisited BEFORE that happens.
+      The npm entry point is a LOADER that self-extracts a 209 MB linux-x64
+      platform package into $XDG_CACHE_HOME on first run and executes from there,
+      so the Dockerfile pre-warms it into /opt at build time and the redirect row
+      pins XDG_CACHE_HOME at that path -- without both, the row dies on the
+      tmpfs `noexec` default with a message that reads like a corrupt install.
+      Image cost is ~420 MiB of layer plus the 209 MB extraction. The JSONL
+      schema is explicitly UNVERSIONED upstream (copilot-cli#3551), so this pin
+      is a parser contract, not just a version.
+      Issues no catalog GET: a clean dispatch is exactly one completion POST.
+
+  - id: qwen-code
+    binary: qwen
+    install: npm
+    package: "@qwen-code/qwen-code"
+    version: "0.30.1"
+    verify:
+      command: ["qwen", "--version"]
+      # MEASURED, not guessed: `qwen --version` prints a BARE semver with no
+      # product-name prefix, so the draft pattern in
+      # plans/harness-expansion/cli-lock-rows.yaml (a registry-metadata guess by
+      # its own admission) would never have matched.
+      pattern: "^(?P<version>\\d+\\.\\d+\\.\\d+)$"
+    note: >-
+      id != binary: the provider key names the HARNESS (`qwen-code`), the npm
+      `bin` map ships `qwen`, and wrapper.py's BINARY_TO_CLI carries the mapping.
+      Publishes fast -- 592 versions, with 0.21.12 -> 0.21.13 plus a nightly
+      inside the probe window -- so re-pin on the day a Dockerfile change lands.
+      16 packages, no node-gyp step. Issues no catalog GET: a clean dispatch is
+      exactly one completion POST.
+
+  - id: pi
+    binary: pi
+    install: npm
+    package: "@earendil-works/pi-coding-agent"
+    version: "1.10.0"
+    verify:
+      command: ["pi", "--version"]
+      pattern: "^(?P<version>\\d+\\.\\d+\\.\\d+)$"
+    note: >-
+      reads PI_CODING_AGENT_DIR ahead of $HOME. Through 0.99.1 it was the one
+      package in the set NOT pinned all the way down (`hasShrinkwrap: true`, and
+      a shrinkwrap with no `integrity` for its sibling packages); 1.1.0 dropped
+      the shrinkwrap, so every entry of the tree is hashed now and
+      tests/test_dockerfile_pins.py's UNHASHED_BY_UPSTREAM is empty. A new
+      unhashed entry fails that test.
+
+  - id: dsh
+    binary: dsh
+    install: npm
+    package: "@deepseek-ai/dsh"
+    version: "0.3.0-rc.2"
+    verify:
+      command: ["dsh", "--version"]
+      pattern: "^(?P<version>\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.]+)?)$"
+    note: >-
+      DeepSeek Harness. The pin is a prerelease (`latest` and `next` both name
+      0.2.2-rc.5 on the registry), so the verify pattern keeps the tag. It
+      declares node >=24.9 and runs on this image's node 22 (npm ci warns only).
+      Not Debian's `dsh`, an unrelated distributed shell.
+
+  - id: aider
+    binary: aider
+    install: pypi
+    package: "aider-chat"
+    version: "0.86.2"
+    # A `--generate-hashes` lock of the WHOLE transitive tree, installed with
+    # --require-hashes, is the PyPI twin of `npm ci` against package-lock.json.
+    requirements: "aider-requirements.txt"
+    verify:
+      command: ["aider", "--version"]
+      pattern: "^aider (?P<version>\\S+)$"
+
+  - id: vibe
+    binary: vibe
+    install: pypi
+    package: "mistral-vibe"
+    version: "3.2.3"
+    # A `--generate-hashes` lock of the WHOLE transitive tree (96 packages),
+    # installed with --require-hashes, on the pinned CPython 3.12 above rather
+    # than the base image's 3.11.2.
+    requirements: "vibe-requirements.txt"
+    verify:
+      command: ["vibe", "--version"]
+      pattern: "^vibe (?P<version>\\S+)$"
+
+  - id: goose
+    binary: goose
+    install: archive
+    artifact: goose
+    version: "1.63.0"
+    verify:
+      command: ["goose", "--version"]
+      pattern: "^\\s*(?P<version>\\d+\\.\\d+\\.\\d+)\\s*$"
+    note: zero non-loopback connects at all, measured in the Phase 1 spike.
+
+  - id: grok
+    binary: grok
+    install: download
+    artifact: grok
+    version: "1.0.112"
+    verify:
+      command: ["grok", "--version"]
+      pattern: "^grok (?P<version>\\S+)"
+    note: >-
+      GROK_MODELS_BASE_URL + XAI_API_KEY redirect it; WITHOUT a key it opens an
+      interactive OAuth device flow and blocks, so no row may reach it without
+      the wrapper's fake session key. GROK_AUTO_UPDATE is disabled image-wide for
+      the same reason cline's is.
+
+  - id: muse
+    binary: muse
+    install: download
+    artifact: muse
+    version: "1.4.28-R10562.1"
+    verify:
+      command: ["muse", "--version"]
+      pattern: "^Muse Code \\S+ \\((?P<version>[^)]+)\\)$"
+    note: >-
+      Meta-proprietary, but the release channel, the manifest and the artifact
+      are all served unauthenticated and the manifest publishes the sha256 -- so
+      it is installable from a public source and is IN the image. What is not
+      installed is the bash launcher; see artifacts.muse.
+
+  - id: cursor-agent
+    binary: cursor-agent
+    install: archive
+    artifact: cursor-agent
+    version: "2026.12.14-b001b4d"
+    verify:
+      # MEASURED: `cursor-agent --version` prints a BARE calendar version and
+      # nothing else -- no product-name prefix, no second line. The date part is
+      # the release day and the suffix is the commit, so this is not semver and a
+      # `\d+\.\d+\.\d+` pattern would never match it.
+      command: ["cursor-agent", "--version"]
+      pattern: "^(?P<version>\\d{4}\\.\\d{2}\\.\\d{2}-[0-9a-f]+)$"
+    note: >-
+      REACHES NO STUB, and is therefore NOT a provider-lane row -- the only row
+      here that is in the image for something other than an offline provider run.
+      See the block comment above `clis:` for why (binary protobuf over
+      Connect-RPC) and for the two consumers that justify it anyway: the
+      credentialed live lane and the cli-surface help-drift probe, both of which
+      exec /opt/mllm/real/cursor-agent directly and bypass the PATH wrapper.
+      It is still WRAPPED, and that is deliberate rather than incidental:
+      verify_versions.py's check_path_shape walks every row in this block and
+      fails the build on any binary that does not resolve to /opt/mllm/bin, so an
+      unwrapped row here would be a red build, not a quiet exemption. The wrapper
+      finds no redirect.yaml row for it, returns an empty row, and still scrubs
+      the environment -- which for a CLI with no stub is the correct default.
+      What ships is a self-contained 555 MiB bundle carrying its own node; the
+      `cursor-agent` entry point is a bash launcher that resolves its own
+      directory through realpath, so the /opt/mllm/real symlink works the way
+      vibe's does. That launcher runs under `set -u` and dereferences $HOME
+      unguarded, so it exits 1 on an unset HOME -- every lane sets one (all three
+      land on a tmpfs), but a future runner that does not would fail here first.
+
+  - id: agy
+    binary: agy
+    install: archive
+    artifact: agy
+    version: "1.5.31"
+    verify:
+      # MEASURED: `agy --version` prints a BARE dotted version and nothing else
+      # -- no product-name prefix, no second line, no leading whitespace -- and
+      # it prints it OFFLINE, with no auth, no Google account and no D-Bus,
+      # which is the property that makes it usable as a build-time smoke call
+      # and as this row's verify command at all.
+      command: ["agy", "--version"]
+      pattern: "^(?P<version>\\d+\\.\\d+\\.\\d+)$"
+    note: >-
+      REACHES NO STUB, and unlike cursor-agent that is settled rather than
+      merely expensive: agy resolves its auth BEFORE the first RPC, and
+      GEMINI_API_KEY + GOOGLE_API_KEY + GOOGLE_GEMINI_BASE_URL set together
+      were measured producing a byte-identical auth failure with ZERO requests
+      reaching a stub, so no environment variable selects an API-key path a
+      stub could answer. It is therefore NOT a provider-lane row and has no
+      argv golden and no full-chain bundle; what it is in the image for is the
+      cli-surface help-drift probe, which execs /opt/mllm/real/agy directly,
+      offline, and needs no credential. It is still WRAPPED, for the same
+      reason cursor-agent is: verify_versions.py's check_path_shape walks this
+      block and fails the build on any binary that does not resolve to
+      /opt/mllm/bin.
+      SELF-UPDATES, and through the opt-out you would have written first:
+      AGY_CLI_DISABLE_AUTO_UPDATE=1 was measured spawning a background updater
+      that rewrote the binary 1.1.13 -> 1.1.15 INSIDE A SINGLE RUN. Only the
+      string `true` disables it. So the variable is set image-wide, AND on the
+      install layer's own `--version` smoke call (that layer has network, and
+      an unguarded --version replaces the very bytes the checksum just
+      verified), AND again in redirect.yaml's `env_extra` -- because wrapper.py
+      rebuilds its child's environment from scratch, so the image ENV never
+      reaches a CLI dispatched through the wrapper.
+      `agy --help` prints to STDERR with stdout EMPTY and exits 0. The surface
+      probe concatenates both streams, so this row is a real `probe: ok`; a
+      probe reading stdout alone would have self-exempted it as `probe: none`,
+      which would have been an honest-looking false statement about a binary
+      that documents its flags perfectly well.
+
+  - id: omp
+    binary: omp
+    install: download
+    artifact: omp
+    version: "19.6.1"
+    verify:
+      # MEASURED: `omp --version` prints a bare `omp/18.2.2` on stdout with
+      # stderr EMPTY and exit 0, offline, with no credential -- and, unlike the
+      # first agent run, it triggers none of the native-addon extraction below.
+      command: ["omp", "--version"]
+      pattern: "^omp/(?P<version>\\d+\\.\\d+\\.\\d+)$"
+    note: >-
+      NPM IS NOT AN OPTION for this row: `@oh-my-pi/pi-coding-agent` needs
+      Bun >= 1.3.14 and does not run under node, so it cannot join the `npm ci`
+      layer whatever version is pinned -- see artifacts.omp. The binary also
+      EXTRACTS 346 MB of native addons -- two `pi_natives.linux-x64-*.node`
+      files at ~181 MB each -- into $HOME/.omp/natives/<version>/ on the first
+      run that loads them, and `--version` does not trigger it (50 ms, nothing
+      written) while `omp config list` does, in ~3 s, with no network, no model
+      and no credential. The build extracts them once into
+      /opt/mllm/omp-natives and redirect.yaml's `seed_links` symlinks each
+      per-invocation $HOME at that copy, because the wrapper copies the whole
+      per-CLI home into a tmpfs on EVERY exec.
+      Reads PI_CODING_AGENT_DIR ahead of $HOME, pi's trap exactly, and its
+      credential chain is its own $env ladder (process env, then a .env in the
+      run's cwd, then ~/.omp/agent/.env) rather than a login state.

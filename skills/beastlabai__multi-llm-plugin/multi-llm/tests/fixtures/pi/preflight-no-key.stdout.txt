@@ -1,0 +1,1 @@
+{"type":"session","version":3,"id":"01a11a9f-ed37-76e3-a4c2-1b7f81273347","timestamp":"2026-10-08T08:27:30.999Z","cwd":"/work/sample-project"}

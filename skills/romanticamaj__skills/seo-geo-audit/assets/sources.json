@@ -1,0 +1,27 @@
+{
+ "about": "Which hosts count as a platform's own word, and which pages are worth re-reading. learn.py reads this file and never writes it: a page cannot promote itself to official.",
+ "official": {
+  "google": ["developers.google.com", "support.google.com", "web.dev", "blog.google"],
+  "bing": ["www.bing.com/webmasters", "blogs.bing.com", "learn.microsoft.com"],
+  "openai": ["developers.openai.com", "platform.openai.com", "help.openai.com", "openai.com"],
+  "anthropic": ["support.claude.com", "docs.claude.com", "www.anthropic.com"],
+  "perplexity": ["docs.perplexity.ai", "www.perplexity.ai/help-center"],
+  "cloudflare": ["blog.cloudflare.com", "developers.cloudflare.com"],
+  "indexnow": ["www.indexnow.org"]
+ },
+ "never_official": ["/thread/", "/community/", "/forum", "/profile/", "/answers/questions"],
+ "watch": [
+  {"platform": "google", "url": "https://developers.google.com/search/updates"},
+  {"platform": "google", "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"},
+  {"platform": "google", "url": "https://developers.google.com/search/docs/fundamentals/gen-ai-controls"},
+  {"platform": "google", "url": "https://developers.google.com/search/docs/crawling-indexing/googlebot"},
+  {"platform": "bing", "url": "https://www.bing.com/webmasters/help/webmaster-guidelines-30fba23a"},
+  {"platform": "bing", "url": "https://blogs.bing.com/webmaster/"},
+  {"platform": "openai", "url": "https://developers.openai.com/api/docs/bots"},
+  {"platform": "openai", "url": "https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt"},
+  {"platform": "anthropic", "url": "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler"},
+  {"platform": "perplexity", "url": "https://docs.perplexity.ai/docs/resources/perplexity-crawlers.md"},
+  {"platform": "cloudflare", "url": "https://blog.cloudflare.com/accountable-mixed-use-ai-crawlers"}
+ ],
+ "study_searches": ["generative engine optimization citation experiment", "AI search citation factors study", "LLM answer engine source selection", "繁體中文 生成式搜尋 引用 研究"]
+}

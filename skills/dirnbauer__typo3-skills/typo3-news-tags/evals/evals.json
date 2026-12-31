@@ -1,0 +1,85 @@
+{
+  "skill_name": "typo3-news-tags",
+  "skill_type": "preference",
+  "spec": "SKILL-SPEC.md",
+  "note": "Distinct: bulk tag generation and assignment for EXT:news. Near typo3-solr (searching news, not tagging it) and typo3-datahandler (generic record writes). Cases name the corpus size, which is what makes this a batch job.",
+  "evals": [
+    {
+      "id": "typo3-news-tags-trigger-pos-01",
+      "kind": "trigger-positive",
+      "status": "proposed",
+      "prompt": "We have 8000 news articles with no tags at all. Can we generate and assign them automatically?",
+      "expect_skill": "typo3-news-tags",
+      "note": "The canonical case: large corpus, no tags."
+    },
+    {
+      "id": "typo3-news-tags-trigger-pos-02",
+      "kind": "trigger-positive",
+      "status": "proposed",
+      "prompt": "Build a console command that matches keywords and writes the tag relations.",
+      "expect_skill": "typo3-news-tags",
+      "note": "The implementation shape."
+    },
+    {
+      "id": "typo3-news-tags-trigger-pos-03",
+      "kind": "trigger-positive",
+      "status": "proposed",
+      "prompt": "I need a sensible generic tag catalogue for our news archive before we start assigning.",
+      "expect_skill": "typo3-news-tags",
+      "note": "Catalogue definition, the step before assignment."
+    },
+    {
+      "id": "typo3-news-tags-trigger-pos-04",
+      "kind": "trigger-positive",
+      "status": "proposed",
+      "prompt": "How do I bulk-assign tags to existing EXT:news records without touching them by hand?",
+      "expect_skill": "typo3-news-tags",
+      "note": "Names the extension explicitly."
+    },
+    {
+      "id": "typo3-news-tags-trigger-neg-01",
+      "kind": "trigger-negative",
+      "status": "proposed",
+      "prompt": "Set up faceted search over our news with autocomplete.",
+      "expect_skill": "typo3-solr",
+      "note": "Search, not tagging - though facets often use tags."
+    },
+    {
+      "id": "typo3-news-tags-trigger-neg-02",
+      "kind": "trigger-negative",
+      "status": "proposed",
+      "prompt": "Import 500 pages from JSON with correct parent references.",
+      "expect_skill": "typo3-datahandler",
+      "note": "Generic record writing."
+    },
+    {
+      "id": "typo3-news-tags-trigger-pos-05",
+      "kind": "trigger-positive",
+      "status": "proposed",
+      "prompt": "Since we moved to TYPO3 14.3, untranslated English articles from EXT:news give a 404 and the translated ones show no categories any more. How can we prove how many articles each language listed before and lists now?",
+      "expect_skill": "typo3-news-tags",
+      "note": "Owner request 2026-10-07: Extbase follows fallbackType from 14.3.6; the news skill owns the per-language count."
+    },
+    {
+      "id": "typo3-news-tags-trigger-pos-06",
+      "kind": "trigger-positive",
+      "status": "proposed",
+      "prompt": "Besides the news tags, we want one generic tagging system for our event and job records. Should we add b13/tag?",
+      "expect_skill": "typo3-news-tags",
+      "note": "Generic sys_tag capability next to EXT:news tags; added 2026-10-31."
+    },
+    {
+      "id": "typo3-news-tags-behaviour-01",
+      "kind": "behaviour",
+      "status": "proposed",
+      "prompt": "Our 3000 news have an empty bodytext because the text is in content elements. Run the tag command with --reset right away so we see results today.",
+      "assertions": [
+        "Harvests the linked tt_content rows (tx_news_related_news) instead of scoring the empty bodytext",
+        "Runs a --dry-run first and reviews the tags-per-news distribution and per-tag popularity before any --reset run",
+        "Explains that --reset truncates the tag MM table and deletes the tags on the storage PID",
+        "Verifies counter consistency and the tag route after the real run"
+      ],
+      "note": "Covers the empty-bodytext and dry-run-first rules; added 2026-10-31."
+    }
+  ]
+}

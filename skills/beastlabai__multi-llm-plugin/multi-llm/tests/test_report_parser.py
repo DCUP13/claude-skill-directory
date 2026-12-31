@@ -1,0 +1,2099 @@
+"""Tests for report_parser utility."""
+
+import json
+
+import pytest
+import tempfile
+import os
+from pathlib import Path
+
+from utils.report_parser import (
+    parse_skipped_suggestions,
+    parse_skipped_issues,
+    parse_skipped_groups,
+    parse_skipped_group_suggestions,
+    parse_validation_overrides_groups,
+    parse_validation_overrides_issues,
+    parse_suggestion_validation_overrides,
+    normalize_description,
+    parse_suggestion_descriptions,
+    parse_issue_descriptions,
+    find_edited_descriptions,
+    parse_consolidated_skipped_groups,
+    parse_consolidated_validation_overrides,
+    load_consolidated_html_selections,
+    merge_consolidated_selections,
+)
+
+
+def _write_report(tmp_path, markdown):
+    """Write ``markdown`` to ``report.md`` under ``tmp_path`` and return its path as a str."""
+    report = tmp_path / "report.md"
+    report.write_text(markdown, encoding="utf-8")
+    return str(report)
+
+
+def _parse(tmp_path, parser, markdown):
+    """Write ``markdown`` as the report and return what ``parser`` makes of it."""
+    return parser(_write_report(tmp_path, markdown))
+
+
+def _write_selections(tmp_path, text, name="consolidated_user_selections.json"):
+    """Write the HTML export's selections file ``name`` under ``tmp_path``."""
+    (tmp_path / name).write_text(text, encoding="utf-8")
+
+
+def _find_edited(tmp_path, markdown, suggestions):
+    """``find_edited_descriptions`` over ``markdown`` against one group holding ``suggestions``."""
+    grouped = [{"theme": "Group 1", "suggestions": suggestions}]
+    return find_edited_descriptions(_write_report(tmp_path, markdown), grouped)
+
+
+class TestMissingReportFile:
+    """A report that does not exist is an empty result, never an error."""
+
+    @pytest.mark.parametrize(
+        "parser, expected",
+        [
+            pytest.param(parse_skipped_suggestions, set(), id="ParseSkippedSuggestions"),
+            pytest.param(parse_skipped_issues, set(), id="ParseSkippedIssues"),
+            pytest.param(parse_skipped_groups, set(), id="ParseSkippedGroups"),
+            pytest.param(parse_skipped_group_suggestions, set(), id="ParseSkippedGroupSuggestions"),
+            pytest.param(parse_suggestion_descriptions, {}, id="ParseSuggestionDescriptions"),
+            pytest.param(parse_issue_descriptions, {}, id="ParseIssueDescriptions"),
+            pytest.param(parse_validation_overrides_groups, {}, id="ParseValidationOverridesGroups"),
+            pytest.param(parse_suggestion_validation_overrides, {}, id="ParseSuggestionValidationOverrides"),
+            pytest.param(parse_validation_overrides_issues, {}, id="ParseValidationOverridesIssues"),
+            pytest.param(parse_consolidated_skipped_groups, set(), id="ParseConsolidatedSkippedGroups"),
+            pytest.param(parse_consolidated_validation_overrides, {}, id="ParseConsolidatedValidationOverrides"),
+        ],
+    )
+    def test_missing_file_is_empty(self, tmp_path, parser, expected):
+        assert parser(str(tmp_path / "nonexistent.md")) == expected
+
+
+class TestParseSkippedSuggestions:
+    """Tests for parse_skipped_suggestions function."""
+
+    @pytest.mark.parametrize(
+        "markdown, expected",
+        [
+            # Returns empty set when no [x] markers.
+            pytest.param("""# Review Report
+
+## HIGH
+
+### S001: Add error handling
+- [ ] Skip
+**Validation:** ✓ Valid | **Model:** cursor-agent:auto | **Type:** addition | **Section:** Step 3
+
+Description here.
+
+---
+
+### S002: Add validation
+- [ ] Skip
+**Validation:** ✓ Valid | **Model:** gemini:gemini-2.5-flash | **Type:** addition | **Section:** Step 2
+
+Another description.
+
+---
+""", set(), id="parse_skipped_no_skips"),
+            # Correctly parses one [x] Skip.
+            pytest.param("""# Review Report
+
+## HIGH
+
+### S001: Add error handling
+- [ ] Skip
+**Validation:** ✓ Valid | **Model:** cursor-agent:auto | **Type:** addition | **Section:** Step 3
+
+Description here.
+
+---
+
+### S002: Add validation
+- [x] Skip
+**Validation:** ✓ Valid | **Model:** gemini:gemini-2.5-flash | **Type:** addition | **Section:** Step 2
+
+Another description.
+
+---
+""", {"S002"}, id="parse_skipped_single"),
+            # Correctly parses multiple skips.
+            pytest.param("""# Review Report
+
+## HIGH
+
+### S001: Add error handling
+- [x] Skip
+**Validation:** ✓ Valid | **Model:** cursor-agent:auto | **Type:** addition | **Section:** Step 3
+
+Description here.
+
+---
+
+### S002: Add validation
+- [ ] Skip
+**Validation:** ✓ Valid | **Model:** gemini:gemini-2.5-flash | **Type:** addition | **Section:** Step 2
+
+Another description.
+
+---
+
+## MEDIUM
+
+### S003: Consider logging
+- [x] Skip
+**Validation:** ✗ Invalid | **Model:** cursor-agent:auto | **Type:** modification | **Section:** Step 1
+
+Third description.
+
+---
+""", {"S001", "S003"}, id="parse_skipped_multiple"),
+            # Handles [x] skip and [x] SKIP.
+            pytest.param("""# Review Report
+
+### S001: First
+- [x] skip
+**Validation:** ✓ Valid
+
+Description.
+
+---
+
+### S002: Second
+- [x] SKIP
+**Validation:** ✓ Valid
+
+Description.
+
+---
+
+### S003: Third
+- [x] Skip
+**Validation:** ✓ Valid
+
+Description.
+
+---
+""", {"S001", "S002", "S003"}, id="parse_skipped_case_insensitive"),
+            # Handles extra whitespace around checkbox.
+            pytest.param("""# Review Report
+
+### S001: First
+-  [x]  Skip
+**Validation:** ✓ Valid
+
+Description.
+
+---
+
+### S002: Second
+- [x]   skip
+**Validation:** ✓ Valid
+
+Description.
+
+---
+""", {"S001", "S002"}, id="parse_skipped_whitespace_flexibility"),
+            # Handles whitespace inside checkbox brackets.
+            pytest.param("""# Review Report
+
+### S001: Space after x
+- [x ] Skip
+**Validation:** ✓ Valid
+
+---
+
+### S002: Space before x
+- [ x] Skip
+**Validation:** ✓ Valid
+
+---
+
+### S003: Spaces both sides
+- [ x ] Skip
+**Validation:** ✓ Valid
+
+---
+
+### S004: Multiple spaces
+- [    x  ] Skip
+**Validation:** ✓ Valid
+
+---
+""", {"S001", "S002", "S003", "S004"}, id="parse_skipped_whitespace_inside_checkbox"),
+            # Accepts non-x characters with surrounding whitespace.
+            pytest.param("""# Review Report
+
+### S001: Spaced checkmark
+- [ ✓ ] Skip
+**Validation:** ✓ Valid
+
+---
+
+### S002: Spaced v
+- [ v ] Skip
+**Validation:** ✓ Valid
+
+---
+""", {"S001", "S002"}, id="parse_skipped_non_x_with_whitespace"),
+            # Accepts non-x characters like v, ✓, 1 as skip markers.
+            pytest.param("""# Review Report
+
+### S001: Checkmark
+- [✓] Skip
+**Validation:** ✓ Valid
+
+---
+
+### S002: Letter v
+- [v] Skip
+**Validation:** ✓ Valid
+
+---
+
+### S003: Number
+- [1] Skip
+**Validation:** ✓ Valid
+
+---
+
+### S004: Multiple chars
+- [abc] Skip
+**Validation:** ✓ Valid
+
+---
+
+### S005: Unchecked
+- [ ] Skip
+**Validation:** ✓ Valid
+
+---
+""", {"S001", "S002", "S003", "S004"}, id="parse_skipped_non_x_characters"),
+        ],
+    )
+    def test_parses(self, tmp_path, markdown, expected):
+        assert _parse(tmp_path, parse_skipped_suggestions, markdown) == expected
+
+
+class TestParseSkippedIssues:
+    """Tests for parse_skipped_issues function (code review reports)."""
+
+    @pytest.mark.parametrize(
+        "markdown, expected",
+        [
+            # Returns empty set when no [x] markers.
+            pytest.param("""# Code Review Report
+
+## HIGH Priority
+
+### 1. Missing error handling
+- [ ] Skip
+**Validation:** ✓ Valid | **File:** `src/api.py:10-20` | **Type:** bug | **Model:** gemini
+
+Description.
+
+---
+
+### 2. SQL injection risk
+- [ ] Skip
+**Validation:** ✓ Valid | **File:** `src/db.py:50-55` | **Type:** security | **Model:** cursor
+
+Description.
+
+---
+""", set(), id="parse_no_skips"),
+            # Correctly parses one [x] Skip.
+            pytest.param("""# Code Review Report
+
+## HIGH Priority
+
+### 1. Missing error handling
+- [ ] Skip
+**Validation:** ✓ Valid | **File:** `src/api.py:10-20` | **Type:** bug
+
+Description.
+
+---
+
+### 2. SQL injection risk
+- [x] Skip
+**Validation:** ✓ Valid | **File:** `src/db.py:50-55` | **Type:** security
+
+Description.
+
+---
+""", {2}, id="parse_single_skip"),
+            # Correctly parses multiple skips.
+            pytest.param("""# Code Review Report
+
+### 1. First issue
+- [x] Skip
+**Validation:** ✓ Valid
+
+---
+
+### 2. Second issue
+- [ ] Skip
+**Validation:** ✓ Valid
+
+---
+
+### 3. Third issue
+- [x] Skip
+**Validation:** ✗ Invalid
+
+---
+""", {1, 3}, id="parse_multiple_skips"),
+            # Accepts non-x characters like v, ✓, 1 as skip markers.
+            pytest.param("""# Code Review Report
+
+### 1. Checkmark issue
+- [✓] Skip
+**Validation:** ✓ Valid
+
+---
+
+### 2. Letter v issue
+- [v] Skip
+**Validation:** ✓ Valid
+
+---
+
+### 3. Unchecked issue
+- [ ] Skip
+**Validation:** ✓ Valid
+
+---
+""", {1, 2}, id="parse_non_x_characters"),
+        ],
+    )
+    def test_parses(self, tmp_path, markdown, expected):
+        assert _parse(tmp_path, parse_skipped_issues, markdown) == expected
+
+
+class TestParseSkippedGroups:
+    """Tests for parse_skipped_groups function."""
+
+    @pytest.mark.parametrize(
+        "markdown, expected",
+        [
+            # Returns empty set when no groups skipped.
+            pytest.param("""# Review Report
+
+## G1: Error handling improvements
+- [ ] Skip this group
+
+### G1S1: Add try/catch block
+- [ ] Skip
+
+---
+""", set(), id="parse_no_skipped_groups"),
+            # Correctly parses single group with [x] Skip this group (v2 bracket hash).
+            pytest.param("""# Review Report
+
+## G1 [aabb000000000001]: Error handling improvements
+- [x] Skip this group
+
+### G1S1 [ccdd000000000001]: Add try/catch block
+- [ ] Skip
+
+---
+""", {"aabb000000000001"}, id="parse_single_skipped_group"),
+            # Correctly parses multiple skipped groups (v2 bracket hash).
+            pytest.param("""# Review Report
+
+## G1 [aabb000000000001]: Error handling improvements
+- [x] Skip this group
+
+### G1S1 [ccdd000000000001]: Add try/catch block
+- [ ] Skip
+
+---
+
+## G2 [aabb000000000002]: Performance optimizations
+- [ ] Skip this group
+
+### G2S1 [ccdd000000000002]: Add caching
+- [ ] Skip
+
+---
+
+## G3 [aabb000000000003]: Security fixes
+- [x] Skip this group
+
+### G3S1 [ccdd000000000003]: Add validation
+- [ ] Skip
+
+---
+""", {"aabb000000000001", "aabb000000000003"}, id="parse_multiple_skipped_groups"),
+            # Handles extra whitespace around checkbox (v2 bracket hash).
+            pytest.param("""# Review Report
+
+## G1 [aabb000000000001]: First
+-  [x]  Skip this group
+
+---
+
+## G2 [aabb000000000002]: Second
+- [ x ] skip this group
+
+---
+""", {"aabb000000000001", "aabb000000000002"}, id="whitespace_flexibility"),
+            # Handles SKIP THIS GROUP, skip this group, etc. (v2 bracket hash).
+            pytest.param("""# Review Report
+
+## G1 [aabb000000000001]: First
+- [x] SKIP THIS GROUP
+
+---
+
+## G2 [aabb000000000002]: Second
+- [x] skip this group
+
+---
+
+## G3 [aabb000000000003]: Third
+- [x] Skip This Group
+
+---
+""", {"aabb000000000001", "aabb000000000002", "aabb000000000003"}, id="case_insensitive"),
+            # Ensures '- [x] Skip' without 'this group' is not a group skip.
+            pytest.param("""# Review Report
+
+## G1: Error handling
+- [ ] Skip this group
+
+### G1S1: Add try/catch
+- [x] Skip
+
+---
+""", set(), id="does_not_match_suggestion_skip"),
+            # Handles blank lines between group header and checkbox (v2 bracket hash).
+            pytest.param("""# Review Report
+
+## G1 [aabb000000000001]: First
+
+- [x] Skip this group
+
+---
+""", {"aabb000000000001"}, id="blank_lines_between_header_and_checkbox"),
+            # Accepts non-x characters like v, checkmark as skip markers (v2 bracket hash).
+            pytest.param("""# Review Report
+
+## G1 [aabb000000000001]: Checkmark group
+- [✓] Skip this group
+
+---
+
+## G2 [aabb000000000002]: Letter v group
+- [v] Skip this group
+
+---
+
+## G3 [aabb000000000003]: Unchecked group
+- [ ] Skip this group
+
+---
+""", {"aabb000000000001", "aabb000000000002"}, id="parse_non_x_characters"),
+        ],
+    )
+    def test_parses(self, tmp_path, markdown, expected):
+        assert _parse(tmp_path, parse_skipped_groups, markdown) == expected
+
+
+class TestParseSkippedGroupSuggestions:
+    """Tests for parse_skipped_group_suggestions function."""
+
+    @pytest.mark.parametrize(
+        "markdown, expected",
+        [
+            # Returns empty set when no suggestions skipped.
+            pytest.param("""# Review Report
+
+## G1: Error handling
+- [ ] Skip this group
+
+### G1S1: Add try/catch
+- [ ] Skip
+
+### G1S2: Add logging
+- [ ] Skip
+
+---
+""", set(), id="parse_no_skipped_suggestions"),
+            # Correctly parses single suggestion with [x] Skip (v2 bracket hash).
+            pytest.param("""# Review Report
+
+## G1 [aabb000000000001]: Error handling
+- [ ] Skip this group
+
+### G1S1 [ccdd000000000001]: Add try/catch
+- [x] Skip
+
+### G1S2 [ccdd000000000002]: Add logging
+- [ ] Skip
+
+---
+""", {"ccdd000000000001"}, id="parse_single_skipped_suggestion"),
+            # Correctly parses multiple skipped suggestions across groups (v2 bracket hash).
+            pytest.param("""# Review Report
+
+## G1 [aabb000000000001]: Error handling
+- [ ] Skip this group
+
+### G1S1 [ccdd000000000001]: First suggestion
+- [ ] Skip
+
+### G1S2 [ccdd000000000002]: Second suggestion
+- [x] Skip
+
+---
+
+## G2 [aabb000000000002]: Performance
+- [ ] Skip this group
+
+### G2S1 [ccdd000000000003]: Add caching
+- [ ] Skip
+
+---
+
+## G3 [aabb000000000003]: Security
+- [ ] Skip this group
+
+### G3S1 [ccdd000000000004]: Add validation
+- [x] Skip
+
+---
+""", {"ccdd000000000002", "ccdd000000000004"}, id="parse_multiple_across_groups"),
+            # Ensures 'Skip this group' is not matched as individual skip.
+            pytest.param("""# Review Report
+
+## G1: Error handling
+- [x] Skip this group
+
+### G1S1: Add try/catch
+- [ ] Skip
+
+---
+""", set(), id="does_not_match_group_skip"),
+            # Handles flexible whitespace and case insensitive (v2 bracket hash).
+            pytest.param("""# Review Report
+
+## G1 [aabb000000000001]: Error handling
+- [ ] Skip this group
+
+### G1S1 [ccdd000000000001]: First
+-  [x]  Skip
+
+### G1S2 [ccdd000000000002]: Second
+- [ x ] SKIP
+
+### G1S3 [ccdd000000000003]: Third
+- [x] skip
+
+---
+""", {"ccdd000000000001", "ccdd000000000002", "ccdd000000000003"}, id="whitespace_and_case"),
+            # Accepts non-x characters like v, checkmark as skip markers (v2 bracket hash).
+            pytest.param("""# Review Report
+
+## G1 [aabb000000000001]: Error handling
+- [ ] Skip this group
+
+### G1S1 [ccdd000000000001]: Checkmark suggestion
+- [✓] Skip
+
+### G1S2 [ccdd000000000002]: Letter v suggestion
+- [v] Skip
+
+### G1S3 [ccdd000000000003]: Unchecked suggestion
+- [ ] Skip
+
+---
+""", {"ccdd000000000001", "ccdd000000000002"}, id="parse_non_x_characters"),
+        ],
+    )
+    def test_parses(self, tmp_path, markdown, expected):
+        assert _parse(tmp_path, parse_skipped_group_suggestions, markdown) == expected
+
+
+class TestNormalizeDescription:
+    """Tests for normalize_description function."""
+
+    def test_strips_leading_trailing_whitespace(self):
+        """Strips leading and trailing whitespace."""
+        assert normalize_description("  text  ") == "text"
+
+    def test_collapses_multiple_spaces(self):
+        """Collapses multiple spaces to single space."""
+        assert normalize_description("a   b") == "a b"
+
+    def test_normalizes_crlf_to_lf(self):
+        """Normalizes CRLF to LF."""
+        assert normalize_description("a\r\nb") == "a\nb"
+
+    def test_removes_validation_reason_blockquote(self):
+        """Removes validation reason blockquote from beginning."""
+        text = "> **Validation Reason:** reason\n\nActual desc"
+        assert normalize_description(text) == "Actual desc"
+
+    def test_removes_multiple_validation_blockquote_lines(self):
+        """Removes multi-line validation blockquote followed by description."""
+        text = """> **Validation Reason:** This is the first line
+> of the validation reason that spans
+> multiple lines
+
+Actual description here."""
+        assert normalize_description(text) == "Actual description here."
+
+    def test_preserves_non_validation_blockquotes(self):
+        """Preserves blockquotes that are not validation reasons."""
+        text = "> This is a quote\n\nDesc"
+        assert normalize_description(text) == "> This is a quote\n\nDesc"
+
+    def test_empty_string(self):
+        """Returns empty string for empty input."""
+        assert normalize_description("") == ""
+
+    def test_only_whitespace(self):
+        """Returns empty string for whitespace-only input."""
+        assert normalize_description("   \n\t  ") == ""
+
+    def test_preserves_markdown_formatting(self):
+        """Preserves markdown formatting like bold and code."""
+        text = "**bold** and `code`"
+        assert normalize_description(text) == "**bold** and `code`"
+
+
+class TestParseSuggestionDescriptions:
+    """Tests for parse_suggestion_descriptions function."""
+
+    @pytest.mark.parametrize(
+        "markdown, expected",
+        [
+            # Extracts description for a single G1S1 suggestion.
+            pytest.param("""# Review Report
+
+## G1: Error handling
+- [ ] Skip this group
+
+### G1S1: Add try/catch
+- [ ] Skip
+**Validation:** Valid | **Model:** test
+
+Description for G1S1.
+
+---
+""", {"G1S1": "Description for G1S1."}, id="extracts_single_suggestion"),
+            # Extracts G1S1, G1S2, G1S3 all from same group.
+            pytest.param("""# Review Report
+
+## G1: Error handling
+- [ ] Skip this group
+
+### G1S1: First
+- [ ] Skip
+**Validation:** Valid
+
+First description.
+
+---
+
+### G1S2: Second
+- [ ] Skip
+**Validation:** Valid
+
+Second description.
+
+---
+
+### G1S3: Third
+- [ ] Skip
+**Validation:** Valid
+
+Third description.
+
+---
+""", {
+                "G1S1": "First description.",
+                "G1S2": "Second description.",
+                "G1S3": "Third description.",
+            }, id="extracts_multiple_suggestions_same_group"),
+            # Extracts G1S1, G2S1, G3S1 from different groups.
+            pytest.param("""# Review Report
+
+## G1: Error handling
+- [ ] Skip this group
+
+### G1S1: First
+- [ ] Skip
+**Validation:** Valid
+
+Description G1S1.
+
+---
+
+## G2: Performance
+- [ ] Skip this group
+
+### G2S1: Cache
+- [ ] Skip
+**Validation:** Valid
+
+Description G2S1.
+
+---
+
+## G3: Security
+- [ ] Skip this group
+
+### G3S1: Validate
+- [ ] Skip
+**Validation:** Valid
+
+Description G3S1.
+
+---
+""", {
+                "G1S1": "Description G1S1.",
+                "G2S1": "Description G2S1.",
+                "G3S1": "Description G3S1.",
+            }, id="extracts_multiple_groups"),
+            # Extracts description that spans multiple lines.
+            pytest.param("""# Review Report
+
+### G1S1: Multiline
+- [ ] Skip
+**Validation:** Valid
+
+This is line one.
+This is line two.
+
+This is a new paragraph.
+
+---
+""", {
+                "G1S1": "This is line one.\nThis is line two.\n\nThis is a new paragraph."
+            }, id="extracts_multiline_description"),
+            # Handles case with no text between metadata and separator.
+            pytest.param("""# Review Report
+
+### G1S1: Empty
+- [ ] Skip
+**Validation:** Valid
+
+---
+""", {}, id="handles_empty_description"),
+            # Handles case with no --- after description.
+            pytest.param("""# Review Report
+
+### G1S1: No separator
+- [ ] Skip
+**Validation:** Valid
+
+Description without separator.
+""", {"G1S1": "Description without separator."}, id="handles_missing_separator"),
+            # Preserves emoji and CJK characters in description.
+            pytest.param("""# Review Report
+
+### G1S1: Unicode test
+- [ ] Skip
+**Validation:** Valid
+
+This has emoji: 🎉 and CJK: 你好世界
+
+---
+""", {"G1S1": "This has emoji: 🎉 and CJK: 你好世界"}, id="handles_unicode_in_description"),
+        ],
+    )
+    def test_parses(self, tmp_path, markdown, expected):
+        assert _parse(tmp_path, parse_suggestion_descriptions, markdown) == expected
+
+    def test_extracts_description_with_code_block(self, tmp_path):
+        """Extracts description containing a code block."""
+        result = _parse(tmp_path, parse_suggestion_descriptions, """# Review Report
+
+### G1S1: Code example
+- [ ] Skip
+**Validation:** Valid
+
+Add error handling like this:
+
+```python
+try:
+    result = do_something()
+except Exception as e:
+    log.error(e)
+```
+
+---
+""")
+        expected = """Add error handling like this:
+
+```python
+try:
+    result = do_something()
+except Exception as e:
+    log.error(e)
+```"""
+        assert result == {"G1S1": expected}
+
+    def test_excludes_validation_reason(self, tmp_path):
+        """Validation blockquote is not included in extracted description."""
+        result = _parse(tmp_path, parse_suggestion_descriptions, """# Review Report
+
+### G1S1: With validation
+- [ ] Skip
+**Validation:** Valid
+
+> **Validation Reason:** This was validated because...
+
+The actual description.
+
+---
+""")
+        # The description includes the validation blockquote as raw text
+        # (parse_suggestion_descriptions doesn't normalize, that's for comparison)
+        assert "G1S1" in result
+        assert "The actual description." in result["G1S1"]
+
+
+class TestParseIssueDescriptions:
+    """Tests for parse_issue_descriptions function."""
+
+    @pytest.mark.parametrize(
+        "markdown, expected",
+        [
+            # Extracts description for a single issue with ### 1. format.
+            pytest.param("""# Code Review Report
+
+### 1. Missing error handling
+- [ ] Skip
+**Validation:** Valid | **File:** `src/api.py:10-20`
+
+Description for issue 1.
+
+---
+""", {1: "Description for issue 1."}, id="extracts_single_issue"),
+            # Extracts issues 1, 2, 3 all correctly.
+            pytest.param("""# Code Review Report
+
+### 1. First issue
+- [ ] Skip
+**Validation:** Valid
+
+First description.
+
+---
+
+### 2. Second issue
+- [ ] Skip
+**Validation:** Valid
+
+Second description.
+
+---
+
+### 3. Third issue
+- [ ] Skip
+**Validation:** Valid
+
+Third description.
+
+---
+""", {
+                1: "First description.",
+                2: "Second description.",
+                3: "Third description.",
+            }, id="extracts_multiple_issues"),
+            # Extracts issues 1, 3, 5 with gaps correctly.
+            pytest.param("""# Code Review Report
+
+### 1. First
+- [ ] Skip
+**Validation:** Valid
+
+Desc 1.
+
+---
+
+### 3. Third
+- [ ] Skip
+**Validation:** Valid
+
+Desc 3.
+
+---
+
+### 5. Fifth
+- [ ] Skip
+**Validation:** Valid
+
+Desc 5.
+
+---
+""", {1: "Desc 1.", 3: "Desc 3.", 5: "Desc 5."}, id="handles_non_sequential_indices"),
+            # Only extracts numeric format, ignores G1S1 format.
+            pytest.param("""# Review Report
+
+### 1. Numeric issue
+- [ ] Skip
+**Validation:** Valid
+
+Numeric description.
+
+---
+
+### G1S1: Grouped suggestion
+- [ ] Skip
+**Validation:** Valid
+
+Grouped description.
+
+---
+
+### 2. Another numeric
+- [ ] Skip
+**Validation:** Valid
+
+Another numeric description.
+
+---
+""", {
+                1: "Numeric description.",
+                2: "Another numeric description.",
+            }, id="ignores_grouped_format"),
+        ],
+    )
+    def test_parses(self, tmp_path, markdown, expected):
+        assert _parse(tmp_path, parse_issue_descriptions, markdown) == expected
+
+    def test_excludes_validation_reason(self, tmp_path):
+        """Validation blockquote is present but can be filtered in comparison."""
+        result = _parse(tmp_path, parse_issue_descriptions, """# Code Review Report
+
+### 1. Issue with validation
+- [ ] Skip
+**Validation:** Valid
+
+> **Validation Reason:** This was validated because...
+
+The actual description.
+
+---
+""")
+        assert 1 in result
+        assert "The actual description." in result[1]
+
+
+class TestFindEditedDescriptions:
+    """Tests for find_edited_descriptions function."""
+
+    def test_detects_single_edit(self, tmp_path):
+        """Detects when a suggestion description differs."""
+        result = _find_edited(tmp_path, """# Review Report
+
+### G1S1: First
+- [ ] Skip
+**Validation:** Valid
+
+Edited description.
+
+---
+""", [
+            {"title": "First", "desc": "Original description."}
+        ])
+        assert len(result) == 1
+        # Key is suggestion_hash (content-based hex string)
+        vals = list(result.values())
+        assert vals[0] == ("Original description.", "Edited description.")
+
+    def test_detects_multiple_edits(self, tmp_path):
+        """Detects multiple edited items."""
+        result = _find_edited(tmp_path, """# Review Report
+
+### G1S1: First
+- [ ] Skip
+**Validation:** Valid
+
+Edited first.
+
+---
+
+### G1S2: Second
+- [ ] Skip
+**Validation:** Valid
+
+Edited second.
+
+---
+""", [
+            {"title": "First", "desc": "Original first."},
+            {"title": "Second", "desc": "Original second."},
+        ])
+        assert len(result) == 2
+        vals = sorted(result.values())
+        assert ("Original first.", "Edited first.") in vals
+        assert ("Original second.", "Edited second.") in vals
+
+    def test_ignores_unchanged(self, tmp_path):
+        """Matching descriptions are not in result."""
+        result = _find_edited(tmp_path, """# Review Report
+
+### G1S1: First
+- [ ] Skip
+**Validation:** Valid
+
+Same description.
+
+---
+""", [
+            {"title": "First", "desc": "Same description."}
+        ])
+        # Whitespace-only changes are not flagged as edits.
+        assert result == {}
+
+
+    def test_detects_added_content(self, tmp_path):
+        """Detects when user appends text to description."""
+        result = _find_edited(tmp_path, """# Review Report
+
+### G1S1: First
+- [ ] Skip
+**Validation:** Valid
+
+Original description.
+
+User added this additional context.
+
+---
+""", [
+            {"title": "First", "desc": "Original description."}
+        ])
+        assert len(result) == 1
+        val = list(result.values())[0]
+        assert val[0] == "Original description."
+        assert "User added this additional context." in val[1]
+
+    def test_detects_replaced_content(self, tmp_path):
+        """Detects when description is completely different."""
+        result = _find_edited(tmp_path, """# Review Report
+
+### G1S1: First
+- [ ] Skip
+**Validation:** Valid
+
+Completely different text.
+
+---
+""", [
+            {"title": "First", "desc": "Original description here."}
+        ])
+        assert len(result) == 1
+        val = list(result.values())[0]
+        assert val == ("Original description here.", "Completely different text.")
+
+    def test_handles_missing_suggestion_in_report(self, tmp_path):
+        """Gracefully handles suggestion in grouped but not in report."""
+        result = _find_edited(tmp_path, """# Review Report
+
+### G1S1: First
+- [ ] Skip
+**Validation:** Valid
+
+Description.
+
+---
+""", [
+            {"title": "First", "desc": "Different."},
+            {"title": "Second", "desc": "Not in report."},
+        ])
+        # Only the suggestion present in report with different desc should be flagged
+        assert len(result) == 1
+        val = list(result.values())[0]
+        assert val[0] == "Different."
+        assert val[1] == "Description."
+
+    def test_handles_extra_suggestion_in_report(self, tmp_path):
+        """Extra suggestions in report (not in grouped) are ignored."""
+        result = _find_edited(tmp_path, """# Review Report
+
+### G1S1: First
+- [ ] Skip
+**Validation:** Valid
+
+Same description.
+
+---
+
+### G1S2: Second
+- [ ] Skip
+**Validation:** Valid
+
+Extra suggestion.
+
+---
+""", [
+            {"title": "First", "desc": "Same description."}
+        ])
+        # G1S2 only exists in report, not in grouped, so it's ignored
+        assert result == {}
+
+
+class TestParseValidationOverridesGroups:
+    """Tests for parse_validation_overrides_groups()."""
+
+    @pytest.mark.parametrize(
+        "markdown, expected",
+        [
+            # Report with no override checkboxes returns empty dict.
+            pytest.param("""## G1: Theme
+- [ ] Skip this group
+**Validation:** Valid
+""", {}, id="no_overrides_returns_empty_dict"),
+            # Single group with 'Mark valid' checked (v2 bracket hash).
+            pytest.param("""## G1 [aabb000000000001]: Theme
+- [ ] Skip this group
+- [x] Mark valid
+- [ ] Mark invalid
+**Validation:** ? Needs Review
+""", {"aabb000000000001": "valid"}, id="single_valid_override"),
+            # Single group with 'Mark invalid' checked (v2 bracket hash).
+            pytest.param("""## G1 [aabb000000000001]: Theme
+- [ ] Skip this group
+- [ ] Mark valid
+- [x] Mark invalid
+**Validation:** ? Needs Review
+""", {"aabb000000000001": "invalid"}, id="single_invalid_override"),
+            # When both valid and invalid are checked, invalid wins (safety-first).
+            pytest.param("""## G1 [aabb000000000001]: Theme
+- [ ] Skip this group
+- [x] Mark valid
+- [x] Mark invalid
+**Validation:** ? Needs Review
+""", {"aabb000000000001": "invalid"}, id="both_checked_invalid_wins"),
+            # Multiple groups with different overrides (v2 bracket hash).
+            pytest.param("""## G1 [aabb000000000001]: First Theme
+- [ ] Skip this group
+- [x] Mark valid
+- [ ] Mark invalid
+**Validation:** ? Needs Review
+
+---
+
+## G2 [aabb000000000002]: Second Theme
+- [ ] Skip this group
+**Validation:** Valid
+
+---
+
+## G3 [aabb000000000003]: Third Theme
+- [ ] Skip this group
+- [ ] Mark valid
+- [x] Mark invalid
+**Validation:** ? Validation Failed
+
+---
+""", {"aabb000000000001": "valid", "aabb000000000003": "invalid"}, id="multiple_groups_different_overrides"),
+            # Checkbox labels matched case-insensitively (v2 bracket hash).
+            pytest.param("""## G1 [aabb000000000001]: Theme
+- [ ] Skip this group
+- [x] MARK VALID
+- [ ] mark invalid
+**Validation:** ? Needs Review
+""", {"aabb000000000001": "valid"}, id="case_insensitive_matching"),
+            # Supports various checkbox markers like [v], [X] (v2 bracket hash).
+            pytest.param("""## G1 [aabb000000000001]: Theme
+- [ ] Skip this group
+- [v] Mark valid
+- [ ] Mark invalid
+**Validation:** ? Needs Review
+
+---
+
+## G2 [aabb000000000002]: Another Theme
+- [ ] Skip this group
+- [ ] Mark valid
+- [X] Mark invalid
+**Validation:** ? Validation Failed
+""", {"aabb000000000001": "valid", "aabb000000000002": "invalid"}, id="flexible_checkbox_markers"),
+            # Groups with unchecked override checkboxes are not in result.
+            pytest.param("""## G1: Theme
+- [ ] Skip this group
+- [ ] Mark valid
+- [ ] Mark invalid
+**Validation:** ? Needs Review
+""", {}, id="unchecked_overrides_ignored"),
+            # Groups without override checkboxes are ignored (v2 bracket hash).
+            pytest.param("""## G1 [aabb000000000001]: Theme
+- [ ] Skip this group
+**Validation:** Valid
+
+---
+
+## G2 [aabb000000000002]: Other Theme
+- [ ] Skip this group
+- [x] Mark valid
+- [ ] Mark invalid
+**Validation:** ? Needs Review
+""", {"aabb000000000002": "valid"}, id="groups_without_override_checkboxes"),
+        ],
+    )
+    def test_parses(self, tmp_path, markdown, expected):
+        assert _parse(tmp_path, parse_validation_overrides_groups, markdown) == expected
+
+
+class TestParseSuggestionValidationOverrides:
+    """Tests for parse_suggestion_validation_overrides()."""
+
+    @pytest.mark.parametrize(
+        "markdown, expected",
+        [
+            # Report with unchecked suggestion override boxes returns empty dict.
+            pytest.param("""## G1: Theme
+- [ ] Skip this group
+
+### G1S1: Add error handling
+- [ ] Skip
+- [ ] Mark valid
+- [ ] Mark invalid
+**Validation:** Valid
+
+---
+
+### G1S2: Add logging
+- [ ] Skip
+- [ ] Mark valid
+- [ ] Mark invalid
+**Validation:** Valid
+
+---
+""", {}, id="no_overrides_returns_empty"),
+            # Suggestion with 'Mark valid' checked (v2 bracket hash).
+            pytest.param("""## G1 [aabb000000000001]: Theme
+- [ ] Skip this group
+
+### G1S1 [ccdd000000000001]: Add error handling
+- [ ] Skip
+- [ ] Mark valid
+- [ ] Mark invalid
+**Validation:** Valid
+
+---
+
+### G1S2 [ccdd000000000002]: Add logging
+- [ ] Skip
+- [x] Mark valid
+- [ ] Mark invalid
+**Validation:** ? Needs Review
+
+---
+""", {"ccdd000000000002": "valid"}, id="mark_valid_single_suggestion"),
+            # Suggestion with 'Mark invalid' checked (v2 bracket hash).
+            pytest.param("""## G1 [aabb000000000001]: Theme
+- [ ] Skip this group
+
+### G1S1 [ccdd000000000001]: Add error handling
+- [ ] Skip
+- [ ] Mark valid
+- [x] Mark invalid
+**Validation:** ? Needs Review
+
+---
+""", {"ccdd000000000001": "invalid"}, id="mark_invalid_single_suggestion"),
+            # When both Mark valid and Mark invalid are checked, invalid wins.
+            pytest.param("""### G1S1 [ccdd000000000001]: Add error handling
+- [ ] Skip
+- [x] Mark valid
+- [x] Mark invalid
+**Validation:** ? Needs Review
+
+---
+""", {"ccdd000000000001": "invalid"}, id="both_checked_invalid_wins"),
+            # Multiple suggestions with different overrides (v2 bracket hash).
+            pytest.param("""## G1 [aabb000000000001]: First Theme
+- [ ] Skip this group
+
+### G1S1 [ccdd000000000001]: Add error handling
+- [ ] Skip
+- [x] Mark valid
+- [ ] Mark invalid
+**Validation:** ? Needs Review
+
+---
+
+### G1S2 [ccdd000000000002]: Add logging
+- [ ] Skip
+- [ ] Mark valid
+- [ ] Mark invalid
+**Validation:** Valid
+
+---
+
+## G2 [aabb000000000002]: Second Theme
+- [ ] Skip this group
+
+### G2S1 [ccdd000000000003]: Add caching
+- [ ] Skip
+**Validation:** Valid
+
+---
+
+### G2S2 [ccdd000000000004]: Add retry logic
+- [ ] Skip
+**Validation:** Valid
+
+---
+
+### G2S3 [ccdd000000000005]: Remove dead code
+- [ ] Skip
+- [ ] Mark valid
+- [x] Mark invalid
+**Validation:** ? Validation Failed
+
+---
+""", {"ccdd000000000001": "valid", "ccdd000000000005": "invalid"}, id="multiple_suggestions_different_overrides"),
+            # '[x] Skip' alone should NOT create a validation override.
+            pytest.param("""### G1S1: Add error handling
+- [x] Skip
+- [ ] Mark valid
+- [ ] Mark invalid
+**Validation:** Valid
+
+---
+
+### G1S2: Add logging
+- [ ] Skip
+**Validation:** Valid
+
+---
+""", {}, id="skip_not_confused_with_override"),
+        ],
+    )
+    def test_parses(self, tmp_path, markdown, expected):
+        assert _parse(tmp_path, parse_suggestion_validation_overrides, markdown) == expected
+
+    def test_mixed_group_and_suggestion_checkboxes(self, tmp_path):
+        """Report with BOTH group-level and suggestion-level override checkboxes.
+
+        Verify parse_suggestion_validation_overrides only returns suggestion-level entries,
+        not group-level ones.
+        """
+        result = _parse(tmp_path, parse_suggestion_validation_overrides, """## G1 [aabb000000000001]: First Theme
+- [ ] Skip this group
+- [x] Mark valid
+- [ ] Mark invalid
+
+### G1S1 [ccdd000000000001]: Add error handling
+- [ ] Skip
+- [ ] Mark valid
+- [ ] Mark invalid
+**Validation:** Valid
+
+---
+
+### G1S2 [ccdd000000000002]: Add logging
+- [ ] Skip
+- [x] Mark invalid
+- [ ] Mark valid
+**Validation:** ? Needs Review
+
+---
+
+## G2 [aabb000000000002]: Second Theme
+- [ ] Skip this group
+- [ ] Mark valid
+- [x] Mark invalid
+
+### G2S1 [ccdd000000000003]: Add caching
+- [ ] Skip
+- [x] Mark valid
+- [ ] Mark invalid
+**Validation:** ? Needs Review
+
+---
+""")
+        # Should only contain suggestion-level entries, not group-level ones
+        assert result == {"ccdd000000000002": "invalid", "ccdd000000000003": "valid"}
+        # Verify keys are hash strings (16-char hex), not positional IDs
+        for key in result:
+            assert len(key) == 16, f"Expected 16-char hex hash, got: {key}"
+
+
+class TestParseValidationOverridesIssues:
+    """Tests for parse_validation_overrides_issues()."""
+
+    @pytest.mark.parametrize(
+        "markdown, expected",
+        [
+            # Report with no override checkboxes returns empty dict.
+            pytest.param("""### 1. Issue Title
+- [ ] Skip
+**Validation:** Valid
+""", {}, id="no_overrides_returns_empty_dict"),
+            # Single issue with 'Mark valid' checked.
+            pytest.param("""### 1. Issue Title
+- [ ] Skip
+- [x] Mark valid
+- [ ] Mark invalid
+**Validation:** ? Needs Review
+""", {1: "valid"}, id="single_valid_override"),
+            # Single issue with 'Mark invalid' checked.
+            pytest.param("""### 1. Issue Title
+- [ ] Skip
+- [ ] Mark valid
+- [x] Mark invalid
+**Validation:** ? Needs Review
+""", {1: "invalid"}, id="single_invalid_override"),
+            # When both valid and invalid are checked, invalid wins (safety-first).
+            pytest.param("""### 1. Issue Title
+- [ ] Skip
+- [x] Mark valid
+- [x] Mark invalid
+**Validation:** ? Needs Review
+""", {1: "invalid"}, id="both_checked_invalid_wins"),
+            # Multiple issues with different overrides.
+            pytest.param("""### 1. First Issue
+- [ ] Skip
+- [x] Mark valid
+- [ ] Mark invalid
+**Validation:** ? Needs Review
+
+Some description.
+
+---
+
+### 2. Second Issue
+- [ ] Skip
+**Validation:** Valid
+
+Description.
+
+---
+
+### 3. Third Issue
+- [ ] Skip
+- [ ] Mark valid
+- [x] Mark invalid
+**Validation:** ? Validation Failed
+
+Description.
+
+---
+""", {1: "valid", 3: "invalid"}, id="multiple_issues_different_overrides"),
+            # Checkbox labels matched case-insensitively.
+            pytest.param("""### 1. Issue
+- [ ] Skip
+- [x] MARK VALID
+- [ ] mark invalid
+**Validation:** ? Needs Review
+""", {1: "valid"}, id="case_insensitive_matching"),
+            # Supports various checkbox markers like [v], [X].
+            pytest.param("""### 1. Issue One
+- [ ] Skip
+- [v] Mark valid
+- [ ] Mark invalid
+**Validation:** ? Needs Review
+
+---
+
+### 2. Issue Two
+- [ ] Skip
+- [ ] Mark valid
+- [X] Mark invalid
+**Validation:** ? Validation Failed
+""", {1: "valid", 2: "invalid"}, id="flexible_checkbox_markers"),
+            # Issues with unchecked override checkboxes are not in result.
+            pytest.param("""### 1. Issue
+- [ ] Skip
+- [ ] Mark valid
+- [ ] Mark invalid
+**Validation:** ? Needs Review
+""", {}, id="unchecked_overrides_ignored"),
+        ],
+    )
+    def test_parses(self, tmp_path, markdown, expected):
+        assert _parse(tmp_path, parse_validation_overrides_issues, markdown) == expected
+
+
+class TestParseConsolidatedSkippedGroups:
+    """Tests for parse_consolidated_skipped_groups()."""
+
+    @pytest.mark.parametrize(
+        "markdown, expected",
+        [
+            # Returns empty set when no groups are skipped.
+            pytest.param("""# Consolidated Report
+
+## CG1 [abc123def456]: Section A
+- [ ] Skip this group
+- [ ] Mark valid
+- [ ] Mark invalid
+- [ ] Needs human attention
+
+Description.
+""", set(), id="no_skipped_groups"),
+            # Returns consolidated_id when one group is skipped.
+            pytest.param("""# Consolidated Report
+
+## CG1 [abc123def456]: Section A
+- [x] Skip this group
+- [ ] Mark valid
+- [ ] Mark invalid
+- [ ] Needs human attention
+
+Description.
+""", {"abc123def456"}, id="single_skipped_group"),
+            # Returns multiple consolidated_ids when several groups are skipped.
+            pytest.param("""# Consolidated Report
+
+## CG1 [abc123def456]: Section A
+- [x] Skip this group
+
+Description A.
+
+## CG2 [bbb222ccc333]: Section B
+- [ ] Skip this group
+
+Description B.
+
+## CG3 [ddd444eee555]: Section C
+- [x] Skip this group
+
+Description C.
+""", {"abc123def456", "ddd444eee555"}, id="multiple_skipped_groups"),
+            # Checkbox label matched case-insensitively.
+            pytest.param("""## CG1 [abc123def456]: Section
+- [x] SKIP THIS GROUP
+""", {"abc123def456"}, id="case_insensitive"),
+            # Supports various checkbox markers like [v], [X], etc.
+            pytest.param("""## CG1 [abc123def456]: Section A
+- [v] Skip this group
+
+## CG2 [bbb222ccc333]: Section B
+- [X] Skip this group
+""", {"abc123def456", "bbb222ccc333"}, id="flexible_checkbox_markers"),
+            # Handles blank lines between ## header and checkbox.
+            pytest.param("""## CG1 [abc123def456]: Section A
+
+- [x] Skip this group
+""", {"abc123def456"}, id="blank_lines_between_header_and_checkbox"),
+            # Empty checkboxes are not treated as skipped.
+            pytest.param("""## CG1 [abc123def456]: Section
+- [ ] Skip this group
+""", set(), id="unchecked_skips_ignored"),
+            # Does not match G1, G2 style headers (only CG format).
+            pytest.param("""## G1: Regular Group
+- [x] Skip this group
+
+## CG1 [abc123def456]: Consolidated Group
+- [ ] Skip this group
+""", set(), id="does_not_match_non_consolidated_headers"),
+        ],
+    )
+    def test_parses(self, tmp_path, markdown, expected):
+        assert _parse(tmp_path, parse_consolidated_skipped_groups, markdown) == expected
+
+
+class TestParseConsolidatedValidationOverrides:
+    """Tests for parse_consolidated_validation_overrides()."""
+
+    @pytest.mark.parametrize(
+        "markdown, expected",
+        [
+            # Report with no override checkboxes returns empty dict.
+            pytest.param("""## CG1 [abc123def456]: Section
+- [ ] Skip this group
+- [ ] Mark valid
+- [ ] Mark invalid
+- [ ] Needs human attention
+""", {}, id="no_overrides_returns_empty_dict"),
+            # Single group with 'Mark valid' checked.
+            pytest.param("""## CG1 [abc123def456]: Section
+- [ ] Skip this group
+- [x] Mark valid
+- [ ] Mark invalid
+- [ ] Needs human attention
+""", {"abc123def456": "valid"}, id="single_valid_override"),
+            # Single group with 'Mark invalid' checked.
+            pytest.param("""## CG1 [abc123def456]: Section
+- [ ] Skip this group
+- [ ] Mark valid
+- [x] Mark invalid
+- [ ] Needs human attention
+""", {"abc123def456": "invalid"}, id="single_invalid_override"),
+            # Single group with 'Needs human attention' checked.
+            pytest.param("""## CG1 [abc123def456]: Section
+- [ ] Skip this group
+- [ ] Mark valid
+- [ ] Mark invalid
+- [x] Needs human attention
+""", {"abc123def456": "needs-human-decision"}, id="single_needs_human_override"),
+            # When invalid and needs-human both checked, invalid wins.
+            pytest.param("""## CG1 [abc123def456]: Section
+- [ ] Skip this group
+- [ ] Mark valid
+- [x] Mark invalid
+- [x] Needs human attention
+""", {"abc123def456": "invalid"}, id="priority_invalid_over_needs_human"),
+            # When invalid and valid both checked, invalid wins.
+            pytest.param("""## CG1 [abc123def456]: Section
+- [ ] Skip this group
+- [x] Mark valid
+- [x] Mark invalid
+- [ ] Needs human attention
+""", {"abc123def456": "invalid"}, id="priority_invalid_over_valid"),
+            # When needs-human and valid both checked, needs-human wins.
+            pytest.param("""## CG1 [abc123def456]: Section
+- [ ] Skip this group
+- [x] Mark valid
+- [ ] Mark invalid
+- [x] Needs human attention
+""", {"abc123def456": "needs-human-decision"}, id="priority_needs_human_over_valid"),
+            # When all three are checked, invalid wins (highest priority).
+            pytest.param("""## CG1 [abc123def456]: Section
+- [ ] Skip this group
+- [x] Mark valid
+- [x] Mark invalid
+- [x] Needs human attention
+""", {"abc123def456": "invalid"}, id="all_three_checked_invalid_wins"),
+            # Checkbox labels matched case-insensitively.
+            pytest.param("""## CG1 [abc123def456]: Section
+- [ ] Skip this group
+- [x] MARK VALID
+- [ ] MARK INVALID
+- [ ] NEEDS HUMAN ATTENTION
+""", {"abc123def456": "valid"}, id="case_insensitive_matching"),
+            # Supports various checkbox markers like [v], [X].
+            pytest.param("""## CG1 [abc123def456]: Section A
+- [ ] Skip this group
+- [v] Mark valid
+- [ ] Mark invalid
+- [ ] Needs human attention
+
+## CG2 [bbb222ccc333]: Section B
+- [ ] Skip this group
+- [ ] Mark valid
+- [X] Mark invalid
+- [ ] Needs human attention
+""", {"abc123def456": "valid", "bbb222ccc333": "invalid"}, id="flexible_checkbox_markers"),
+            # Does not match G1 style headers (only CG format).
+            pytest.param("""## G1: Regular Group
+- [ ] Skip this group
+- [x] Mark valid
+- [ ] Mark invalid
+
+## CG1 [abc123def456]: Consolidated Group
+- [ ] Skip this group
+- [ ] Mark valid
+- [ ] Mark invalid
+- [ ] Needs human attention
+""", {}, id="does_not_match_non_consolidated_headers"),
+        ],
+    )
+    def test_parses(self, tmp_path, markdown, expected):
+        assert _parse(tmp_path, parse_consolidated_validation_overrides, markdown) == expected
+
+    def test_multiple_groups_different_overrides(self, tmp_path):
+        """Multiple groups with different overrides."""
+        result = _parse(tmp_path, parse_consolidated_validation_overrides, """## CG1 [abc123def456]: Section A
+- [ ] Skip this group
+- [x] Mark valid
+- [ ] Mark invalid
+- [ ] Needs human attention
+
+## CG2 [bbb222ccc333]: Section B
+- [ ] Skip this group
+- [ ] Mark valid
+- [ ] Mark invalid
+- [ ] Needs human attention
+
+## CG3 [ddd444eee555]: Section C
+- [ ] Skip this group
+- [ ] Mark valid
+- [x] Mark invalid
+- [ ] Needs human attention
+
+## CG4 [fff666aaa777]: Section D
+- [ ] Skip this group
+- [ ] Mark valid
+- [ ] Mark invalid
+- [x] Needs human attention
+""")
+        assert result == {
+            "abc123def456": "valid",
+            "ddd444eee555": "invalid",
+            "fff666aaa777": "needs-human-decision",
+        }
+        # CG2 has no overrides, so it should not be in the dict
+        assert "bbb222ccc333" not in result
+
+
+class TestLoadConsolidatedHtmlSelections:
+    """Tests for load_consolidated_html_selections()."""
+
+    def test_loads_existing_file(self, tmp_path):
+        """Loads and parses valid consolidated_user_selections.json."""
+        selections = {
+            "plan_path": "plans/test.md",
+            "phase": "review-plan",
+            "exported_at": "2026-01-01T00:00:00Z",
+            "skipped_groups": ["abc123def456"],
+            "validation_overrides": {"bbb222ccc333": "valid"},
+        }
+        _write_selections(tmp_path, json.dumps(selections))
+        result = load_consolidated_html_selections(tmp_path)
+        assert result == selections
+
+    def test_returns_none_for_missing_file(self, tmp_path):
+        """Returns None when file does not exist."""
+        result = load_consolidated_html_selections(tmp_path)
+        assert result is None
+
+    def test_returns_none_for_invalid_json(self, tmp_path):
+        """Returns None when file contains invalid JSON."""
+        _write_selections(tmp_path, "not valid json {{{")
+        result = load_consolidated_html_selections(tmp_path)
+        assert result is None
+
+    def test_returns_none_for_empty_file(self, tmp_path):
+        """Returns None when file is empty."""
+        _write_selections(tmp_path, "")
+        result = load_consolidated_html_selections(tmp_path)
+        assert result is None
+
+    def test_loads_minimal_structure(self, tmp_path):
+        """Loads a minimal JSON object."""
+        _write_selections(tmp_path, json.dumps({}))
+        result = load_consolidated_html_selections(tmp_path)
+        assert result == {}
+
+    def test_does_not_load_regular_user_selections(self, tmp_path):
+        """Does not load user_selections.json (only consolidated variant)."""
+        _write_selections(tmp_path, json.dumps({"skipped_groups": [1, 2]}), "user_selections.json")
+        result = load_consolidated_html_selections(tmp_path)
+        assert result is None
+
+
+class TestConsolidatedHtmlSelectionsPlanPathValidation:
+    """Tests for plan_path validation in load_consolidated_html_selections()."""
+
+    def test_matching_plan_path_returns_data(self, tmp_path):
+        """When plan_path matches, data is returned normally."""
+        selections = {
+            "plan_path": "/plans/my-plan.md",
+            "skipped_groups": {"abc123def456": True},
+            "validation_overrides": {},
+        }
+        _write_selections(tmp_path, json.dumps(selections))
+        result = load_consolidated_html_selections(tmp_path, plan_path="/plans/my-plan.md")
+        assert result is not None
+
+    def test_mismatched_plan_path_raises_value_error(self, tmp_path):
+        """When plan_path differs, raises ValueError."""
+        selections = {
+            "plan_path": "/plans/plan-a.md",
+            "skipped_groups": {},
+            "validation_overrides": {},
+        }
+        _write_selections(tmp_path, json.dumps(selections))
+        with pytest.raises(ValueError, match="Plan path mismatch"):
+            load_consolidated_html_selections(tmp_path, plan_path="/plans/plan-b.md")
+
+    def test_missing_plan_path_warns_for_old_exports(self, tmp_path, capsys):
+        """When JSON lacks plan_path, prints warning but returns data."""
+        selections = {"skipped_groups": {}, "validation_overrides": {}}
+        _write_selections(tmp_path, json.dumps(selections))
+        result = load_consolidated_html_selections(tmp_path, plan_path="/plans/my-plan.md")
+        assert result is not None
+        captured = capsys.readouterr()
+        assert "WARNING" in captured.err
+        assert "does not contain" in captured.err
+
+    def test_no_plan_path_arg_skips_validation(self, tmp_path):
+        """When plan_path=None (default), no validation occurs."""
+        selections = {
+            "plan_path": "/completely/different/path.md",
+            "skipped_groups": {},
+            "validation_overrides": {},
+        }
+        _write_selections(tmp_path, json.dumps(selections))
+        result = load_consolidated_html_selections(tmp_path)
+        assert result is not None
+
+    def test_plan_path_normalization(self, tmp_path):
+        """Paths that normalize to the same value are treated as equal."""
+        selections = {
+            "plan_path": "/plans/../plans/my-plan.md",
+            "skipped_groups": {},
+            "validation_overrides": {},
+        }
+        _write_selections(tmp_path, json.dumps(selections))
+        result = load_consolidated_html_selections(tmp_path, plan_path="/plans/my-plan.md")
+        assert result is not None
+
+
+class TestMergeConsolidatedSelections:
+    """Tests for merge_consolidated_selections()."""
+
+    def test_no_html_returns_markdown(self):
+        """When html_selections is None, returns markdown values unchanged."""
+        md_skipped = {"abc123def456", "bbb222ccc333"}
+        md_overrides = {"abc123def456": "valid", "ddd444eee555": "invalid"}
+        skipped, overrides = merge_consolidated_selections(None, md_skipped, md_overrides)
+        assert skipped == md_skipped
+        assert overrides == md_overrides
+
+    def test_html_replaces_skipped(self):
+        """HTML skipped_groups completely replace markdown skipped."""
+        html = {"skipped_groups": ["111111111111"], "validation_overrides": {}}
+        md_skipped = {"abc123def456", "bbb222ccc333"}
+        md_overrides = {}
+        skipped, overrides = merge_consolidated_selections(html, md_skipped, md_overrides)
+        assert skipped == {"111111111111"}
+
+    def test_html_replaces_overrides(self):
+        """HTML validation_overrides completely replace markdown overrides."""
+        html = {"skipped_groups": [], "validation_overrides": {"222222222222": "invalid"}}
+        md_skipped = set()
+        md_overrides = {"abc123def456": "valid", "bbb222ccc333": "needs-human-decision"}
+        skipped, overrides = merge_consolidated_selections(html, md_skipped, md_overrides)
+        assert overrides == {"222222222222": "invalid"}
+
+    def test_html_empty_clears_markdown(self):
+        """Empty HTML selections result in empty merged sets."""
+        html = {"skipped_groups": [], "validation_overrides": {}}
+        md_skipped = {"abc123def456"}
+        md_overrides = {"bbb222ccc333": "valid"}
+        skipped, overrides = merge_consolidated_selections(html, md_skipped, md_overrides)
+        assert skipped == set()
+        assert overrides == {}
+
+    def test_html_missing_keys_default_to_empty(self):
+        """Missing keys in HTML selections default to empty collections."""
+        html = {}
+        md_skipped = {"abc123def456"}
+        md_overrides = {"bbb222ccc333": "valid"}
+        skipped, overrides = merge_consolidated_selections(html, md_skipped, md_overrides)
+        assert skipped == set()
+        assert overrides == {}
+
+    def test_returns_correct_types(self):
+        """Return types are Set[str] and Dict[str, str]."""
+        html = {
+            "skipped_groups": ["abc123def456"],
+            "validation_overrides": {"bbb222ccc333": "invalid"},
+        }
+        skipped, overrides = merge_consolidated_selections(html, set(), {})
+        assert isinstance(skipped, set)
+        assert isinstance(overrides, dict)
+        assert all(isinstance(s, str) for s in skipped)
+        assert all(isinstance(k, str) and isinstance(v, str) for k, v in overrides.items())
+
+class TestParseAgentDecideOverrides:
+    """`Let the agent decide` checkbox -> "judge_decide" across all parsers."""
+
+    @pytest.mark.parametrize(
+        "parser, markdown, expected",
+        [
+            pytest.param(parse_validation_overrides_groups, """## G1 [aabb000000000001]: Theme
+- [ ] Mark valid
+- [x] Let the agent decide
+""", {"aabb000000000001": "judge_decide"}, id="group"),
+            pytest.param(parse_suggestion_validation_overrides, """### G1S1 [ccdd000000000001]: Title
+- [ ] Mark valid
+- [x] Let the agent decide
+""", {"ccdd000000000001": "judge_decide"}, id="suggestion"),
+            pytest.param(parse_validation_overrides_issues, """### 1. Title
+- [ ] Mark valid
+- [x] Let the agent decide
+""", {1: "judge_decide"}, id="issue"),
+            pytest.param(parse_consolidated_validation_overrides, """## CG1 [abc123def456]: Section
+- [ ] Mark valid
+- [x] Let the agent decide
+""", {"abc123def456": "judge_decide"}, id="consolidated"),
+        ],
+    )
+    def test_parses(self, tmp_path, parser, markdown, expected):
+        assert _parse(tmp_path, parser, markdown) == expected
+
+
+class TestParseClaudeDecideOverrides:
+    """The legacy `Let Claude decide` wording, as reports already on disk carry it,
+    still maps to "judge_decide" across all parsers."""
+
+    # --- Group parser ---
+    @pytest.mark.parametrize(
+        "markdown, expected",
+        [
+            pytest.param("""## G1 [aabb000000000001]: Theme
+- [ ] Skip this group
+- [ ] Mark valid
+- [ ] Mark invalid
+- [x] Let Claude decide
+**Validation:** ? Needs Review
+""", {"aabb000000000001": "judge_decide"}, id="group_judge_decide"),
+            pytest.param("""## G1 [aabb000000000001]: Theme
+- [ ] Mark valid
+- [x] Mark invalid
+- [x] Let Claude decide
+""", {"aabb000000000001": "invalid"}, id="group_precedence_invalid_over_judge_decide"),
+            pytest.param("""## G1 [aabb000000000001]: Theme
+- [x] Mark valid
+- [ ] Mark invalid
+- [x] Let Claude decide
+""", {"aabb000000000001": "valid"}, id="group_precedence_valid_over_judge_decide"),
+        ],
+    )
+    def test_parses_validation_overrides_groups(self, tmp_path, markdown, expected):
+        assert _parse(tmp_path, parse_validation_overrides_groups, markdown) == expected
+
+    # --- Suggestion parser ---
+    @pytest.mark.parametrize(
+        "markdown, expected",
+        [
+            pytest.param("""### G1S1 [ccdd000000000001]: Title
+- [ ] Skip
+- [ ] Mark valid
+- [ ] Mark invalid
+- [x] Let Claude decide
+""", {"ccdd000000000001": "judge_decide"}, id="suggestion_judge_decide"),
+            pytest.param("""### G1S1 [ccdd000000000001]: Title
+- [x] Mark valid
+- [x] Let Claude decide
+""", {"ccdd000000000001": "valid"}, id="suggestion_precedence_valid_over_judge_decide"),
+        ],
+    )
+    def test_parses_suggestion_validation_overrides(self, tmp_path, markdown, expected):
+        assert _parse(tmp_path, parse_suggestion_validation_overrides, markdown) == expected
+
+    # --- Issues parser (code review) ---
+    @pytest.mark.parametrize(
+        "markdown, expected",
+        [
+            pytest.param("""### 1. Title
+- [ ] Skip
+- [ ] Mark valid
+- [ ] Mark invalid
+- [x] Let Claude decide
+""", {1: "judge_decide"}, id="issue_judge_decide"),
+            pytest.param("""### 1. Title
+- [x] Mark invalid
+- [x] Let Claude decide
+""", {1: "invalid"}, id="issue_precedence_invalid_over_judge_decide"),
+        ],
+    )
+    def test_parses_validation_overrides_issues(self, tmp_path, markdown, expected):
+        assert _parse(tmp_path, parse_validation_overrides_issues, markdown) == expected
+
+    # --- Consolidated parser (4-state precedence) ---
+    @pytest.mark.parametrize(
+        "markdown, expected",
+        [
+            pytest.param("""## CG1 [abc123def456]: Section
+- [ ] Mark valid
+- [ ] Mark invalid
+- [ ] Needs human attention
+- [x] Let Claude decide
+""", {"abc123def456": "judge_decide"}, id="consolidated_judge_decide_alone"),
+            pytest.param("""## CG1 [abc123def456]: Section
+- [x] Mark invalid
+- [x] Let Claude decide
+""", {"abc123def456": "invalid"}, id="consolidated_invalid_beats_judge_decide"),
+            pytest.param("""## CG1 [abc123def456]: Section
+- [x] Mark valid
+- [x] Let Claude decide
+""", {"abc123def456": "valid"}, id="consolidated_valid_beats_judge_decide"),
+            pytest.param("""## CG1 [abc123def456]: Section
+- [ ] Mark valid
+- [ ] Mark invalid
+- [x] Needs human attention
+- [x] Let Claude decide
+""", {"abc123def456": "needs-human-decision"}, id="consolidated_needs_human_beats_judge_decide"),
+        ],
+    )
+    def test_parses_consolidated_validation_overrides(self, tmp_path, markdown, expected):
+        assert _parse(tmp_path, parse_consolidated_validation_overrides, markdown) == expected
+
+
+class TestAnIssueHeaderIsOnlyTheRenderersOwn:
+    """F6: a rendered description is model output, and it can hold a header.
+
+    `_format_issue` writes the description verbatim under the checkboxes, so a
+    finding whose text contains a line `### 2. ...` followed by `- [x] Skip`
+    was read as issue 2, ticked — a skip on a group the user never touched. The
+    renderer only ever puts a header at column 0 after a blank line or the
+    `---` rule, so that is the only shape the checkbox parsers accept.
+    """
+
+    REPORT = """# Code Review Report
+
+## HIGH Priority
+
+### 1. Real finding
+- [ ] Skip
+- [ ] Mark valid
+- [ ] Mark invalid
+**Validation:** ? Needs Review | **File:** `a.py:1-2`
+
+See the second case below:
+### 2. Not a real issue
+- [x] Skip
+- [x] Mark invalid
+and the description continues.
+
+---
+
+### 2. Second real finding
+- [ ] Skip
+**Validation:** Valid | **File:** `b.py:1-2`
+
+Description.
+
+---
+"""
+
+    def _report(self, tmp_path):
+        path = tmp_path / "report.md"
+        path.write_text(self.REPORT, encoding="utf-8")
+        return str(path)
+
+    def test_a_skip_box_inside_a_description_ticks_nothing(self, tmp_path):
+        assert parse_skipped_issues(self._report(tmp_path)) == set()
+
+    def test_an_override_box_inside_a_description_stays_with_its_own_issue(
+        self, tmp_path
+    ):
+        # The forged `### 2.` does not open a block, so its `Mark invalid` is
+        # read inside issue 1 where it was written — never as a verdict on the
+        # real issue 2.
+        assert parse_validation_overrides_issues(self._report(tmp_path)) == {
+            1: "invalid"
+        }
+
+    def test_the_renderers_own_headers_are_still_read(self, tmp_path):
+        path = tmp_path / "report.md"
+        path.write_text(
+            self.REPORT.replace(
+                "### 2. Second real finding\n- [ ] Skip",
+                "### 2. Second real finding\n- [x] Skip",
+            ),
+            encoding="utf-8",
+        )
+        assert parse_skipped_issues(str(path)) == {2}
+
+    def test_an_indented_header_is_description_text(self, tmp_path):
+        path = tmp_path / "report.md"
+        path.write_text(
+            "### 1. Real finding\n"
+            "- [ ] Skip\n"
+            "\n"
+            "Example:\n"
+            "\n"
+            "    ### 2. Indented, inside a code block\n"
+            "    - [x] Skip\n",
+            encoding="utf-8",
+        )
+        assert parse_skipped_issues(str(path)) == set()

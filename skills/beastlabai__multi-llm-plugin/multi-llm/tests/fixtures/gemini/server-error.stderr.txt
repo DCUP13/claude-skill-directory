@@ -1,0 +1,143 @@
+Warning: 256-color support not detected. Using a terminal with at least 256-color support is recommended for a better visual experience.
+Ripgrep is not available. Falling back to GrepTool.
+[STARTUP] Phase 'cleanup_ops' was started but never ended. Skipping metrics.
+Attempt 1 failed with status 500. Retrying with backoff... _ApiError: {"error":{"code":500,"message":"The server had an error while processing your request. Sorry about that!","status":"INTERNAL"}}
+    at throwErrorIfNotOK (file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:267903:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:267666:7
+    at async Models.generateContentStream (file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:268762:16)
+    at async file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:311662:19
+    at async file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:288223:23
+    at async retryWithBackoff (file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:308244:23)
+    at async GeminiChat.makeApiCallAndProcessStream (file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:332881:28)
+    at async GeminiChat.streamWithRetries (file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:332634:29)
+    at async Turn.run (file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:333556:24) {
+  status: 500
+}
+[STARTUP] Cannot measure phase 'cleanup_ops': start mark 'startup:cleanup_ops:start' not found (likely cleared by reset).
+Attempt 2 failed with status 500. Retrying with backoff... _ApiError: {"error":{"code":500,"message":"The server had an error while processing your request. Sorry about that!","status":"INTERNAL"}}
+    at throwErrorIfNotOK (file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:267903:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:267666:7
+    at async Models.generateContentStream (file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:268762:16)
+    at async file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:311662:19
+    at async file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:288223:23
+    at async retryWithBackoff (file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:308244:23)
+    at async GeminiChat.makeApiCallAndProcessStream (file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:332881:28)
+    at async GeminiChat.streamWithRetries (file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:332634:29)
+    at async Turn.run (file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:333556:24) {
+  status: 500
+}
+Attempt 3 failed with status 500. Retrying with backoff... _ApiError: {"error":{"code":500,"message":"The server had an error while processing your request. Sorry about that!","status":"INTERNAL"}}
+    at throwErrorIfNotOK (file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:267903:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:267666:7
+    at async Models.generateContentStream (file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:268762:16)
+    at async file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:311662:19
+    at async file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:288223:23
+    at async retryWithBackoff (file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:308244:23)
+    at async GeminiChat.makeApiCallAndProcessStream (file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:332881:28)
+    at async GeminiChat.streamWithRetries (file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:332634:29)
+    at async Turn.run (file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:333556:24) {
+  status: 500
+}
+Attempt 4 failed with status 500. Retrying with backoff... _ApiError: {"error":{"code":500,"message":"The server had an error while processing your request. Sorry about that!","status":"INTERNAL"}}
+    at throwErrorIfNotOK (file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:267903:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:267666:7
+    at async Models.generateContentStream (file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:268762:16)
+    at async file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:311662:19
+    at async file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:288223:23
+    at async retryWithBackoff (file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:308244:23)
+    at async GeminiChat.makeApiCallAndProcessStream (file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:332881:28)
+    at async GeminiChat.streamWithRetries (file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:332634:29)
+    at async Turn.run (file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:333556:24) {
+  status: 500
+}
+Attempt 5 failed with status 500. Retrying with backoff... _ApiError: {"error":{"code":500,"message":"The server had an error while processing your request. Sorry about that!","status":"INTERNAL"}}
+    at throwErrorIfNotOK (file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:267903:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:267666:7
+    at async Models.generateContentStream (file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:268762:16)
+    at async file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:311662:19
+    at async file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:288223:23
+    at async retryWithBackoff (file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:308244:23)
+    at async GeminiChat.makeApiCallAndProcessStream (file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:332881:28)
+    at async GeminiChat.streamWithRetries (file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:332634:29)
+    at async Turn.run (file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:333556:24) {
+  status: 500
+}
+Attempt 6 failed with status 500. Retrying with backoff... _ApiError: {"error":{"code":500,"message":"The server had an error while processing your request. Sorry about that!","status":"INTERNAL"}}
+    at throwErrorIfNotOK (file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:267903:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:267666:7
+    at async Models.generateContentStream (file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:268762:16)
+    at async file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:311662:19
+    at async file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:288223:23
+    at async retryWithBackoff (file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:308244:23)
+    at async GeminiChat.makeApiCallAndProcessStream (file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:332881:28)
+    at async GeminiChat.streamWithRetries (file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:332634:29)
+    at async Turn.run (file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:333556:24) {
+  status: 500
+}
+Attempt 7 failed with status 500. Retrying with backoff... _ApiError: {"error":{"code":500,"message":"The server had an error while processing your request. Sorry about that!","status":"INTERNAL"}}
+    at throwErrorIfNotOK (file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:267903:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:267666:7
+    at async Models.generateContentStream (file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:268762:16)
+    at async file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:311662:19
+    at async file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:288223:23
+    at async retryWithBackoff (file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:308244:23)
+    at async GeminiChat.makeApiCallAndProcessStream (file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:332881:28)
+    at async GeminiChat.streamWithRetries (file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:332634:29)
+    at async Turn.run (file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:333556:24) {
+  status: 500
+}
+Attempt 8 failed with status 500. Retrying with backoff... _ApiError: {"error":{"code":500,"message":"The server had an error while processing your request. Sorry about that!","status":"INTERNAL"}}
+    at throwErrorIfNotOK (file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:267903:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:267666:7
+    at async Models.generateContentStream (file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:268762:16)
+    at async file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:311662:19
+    at async file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:288223:23
+    at async retryWithBackoff (file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:308244:23)
+    at async GeminiChat.makeApiCallAndProcessStream (file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:332881:28)
+    at async GeminiChat.streamWithRetries (file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:332634:29)
+    at async Turn.run (file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:333556:24) {
+  status: 500
+}
+Attempt 9 failed with status 500. Retrying with backoff... _ApiError: {"error":{"code":500,"message":"The server had an error while processing your request. Sorry about that!","status":"INTERNAL"}}
+    at throwErrorIfNotOK (file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:267903:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:267666:7
+    at async Models.generateContentStream (file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:268762:16)
+    at async file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:311662:19
+    at async file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:288223:23
+    at async retryWithBackoff (file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:308244:23)
+    at async GeminiChat.makeApiCallAndProcessStream (file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:332881:28)
+    at async GeminiChat.streamWithRetries (file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:332634:29)
+    at async Turn.run (file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:333556:24) {
+  status: 500
+}
+Attempt 10 failed: {"error":{"code":500,"message":"The server had an error while processing your request. Sorry about that!","status":"INTERNAL"}}. Max attempts reached
+Error when talking to Gemini API Full report available at: /tmp/mllm-inv/gemini-264d934b51fb/tmp/gemini-client-error-Turn.run-sendMessageStream-2026-10-07T23-31-33-825Z.json _ApiError: {"error":{"code":500,"message":"The server had an error while processing your request. Sorry about that!","status":"INTERNAL"}}
+    at throwErrorIfNotOK (file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:267903:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:267666:7
+    at async Models.generateContentStream (file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:268762:16)
+    at async file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:311662:19
+    at async file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:288223:23
+    at async retryWithBackoff (file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:308244:23)
+    at async GeminiChat.makeApiCallAndProcessStream (file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:332881:28)
+    at async GeminiChat.streamWithRetries (file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:332634:29)
+    at async Turn.run (file:///opt/mllm/npm/node_modules/@google/gemini-cli/bundle/chunk-RWBXO4OP.js:333556:24) {
+  status: 500
+}
+{
+  "session_id": "245f56ed-8861-48a1-887c-c4590d62ac5b",
+  "error": {
+    "type": "Error",
+    "message": "{\"error\":{\"code\":500,\"message\":\"The server had an error while processing your request. Sorry about that!\",\"status\":\"INTERNAL\"}}",
+    "code": 500
+  }
+}

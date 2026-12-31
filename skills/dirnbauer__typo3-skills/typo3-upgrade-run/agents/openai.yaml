@@ -1,0 +1,4 @@
+interface:
+  display_name: "TYPO3 14 Update"
+  short_description: "Evidence-led TYPO3 14.3 upgrades in local DDEV"
+  default_prompt: "Use $typo3-upgrade-run to update this TYPO3 v12/v13 project to 14.3 LTS in local DDEV, seal the evidence-derived small/large/huge 8/24/48-hour budget, and prove current closure with at most three global states."

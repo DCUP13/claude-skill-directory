@@ -1,0 +1,7 @@
+interface:
+  display_name: "提示词优化器 Pro v4.4.0 · Prompt Optimizer"
+  short_description: "整理、审阅或按要求改写提示词 · Prepare, review or revise prompts"
+  default_prompt: "使用 $prompt-optimizer 处理本条消息中的提示词，按我指定的语言、范围和格式交付。Use $prompt-optimizer on the prompt in this message and follow my requested language, scope and format."
+
+policy:
+  allow_implicit_invocation: true

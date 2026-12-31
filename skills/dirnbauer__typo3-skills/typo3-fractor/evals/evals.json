@@ -1,0 +1,81 @@
+{
+  "skill_name": "typo3-fractor",
+  "skill_type": "preference",
+  "spec": "SKILL-SPEC.md",
+  "note": "The sibling is typo3-rector: PHP is Rector, everything else is Fractor. Cases name the file types deliberately, since that is the entire boundary.",
+  "evals": [
+    {
+      "id": "typo3-fractor-trigger-pos-01",
+      "kind": "trigger-positive",
+      "status": "proposed",
+      "prompt": "Our TypoScript still uses the old condition syntax. Is there something that rewrites it automatically?",
+      "expect_skill": "typo3-fractor",
+      "note": "TypoScript - not PHP, so not Rector."
+    },
+    {
+      "id": "typo3-fractor-trigger-pos-02",
+      "kind": "trigger-positive",
+      "status": "proposed",
+      "prompt": "Migrate all our FlexForm XML to the v14 format.",
+      "expect_skill": "typo3-fractor",
+      "note": "FlexForms."
+    },
+    {
+      "id": "typo3-fractor-trigger-pos-03",
+      "kind": "trigger-positive",
+      "status": "proposed",
+      "prompt": "The .html templates use deprecated ViewHelper syntax. Can a tool fix the template files?",
+      "expect_skill": "typo3-fractor",
+      "note": "Fluid templates as files."
+    },
+    {
+      "id": "typo3-fractor-trigger-pos-04",
+      "kind": "trigger-positive",
+      "status": "proposed",
+      "prompt": "I ran Rector and it left every .yaml and .typoscript file untouched. What handles those?",
+      "expect_skill": "typo3-fractor",
+      "note": "The boundary stated by a user who already tried the sibling."
+    },
+    {
+      "id": "typo3-fractor-trigger-neg-01",
+      "kind": "trigger-negative",
+      "status": "proposed",
+      "prompt": "Fix the deprecated PHP API calls in our Extbase controllers.",
+      "expect_skill": "typo3-rector",
+      "note": "PHP is Rector's half of the split."
+    },
+    {
+      "id": "typo3-fractor-trigger-neg-02",
+      "kind": "trigger-negative",
+      "status": "proposed",
+      "prompt": "Our XLF files have duplicate trans-unit ids after a merge.",
+      "expect_skill": "typo3-translations",
+      "note": "Hard case: this skill lists XLIFF among its file types, but editing label content is the translations skill."
+    },
+    {
+      "id": "typo3-fractor-trigger-pos-05",
+      "kind": "trigger-positive",
+      "status": "proposed",
+      "prompt": "Fractor cannot boot because the TYPO3 extension registry is missing after a Composer --no-plugins recovery. Regenerate it and finish the non-PHP migration.",
+      "expect_skill": "typo3-fractor",
+      "note": "Fractor bootstrap recovery plus fixed-point completion."
+    },
+    {
+      "id": "typo3-fractor-trigger-neg-manual-reference",
+      "kind": "trigger-negative",
+      "status": "proposed",
+      "prompt": "Explain the difference between TypoScript setup and TSconfig. Show a PAGEVIEW configuration for a new sitepackage.",
+      "expect_skill": "typo3-typoscript-ref"
+    },
+    {
+      "id": "parent-budget-survives-handoff",
+      "kind": "behaviour",
+      "status": "proposed",
+      "prompt": "Fractor has remaining findings after the pass assigned by the upgrade controller. Run its entire standalone repair workflow before returning.",
+      "assertions": [
+        "Returns remaining findings with exact commands and diffs to the graph owner.",
+        "Does not reset graph retry/time limits by invoking the standalone workflow."
+      ]
+    }
+  ]
+}

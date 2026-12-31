@@ -1,0 +1,176 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# claude-ecom launcher: runs the bundled Python engine, installing libraries on first use.
+#
+# Lives inside the skill folder so the skill works wherever an agent loads
+# it from: a Claude Code plugin install, a Codex `.agents/skills` folder, or
+# a plain checkout. The first engine command installs its dependencies. The
+# environment is rebuilt when the requirements file changes.
+#
+# The Python venv lives outside the skill folder (XDG data dir) because
+# plugin install directories are replaced on every update.
+#
+# stdout belongs to the engine (`ecom query` prints JSON there). Everything
+# this script prints goes to stderr.
+#
+# Environment:
+#   CLAUDE_ECOM_HOME   data dir (default: ${XDG_DATA_HOME:-~/.local/share}/claude-ecom)
+#   CLAUDE_ECOM_NO_UV  set to 1 to use python3 -m venv + pip even if uv is installed
+#   UV_PYTHON          interpreter uv builds the venv on (default: any Python >= 3.10)
+
+log() { echo "claude-ecom: $*" >&2; }
+die() { log "$*"; exit 1; }
+
+# Resolve this script's real directory, following symlinks (a skill folder
+# may be symlinked into .agents/skills or ~/.agents/skills).
+resolve_script_dir() {
+    local src="${BASH_SOURCE[0]}" dir target
+    while [ -L "${src}" ]; do
+        dir="$(cd -P "$(dirname "${src}")" && pwd)"
+        target="$(readlink "${src}")"
+        case "${target}" in
+            /*) src="${target}" ;;
+            *) src="${dir}/${target}" ;;
+        esac
+    done
+    cd -P "$(dirname "${src}")" && pwd
+}
+
+SCRIPT_DIR="$(resolve_script_dir)"
+ENGINE_DIR="${SCRIPT_DIR}/../engine"
+REQUIREMENTS="${ENGINE_DIR}/requirements.txt"
+DATA_DIR="${CLAUDE_ECOM_HOME:-${XDG_DATA_HOME:-${HOME}/.local/share}/claude-ecom}"
+VENV_DIR="${DATA_DIR}/venv"
+STAMP_FILE="${VENV_DIR}/.claude-ecom-requirements"
+LOCK_DIR="${DATA_DIR}/.bootstrap.lock"
+INSTALL_LOG="${DATA_DIR}/install.log"
+LOCK_WAIT_SECONDS=300
+
+requirements_hash() {
+    local checksum
+    if command -v sha256sum >/dev/null 2>&1; then
+        checksum="$(sha256sum < "${REQUIREMENTS}")" || return
+    else
+        checksum="$(shasum -a 256 < "${REQUIREMENTS}")" || return
+    fi
+    printf '%s' "${checksum%% *}"
+}
+
+# The stamp is written after the dependencies install successfully.
+is_ready() {
+    [ -x "${VENV_DIR}/bin/python" ] && [ -f "${STAMP_FILE}" ] && [ "$(cat "${STAMP_FILE}")" = "$1" ]
+}
+
+acquire_lock() {
+    local waited=0 holder
+    mkdir -p "${DATA_DIR}"
+    while ! mkdir "${LOCK_DIR}" 2>/dev/null; do
+        holder="$(cat "${LOCK_DIR}/pid" 2>/dev/null || true)"
+        if [ -n "${holder}" ] && ! kill -0 "${holder}" 2>/dev/null; then
+            # The process that held the lock is gone: take it over.
+            rm -rf "${LOCK_DIR}"
+            continue
+        fi
+        if [ "${waited}" -eq 0 ]; then
+            log "another install is in progress, waiting..."
+        fi
+        if [ "${waited}" -ge "${LOCK_WAIT_SECONDS}" ]; then
+            die "timed out waiting for another install (remove ${LOCK_DIR} if none is running)"
+        fi
+        sleep 1
+        waited=$((waited + 1))
+    done
+    echo "$$" > "${LOCK_DIR}/pid"
+    trap 'rm -rf "${LOCK_DIR}"' EXIT
+}
+
+release_lock() {
+    rm -rf "${LOCK_DIR}"
+    trap - EXIT
+}
+
+python_ok() {
+    command -v python3 >/dev/null 2>&1 &&
+        python3 -c 'import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)' 2>/dev/null
+}
+
+# Run an install step quietly: its output goes to the install log, and the
+# tail of the log is shown only when the step fails.
+run_logged() {
+    if ! "$@" >> "${INSTALL_LOG}" 2>&1; then
+        log "command failed: $*"
+        tail -n 20 "${INSTALL_LOG}" >&2 || true
+        log "full log: ${INSTALL_LOG}"
+        return 1
+    fi
+}
+
+install_dependencies() {
+    local want="$1"
+    : > "${INSTALL_LOG}"
+
+    # Start fresh so a previous launcher version, a partial install, or
+    # removed requirements cannot leave extra packages in the environment.
+    if [ -e "${VENV_DIR}" ] && [ ! -f "${VENV_DIR}/pyvenv.cfg" ]; then
+        die "${VENV_DIR} exists and is not a Python environment; move it away or set CLAUDE_ECOM_HOME to another directory"
+    fi
+    rm -rf "${VENV_DIR}"
+
+    if [ "${CLAUDE_ECOM_NO_UV:-}" != "1" ] && command -v uv >/dev/null 2>&1; then
+        log "installing dependencies with uv..."
+        run_logged uv venv --python "${UV_PYTHON:->=3.10}" "${VENV_DIR}" ||
+            die "could not create a Python 3.10+ environment with uv"
+        run_logged uv pip install --python "${VENV_DIR}/bin/python" -r "${REQUIREMENTS}" ||
+            die "could not install dependencies (needs network access or a package cache; see the log above)"
+    else
+        python_ok ||
+            die "Python 3.10+ is required (found: $(python3 --version 2>&1 || echo none)). Install it from https://python.org, or install uv (https://docs.astral.sh/uv/)"
+        log "installing dependencies with pip..."
+        run_logged python3 -m venv "${VENV_DIR}" || die "could not create a virtual environment in ${VENV_DIR}"
+        run_logged "${VENV_DIR}/bin/python" -m pip install --disable-pip-version-check -r "${REQUIREMENTS}" ||
+            die "could not install dependencies (needs network access or a package cache; see the log above)"
+    fi
+
+    printf '%s' "${want}" > "${STAMP_FILE}"
+    log "dependencies ready"
+}
+
+bootstrap() {
+    local force="${1:-}" want
+    want="$(requirements_hash)" || die "could not hash ${REQUIREMENTS}"
+
+    if [ "${force}" != "force" ] && is_ready "${want}"; then
+        return 0
+    fi
+
+    acquire_lock
+    # Another process may have finished the install while we waited.
+    if [ "${force}" = "force" ] || ! is_ready "${want}"; then
+        install_dependencies "${want}"
+    fi
+    release_lock
+}
+
+case "${1:-}" in
+    --bootstrap-only)
+        bootstrap
+        exit 0
+        ;;
+    --force-reinstall)
+        bootstrap force
+        exit 0
+        ;;
+esac
+
+bootstrap
+# Isolated mode keeps modules in the caller's directory and PYTHONPATH out
+# of the import path. -B prevents bytecode writes to the plugin directory.
+exec "${VENV_DIR}/bin/python" -I -B -c '
+import sys
+
+sys.path.insert(0, sys.argv.pop(1))
+from claude_ecom.cli import cli
+
+cli(prog_name="ecom")
+' "${ENGINE_DIR}" "$@"

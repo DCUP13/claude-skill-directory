@@ -1,0 +1,100 @@
+This project uses split licensing:
+
+- Code (scripts, installers, configuration): MIT License (see LICENSE-MIT)
+- Content (skill definitions, documentation, SKILL.md files): CC-BY-SA-4.0 (see LICENSE-CC-BY-SA-4.0)
+
+Both apply to webconsulting.at's own work only. The third-party skills listed
+below keep their authors' copyright and licence.
+
+See the individual license files for full terms.
+
+---
+
+THIRD-PARTY LICENSES
+
+This repository contains skills vendored or adapted from other authors.
+Each retains its original copyright and license terms as noted below
+and in each skill's SKILL.md file. VENDORED.md pins the vendored sources.
+
+Vendored, kept byte-identical
+-----------------------------
+
+Lufox Digital GmbH, formerly Netresearch DTT GmbH (16 skills)
+  Skills: enterprise-readiness, php-modernization, security-audit, typo3-a11y,
+          typo3-ckeditor5, typo3-conformance, typo3-core-contributions,
+          typo3-ddev, typo3-docs, typo3-extension-upgrade,
+          typo3-project-upgrade, typo3-site-conformance, typo3-testing,
+          typo3-typoscript-ref, typo3-upgrade-effort-model, typo3-vite
+  Copyright (c) 2024-2026 Lufox Digital GmbH
+  License: MIT (code) / CC-BY-SA-4.0 (content/documentation);
+           typo3-testing's runTests.sh template, derived from TYPO3 Core,
+           stays GPL-2.0-or-later (see its LICENSE-GPL-2.0)
+  Source: https://github.com/lufox-digital
+
+Anthropic (1 skill)
+  Skill: typo3-simplify
+  Original: code-simplifier agent by Boris Cherny (Anthropic)
+  Copyright (c) Anthropic
+  License: Apache-2.0
+  Source: https://github.com/anthropics/claude-plugins-official/tree/main/plugins/code-simplifier
+
+Supabase (1 skill)
+  Skill: postgres-best-practices
+  Copyright (c) 2026 Supabase
+  License: MIT
+  Source: https://github.com/supabase/agent-skills
+
+Vercel, Inc. (1 skill)
+  Skill: web-design-guidelines
+  Author: Vercel (skill metadata `author: vercel`)
+  Copyright (c) Vercel, Inc.
+  License: as published upstream; the repository has no licence file
+  Source: https://github.com/vercel-labs/agent-skills
+
+Rasty Turek (ehmo), platform-design-skills (1 skill)
+  Skill: web-platform-design
+  Copyright (c) 2026; the upstream licence names no holder, the repository
+  belongs to Rasty Turek (ehmo)
+  License: MIT
+  Source: https://github.com/ehmo/platform-design-skills
+
+Cursor (1 skill)
+  Skill: thermo-nuclear-code-quality-review
+  Original: Cursor Team Kit plugin by Eric Zakariasson
+  Copyright (c) 2026 Cursor
+  License: MIT
+  Source: https://github.com/cursor/plugins/tree/main/cursor-team-kit
+
+Adapted and maintained in this collection
+-----------------------------------------
+
+TYPO3 Association, TYPO3 Content and Marketing Guide (7 skills)
+  Skills: typo3-copyedit-document, typo3-copyedit-news, typo3-copyedit-website,
+          typo3-event-entry, typo3-event-report, typo3-meeting-minutes,
+          typo3-unit-report
+  Original prompts by Mathias Bolt Lesniak with Felicity Brand
+  Original guide (c) TYPO3 Project Contributors, CC-BY-4.0
+  Adapted by webconsulting.at; the adaptations keep the original CC-BY-4.0
+  licence, and webconsulting.at claims no copyright in them
+  Source: https://github.com/TYPO3-Documentation/TYPO3CMS-Guide-ContentAndMarketing
+
+Boris Cherny, Anthropic: Claude Code /batch skill
+  Inspires: typo3-batch, written independently; no text copied
+  Copyright (c) Anthropic PBC; part of Claude Code, not published under an
+  open-source licence
+
+Corey Haines: schema skill
+  Adapted in: typo3-structured-data
+  Copyright (c) Corey Haines
+  License: MIT
+  Source: https://github.com/coreyhaines31/marketingskills/tree/main/skills/schema
+
+Felix Jumason (Blackie360) and the webmcp contributors: webmcp-skill
+  Adapted in: typo3-webmcp
+  Copyright (c) 2026 webmcp contributors
+  License: MIT
+  Source: https://github.com/Blackie360/webmcp-skill
+
+Jochen Roediger (ochorocho): Camp Vienna talk "Lit it Up!" and lit_demo
+  Informs: typo3-webcomponents, written independently
+  Source: https://dev.ochorocho.dev/camp-vienna, https://github.com/ochorocho/lit_demo

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fast Anything"
+  short_description: "Choose the right tools for a performance request"
+  default_prompt: "Use $fast-anything to make my project faster and show what you verified."

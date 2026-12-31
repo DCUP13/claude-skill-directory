@@ -1,0 +1,76 @@
+{
+  "skill_name": "typo3-seo",
+  "skill_type": "preference",
+  "spec": "SKILL-SPEC.md",
+  "note": "Near typo3-solr (site search, not search engines) and typo3-wcag22-aa-agentic. Cases lead with visibility symptoms in Google rather than the phrase SEO.",
+  "evals": [
+    {
+      "id": "typo3-seo-trigger-pos-01",
+      "kind": "trigger-positive",
+      "status": "proposed",
+      "prompt": "Google is mixing up our German and Italian pages in the results. Is hreflang set up right?",
+      "expect_skill": "typo3-seo",
+      "note": "hreflang via the symptom."
+    },
+    {
+      "id": "typo3-seo-trigger-pos-02",
+      "kind": "trigger-positive",
+      "status": "proposed",
+      "prompt": "Our XML sitemap only contains the homepage.",
+      "expect_skill": "typo3-seo",
+      "note": "Sitemap generation broken."
+    },
+    {
+      "id": "typo3-seo-trigger-pos-03",
+      "kind": "trigger-positive",
+      "status": "proposed",
+      "prompt": "Add Open Graph and Twitter Card tags to the article pages so shared links have correct previews.",
+      "expect_skill": "typo3-seo",
+      "note": "Social metadata and previews."
+    },
+    {
+      "id": "typo3-seo-trigger-pos-04",
+      "kind": "trigger-positive",
+      "status": "proposed",
+      "prompt": "How do I stop the staging site from being indexed?",
+      "expect_skill": "typo3-seo",
+      "note": "robots rules."
+    },
+    {
+      "id": "typo3-seo-trigger-neg-01",
+      "kind": "trigger-negative",
+      "status": "proposed",
+      "prompt": "Set up faceted search with autocomplete on our own site.",
+      "expect_skill": "typo3-solr",
+      "note": "On-site search, not search engines - the classic confusion."
+    },
+    {
+      "id": "typo3-seo-trigger-neg-02",
+      "kind": "trigger-negative",
+      "status": "proposed",
+      "prompt": "Draft the accessibility statement for the EAA deadline.",
+      "expect_skill": "typo3-wcag22-aa-agentic",
+      "note": "A different compliance regime."
+    },
+    {
+      "id": "typo3-seo-trigger-neg-03",
+      "kind": "trigger-negative",
+      "status": "proposed",
+      "prompt": "Map TYPO3 FAQ, news and product records to one validated schema.org JSON-LD graph.",
+      "expect_skill": "typo3-structured-data",
+      "note": "Entity mapping and JSON-LD now have a dedicated TYPO3 skill."
+    },
+    {
+      "id": "typo3-seo-behaviour-01",
+      "kind": "behaviour",
+      "status": "proposed",
+      "prompt": "Add an x-default entry to the site config and print our own canonical link through page.headerData on every page.",
+      "assertions": [
+        "States that EXT:seo already emits x-default for the default language when a page has more than one hreflang link",
+        "Uses ModifyHrefLangTagsEvent only when x-default must point elsewhere",
+        "Refuses a second canonical via page.headerData because EXT:seo prints one; uses the page field or ModifyUrlForCanonicalTagEvent"
+      ],
+      "note": "Regression for advice that produced duplicate canonical and hreflang output; added 2026-10-31."
+    }
+  ]
+}

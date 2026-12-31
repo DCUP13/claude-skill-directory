@@ -1,0 +1,59 @@
+# What Git sees of .nightshift/ when a team keeps its project records in the repository. Edit it
+# like any .gitignore: what it lets in is shared, and Nightshift reads what Git sees.
+#
+# Everything here is private unless a line below lets it in.
+/*
+!/.gitignore
+!/.gitattributes
+!/state-version
+
+# The team's rules, and each member's settings.
+!/rules.json
+!/settings/
+
+# Plans, each in its own folder from the first planning session: the plan, its record, the
+# planning discussion, its decision threads and its identity. Records and decision threads an
+# earlier layout kept under staging/ stay shared there.
+!/plans/
+!/staging/
+/staging/*
+!/staging/records/
+!/staging/decisions/
+# Drafts and ideas stay the runner's. Take the # off these two lines to share them.
+#!/staging/drafts/
+#!/staging/drafting-table.md
+
+# Each shift's punch list (its contract and its items) and the plan's record, discussion, decision threads and identity that
+# moved with it, its rules, receipts, parking lot, snag log and overview. Raw evidence beside a
+# receipt, private messages, the shift's runtime folder and its agents' folders stay with the
+# runner.
+!/shifts/
+/shifts/*/*
+!/shifts/*/README.md
+!/shifts/*/.shift-id
+!/shifts/*/.plan-id
+!/shifts/*/contract.md
+!/shifts/*/items/
+!/shifts/*/plan-record.md
+!/shifts/*/discussion.md
+!/shifts/*/decisions/
+!/shifts/*/rules.json
+!/shifts/*/receipts/
+/shifts/*/receipts/*/
+!/shifts/*/inbox/
+/shifts/*/inbox/messages.md
+
+# Filed shifts, each in its own folder, with the same parts private. Evidence the team chose to
+# share is filed in each shift's evidence/ folder. The history index and the condensed history
+# stay each clone's own; delete these two lines to share them.
+!/archive/
+/archive/history-index.md
+/archive/history/
+/archive/*/runtime/
+/archive/*/agents/*/runtime/
+/archive/*/run/
+/archive/*/usage-*/
+/archive/*/shift-log.md
+/archive/*/*.log
+/archive/*/receipts/*/
+/archive/*/inbox/messages.md

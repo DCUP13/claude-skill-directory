@@ -1,0 +1,752 @@
+folder,source_repo,source_path,why_not_copied
+hermes-skill,x-name15/gorrent,skills-for-ai/hermes-skill,not copied yet
+openclaw-skill,x-name15/gorrent,skills-for-ai/openclaw-skill,not copied yet
+OpenClaw-Enterprise-Knowledge-Base-Skill,X-RayLuan/awesome-ceo-stack,ceo-skill/OpenClaw-Enterprise-Knowledge-Base-Skill,"not copied yet, repo has no license file"
+Openclaw-Product-Branding-Skill,X-RayLuan/awesome-ceo-stack,ceo-skill/Openclaw-Product-Branding-Skill,"not copied yet, repo has no license file"
+calculation-method,X-RayLuan/awesome-ceo-stack,ceo-skill/Openclaw-Study-Coach/.claude/skills/calculation-method,"not copied yet, repo has no license file"
+chinese-tutor,X-RayLuan/awesome-ceo-stack,ceo-skill/Openclaw-Study-Coach/.claude/skills/chinese-tutor,"not copied yet, repo has no license file"
+daily-report,X-RayLuan/awesome-ceo-stack,ceo-skill/Openclaw-Study-Coach/.claude/skills/daily-report,"not copied yet, repo has no license file"
+divergent-question-method,X-RayLuan/awesome-ceo-stack,ceo-skill/Openclaw-Study-Coach/.claude/skills/divergent-question-method,"not copied yet, repo has no license file"
+english-tutor,X-RayLuan/awesome-ceo-stack,ceo-skill/Openclaw-Study-Coach/.claude/skills/english-tutor,"not copied yet, repo has no license file"
+homework-intake,X-RayLuan/awesome-ceo-stack,ceo-skill/Openclaw-Study-Coach/.claude/skills/homework-intake,"not copied yet, repo has no license file"
+humanities-tutor,X-RayLuan/awesome-ceo-stack,ceo-skill/Openclaw-Study-Coach/.claude/skills/humanities-tutor,"not copied yet, repo has no license file"
+math-tutor,X-RayLuan/awesome-ceo-stack,ceo-skill/Openclaw-Study-Coach/.claude/skills/math-tutor,"not copied yet, repo has no license file"
+memorization-loop,X-RayLuan/awesome-ceo-stack,ceo-skill/Openclaw-Study-Coach/.claude/skills/memorization-loop,"not copied yet, repo has no license file"
+mistake-tracker,X-RayLuan/awesome-ceo-stack,ceo-skill/Openclaw-Study-Coach/.claude/skills/mistake-tracker,"not copied yet, repo has no license file"
+parent-playbook,X-RayLuan/awesome-ceo-stack,ceo-skill/Openclaw-Study-Coach/.claude/skills/parent-playbook,"not copied yet, repo has no license file"
+reading-comp-tutor,X-RayLuan/awesome-ceo-stack,ceo-skill/Openclaw-Study-Coach/.claude/skills/reading-comp-tutor,"not copied yet, repo has no license file"
+review-scheduler,X-RayLuan/awesome-ceo-stack,ceo-skill/Openclaw-Study-Coach/.claude/skills/review-scheduler,"not copied yet, repo has no license file"
+science-tutor,X-RayLuan/awesome-ceo-stack,ceo-skill/Openclaw-Study-Coach/.claude/skills/science-tutor,"not copied yet, repo has no license file"
+weakness-tracker,X-RayLuan/awesome-ceo-stack,ceo-skill/Openclaw-Study-Coach/.claude/skills/weakness-tracker,"not copied yet, repo has no license file"
+weekly-report,X-RayLuan/awesome-ceo-stack,ceo-skill/Openclaw-Study-Coach/.claude/skills/weekly-report,"not copied yet, repo has no license file"
+writing-coach,X-RayLuan/awesome-ceo-stack,ceo-skill/Openclaw-Study-Coach/.claude/skills/writing-coach,"not copied yet, repo has no license file"
+math-tutor-sympy,X-RayLuan/awesome-ceo-stack,ceo-skill/Openclaw-Study-Coach/skills/math-tutor-sympy,"not copied yet, repo has no license file"
+proposal-ppt,X-RayLuan/awesome-ceo-stack,ceo-skill/agentify-ppt-proposal-agent/scripts/proposal-ppt,"not copied yet, repo has no license file"
+openclaw-equity-research,X-RayLuan/awesome-ceo-stack,ceo-skill/openclaw-equity-research,"not copied yet, repo has no license file"
+openclaw-ppt-skill,X-RayLuan/awesome-ceo-stack,ceo-skill/openclaw-ppt-skill,"not copied yet, repo has no license file"
+openclaw-seo-content-writer,X-RayLuan/awesome-ceo-stack,ceo-skill/openclaw-seo-content-writer,"not copied yet, repo has no license file"
+openclaw-viral-video-shorts,X-RayLuan/awesome-ceo-stack,ceo-skill/openclaw-viral-video-shorts,"not copied yet, repo has no license file"
+repomem-compact,x0c/agent-doc-skills,repomem-compact,not copied yet
+repomem-sync,x0c/agent-doc-skills,repomem-sync,not copied yet
+repomem-xray,x0c/agent-doc-skills,repomem-xray,not copied yet
+agent-friendly-cli-skill,x0c/agent-friendly-cli-skill,.,not copied yet
+image-assets-skill,x0c/image-assets-skill,.,not copied yet
+image-assets,x0c/image-skills,image-assets,not copied yet
+ui-prototyper-skill,x0c/ui-prototyper-skill,.,not copied yet
+open-book-exam-pack,X1a0heZzzz/open-book-exam-pack,skills/open-book-exam-pack,not copied yet
+budget-log,x77xdavid-prog/checkup-skills,plugins/budget-log/skills/budget-log,not copied yet
+contract-check,x77xdavid-prog/checkup-skills,plugins/contract-check/skills/contract-check,not copied yet
+crypto-stablecoin-card,x77xdavid-prog/checkup-skills,plugins/crypto-stablecoin-card/skills/crypto-stablecoin-card,not copied yet
+did-it-work,x77xdavid-prog/checkup-skills,plugins/did-it-work/skills/did-it-work,not copied yet
+excel-helper,x77xdavid-prog/checkup-skills,plugins/excel-helper/skills/excel-helper,not copied yet
+first-setup,x77xdavid-prog/checkup-skills,plugins/first-setup/skills/first-setup,not copied yet
+image-batch,x77xdavid-prog/checkup-skills,plugins/image-batch/skills/image-batch,not copied yet
+ko-writer,x77xdavid-prog/checkup-skills,plugins/ko-writer/skills/ko-writer,not copied yet
+korea-public-data,x77xdavid-prog/checkup-skills,plugins/korea-public-data/skills/korea-public-data,not copied yet
+lean-context,x77xdavid-prog/checkup-skills,plugins/lean-context/skills/lean-context,not copied yet
+meeting-actions,x77xdavid-prog/checkup-skills,plugins/meeting-actions/skills/meeting-actions,not copied yet
+meta-ads-mcp,x77xdavid-prog/checkup-skills,plugins/meta-ads-mcp/skills/meta-ads-mcp,not copied yet
+naver-blog-marketing,x77xdavid-prog/checkup-skills,plugins/naver-blog-marketing/skills/naver-blog-marketing,not copied yet
+naver-seo-check,x77xdavid-prog/checkup-skills,plugins/naver-seo-check/skills/naver-seo-check,not copied yet
+no-git-backup,x77xdavid-prog/checkup-skills,plugins/no-git-backup/skills/no-git-backup,not copied yet
+no-restate,x77xdavid-prog/checkup-skills,plugins/no-restate/skills/no-restate,not copied yet
+pg-payments,x77xdavid-prog/checkup-skills,plugins/pg-payments/skills/pg-payments,not copied yet
+ppt-draft,x77xdavid-prog/checkup-skills,plugins/ppt-draft/skills/ppt-draft,not copied yet
+prompt-master,x77xdavid-prog/checkup-skills,plugins/prompt-master/skills/prompt-master,not copied yet
+publisher-ad-revenue,x77xdavid-prog/checkup-skills,plugins/publisher-ad-revenue/skills/publisher-ad-revenue,not copied yet
+quiet-tools,x77xdavid-prog/checkup-skills,plugins/quiet-tools/skills/quiet-tools,not copied yet
+repo-shipper,x77xdavid-prog/checkup-skills,plugins/repo-shipper/skills/repo-shipper,not copied yet
+resume-coach,x77xdavid-prog/checkup-skills,plugins/resume-coach/skills/resume-coach,not copied yet
+skill-sync,x77xdavid-prog/checkup-skills,plugins/skill-sync/skills/skill-sync,not copied yet
+stock-research,x77xdavid-prog/checkup-skills,plugins/stock-research/skills/stock-research,not copied yet
+three-3d-web,x77xdavid-prog/checkup-skills,plugins/three-3d-web/skills/three-3d-web,not copied yet
+token-budget,x77xdavid-prog/checkup-skills,plugins/token-budget/skills/token-budget,not copied yet
+token-diet,x77xdavid-prog/checkup-skills,plugins/token-diet/skills/token-diet,not copied yet
+vibesec,x77xdavid-prog/checkup-skills,plugins/vibesec/skills/vibesec,not copied yet
+youtube-script,x77xdavid-prog/checkup-skills,plugins/youtube-script/skills/youtube-script,not copied yet
+diagram-lint,xavier-thomas/diagram-lint,skills/diagram-lint,not copied yet
+alef-generated-bindings,xberg-io/xberg,.ai-rulez/skills/alef-generated-bindings,SKILL.md has no name or description
+api-server-mcp,xberg-io/xberg,.ai-rulez/skills/api-server-mcp,SKILL.md has no name or description
+benchmark-workflow,xberg-io/xberg,.ai-rulez/skills/benchmark-workflow,SKILL.md has no name or description
+chunking-embeddings,xberg-io/xberg,.ai-rulez/skills/chunking-embeddings,SKILL.md has no name or description
+config-loading-precedence,xberg-io/xberg,.ai-rulez/skills/config-loading-precedence,SKILL.md has no name or description
+crate-structure,xberg-io/xberg,.ai-rulez/skills/crate-structure,SKILL.md has no name or description
+e2e-fixtures,xberg-io/xberg,.ai-rulez/skills/e2e-fixtures,SKILL.md has no name or description
+extraction-pipeline-patterns,xberg-io/xberg,.ai-rulez/skills/extraction-pipeline-patterns,SKILL.md has no name or description
+feature-flag-conventions,xberg-io/xberg,.ai-rulez/skills/feature-flag-conventions,SKILL.md has no name or description
+format-specific-extraction,xberg-io/xberg,.ai-rulez/skills/format-specific-extraction,SKILL.md has no name or description
+mime-detection-routing,xberg-io/xberg,.ai-rulez/skills/mime-detection-routing,SKILL.md has no name or description
+ocr-pipeline-and-quality,xberg-io/xberg,.ai-rulez/skills/ocr-pipeline-and-quality,SKILL.md has no name or description
+pdf-backends,xberg-io/xberg,.ai-rulez/skills/pdf-backends,SKILL.md has no name or description
+plugin-architecture-patterns,xberg-io/xberg,.ai-rulez/skills/plugin-architecture-patterns,SKILL.md has no name or description
+polyrepo-boundaries,xberg-io/xberg,.ai-rulez/skills/polyrepo-boundaries,SKILL.md has no name or description
+test-corpus,xberg-io/xberg,.ai-rulez/skills/test-corpus,SKILL.md has no name or description
+wasm-constraints,xberg-io/xberg,.ai-rulez/skills/wasm-constraints,SKILL.md has no name or description
+xberg-release,xberg-io/xberg,.ai-rulez/skills/xberg-release,SKILL.md has no name or description
+xberg-typescript-toolchain,xberg-io/xberg,.ai-rulez/skills/xberg-typescript-toolchain,SKILL.md has no name or description
+greet,XBlueSky/cc-marketspec,examples/marketplace/plugins/hello-plugin/skills/greet,not copied yet
+marketplace-flow,XBlueSky/cc-marketspec,plugins/cc-marketspec/skills/marketplace-flow,not copied yet
+cortex-broadcast,XBlueSky/cortexes,skills/cortex-broadcast,not copied yet
+cortex-distill,XBlueSky/cortexes,skills/cortex-distill,not copied yet
+cortex-evolve,XBlueSky/cortexes,skills/cortex-evolve,not copied yet
+cortex-query,XBlueSky/cortexes,skills/cortex-query,not copied yet
+cortex-takeoff,XBlueSky/cortexes,skills/cortex-takeoff,not copied yet
+using-cortex,XBlueSky/cortexes,skills/using-cortex,not copied yet
+read-only-reddit-old-claude-skill-chrome-extension,Xdabier/read-only-reddit-old-claude-skill-chrome-extension,.,not copied yet
+video-char-mv,xdis/opus-video-studio,.claude/skills/video-char-mv,not copied yet
+video-explainer,xdis/opus-video-studio,.claude/skills/video-explainer,not copied yet
+video-floorplan,xdis/opus-video-studio,.claude/skills/video-floorplan,not copied yet
+video-idea,xdis/opus-video-studio,.claude/skills/video-idea,not copied yet
+video-lineart,xdis/opus-video-studio,.claude/skills/video-lineart,not copied yet
+video-quote,xdis/opus-video-studio,.claude/skills/video-quote,not copied yet
+video-skit,xdis/opus-video-studio,.claude/skills/video-skit,not copied yet
+video-talk,xdis/opus-video-studio,.claude/skills/video-talk,not copied yet
+consult-codex,xelth-com/claude-codex-consult,plugins/codex-consult/skills/consult-codex,not copied yet
+coordinate,xelth-com/claude-codex-consult,plugins/codex-consult/skills/coordinate,not copied yet
+setup-providers,xelth-com/claude-codex-consult,plugins/codex-consult/skills/setup-providers,not copied yet
+unity-agent-worker,Xenoneqq/unity-ai-skills,skills/unity-agent-worker,not copied yet
+unity-coding-habits,Xenoneqq/unity-ai-skills,skills/unity-coding-habits,not copied yet
+unity-debug-runtime,Xenoneqq/unity-ai-skills,skills/unity-debug-runtime,not copied yet
+unity-file-structure-habits,Xenoneqq/unity-ai-skills,skills/unity-file-structure-habits,not copied yet
+unity-legacy-migration,Xenoneqq/unity-ai-skills,skills/unity-legacy-migration,not copied yet
+unity-level-design,Xenoneqq/unity-ai-skills,skills/unity-level-design,not copied yet
+unity-manage-work,Xenoneqq/unity-ai-skills,skills/unity-manage-work,not copied yet
+unity-multiplayer-habits,Xenoneqq/unity-ai-skills,skills/unity-multiplayer-habits,not copied yet
+unity-pixel-art,Xenoneqq/unity-ai-skills,skills/unity-pixel-art,not copied yet
+unity-review-change,Xenoneqq/unity-ai-skills,skills/unity-review-change,not copied yet
+unity-scene-habits,Xenoneqq/unity-ai-skills,skills/unity-scene-habits,not copied yet
+unity-skill-package-setup,Xenoneqq/unity-ai-skills,skills/unity-skill-package-setup,not copied yet
+unity-ui-design,Xenoneqq/unity-ai-skills,skills/unity-ui-design,not copied yet
+engineering-workflow,xeonvs/codex-engineering-workflow,skill/engineering-workflow,not copied yet
+tgrep-search,xeonvs/xeonvs-engineering,plugins/tgrep-search/skills/tgrep-search,not copied yet
+xezom-web-accessibility,xezom-labs/xezom-web-accessibility,.,not copied yet
+wazuh,xezpeleta/wazuh-skill,wazuh,not copied yet
+capability-manager,xhqing/agents-infra,.claude/skills/capability-manager,not copied yet
+add,xhqing/agents-infra,pi/agent/skills/add,not copied yet
+agent-reach,xhqing/agents-infra,pi/agent/skills/agent-reach,not copied yet
+alma-lead,xhqing/agents-infra,pi/agent/skills/alma-lead,not copied yet
+alma-send-file,xhqing/agents-infra,pi/agent/skills/alma-send-file,not copied yet
+alma-swarm,xhqing/agents-infra,pi/agent/skills/alma-swarm,not copied yet
+anysearch,xhqing/agents-infra,pi/agent/skills/anysearch,not copied yet
+bump,xhqing/agents-infra,pi/agent/skills/bump,not copied yet
+commit,xhqing/agents-infra,pi/agent/skills/commit,not copied yet
+dev-workflow,xhqing/agents-infra,pi/agent/skills/dev-workflow,not copied yet
+icon-design,xhqing/agents-infra,pi/agent/skills/icon-design,not copied yet
+image-ocr,xhqing/agents-infra,pi/agent/skills/image-ocr,not copied yet
+keep-awake,xhqing/agents-infra,pi/agent/skills/keep-awake,not copied yet
+llm-escalation,xhqing/agents-infra,pi/agent/skills/llm-escalation,not copied yet
+macmini-use,xhqing/agents-infra,pi/agent/skills/macmini-use,not copied yet
+md2pdf,xhqing/agents-infra,pi/agent/skills/md2pdf,not copied yet
+release,xhqing/agents-infra,pi/agent/skills/release,not copied yet
+skill-creator,xhqing/agents-infra,pi/agent/skills/skill-creator,not copied yet
+create-equivalence-class-table,xhubio/nanook-skill,skills/create-equivalence-class-table,"not copied yet, repo has no license file"
+nanook-app-runner,xhubio/nanook-skill,skills/nanook-app-runner,"not copied yet, repo has no license file"
+nanook-test-flow,xhubio/nanook-skill,skills/nanook-test-flow,"not copied yet, repo has no license file"
+reacut,Xiangyu-CAS/rea-capcut,plugin/skills/reacut,not copied yet
+geo-review-writing,Xiangyu-Ge/sci-writing-geors,skills/geo-review-writing,"not copied yet, repo has no license file"
+geo-reviewer-response,Xiangyu-Ge/sci-writing-geors,skills/geo-reviewer-response,"not copied yet, repo has no license file"
+geo-writing-style,Xiangyu-Ge/sci-writing-geors,skills/geo-writing-style,"not copied yet, repo has no license file"
+sci-paper-writing,Xiangyu-Ge/sci-writing-geors,skills/sci-paper-writing,"not copied yet, repo has no license file"
+obsidian-theme-designer,XiangyuSu611/obsidian-theme-designer,.,not copied yet
+Echo-md2wechat-skill,xiangzhouEcho/Echo-md2wechat-skill,.,not copied yet
+Echo-wechat-skill,xiangzhouEcho/Echo-wechat-skill,.,not copied yet
+api,xiaobei930/cc-best,skills/api,not copied yet
+architecture,xiaobei930/cc-best,skills/architecture,not copied yet
+backend,xiaobei930/cc-best,skills/backend,not copied yet
+compact,xiaobei930/cc-best,skills/compact,not copied yet
+database,xiaobei930/cc-best,skills/database,not copied yet
+debug,xiaobei930/cc-best,skills/debug,not copied yet
+devops,xiaobei930/cc-best,skills/devops,not copied yet
+exploration,xiaobei930/cc-best,skills/exploration,not copied yet
+frontend,xiaobei930/cc-best,skills/frontend,not copied yet
+git,xiaobei930/cc-best,skills/git,not copied yet
+learning,xiaobei930/cc-best,skills/learning,not copied yet
+model,xiaobei930/cc-best,skills/model,not copied yet
+native,xiaobei930/cc-best,skills/native,not copied yet
+quality,xiaobei930/cc-best,skills/quality,not copied yet
+search-first,xiaobei930/cc-best,skills/search-first,not copied yet
+second-opinion,xiaobei930/cc-best,skills/second-opinion,not copied yet
+security,xiaobei930/cc-best,skills/security,not copied yet
+session,xiaobei930/cc-best,skills/session,not copied yet
+testing,xiaobei930/cc-best,skills/testing,not copied yet
+mobilework-expert-manager,xiaodong528/mobilework-expert-manager,skills/mobilework-expert-manager,not copied yet
+skill,xiaodou-official/xiaodou-open-platform,skill,not copied yet
+performance-report-assistant,XiaofeiCY/performance-report-assistant-skill,performance-report-assistant,"not copied yet, repo has no license file"
+chinese-longnovel-skill,xiaofeng-928/chinese-longnovel-skill,.,not copied yet
+butler-skill,xiaogege6697/butler-skill,.,not copied yet
+crush-skills,xiaoheizi8/crush-skills,.,not copied yet
+parents-skills,xiaoheizi8/parents-skills,.,not copied yet
+math-modeling-skill,XiaoMaColtAI/math-modeling-skill,.,"not copied yet, repo has no license file"
+建模手,XiaoMaColtAI/math-modeling-skill,references/roles/建模手,"not copied yet, repo has no license file"
+编程手,XiaoMaColtAI/math-modeling-skill,references/roles/编程手,"not copied yet, repo has no license file"
+论文手,XiaoMaColtAI/math-modeling-skill,references/roles/论文手,"not copied yet, repo has no license file"
+docx,XiaoMaColtAI/math-modeling-skill,tools/docx,"not copied yet, repo has no license file"
+figure,XiaoMaColtAI/math-modeling-skill,tools/figure,"not copied yet, repo has no license file"
+latex,XiaoMaColtAI/math-modeling-skill,tools/latex,"not copied yet, repo has no license file"
+paper_search,XiaoMaColtAI/math-modeling-skill,tools/paper_search,"not copied yet, repo has no license file"
+pdf,XiaoMaColtAI/math-modeling-skill,tools/pdf,"not copied yet, repo has no license file"
+xlsx,XiaoMaColtAI/math-modeling-skill,tools/xlsx,"not copied yet, repo has no license file"
+arena,xiaoming728/mstack,skills/arena,not copied yet
+browse,xiaoming728/mstack,skills/browse,not copied yet
+build,xiaoming728/mstack,skills/build,not copied yet
+debug,xiaoming728/mstack,skills/debug,not copied yet
+define,xiaoming728/mstack,skills/define,not copied yet
+demo,xiaoming728/mstack,skills/demo,not copied yet
+design,xiaoming728/mstack,skills/design,not copied yet
+grill,xiaoming728/mstack,skills/grill,not copied yet
+guard,xiaoming728/mstack,skills/guard,not copied yet
+impact,xiaoming728/mstack,skills/impact,not copied yet
+map,xiaoming728/mstack,skills/map,not copied yet
+reframe,xiaoming728/mstack,skills/reframe,not copied yet
+research,xiaoming728/mstack,skills/research,not copied yet
+retro,xiaoming728/mstack,skills/retro,not copied yet
+review,xiaoming728/mstack,skills/review,not copied yet
+ship,xiaoming728/mstack,skills/ship,not copied yet
+show,xiaoming728/mstack,skills/show,not copied yet
+spec,xiaoming728/mstack,skills/spec,not copied yet
+swarm,xiaoming728/mstack,skills/swarm,not copied yet
+tdd,xiaoming728/mstack,skills/tdd,not copied yet
+think,xiaoming728/mstack,skills/think,not copied yet
+unslop,xiaoming728/mstack,skills/unslop,not copied yet
+verify,xiaoming728/mstack,skills/verify,not copied yet
+fanqie-rank-scout,xiaomomini/fanqie-rank-scout,.,not copied yet
+xt-webnovel-writing,xiaotiewinner/xt-webnovel-writing,.,"not copied yet, repo has no license file"
+skill-compress,xiaowu89/skill-compress,.,not copied yet
+skill-function,xiaowu89/skill-function,.,not copied yet
+skill-matting,xiaowu89/skill-matting,.,not copied yet
+coding-lights-platform-parity,xiaoxiao-builds/coding-lights,skills/coding-lights-platform-parity,not copied yet
+national-team-position,Xiaoyuan-Liu/national-team-position,.,not copied yet
+browser-extension-launch,xiehuan123/browser-extension-launch,.,not copied yet
+dsh-deepread,xiehuan123/dsh-deepread,skills/dsh-deepread,not copied yet
+maxhub-1688-search,XieWxx/maxhub-api-skills,maxhub-1688-search,not copied yet
+maxhub-aliexpress-search,XieWxx/maxhub-api-skills,maxhub-aliexpress-search,not copied yet
+maxhub-amazon-search,XieWxx/maxhub-api-skills,maxhub-amazon-search,not copied yet
+maxhub-app-store-search,XieWxx/maxhub-api-skills,maxhub-app-store-search,not copied yet
+maxhub-bilibili-search,XieWxx/maxhub-api-skills,maxhub-bilibili-search,not copied yet
+maxhub-company-data-search,XieWxx/maxhub-api-skills,maxhub-company-data-search,not copied yet
+maxhub-crypto-market-search,XieWxx/maxhub-api-skills,maxhub-crypto-market-search,not copied yet
+maxhub-crypto-news-search,XieWxx/maxhub-api-skills,maxhub-crypto-news-search,not copied yet
+maxhub-dewu-search,XieWxx/maxhub-api-skills,maxhub-dewu-search,not copied yet
+maxhub-douban-search,XieWxx/maxhub-api-skills,maxhub-douban-search,not copied yet
+maxhub-douyin-search,XieWxx/maxhub-api-skills,maxhub-douyin-search,not copied yet
+maxhub-ebay-search,XieWxx/maxhub-api-skills,maxhub-ebay-search,not copied yet
+maxhub-etsy-search,XieWxx/maxhub-api-skills,maxhub-etsy-search,not copied yet
+maxhub-facebook-search,XieWxx/maxhub-api-skills,maxhub-facebook-search,not copied yet
+maxhub-github-search,XieWxx/maxhub-api-skills,maxhub-github-search,not copied yet
+maxhub-google-ads-search,XieWxx/maxhub-api-skills,maxhub-google-ads-search,not copied yet
+maxhub-google-news-search,XieWxx/maxhub-api-skills,maxhub-google-news-search,not copied yet
+maxhub-google-play-search,XieWxx/maxhub-api-skills,maxhub-google-play-search,not copied yet
+maxhub-google-shopping-search,XieWxx/maxhub-api-skills,maxhub-google-shopping-search,not copied yet
+maxhub-google-trends-search,XieWxx/maxhub-api-skills,maxhub-google-trends-search,not copied yet
+maxhub-hongguo-search,XieWxx/maxhub-api-skills,maxhub-hongguo-search,not copied yet
+maxhub-instagram-search,XieWxx/maxhub-api-skills,maxhub-instagram-search,not copied yet
+maxhub-jd-search,XieWxx/maxhub-api-skills,maxhub-jd-search,not copied yet
+maxhub-kuaishou-search,XieWxx/maxhub-api-skills,maxhub-kuaishou-search,not copied yet
+maxhub-linkedin-search,XieWxx/maxhub-api-skills,maxhub-linkedin-search,not copied yet
+maxhub-maoyan-search,XieWxx/maxhub-api-skills,maxhub-maoyan-search,not copied yet
+maxhub-pinterest-search,XieWxx/maxhub-api-skills,maxhub-pinterest-search,not copied yet
+maxhub-producthunt-search,XieWxx/maxhub-api-skills,maxhub-producthunt-search,not copied yet
+maxhub-reddit-search,XieWxx/maxhub-api-skills,maxhub-reddit-search,not copied yet
+maxhub-shopee-search,XieWxx/maxhub-api-skills,maxhub-shopee-search,not copied yet
+maxhub-similarweb-search,XieWxx/maxhub-api-skills,maxhub-similarweb-search,not copied yet
+maxhub-social-data,XieWxx/maxhub-api-skills,maxhub-social-data,not copied yet
+maxhub-taobao-search,XieWxx/maxhub-api-skills,maxhub-taobao-search,not copied yet
+maxhub-telegram-search,XieWxx/maxhub-api-skills,maxhub-telegram-search,not copied yet
+maxhub-temu-search,XieWxx/maxhub-api-skills,maxhub-temu-search,not copied yet
+maxhub-threads-search,XieWxx/maxhub-api-skills,maxhub-threads-search,not copied yet
+maxhub-tiktok-search,XieWxx/maxhub-api-skills,maxhub-tiktok-search,not copied yet
+maxhub-toutiao-search,XieWxx/maxhub-api-skills,maxhub-toutiao-search,not copied yet
+maxhub-twitter-search,XieWxx/maxhub-api-skills,maxhub-twitter-search,not copied yet
+maxhub-walmart-search,XieWxx/maxhub-api-skills,maxhub-walmart-search,not copied yet
+maxhub-web-search,XieWxx/maxhub-api-skills,maxhub-web-search,not copied yet
+maxhub-wechat-channels-search,XieWxx/maxhub-api-skills,maxhub-wechat-channels-search,not copied yet
+maxhub-wechat-mp-search,XieWxx/maxhub-api-skills,maxhub-wechat-mp-search,not copied yet
+maxhub-weibo-search,XieWxx/maxhub-api-skills,maxhub-weibo-search,not copied yet
+maxhub-xianyu-search,XieWxx/maxhub-api-skills,maxhub-xianyu-search,not copied yet
+maxhub-xiaohongshu-search,XieWxx/maxhub-api-skills,maxhub-xiaohongshu-search,not copied yet
+maxhub-yahoo-finance-search,XieWxx/maxhub-api-skills,maxhub-yahoo-finance-search,not copied yet
+maxhub-youtube-search,XieWxx/maxhub-api-skills,maxhub-youtube-search,not copied yet
+maxhub-zhihu-search,XieWxx/maxhub-api-skills,maxhub-zhihu-search,not copied yet
+entscheidungsvorlage,Xindaan/claude-skills,skills/entscheidungsvorlage,not copied yet
+handover-spec-pack,Xindaan/claude-skills,skills/handover-spec-pack,not copied yet
+public-mirror,Xindaan/claude-skills,skills/public-mirror,not copied yet
+spec-diff,Xindaan/claude-skills,skills/spec-diff,not copied yet
+sumeru-deconstruct,xindoo/sumeru,skills/sumeru-deconstruct,not copied yet
+sumeru-finalize,xindoo/sumeru,skills/sumeru-finalize,not copied yet
+sumeru-outline,xindoo/sumeru,skills/sumeru-outline,not copied yet
+sumeru-polish,xindoo/sumeru,skills/sumeru-polish,not copied yet
+sumeru-review,xindoo/sumeru,skills/sumeru-review,not copied yet
+sumeru-topic,xindoo/sumeru,skills/sumeru-topic,not copied yet
+sumeru-worldbuilder,xindoo/sumeru,skills/sumeru-worldbuilder,not copied yet
+sumeru-write,xindoo/sumeru,skills/sumeru-write,not copied yet
+adversarial-review,xingtu1996/xingtu-skills,skills/adversarial-review,not copied yet
+ai-repo-engineering-layout,xingtu1996/xingtu-skills,skills/ai-repo-engineering-layout,not copied yet
+ai-session-material-miner,xingtu1996/xingtu-skills,skills/ai-session-material-miner,not copied yet
+ai-usage-report,xingtu1996/xingtu-skills,skills/ai-usage-report,not copied yet
+ardot-effect-fallback,xingtu1996/xingtu-skills,skills/ardot-effect-fallback,not copied yet
+audio-friendly-adapt,xingtu1996/xingtu-skills,skills/audio-friendly-adapt,not copied yet
+automation-resurrection,xingtu1996/xingtu-skills,skills/automation-resurrection,not copied yet
+book2vido-video,xingtu1996/xingtu-skills,skills/book2vido-video,not copied yet
+boss-autopilot,xingtu1996/xingtu-skills,skills/boss-autopilot,not copied yet
+brand-icon-sourcing,xingtu1996/xingtu-skills,skills/brand-icon-sourcing,not copied yet
+canvas-design,xingtu1996/xingtu-skills,skills/canvas-design,not copied yet
+caveman,xingtu1996/xingtu-skills,skills/caveman,not copied yet
+caveman-compress,xingtu1996/xingtu-skills,skills/caveman-compress,not copied yet
+caveman-discover,xingtu1996/xingtu-skills,skills/caveman-discover,not copied yet
+caveman-evidence-review,xingtu1996/xingtu-skills,skills/caveman-evidence-review,not copied yet
+caveman-explore,xingtu1996/xingtu-skills,skills/caveman-explore,not copied yet
+caveman-learn,xingtu1996/xingtu-skills,skills/caveman-learn,not copied yet
+caveman-manage,xingtu1996/xingtu-skills,skills/caveman-manage,not copied yet
+caveman-optimize,xingtu1996/xingtu-skills,skills/caveman-optimize,not copied yet
+caveman-setup,xingtu1996/xingtu-skills,skills/caveman-setup,not copied yet
+caveman-stats,xingtu1996/xingtu-skills,skills/caveman-stats,not copied yet
+cc-switch-usage-audit,xingtu1996/xingtu-skills,skills/cc-switch-usage-audit,not copied yet
+certification-submission-kit,xingtu1996/xingtu-skills,skills/certification-submission-kit,not copied yet
+comment-reply-playbook,xingtu1996/xingtu-skills,skills/comment-reply-playbook,not copied yet
+concept-anchor-figure,xingtu1996/xingtu-skills,skills/concept-anchor-figure,not copied yet
+conference-archive,xingtu1996/xingtu-skills,skills/conference-archive,not copied yet
+constitution-amendment,xingtu1996/xingtu-skills,skills/constitution-amendment,not copied yet
+content-format-audit,xingtu1996/xingtu-skills,skills/content-format-audit,not copied yet
+content-matrix-channel-audit,xingtu1996/xingtu-skills,skills/content-matrix-channel-audit,not copied yet
+cross-repo-skill-curation,xingtu1996/xingtu-skills,skills/cross-repo-skill-curation,not copied yet
+daily-judgment-brief,xingtu1996/xingtu-skills,skills/daily-judgment-brief,not copied yet
+daily-report,xingtu1996/xingtu-skills,skills/daily-report,not copied yet
+de-ai-flavor,xingtu1996/xingtu-skills,skills/de-ai-flavor,not copied yet
+desktop-ai-forensics,xingtu1996/xingtu-skills,skills/desktop-ai-forensics,not copied yet
+doc-translate,xingtu1996/xingtu-skills,skills/doc-translate,not copied yet
+doubao-app-layer-archive,xingtu1996/xingtu-skills,skills/doubao-app-layer-archive,not copied yet
+effort-accounting,xingtu1996/xingtu-skills,skills/effort-accounting,not copied yet
+ego-browser,xingtu1996/xingtu-skills,skills/ego-browser,not copied yet
+egress-allowlist,xingtu1996/xingtu-skills,skills/egress-allowlist,not copied yet
+eval-skills,xingtu1996/xingtu-skills,skills/eval-skills,not copied yet
+evolve-skills,xingtu1996/xingtu-skills,skills/evolve-skills,not copied yet
+exam-prep-pmp,xingtu1996/xingtu-skills,skills/exam-prep-pmp,not copied yet
+fact-check-gate,xingtu1996/xingtu-skills,skills/fact-check-gate,not copied yet
+fanout-mainline-ledger,xingtu1996/xingtu-skills,skills/fanout-mainline-ledger,not copied yet
+free-token-channel-audit,xingtu1996/xingtu-skills,skills/free-token-channel-audit,not copied yet
+git-identity-pin,xingtu1996/xingtu-skills,skills/git-identity-pin,not copied yet
+git-push-in-sandbox,xingtu1996/xingtu-skills,skills/git-push-in-sandbox,not copied yet
+github-repo-gallery,xingtu1996/xingtu-skills,skills/github-repo-gallery,not copied yet
+harness-governance,xingtu1996/xingtu-skills,skills/harness-governance,not copied yet
+harness-model-upgrade-audit,xingtu1996/xingtu-skills,skills/harness-model-upgrade-audit,not copied yet
+hidden-contract-audit,xingtu1996/xingtu-skills,skills/hidden-contract-audit,not copied yet
+ip-platform-fit-audit,xingtu1996/xingtu-skills,skills/ip-platform-fit-audit,not copied yet
+legal-compliance-baseline,xingtu1996/xingtu-skills,skills/legal-compliance-baseline,not copied yet
+library-dashboard-workbench,xingtu1996/xingtu-skills,skills/library-dashboard-workbench,not copied yet
+meeting-archive,xingtu1996/xingtu-skills,skills/meeting-archive,not copied yet
+monetization-actions,xingtu1996/xingtu-skills,skills/monetization-actions,not copied yet
+mp-daily-ops-report,xingtu1996/xingtu-skills,skills/mp-daily-ops-report,not copied yet
+mp-distribution-evidence-loop,xingtu1996/xingtu-skills,skills/mp-distribution-evidence-loop,not copied yet
+mp-group-audience-check,xingtu1996/xingtu-skills,skills/mp-group-audience-check,not copied yet
+mp-group-push-copy,xingtu1996/xingtu-skills,skills/mp-group-push-copy,not copied yet
+mp-prepublish-draft-verify,xingtu1996/xingtu-skills,skills/mp-prepublish-draft-verify,not copied yet
+mp-publish-sop,xingtu1996/xingtu-skills,skills/mp-publish-sop,not copied yet
+mp-sentiment-tracker,xingtu1996/xingtu-skills,skills/mp-sentiment-tracker,not copied yet
+mp-title-collision-rename,xingtu1996/xingtu-skills,skills/mp-title-collision-rename,not copied yet
+ollama-local-ops,xingtu1996/xingtu-skills,skills/ollama-local-ops,not copied yet
+pkg-healthcheck,xingtu1996/xingtu-skills,skills/pkg-healthcheck,not copied yet
+project-whitepaper,xingtu1996/xingtu-skills,skills/project-whitepaper,not copied yet
+pub-infographic-supplement,xingtu1996/xingtu-skills,skills/pub-infographic-supplement,not copied yet
+publish-pack-planning,xingtu1996/xingtu-skills,skills/publish-pack-planning,not copied yet
+publish-package-review,xingtu1996/xingtu-skills,skills/publish-package-review,not copied yet
+published-article-archive,xingtu1996/xingtu-skills,skills/published-article-archive,not copied yet
+python-cli-to-macos-app,xingtu1996/xingtu-skills,skills/python-cli-to-macos-app,not copied yet
+readme-frontpage-audit,xingtu1996/xingtu-skills,skills/readme-frontpage-audit,not copied yet
+repo-rename-desensitize,xingtu1996/xingtu-skills,skills/repo-rename-desensitize,not copied yet
+session-distill,xingtu1996/xingtu-skills,skills/session-distill,not copied yet
+session-sediment,xingtu1996/xingtu-skills,skills/session-sediment,not copied yet
+skill-inbox-triage,xingtu1996/xingtu-skills,skills/skill-inbox-triage,not copied yet
+skill-naming-evidence,xingtu1996/xingtu-skills,skills/skill-naming-evidence,not copied yet
+skill-vetter,xingtu1996/xingtu-skills,skills/skill-vetter,not copied yet
+spec-driven-adversarial-workflow,xingtu1996/xingtu-skills,skills/spec-driven-adversarial-workflow,not copied yet
+specs-engine,xingtu1996/xingtu-skills,skills/specs-engine,not copied yet
+sqlcipher-offline-verify,xingtu1996/xingtu-skills,skills/sqlcipher-offline-verify,not copied yet
+stakeholder-register,xingtu1996/xingtu-skills,skills/stakeholder-register,not copied yet
+svgtopng-cn-fonts,xingtu1996/xingtu-skills,skills/svgtopng-cn-fonts,not copied yet
+talkinghead-trim,xingtu1996/xingtu-skills,skills/talkinghead-trim,not copied yet
+token-audit,xingtu1996/xingtu-skills,skills/token-audit,not copied yet
+toolbelt-scan,xingtu1996/xingtu-skills,skills/toolbelt-scan,not copied yet
+topic-overlap-check,xingtu1996/xingtu-skills,skills/topic-overlap-check,not copied yet
+ubiquitous-language,xingtu1996/xingtu-skills,skills/ubiquitous-language,not copied yet
+wb-usage-cost-audit,xingtu1996/xingtu-skills,skills/wb-usage-cost-audit,not copied yet
+wechat-cover-gen,xingtu1996/xingtu-skills,skills/wechat-cover-gen,not copied yet
+wechat-draft-api,xingtu1996/xingtu-skills,skills/wechat-draft-api,not copied yet
+wechat-mp-analytics,xingtu1996/xingtu-skills,skills/wechat-mp-analytics,not copied yet
+wechat-mp-publish,xingtu1996/xingtu-skills,skills/wechat-mp-publish,not copied yet
+wechat-tuitu-publish,xingtu1996/xingtu-skills,skills/wechat-tuitu-publish,not copied yet
+workspace-inventory-governance,xingtu1996/xingtu-skills,skills/workspace-inventory-governance,not copied yet
+worktree-parallel,xingtu1996/xingtu-skills,skills/worktree-parallel,not copied yet
+writing-guidelines,xingtu1996/xingtu-skills,skills/writing-guidelines,not copied yet
+x-auto-publish,xingtu1996/xingtu-skills,skills/x-auto-publish,not copied yet
+xiaobot-ops,xingtu1996/xingtu-skills,skills/xiaobot-ops,not copied yet
+xingtu-article-archive,xingtu1996/xingtu-skills,skills/xingtu-article-archive,not copied yet
+xingtu-article-sync,xingtu1996/xingtu-skills,skills/xingtu-article-sync,not copied yet
+xingtu-blue-ocean-strategy,xingtu1996/xingtu-skills,skills/xingtu-blue-ocean-strategy,not copied yet
+xingtu-collab-evolution-loop,xingtu1996/xingtu-skills,skills/xingtu-collab-evolution-loop,not copied yet
+xingtu-content-craft,xingtu1996/xingtu-skills,skills/xingtu-content-craft,not copied yet
+xingtu-expression-logic,xingtu1996/xingtu-skills,skills/xingtu-expression-logic,not copied yet
+xingtu-ingest,xingtu1996/xingtu-skills,skills/xingtu-ingest,not copied yet
+xingtu-knowledge-compounding,xingtu1996/xingtu-skills,skills/xingtu-knowledge-compounding,not copied yet
+xingtu-multiplatform-distribution,xingtu1996/xingtu-skills,skills/xingtu-multiplatform-distribution,not copied yet
+xingtu-orchestrate,xingtu1996/xingtu-skills,skills/xingtu-orchestrate,not copied yet
+xingtu-oss-guard,xingtu1996/xingtu-skills,skills/xingtu-oss-guard,not copied yet
+xingtu-role-audit,xingtu1996/xingtu-skills,skills/xingtu-role-audit,not copied yet
+xingtu-rule-keeper,xingtu1996/xingtu-skills,skills/xingtu-rule-keeper,not copied yet
+xingtu-token-saver,xingtu1996/xingtu-skills,skills/xingtu-token-saver,not copied yet
+xingtu-workspace-context,xingtu1996/xingtu-skills,skills/xingtu-workspace-context,not copied yet
+xt-automation-ops,xingtu1996/xingtu-skills,skills/xt-automation-ops,not copied yet
+yuanbao-archive-pipeline,xingtu1996/xingtu-skills,skills/yuanbao-archive-pipeline,not copied yet
+yuanbao-article-fetch,xingtu1996/xingtu-skills,skills/yuanbao-article-fetch,not copied yet
+zcode-client-ops,xingtu1996/xingtu-skills,skills/zcode-client-ops,not copied yet
+zcode-session-export,xingtu1996/xingtu-skills,skills/zcode-session-export,not copied yet
+zero-cost-visuals-iconify,xingtu1996/xingtu-skills,skills/zero-cost-visuals-iconify,not copied yet
+ise147-zh-cn,xingwang0/ise147-zh-cn,.,not copied yet
+pptx-bilingual-translate,Xingzaozhan43-ultimate/pptx-bilingual-translate,.,not copied yet
+iskele,XINMurat/Iskele,skill/iskele,not copied yet
+kiyas,XINMurat/Kiyas,skill/kiyas,not copied yet
+mizan,XINMurat/Mizan,skill/mizan,not copied yet
+ux-mizan,XINMurat/ux-mizan,skill/ux-mizan,not copied yet
+X2V-AI-Images-Videos-skill,xinyiqin/X2V-AI-Images-Videos-skill,.,"not copied yet, repo has no license file"
+kline-structure-chart,xiongcp/stock-skill,kline-structure-chart,not copied yet
+dramake,xixihhhh/ai-short-drama-skill,skills/dramake,not copied yet
+dramake-anti-slop-review,xixihhhh/ai-short-drama-skill,skills/dramake-anti-slop-review,not copied yet
+dramake-character-bible,xixihhhh/ai-short-drama-skill,skills/dramake-character-bible,not copied yet
+dramake-delivery-qa,xixihhhh/ai-short-drama-skill,skills/dramake-delivery-qa,not copied yet
+dramake-en,xixihhhh/ai-short-drama-skill,skills/dramake-en,not copied yet
+dramake-magi2,xixihhhh/ai-short-drama-skill,skills/dramake-magi2,not copied yet
+dramake-minimax-h3,xixihhhh/ai-short-drama-skill,skills/dramake-minimax-h3,not copied yet
+dramake-muse2,xixihhhh/ai-short-drama-skill,skills/dramake-muse2,not copied yet
+dramake-novel-adapt,xixihhhh/ai-short-drama-skill,skills/dramake-novel-adapt,not copied yet
+dramake-seedance25,xixihhhh/ai-short-drama-skill,skills/dramake-seedance25,not copied yet
+dramake-storyboard,xixihhhh/ai-short-drama-skill,skills/dramake-storyboard,not copied yet
+dramake-wan3,xixihhhh/ai-short-drama-skill,skills/dramake-wan3,not copied yet
+hotclip,xixihhhh/hotclip,skills/hotclip,not copied yet
+develop-userscripts,xixu-me/skills,skills/develop-userscripts,not copied yet
+github-actions-docs,xixu-me/skills,skills/github-actions-docs,not copied yet
+openclaw-secure-linux-cloud,xixu-me/skills,skills/openclaw-secure-linux-cloud,not copied yet
+opensource-guide-coach,xixu-me/skills,skills/opensource-guide-coach,not copied yet
+readme-i18n,xixu-me/skills,skills/readme-i18n,not copied yet
+running-claude-code-via-litellm-copilot,xixu-me/skills,skills/running-claude-code-via-litellm-copilot,not copied yet
+secure-linux-web-hosting,xixu-me/skills,skills/secure-linux-web-hosting,not copied yet
+skills-cli,xixu-me/skills,skills/skills-cli,not copied yet
+tzst,xixu-me/skills,skills/tzst,not copied yet
+use-my-browser,xixu-me/skills,skills/use-my-browser,not copied yet
+xdrop,xixu-me/skills,skills/xdrop,not copied yet
+xget,xixu-me/skills,skills/xget,not copied yet
+crf-ocr-entry,xjjbeijing-julio/crf-ocr-entry,.,not copied yet
+agent-reach,xjsongphy/skills,agent-reach,"not copied yet, repo has no license file"
+beamer,xjsongphy/skills,beamer,"not copied yet, repo has no license file"
+browser,xjsongphy/skills,browser,"not copied yet, repo has no license file"
+exam-review-notes,xjsongphy/skills,exam-review-notes,"not copied yet, repo has no license file"
+latex-compile,xjsongphy/skills,latex-compile,"not copied yet, repo has no license file"
+lecture-notes-enhancement,xjsongphy/skills,lecture-notes-enhancement,"not copied yet, repo has no license file"
+mineru,xjsongphy/skills,mineru,"not copied yet, repo has no license file"
+opencli-adapter-author,xjsongphy/skills,opencli-adapter-author,"not copied yet, repo has no license file"
+opencli-autofix,xjsongphy/skills,opencli-autofix,"not copied yet, repo has no license file"
+opencli-browser,xjsongphy/skills,opencli-browser,"not copied yet, repo has no license file"
+opencli-browser-sitemap,xjsongphy/skills,opencli-browser-sitemap,"not copied yet, repo has no license file"
+opencli-sitemap-author,xjsongphy/skills,opencli-sitemap-author,"not copied yet, repo has no license file"
+opencli-usage,xjsongphy/skills,opencli-usage,"not copied yet, repo has no license file"
+parallel,xjsongphy/skills,parallel,"not copied yet, repo has no license file"
+pi,xjsongphy/skills,pi,"not copied yet, repo has no license file"
+update-skill,xjsongphy/skills,update-skill,"not copied yet, repo has no license file"
+writer,xjsongphy/skills,writer,"not copied yet, repo has no license file"
+spark-design,xmejkal/spark,skills/spark-design,not copied yet
+spark-reverse-engineer,xmejkal/spark,skills/spark-reverse-engineer,not copied yet
+spark-review,xmejkal/spark,skills/spark-review,not copied yet
+icm-gates,xnfinite/icm-ops,plugins/icm-gates/skills/icm-gates,not copied yet
+icm-ledger,xnfinite/icm-ops,skills/icm-ledger,not copied yet
+icm-maintain,xnfinite/icm-ops,skills/icm-maintain,not copied yet
+icm-verifier,xnfinite/icm-ops,skills/icm-verifier,not copied yet
+rule-audit,xniperbuilds/rule-audit,plugins/rule-audit/skills/rule-audit,not copied yet
+autowhisper-skill,xnjiang/autowhisper-skill,.,not copied yet
+qumg-skill,xnjiang/qumg-skill,.,not copied yet
+qumge-publish,xnjiang/qumg-skill,skills/qumge-publish,not copied yet
+lean-canvas-coach,xntj-ai/lean-canvas-coach,.,not copied yet
+add-skill,xnyzer/coding-kit,.claude/skills/add-skill,not copied yet
+add-feature,xnyzer/coding-kit,plugins/coding-kit/skills/add-feature,not copied yet
+audit-code,xnyzer/coding-kit,plugins/coding-kit/skills/audit-code,not copied yet
+build-step,xnyzer/coding-kit,plugins/coding-kit/skills/build-step,not copied yet
+check-upstreams,xnyzer/coding-kit,plugins/coding-kit/skills/check-upstreams,not copied yet
+choose-license,xnyzer/coding-kit,plugins/coding-kit/skills/choose-license,not copied yet
+choose-stack,xnyzer/coding-kit,plugins/coding-kit/skills/choose-stack,not copied yet
+compare-template,xnyzer/coding-kit,plugins/coding-kit/skills/compare-template,not copied yet
+define-requirements,xnyzer/coding-kit,plugins/coding-kit/skills/define-requirements,not copied yet
+explain-level,xnyzer/coding-kit,plugins/coding-kit/skills/explain-level,not copied yet
+go-public,xnyzer/coding-kit,plugins/coding-kit/skills/go-public,not copied yet
+handoff,xnyzer/coding-kit,plugins/coding-kit/skills/handoff,not copied yet
+name-it,xnyzer/coding-kit,plugins/coding-kit/skills/name-it,not copied yet
+new-project,xnyzer/coding-kit,plugins/coding-kit/skills/new-project,not copied yet
+prep-step,xnyzer/coding-kit,plugins/coding-kit/skills/prep-step,not copied yet
+propose-to-template,xnyzer/coding-kit,plugins/coding-kit/skills/propose-to-template,not copied yet
+refine-prompt,xnyzer/coding-kit,plugins/coding-kit/skills/refine-prompt,not copied yet
+refine-requirements,xnyzer/coding-kit,plugins/coding-kit/skills/refine-requirements,not copied yet
+step-done,xnyzer/coding-kit,plugins/coding-kit/skills/step-done,not copied yet
+teach-step,xnyzer/coding-kit,plugins/coding-kit/skills/teach-step,not copied yet
+update-conventions,xnyzer/coding-kit,plugins/coding-kit/skills/update-conventions,not copied yet
+release,xobotyi/cc-foundry,.claude/skills/release,not copied yet
+output-style-engineering,xobotyi/cc-foundry,plugins/ai-helpers/skills/output-style-engineering,not copied yet
+prompt-engineering,xobotyi/cc-foundry,plugins/ai-helpers/skills/prompt-engineering,not copied yet
+prompt-terser,xobotyi/cc-foundry,plugins/ai-helpers/skills/prompt-terser,not copied yet
+skill-engineering,xobotyi/cc-foundry,plugins/ai-helpers/skills/skill-engineering,not copied yet
+subagent-engineering,xobotyi/cc-foundry,plugins/ai-helpers/skills/subagent-engineering,not copied yet
+observability,xobotyi/cc-foundry,plugins/backend/skills/observability,not copied yet
+otel-tracing,xobotyi/cc-foundry,plugins/backend/skills/otel-tracing,not copied yet
+prometheus,xobotyi/cc-foundry,plugins/backend/skills/prometheus,not copied yet
+statsd,xobotyi/cc-foundry,plugins/backend/skills/statsd,not copied yet
+sift,xobotyi/cc-foundry,plugins/better-memory/skills/sift,not copied yet
+cli,xobotyi/cc-foundry,plugins/cli/skills/cli,not copied yet
+shell-scripting,xobotyi/cc-foundry,plugins/cli/skills/shell-scripting,not copied yet
+alignment,xobotyi/cc-foundry,plugins/draft/skills/alignment,not copied yet
+diagramming,xobotyi/cc-foundry,plugins/draft/skills/diagramming,not copied yet
+discovery,xobotyi/cc-foundry,plugins/draft/skills/discovery,not copied yet
+frame,xobotyi/cc-foundry,plugins/draft/skills/frame,not copied yet
+research,xobotyi/cc-foundry,plugins/draft/skills/research,not copied yet
+tasks,xobotyi/cc-foundry,plugins/draft/skills/tasks,not copied yet
+accessibility,xobotyi/cc-foundry,plugins/frontend/skills/accessibility,not copied yet
+css,xobotyi/cc-foundry,plugins/frontend/skills/css,not copied yet
+frontend-design,xobotyi/cc-foundry,plugins/frontend/skills/frontend-design,not copied yet
+graphic-design,xobotyi/cc-foundry,plugins/frontend/skills/graphic-design,not copied yet
+react,xobotyi/cc-foundry,plugins/frontend/skills/react,not copied yet
+svelte,xobotyi/cc-foundry,plugins/frontend/skills/svelte,not copied yet
+tailwindcss,xobotyi/cc-foundry,plugins/frontend/skills/tailwindcss,not copied yet
+vue,xobotyi/cc-foundry,plugins/frontend/skills/vue,not copied yet
+commit,xobotyi/cc-foundry,plugins/git-commit/skills/commit,not copied yet
+commit-message,xobotyi/cc-foundry,plugins/git-commit/skills/commit-message,not copied yet
+charm-tui,xobotyi/cc-foundry,plugins/golang/skills/charm-tui,not copied yet
+golang,xobotyi/cc-foundry,plugins/golang/skills/golang,not copied yet
+templ,xobotyi/cc-foundry,plugins/golang/skills/templ,not copied yet
+zog,xobotyi/cc-foundry,plugins/golang/skills/zog,not copied yet
+alerting,xobotyi/cc-foundry,plugins/grafana/skills/alerting,not copied yet
+dashboards,xobotyi/cc-foundry,plugins/grafana/skills/dashboards,not copied yet
+dataviz,xobotyi/cc-foundry,plugins/grafana/skills/dataviz,not copied yet
+logsql,xobotyi/cc-foundry,plugins/grafana/skills/logsql,not copied yet
+metricsql,xobotyi/cc-foundry,plugins/grafana/skills/metricsql,not copied yet
+promql,xobotyi/cc-foundry,plugins/grafana/skills/promql,not copied yet
+provisioning,xobotyi/cc-foundry,plugins/grafana/skills/provisioning,not copied yet
+ansible,xobotyi/cc-foundry,plugins/infrastructure/skills/ansible,not copied yet
+containers,xobotyi/cc-foundry,plugins/infrastructure/skills/containers,not copied yet
+devops,xobotyi/cc-foundry,plugins/infrastructure/skills/devops,not copied yet
+networking,xobotyi/cc-foundry,plugins/infrastructure/skills/networking,not copied yet
+proxmox,xobotyi/cc-foundry,plugins/infrastructure/skills/proxmox,not copied yet
+bun,xobotyi/cc-foundry,plugins/javascript/skills/bun,not copied yet
+javascript,xobotyi/cc-foundry,plugins/javascript/skills/javascript,not copied yet
+nodejs,xobotyi/cc-foundry,plugins/javascript/skills/nodejs,not copied yet
+typescript,xobotyi/cc-foundry,plugins/javascript/skills/typescript,not copied yet
+vitest,xobotyi/cc-foundry,plugins/javascript/skills/vitest,not copied yet
+issue-writing,xobotyi/cc-foundry,plugins/open-source/skills/issue-writing,not copied yet
+pr-contribution,xobotyi/cc-foundry,plugins/open-source/skills/pr-contribution,not copied yet
+pest,xobotyi/cc-foundry,plugins/php/skills/pest,not copied yet
+php,xobotyi/cc-foundry,plugins/php/skills/php,not copied yet
+phpunit,xobotyi/cc-foundry,plugins/php/skills/phpunit,not copied yet
+pytest,xobotyi/cc-foundry,plugins/python/skills/pytest,not copied yet
+python,xobotyi/cc-foundry,plugins/python/skills/python,not copied yet
+rust,xobotyi/cc-foundry,plugins/rust/skills/rust,not copied yet
+rust-testing,xobotyi/cc-foundry,plugins/rust/skills/rust-testing,not copied yet
+coding,xobotyi/cc-foundry,plugins/the-coder/skills/coding,not copied yet
+adr,xobotyi/cc-foundry,plugins/the-workflow/skills/adr,not copied yet
+claude-md,xobotyi/cc-foundry,plugins/the-workflow/skills/claude-md,not copied yet
+debrief,xobotyi/cc-foundry,plugins/the-workflow/skills/debrief,not copied yet
+glossary,xobotyi/cc-foundry,plugins/the-workflow/skills/glossary,not copied yet
+handoff,xobotyi/cc-foundry,plugins/the-workflow/skills/handoff,not copied yet
+task-creation,xobotyi/cc-foundry,plugins/the-workflow/skills/task-creation,not copied yet
+humanize,xobotyi/cc-foundry,plugins/the-writer/skills/humanize,not copied yet
+novel-recommender,xoox911/novel-recommender,.,not copied yet
+autoxpp-azure-devops,xplusplusai/autoxpp-marketplace,skills/autoxpp-azure-devops,"not copied yet, repo has no license file"
+autoxpp-browser-v2,xplusplusai/autoxpp-marketplace,skills/autoxpp-browser-v2,"not copied yet, repo has no license file"
+autoxpp-build,xplusplusai/autoxpp-marketplace,skills/autoxpp-build,"not copied yet, repo has no license file"
+autoxpp-design-reviewer,xplusplusai/autoxpp-marketplace,skills/autoxpp-design-reviewer,"not copied yet, repo has no license file"
+autoxpp-dev-v2,xplusplusai/autoxpp-marketplace,skills/autoxpp-dev-v2,"not copied yet, repo has no license file"
+autoxpp-init-session,xplusplusai/autoxpp-marketplace,skills/autoxpp-init-session,"not copied yet, repo has no license file"
+autoxpp-load-integration-dev,xplusplusai/autoxpp-marketplace,skills/autoxpp-load-integration-dev,"not copied yet, repo has no license file"
+autoxpp-load-lifecycle,xplusplusai/autoxpp-marketplace,skills/autoxpp-load-lifecycle,"not copied yet, repo has no license file"
+autoxpp-load-qa-engineer,xplusplusai/autoxpp-marketplace,skills/autoxpp-load-qa-engineer,"not copied yet, repo has no license file"
+autoxpp-load-senior-fo-dev,xplusplusai/autoxpp-marketplace,skills/autoxpp-load-senior-fo-dev,"not copied yet, repo has no license file"
+autoxpp-req-analyzer,xplusplusai/autoxpp-marketplace,skills/autoxpp-req-analyzer,"not copied yet, repo has no license file"
+autoxpp-setup-api-key,xplusplusai/autoxpp-marketplace,skills/autoxpp-setup-api-key,"not copied yet, repo has no license file"
+autoxpp-sql-jit,xplusplusai/autoxpp-marketplace,skills/autoxpp-sql-jit,"not copied yet, repo has no license file"
+autoxpp-test-composer,xplusplusai/autoxpp-marketplace,skills/autoxpp-test-composer,"not copied yet, repo has no license file"
+autoxpp-test-data-seeder,xplusplusai/autoxpp-marketplace,skills/autoxpp-test-data-seeder,"not copied yet, repo has no license file"
+autoxpp-tester,xplusplusai/autoxpp-marketplace,skills/autoxpp-tester,"not copied yet, repo has no license file"
+autoxpp-ude-switch,xplusplusai/autoxpp-marketplace,skills/autoxpp-ude-switch,"not copied yet, repo has no license file"
+autoxpp-watchdog,xplusplusai/autoxpp-marketplace,skills/autoxpp-watchdog,"not copied yet, repo has no license file"
+ai-answer-trace,XPOZpublic/xpoz-agent-skills,skills/ai-answer-trace,not copied yet
+competitive-intel,XPOZpublic/xpoz-agent-skills,skills/competitive-intel,not copied yet
+creator-authenticity-score,XPOZpublic/xpoz-agent-skills,skills/creator-authenticity-score,not copied yet
+geo-reddit,XPOZpublic/xpoz-agent-skills,skills/geo-reddit,not copied yet
+geo-visibility-check,XPOZpublic/xpoz-agent-skills,skills/geo-visibility-check,not copied yet
+influencer-discovery,XPOZpublic/xpoz-agent-skills,skills/influencer-discovery,not copied yet
+lead-gen-scan,XPOZpublic/xpoz-agent-skills,skills/lead-gen-scan,not copied yet
+reddit-research,XPOZpublic/xpoz-agent-skills,skills/reddit-research,not copied yet
+security-osint,XPOZpublic/xpoz-agent-skills,skills/security-osint,not copied yet
+social-sentiment-analyzer,XPOZpublic/xpoz-agent-skills,skills/social-sentiment-analyzer,not copied yet
+twitter-data-export,XPOZpublic/xpoz-agent-skills,skills/twitter-data-export,not copied yet
+xpoz-best-practices,XPOZpublic/xpoz-agent-skills,skills/xpoz-best-practices,not copied yet
+xpoz-getting-started,XPOZpublic/xpoz-agent-skills,skills/xpoz-getting-started,not copied yet
+xpoz-social-tracking,XPOZpublic/xpoz-agent-skills,skills/xpoz-social-tracking,not copied yet
+zeal-docs,xr09/zeal-docs,.,"not copied yet, repo has no license file"
+Master-skill,xr843/Master-skill,.,not copied yet
+buddhist-citation,xr843/Master-skill,capabilities/buddhist-citation,not copied yet
+buddhist-quote-trace,xr843/Master-skill,capabilities/buddhist-quote-trace,not copied yet
+compare-masters,xr843/Master-skill,prebuilt/compare-masters,not copied yet
+master-ajahn-chah,xr843/Master-skill,prebuilt/master-ajahn-chah,not copied yet
+master-atisha,xr843/Master-skill,prebuilt/master-atisha,not copied yet
+master-buddhaghosa,xr843/Master-skill,prebuilt/master-buddhaghosa,not copied yet
+master-curriculum,xr843/Master-skill,prebuilt/master-curriculum,not copied yet
+master-daoxuan,xr843/Master-skill,prebuilt/master-daoxuan,not copied yet
+master-debate,xr843/Master-skill,prebuilt/master-debate,not copied yet
+master-fazang,xr843/Master-skill,prebuilt/master-fazang,not copied yet
+master-help,xr843/Master-skill,prebuilt/master-help,not copied yet
+master-huineng,xr843/Master-skill,prebuilt/master-huineng,not copied yet
+master-kumarajiva,xr843/Master-skill,prebuilt/master-kumarajiva,not copied yet
+master-mahasi-sayadaw,xr843/Master-skill,prebuilt/master-mahasi-sayadaw,not copied yet
+master-milarepa,xr843/Master-skill,prebuilt/master-milarepa,not copied yet
+master-nagarjuna,xr843/Master-skill,prebuilt/master-nagarjuna,not copied yet
+master-ouyi,xr843/Master-skill,prebuilt/master-ouyi,not copied yet
+master-tsongkhapa,xr843/Master-skill,prebuilt/master-tsongkhapa,not copied yet
+master-xuanzang,xr843/Master-skill,prebuilt/master-xuanzang,not copied yet
+master-xuyun,xr843/Master-skill,prebuilt/master-xuyun,not copied yet
+master-yinguang,xr843/Master-skill,prebuilt/master-yinguang,not copied yet
+master-zhiyi,xr843/Master-skill,prebuilt/master-zhiyi,not copied yet
+strict-property-access,xs2tariqrasheed/strict-property-access,plugins/strict-property-access/skills/strict-property-access,not copied yet
+remotion-marketing-video-skill,xsourabhsharma/remotion-marketing-video-skill,.,not copied yet
+ask-stanler,xStanler/stanler-skills,skills/ask-stanler,not copied yet
+vault-curate,xStanler/stanler-skills,skills/vault-curate,not copied yet
+vault-init-project,xStanler/stanler-skills,skills/vault-init-project,not copied yet
+vault-recall,xStanler/stanler-skills,skills/vault-recall,not copied yet
+vault-save,xStanler/stanler-skills,skills/vault-save,not copied yet
+docs-review,xtieume/testcase,.agents/skills/docs-review,not copied yet
+goalrun,xtieume/testcase,.agents/skills/goalrun,not copied yet
+goalrun-harness,xtieume/testcase,.agents/skills/goalrun-harness,not copied yet
+define-feature,xtieume/testcase,.agents/skills/goalrun-harness/assets/skills/define-feature,not copied yet
+fix-review,xtieume/testcase,.agents/skills/goalrun-harness/assets/skills/fix-review,not copied yet
+implement-feature,xtieume/testcase,.agents/skills/goalrun-harness/assets/skills/implement-feature,not copied yet
+maintain-harness,xtieume/testcase,.agents/skills/goalrun-harness/assets/skills/maintain-harness,not copied yet
+monitor-ci,xtieume/testcase,.agents/skills/goalrun-harness/assets/skills/monitor-ci,not copied yet
+open-pr,xtieume/testcase,.agents/skills/goalrun-harness/assets/skills/open-pr,not copied yet
+plan-feature,xtieume/testcase,.agents/skills/goalrun-harness/assets/skills/plan-feature,not copied yet
+release,xtieume/testcase,.agents/skills/goalrun-harness/assets/skills/release,not copied yet
+review-code,xtieume/testcase,.agents/skills/goalrun-harness/assets/skills/review-code,not copied yet
+verify-feature,xtieume/testcase,.agents/skills/goalrun-harness/assets/skills/verify-feature,not copied yet
+write-tests,xtieume/testcase,.agents/skills/goalrun-harness/assets/skills/write-tests,not copied yet
+normalize,xtieume/testcase,.agents/skills/normalize,not copied yet
+playwright-cdp,xtieume/testcase,.agents/skills/playwright-cdp,not copied yet
+testcase,xtieume/testcase,.agents/skills/testcase,not copied yet
+figma-to-roblox-ui,xtrair/figma-to-roblox-ui,.,not copied yet
+create,XTSoftwareLabs/neatcontext-plugins,codex-marketplace/plugins/neatcontext/skills/create,not copied yet
+delete,XTSoftwareLabs/neatcontext-plugins,codex-marketplace/plugins/neatcontext/skills/delete,not copied yet
+disconnect,XTSoftwareLabs/neatcontext-plugins,codex-marketplace/plugins/neatcontext/skills/disconnect,not copied yet
+export,XTSoftwareLabs/neatcontext-plugins,codex-marketplace/plugins/neatcontext/skills/export,not copied yet
+extensions,XTSoftwareLabs/neatcontext-plugins,codex-marketplace/plugins/neatcontext/skills/extensions,not copied yet
+import,XTSoftwareLabs/neatcontext-plugins,codex-marketplace/plugins/neatcontext/skills/import,not copied yet
+list,XTSoftwareLabs/neatcontext-plugins,codex-marketplace/plugins/neatcontext/skills/list,not copied yet
+mode,XTSoftwareLabs/neatcontext-plugins,codex-marketplace/plugins/neatcontext/skills/mode,not copied yet
+save,XTSoftwareLabs/neatcontext-plugins,codex-marketplace/plugins/neatcontext/skills/save,not copied yet
+status,XTSoftwareLabs/neatcontext-plugins,codex-marketplace/plugins/neatcontext/skills/status,not copied yet
+use,XTSoftwareLabs/neatcontext-plugins,codex-marketplace/plugins/neatcontext/skills/use,not copied yet
+create,XTSoftwareLabs/neatcontext-plugins,plugins/kimi-code/neatcontext/skills/create,not copied yet
+delete,XTSoftwareLabs/neatcontext-plugins,plugins/kimi-code/neatcontext/skills/delete,not copied yet
+disconnect,XTSoftwareLabs/neatcontext-plugins,plugins/kimi-code/neatcontext/skills/disconnect,not copied yet
+export,XTSoftwareLabs/neatcontext-plugins,plugins/kimi-code/neatcontext/skills/export,not copied yet
+extensions,XTSoftwareLabs/neatcontext-plugins,plugins/kimi-code/neatcontext/skills/extensions,not copied yet
+import,XTSoftwareLabs/neatcontext-plugins,plugins/kimi-code/neatcontext/skills/import,not copied yet
+list,XTSoftwareLabs/neatcontext-plugins,plugins/kimi-code/neatcontext/skills/list,not copied yet
+mode,XTSoftwareLabs/neatcontext-plugins,plugins/kimi-code/neatcontext/skills/mode,not copied yet
+save,XTSoftwareLabs/neatcontext-plugins,plugins/kimi-code/neatcontext/skills/save,not copied yet
+session-start,XTSoftwareLabs/neatcontext-plugins,plugins/kimi-code/neatcontext/skills/session-start,not copied yet
+status,XTSoftwareLabs/neatcontext-plugins,plugins/kimi-code/neatcontext/skills/status,not copied yet
+use,XTSoftwareLabs/neatcontext-plugins,plugins/kimi-code/neatcontext/skills/use,not copied yet
+create,XTSoftwareLabs/neatcontext-plugins,plugins/pi/neatcontext/skills/create,not copied yet
+save,XTSoftwareLabs/neatcontext-plugins,plugins/pi/neatcontext/skills/save,not copied yet
+archmap,xu-jin-cs/dsh-skills,archmap,not copied yet
+gate-switch,xu-jin-cs/dsh-skills,gate-switch,not copied yet
+parallel-dispatch,xu-jin-cs/dsh-skills,parallel-dispatch,not copied yet
+skill-stocktake,xu-xiang/everything-claude-code-zh,skills/skill-stocktake,SKILL.md has no name or description
+xuanji-skill,xuanji-astro/xuanji-skill,.,not copied yet
+short-drama,xuanyustudio/LocalMiniDrama,backend-node/skills/short-drama,not copied yet
+openclaw-skill,xuanyustudio/LocalMiniDrama,openclaw-skill,not copied yet
+grok-geo,xuboboo/grok-geo,skill/grok-geo,not copied yet
+skills-manager-claude-code,Xue-Sir/skills-manager,skills-manager-claude-code,not copied yet
+skills-manager-codex,Xue-Sir/skills-manager,skills-manager-codex,not copied yet
+anr-audit-and-fix,XueHua-s/DroidXRay,.agents/skills/anr-audit-and-fix,not copied yet
+atomic-development,XueHua-s/DroidXRay,.agents/skills/atomic-development,not copied yet
+droidxray-project,XueHua-s/DroidXRay,.agents/skills/droidxray-project,not copied yet
+frontend-design,XueHua-s/DroidXRay,.agents/skills/frontend-design,not copied yet
+kotlin-api-design,XueHua-s/DroidXRay,.agents/skills/kotlin-api-design,not copied yet
+mcp-builder,XueHua-s/DroidXRay,.agents/skills/mcp-builder,not copied yet
+r8-analyzer,XueHua-s/DroidXRay,.agents/skills/r8-analyzer,not copied yet
+release-kotlin-library,XueHua-s/DroidXRay,.agents/skills/release-kotlin-library,not copied yet
+software-design-philosophy,XueHua-s/DroidXRay,.agents/skills/software-design-philosophy,not copied yet
+vite,XueHua-s/DroidXRay,.agents/skills/vite,not copied yet
+droidxray-debug,XueHua-s/DroidXRay,skills/droidxray-debug,not copied yet
+software-design-philosophy,XueHua-s/svg2lottie,.agents/skills/software-design-philosophy,not copied yet
+svg2lottie-compiler-regression,XueHua-s/svg2lottie,.agents/skills/svg2lottie-compiler-regression,not copied yet
+svg2lottie-release-readiness,XueHua-s/svg2lottie,.agents/skills/svg2lottie-release-readiness,not copied yet
+svg-to-lottie,XueHua-s/svg2lottie,skills/svg-to-lottie,not copied yet
+interactive-diagram-html,XuGuanghaiGoogle/interactive-diagram-html,skills/interactive-diagram-html,not copied yet
+ads-comment-triage,XuHo-IT/Content-Agent-Kit,skills/ads-comment-triage,not copied yet
+ads-creative-lab,XuHo-IT/Content-Agent-Kit,skills/ads-creative-lab,not copied yet
+ads-fatigue-watch,XuHo-IT/Content-Agent-Kit,skills/ads-fatigue-watch,not copied yet
+ads-policy-check,XuHo-IT/Content-Agent-Kit,skills/ads-policy-check,not copied yet
+ads-report,XuHo-IT/Content-Agent-Kit,skills/ads-report,not copied yet
+audience-plan,XuHo-IT/Content-Agent-Kit,skills/audience-plan,not copied yet
+audit-and-fix,XuHo-IT/Content-Agent-Kit,skills/audit-and-fix,not copied yet
+bootstrap-content-agent,XuHo-IT/Content-Agent-Kit,skills/bootstrap-content-agent,not copied yet
+brand-lessons,XuHo-IT/Content-Agent-Kit,skills/brand-lessons,not copied yet
+catalog-feed-audit,XuHo-IT/Content-Agent-Kit,skills/catalog-feed-audit,not copied yet
+competitor-analysis,XuHo-IT/Content-Agent-Kit,skills/competitor-analysis,not copied yet
+crawl-and-queue,XuHo-IT/Content-Agent-Kit,skills/crawl-and-queue,not copied yet
+create-video,XuHo-IT/Content-Agent-Kit,skills/create-video,not copied yet
+creator-start,XuHo-IT/Content-Agent-Kit,skills/creator-start,not copied yet
+daily-run,XuHo-IT/Content-Agent-Kit,skills/daily-run,not copied yet
+daily-topic-video,XuHo-IT/Content-Agent-Kit,skills/daily-topic-video,not copied yet
+design-campaign,XuHo-IT/Content-Agent-Kit,skills/design-campaign,not copied yet
+freshness-check,XuHo-IT/Content-Agent-Kit,skills/freshness-check,not copied yet
+geo-optimize,XuHo-IT/Content-Agent-Kit,skills/geo-optimize,not copied yet
+localize-video,XuHo-IT/Content-Agent-Kit,skills/localize-video,not copied yet
+motion-craft,XuHo-IT/Content-Agent-Kit,skills/motion-craft,not copied yet
+new-template,XuHo-IT/Content-Agent-Kit,skills/new-template,not copied yet
+performance-review,XuHo-IT/Content-Agent-Kit,skills/performance-review,not copied yet
+promo-calendar,XuHo-IT/Content-Agent-Kit,skills/promo-calendar,not copied yet
+repurpose,XuHo-IT/Content-Agent-Kit,skills/repurpose,not copied yet
+research-and-capture,XuHo-IT/Content-Agent-Kit,skills/research-and-capture,not copied yet
+review-gate,XuHo-IT/Content-Agent-Kit,skills/review-gate,not copied yet
+story-video,XuHo-IT/Content-Agent-Kit,skills/story-video,not copied yet
+talking-head-edit,XuHo-IT/Content-Agent-Kit,skills/talking-head-edit,not copied yet
+topic-radar,XuHo-IT/Content-Agent-Kit,skills/topic-radar,not copied yet
+ugc-koc-brief,XuHo-IT/Content-Agent-Kit,skills/ugc-koc-brief,not copied yet
+video-and-post,XuHo-IT/Content-Agent-Kit,skills/video-and-post,not copied yet
+report-3d-showcase,xuzi-06/report-3d-showcase,.,not copied yet
+claude-code-stock-analysis-skill,xvary-research/claude-code-stock-analysis-skill,.,not copied yet
+kinetic-product-commercial,xwen111/kinetic-product-commercial,.,not copied yet
+craft-your-textbook,xx-hub/craft-your-textbook,skills/craft-your-textbook,not copied yet
+cera-reasoning-harness,xxluffyxx40/cera-reasoning-harness,skills/cera-reasoning-harness,not copied yet
+agent-self-audit,Xxt-XN/agent-self-audit,.,"not copied yet, repo has no license file"
+macro-audit,Xxx91n/6F,engine/skills/macro-audit,not copied yet
+game-asset-pipeline,Xyloforge/claude-game-skills,skills/game-asset-pipeline,not copied yet
+game-detail-bar,Xyloforge/claude-game-skills,skills/game-detail-bar,not copied yet
+audit-the-oracle-coverage,XyraSinclair/ideonomy,skills/audit-the-oracle-coverage,not copied yet
+build-the-oracle-before-the-answer,XyraSinclair/ideonomy,skills/build-the-oracle-before-the-answer,not copied yet
+carry-the-residue-forward-across-sessions,XyraSinclair/ideonomy,skills/carry-the-residue-forward-across-sessions,not copied yet
+coin-the-missing-concept,XyraSinclair/ideonomy,skills/coin-the-missing-concept,not copied yet
+compute-the-smallest-nontrivial-case,XyraSinclair/ideonomy,skills/compute-the-smallest-nontrivial-case,not copied yet
+consult-the-atlas,XyraSinclair/ideonomy,skills/consult-the-atlas,not copied yet
+design-the-mechanism-from-the-desired-equilibrium,XyraSinclair/ideonomy,skills/design-the-mechanism-from-the-desired-equilibrium,not copied yet
+dissect-the-design-space,XyraSinclair/ideonomy,skills/dissect-the-design-space,not copied yet
+enumerate-discriminating-alternatives,XyraSinclair/ideonomy,skills/enumerate-discriminating-alternatives,not copied yet
+exhaust-the-closed-system,XyraSinclair/ideonomy,skills/exhaust-the-closed-system,not copied yet
+localize-then-glue,XyraSinclair/ideonomy,skills/localize-then-glue,not copied yet
+practice-deep-ideonomy,XyraSinclair/ideonomy,skills/practice-deep-ideonomy,not copied yet
+preserve-the-target,XyraSinclair/ideonomy,skills/preserve-the-target,not copied yet
+prove-the-coverage-denominator,XyraSinclair/ideonomy,skills/prove-the-coverage-denominator,not copied yet
+reframe-until-it-dissolves,XyraSinclair/ideonomy,skills/reframe-until-it-dissolves,not copied yet
+refute-your-own-answer-blind,XyraSinclair/ideonomy,skills/refute-your-own-answer-blind,not copied yet
+route-to-the-right-move,XyraSinclair/ideonomy,skills/route-to-the-right-move,not copied yet
+triangulate-without-oracle,XyraSinclair/ideonomy,skills/triangulate-without-oracle,not copied yet
+decomposing-for-dispatch,xyrlan/mnemo,skills/decomposing-for-dispatch,not copied yet
+mnemo-loop,xyrlan/mnemo,skills/mnemo-loop,not copied yet
+ui-ux-audit,Xza2792/ui-ux-audit-skill,ui-ux-audit,not copied yet
+maintainer-preflight,xzawed/claude-grok-build-plugin,.claude/skills/maintainer-preflight,not copied yet
+repo-scope,xzawed/claude-grok-build-plugin,.claude/skills/repo-scope,not copied yet
+grok-first-mile,xzawed/claude-grok-build-plugin,skills/grok-first-mile,not copied yet
+grok-routing,xzawed/claude-grok-build-plugin,skills/grok-routing,not copied yet

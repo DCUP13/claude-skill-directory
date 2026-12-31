@@ -1,0 +1,2 @@
+error: failed to run prompt: provider.api_error: 500 upstream is on fire
+See log: /tmp/multi-llm-kimi-o9jpbgw5/logs/kimi-code.log
