@@ -1,0 +1,18 @@
+{
+  "name": "mercury-mcp",
+  "sources": [
+    {
+      "origin": "plugin",
+      "plugin": "56809980-mercury",
+      "skill": "mercury-mcp",
+      "folder": "56809980-mercury/skills/mercury-mcp/",
+      "upstream": "https://github.com/mercury/mercury-marketplace/tree/d2ea9193cfbf8e32ceb3eb27847157be408e15e5/skills/mercury-mcp",
+      "files": [
+        "SKILL.md"
+      ],
+      "sha256": {
+        "SKILL.md": "adbd5cc73460c59fea1bcf704325c83c74ffebb0130f6580a5c83e40c07371fb"
+      }
+    }
+  ]
+}

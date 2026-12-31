@@ -1,0 +1,6 @@
+interface:
+  display_name: "Security Focused Review"
+  short_description: "Review scoped security risks and report supporting evidence."
+  default_prompt: "Use $security-focused-review. Review this scope for security risks and report evidence and unknowns."
+policy:
+  allow_implicit_invocation: false

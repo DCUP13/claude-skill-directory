@@ -1,0 +1,199 @@
+Morphir - FINOS
+Copyright 2014 - 2020 Morgan Stanley
+
+Generic guest kit adoption planning
+Copyright 2026 FINOS contributors.
+The approved decision narrative, SVG and requirements/scenarios in
+openspec/changes/adopt-generic-guest-kit are adapted from finos/morphir
+revision 9e7d90e2fb5708580baef7cdd323cd994030c237,
+openspec/changes/drop-generic-guest-legacy-tier, under Apache-2.0.
+Existing FINOS and Morgan Stanley notices remain applicable. Local ownership,
+development CLI design, test plan and PRD are new contributions under Apache-2.0.
+
+Extension installer foundations, bounded I/O and tests (#558)
+Copyright 2026 FINOS contributors.
+Original Apache-2.0 contributions. Existing dependency notices remain applicable.
+The shared-reader follow-up copies unmodified FINOS/Morphir extension schemas
+and identity/package case data (extension family 0.1.0-preview.3) from finos/morphir commit
+65bbbc961d9eb962ad941a859c9d09fba058f5a0 under Apache-2.0. Existing FINOS and
+Morgan Stanley notices remain applicable. Source paths and exact SHA-256 hashes
+are recorded in tests/Fixtures/ExtensionAcquisition/parent-65bbbc96/manifest.json.
+
+F# source frontend and compile steel thread (#499)
+Copyright 2026 FINOS contributors.
+The frontend tracking, conformance probes, tests and documentation are original
+contributions under Apache-2.0. Existing notices and attribution
+remain applicable. Any imported upstream evidence retains its provenance and
+accompanying notices.
+
+Pinned MEP and compile-record evidence is copied from finos/morphir revision
+cde7722eb35987042a49dc646a846d693b0bd7f6. Its FINOS and Morgan Stanley notices
+and Apache-2.0 license are retained in tests/Fixtures/Mep and
+tests/Fixtures/MorphirOut. PROVENANCE.md files record the source paths and hashes.
+
+This product includes software developed at the Fintech Open Source Foundation (https://www.finos.org/).
+This product includes software developed at Morgan Stanley.
+
+C# CLI generation integration, tests and documentation
+Copyright 2026 FINOS
+Licensed under Apache-2.0. This first-party contribution includes no newly copied third-party material.
+
+Shared .NET SDK conformance evidence
+
+Source excerpts, complete source files, documentation and cached observations
+under tests/Fixtures/MorphirSDK/evidence are copied without local edits from:
+
+morphir-python - FINOS
+Copyright 2026 - FINOS - info@finos.org
+Revision 560a6503b8ffcab87ea667391579b747757bec0d
+Apache-2.0 license: tests/Fixtures/MorphirSDK/evidence/python/LICENSE
+Package license: tests/Fixtures/MorphirSDK/evidence/python/packages/morphir/LICENSE
+Original notice: tests/Fixtures/MorphirSDK/evidence/python/NOTICE
+
+morphir-moonbit - FINOS
+Copyright 2026 - FINOS info@finos.org
+Revision 10732eaf2f05b10ca6e94a78121e2753c814acd8
+Apache-2.0 license: tests/Fixtures/MorphirSDK/evidence/moonbit/LICENSE
+Original notice: tests/Fixtures/MorphirSDK/evidence/moonbit/NOTICE
+
+morphir-gleam - FINOS
+Copyright 2026 - FINOS - info@finos.org
+Revision dcfa73c218276dd8e172bbc0a2b579110bce8e46
+Apache-2.0 license: tests/Fixtures/MorphirSDK/evidence/gleam/LICENSE
+Original notice: tests/Fixtures/MorphirSDK/evidence/gleam/NOTICE
+
+Morphir - FINOS
+Copyright 2014 - 2020 Morgan Stanley
+Revision 1be5323eb24d943c7cb3ac965d5a51d13fd83e5d of finos/morphir-elm
+Apache-2.0 license: tests/Fixtures/MorphirSDK/evidence/elm/LICENSE
+Original notice: tests/Fixtures/MorphirSDK/evidence/elm/NOTICE
+
+Each project notice states that it includes software developed at the Fintech
+Open Source Foundation. The Elm notice also retains the Morgan Stanley notice.
+Complete source notices and all applicable licenses accompany the copied files.
+The local tagged cases and inventory adapt this evidence with documented .NET
+representation restrictions and explicit extensions. Their provenance, selected
+differences and original-byte hashes are recorded in:
+tests/Fixtures/MorphirSDK/PROVENANCE.md
+tests/Fixtures/MorphirSDK/provenance.json
+
+The repository's existing NOTICE remains applicable and is preserved verbatim.
+
+Post-merge conformance archive submission
+
+This follow-up moves the completed OpenSpec change, synchronizes its capability
+specification, repairs documentation paths and records verified delivery metadata.
+It adds no third-party source, license or restriction. All source evidence,
+licenses, attribution and existing notices above remain unchanged.
+
+Project and workspace discovery submission
+
+Copyright 2026 FINOS
+
+The additive shared discovery policy, host adapters, tests and documentation are
+original contributions under this repository's Apache-2.0 license. This
+submission adds no third-party source or additional license restrictions.
+Existing notices, licensed evidence and attribution above remain unchanged.
+
+Canonical F# SDK package migration (#465)
+
+This contribution reorganizes the existing FINOS Morphir F# runtime packaging,
+adds compatibility checks and corrects covered runtime behavior against the
+already attributed shared .NET SDK evidence. It adds no third-party source,
+license or restriction. Existing FINOS, Morgan Stanley and upstream evidence
+notices and licenses remain applicable and are retained.
+
+Configuration inspection submission
+
+Copyright 2026 FINOS
+
+Shared configuration queries, the Microsoft configuration adapter, CLI inspection,
+tests, schemas and documentation are original contributions under this
+repository's Apache-2.0 license. Microsoft.Extensions.Configuration and its
+source-generated binder are consumed as package dependencies; no third-party
+source is copied. Existing notices and attribution remain applicable.
+
+Configuration editing submission
+
+Copyright 2026 FINOS
+
+Shared immutable edit plans, the source-preserving TOML editor, preconditioned
+file transactions, CLI adapters, tests and documentation are original
+contributions under this repository's Apache-2.0 license. No third-party source
+or new parser package is added. Existing dependency notices and licensed
+configuration fixtures remain applicable and are retained.
+
+Morphir.SDK.CSharp provides independently implemented .NET runtime behavior
+against the pinned Morphir SDK contract; upstream evidence and notices remain
+in tests/Fixtures/MorphirSDK/evidence.
+Copyright 2026 FINOS contributors.
+
+SDK runtime specification and archive follow-up (#464, #465)
+
+Copyright 2026 FINOS contributors.
+
+This docs-only contribution synchronizes and archives the landed SDK runtime
+specifications, repairs handoff links and records delivery evidence. It adds no
+third-party source, license or restriction. All existing copyright, attribution,
+license and original-byte evidence notices remain applicable and are retained.
+
+Classic project migration submission (#476)
+
+Copyright 2026 FINOS
+
+The pure migration planner, independent equivalence checks, IO coordinator,
+CLI provider, tests and documentation are original contributions under this
+repository's Apache-2.0 license. No third-party source or new dependency is
+added. All existing notices, attribution and licensed evidence remain intact.
+
+Typed C# generation foundation (#474)
+
+Copyright 2026 FINOS contributors.
+
+The typed C# generator, tests and documentation are original contributions under
+this repository's Apache-2.0 license. No upstream implementation source is copied.
+All existing copyright, attribution and original evidence notices are retained.
+
+C# generator specification and archive follow-up (#478)
+
+Copyright 2026 FINOS contributors.
+
+This documentation-only contribution synchronizes and archives the landed C#
+generator specification, repairs links and records delivery status. It adds no
+third-party source, license or restriction. All existing notices, attribution
+and original-byte evidence remain applicable and are retained.
+
+C# CLI specification and archive follow-up (#481, #482)
+
+Copyright 2026 FINOS contributors.
+
+This documentation-only contribution synchronizes both landed C# CLI capability
+deltas, archives the completed change, repairs links and records delivery status.
+It adds no third-party source, license or restriction. Existing notices,
+attribution and original-byte evidence remain applicable and are retained.
+
+Portable F# frontend conformance seed (#499)
+
+Copyright 2026 FINOS contributors.
+
+This contribution adds hand-authored Gherkin cases, the seed step vocabulary,
+case validation, matrix planning, structural comparisons and deterministic
+reports in Morphir.Conformance, with in-process adapter and Native AOT tests.
+The official Gherkin parser is consumed as the MIT-licensed Gherkin 35.0.0
+package, already used transitively by Reqnroll. No parser source is copied or
+modified. Existing notices and the pinned fixture provenance remain applicable.
+
+The Windows checkout follow-up preserves pinned fixture bytes and portable
+case-set newlines, with a CRLF manifest regression test. No upstream payload
+or recorded provenance hash is modified.
+
+The conformance matrix follow-up checks every declared scenario, including
+header-only Examples blocks, and adds a regression for omitted scenario variants.
+
+WASM host report contract adoption
+---------------------------------
+The report contract, 22 independent controls, matching corpus and profile data
+under tests/Fixtures/MepWasm/ReportContract/parent-d5890d00 are copied unchanged
+from finos/morphir commit d5890d00f4d7839a5edfbcca100ffaaf45281508 (Apache-2.0).
+Their source identities and SHA-256 values are recorded beside the copies.
+No TypeScript checker implementation is copied or executed by the .NET checker.

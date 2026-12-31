@@ -1,0 +1,49 @@
+{
+  "name": "documents",
+  "sources": [
+    {
+      "origin": "built-in",
+      "skill": "documents",
+      "files": [
+        "SKILL.md",
+        "document/GUIDE.md",
+        "document/references/editing.md",
+        "document/references/visual.md",
+        "markdown/GUIDE.md",
+        "pdf/GUIDE.md",
+        "pdf/references/existing-pdfs.md",
+        "pdf/references/visual.md",
+        "pdf/references/workflow.md",
+        "presentation/GUIDE.md",
+        "presentation/references/authoring.md",
+        "presentation/references/design-system.md",
+        "presentation/references/editing.md",
+        "presentation/references/image-directive.md",
+        "presentation/references/theme.md",
+        "presentation/references/visual.md",
+        "presentation/references/workflow.md",
+        "references/orchestration.md",
+        "references/pipelines.md",
+        "spreadsheet/GUIDE.md",
+        "spreadsheet/references/formulas.md",
+        "spreadsheet/references/visual.md"
+      ]
+    },
+    {
+      "origin": "template",
+      "template": "wtd",
+      "skill": "Comms source of truth",
+      "category": "Marketing",
+      "appearances": [
+        "wtd"
+      ],
+      "files": [
+        "SKILL.md"
+      ],
+      "sha256": {
+        "SKILL.md": "b1c8636c5742f5c50d5e1c89d18dd6bb552b8b52aae5e16532b0f956d39b24a7"
+      },
+      "merged": true
+    }
+  ]
+}

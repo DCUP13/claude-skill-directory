@@ -1,0 +1,12 @@
+{
+  "name": "vault",
+  "sources": [
+    {
+      "origin": "built-in",
+      "skill": "vault (served by the platform)",
+      "files": [
+        "SKILL.md"
+      ]
+    }
+  ]
+}

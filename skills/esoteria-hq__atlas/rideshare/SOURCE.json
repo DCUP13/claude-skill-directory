@@ -1,0 +1,12 @@
+{
+  "name": "rideshare",
+  "sources": [
+    {
+      "origin": "built-in",
+      "skill": "rideshare (managed)",
+      "files": [
+        "SKILL.md"
+      ]
+    }
+  ]
+}

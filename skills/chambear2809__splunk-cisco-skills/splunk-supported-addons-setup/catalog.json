@@ -1,0 +1,1956 @@
+{
+  "version": 1,
+  "last_researched": "2026-12-04",
+  "description": "Splunk Supported Add-ons router catalog. Coverage includes first-class Unix/Linux profiles plus package-verified handoffs for selected cloud, endpoint, database, Microsoft infrastructure, NetApp, web/proxy/syslog, and security appliance add-ons; unresolved products remain install-only handoffs.",
+  "supported_statuses": [
+    "first_class_profile",
+    "handoff_profile",
+    "install_only_handoff",
+    "manual_gap"
+  ],
+  "official_glossary": {
+    "source_url": "https://help.splunk.com/en/supported-add-ons/about-the-splunk-supported-add-ons",
+    "last_researched": "2026-12-04",
+    "entries": [
+      {
+        "key": "amazon-kinesis-firehose",
+        "name": "Amazon Kinesis Firehose",
+        "aliases": [
+          "3719"
+        ]
+      },
+      {
+        "key": "amazon-web-services",
+        "name": "Amazon Web Services"
+      },
+      {
+        "key": "apache-web-server",
+        "name": "Apache Web Server"
+      },
+      {
+        "key": "appdynamics",
+        "name": "AppDynamics"
+      },
+      {
+        "key": "bmc-remedy",
+        "name": "BMC Remedy"
+      },
+      {
+        "key": "asset-and-risk-intelligence",
+        "name": "Asset and Risk Intelligence"
+      },
+      {
+        "key": "box",
+        "name": "Box"
+      },
+      {
+        "key": "carbon-black",
+        "name": "Carbon Black"
+      },
+      {
+        "key": "check-point-log-exporter",
+        "name": "Check Point Log Exporter"
+      },
+      {
+        "key": "cisco-asa",
+        "name": "Cisco ASA"
+      },
+      {
+        "key": "cisco-esa",
+        "name": "Cisco ESA"
+      },
+      {
+        "key": "cisco-firesight",
+        "name": "Cisco FireSIGHT",
+        "aliases": [
+          "1808"
+        ]
+      },
+      {
+        "key": "cisco-ise",
+        "name": "Cisco ISE",
+        "aliases": [
+          "1915"
+        ]
+      },
+      {
+        "key": "cisco-meraki",
+        "name": "Cisco Meraki"
+      },
+      {
+        "key": "cisco-ucs",
+        "name": "Cisco UCS"
+      },
+      {
+        "key": "cisco-wsa",
+        "name": "Cisco WSA"
+      },
+      {
+        "key": "citrix-netscaler",
+        "name": "Citrix NetScaler"
+      },
+      {
+        "key": "crowdstrike-fdr",
+        "name": "CrowdStrike FDR",
+        "aliases": [
+          "5579"
+        ]
+      },
+      {
+        "key": "cyberark",
+        "name": "CyberArk"
+      },
+      {
+        "key": "cyberark-epm",
+        "name": "CyberArk EPM"
+      },
+      {
+        "key": "emc-vnx",
+        "name": "EMC VNX"
+      },
+      {
+        "key": "f5-big-ip",
+        "name": "F5 BIG-IP"
+      },
+      {
+        "key": "forcepoint-web-security",
+        "name": "Forcepoint Web Security"
+      },
+      {
+        "key": "github",
+        "name": "GitHub"
+      },
+      {
+        "key": "google-cloud-platform",
+        "name": "Google Cloud Platform"
+      },
+      {
+        "key": "google-workspace",
+        "name": "Google Workspace"
+      },
+      {
+        "key": "haproxy",
+        "name": "HAProxy"
+      },
+      {
+        "key": "ibm-websphere-application-server",
+        "name": "IBM WebSphere Application Server"
+      },
+      {
+        "key": "imperva-securesphere-waf",
+        "name": "Imperva SecureSphere WAF"
+      },
+      {
+        "key": "infoblox",
+        "name": "Infoblox"
+      },
+      {
+        "key": "isc-bind",
+        "name": "ISC BIND"
+      },
+      {
+        "key": "isc-dhcp",
+        "name": "ISC DHCP"
+      },
+      {
+        "key": "java-management-extensions",
+        "name": "Java Management Extensions"
+      },
+      {
+        "key": "jboss",
+        "name": "JBoss"
+      },
+      {
+        "key": "jira-cloud",
+        "name": "Jira Cloud"
+      },
+      {
+        "key": "jira-data-center",
+        "name": "Jira Data Center"
+      },
+      {
+        "key": "linux",
+        "name": "Linux"
+      },
+      {
+        "key": "mcafee-epo-syslog",
+        "name": "McAfee ePO Syslog"
+      },
+      {
+        "key": "mcafee-nsp",
+        "name": "McAfee NSP"
+      },
+      {
+        "key": "mcafee-web-gateway",
+        "name": "McAfee Web Gateway"
+      },
+      {
+        "key": "microsoft-cloud-services",
+        "name": "Microsoft Cloud Services"
+      },
+      {
+        "key": "microsoft-exchange",
+        "name": "Microsoft Exchange"
+      },
+      {
+        "key": "microsoft-iis",
+        "name": "Microsoft IIS"
+      },
+      {
+        "key": "microsoft-office-365",
+        "name": "Microsoft Office 365"
+      },
+      {
+        "key": "microsoft-hyper-v",
+        "name": "Microsoft Hyper-V"
+      },
+      {
+        "key": "microsoft-scom",
+        "name": "Microsoft SCOM"
+      },
+      {
+        "key": "microsoft-security",
+        "name": "Microsoft Security"
+      },
+      {
+        "key": "microsoft-sql-server",
+        "name": "Microsoft SQL Server"
+      },
+      {
+        "key": "microsoft-windows",
+        "name": "Microsoft Windows"
+      },
+      {
+        "key": "mysql",
+        "name": "MySQL"
+      },
+      {
+        "key": "nagios-core",
+        "name": "Nagios Core"
+      },
+      {
+        "key": "netapp-data-ontap",
+        "name": "NetApp Data ONTAP"
+      },
+      {
+        "key": "netapp-data-ontap-extractions",
+        "name": "NetApp Data ONTAP Extractions"
+      },
+      {
+        "key": "netapp-data-ontap-indexes",
+        "name": "NetApp Data ONTAP Indexes"
+      },
+      {
+        "key": "network-intelligence-application",
+        "name": "Network Intelligence Application",
+        "docs": [
+          "https://help.splunk.com/en/supported-add-ons/splunk-supported-add-ons/network-intelligence-application"
+        ]
+      },
+      {
+        "key": "nginx",
+        "name": "NGINX"
+      },
+      {
+        "key": "okta-identity-cloud",
+        "name": "Okta Identity Cloud"
+      },
+      {
+        "key": "oracle-database",
+        "name": "Oracle Database"
+      },
+      {
+        "key": "ossec",
+        "name": "OSSEC"
+      },
+      {
+        "key": "rsa-dlp",
+        "name": "RSA DLP"
+      },
+      {
+        "key": "rsa-securid",
+        "name": "RSA SecurID"
+      },
+      {
+        "key": "rsa-securid-cas",
+        "name": "RSA SecurID CAS"
+      },
+      {
+        "key": "salesforce",
+        "name": "Salesforce"
+      },
+      {
+        "key": "servicenow",
+        "name": "ServiceNow",
+        "aliases": [
+          "service now",
+          "snow"
+        ]
+      },
+      {
+        "key": "sophos",
+        "name": "Sophos"
+      },
+      {
+        "key": "squid-proxy",
+        "name": "Squid Proxy"
+      },
+      {
+        "key": "symantec-blue-coat-proxysg",
+        "name": "Symantec Blue Coat ProxySG"
+      },
+      {
+        "key": "symantec-dlp",
+        "name": "Symantec DLP"
+      },
+      {
+        "key": "symantec-endpoint-protection",
+        "name": "Symantec Endpoint Protection"
+      },
+      {
+        "key": "sysmon",
+        "name": "Sysmon"
+      },
+      {
+        "key": "sysmon-for-linux",
+        "name": "Sysmon for Linux"
+      },
+      {
+        "key": "tomcat",
+        "name": "Tomcat"
+      },
+      {
+        "key": "unix-and-linux",
+        "name": "Unix and Linux",
+        "aliases": [
+          "unix linux",
+          "*nix"
+        ]
+      },
+      {
+        "key": "vcenter-logs",
+        "name": "vCenter Logs",
+        "aliases": [
+          "5601"
+        ]
+      },
+      {
+        "key": "vmware",
+        "name": "VMware",
+        "aliases": [
+          "vmware",
+          "vmware app"
+        ]
+      },
+      {
+        "key": "vmware-extractions",
+        "name": "VMware Extractions",
+        "aliases": [
+          "5641"
+        ]
+      },
+      {
+        "key": "vmware-esxi-logs",
+        "name": "VMware ESXi Logs",
+        "aliases": [
+          "5603"
+        ]
+      },
+      {
+        "key": "vmware-indexes",
+        "name": "VMware Indexes",
+        "aliases": [
+          "5640"
+        ]
+      },
+      {
+        "key": "vmware-metrics",
+        "name": "VMware Metrics"
+      },
+      {
+        "key": "vmware-metrics-indexes",
+        "name": "VMware Metrics Indexes",
+        "aliases": [
+          "5602"
+        ]
+      },
+      {
+        "key": "websense-dlp",
+        "name": "Websense DLP"
+      }
+    ],
+    "routes": {
+      "amazon-kinesis-firehose": {
+        "status": "handoff_profile",
+        "handoff_skill": "splunk-amazon-kinesis-firehose-setup",
+        "readiness_source_pack": "amazon_kinesis_firehose",
+        "commands": {
+          "install_help": [
+            "bash",
+            "skills/splunk-amazon-kinesis-firehose-setup/scripts/setup.sh",
+            "--help"
+          ],
+          "readiness_collect": [
+            "bash",
+            "skills/splunk-data-source-readiness-doctor/scripts/setup.sh",
+            "--phase",
+            "collect",
+            "--source-pack",
+            "amazon_kinesis_firehose"
+          ]
+        },
+        "package_review": {
+          "splunkbase_id": "3719",
+          "version": "1.3.2",
+          "validation": "Legacy parser with rejected install methods. Use the AWS add-on for parsing and validate Firehose delivery through HEC."
+        }
+      },
+      "amazon-web-services": {
+        "status": "handoff_profile",
+        "handoff_skill": "splunk-aws-ta-setup",
+        "readiness_source_pack": "aws_cloudtrail"
+      },
+      "appdynamics": {
+        "status": "handoff_profile",
+        "handoff_skill": "splunk-appdynamics-setup",
+        "readiness_source_pack": "appdynamics",
+        "commands": {
+          "readiness_collect": [
+            "bash",
+            "skills/splunk-data-source-readiness-doctor/scripts/setup.sh",
+            "--phase",
+            "collect",
+            "--source-pack",
+            "appdynamics"
+          ]
+        }
+      },
+      "asset-and-risk-intelligence": {
+        "status": "handoff_profile",
+        "handoff_skill": "splunk-asset-risk-intelligence-setup"
+      },
+      "cisco-asa": {
+        "status": "handoff_profile",
+        "handoff_skill": "cisco-asa-ta-setup",
+        "readiness_source_pack": "cisco_asa",
+        "commands": {
+          "install_help": [
+            "bash",
+            "skills/cisco-asa-ta-setup/scripts/setup.sh",
+            "--help"
+          ],
+          "readiness_collect": [
+            "bash",
+            "skills/splunk-data-source-readiness-doctor/scripts/setup.sh",
+            "--phase",
+            "collect",
+            "--source-pack",
+            "cisco_asa"
+          ]
+        }
+      },
+      "cisco-esa": {
+        "status": "handoff_profile",
+        "handoff_skill": "cisco-secure-email-web-gateway-setup",
+        "readiness_source_pack": "cisco_email_web",
+        "commands": {
+          "readiness_collect": [
+            "bash",
+            "skills/splunk-data-source-readiness-doctor/scripts/setup.sh",
+            "--phase",
+            "collect",
+            "--source-pack",
+            "cisco_email_web"
+          ]
+        }
+      },
+      "cisco-firesight": {
+        "status": "handoff_profile",
+        "handoff_skill": "cisco-security-cloud-setup",
+        "package_review": {
+          "splunkbase_id": "1808",
+          "version": "3.3.2",
+          "validation": "Legacy parser with rejected install methods. Verify eStreamer collection and the modern Secure Firewall mapping separately."
+        }
+      },
+      "cisco-ise": {
+        "status": "handoff_profile",
+        "handoff_skill": "cisco-catalyst-ta-setup",
+        "readiness_source_pack": "cisco_ise",
+        "commands": {
+          "readiness_collect": [
+            "bash",
+            "skills/splunk-data-source-readiness-doctor/scripts/setup.sh",
+            "--phase",
+            "collect",
+            "--source-pack",
+            "cisco_ise"
+          ]
+        },
+        "package_review": {
+          "splunkbase_id": "1915",
+          "version": "5.0.1",
+          "validation": "Separate ISE parser. Verify transport, Cisco_ISE_Index and cisco_ise_dashboard before accepting ISE data."
+        }
+      },
+      "cisco-meraki": {
+        "status": "handoff_profile",
+        "handoff_skill": "cisco-meraki-ta-setup",
+        "readiness_source_pack": "cisco_meraki",
+        "commands": {
+          "readiness_collect": [
+            "bash",
+            "skills/splunk-data-source-readiness-doctor/scripts/setup.sh",
+            "--phase",
+            "collect",
+            "--source-pack",
+            "cisco_meraki"
+          ]
+        }
+      },
+      "cisco-ucs": {
+        "status": "handoff_profile",
+        "handoff_skill": "cisco-ucs-ta-setup",
+        "readiness_source_pack": "cisco_ucs",
+        "commands": {
+          "readiness_collect": [
+            "bash",
+            "skills/splunk-data-source-readiness-doctor/scripts/setup.sh",
+            "--phase",
+            "collect",
+            "--source-pack",
+            "cisco_ucs"
+          ]
+        }
+      },
+      "cisco-wsa": {
+        "status": "handoff_profile",
+        "handoff_skill": "cisco-secure-email-web-gateway-setup",
+        "readiness_source_pack": "cisco_email_web",
+        "commands": {
+          "readiness_collect": [
+            "bash",
+            "skills/splunk-data-source-readiness-doctor/scripts/setup.sh",
+            "--phase",
+            "collect",
+            "--source-pack",
+            "cisco_email_web"
+          ]
+        }
+      },
+      "crowdstrike-fdr": {
+        "status": "handoff_profile",
+        "handoff_skill": "splunk-cloud-data-manager-setup",
+        "readiness_source_pack": "crowdstrike_falcon",
+        "commands": {
+          "readiness_collect": [
+            "bash",
+            "skills/splunk-data-source-readiness-doctor/scripts/setup.sh",
+            "--phase",
+            "collect",
+            "--source-pack",
+            "crowdstrike_falcon"
+          ]
+        },
+        "package_review": {
+          "splunkbase_id": "5579",
+          "version": "3.2.0",
+          "validation": "Select either the FDR TA or the Data Manager collection route per feed. Check consumer progress, event freshness and dashboard results."
+        }
+      },
+      "google-cloud-platform": {
+        "status": "handoff_profile",
+        "handoff_skill": "splunk-gcp-ta-setup",
+        "readiness_source_pack": "google_gcp",
+        "commands": {
+          "readiness_collect": [
+            "bash",
+            "skills/splunk-data-source-readiness-doctor/scripts/setup.sh",
+            "--phase",
+            "collect",
+            "--source-pack",
+            "google_gcp"
+          ]
+        }
+      },
+      "google-workspace": {
+        "status": "handoff_profile",
+        "handoff_skill": "splunk-google-workspace-ta-setup",
+        "readiness_source_pack": "google_workspace"
+      },
+      "linux": {
+        "status": "first_class_profile",
+        "profile": "linux-collectd-auditd"
+      },
+      "microsoft-cloud-services": {
+        "status": "handoff_profile",
+        "handoff_skill": "splunk-microsoft-cloud-setup",
+        "readiness_source_pack": "microsoft_entra_id"
+      },
+      "microsoft-office-365": {
+        "status": "handoff_profile",
+        "handoff_skill": "splunk-microsoft-cloud-setup",
+        "readiness_source_pack": "microsoft_o365_management_activity"
+      },
+      "microsoft-windows": {
+        "status": "handoff_profile",
+        "handoff_skill": "splunk-windows-ta-setup",
+        "readiness_source_pack": "windows_security"
+      },
+      "okta-identity-cloud": {
+        "status": "handoff_profile",
+        "handoff_skill": "splunk-okta-ta-setup",
+        "readiness_source_pack": "okta_identity_cloud"
+      },
+      "servicenow": {
+        "status": "handoff_profile",
+        "handoff_skill": "splunk-servicenow-ta-setup",
+        "readiness_source_pack": "servicenow",
+        "commands": {
+          "readiness_collect": [
+            "bash",
+            "skills/splunk-data-source-readiness-doctor/scripts/setup.sh",
+            "--phase",
+            "collect",
+            "--source-pack",
+            "servicenow"
+          ]
+        }
+      },
+      "unix-and-linux": {
+        "status": "first_class_profile",
+        "profile": "unix-linux-os-scripts"
+      },
+      "vcenter-logs": {
+        "status": "handoff_profile",
+        "handoff_skill": "splunk-vmware-ta-setup",
+        "commands": {
+          "install_help": [
+            "bash",
+            "skills/splunk-vmware-ta-setup/scripts/setup.sh",
+            "--help"
+          ],
+          "readiness_collect": [
+            "bash",
+            "skills/splunk-data-source-readiness-doctor/scripts/setup.sh",
+            "--phase",
+            "collect",
+            "--source-pack",
+            "vmware"
+          ]
+        },
+        "readiness_source_pack": "vmware",
+        "package_review": {
+          "splunkbase_id": "5601",
+          "version": "4.2.2",
+          "validation": "Review both disabled monitors against the actual vCenter paths and check vmware:vclog events."
+        }
+      },
+      "vmware": {
+        "status": "handoff_profile",
+        "handoff_skill": "splunk-vmware-ta-setup",
+        "commands": {
+          "install_help": [
+            "bash",
+            "skills/splunk-vmware-ta-setup/scripts/setup.sh",
+            "--help"
+          ],
+          "readiness_collect": [
+            "bash",
+            "skills/splunk-data-source-readiness-doctor/scripts/setup.sh",
+            "--phase",
+            "collect",
+            "--source-pack",
+            "vmware"
+          ]
+        },
+        "readiness_source_pack": "vmware"
+      },
+      "vmware-extractions": {
+        "status": "handoff_profile",
+        "handoff_skill": "splunk-vmware-ta-setup",
+        "commands": {
+          "install_help": [
+            "bash",
+            "skills/splunk-vmware-ta-setup/scripts/setup.sh",
+            "--help"
+          ],
+          "readiness_collect": [
+            "bash",
+            "skills/splunk-data-source-readiness-doctor/scripts/setup.sh",
+            "--phase",
+            "collect",
+            "--source-pack",
+            "vmware"
+          ]
+        },
+        "readiness_source_pack": "vmware",
+        "package_review": {
+          "splunkbase_id": "5641",
+          "version": "4.0.4",
+          "validation": "Validate search-time fields on inventory, performance, task and event data and check the two packaged views."
+        }
+      },
+      "vmware-esxi-logs": {
+        "status": "handoff_profile",
+        "handoff_skill": "splunk-vmware-ta-setup",
+        "commands": {
+          "install_help": [
+            "bash",
+            "skills/splunk-vmware-ta-setup/scripts/setup.sh",
+            "--help"
+          ],
+          "readiness_collect": [
+            "bash",
+            "skills/splunk-data-source-readiness-doctor/scripts/setup.sh",
+            "--phase",
+            "collect",
+            "--source-pack",
+            "vmware_esxi"
+          ]
+        },
+        "readiness_source_pack": "vmware_esxi",
+        "package_review": {
+          "splunkbase_id": "5603",
+          "version": "4.2.2",
+          "validation": "Verify ESXi syslog delivery, vmw-syslog parsing and vmware:esxlog source types."
+        }
+      },
+      "vmware-indexes": {
+        "status": "handoff_profile",
+        "handoff_skill": "splunk-vmware-ta-setup",
+        "commands": {
+          "install_help": [
+            "bash",
+            "skills/splunk-vmware-ta-setup/scripts/setup.sh",
+            "--help"
+          ],
+          "readiness_collect": [
+            "bash",
+            "skills/splunk-data-source-readiness-doctor/scripts/setup.sh",
+            "--phase",
+            "collect",
+            "--source-pack",
+            "vmware"
+          ]
+        },
+        "readiness_source_pack": "vmware",
+        "package_review": {
+          "splunkbase_id": "5640",
+          "version": "4.0.4",
+          "validation": "Check event index placement and reconcile forwarded VMware events with the source."
+        }
+      },
+      "vmware-metrics": {
+        "status": "handoff_profile",
+        "handoff_skill": "splunk-vmware-ta-setup",
+        "commands": {
+          "install_help": [
+            "bash",
+            "skills/splunk-vmware-ta-setup/scripts/setup.sh",
+            "--help"
+          ],
+          "readiness_collect": [
+            "bash",
+            "skills/splunk-data-source-readiness-doctor/scripts/setup.sh",
+            "--phase",
+            "collect",
+            "--source-pack",
+            "vmware_metrics"
+          ]
+        },
+        "readiness_source_pack": "vmware_metrics"
+      },
+      "vmware-metrics-indexes": {
+        "status": "handoff_profile",
+        "handoff_skill": "splunk-vmware-ta-setup",
+        "commands": {
+          "install_help": [
+            "bash",
+            "skills/splunk-vmware-ta-setup/scripts/setup.sh",
+            "--help"
+          ],
+          "readiness_collect": [
+            "bash",
+            "skills/splunk-data-source-readiness-doctor/scripts/setup.sh",
+            "--phase",
+            "collect",
+            "--source-pack",
+            "vmware_metrics"
+          ]
+        },
+        "readiness_source_pack": "vmware_metrics",
+        "package_review": {
+          "splunkbase_id": "5602",
+          "version": "4.2.2",
+          "validation": "Confirm metric and event index types and verify recent measurements from the collector."
+        }
+      },
+      "microsoft-security": {
+        "status": "handoff_profile",
+        "handoff_skill": "splunk-microsoft-security-ta-setup",
+        "readiness_source_pack": "microsoft_security"
+      },
+      "sysmon": {
+        "status": "handoff_profile",
+        "handoff_skill": "splunk-sysmon-ta-setup",
+        "readiness_source_pack": "sysmon"
+      },
+      "github": {
+        "status": "handoff_profile",
+        "handoff_skill": "splunk-github-ta-setup",
+        "readiness_source_pack": "github_audit"
+      },
+      "salesforce": {
+        "status": "handoff_profile",
+        "handoff_skill": "splunk-salesforce-ta-setup",
+        "readiness_source_pack": "salesforce",
+        "commands": {
+          "install_help": [
+            "bash",
+            "skills/splunk-salesforce-ta-setup/scripts/setup.sh",
+            "--help"
+          ],
+          "readiness_collect": [
+            "bash",
+            "skills/splunk-data-source-readiness-doctor/scripts/setup.sh",
+            "--phase",
+            "collect",
+            "--source-pack",
+            "salesforce"
+          ]
+        }
+      },
+      "box": {
+        "status": "handoff_profile",
+        "handoff_skill": "splunk-box-ta-setup",
+        "readiness_source_pack": "box",
+        "commands": {
+          "install_help": [
+            "bash",
+            "skills/splunk-box-ta-setup/scripts/setup.sh",
+            "--help"
+          ],
+          "readiness_collect": [
+            "bash",
+            "skills/splunk-data-source-readiness-doctor/scripts/setup.sh",
+            "--phase",
+            "collect",
+            "--source-pack",
+            "box"
+          ]
+        }
+      },
+      "cyberark": {
+        "status": "handoff_profile",
+        "handoff_skill": "splunk-cyberark-ta-setup",
+        "readiness_source_pack": "cyberark_epv_pta",
+        "product_selector": "epv_pta",
+        "commands": {
+          "install_help": [
+            "bash",
+            "skills/splunk-cyberark-ta-setup/scripts/setup.sh",
+            "--help"
+          ],
+          "readiness_collect": [
+            "bash",
+            "skills/splunk-data-source-readiness-doctor/scripts/setup.sh",
+            "--phase",
+            "collect",
+            "--source-pack",
+            "cyberark_epv_pta"
+          ]
+        }
+      },
+      "cyberark-epm": {
+        "status": "handoff_profile",
+        "handoff_skill": "splunk-cyberark-ta-setup",
+        "readiness_source_pack": "cyberark_epm",
+        "product_selector": "epm",
+        "commands": {
+          "install_help": [
+            "bash",
+            "skills/splunk-cyberark-ta-setup/scripts/setup.sh",
+            "--help"
+          ],
+          "readiness_collect": [
+            "bash",
+            "skills/splunk-data-source-readiness-doctor/scripts/setup.sh",
+            "--phase",
+            "collect",
+            "--source-pack",
+            "cyberark_epm"
+          ]
+        }
+      },
+      "rsa-securid": {
+        "status": "handoff_profile",
+        "handoff_skill": "splunk-rsa-securid-ta-setup",
+        "readiness_source_pack": "rsa_securid_am",
+        "product_selector": "am",
+        "commands": {
+          "install_help": [
+            "bash",
+            "skills/splunk-rsa-securid-ta-setup/scripts/setup.sh",
+            "--help"
+          ],
+          "readiness_collect": [
+            "bash",
+            "skills/splunk-data-source-readiness-doctor/scripts/setup.sh",
+            "--phase",
+            "collect",
+            "--source-pack",
+            "rsa_securid_am"
+          ]
+        }
+      },
+      "rsa-securid-cas": {
+        "status": "handoff_profile",
+        "handoff_skill": "splunk-rsa-securid-ta-setup",
+        "readiness_source_pack": "rsa_securid_cas",
+        "product_selector": "cas",
+        "commands": {
+          "install_help": [
+            "bash",
+            "skills/splunk-rsa-securid-ta-setup/scripts/setup.sh",
+            "--help"
+          ],
+          "readiness_collect": [
+            "bash",
+            "skills/splunk-data-source-readiness-doctor/scripts/setup.sh",
+            "--phase",
+            "collect",
+            "--source-pack",
+            "rsa_securid_cas"
+          ]
+        }
+      },
+      "apache-web-server": {
+        "status": "handoff_profile",
+        "handoff_skill": "splunk-syslog-web-proxy-ta-setup",
+        "readiness_source_pack": "apache_web",
+        "product_selector": "apache",
+        "commands": {
+          "install_help": [
+            "bash",
+            "skills/splunk-syslog-web-proxy-ta-setup/scripts/setup.sh",
+            "--help"
+          ],
+          "readiness_collect": [
+            "bash",
+            "skills/splunk-data-source-readiness-doctor/scripts/setup.sh",
+            "--phase",
+            "collect",
+            "--source-pack",
+            "apache_web"
+          ]
+        }
+      },
+      "nginx": {
+        "status": "handoff_profile",
+        "handoff_skill": "splunk-syslog-web-proxy-ta-setup",
+        "readiness_source_pack": "nginx_web",
+        "product_selector": "nginx",
+        "commands": {
+          "install_help": [
+            "bash",
+            "skills/splunk-syslog-web-proxy-ta-setup/scripts/setup.sh",
+            "--help"
+          ],
+          "readiness_collect": [
+            "bash",
+            "skills/splunk-data-source-readiness-doctor/scripts/setup.sh",
+            "--phase",
+            "collect",
+            "--source-pack",
+            "nginx_web"
+          ]
+        }
+      },
+      "microsoft-iis": {
+        "status": "handoff_profile",
+        "handoff_skill": "splunk-syslog-web-proxy-ta-setup",
+        "readiness_source_pack": "microsoft_iis",
+        "product_selector": "iis",
+        "commands": {
+          "install_help": [
+            "bash",
+            "skills/splunk-syslog-web-proxy-ta-setup/scripts/setup.sh",
+            "--help"
+          ],
+          "readiness_collect": [
+            "bash",
+            "skills/splunk-data-source-readiness-doctor/scripts/setup.sh",
+            "--phase",
+            "collect",
+            "--source-pack",
+            "microsoft_iis"
+          ]
+        }
+      },
+      "tomcat": {
+        "status": "handoff_profile",
+        "handoff_skill": "splunk-syslog-web-proxy-ta-setup",
+        "readiness_source_pack": "tomcat_web",
+        "product_selector": "tomcat",
+        "commands": {
+          "install_help": [
+            "bash",
+            "skills/splunk-syslog-web-proxy-ta-setup/scripts/setup.sh",
+            "--help"
+          ],
+          "readiness_collect": [
+            "bash",
+            "skills/splunk-data-source-readiness-doctor/scripts/setup.sh",
+            "--phase",
+            "collect",
+            "--source-pack",
+            "tomcat_web"
+          ]
+        }
+      },
+      "haproxy": {
+        "status": "handoff_profile",
+        "handoff_skill": "splunk-syslog-web-proxy-ta-setup",
+        "readiness_source_pack": "haproxy",
+        "product_selector": "haproxy",
+        "commands": {
+          "install_help": [
+            "bash",
+            "skills/splunk-syslog-web-proxy-ta-setup/scripts/setup.sh",
+            "--help"
+          ],
+          "readiness_collect": [
+            "bash",
+            "skills/splunk-data-source-readiness-doctor/scripts/setup.sh",
+            "--phase",
+            "collect",
+            "--source-pack",
+            "haproxy"
+          ]
+        }
+      },
+      "squid-proxy": {
+        "status": "handoff_profile",
+        "handoff_skill": "splunk-syslog-web-proxy-ta-setup",
+        "readiness_source_pack": "squid_proxy",
+        "product_selector": "squid",
+        "commands": {
+          "install_help": [
+            "bash",
+            "skills/splunk-syslog-web-proxy-ta-setup/scripts/setup.sh",
+            "--help"
+          ],
+          "readiness_collect": [
+            "bash",
+            "skills/splunk-data-source-readiness-doctor/scripts/setup.sh",
+            "--phase",
+            "collect",
+            "--source-pack",
+            "squid_proxy"
+          ]
+        }
+      },
+      "symantec-blue-coat-proxysg": {
+        "status": "handoff_profile",
+        "handoff_skill": "splunk-syslog-web-proxy-ta-setup",
+        "readiness_source_pack": "bluecoat_proxy",
+        "product_selector": "bluecoat",
+        "commands": {
+          "install_help": [
+            "bash",
+            "skills/splunk-syslog-web-proxy-ta-setup/scripts/setup.sh",
+            "--help"
+          ],
+          "readiness_collect": [
+            "bash",
+            "skills/splunk-data-source-readiness-doctor/scripts/setup.sh",
+            "--phase",
+            "collect",
+            "--source-pack",
+            "bluecoat_proxy"
+          ]
+        }
+      },
+      "forcepoint-web-security": {
+        "status": "handoff_profile",
+        "handoff_skill": "splunk-syslog-web-proxy-ta-setup",
+        "readiness_source_pack": "forcepoint_web",
+        "product_selector": "forcepoint",
+        "commands": {
+          "install_help": [
+            "bash",
+            "skills/splunk-syslog-web-proxy-ta-setup/scripts/setup.sh",
+            "--help"
+          ],
+          "readiness_collect": [
+            "bash",
+            "skills/splunk-data-source-readiness-doctor/scripts/setup.sh",
+            "--phase",
+            "collect",
+            "--source-pack",
+            "forcepoint_web"
+          ]
+        }
+      },
+      "check-point-log-exporter": {
+        "status": "handoff_profile",
+        "handoff_skill": "splunk-syslog-web-proxy-ta-setup",
+        "readiness_source_pack": "checkpoint_log_exporter",
+        "product_selector": "checkpoint",
+        "commands": {
+          "install_help": [
+            "bash",
+            "skills/splunk-syslog-web-proxy-ta-setup/scripts/setup.sh",
+            "--help"
+          ],
+          "readiness_collect": [
+            "bash",
+            "skills/splunk-data-source-readiness-doctor/scripts/setup.sh",
+            "--phase",
+            "collect",
+            "--source-pack",
+            "checkpoint_log_exporter"
+          ]
+        }
+      },
+      "f5-big-ip": {
+        "status": "handoff_profile",
+        "handoff_skill": "splunk-syslog-web-proxy-ta-setup",
+        "readiness_source_pack": "f5_bigip",
+        "product_selector": "f5",
+        "commands": {
+          "install_help": [
+            "bash",
+            "skills/splunk-syslog-web-proxy-ta-setup/scripts/setup.sh",
+            "--help"
+          ],
+          "readiness_collect": [
+            "bash",
+            "skills/splunk-data-source-readiness-doctor/scripts/setup.sh",
+            "--phase",
+            "collect",
+            "--source-pack",
+            "f5_bigip"
+          ]
+        }
+      },
+      "citrix-netscaler": {
+        "status": "handoff_profile",
+        "handoff_skill": "splunk-syslog-web-proxy-ta-setup",
+        "readiness_source_pack": "citrix_netscaler",
+        "product_selector": "citrix",
+        "commands": {
+          "install_help": [
+            "bash",
+            "skills/splunk-syslog-web-proxy-ta-setup/scripts/setup.sh",
+            "--help"
+          ],
+          "readiness_collect": [
+            "bash",
+            "skills/splunk-data-source-readiness-doctor/scripts/setup.sh",
+            "--phase",
+            "collect",
+            "--source-pack",
+            "citrix_netscaler"
+          ]
+        }
+      },
+      "infoblox": {
+        "status": "handoff_profile",
+        "handoff_skill": "splunk-syslog-web-proxy-ta-setup",
+        "readiness_source_pack": "infoblox",
+        "product_selector": "infoblox",
+        "commands": {
+          "install_help": [
+            "bash",
+            "skills/splunk-syslog-web-proxy-ta-setup/scripts/setup.sh",
+            "--help"
+          ],
+          "readiness_collect": [
+            "bash",
+            "skills/splunk-data-source-readiness-doctor/scripts/setup.sh",
+            "--phase",
+            "collect",
+            "--source-pack",
+            "infoblox"
+          ]
+        }
+      },
+      "microsoft-sql-server": {
+        "status": "handoff_profile",
+        "handoff_skill": "splunk-database-ta-setup",
+        "readiness_source_pack": "mssql_database",
+        "product_selector": "mssql",
+        "commands": {
+          "install_help": [
+            "bash",
+            "skills/splunk-database-ta-setup/scripts/setup.sh",
+            "--help"
+          ],
+          "readiness_collect": [
+            "bash",
+            "skills/splunk-data-source-readiness-doctor/scripts/setup.sh",
+            "--phase",
+            "collect",
+            "--source-pack",
+            "mssql_database"
+          ]
+        }
+      },
+      "mysql": {
+        "status": "handoff_profile",
+        "handoff_skill": "splunk-database-ta-setup",
+        "readiness_source_pack": "mysql_database",
+        "product_selector": "mysql",
+        "commands": {
+          "install_help": [
+            "bash",
+            "skills/splunk-database-ta-setup/scripts/setup.sh",
+            "--help"
+          ],
+          "readiness_collect": [
+            "bash",
+            "skills/splunk-data-source-readiness-doctor/scripts/setup.sh",
+            "--phase",
+            "collect",
+            "--source-pack",
+            "mysql_database"
+          ]
+        }
+      },
+      "oracle-database": {
+        "status": "handoff_profile",
+        "handoff_skill": "splunk-database-ta-setup",
+        "readiness_source_pack": "oracle_database",
+        "product_selector": "oracle",
+        "commands": {
+          "install_help": [
+            "bash",
+            "skills/splunk-database-ta-setup/scripts/setup.sh",
+            "--help"
+          ],
+          "readiness_collect": [
+            "bash",
+            "skills/splunk-data-source-readiness-doctor/scripts/setup.sh",
+            "--phase",
+            "collect",
+            "--source-pack",
+            "oracle_database"
+          ]
+        }
+      },
+      "microsoft-exchange": {
+        "status": "handoff_profile",
+        "handoff_skill": "splunk-microsoft-exchange-ta-setup",
+        "readiness_source_pack": "microsoft_exchange",
+        "product_selector": "exchange",
+        "commands": {
+          "install_help": [
+            "bash",
+            "skills/splunk-microsoft-exchange-ta-setup/scripts/setup.sh",
+            "--help"
+          ],
+          "readiness_collect": [
+            "bash",
+            "skills/splunk-data-source-readiness-doctor/scripts/setup.sh",
+            "--phase",
+            "collect",
+            "--source-pack",
+            "microsoft_exchange"
+          ]
+        }
+      },
+      "microsoft-hyper-v": {
+        "status": "handoff_profile",
+        "handoff_skill": "splunk-windows-ta-setup",
+        "product_selector": "hyper_v",
+        "commands": {
+          "install_help": [
+            "bash",
+            "skills/splunk-windows-ta-setup/scripts/setup.sh",
+            "--help"
+          ]
+        },
+        "notes": [
+          "No standalone Hyper-V listing was verified. Confirm host and guest identity, selected Hyper-V counters, management events and inventory. Windows Security events alone do not prove Hyper-V collection."
+        ]
+      },
+      "microsoft-scom": {
+        "status": "handoff_profile",
+        "handoff_skill": "splunk-microsoft-scom-ta-setup",
+        "readiness_source_pack": "microsoft_scom",
+        "product_selector": "scom",
+        "commands": {
+          "install_help": [
+            "bash",
+            "skills/splunk-microsoft-scom-ta-setup/scripts/setup.sh",
+            "--help"
+          ],
+          "readiness_collect": [
+            "bash",
+            "skills/splunk-data-source-readiness-doctor/scripts/setup.sh",
+            "--phase",
+            "collect",
+            "--source-pack",
+            "microsoft_scom"
+          ]
+        }
+      },
+      "netapp-data-ontap": {
+        "status": "handoff_profile",
+        "handoff_skill": "splunk-netapp-ontap-ta-setup",
+        "readiness_source_pack": "netapp_ontap",
+        "product_selector": "ontap",
+        "commands": {
+          "install_help": [
+            "bash",
+            "skills/splunk-netapp-ontap-ta-setup/scripts/setup.sh",
+            "--help"
+          ],
+          "readiness_collect": [
+            "bash",
+            "skills/splunk-data-source-readiness-doctor/scripts/setup.sh",
+            "--phase",
+            "collect",
+            "--source-pack",
+            "netapp_ontap"
+          ]
+        }
+      },
+      "netapp-data-ontap-extractions": {
+        "status": "handoff_profile",
+        "handoff_skill": "splunk-netapp-ontap-ta-setup",
+        "readiness_source_pack": "netapp_ontap",
+        "product_selector": "extractions",
+        "commands": {
+          "install_help": [
+            "bash",
+            "skills/splunk-netapp-ontap-ta-setup/scripts/setup.sh",
+            "--help"
+          ],
+          "readiness_collect": [
+            "bash",
+            "skills/splunk-data-source-readiness-doctor/scripts/setup.sh",
+            "--phase",
+            "collect",
+            "--source-pack",
+            "netapp_ontap"
+          ]
+        }
+      },
+      "netapp-data-ontap-indexes": {
+        "status": "handoff_profile",
+        "handoff_skill": "splunk-netapp-ontap-ta-setup",
+        "readiness_source_pack": "netapp_ontap",
+        "product_selector": "indexes",
+        "commands": {
+          "install_help": [
+            "bash",
+            "skills/splunk-netapp-ontap-ta-setup/scripts/setup.sh",
+            "--help"
+          ],
+          "readiness_collect": [
+            "bash",
+            "skills/splunk-data-source-readiness-doctor/scripts/setup.sh",
+            "--phase",
+            "collect",
+            "--source-pack",
+            "netapp_ontap"
+          ]
+        }
+      },
+      "carbon-black": {
+        "status": "handoff_profile",
+        "handoff_skill": "splunk-security-appliance-ta-setup",
+        "readiness_source_pack": "carbon_black",
+        "product_selector": "carbon_black",
+        "commands": {
+          "install_help": [
+            "bash",
+            "skills/splunk-security-appliance-ta-setup/scripts/setup.sh",
+            "--help"
+          ],
+          "readiness_collect": [
+            "bash",
+            "skills/splunk-data-source-readiness-doctor/scripts/setup.sh",
+            "--phase",
+            "collect",
+            "--source-pack",
+            "carbon_black"
+          ]
+        }
+      },
+      "symantec-endpoint-protection": {
+        "status": "handoff_profile",
+        "handoff_skill": "splunk-security-appliance-ta-setup",
+        "readiness_source_pack": "symantec_endpoint_protection",
+        "product_selector": "symantec_endpoint_protection",
+        "commands": {
+          "install_help": [
+            "bash",
+            "skills/splunk-security-appliance-ta-setup/scripts/setup.sh",
+            "--help"
+          ],
+          "readiness_collect": [
+            "bash",
+            "skills/splunk-data-source-readiness-doctor/scripts/setup.sh",
+            "--phase",
+            "collect",
+            "--source-pack",
+            "symantec_endpoint_protection"
+          ]
+        }
+      },
+      "bmc-remedy": {
+        "status": "install_only_handoff",
+        "inspected_package": {
+          "splunkbase_id": "3087",
+          "version": "5.7.2",
+          "inputs": "remedy_input uses a named account, form selection, filters, time field and checkpoint.",
+          "views": "Two setup views. No operational dashboard in inspected archive.",
+          "evidence": "docs/splunkbase-catalog-only-package-review-2026-12-18.md",
+          "validation": "Compare a recent record ID and update time from each selected Remedy form with indexed events. Check that the next poll advances the checkpoint without duplicates."
+        }
+      },
+      "ibm-websphere-application-server": {
+        "status": "install_only_handoff",
+        "inspected_package": {
+          "splunkbase_id": "2789",
+          "version": "6.0.0",
+          "inputs": "ibm_was input and monitored WebSphere logs. Select only paths and log families present on the server.",
+          "views": "No shipped views in inspected archive.",
+          "evidence": "docs/splunkbase-catalog-only-package-review-2026-12-18.md",
+          "validation": "Check each configured WebSphere server for fresh JVM observations and a matching application log event. Verify that rotated files are read once."
+        }
+      },
+      "java-management-extensions": {
+        "status": "install_only_handoff",
+        "inspected_package": {
+          "splunkbase_id": "2647",
+          "version": "6.0.5",
+          "inputs": "jmx and ibm_was_jmx inputs use reviewed JMX connection and configuration files.",
+          "views": "Two setup views. No operational dashboard in inspected archive.",
+          "evidence": "docs/splunkbase-catalog-only-package-review-2026-12-18.md",
+          "validation": "Compare each selected MBean attribute with its value at the JMX endpoint. Confirm the JVM identity and polling interval."
+        }
+      },
+      "jboss": {
+        "status": "install_only_handoff",
+        "inspected_package": {
+          "splunkbase_id": "2954",
+          "version": "4.0.3",
+          "inputs": "jboss modular input requires a named account and a reviewed JMX operation and parameters.",
+          "views": "Two setup views. No operational dashboard in inspected archive.",
+          "evidence": "docs/splunkbase-catalog-only-package-review-2026-12-18.md",
+          "validation": "Verify the configured JBoss operation returns the expected MBean attributes for the selected server. Check collection errors after the next poll."
+        }
+      },
+      "jira-cloud": {
+        "status": "install_only_handoff",
+        "inspected_package": {
+          "splunkbase_id": "6211",
+          "version": "2.6.0",
+          "inputs": "jira_cloud_input, jira_cloud_issues_input and jira_cloud_users_input require an API-token account and selected project scopes.",
+          "views": "dashboard, inputs and configuration views ship in the inspected archive.",
+          "evidence": "docs/splunkbase-catalog-only-package-review-2026-12-18.md",
+          "validation": "Match one authorized issue update to its project and issue key. Verify each selected issue, user or audit feed independently and check API rate limits."
+        }
+      },
+      "nagios-core": {
+        "status": "install_only_handoff",
+        "inspected_package": {
+          "splunkbase_id": "2703",
+          "version": "1.2.1",
+          "inputs": "Splunkbase marks this historical package archived and unsupported. It ships database input templates and Nagios Core sourcetypes; review DB Connect and NDOUtils prerequisites.",
+          "views": "No shipped views or panels in the inspected archive.",
+          "evidence": "docs/splunkbase-catalog-only-package-review-2026-12-18.md",
+          "validation": "Match a host or service transition against its NDOUtils row and DB Connect checkpoint. Check the event time and service identity.",
+          "historical_only": true
+        },
+        "notes": "Historical evidence only. Review existing deployments without installing this package."
+      },
+      "mcafee-web-gateway": {
+        "status": "install_only_handoff",
+        "inspected_package": {
+          "splunkbase_id": "3009",
+          "version": "2.1.0",
+          "inputs": "Splunkbase marks this historical package archived and unsupported. Configure source collection separately and review the mcafee:wg:kv sourcetype.",
+          "views": "No shipped views or panels in the inspected archive.",
+          "evidence": "docs/splunkbase-catalog-only-package-review-2026-12-18.md",
+          "validation": "Compare a proxy request with its URL, action and client address in mcafee:wg:kv events.",
+          "historical_only": true
+        },
+        "notes": "Historical evidence only. Review existing deployments without installing this package."
+      },
+      "mcafee-nsp": {
+        "status": "install_only_handoff",
+        "inspected_package": {
+          "splunkbase_id": "1819",
+          "version": "2.2.1",
+          "inputs": "Splunkbase marks this legacy McAfee package do_not_reinstate and unsupported. It contains mcafee:ids parsing for NSP, but must not be treated as a current supported installation choice.",
+          "views": "Eight shipped panels; no dashboard view in the inspected archive.",
+          "evidence": "docs/splunkbase-catalog-only-package-review-2026-12-18.md",
+          "validation": "For an existing deployment only, compare a historical NSP alert ID, sensor and severity with mcafee:ids events. Do not reinstate the package.",
+          "historical_only": true
+        },
+        "notes": "Historical evidence only. Review existing deployments without installing this package."
+      },
+      "mcafee-epo-syslog": {
+        "status": "install_only_handoff",
+        "inspected_package": {
+          "splunkbase_id": "5085",
+          "version": "1.1.0",
+          "inputs": "Splunkbase marks this historical package archived and unsupported. Configure syslog separately and review the mcafee:epo:syslog sourcetype.",
+          "views": "No shipped views or panels in the inspected archive.",
+          "evidence": "docs/splunkbase-catalog-only-package-review-2026-12-18.md",
+          "validation": "Match an ePO audit event to its originating server and event ID after syslog forwarding.",
+          "historical_only": true
+        },
+        "notes": "Historical evidence only. Review existing deployments without installing this package."
+      },
+      "isc-dhcp": {
+        "status": "install_only_handoff",
+        "inspected_package": {
+          "splunkbase_id": "3010",
+          "version": "2.0.0Rb0fefae",
+          "inputs": "Splunkbase marks this historical package archived and unsupported. Configure DHCP log collection separately using the inspected isc:dhcp sourcetype.",
+          "views": "No shipped views or panels in the inspected archive.",
+          "evidence": "docs/splunkbase-catalog-only-package-review-2026-12-18.md",
+          "validation": "Match a DHCP lease assignment to its client MAC address, assigned IP and lease timestamp.",
+          "historical_only": true
+        },
+        "notes": "Historical evidence only. Review existing deployments without installing this package."
+      },
+      "isc-bind": {
+        "status": "install_only_handoff",
+        "inspected_package": {
+          "splunkbase_id": "2876",
+          "version": "2.0.0",
+          "inputs": "Splunkbase marks this historical package archived and unsupported. Configure BIND log collection separately; props include isc:bind:query, queryerror, lameserver, network and transfer.",
+          "views": "No shipped views or panels in the inspected archive.",
+          "evidence": "docs/splunkbase-catalog-only-package-review-2026-12-18.md",
+          "validation": "Compare a DNS query and response code with the BIND server log. Check each enabled query and error family separately.",
+          "historical_only": true
+        },
+        "notes": "Historical evidence only. Review existing deployments without installing this package."
+      },
+      "imperva-securesphere-waf": {
+        "status": "install_only_handoff",
+        "inspected_package": {
+          "splunkbase_id": "2874",
+          "version": "1.1.0",
+          "inputs": "Splunkbase marks this historical package archived and unsupported. Configure syslog separately and review imperva:waf and CEF sourcetypes.",
+          "views": "No shipped views or panels in the inspected archive.",
+          "evidence": "docs/splunkbase-catalog-only-package-review-2026-12-18.md",
+          "validation": "Match the WAF policy, client address and action to a source violation. Check that CEF fields survive forwarding.",
+          "historical_only": true
+        },
+        "notes": "Historical evidence only. Review existing deployments without installing this package."
+      },
+      "emc-vnx": {
+        "status": "install_only_handoff",
+        "inspected_package": {
+          "splunkbase_id": "1836",
+          "version": "1.2.0",
+          "inputs": "Splunkbase marks this historical package archived and unsupported. Its vnx_data_loader modular input covers VNX performance and inventory; review source credentials and collection placement.",
+          "views": "Nine shipped panels; no dashboard view in the inspected archive.",
+          "evidence": "docs/splunkbase-catalog-only-package-review-2026-12-18.md",
+          "validation": "Compare the array identifier and object counts to the inventory, then check timestamps and units for each selected performance series.",
+          "historical_only": true
+        },
+        "notes": "Historical evidence only. Review existing deployments without installing this package."
+      },
+      "network-intelligence-application": {
+        "status": "install_only_handoff",
+        "inspected_package": {
+          "splunkbase_id": "9913",
+          "version": "26.11.0",
+          "inputs": "This application processes indexed events from configured Meraki, Catalyst Center, ThousandEyes and Splunk Connect for SNMP sources; it does not replace their collection inputs. Configure observation and source indexes in the application.",
+          "views": "The inspected app ships home, sites, configuration, alerts and unified inventory views.",
+          "evidence": "docs/splunkbase-catalog-only-package-review-2026-12-18.md",
+          "validation": "Verify fresh data from each selected upstream integration separately. Confirm device identifiers agree across sources before testing network dashboards."
+        }
+      },
+      "sysmon-for-linux": {
+        "status": "install_only_handoff",
+        "inspected_package": {
+          "splunkbase_id": "6652",
+          "version": "1.0.0",
+          "inputs": "Splunkbase marks this historical package archived and unsupported. It ships journald://sysmon input and sysmon:linux props; verify the journal source and prerequisites before any deployment.",
+          "views": "No shipped views or panels in the inspected archive.",
+          "evidence": "docs/splunkbase-catalog-only-package-review-2026-12-18.md",
+          "validation": "Compare a journal record with its indexed Sysmon event ID, host and process fields. Check the journal cursor after restart.",
+          "historical_only": true
+        },
+        "notes": "Historical evidence only. Review existing deployments without installing this package."
+      },
+      "symantec-dlp": {
+        "status": "install_only_handoff",
+        "inspected_package": {
+          "splunkbase_id": "3029",
+          "version": "1.1.0",
+          "inputs": "Splunkbase marks this historical package archived and unsupported. Configure syslog collection separately and review the symantec:dlp:syslog sourcetype.",
+          "views": "No shipped views or panels in the inspected archive.",
+          "evidence": "docs/splunkbase-catalog-only-package-review-2026-12-18.md",
+          "validation": "Match a DLP incident number, policy and severity to the original syslog message without exposing sensitive payloads.",
+          "historical_only": true
+        },
+        "notes": "Historical evidence only. Review existing deployments without installing this package."
+      },
+      "rsa-dlp": {
+        "status": "install_only_handoff",
+        "inspected_package": {
+          "splunkbase_id": "2956",
+          "version": "1.0.0",
+          "inputs": "Splunkbase marks this historical package archived and unsupported. The listing describes UDP collection; the inspected archive includes rsa:dlp props. Review source collection and transport before deployment.",
+          "views": "Four shipped panels; no dashboard view in the inspected archive.",
+          "evidence": "docs/splunkbase-catalog-only-package-review-2026-12-18.md",
+          "validation": "Compare an RSA DLP incident to the received datagram and indexed event. Check timestamp parsing and sender identity.",
+          "historical_only": true
+        },
+        "notes": "Historical evidence only. Review existing deployments without installing this package."
+      },
+      "websense-dlp": {
+        "status": "install_only_handoff",
+        "inspected_package": {
+          "splunkbase_id": "2955",
+          "version": "1.0.0",
+          "inputs": "Splunkbase marks this historical package archived and unsupported. The archive has no inputs.conf; configure Websense DLP syslog collection separately and use the observed websense:dlp:system:cef sourcetype.",
+          "views": "Four shipped panels; no dashboard view in the inspected archive.",
+          "evidence": "docs/splunkbase-catalog-only-package-review-2026-12-18.md",
+          "validation": "Compare a Websense DLP incident to the original CEF header, action and severity. Check the source format before applying field extractions.",
+          "historical_only": true
+        },
+        "notes": "Historical evidence only. Review existing deployments without installing this package."
+      },
+      "ossec": {
+        "status": "install_only_handoff",
+        "inspected_package": {
+          "splunkbase_id": "2808",
+          "version": "4.1.0",
+          "inputs": "Splunkbase marks this historical package archived and unsupported. It has no default input; OSSEC alerts require a separately configured syslog source using sourcetype ossec. Daemon, agent and active response logs are outside the listing's stated coverage.",
+          "views": "No shipped views in the inspected archive.",
+          "evidence": "docs/splunkbase-catalog-only-package-review-2026-12-18.md",
+          "validation": "Match a known alert to its agent, rule ID and level after syslog forwarding.",
+          "historical_only": true
+        },
+        "notes": "Historical evidence only. Review existing deployments without installing this package."
+      },
+      "sophos": {
+        "status": "install_only_handoff",
+        "inspected_package": {
+          "splunkbase_id": "1854",
+          "version": "3.4.0",
+          "inputs": "Splunkbase marks this historical package archived and unsupported. Its disabled examples cover Sophos Patch Windows events and selected Endpoint Security log files. Review actual source paths and sourcetype spelling before use.",
+          "views": "No shipped views in the inspected archive.",
+          "evidence": "docs/splunkbase-catalog-only-package-review-2026-12-18.md",
+          "validation": "Compare selected Patch events and Endpoint Security file events to their original host and timestamps. Check each enabled source separately.",
+          "historical_only": true
+        },
+        "notes": "Historical evidence only. Review existing deployments without installing this package."
+      },
+      "jira-data-center": {
+        "status": "install_only_handoff",
+        "inspected_package": {
+          "splunkbase_id": "6371",
+          "version": "1.1.0",
+          "inputs": "Six file monitors cover Jira application, security and audit logs. Review actual paths and selected collection tier.",
+          "views": "The overview dashboard ships in the inspected archive.",
+          "evidence": "docs/splunkbase-catalog-only-package-review-2026-12-18.md",
+          "validation": "Match recent application, security and audit entries to their original log paths and Jira node. Check for duplicate reads after rotation."
+        }
+      }
+    }
+  },
+  "domains": [
+    {
+      "key": "unix-linux",
+      "name": "Unix/Linux",
+      "aliases": [
+        "unix",
+        "nix",
+        "unix linux",
+        "*nix"
+      ],
+      "default_profile": "unix-linux-os-scripts",
+      "profiles": [
+        "unix-linux-os-scripts",
+        "linux-collectd-auditd"
+      ]
+    }
+  ],
+  "profiles": [
+    {
+      "key": "unix-linux-os-scripts",
+      "domain": "unix-linux",
+      "name": "Unix and Linux OS scripts and file inputs",
+      "status": "first_class_profile",
+      "aliases": [
+        "unix-linux",
+        "unix and linux",
+        "splunk add-on for unix and linux",
+        "splunk_ta_nix",
+        "splunk-ta-nix",
+        "ta nix",
+        "nix",
+        "833",
+        "linux secure",
+        "linux audit",
+        "auditd",
+        "scripted inputs"
+      ],
+      "add_on": {
+        "name": "Splunk Add-on for Unix and Linux",
+        "app_name": "Splunk_TA_nix",
+        "splunkbase_id": "833",
+        "latest_verified_version": "10.4.0",
+        "latest_verified_date": "December 14, 2026",
+        "min_splunk_version": "9.2",
+        "cim_version": "6.x",
+        "support": "Splunk Supported addon"
+      },
+      "role_support": {
+        "search-tier": "required",
+        "indexer": "supported",
+        "heavy-forwarder": "supported",
+        "universal-forwarder": "supported",
+        "external-collector": "none"
+      },
+      "cloud_pairing": [
+        "search-tier",
+        "heavy-forwarder",
+        "universal-forwarder"
+      ],
+      "source_types": [
+        "aix_secure",
+        "auditd",
+        "bandwidth",
+        "bash_history",
+        "config_file",
+        "cpu",
+        "df",
+        "dhcpd",
+        "fs_notification",
+        "hardware",
+        "interfaces",
+        "iostat",
+        "lastlog",
+        "linux_audit",
+        "Linux:SELinuxConfig",
+        "linux_secure",
+        "lsof",
+        "netstat",
+        "nfsiostat",
+        "openPorts",
+        "osx_secure",
+        "package",
+        "protocol",
+        "ps",
+        "time",
+        "top",
+        "Unix:CPUTime",
+        "Unix:ListeningPorts",
+        "Unix:Service",
+        "Unix:SSHDConfig",
+        "Unix:Update",
+        "Unix:Uptime",
+        "Unix:UserAccounts",
+        "Unix:Version",
+        "Unix:VSFTPDConfig",
+        "usersWithLoginPrivs",
+        "vmstat",
+        "who"
+      ],
+      "metric_source_types": [
+        "cpu_metric",
+        "df_metric",
+        "interfaces_metric",
+        "iostat_metric",
+        "ps_metric",
+        "vmstat_metric"
+      ],
+      "cim_models": [
+        "Authentication",
+        "Change",
+        "Endpoint",
+        "Inventory",
+        "Network Sessions",
+        "Performance"
+      ],
+      "commands": {
+        "install": [
+          "bash",
+          "skills/splunk-app-install/scripts/install_app.sh",
+          "--source",
+          "splunkbase",
+          "--app-id",
+          "833"
+        ],
+        "forwarder_app": [
+          "bash",
+          "skills/splunk-agent-management-setup/scripts/setup.sh",
+          "--mode",
+          "agent-manager",
+          "--deployment-app-name",
+          "Splunk_TA_nix"
+        ],
+        "uf_runtime": [
+          "bash",
+          "skills/splunk-universal-forwarder-setup/scripts/setup.sh",
+          "--help"
+        ],
+        "readiness_collect": [
+          "bash",
+          "skills/splunk-data-source-readiness-doctor/scripts/setup.sh",
+          "--phase",
+          "collect",
+          "--source-pack",
+          "linux_secure_auditd"
+        ],
+        "readiness_doctor": [
+          "bash",
+          "skills/splunk-data-source-readiness-doctor/scripts/setup.sh",
+          "--phase",
+          "doctor",
+          "--source-pack",
+          "linux_secure_auditd"
+        ],
+        "spl2_templates": [
+          "bash",
+          "skills/splunk-spl2-pipeline-kit/scripts/setup.sh",
+          "--help"
+        ]
+      },
+      "guardrails": [
+        "Install on all search heads where Unix/Linux knowledge management is required, but keep add-on visibility off on search heads to reduce accidental input execution.",
+        "Install on indexers when universal forwarders send this data directly; heavy forwarders can own parsing when they collect and forward the data.",
+        "On Universal Forwarders, enable inputs with local configuration files, not with the Splunk Web setup page.",
+        "Copy only the input stanzas you need into local/inputs.conf; do not copy the entire default inputs.conf because broad local overrides survive upgrades.",
+        "Create metric indexes before enabling metric source types.",
+        "For Splunk_TA_nix 8.8.0 and later, review nix_ta_custom_eventtype if local custom sourcetypes used to match broad legacy eventtypes.",
+        "For upgrades from older pre-6.0 deployments, review default-index changes and test outside production before rollout."
+      ],
+      "docs": [
+        "https://help.splunk.com/en/splunk-cloud-platform/get-data-in/splunk-supported-add-ons/unix-and-linux",
+        "https://splunkbase.splunk.com/app/833",
+        "https://splunk.github.io/splunk-add-on-for-unix-and-linux/Releasenotes/",
+        "https://splunk.github.io/splunk-add-on-for-unix-and-linux/Install/",
+        "https://splunk.github.io/splunk-add-on-for-unix-and-linux/Enabledataandscriptedinputs/",
+        "https://splunk.github.io/splunk-add-on-for-unix-and-linux/Sourcetypes/",
+        "https://splunk.github.io/splunk-add-on-for-unix-and-linux/SPL2/"
+      ]
+    },
+    {
+      "key": "linux-collectd-auditd",
+      "domain": "unix-linux",
+      "name": "Linux CollectD metrics and AuditD",
+      "status": "first_class_profile",
+      "aliases": [
+        "linux collectd",
+        "linux",
+        "splunk add-on for linux",
+        "splunk_ta_linux",
+        "splunk_ta_linux collectd",
+        "splunk_ta_linux auditd",
+        "splunk-ta-linux",
+        "collectd",
+        "linux:audit",
+        "3412"
+      ],
+      "add_on": {
+        "name": "Splunk Add-on for Linux",
+        "app_name": "Splunk_TA_Linux",
+        "splunkbase_id": "3412",
+        "latest_verified_version": "2.1.1",
+        "latest_verified_date": "March 30, 2026",
+        "min_splunk_version": "9.3",
+        "cim_version": "5.x",
+        "support": "Splunk Supported addon"
+      },
+      "role_support": {
+        "search-tier": "required",
+        "indexer": "supported",
+        "heavy-forwarder": "supported",
+        "universal-forwarder": "supported",
+        "external-collector": "supported"
+      },
+      "cloud_pairing": [
+        "search-tier",
+        "heavy-forwarder",
+        "universal-forwarder",
+        "external-collector"
+      ],
+      "source_types": [
+        "linux:collectd:http:json",
+        "linux:collectd:http:metrics",
+        "linux:collectd:graphite",
+        "linux:audit"
+      ],
+      "metric_source_types": [
+        "linux:collectd:http:metrics"
+      ],
+      "cim_models": [
+        "Authentication",
+        "Change",
+        "Endpoint"
+      ],
+      "itsi_models": [
+        "Operating System Module"
+      ],
+      "commands": {
+        "install": [
+          "bash",
+          "skills/splunk-app-install/scripts/install_app.sh",
+          "--source",
+          "splunkbase",
+          "--app-id",
+          "3412"
+        ],
+        "hec": [
+          "bash",
+          "skills/splunk-hec-service-setup/scripts/setup.sh",
+          "--sourcetype",
+          "linux:collectd:http:json"
+        ],
+        "readiness_collect": [
+          "bash",
+          "skills/splunk-data-source-readiness-doctor/scripts/setup.sh",
+          "--phase",
+          "collect",
+          "--source-pack",
+          "linux_secure_auditd"
+        ],
+        "readiness_doctor": [
+          "bash",
+          "skills/splunk-data-source-readiness-doctor/scripts/setup.sh",
+          "--phase",
+          "doctor",
+          "--source-pack",
+          "linux_secure_auditd"
+        ]
+      },
+      "guardrails": [
+        "This add-on is the CollectD and AuditD path, not the same package as Splunk_TA_nix.",
+        "For metrics, use HEC with linux:collectd:http:metrics and create a metrics index before routing data to it.",
+        "For HEC JSON events, set the HEC source type to linux:collectd:http:json.",
+        "For Graphite over TCP, set the TCP source type to linux:collectd:graphite; TCP cannot collect metrics.",
+        "For AuditD file or TCP collection, use source type linux:audit and set auditd log_format=ENRICHED for CIM mapping.",
+        "Do not use Deployment Server to deploy configured credential-bearing copies of this add-on to many forwarders; the official docs flag credential-vault and duplicate collection risks.",
+        "The Splunkbase compatibility table for version 2.1.1 is newer than parts of the GitHub Pages release-note compatibility text; verify compatibility in Splunkbase before pinning an older platform."
+      ],
+      "docs": [
+        "https://help.splunk.com/en/splunk-cloud-platform/get-data-in/splunk-supported-add-ons/linux",
+        "https://splunkbase.splunk.com/app/3412",
+        "https://splunk.github.io/splunk-add-on-for-linux/",
+        "https://splunk.github.io/splunk-add-on-for-linux/Releasenotes/",
+        "https://splunk.github.io/splunk-add-on-for-linux/Install/",
+        "https://splunk.github.io/splunk-add-on-for-linux/Configure/",
+        "https://splunk.github.io/splunk-add-on-for-linux/Configure2/",
+        "https://splunk.github.io/splunk-add-on-for-linux/Configure3/",
+        "https://splunk.github.io/splunk-add-on-for-linux/Configure4/",
+        "https://splunk.github.io/splunk-add-on-for-linux/Sourcetypes/"
+      ]
+    }
+  ]
+}

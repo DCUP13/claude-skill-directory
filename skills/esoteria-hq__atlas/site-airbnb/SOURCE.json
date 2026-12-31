@@ -1,0 +1,12 @@
+{
+  "name": "site-airbnb",
+  "sources": [
+    {
+      "origin": "built-in",
+      "skill": "site-playbooks-airbnb (managed)",
+      "files": [
+        "SKILL.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Splunk AppDynamics APM Setup"
+  short_description: "Render AppDynamics APM and instrumentation plans"
+  default_prompt: "Use $splunk-appdynamics-apm-setup to render AppDynamics APM, serverless, OTel, and instrumentation plans."

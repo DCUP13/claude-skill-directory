@@ -1,0 +1,74 @@
+<!--
+版式骨架 · 上下对比（前 → 后 / 原料 → 成品 / 用之前 → 用之后 / 普通款 vs 本品）——起点，不是成品；长相全部来自 theme.css 的主题变量。
+
+适用内容形态：一句话里有两样东西要同屏比，而且两样都有画面：变化前后、原料与成品、旧做法与新做法、别家常见情况与本品。
+别用：两样里有一样没画面（用画中画或字卡）；超过两样（用宫格或步骤条）；
+      拿竞品品牌或"某某平替"做对比（合规自查默认不用，客户确认有依据、有授权才用）；效果对比要有真实素材，不用 AI 生成"之后"。
+
+结构：底轨画面（"前"）先满幅不动，与窗口外同一画面、进窗不跳；说到"后"之前 0.3 秒收进上半，
+      收到位后"后"的画面在下半淡入（任一时刻画面不重叠）；两半各挂一个标签，分界处一枚连接标（→ / VS）。
+
+要替换的地方：
+  1. 规格段 id / stage / window：用 scaffold 产出的值覆盖，别手改；
+  2. slots.after 的 pin：下半那段素材（shots 选片）；before 绑底轨（ref-lane），底轨这段就是"前"时不用改；
+  3. anchors：before = 说到"前"的词，after = 说到"后"的词，从原句逐字抄；
+  4. 屏上文本 {{…}}：两个标签（用口播里的叫法，2–6 个字）、连接标（→ 或 VS）；
+  5. #cap 的 class：换成工程字幕同款的字幕类。
+
+槽位怎么绑：before = ref-lane（底轨 track 0 在这段的画面）；"前"也要另挑时改成 own，照 after 的写法。
+            after = own，starts_at 指向 after 锚点（说到才开始播，之前定格首帧但不可见）。subs 不用也留着。
+
+横屏（1920×1080）：改成左右对比——stage 换 [1920,1080]；TOP 改 [0,0,954,1080]、BOT 改 [966,0,954,1080]，
+        标签放各自左上，连接标放竖向分界中点 (960, 540)；#cap 用工程字幕类的横屏位置。
+-->
+<script type="application/x-cp-spec">
+{
+  "id": "cp-wNN",
+  "stage": [1080, 1920],
+  "window": [0, 4],
+  "takeover": ["subtitles", "overlay"],
+  "slots": {
+    "before": { "bind": { "kind": "ref-lane", "role": "b-roll" }, "label": "{{前：底轨画面}}", "pin": { "track": 0 } },
+    "after": { "bind": { "kind": "own", "facet": "{{后的画面}}", "starts_at": "after" }, "label": "{{后}}",
+               "pin": { "material": "{{素材 id}}", "src_in_ms": 0, "dur_t": 3, "starts_at": "after" } },
+    "subs": { "bind": { "kind": "text", "source": "subtitles" }, "label": "字幕" }
+  },
+  "anchors": {
+    "before": ["{{句 id}}", "{{说到前的词}}"],
+    "after": ["{{句 id}}", "{{说到后的词}}"]
+  }
+}
+</script>
+<style>
+  .lo-tag { height: 76px; line-height: 76px; padding: 0 30px; border-radius: 8px; white-space: nowrap;
+    background: color-mix(in srgb, var(--bg) 86%, transparent); color: var(--ink);
+    font-family: var(--font); font-weight: 700; font-size: 44px; letter-spacing: .06em; }
+  .lo-tag.hot { background: var(--accent); color: var(--bg); }
+  .lo-join { width: 124px; height: 124px; line-height: 124px; border-radius: 62px; text-align: center; white-space: nowrap;
+    background: var(--accent); color: var(--bg); font-family: var(--font-serif); font-weight: 800; font-size: 52px; }
+  #cap { left: 60px; width: 960px; top: 1613px; height: auto; white-space: normal; line-height: 1.4; }
+</style>
+<div class="bed"></div>
+<div data-slot="before" data-z="10" data-fit="cover"></div>
+<div data-slot="after" data-z="11" data-fit="cover"></div>
+<div id="lo-ta" class="lo-tag" data-layer="front">{{前的标签}}</div>
+<div id="lo-tb" class="lo-tag hot" data-layer="front">{{后的标签}}</div>
+<div id="lo-join" class="lo-join" data-layer="front">{{→ 或 VS}}</div>
+<div id="cap" class="cap" data-layer="front"></div>
+<script>
+const { A, prog, at, mix, place, look, caption, ease } = CP;
+const FULL = [0, 0, 1080, 1920];
+/* 上下各一半，中间 12 像素缝露出底色 */
+const TOP = [0, 0, 1080, 954], BOT = [0, 966, 1080, 954];
+CP.render = (t) => {
+  const k1 = prog(t, A("after") - 0.35, 0.3, ease.inOut);
+  const k2 = prog(t, A("after") - 0.05, 0.3, ease.out);
+  at("before", mix(FULL, TOP, k1), 1);
+  at("after", BOT, k2);
+  place("lo-ta", 40, 170, prog(t, A("before") - 0.1, 0.3, ease.out));
+  place("lo-tb", 40, 1006, k2);
+  look("lo-join", k2, 0, 0, 0.8 + 0.2 * k2);
+  place("lo-join", 478, 898, k2);
+  caption("cap", "subs", t, []);
+};
+</script>

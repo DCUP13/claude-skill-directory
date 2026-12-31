@@ -1,0 +1,12 @@
+{
+  "name": "site-usps",
+  "sources": [
+    {
+      "origin": "built-in",
+      "skill": "site-playbooks-usps (managed)",
+      "files": [
+        "SKILL.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "forget",
+  "sources": [
+    {
+      "origin": "built-in",
+      "skill": "forget",
+      "files": [
+        "SKILL.md"
+      ]
+    }
+  ]
+}

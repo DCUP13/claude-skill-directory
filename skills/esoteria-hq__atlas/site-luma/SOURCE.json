@@ -1,0 +1,12 @@
+{
+  "name": "site-luma",
+  "sources": [
+    {
+      "origin": "built-in",
+      "skill": "site-playbooks-luma (managed)",
+      "files": [
+        "SKILL.md"
+      ]
+    }
+  ]
+}

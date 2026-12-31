@@ -1,0 +1,12 @@
+{
+  "name": "site-ebay",
+  "sources": [
+    {
+      "origin": "built-in",
+      "skill": "site-playbooks-ebay (managed)",
+      "files": [
+        "SKILL.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "site-ups",
+  "sources": [
+    {
+      "origin": "built-in",
+      "skill": "site-playbooks-ups (managed)",
+      "files": [
+        "SKILL.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+ "slug": "vlog-edit",
+ "source_path": "GetEdge original (written 2026-09-23; no upstream)",
+ "note": "Original GetEdge work, distilled from a production pipeline used to edit real vlog shorts and a product launch reel. The cut judge, the editing grammar and every enforced rule come from real renders that were reviewed, called broken, fixed and re-judged. No code was copied from another project. Fonts are not bundled: `vlog.py setup` downloads Inter 4.1 (SIL Open Font License) from its official release. Map tiles come from OpenStreetMap at render time and must be attributed on screen.",
+ "license": {
+  "spdx": "Apache-2.0",
+  "licensed_work": "the whole of this bundle: every file listed in copy_files, and this record",
+  "copyright_holder": "Floom",
+  "license_file": "LICENSE",
+  "license_file_sha256": "d0d0b1377c7be4c0094f0a1e0a84c4bb2c4d3c2a4d1c0355eb7cfe118d3bf1f1",
+  "applied": "2026-09-23",
+  "note": "Floom owns this bundle and licenses it to you under Apache-2.0. The licence terms in LICENSE are the upstream Apache-2.0 bytes unmodified; only the appendix copyright line names the holder."
+ },
+ "hash_scope": "Each hash below is taken over the file list beside it, as path:sha256 in path order. copy_files does not list DERIVATION.json, because a record cannot contain its own hash.",
+ "copy_files_sha256": "e791b4fa630735f145fd40ed2385ded685e2fb907a16a1b1e35e3ca382c273cb",
+ "copy_files": [
+  {
+   "path": "LICENSE",
+   "sha256": "d0d0b1377c7be4c0094f0a1e0a84c4bb2c4d3c2a4d1c0355eb7cfe118d3bf1f1",
+   "size_bytes": 10756
+  },
+  {
+   "path": "SKILL.md",
+   "sha256": "8e1cf0362d920310fc5b85a7e258f549700a32862f7c208231d9960017ba1032",
+   "size_bytes": 6172
+  },
+  {
+   "path": "references/edit-json.md",
+   "sha256": "0851962710d7e3899f3de1dbe6c9dbf2b92a3d073f302ea64ddbbf5d23e6a1f8",
+   "size_bytes": 4571
+  },
+  {
+   "path": "references/editing-grammar.md",
+   "sha256": "14041a086370100e8f483fb8dfde0cfc0083e539c5e045fa47a8d1077bf0ac92",
+   "size_bytes": 3980
+  },
+  {
+   "path": "references/judges.md",
+   "sha256": "5a68119fdccdfa2e4254e813f459c0a9acf6299c594292ba85f684d007ab32f8",
+   "size_bytes": 3459
+  },
+  {
+   "path": "scripts/judge_cut.py",
+   "sha256": "87adfc3110986820892efe5e2f65263865ffd9e4c38daafd996f6ba796d14476",
+   "size_bytes": 11003
+  },
+  {
+   "path": "scripts/look.py",
+   "sha256": "5c878f1736f453fefa83e37cc1538e638df249eeb724945aa330dfce6f4caea3",
+   "size_bytes": 27246
+  },
+  {
+   "path": "scripts/requirements.txt",
+   "sha256": "2597ff753dcea95a1e937e2c8b66ad8c2023b7b4ff60101a1ee1525d868de2ac",
+   "size_bytes": 45
+  },
+  {
+   "path": "scripts/vlog.py",
+   "sha256": "44b11ab6dacba163c8628cb3e4d2f8d0fc0f819d97537f549840c8d33ee1d030",
+   "size_bytes": 45595
+  },
+  {
+   "path": "tests/test_smoke.py",
+   "sha256": "dd2ab71eb080a2c9f39371c4fd251b349e0ebd7cc94f83ff1768fdd072907be2",
+   "size_bytes": 2718
+  }
+ ],
+ "dropped_files": [],
+ "edits": []
+}

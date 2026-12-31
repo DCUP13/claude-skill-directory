@@ -1,0 +1,39 @@
+{
+  "signal": [
+    {
+      "name": "clk",
+      "wave": "p.."
+    },
+    {
+      "name": "reset",
+      "wave": "10."
+    },
+    {
+      "name": "en",
+      "wave": "010"
+    },
+    {
+      "name": "d",
+      "wave": "===",
+      "data": [
+        "0",
+        "60",
+        "165"
+      ]
+    },
+    {
+      "name": "q",
+      "wave": "==.",
+      "data": [
+        "0",
+        "60"
+      ]
+    }
+  ],
+  "config": {
+    "hscale": 2
+  },
+  "head": {
+    "tick": 0
+  }
+}

@@ -1,0 +1,84 @@
+<!-- Reference layout only. Write a new page in the user's language. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HTML Explain</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #faf9f7;
+      --fg: #1a1a1a;
+      --muted: #444444;
+      --surface: #ffffff;
+      --border: #d4d0c8;
+      --code-bg: #f0eeea;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1a1a1a;
+        --fg: #e8e6e3;
+        --muted: #a8a29e;
+        --surface: #262422;
+        --border: #3f3a36;
+        --code-bg: #2a2826;
+      }
+    }
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.55;
+      background: var(--bg);
+      color: var(--fg);
+    }
+    main {
+      max-width: 42rem;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+    h1 { font-size: 1.75rem; line-height: 1.2; margin: 0 0 0.5rem; }
+    .one-liner { margin: 0 0 1.75rem; color: var(--muted); }
+    h2 { font-size: 1.05rem; margin: 1.5rem 0 0.4rem; }
+    p, ul { margin: 0.4rem 0; }
+    code {
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      background: var(--code-bg);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1><!-- title --></h1>
+    <p class="one-liner"><!-- one sentence under the title --></p>
+
+    <section id="what-changed">
+      <h2>What changed</h2>
+      <p><!-- placeholder --></p>
+      <!-- Link convention: <a href="https://example.com/group/project/-/merge_requests/123" target="_blank" rel="noopener noreferrer">MR !123</a> -->
+      <!-- Static image zoom example: <a href="./evidence/shot-1.png" target="_blank" rel="noopener noreferrer"><img src="./evidence/shot-1.png" alt="Screenshot"></a> -->
+    </section>
+
+    <section id="why-it-matters">
+      <h2>Why it matters</h2>
+      <p><!-- placeholder --></p>
+    </section>
+
+    <section id="key-files">
+      <h2>Key files / areas</h2>
+      <p><!-- placeholder --></p>
+    </section>
+
+    <section id="risks">
+      <h2>Risks / follow-ups</h2>
+      <p><!-- placeholder --></p>
+    </section>
+
+    <section id="how-to-verify">
+      <h2>How to verify</h2>
+      <p><!-- placeholder --></p>
+    </section>
+  </main>
+</body>
+</html>

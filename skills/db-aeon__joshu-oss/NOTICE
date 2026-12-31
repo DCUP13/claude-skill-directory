@@ -1,0 +1,38 @@
+Joshu Box Stack
+Copyright (c) 2025–2026 Project Aeon Inc. and contributors
+
+Licensed under AGPL-3.0 OR Joshu Commercial License — see LICENSE, AGPL-3.0.txt,
+and COMMERCIAL_LICENSE.md (notice).
+
+---
+
+Third-Party Notices
+
+This product includes or depends on software from third parties. See
+docs/THIRD_PARTY.md for the full list. Key components:
+
+  ArozOS — GNU General Public License v3.0
+    Upstream: https://github.com/tobychui/arozos
+    Joshu modifications: patches/arozos/
+
+  Hermes Agent — see upstream license at pinned ref in deploy/RELEASE.json
+    Joshu modifications: scripts/hermes-*.patch
+
+  Excalidraw (fork) — see vendor/excalidraw/LICENSE
+    Remote: https://github.com/db-aeon/excalidraw
+
+  patch-package / http-proxy patch — see patches/http-proxy+1.18.1.patch
+
+  Tango icon set — public domain (icon mappings in JDL when branded)
+
+  ONLYOFFICE Docs Community 10.0.0 — GNU Affero General Public License v3.0
+    Upstream: https://github.com/ONLYOFFICE/DocumentServer (tag v10.0.0)
+    Installed unchanged from the Debian package of ONLYOFFICE (deploy/Dockerfile,
+    ONLYOFFICE_VERSION). No trademark rights are granted.
+
+The combined Docker image is an aggregate of separately licensed components.
+Joshu-owned application code is offered as subservices loaded into ArozOS.
+
+A Joshu commercial license (if any) covers Project Aeon-owned Joshu code and
+brand/design rights where applicable. It does not relicense third-party GPL,
+AGPL, MIT, Apache, or other upstream components.

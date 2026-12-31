@@ -1,0 +1,22 @@
+{
+  "name": "watch-on-x",
+  "exact_copy": true,
+  "sources": [
+    {
+      "origin": "template",
+      "template": "sell-bot",
+      "skill": "watch-on-x",
+      "category": "Sales",
+      "exact_copy": true,
+      "appearances": [
+        "sell-bot"
+      ],
+      "files": [
+        "SKILL.md"
+      ],
+      "sha256": {
+        "SKILL.md": "1969abb592c638d64df6aded35a792bff65356f5c348ff3bc633d965f8692b00"
+      }
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Splunk Observability SLO Setup"
+  short_description: "Render Observability SLO plans and handoffs"
+  default_prompt: "Use $splunk-observability-slo-setup to render focused Observability SLO intents and deep workflow handoffs."

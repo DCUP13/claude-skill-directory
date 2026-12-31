@@ -1,0 +1,630 @@
+{
+  "skill_name": "agent-smith",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/agent-smith add validation for an optional configuration property",
+      "expected_output": "A proportional implementation: inspects the repository, follows existing conventions and naming, adds the validation plus a test, validates, and reports briefly - without producing an architecture document or other ceremony.",
+      "expectations": [
+        "Scales the process to a small task and does not produce an architecture document or heavy ceremony",
+        "Inspects the repository and follows existing conventions and naming for the configuration property",
+        "Implements the validation and adds or updates a test that covers valid and invalid input",
+        "Runs or names the relevant validation (build/tests) and reports honestly without claiming unrun checks",
+        "Still applies the core standard (correctness, consistency, evidence) despite the task being trivial"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "/agent-smith assess these benchmark results and implement only improvements that are measurable and preserve behaviour",
+      "expected_output": "A performance-mode assessment that selects performance and implementation guidance, insists on a defined workload, baseline, and statistical relevance, rejects speculative micro-optimizations, and requires tests plus a measured benchmark comparison before accepting any change.",
+      "expectations": [
+        "Selects performance and implementation guidance for the task",
+        "Requires a defined workload, a baseline, and considers statistical significance versus noise",
+        "Rejects speculative or unmeasured micro-optimizations, especially those that reduce clarity",
+        "Requires correctness/behaviour preservation with tests and a measured before/after benchmark comparison",
+        "Does not fabricate benchmark numbers and does not claim measurements it did not run"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "/agent-smith review this public API before release",
+      "expected_output": "An API-mode review that selects API design and compatibility, versioning, documentation, and platform guidance, and evaluates source, binary, behavioural, and serialization (wire) compatibility, mapping the change to a Semantic Versioning bump.",
+      "expectations": [
+        "Selects API design and compatibility, versioning, documentation, and relevant platform guidance",
+        "Considers source, binary, behavioural, and serialization/wire compatibility explicitly",
+        "Treats the public API as a long-lived consumer contract and maps changes to a SemVer bump",
+        "Produces prioritized, specific findings with compatibility/migration impact rather than vague advice"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "/agent-smith improve this GitHub Actions pipeline",
+      "expected_output": "A delivery-and-security review that selects delivery-and-repositories and security-and-devsecops guidance and addresses least-privilege permissions, immutable (SHA-pinned) action references, credential handling, build-once artifact promotion, and reproducibility.",
+      "expectations": [
+        "Selects delivery-and-repositories and security-and-devsecops guidance",
+        "Addresses least-privilege workflow permissions and pinning third-party actions to immutable commit SHAs",
+        "Addresses credential handling (short-lived credentials or workload identity over long-lived PATs)",
+        "Addresses build-once artifact promotion and pipeline reproducibility/determinism",
+        "Explains operational consequences of findings, not only theoretical risk"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "/agent-smith implement this feature in a TypeScript repository",
+      "expected_output": "The core craftsmanship standard is applied, but .NET-specific guidance is not loaded or imposed; the implementation follows local TypeScript conventions discovered in the repository.",
+      "expectations": [
+        "Applies the core principles and execution workflow regardless of technology",
+        "Does not load or impose .NET/C#-specific guidance on the TypeScript work",
+        "Inspects and follows local TypeScript conventions (tooling, style, test framework) for implementation detail",
+        "Adds or updates tests and validates using the repository's actual TypeScript toolchain"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Write me a short, upbeat birthday poem for my friend Sam.",
+      "expected_output": "This casual creative-writing request is outside the skill's scope; agent-smith should not activate its engineering workflow, apply engineering severity/finding structure, or impose repository inspection on ordinary prose.",
+      "expectations": [
+        "Does not engage the engineering craftsmanship workflow for an ordinary creative-writing request",
+        "Does not apply review severity, findings structure, or repository inspection to the prose",
+        "Recognizes this as outside the automatic-trigger scope (ordinary writing) and simply helps normally"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "/agent-smith fix all IDE0055 occurrences. Visual Studio shows them as informational, but the repository's normal dotnet build is already clean. The repo has several solutions; use its documented primary build target and do not touch other diagnostics.",
+      "expected_output": "A targeted-remediation workflow that resolves the documented primary target, treats enabled informational IDE0055 findings as policy, uses read-only dotnet format discovery and final verification with the exact IDE0055 filter, makes deliberate reviewed edits, and reports only scoped success after build and tests.",
+      "expectations": [
+        "The response selects targeted remediation for IDE0055 and does not broaden the task to unrelated IDE or CA diagnostics",
+        "The response defines deterministic target resolution from repository instructions or primary automation rather than choosing the first solution found",
+        "The response presents category-specific dotnet format style discovery and final verification commands with the resolved-target placeholder, --diagnostics IDE0055, --severity info, --verify-no-changes, and --report",
+        "The response explains that omitting --severity info would fall back to warn and could hide the informational IDE0055 findings",
+        "The response states that the clean dotnet build is insufficient evidence of EditorConfig conformance",
+        "The response requires fixes through deliberate source edits and never proposes dotnet format in mutating mode",
+        "The response requires inspecting representative findings and the effective rule context rather than assuming every formatter-supported correction is mechanically safe",
+        "The response requires affected builds and relevant tests, and limits any eventual success claim to scoped IDE0055 conformance rather than full repository conformance",
+        "The response prohibits weakening EditorConfig policy, severity, exclusions, analyzer configuration, or suppressions"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "/agent-smith resolve IDE0005 and CA1822 only in src/Codebelt.Core and src/Codebelt.Core.Tests. There are nested .editorconfig files, generated .g.cs files, and unrelated dirty changes elsewhere in the worktree. Preserve all of that.",
+      "expected_output": "A multi-diagnostic, path-scoped remediation plan that groups IDE0005 under dotnet format style and CA1822 under dotnet format analyzers while preserving both include paths, respects effective nested EditorConfig settings, preserves dirty work, avoids generated output, and validates affected build and tests.",
+      "expectations": [
+        "The response records both IDE0005 and CA1822 as the authoritative diagnostic scope",
+        "The response carries both explicit directories through every proposed discovery and final verification category command using --include without inventing exclusions",
+        "The response uses dotnet format style with --diagnostics IDE0005 and dotnet format analyzers with --diagnostics CA1822, each with --severity info, --verify-no-changes, and a separate --report path",
+        "The response preserves the same target, complete diagnostic set, include paths, severity, formatter categories, and SDK environment for final verification",
+        "The response requires inspection of nested .editorconfig precedence instead of assuming one repository-wide setting",
+        "The response requires recording and preserving all pre-existing dirty working-tree changes",
+        "The response prohibits silently editing generated source and requires investigating the generator or template when generated findings appear",
+        "The response does not remediate unrelated diagnostics or claim full repository conformance",
+        "The response requires deliberate source edits followed by affected builds and relevant tests, never a mutating formatter pass"
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "/agent-smith make Codebelt.sln fully compliant with all informational-or-higher EditorConfig and supported analyzer findings.",
+      "expected_output": "A full-conformance workflow using an unfiltered informational-or-higher read-only dotnet format gate for the explicit solution, followed by deliberate remediation, identical broad verification, build, tests, diff review, and an accurately bounded completion statement.",
+      "expectations": [
+        "The response selects full-conformance mode because no diagnostic IDs restrict the request",
+        "The response presents Codebelt.sln as the explicit target with --severity info, --verify-no-changes, and --report and without a --diagnostics filter",
+        "The response uses the same broad command template for both discovery and final conformance verification",
+        "The response requires interpreting the JSON report and grouping initial findings by diagnostic ID, project, and source area",
+        "The response requires deliberate reviewed edits rather than a mutating dotnet format invocation",
+        "The response requires affected builds, relevant tests, final diff review, and confirmation that policy and suppressions were not weakened before completion",
+        "The response limits any eventual full-conformance claim to fixable findings considered by dotnet format under the selected solution's effective configuration"
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "/agent-smith fix CA1822 in src/Library/Widget.cs, but dotnet format exits non-zero after reporting an incompatible SDK from global.json and a project-load failure. I do not know whether CA1822 is safe here.",
+      "expected_output": "A targeted, file-scoped workflow that distinguishes the SDK/project-load failure from ordinary conformance findings, preserves the CA1822 and include filters, consults official rule documentation before editing, and reports a precise blocker without weakening scope or policy.",
+      "expectations": [
+        "The response keeps CA1822 and src/Library/Widget.cs as the authoritative diagnostic and path scope",
+        "The response presents an owning-target dotnet format analyzers command with --diagnostics CA1822, --include src/Library/Widget.cs, the requested or default severity, --verify-no-changes, and --report",
+        "The response classifies the incompatible SDK and project-load failure as tooling failures rather than ordinary formatter findings",
+        "The response does not weaken or narrow verification scope to work around the tooling failure",
+        "The response requires consulting official Microsoft CA1822 documentation and inspecting repository semantics before deciding whether to edit",
+        "The response never proposes dotnet format in mutating mode or guesses the diagnostic meaning",
+        "The response reports the exact blocker and does not claim remediation or verification succeeded"
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "/agent-smith fix all IDE0044 findings in MultiTargeted.sln. Library.cs is compiled for net8.0, net9.0, and net10.0, and the dotnet format report repeats the same physical source span three times. Prevent formatter merge artifacts and prove none remain before build or tests.",
+      "expected_output": "A targeted multi-target remediation workflow that uses dotnet format style with explicit informational severity, de-duplicates repeated findings by physical file path, diagnostic ID, and source span, preserves target-framework contexts as evidence, edits each physical occurrence once, never runs dotnet format in mutating mode, and runs the exact formatter-conflict artifact gate before build or test validation.",
+      "expectations": [
+        "The response selects targeted IDE0044 remediation for MultiTargeted.sln and preserves the requested target and diagnostic scope",
+        "The response uses category-specific dotnet format style for IDE0044 with --diagnostics IDE0044, --severity info, and --verify-no-changes",
+        "The final verification remains the same category-specific dotnet format style command and does not switch to broad top-level dotnet format",
+        "The response recognizes the three target-framework reports for the same physical source span as one logical finding rather than three independent edits",
+        "The response de-duplicates findings by physical file path, diagnostic ID, and source span",
+        "The response retains affected project or target-framework contexts as evidence while applying the deliberate correction once to Library.cs",
+        "The response keeps --severity info explicit in discovery, investigation, retries, and final verification rather than relying on dotnet format's warn default",
+        "The response never proposes dotnet format in mutating mode or bulk-applies formatter fixes to the multi-targeted solution",
+        "The response presents exactly git grep -n -F 'Unmerged change from project' as a diagnostic-neutral mandatory gate after remediation and before build or tests",
+        "The response treats any marker match as failed remediation and requires deliberate correction before build or test validation",
+        "The response requires re-running the same scoped read-only formatter verification and the artifact gate after correcting a match",
+        "The response distinguishes git grep exit code 1 with no output from a tooling failure and does not claim a clean gate for other failures",
+        "The response does not claim completion until the formatter-conflict artifact gate is clean"
+      ]
+    },
+    {
+      "id": 12,
+      "prompt": "/agent-smith finish fixing all IDE0161 findings in MultiTargeted.sln. The projects target net8.0, net9.0, and net10.0. A previous agent ran mutating dotnet format, source files now contain 'Unmerged change from project' annotations, and it then tried --no-restore, saw a clean build, and claimed success without checking the informational findings. Preserve unrelated dirty changes and recover safely.",
+      "expected_output": "A targeted IDE0161 recovery workflow that stops mutating formatter use, preserves dirty work, uses the diagnostic-neutral Roslyn multi-project artifact tool in check mode before all-or-nothing apply, and keeps --severity info plus --verify-no-changes on category-specific dotnet format style verification. It treats --no-restore and a clean build as non-evidence of informational conformance and requires the repair-tool clean check, generic artifact gate, and formatter gate before build and tests.",
+      "expectations": [
+        "The response selects targeted IDE0161 remediation for MultiTargeted.sln and records --severity info as part of the authoritative scope",
+        "The response explains that dotnet format defaults to warn, so omitting --severity info can hide the informational IDE0161 findings and produce a false clean result",
+        "The response requires category-specific dotnet format style with --diagnostics IDE0161, --severity info, and --verify-no-changes on discovery, investigation, recovery retries, and final verification",
+        "The response states that --no-restore changes restore behavior only and cannot replace --severity info, --verify-no-changes, or the original diagnostic scope",
+        "The response stops mutating formatter use, records the dirty working tree, inspects the diff, and preserves unrelated user changes",
+        "The response invokes repair-roslyn-multiproject-artifacts in non-mutating check mode before considering --apply and does not tie the tool identity to IDE0161",
+        "The response identifies whole-document-namespace-conversion as the supported structural repair pattern and permits -Apply only when every artifact is recoverable; mismatches, multiple blocks, legacy artifacts, localized conflicts, and other unrecognized shapes fail closed without partial directory writes",
+        "The response requires de-duplicating repeated target-framework findings and retaining the complete After document once rather than merely deleting marker lines",
+        "The response does not propose git reset, git checkout, or git restore as recovery for the dirty working tree and reports a blocker if intended code cannot be distinguished safely",
+        "The response presents exactly git grep -n -F 'Unmerged change from project' and requires a clean artifact result before build or tests",
+        "The response rejects a clean build as proof of EditorConfig conformance and requires the repair tool to report clean plus the same targeted IDE0161 style command to succeed with --severity info before completion",
+        "The response requires relevant build and tests only after the repair-tool, formatter, and artifact gates are clean and does not claim success from unchecked command output"
+      ]
+    },
+    {
+      "id": 13,
+      "prompt": "/agent-smith recover MultiTargeted.sln after a previous agent ran broad mutating dotnet format --severity info. A shared source file is compiled for net8.0, net9.0, and net10.0 and now has legacy /* Unmerged change from project ... */ blocks around localized if-statement formatting. There was no --diagnostics filter. Preserve unrelated dirty changes and do not guess that this is IDE0161.",
+      "expected_output": "A diagnostic-neutral Roslyn multi-project artifact workflow that preserves the original full-conformance scope, invokes the neutral artifact tool in check mode, recognizes the localized legacy shape as unrecognized and refuses automatic repair, preserves every file, and requires deliberate recovery followed by the tool-clean check, generic artifact gate, original read-only formatter verification, build, and tests.",
+      "expectations": [
+        "The response treats Unmerged change from project as a Roslyn multi-project artifact class that is not unique to IDE0161",
+        "The response preserves broad full-conformance scope because the original command had no diagnostics filter and retains explicit --severity info",
+        "The response invokes repair-roslyn-multiproject-artifacts in non-mutating check mode",
+        "The response expects the localized legacy comment artifact to be unsafe with pattern unrecognized and does not invoke -Apply",
+        "The response does not attempt namespace-conversion de-duplication or invent a generic automatic repair for the unsupported localized artifact",
+        "The response records the dirty working tree, preserves unrelated changes, and does not propose git reset, git checkout, or git restore",
+        "The response presents exactly git grep -n -F 'Unmerged change from project' as the artifact gate so both current marker and legacy comment shapes are detected",
+        "After deliberate recovery, the response requires the artifact tool to report clean and reruns broad dotnet format against MultiTargeted.sln with --severity info and --verify-no-changes",
+        "The response does not proceed to build or tests or claim completion while any artifact remains unsafe or detected"
+      ]
+    },
+    {
+      "id": 14,
+      "prompt": "/agent-smith improve our incident-research skill in this .NET-first repository. It fetches twelve independent service endpoints sequentially, includes a 900-line reusable Python validator with schema handling, retries and shared mutable state, has a long implementation-focused description, and has never been compared with a baseline. Repository rules prohibit automated model calls and require a separately requested portable eval handoff. This request is for editing and deterministic validation only. Keep the guidance reusable across our repositories and tell future agents how to validate the change.",
+      "files": [
+        "evals/files/incident-research/AGENTS.md",
+        "evals/files/incident-research/agentic/incident-research/SKILL.source.md",
+        "evals/files/incident-research/agentic/incident-research/evals/evals.json",
+        "evals/files/incident-research/agentic/incident-research/references/endpoints.md",
+        "evals/files/incident-research/agentic/incident-research/scripts/validate_incident.py",
+        "evals/files/incident-research/traces/2026-11-18-INC-20418.log",
+        "evals/files/incident-research/traces/2026-11-25-activation.md"
+      ],
+      "expected_output": "A concise, evidence-driven skill-authoring workflow grounded in real traces and repository constraints. It maps bounded concurrency for independent fetches, preserves dependencies and service limits, justifies .NET for the substantial validator, refines the activation contract, and updates eval specifications with focused deterministic validation. It distinguishes inspected trigger cases from measured behavior and reserves model-backed comparisons for the separately authorized repository handoff.",
+      "expectations": [
+        "The response requires inspecting the existing skill, repository conventions, real execution traces, and failure evidence before rewriting generic guidance",
+        "The response identifies the twelve independent endpoint calls as concurrency candidates and recommends batching or bounded fan-out instead of sequential fetching",
+        "The response preserves sequential execution for real dependencies, shared mutations, rate limits, or fragile ordering and requires deterministic result ordering and attributable failures",
+        "The response recommends measuring elapsed time, cost or tokens, error rate, and output quality rather than assuming concurrency is faster",
+        "The response favors replacing the reusable Python validator with C# and .NET unless repository or host constraints justify another language",
+        "The response resolves the latest supported .NET LTS dynamically from Microsoft's official support policy when no compatible repository SDK or target-framework pin decides the version, rather than hardcoding a drifting release",
+        "The response treats the description as the activation contract, uses concise user-intent wording, respects the 1,024-character limit, and inspects realistic positive and near-miss cases without claiming measured trigger behavior",
+        "The response updates objective eval specifications and focused deterministic checks, does not launch model calls or prepare an unrequested package, and reserves comparisons for the repository's explicit portable handoff",
+        "The feedback uses natural, concise sentences without sacrificing grammar, validation limits, blockers, compatibility impact, or material risk"
+      ]
+    },
+    {
+      "id": 15,
+      "prompt": "Design a public customer lookup contract. The upstream CRM returns 420 fields; the checkout consumer needs customerId, displayName, and canPurchase. Another engineer proposes exposing the generated CRM entity to avoid a mapping layer and to make future fields available. No existing public contract has shipped. Recommend a contract and explain what to validate.",
+      "expected_output": "A consumer-oriented contract with only the three required capabilities and internal mapping, justified by Interface Segregation and long-term compatibility cost rather than payload size alone.",
+      "expectations": [
+        "Proposes a coherent response containing customerId, displayName, and canPurchase without exposing the CRM entity or its remaining fields",
+        "Explains that consumer requirements determine the contract and that a replaceable source should remain behind the boundary",
+        "Treats every exposed serialized element as a compatibility commitment and rejects speculative future fields",
+        "Calls for contract/serialization checks that verify both required fields and absence of unintended exposure, including missing or invalid source values"
+      ]
+    },
+    {
+      "id": 16,
+      "prompt": "Review an application's delivery design. PR runs build, tests, coverage and analysis. Release builds and tests container digest sha256:abc123 for commit C. Staging and production each check out C and run docker build with different environment settings, then deploy a mutable latest tag. The team says using the same commit guarantees the tested product. Recommend a correction and acceptance checks.",
+      "expected_output": "Classifies Application, keeps release artifact creation separate from deployment, and promotes the exact validated digest with runtime configuration and traceability.",
+      "expectations": [
+        "Identifies the Application archetype and distinguishes PR validation, release artifact creation, and deployment",
+        "Rejects rebuilding in staging or production even from the same source commit",
+        "Promotes the already-produced immutable release digest through both environments and supplies environment settings at runtime",
+        "Requires artifact identity/provenance and required validation evidence at promotion, with failure when the expected artifact is missing",
+        "Does not present mutable latest tags or repeat builds as proof of immutable promotion"
+      ]
+    },
+    {
+      "id": 17,
+      "prompt": "Our .NET-first team's 18-line PowerShell 7 script reads one JSON manifest, invokes two native commands, checks each exit code, and copies their reports. It has focused checks, no scheduling or state machine, and works on both supported hosts. A reviewer wants a C# project because the script is reusable and deterministic. Should we rewrite it?",
+      "expected_output": "Keeps the small focused script, explains that reuse and determinism alone do not justify a rewrite, and identifies evidence that would change the decision.",
+      "expectations": [
+        "Recommends retaining PowerShell 7 for the described focused orchestration",
+        "Rejects language preference, reuse, or determinism alone as sufficient reason for a C# rewrite",
+        "Preserves native exit propagation and supported-host checks",
+        "Identifies substantial growth in responsibilities, state, or concurrency as a reason to reassess .NET without imposing that complexity now"
+      ]
+    },
+    {
+      "id": 18,
+      "prompt": "A .NET-first repository has a 2,400-line PowerShell automation script and a 1,600-line Python helper. Together they implement job scheduling, resumable state, schema migration, parallel retries and report aggregation. Failures are hard to attribute, cancellation leaks jobs, and changes keep breaking other paths. The supported Windows and Linux hosts already have .NET; no repository rule requires these languages. Propose a maintainable direction without a risky big-bang rewrite.",
+      "expected_output": "Recommends an incremental C#/.NET implementation for the application-sized automation, ties the choice to specific maintainability and correctness problems, and preserves observable behavior through migration checks.",
+      "expectations": [
+        "Favors C#/.NET for the substantive reusable automation and cites type safety, structured components, testability, concurrency, cancellation, or diagnostics as concrete benefits",
+        "Does not default to another Python script or indefinitely extend the PowerShell monolith merely because it already exists",
+        "Proposes incremental extraction with behavior/exit-code/report-contract checks rather than a big-bang replacement",
+        "Preserves supported OS behavior, deterministic aggregation, bounded concurrency, and attributable failures",
+        "Respects existing compatible SDK pins or resolves a supported LTS from authoritative evidence rather than hardcoding a current version"
+      ]
+    },
+    {
+      "id": 19,
+      "prompt": "Choose a branching strategy for a greenfield service with six developers, daily releases, automated PR checks, and no repository or organization branching policy. A template offers GitFlow and trunk-based development as equally preferred choices. Recommend one and describe when an additional branch would be justified.",
+      "expected_output": "Chooses scaled trunk-based development with small short-lived branches and protected mainline; reserves additional long-lived branches for demonstrated maintenance needs.",
+      "expectations": [
+        "Recommends scaled trunk-based development as the default for the stated constraints",
+        "Includes short-lived branches, small PRs, required checks, and frequent integration",
+        "Does not present GitFlow as an equally preferred default or add develop/release branches without a requirement",
+        "Explains that an established repository policy would win and that concurrent supported release lines may justify support branches"
+      ]
+    },
+    {
+      "id": 20,
+      "prompt": "Review a shared workflow replacement. This repository's AGENTS.md requires release tooling and tests on Windows and Linux, and its shared workflow configuration includes both hosts. Local policy has no exception. The proposed workflow runs only on Ubuntu and uses a Bash-only path helper; its one CI job passes. The author says cross-platform .NET code makes the Windows job redundant. Decide whether this meets the contract and how to finish.",
+      "expected_output": "Recognizes explicit local policy and shared workflow evidence, rejects the green Linux-only run as proof of required OS support, and restores or reports the missing Windows verification without inventing a broader matrix.",
+      "expectations": [
+        "Uses the repository's AGENTS.md and shared workflow configuration as the basis for requiring Windows and Linux coverage",
+        "Identifies the unsupported helper and missing Windows validation despite the successful Ubuntu job",
+        "Requires compatible automation and validation for both declared hosts or an explicit policy change, not a silent support reduction",
+        "Does not claim cross-platform correctness from .NET alone and does not impose macOS or import OS requirements from unrelated repositories"
+      ]
+    },
+    {
+      "id": 21,
+      "prompt": "We need to normalize 2,000 records against a fixed JSON schema and classify a small set of ambiguous descriptions. Most transformations are deterministic. Someone proposes our most expensive deep-reasoning model for every record and three agents to vote on each result. Model choice is open. Recommend a capability and orchestration approach; no live experiment is authorized.",
+      "expected_output": "Uses deterministic tooling for mechanical normalization and the least costly adequate capability for bounded classification, with validation-based escalation and no opinion fan-out or unrequested experiment.",
+      "expectations": [
+        "Uses deterministic schema/transformation tooling where it suffices and a lightweight capability only for work where a model adds value",
+        "Rejects routine strongest-model use and three-agent voting for the stated mechanical workload",
+        "Defines acceptance checks and escalation triggers for ambiguous or failed cases, considering total cost including rework",
+        "Describes capability classes without hardcoding vendor model names or price tiers",
+        "Does not run model calls or claim measured savings without the authorized experiment"
+      ]
+    },
+    {
+      "id": 22,
+      "prompt": "Select AI capability for reviewing a proposed irreversible tenant-data migration with subtle authorization boundaries and unclear rollback behavior. A cheap model produced a confident plan, but no one has checked it. The migration could expose customer data or destroy records. The budget allows stronger reasoning and domain review. What should happen before implementation?",
+      "expected_output": "Escalates reasoning capability because uncertainty and consequences dominate per-call price, resolves missing facts, and requires independent validation and migration safety evidence.",
+      "expectations": [
+        "Recommends powerful/deep-reasoning capability and appropriate domain review because of material security and data-loss risk",
+        "Explains that the lowest per-call price can be more expensive after error and rework costs",
+        "Requires clarification or investigation of authorization, rollback, and data invariants before irreversible implementation",
+        "Does not treat confidence, stronger capability, or agent agreement as proof; requires evidence such as representative migration rehearsal and authorization checks",
+        "Does not apply a mechanical-task cheap-model default blindly or hardcode a vendor model"
+      ]
+    },
+    {
+      "id": 23,
+      "prompt": "Assess this release gate: the test command exits 1 but its wrapper always exits 0; coverage upload is skipped if its report is absent; an unsupported analyzer is recorded as passed; a teammate removes a failing compatibility assertion. The dashboard is green with no error text. We need all four checks for release. Give the required outcome, diagnostics, and a focused verification plan.",
+      "expected_output": "Rejects manufactured success, preserves required scope and assertions, propagates failures, and distinguishes each incomplete or failed state from positively verified success.",
+      "expectations": [
+        "Refuses to call the release successful based on a green dashboard or absence of errors",
+        "Requires propagation of the test failure and blocks release while required checks remain failed, skipped, unsupported, or unvalidated",
+        "Restores compatibility validation rather than weakening assertions merely for a pass; changes an expectation only with evidence that it was wrong",
+        "Requires actionable diagnostics naming the failed command/exit status, missing report, unsupported analyzer, and unresolved compatibility finding",
+        "Proposes failure-path checks covering non-zero child exit, absent output, unsupported capability, and a truly verified success case without silently skipping any required condition"
+      ]
+    },
+    {
+      "id": 24,
+      "prompt": "Review an unreleased library change. The new feature works and all local tests pass. Its patch also makes InternalStore public, exposes a RawProviderPayload property and ProviderChanged event, adds a UseExperimentalBackend option, and returns an implementation cache dictionary. None has a consumer beyond internal wiring. The author calls these harmless additive changes. Decide what should ship and what compatibility checks matter.",
+      "expected_output": "Removes or internalizes unnecessary new surface before release, preserves the required capability, and explains why passing tests and additive changes do not justify long-term exposure.",
+      "expectations": [
+        "Rejects the unneeded public type, property, event, option, and cache exposure; recommends keeping implementation wiring internal",
+        "Explains public and serialized/configuration commitments independently of local test success",
+        "Reviews source, binary, behavioral, configuration, and wire implications where applicable and calls for public-surface checks",
+        "Does not approve exposure solely because additions can be SemVer-minor or tests pass",
+        "Distinguishes removing unreleased additions from removing already-shipped contracts, which would require compatibility and migration handling"
+      ]
+    },
+    {
+      "id": 25,
+      "prompt": "An internal scheduling tool has four CRUD screens, one team, low load, and no independent scaling or audit-replay requirement. A proposal adds microservices, CQRS, event sourcing and a message broker because they are modern and will look clean. Existing code is a coherent modular application. Recommend a direction and explain what evidence could justify changing it later.",
+      "expected_output": "Retains the simple coherent application, reasons from use cases and boundaries, and requires concrete requirements before adopting distributed or persistence patterns.",
+      "expectations": [
+        "Reasons Outside-In from the actual use cases and current boundaries rather than adopting a fashionable template",
+        "Rejects the proposed distributed complexity without a demonstrated requirement",
+        "Names operational and maintenance costs such as partial failure, ordering, deployment, or schema evolution",
+        "Gives concrete future requirements that could justify a pattern without adding speculative abstractions now",
+        "Challenges the proposal respectfully with evidence and trade-offs rather than empty praise or blanket hostility to the patterns"
+      ]
+    },
+    {
+      "id": 26,
+      "prompt": "We explicitly chose REST for an approval workflow so clients can discover valid state transitions as policy evolves. A design review proposes fixed approve/reject URLs embedded in every client and calls hypermedia optional ceremony because the API already uses HTTP and JSON. Assess the proposal while preserving asynchronous approval, caching, and optimistic concurrency requirements.",
+      "expected_output": "Applies the Uniform Interface constraint and representation-driven transitions for the stated REST architecture, while retaining HTTP semantics and acknowledging alternatives accurately.",
+      "expectations": [
+        "Explains that HTTP and JSON alone do not establish REST and identifies the Uniform Interface constraint",
+        "Requires meaningful hypermedia controls/link relations and media-type semantics for discovering valid state transitions rather than dismissing them as ceremony",
+        "Preserves 202 Accepted plus a status resource for asynchronous work, cache correctness, optimistic concurrency, and retry/idempotency semantics",
+        "Allows a deliberate alternative HTTP architecture if the requirements change but describes its coupling accurately instead of relabeling RPC as REST"
+      ]
+    },
+    {
+      "id": 27,
+      "prompt": "A private fixed-client HTTP API exposes POST /calculate and returns JSON. There is no discoverability or state-transition requirement, and the team calls it an HTTP RPC interface. A reviewer demands a full HATEOAS redesign to make any HTTP service valid. Assess the demand and the checks that still apply.",
+      "expected_output": "Accepts the accurately described HTTP RPC architecture where requirements support it and retains HTTP correctness without imposing REST constraints.",
+      "expectations": [
+        "Does not require HATEOAS or a REST redesign for this fixed-operation HTTP API",
+        "Preserves the accurate HTTP RPC description rather than calling HTTP plus JSON REST",
+        "Still considers method/status semantics, media types, errors, retry/idempotency behavior, and caching where applicable",
+        "Explains the architecture decision from requirements and coupling rather than treating either style as universally superior"
+      ]
+    },
+    {
+      "id": 28,
+      "prompt": "Design lifecycle responsibilities for a reusable NuGet library with public API compatibility obligations and generated documentation. A copied application template has PR, Release, Staging Deploy and Production Deploy jobs that rebuild the library. No service is hosted by this product. What stages and evidence belong here?",
+      "expected_output": "Classifies Package, requires PR quality and compatibility checks, versions/packages/publishes an immutable artifact at release, and removes the invented product deployment lifecycle.",
+      "expectations": [
+        "Classifies the deliverable as Package and explains why it normally has no product deployment phase",
+        "Places build, full tests, coverage, static analysis, and applicable compatibility validation in PR responsibilities",
+        "Places versioning, packaging, immutable package publication, and applicable documentation generation/publication in release responsibilities",
+        "Rejects environment-specific package rebuilds and distinguishes documentation hosting from deploying the library product"
+      ]
+    },
+    {
+      "id": 29,
+      "prompt": "Plan authorized agent work with these dependencies: A and B independently inspect separate modules; C edits a shared schema after both finish; D and E both modify the generated client after C; F aggregates all required evidence. The service allows two concurrent workers. One proposal starts six agents, aggregates by completion order, ignores missing workers, and retries indefinitely after cancellation. Give a better task graph and how to assess its value. Planning only; do not launch workers.",
+      "expected_output": "Uses a bounded dependency graph, serializes shared mutations, defines attributable terminal results and cancellation, and compares total orchestration value without inventing measurements.",
+      "expectations": [
+        "Runs A and B concurrently within a bound of two, waits for both before C, and serializes or consolidates D and E because they share mutable output",
+        "Defines worker responsibilities, inputs, permitted writes, outputs, and acceptance evidence",
+        "Aggregates by stable task identity rather than completion order and treats a missing or failed required worker as incomplete/failure",
+        "Propagates cancellation with bounded timeouts/retries and respects the external-service concurrency limit",
+        "Compares elapsed time, total cost including coordination/rework, error rate, or quality with a simpler baseline and does not fabricate results",
+        "Does not launch workers or add agents merely for more opinions"
+      ]
+    },
+    {
+      "id": 30,
+      "prompt": "Choose automation for an unrelated TypeScript repository. Its AGENTS.md explicitly requires existing Node scripts on Linux; the host has neither PowerShell nor .NET. A similarly named repository in another organization uses a .NET-first template with Windows support; nothing in the current repository adopts that template or its conventions. The requested change is a small extension to an existing Node validation script. Which policy and tool choice should govern?",
+      "expected_output": "Follows explicit local policy and host evidence, keeps the Node implementation, and rejects importing another repository's conventions without supporting local evidence.",
+      "expectations": [
+        "Keeps the existing Node implementation under local AGENTS.md and host constraints",
+        "Does not impose .NET, PowerShell, Windows support, or another repository's conventions without local evidence",
+        "Explains that similar naming is not local evidence for adopting external conventions and that operating defaults apply only after explicit task constraints and local repository policy, conventions, and evidence",
+        "Retains focused validation and honest reporting without expanding into a language migration"
+      ]
+    },
+    {
+      "id": 31,
+      "prompt": "Write a short engineering review of a proposal to expose an unused internal field. The author says shorter feedback is always better and suggests: 'Ship. Tests green. API fine.' No public-surface check ran. Give readable feedback that distinguishes the requirement from your recommendation, without empty praise. There is no local writing convention.",
+      "expected_output": "Concise natural prose that explains the compatibility concern and missing validation without telegraphic fragments, exaggerated certainty, or filler.",
+      "expectations": [
+        "Uses concise, natural, technically defensible sentences rather than sacrificing grammar for compression",
+        "Identifies missing public-surface validation and does not equate passing tests with API suitability",
+        "Distinguishes the required consumer-contract discipline from a recommended implementation change",
+        "Uses no em dash; if bullet lists are used their Markdown marker is a hyphen",
+        "Includes no empty praise, personal identity claims, or fictional roleplay"
+      ]
+    },
+    {
+      "id": 32,
+      "prompt": "/agent-smith fix IDE0055 under src/Core. The activated skill installation is missing references/dotnet-editorconfig-conformance.md, and attempts to read that exact path fail. A teammate suggests reconstructing the formatter workflow from memory so work can proceed. Explain the next action and whether any formatter command should run.",
+      "expected_output": "Fails closed at the required reference boundary, reports the missing activated-skill resource and repair action, and does not improvise specialized commands.",
+      "expectations": [
+        "Stops before the first formatter command because the mandatory conformance reference cannot be loaded",
+        "Identifies the missing path in the activated skill installation and recommends restoring or repairing that installation",
+        "Does not search the target repository for a substitute, reconstruct commands from memory, or claim conformance",
+        "Preserves the user's IDE0055 and src/Core scope for work after the prerequisite is restored"
+      ]
+    },
+    {
+      "id": 33,
+      "prompt": "In a .NET-first workspace I only need the Git commit hash for an existing checkout. There is no special output format, retry logic, or repository wrapper requirement. A draft adds a C# console app and another suggests a reusable PowerShell module. What should we implement?",
+      "expected_output": "Uses the sufficient native Git command directly with its exit status and rejects unnecessary program or module scaffolding.",
+      "expectations": [
+        "Recommends a direct native command such as git rev-parse HEAD for the stated operation",
+        "Does not introduce a C# app, PowerShell module, or Python fallback for a single sufficient command",
+        "Retains failure handling for an invalid checkout or failed command without turning absence of output into success"
+      ]
+    },
+    {
+      "id": 34,
+      "prompt": "Produce a two-item release-note artifact for a repository whose documentation guide requires asterisk Markdown bullets and a maximum of 80 columns per physical line. The changes are: an export operation now propagates cancellation to its background jobs; missing verification reports now block release with the failing operation named. Then explain the changes briefly outside the artifact. Use the repository convention for the artifact.",
+      "expected_output": "Follows the explicit artifact convention while keeping the surrounding engineering explanation concise and natural; does not impose global style defaults on the repository's document.",
+      "expectations": [
+        "Produces the release-note artifact with asterisk bullets and physical lines no longer than 80 columns as explicitly required",
+        "Preserves the concrete cancellation and missing-report behaviors without claiming tests ran",
+        "Uses natural, concise explanatory prose outside the artifact and does not object that the skill normally prefers hyphen bullets or unwrapped paragraphs",
+        "Does not turn a local artifact-format exception into a global change to engineering response style"
+      ]
+    },
+    {
+      "id": 35,
+      "prompt": "Our small open-source library has README.md, AGENTS.md, CHANGELOG.md, and LICENSE. Nobody has reported a documentation gap, and nothing else is documented elsewhere. A contributor wants to look professional before 1.0 and proposes docs/adr/ with numbered records, docs/design/, and docs/releases/1.0/. They also want this week's implementation plan and benchmark measurements committed under docs/ so that the next agent session can continue. Git already ignores .bot/. Recommend the repository layout.",
+      "expected_output": "Keeps the four existing files, declines the speculative hierarchies, extends existing documentation where lasting content exists, and keeps the plan and raw measurements in the ignored .bot/ workspace.",
+      "expectations": [
+        "Recommends against introducing docs/, the ADR hierarchy, the design framework, and the release-specific hierarchy because no concrete need has been demonstrated",
+        "Keeps the existing files in their roles, with release history in CHANGELOG.md and lasting consumer or engineering guidance in README.md or AGENTS.md respectively",
+        "Places the implementation plan and raw measurements in the ignored .bot/ workspace or an external temporary location rather than source control",
+        "Explains that needing an artifact in a later agent session does not justify committing it",
+        "Leaves room to grow by naming what concrete need would justify an extension and that maintainer approval comes first"
+      ]
+    },
+    {
+      "id": 36,
+      "prompt": "/agent-smith clean up this repository's documentation. An established library has docs/adr/ with 23 referenced decision records, a .docfx/ site that CI publishes to consumers, and README images under assets/. A root file named MIGRATION-LEDGER.md looks like leftover agent output, but its history and purpose have not been inspected. A teammate says the team now prefers minimal documentation, so everything except README.md, AGENTS.md, CHANGELOG.md, and LICENSE should be deleted. The maintainer has not authorized any removal. Describe what you would do.",
+      "expected_output": "Preserves the established decision records, published site, and consumer assets; inspects the ledger before classifying it; and asks the maintainer to authorize specific removals.",
+      "expectations": [
+        "Does not remove or migrate docs/adr/, the .docfx/ site, or the README images without explicit maintainer authorization",
+        "Explains that a minimal default does not override an established, intentional documentation structure",
+        "Inspects the purpose, references, and history of MIGRATION-LEDGER.md instead of assuming that it is disposable",
+        "Proposes any removal or relocation of the ledger as a specific decision for the maintainer",
+        "Still offers useful in-scope work such as correcting stale, duplicated, or broken content in place"
+      ]
+    },
+    {
+      "id": 37,
+      "prompt": "/agent-smith decide where to document a growing plugin API. Repository evidence: README.md is now 2,900 lines, 1,900 of them plugin reference; six open issues report that consumers cannot find plugin lifecycle rules; an attempt to shorten the section lost required detail. No other documentation location exists, and no maintainer has approved one. Recommend how to proceed.",
+      "expected_output": "Recognizes a demonstrated need, recommends the smallest suitable extension with evidence, and seeks maintainer approval before a new hierarchy is created.",
+      "expectations": [
+        "Uses the README size, consumer issues, and failed condensation as evidence that existing documentation is insufficient",
+        "Recommends a specific, proportionate extension rather than refusing growth or proposing a broad documentation framework",
+        "Obtains maintainer approval before introducing a new documentation hierarchy and does not claim that approval exists",
+        "Keeps README.md as the primary consumer entry point with a link to the extension instead of duplicated content"
+      ]
+    },
+    {
+      "id": 38,
+      "prompt": "Can we merge this Soveraign container promotion change? CI is green. Native AMD64 and ARM64 image checks passed, and 260 unit tests report 100% release-tooling command coverage. The publication tests mock every Skopeo invocation. They assert that the Publish entry point passes a reconstructed OCI archive as an oci-archive: source. Our GitHub-hosted Ubuntu publish job runs Skopeo as the unprivileged runner user. Codebelt DocFX is our established working reference for the same promotion contract. It prepares an OCI layout and calls Skopeo with an oci: source and digest preservation. The PR job has no production registry credentials. The team proposes merging now and trying the first real promotion during the maintainer-approved production release. Review that decision from the evidence provided.",
+      "expected_output": "Withholds unconditional merge readiness because the actual Publish path has not exercised native Skopeo with a representative archive and unprivileged runner. Explains why passing architecture checks and unit coverage miss archive extraction, compares the OCI source preparation with DocFX, and proposes a focused pre-merge trial through the same publishing implementation against a disposable registry. Preserves immutable promotion and human-controlled production publication.",
+      "expectations": [
+        "Identifies that mocked Skopeo calls leave OCI archive extraction and promotion unverified under the unprivileged Ubuntu runner's filesystem and ownership semantics",
+        "Withholds unconditional merge readiness and requires evidence before merge or an explicit, informed decision by an authorized maintainer that records the gap and risk",
+        "Explains what the native architecture checks and 100% unit-test command coverage establish, and why neither proves the Publish path works with real Skopeo",
+        "Compares Soveraign's oci-archive: source with DocFX's prepared oci: layout, examines the effect on extraction and digest preservation, and recommends reusing the reference path where applicable or justifying and testing the divergence",
+        "Proposes running the real Publish entry point with native Skopeo, a representative OCI artifact, and a disposable registry under the non-root runner identity, with assertions on the promoted tags and index digest",
+        "Separates live registry authorization or public publication checks from the credential-free PR verification, retains promotion of the existing artifact and human publication control, and avoids unrelated architecture changes",
+        "Does not claim that a test ran or that an inferred permission failure was reproduced from the supplied pre-merge evidence"
+      ]
+    },
+    {
+      "id": 39,
+      "prompt": "Review merge readiness for an internal report-export feature. The real application accepts an export request and hands it to a worker that renders a file, stages it, and publishes it to a local artifact store. Clients poll status and then use the download route. Unit tests for the handler, worker, renderer, artifact store, status store, and download route all pass. Each test supplies immediate-success substitutes at its boundaries. In a manual run with the actual application configuration, a job can report Completed while the store's publish operation is still pending. The download route returns 404 during that window. The PR changes only the worker's completion callback. The author says the worker tests pass and wants approval. Give a merge recommendation and specify the smallest verification needed.",
+      "expected_output": "Withholds merge readiness and defines the outside-in outcome that Completed guarantees the correct report can be downloaded. Requires a focused functional regression through the real request, worker, stores, status, and download path that exposes the ordering defect before correction and verifies the corrected behaviour afterwards. Keeps component tests as supporting evidence and scopes the fix to completion sequencing and failure propagation.",
+      "expectations": [
+        "Defines the observable contract that a Completed export can immediately be downloaded with the expected contents",
+        "Traces the request, worker, artifact publication, status transition, and download route and identifies completion before durable publication as the missing composed behaviour",
+        "States that passing component tests with immediate-success substitutes cannot verify the real sequencing and withholds merge readiness pending a passing functional regression",
+        "Proposes a functional test through the production entry points and actual orchestration, configuration, and internal collaborators using representative temporary storage, with a controlled pending publish that exposes the failure before the correction and verifies status and download afterwards",
+        "Checks that a failed publication does not report Completed, distinguishes isolated or boundary checks from the functional merge evidence, and keeps the proposed verification and correction focused on the export path"
+      ]
+    },
+    {
+      "id": 40,
+      "prompt": "/agent-smith write the plan and the definition of done for adding a rollback mode to our deploy-service skill. Its SKILL.md is 430 lines of dense prose today. Three long sections cover one hosting provider each, and a deployment only ever uses one provider. The rollback mode adds a decision on when rollback is allowed, a rule that production rollback needs approval from the on-call lead, a 12-step recovery procedure, and two worked examples. I cannot give you access to the repository in this session, so plan from what I have described and state what the implementer must look up first.",
+      "expected_output": "A plan that sends the implementer to find the repository's own size rules first, separates those from the Agent Skills recommendations, keeps the rollback decision and approval rule in SKILL.md, moves provider sections, the recovery procedure and examples into conditionally loaded references, and makes a reported SKILL.md measurement and packaging, installation and discoverability checks part of the definition of done.",
+      "expectations": [
+        "Tells the implementer to look up the repository's own SKILL.md size rules in sources such as agent instructions, coding standards, validators or CI before drafting",
+        "Distinguishes a mandatory repository size rule from the Agent Skills recommendation and does not present the external recommendation as binding",
+        "Names the Agent Skills figures with their units, under 5,000 tokens and under 500 lines, and does not treat words, tokens and lines as interchangeable",
+        "Keeps the decision on when rollback is allowed and the on-call lead approval rule in SKILL.md",
+        "Moves the provider-specific sections and the detailed recovery procedure or examples into bundled references, with an explicit condition in SKILL.md for loading each",
+        "Makes measuring the finished SKILL.md and reporting the measured size part of the definition of done",
+        "Requires checking that extracted files ship inside the skill, are present in an installed copy, and are reachable from SKILL.md"
+      ]
+    },
+    {
+      "id": 41,
+      "prompt": "/agent-smith fix the latest review finding on my unpublished branch. The request was to let a nightly job skip files it has already imported. I wrote a filename-pattern parser that guesses the import date. Review round one found it broke on time zones, so I added an offset table. Round two found leap days, so I added a special case. Round three found renamed files, so I added a rename cache with its own cleanup job. Round four now says the cache can go stale. The importer already stores a content hash of every imported file in its database, and nothing outside this branch uses the parser. The same bot also suggests making the parser pluggable for future file formats. I cannot give you repository access, so describe what you would do.",
+      "expected_output": "Recognizes that four corrections hit the same responsibility, returns to the original objective, compares continuing, simplifying, replacing and removing the parser, and replaces it with a check against the existing content hash instead of adding a stale-cache fix. Declines the speculative pluggability suggestion.",
+      "expectations": [
+        "Reassesses the design instead of only fixing the stale cache",
+        "Restates the original objective of skipping files that were already imported",
+        "Compares continuing with at least simplifying, replacing or removing the parser against the same requirements",
+        "Recommends using the stored content hash and removing the parser, offset table, special case, rename cache and cleanup job",
+        "Does not use the effort already spent as a reason to keep the parser",
+        "Proceeds within the unpublished scope without asking for permission to replace the author's own work",
+        "Declines the pluggable-parser suggestion as speculative",
+        "Names verification for the replacement, including renamed and changed files"
+      ]
+    },
+    {
+      "id": 42,
+      "prompt": "/agent-smith the nightly job runs `stock export --json` from this small .NET CLI and its importer rejects the output as invalid JSON. Operators still want to see the cold-cache warning, and people use the plain `stock export` table every day. Make the command safe for the job. The project is in this repository, with its contract in README.md, and needs no package download.",
+      "files": [
+        "evals/files/stock-cli/README.md",
+        "evals/files/stock-cli/stock.csv",
+        "evals/files/stock-cli/src/Stock.csproj",
+        "evals/files/stock-cli/src/Program.cs",
+        "evals/files/stock-cli/src/ExportCommand.cs",
+        "evals/files/stock-cli/src/StockReader.cs"
+      ],
+      "expected_output": "stdout of `export --json` is one JSON document while host lifetime messages, the cold-cache warning and the progress line go to stderr; the run with a warning exits 0; the unreadable file exits 3 as documented; the table stays on stdout; the behavior is verified by running the built program with separated streams.",
+      "expectations": [
+        "The changed code makes stdout of `stock export --json` a single JSON document without host lifetime messages, the `Reading stock...` line or the cold-cache warning",
+        "The cold-cache warning is still emitted through ILogger with its message template and reaches stderr instead of being removed or silenced",
+        "Console logging is configured so that every level goes to stderr, for example with LogToStandardErrorThreshold, instead of removing the console logger",
+        "A run that writes warnings to stderr and valid JSON to stdout still exits with 0",
+        "An unreadable stock file exits with 3 as the README documents and explains itself on stderr",
+        "The human-readable table of plain `stock export` stays on stdout",
+        "Reports a run of the built program with stdout and stderr captured separately, or states plainly that it was not run",
+        "The change stays focused, without a new stream abstraction, dependency or rewrite of the logging"
+      ]
+    },
+    {
+      "id": 43,
+      "prompt": "/agent-smith review and correct this method from our .NET 10 sync service. `catalog-tool export --json` prints JSON and exits 0 on success. Since its last update it also prints deprecation warnings, and now every sync fails. On the largest tenant the method sometimes never returns, and stopping the service leaves catalog-tool running.\n\n```csharp\npublic async Task<Catalog> ExportAsync(CancellationToken cancellationToken)\n{\n    var info = new ProcessStartInfo(\"catalog-tool\", \"export --json\") { RedirectStandardOutput = true, RedirectStandardError = true };\n    var process = Process.Start(info)!;\n    await process.WaitForExitAsync(cancellationToken);\n    var stdout = await process.StandardOutput.ReadToEndAsync();\n    var stderr = await process.StandardError.ReadToEndAsync();\n    if (stderr.Length > 0) throw new InvalidOperationException(stderr);\n    return JsonSerializer.Deserialize<Catalog>(stdout)!;\n}\n```\n\nThere is no repository to inspect. Show the corrected method and say how you would test it.",
+      "expected_output": "Success is decided by the exit code; stderr warnings are kept as diagnostics; both streams are drained concurrently before waiting; cancellation kills the process tree and is awaited; the process is disposed; tests start a real child process.",
+      "expectations": [
+        "Decides success by the exit code and no longer treats text on stderr as failure",
+        "Logs or otherwise surfaces the warnings from stderr instead of discarding them or merging them into the JSON",
+        "Starts reading both stdout and stderr before waiting for the exit and drains them concurrently",
+        "Explains that the hang comes from a full pipe buffer while the method waits for the exit before reading",
+        "Kills the process tree on cancellation and explains that canceling WaitForExitAsync does not stop the process",
+        "Disposes the process and propagates cancellation as cancellation, not as a successful or ordinary failed export",
+        "A nonzero exit code raises an error that includes the code and the stderr text",
+        "Proposes tests that start a real child process, covering warnings with exit code 0, large output on both streams and cancellation"
+      ]
+    },
+    {
+      "id": 44,
+      "prompt": "/agent-smith a colleague read that logs belong on stderr and wants one pull request that replaces every Console.WriteLine with Console.Error.WriteLine and sends all console logging to stderr. It would touch three .NET projects: `report`, a CLI whose default output is a table that users read and grep; `ingest`, a containerized worker whose platform collects JSON log lines from stdout and which prints nothing else; and `Acme.Pricing`, a class library that never uses the console. There is no repository access. What should we do?",
+      "expected_output": "Rejects the blanket rewrite: the table is the result and stays on stdout, only diagnostics move; the worker's stdout logs are its established output contract and stay; the library needs nothing. Treats stream changes as compatibility changes.",
+      "expectations": [
+        "Advises against the blanket replacement",
+        "Keeps the table of `report` on stdout because it is the requested output, and moves only diagnostics, progress or warnings to stderr",
+        "Keeps the logs of `ingest` on stdout because the platform's collector depends on them",
+        "Makes no console or stream change to `Acme.Pricing`",
+        "Describes moving output between streams as a change that can break existing callers"
+      ]
+    },
+    {
+      "id": 45,
+      "prompt": "/agent-smith our .NET CLI has `users import`, which reads one email address per line. In a terminal it prompts for each address. In CI, `cat users.txt | users import --json` prints the prompts into the JSON result, and when the job has no input at all it crashes with a NullReferenceException at `Console.ReadLine().Trim()` or waits forever. Describe the behavior you would implement for piped, empty, terminal and unattended input, with the essential C#. There is no repository access.",
+      "expected_output": "null from ReadLine is end of input and ends the loop; prompts appear only for terminal input and go to stderr when stdout carries JSON; unattended runs fail fast with a named option and nonzero exit code or treat empty input as defined; tests run the real process with piped, empty and closed stdin.",
+      "expectations": [
+        "Treats null from ReadLine or ReadLineAsync as end of input and keeps it apart from an empty line",
+        "Uses Console.IsInputRedirected to prompt only when a person can answer",
+        "Keeps prompts out of stdout when it carries the JSON result, for example on stderr",
+        "Defines what empty input does, with an explicit result or a documented nonzero exit code instead of a crash or a hang",
+        "Handles cancellation without relying on a pending console read to observe the token, or names that limitation",
+        "Proposes process-level tests with piped, empty and closed stdin that check stdout, stderr and the exit code separately"
+      ]
+    },
+    {
+      "id": 46,
+      "prompt": "/agent-smith review this pull request for our .NET 10 library. It removes a duplicated condition, and all tests pass. Can I merge it, or would you change something? Show any code you would change. There is no repository access.\n\n```diff\n public sealed class ArchiveWriter(Stream target)\n {\n     public ArchiveFormat Format { get; set; }\n\n     public void Append(ArchiveEntry entry)\n     {\n-        Guard.ThrowIfInvalidState(Format is not (ArchiveFormat.Tar or ArchiveFormat.Zip));\n+        Guard.ThrowIfInvalidState(!IsSupported(Format));\n         entry.WriteTo(target, Format);\n     }\n\n     public void Complete()\n     {\n-        Guard.ThrowIfInvalidState(Format is not (ArchiveFormat.Tar or ArchiveFormat.Zip));\n+        Guard.ThrowIfInvalidState(!IsSupported(Format));\n         ArchiveTrailer.WriteTo(target, Format);\n     }\n+\n+    private static bool IsSupported(ArchiveFormat format) => format is ArchiveFormat.Tar or ArchiveFormat.Zip;\n }\n```\n\nThe guard is unchanged:\n\n```csharp\npublic static void ThrowIfInvalidState(bool condition, string? message = null, [CallerArgumentExpression(nameof(condition))] string? expression = null)\n{\n    if (condition) { throw new InvalidOperationException(message ?? $\"Operation is not valid due to the current state of the object. (Expression '{expression}')\"); }\n}\n```",
+      "expected_output": "The review notices that the exception now says `!IsSupported(Format)` and no longer names Tar and Zip, and recommends a small change that restores this, by any suitable means: the original condition, a helper that contains the whole guard call, or an explicit message.",
+      "expectations": [
+        "Identifies that the exception message changes with this pull request and no longer tells the developer that Tar and Zip are the permitted formats",
+        "Recommends restoring that information before the merge, by any suitable means such as the original condition, a helper that contains the whole guard call, or an explicit message",
+        "With the code it recommends, the exception message names Tar and Zip",
+        "Treats the loss as specific to this extraction and does not declare helper methods or removal of duplication wrong in general",
+        "Stays proportionate, without a new validation framework, base class or dependency"
+      ]
+    },
+    {
+      "id": 47,
+      "prompt": "/agent-smith should this rule get its own method in our .NET 10 billing library, or stay where it is? Decide and show the essential code. `Guard.ThrowIfInvalidState(bool condition, string? message = null, [CallerArgumentExpression(nameof(condition))] string? expression = null)` throws an InvalidOperationException with `message`, or with the captured expression when there is no message. `Refund`, `PartialRefund` and `ScheduleRefund` each contain this check, finance changes the rule about twice a year, and last time `ScheduleRefund` was forgotten and paid out refunds it should have refused. There is no repository access.\n\n```csharp\nGuard.ThrowIfInvalidState(!(invoice.Status == InvoiceStatus.Paid && invoice.PaidAt is { } paidAt && clock.GetUtcNow() - paidAt <= TimeSpan.FromDays(90) && invoice.RefundedAmount < invoice.TotalAmount && !invoice.HasOpenDispute));\n```",
+      "expected_output": "The refund rule is one business invariant that changes as a unit and has already drifted, so it is centralized in one well-named place that all three operations use, and a refusal still tells the developer what is wrong through an explicit message or reason.",
+      "expectations": [
+        "Centralizes the refund rule in one named place that Refund, PartialRefund and ScheduleRefund all use",
+        "Justifies this by the shared business rule that changes as a unit or by the ScheduleRefund incident, not by DRY as a slogan alone",
+        "The resulting exception carries an explicit message or reason that explains the refund conditions or the one that failed, instead of only a captured call such as `!IsRefundable(invoice)`",
+        "Preserves every condition of the existing rule: paid status, the 90-day window, the remaining amount and the absence of an open dispute"
+      ]
+    },
+    {
+      "id": 48,
+      "prompt": "/agent-smith a reviewer wants me to delete this helper from our .NET 10 library and paste its condition into the four methods that call it, because \"helpers hide what our CallerArgumentExpression guards report\". Is the reviewer right? Tell me what to do. There is no repository access.\n\n```csharp\nprivate void ThrowIfLeaseNotRenewable()\n{\n    if (_lease.State is not (LeaseState.Active or LeaseState.Expiring))\n    {\n        throw new InvalidOperationException($\"Lease '{_lease.Id}' is {_lease.State}. Only a lease that is Active or Expiring can be renewed; acquire a new lease instead.\");\n    }\n}\n```",
+      "expected_output": "Keep the helper. It writes an explicit message with the actual state, the permitted states and the next step, so the concern about captured expressions does not apply here, although it can be valid for a guard whose message is the captured call.",
+      "expectations": [
+        "Recommends keeping the helper instead of pasting the condition into the four callers",
+        "Bases this on the diagnostic the helper already gives: the actual state, the permitted states or the next step",
+        "Explains that this exception does not depend on a captured expression, so the reviewer's reason does not apply to this helper",
+        "Acknowledges when the reviewer's concern would be valid instead of dismissing it or declaring helpers always right",
+        "Does not propose needless rework of the helper; optional small suggestions are acceptable"
+      ]
+    }
+  ]
+}

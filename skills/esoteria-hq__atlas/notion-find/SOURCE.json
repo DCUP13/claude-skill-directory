@@ -1,0 +1,18 @@
+{
+  "name": "notion-find",
+  "sources": [
+    {
+      "origin": "plugin",
+      "plugin": "404-notion-workspace",
+      "skill": "find",
+      "folder": "404-notion-workspace/skills/find/",
+      "upstream": "https://github.com/makenotion/cursor-notion-plugin/tree/cf1324609edba6d617164f1dec138aeb43f26735/skills/find",
+      "files": [
+        "SKILL.md"
+      ],
+      "sha256": {
+        "SKILL.md": "33ea139e8448764d3456baecac9ddee8694ef037ddb7c0d2e701445ef7c61c50"
+      }
+    }
+  ]
+}

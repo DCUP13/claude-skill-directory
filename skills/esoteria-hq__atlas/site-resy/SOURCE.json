@@ -1,0 +1,12 @@
+{
+  "name": "site-resy",
+  "sources": [
+    {
+      "origin": "built-in",
+      "skill": "site-playbooks-resy (managed)",
+      "files": [
+        "SKILL.md"
+      ]
+    }
+  ]
+}

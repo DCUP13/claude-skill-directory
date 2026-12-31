@@ -1,0 +1,6 @@
+interface:
+  display_name: "SAO MCP Server Setup (Deprecated)"
+  short_description: "Deprecated alias; use SAO MCP server setup"
+  default_prompt: "Note: $galileo-mcp-server-setup is deprecated; use $splunk-agent-observability-mcp-server-setup instead."
+policy:
+  allow_implicit_invocation: false

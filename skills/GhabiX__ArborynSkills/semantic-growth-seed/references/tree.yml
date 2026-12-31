@@ -1,0 +1,59 @@
+version: 0
+root: seed.root
+
+nodes:
+  seed.root:
+    path: nodes/root/node.md
+    status: active
+    version: 0.6.5
+    children:
+      - seed.legacy_as_is
+      - seed.scenario_oracle
+      - seed.model_abstraction
+      - seed.semantic_change
+      - seed.model_to_code
+      - seed.storage_schema
+
+  seed.legacy_as_is:
+    path: nodes/legacy_as_is/node.md
+    parent: seed.root
+    status: active
+    version: 0.2.2
+
+  seed.scenario_oracle:
+    path: nodes/scenario_oracle/node.md
+    parent: seed.root
+    status: active
+    version: 0.1.2
+
+  seed.model_abstraction:
+    path: nodes/model_abstraction/node.md
+    parent: seed.root
+    status: active
+    version: 0.4.3
+    children:
+      - seed.spine_lr0_example
+
+  seed.spine_lr0_example:
+    path: nodes/spine_lr0_example/node.md
+    parent: seed.model_abstraction
+    status: reference
+    version: 0.1.0
+
+  seed.semantic_change:
+    path: nodes/semantic_change/node.md
+    parent: seed.root
+    status: active
+    version: 0.1.3
+
+  seed.model_to_code:
+    path: nodes/model_to_code/node.md
+    parent: seed.root
+    status: active
+    version: 0.2.5
+
+  seed.storage_schema:
+    path: nodes/storage_schema/node.md
+    parent: seed.root
+    status: active
+    version: 0.2.2

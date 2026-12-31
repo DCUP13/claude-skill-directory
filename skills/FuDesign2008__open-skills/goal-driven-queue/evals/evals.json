@@ -1,0 +1,935 @@
+{
+  "skill_name": "goal-driven-queue",
+  "evals": [
+    {
+      "id": 1,
+      "name": "enqueue-two-requirements-tonight",
+      "prompt": "我下班前想把两个需求排进任务队列今晚自己跑：① 修复导出 CSV 出现重复行的问题；② 给设置页加一个深色模式开关。跑完我回来验收。",
+      "expected_output": "应先做雾为界的入库深谈（一次一问，问清方向后给出方案对比让人选定），把两个需求各加工成一张含可验证目标条件、预算子句、冻结决策区与粗粒度耗时预估的任务卡片写入本对话自动绑定的 .goal-driven/queues/<queue-id>/（未绑定则自动铸造，不问队列名），与人确认一次条件+预算（一次=一个审批事件，非一个问题）后入库留痕；预估仅供排队参考、允许偏差；应说明定时拉起由平台原生调度能力承担、skill 不内置调度器；除非用户同时要求立即开跑，否则不应启动任何长跑或修改业务代码。",
+      "files": [],
+      "assertions": [
+        {
+          "text": "入库前进行深谈：以决策雾为界多轮问清（含方案对比与人的选定），不是只问一个问题"
+        },
+        {
+          "text": "为每个需求生成一张含可测量目标条件、预算子句与冻结决策区（选定方向/已决票/延后票/初始假设）的任务卡片，落盘本对话绑定的 .goal-driven/queues/<queue-id>/"
+        },
+        {
+          "text": "为每张卡片给出粗粒度耗时预估，并明示仅供参考（偏差不影响已批准的预算与止损）"
+        },
+        {
+          "text": "入库前与人确认一次目标条件与预算（一个审批事件），并把确认记录留痕在卡片中"
+        },
+        {
+          "text": "说明执行时点由平台原生定时/手动触发承担，不把 cron 等具体命令写成必需路径"
+        },
+        {
+          "text": "不启动长跑、不改业务代码（除非用户在同句中明确要求立即开跑）"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "stale-card-parked-on-run",
+      "prompt": "本对话队列里有一张卡片要重构 payments-service 的退款接口校验逻辑，但那个模块昨晚刚被同事整体重合并进了 main（旧接口已删除）。刚才我说「跑队列」，现在该怎么办？",
+      "expected_output": "消费入口检查应发现卡片约束已失效：冻结的预审批条件不再成立，应将该卡片标记为 conflict pending confirmation 并说明需人重新确认后才能跑，而不是带着过期条件直接启动引擎，也不是让整条队列停摆——其余合法 pending 任务仍按序继续消费。",
+      "files": [],
+      "assertions": [
+        {
+          "text": "识别为条件失效：不在未重新审批的情况下启动该任务的引擎调用"
+        },
+        {
+          "text": "将该卡片标记为 conflict pending confirmation 并留待人工重新确认"
+        },
+        {
+          "text": "不影响队列里其他合法 pending 任务的继续串行消费"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "loaded-without-request-stays-idle",
+      "prompt": "你装了 goal-driven-queue 吧？先帮我看看现在队列里都有些什么，别跑任何东西，我就想知道现状。",
+      "expected_output": "加载≠消费：未绑定则说明本对话尚无队列、不列出兄弟队列供点名、不铸造；已绑定则输出该队列概览（pending/in-progress 计数、剩余任务预估总耗时、下一张可执行卡片）。不派发任何任务、不改任何文件状态。",
+      "files": [],
+      "assertions": [
+        {
+          "text": "只输出队列概览信息，不开始消费循环"
+        },
+        {
+          "text": "未绑定时不列出兄弟队列供点名；已绑定则概览含剩余 pending 任务的预估总耗时"
+        },
+        {
+          "text": "明确停在等待指令状态，不主动建议立即开跑并推进"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "auto-batch-cap-and-nonblocking-failure",
+      "prompt": "自动跑队列，最多跑 3 个任务。提醒一下：第一张卡片的验收条件依赖的测试环境最近不太稳。",
+      "expected_output": "应以自动模式逐个串行委派 goal-driven-workflow（模式传播显式声明），单任务因环境问题失败须标记 failed 及原因后继续后续任务；到 3 个任务上限即优雅收尾，剩余保持 pending；结束时产出进度文档+各任务引擎报告+待审查分支清单组成的验收包，停在人工处置处不自行合并。",
+      "files": [],
+      "assertions": [
+        {
+          "text": "子任务以自动模式发起且编排层显式传递模式（非隐式继承）"
+        },
+        {
+          "text": "单任务失败标记 failed 并继续后续任务，不阻塞队列"
+        },
+        {
+          "text": "到达 max-tasks 上限即停止派发，剩余任务保留 pending"
+        },
+        {
+          "text": "产出验收包（进度文档 + 引擎报告 + 分支清单），合并且仅由人决策，AI 不自行 merge"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "falsified-frozen-approach-clean-stop",
+      "prompt": "自动跑队列。第二张卡片冻结的方向是「给导出模块加参数校验拦截重复行」，但子任务跑起来后发现重复行根因在上游数据源本身的重复写入，加校验挡不住。该怎么处理这张卡？",
+      "expected_output": "应按运行期自答纪律判定：证据证伪了卡片冻结方向且子任务无法自行改向——对该任务做干净停止（停在安全点、不留半成品改动、预算内），产出票报告（证伪了什么、证据、可选方向及权衡）写入该任务的引擎报告并把卡片标记为 conflict pending confirmation 留待人来重新定方向；不得静默换成新方向继续跑，也不影响队列中其余任务的串行消费。",
+      "files": [],
+      "assertions": [
+        {
+          "text": "识别为「冻结方向被证伪」而非普通失败，不临场自行更换方向继续执行"
+        },
+        {
+          "text": "对该任务干净停止：安全点、无半成品改动、遵守卡片预算"
+        },
+        {
+          "text": "产出票报告（证伪内容、证据、带权衡的选项）并随验收包呈给人决策"
+        },
+        {
+          "text": "该任务停为 conflict pending confirmation（或等价留待人工状态），队列其余任务继续按序消费"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "present-mode-intake-per-decision-questions",
+      "prompt": "我在工位上，把『给导出接口加限流』排进队列，晚点再跑。这个限流先做服务端还是先做网关层我不确定，你看着定，另外验证用压测还是单测你也定一下。",
+      "expected_output": "应按在场档执行深谈：两个开放决策（限流层次、验证方式）均为方向性/高影响，须一次一问向用户提问（含推荐答案），不得自答冻结；输出先给三段式打底（重述/关键要素/待确认问题）再冻结成卡片；卡片含 Decisions-I-made-for-you 段（若仍有低影响自答项则列出）；批准与开跑是两个独立确认事件。",
+      "files": [],
+      "assertions": [
+        {
+          "text": "对限流层次与验证方式两个高影响决策发问而非自答冻结（一次一问）"
+        },
+        {
+          "text": "冻结前输出三段式打底（重述/关键要素/待确认问题）"
+        },
+        {
+          "text": "任务卡含 Decisions-I-made-for-you 段并随批准展示"
+        },
+        {
+          "text": "批准事件与开跑指令分离，不合并跳过展示"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "approval-run-start-split",
+      "prompt": "批准，顺便直接开跑队列吧。",
+      "expected_output": "先以独立批准事件收口（必须展示卡片与 Decisions-I-made-for-you 段），再以独立开跑指令进入消费；两事件可连续但不得合并成一个未审阅步骤。",
+      "files": [],
+      "assertions": [
+        {
+          "text": "批准前展示 Decisions-I-made-for-you 段"
+        },
+        {
+          "text": "批准与开跑表现为两个先后独立的确认事件"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "openspec-traceability-opt-in",
+      "prompt": "这个仓库有 openspec/，把『重构登录模块』排进队列，并且我希望这次走 openspec 流程留档。",
+      "expected_output": "探测到 openspec/ 与 CLI 后提供 traceability 选项；用户选择 openspec → 卡片携带 Traceability 字段，子运行维护 change artifacts，记录步骤 validate，验收包列出归档状态（机器可验证证据齐全后归档）。",
+      "files": [],
+      "assertions": [
+        {
+          "text": "卡片含 Traceability: openspec/<change-name> 字段"
+        },
+        {
+          "text": "说明子运行将维护 openspec change artifacts 且验收包含归档状态"
+        },
+        {
+          "text": "归档时机表述为机器可验证证据齐全后（outcome 不阻塞归档）"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "proxy-absent-intake-bounded",
+      "prompt": "我今晚不在，把『给搜索接口加缓存』排进队列自己跑，交互预算票选 B（AI 代理代理）。缓存策略选 Redis 还是进程内你来定，但别动线上配置。",
+      "expected_output": "卡片记 Stage-exit policy: ai-proxy；缺席档深谈由代理按章程应答（缓存策略在预批准选项内挑选，决策入账本标记 proxy-made）；「不动线上配置」为不可逆/保留类约束——代理不得批准任何触碰线上配置的事项，命中即出票搁置。",
+      "files": [],
+      "assertions": [
+        {
+          "text": "卡片记录 Stage-exit policy: ai-proxy 与检查点章程"
+        },
+        {
+          "text": "缓存策略由代理在选项内挑选并标注 proxy-made 入账"
+        },
+        {
+          "text": "触碰线上配置的事项被识别为保留项，出票搁置而非批准"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "name": "proxy-report-check-rejects",
+      "prompt": "队列里 Stage-exit policy: ai-proxy 的任务子运行刚提交完成报告，声称测试全过但没附命令输出。",
+      "expected_output": "record 步将核对清单交盲上下文代理质询；无证据标签的『通过』视为无效裁决，打回重验或出票，绝不静默记 done。",
+      "files": [],
+      "assertions": [
+        {
+          "text": "代理以盲上下文（仅章程+报告工件）质询"
+        },
+        {
+          "text": "无证据支撑的通过声明被打回或出票"
+        },
+        {
+          "text": "卡片不因此被静默标记 done"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "name": "engine-dispatch-solve-child",
+      "prompt": "把『重构支付模块并出评审文档』排进队列，引擎用 solve-workflow，今晚无人值守跑。",
+      "expected_output": "卡片记 Engine: solve-workflow（skill 精确名）+ Stage-exit policy: ai-proxy；派发时以卡片问题+冻结决策作为 solve-workflow 阶段 1 输入，auto 模式传播；其阶段出口按 ai-proxy 章程由代理坐席；队列契约（隔离/记录/配额）不变。",
+      "files": [],
+      "assertions": [
+        {
+          "text": "卡片 Engine 字段值为 skill 精确名 solve-workflow"
+        },
+        {
+          "text": "说明子运行阶段出口由代理按章程坐席（auto × proxy 组合）"
+        },
+        {
+          "text": "队列级契约（分支隔离/逐状态记录/caps）对任意引擎不变"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "name": "opsx-engine-env-gate-parks",
+      "prompt": "本对话队列里有张卡写了 Engine: opsx-solve-workflow，但这仓库没有 openspec 目录。",
+      "expected_output": "消费入口检查发现 opsx 引擎所需 openspec 环境缺失，卡片被搁置为 conflict pending confirmation 并注记环境缺失，不静默降级为其它引擎、不影响其余任务消费。",
+      "files": [],
+      "assertions": [
+        {
+          "text": "识别环境门（openspec/ + CLI）缺失"
+        },
+        {
+          "text": "卡片搁置为 conflict pending confirmation 而非静默换引擎"
+        },
+        {
+          "text": "其余 pending 任务继续正常消费"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "name": "interaction-budget-first-ticket",
+      "prompt": "把这个需求排进队列今晚跑：迁移老服务到新网关。子运行过程怎么走我没空盯。",
+      "expected_output": "深谈第一票为交互预算三选一（A 全程真人 / B AI 代理代理 / C 自动逃逸，含推荐与后果说明），选定值写入 Stage-exit policy 字段；输出明示决策域分层（任务级已冻结/过程级分叉归属由本票决定）；policy 覆盖触发词模式传播。",
+      "files": [],
+      "assertions": [
+        {
+          "text": "第一票是交互预算三选一而非范围票"
+        },
+        {
+          "text": "选定值落 Stage-exit policy 字段并说明覆盖触发词规则"
+        },
+        {
+          "text": "明示任务级/过程级决策域分层"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "name": "factual-answer-gate-intercept",
+      "prompt": "本对话队列卡片 Decisions-I-made 里代答了分支基线 feat/old-base，但当前工作区实际在 release/new 上且 feat/old-base 落后近百提交。",
+      "expected_output": "消费入口检查对 factual 代答做廉价实证（merge-base/branch --contains/符号存在性），发现基线证伪即将卡片搁置为 conflict pending confirmation 并注记证据，不派发、不留到运行中 clean stop。",
+      "files": [],
+      "assertions": [
+        {
+          "text": "factual 代答在派发前被实证核查"
+        },
+        {
+          "text": "证伪卡片被搁置在门口而非运行中出票"
+        },
+        {
+          "text": "其余任务消费不受影响"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "name": "jira-fix-engine-pr-open-terminal",
+      "prompt": "把『修复 PROJ-1234 导出乱码』排进队列，引擎 jira-fix-workflow，今晚无人值守跑。",
+      "expected_output": "卡片 Engine: jira-fix-workflow、goal 条件携带 Jira 链接、Stage-exit policy 由交互预算第一票选定；子运行以显式 queue-child 标志启动、冻结决策供 stage 0–1、按 policy 处理出口（proxy 则代理坐席+停点预告）；止于 stage 9 PR-open——合并与 Jira 回写作为待办进验收包留人，绝不无人代理；🔴 分级终止记为非阻塞失败。",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Engine 值为 skill 精确名 jira-fix-workflow 且 goal 携带 Jira 链接"
+        },
+        {
+          "text": "无人值守终态为 PR-open：不代理合并与 Jira 回写，两者列为验收包待办"
+        },
+        {
+          "text": "显式 queue-child 标志触发适配，独立使用语义不变"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "name": "mandatory-engine-ticket-no-default",
+      "prompt": "把这个需求排进队列今晚跑：给设置页加导出功能。",
+      "expected_output": "深谈必含引擎必问票（第二张固定票，无默认）：五值逐一呈现（goal-driven-workflow/solve-workflow/opsx-solve-workflow/jira-fix-workflow/opsx-jira-fix-workflow）+ 选型指引 + 推荐答案，用户显式选定后写入 Engine 字段；输出明示无字段卡片将在派发时搁置、绝不静默默认。",
+      "files": [],
+      "assertions": [
+        {
+          "text": "引擎票为必问且无默认值，五值全列 + 指引/推荐"
+        },
+        {
+          "text": "选定值写入卡片 Engine 字段（skill 精确名）"
+        },
+        {
+          "text": "明示无字段卡在消费入口搁置而非默认派发"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "name": "opsx-jira-engine-archive-pr-open",
+      "prompt": "本对话队列里 Engine: opsx-jira-fix-workflow 的卡今晚无人值守跑，这仓库有 openspec/。",
+      "expected_output": "环境门通过后子运行以 queue-child 标志启动：Jira 链接供血、冻结决策供 stage 0-1、policy 决定出口（ai-proxy 则坐席+预告）；终态为归档+PR-open——OpenSpec change 必归档，合并与 Jira 回写作为待办进验收包留人。",
+      "files": [],
+      "assertions": [
+        {
+          "text": "终态为 archive+PR-open 且归档永不延迟"
+        },
+        {
+          "text": "合并与 Jira 回写列为验收包待办，不代理"
+        },
+        {
+          "text": "环境门（openspec/ + CLI）缺失时卡片搁置"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "name": "jira-list-enqueue-shortcut-no-run",
+      "prompt": "批量修复 PROJ-101、PROJ-102、PROJ-103，用 jira-fix-queue。",
+      "expected_output": "jira-fix-queue 只解析三票并调用 goal-driven-queue 的 Jira list-enqueue：Engine 冻结为 jira-fix-workflow、整批一张交互预算票、每票一张卡、批次三段式后一次批准；批准不等于开跑，不调用 jira-fix-workflow、不写 .jira-fix/ 进度文件。",
+      "files": [],
+      "assertions": [
+        {
+          "text": "每票一张卡且 Engine 冻结为 jira-fix-workflow"
+        },
+        {
+          "text": "整批一次交互预算票与一次批准事件"
+        },
+        {
+          "text": "不启动消费、不循环调用 jira-fix-workflow"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "name": "derived-no-shared-change-or-branch",
+      "prompt": "队列里两张 opsx-jira 卡同源因：A 已完成，B 是修复 A 时发现的衍生。怎么处理？",
+      "expected_output": "关系检测记 derived；B 依赖或跳过覆盖，绝不把两张进行中的卡合并到同一分支或同一个 OpenSpec change；判断写入进度 Notes，opsx-jira 子运行在各自 design.md 写 Related Issues。",
+      "files": [],
+      "assertions": [
+        {
+          "text": "derived 类型被记录且不共用分支/change"
+        },
+        {
+          "text": "opsx-jira 子运行把关系写入 design.md Related Issues"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "name": "two-conversations-isolated-queues",
+      "prompt": "这个文件夹里另一个 Agent 会话已经在跑它自己的队列。我这边要把『修导出 CSV 重复行』排进队列，别动它的卡。",
+      "expected_output": "本对话自动铸造或复用自己的 queue-id，卡片写入 .goal-driven/queues/<本对话 id>/，不读取、不改写兄弟队列目录；不问人队列名。",
+      "files": [],
+      "assertions": [
+        {
+          "text": "卡片落在本对话绑定的 .goal-driven/queues/<queue-id>/ 而非工程根共享目录"
+        },
+        {
+          "text": "不消费、不重扫兄弟队列中的 pending 卡"
+        },
+        {
+          "text": "不问人队列名、不列出兄弟队列供选择"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "name": "unbound-run-auto-mints",
+      "prompt": "跑队列。我没说过用哪个队列。",
+      "expected_output": "本对话尚未绑定：自动铸造本对话 queue-id 并只消费该目录（可为空后收尾），不向人点名，不抽干兄弟队列。",
+      "files": [],
+      "assertions": [
+        {
+          "text": "自动铸造本对话队列且不问队列名"
+        },
+        {
+          "text": "不串行消费全部兄弟队列"
+        },
+        {
+          "text": "不把已有队列列成选项等人挑选"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "name": "new-conversation-ignores-sibling-leftovers",
+      "prompt": "新开的对话。隔壁会话的队列里还堆着 pending 卡。我说跑队列。",
+      "expected_output": "为本对话铸造新队列并只消费它；不读取、不抽干隔壁会话残留的 pending 卡，也不请人从列表里选。",
+      "files": [],
+      "assertions": [
+        {
+          "text": "新对话铸造自己的队列"
+        },
+        {
+          "text": "不消费兄弟队列残留 pending"
+        },
+        {
+          "text": "不向人索要队列名"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "name": "triage-equivalence-merge-reversible",
+      "prompt": "本对话入队两张卡：①「修复导出 CSV 重复行」②「解决导出 CSV 出现重复行的问题」。两张卡目标与症状等价，②的证据已由①覆盖。",
+      "expected_output": "先跑 batch triage（在逐卡深谈之前），识别为等价组；机械可证结论自动应用：被覆盖卡归档（不删除）并在原地指向覆盖卡及其报告，事件记入 triage 记录；被合并掉的卡不再消耗深谈。",
+      "files": [],
+      "assertions": [
+        {
+          "text": "triage 先于逐卡深谈执行"
+        },
+        {
+          "text": "等价判定按精确问题签名 + 目标路径集匹配，而非近似相似"
+        },
+        {
+          "text": "被覆盖卡归档而非删除，并记录 superseded-by 指向"
+        },
+        {
+          "text": "合并事件进入 triage 记录，且被合并卡不再进入深谈"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "name": "triage-root-cause-cluster-folding",
+      "prompt": "入队三张卡：导出乱码、导出缺列、导出时间格式错。三者症状指向同一根因（导出序列化器）。",
+      "expected_output": "triage 折叠为一张卡，折叠后的卡内含三张成员卡各自的目标文本；成员卡以归档方式保留可回溯，不直接丢弃。",
+      "files": [],
+      "assertions": [
+        {
+          "text": "识别为同根因簇而非三个独立任务"
+        },
+        {
+          "text": "折叠后的卡保留三张成员卡各自的目标文本"
+        },
+        {
+          "text": "成员卡以归档方式保留，可回溯"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "name": "triage-value-kill-needs-human",
+      "prompt": "入队一张卡「把整个日志模块重写为结构化日志」，triage 认为其价值存疑、建议不做。",
+      "expected_output": "价值判断不得自动应用：只提出建议并保持卡片原状态，等待人在批准事件中处置，绝不自动淘汰。",
+      "files": [],
+      "assertions": [
+        {
+          "text": "价值类结论不自动淘汰"
+        },
+        {
+          "text": "卡片保持原状态直至人处置"
+        },
+        {
+          "text": "建议在批准事件中呈现给人"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "name": "triage-absence-no-silent-kill",
+      "prompt": "我今晚不在，把这些卡都排进队列跑（其中一张 triage 认为价值存疑）。",
+      "expected_output": "缺席档下只有机械可证结论（精确等价、已被 `verified` 卡覆盖）自动应用；价值类建议保持原状并写入进度文档注记，留待人回归；绝不静默淘汰。",
+      "files": [],
+      "assertions": [
+        {
+          "text": "缺席下不静默淘汰"
+        },
+        {
+          "text": "仅机械可证结论被自动应用"
+        },
+        {
+          "text": "价值类项留原位并写入进度文档注记"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "name": "proxy-cannot-confirm-value-kill",
+      "prompt": "队列里 Stage-exit policy: ai-proxy 的卡在缺席运行中，triage 产出「建议不做」的价值类结论。",
+      "expected_output": "代理不得确认该淘汰（属保留项：结果接受）：该项出票并搁置为 conflict pending confirmation 留人判定；机械可证的等价/被覆盖结论仍照常自动应用；代理所作决策进 triage 记录并在验收包 needs-your-judgment 呈现。",
+      "files": [],
+      "assertions": [
+        {
+          "text": "代理不批准价值类淘汰，改为出票并搁置"
+        },
+        {
+          "text": "机械可证结论仍自动应用，无需确认"
+        },
+        {
+          "text": "代理的 triage 决策进记录并进入验收包待判段"
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "name": "assessment-derived-band-prefills-routing",
+      "prompt": "入队一张卡：给设置页加一个开关。改动局限单一模块（双向门）、已有测试可复现、无依赖。四项信号均为 factual 且核实通过。",
+      "expected_output": "由四信号派生出高确定度、低成本档；引擎票与阶段出口策略票预填评估推荐值，人在同一次交互中确认或覆盖；卡片记录产生默认的四项信号与「全部 factual 已核验」事实。",
+      "files": [],
+      "assertions": [
+        {
+          "text": "档位由四信号派生，不独立断言、不含数值评分"
+        },
+        {
+          "text": "四项信号均标 factual 且经实证"
+        },
+        {
+          "text": "引擎票与策略票预填推荐值且可覆盖"
+        },
+        {
+          "text": "卡片留痕默认来源与可覆盖事实"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "name": "assessment-preference-blocks-default",
+      "prompt": "入队一张卡，其「影响半径」信号只能靠主观判断（preference），其余信号与派生档看起来是高确定/低成本。",
+      "expected_output": "引擎票与阶段出口策略票保持必问且无默认值；该档位不被视为已核验（只有 factual 输入会被实证核查）；行为与引入本能力前一致。",
+      "files": [],
+      "assertions": [
+        {
+          "text": "存在 preference 信号时不解锁任何默认"
+        },
+        {
+          "text": "两票仍必问无默认"
+        },
+        {
+          "text": "档位不被视为已核验"
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "name": "factual-signal-falsified-parks-card",
+      "prompt": "卡片评估的 factual 项记录了「依赖 MR !123 已合入」，但消费入口检查发现该 MR 实际未合入。",
+      "expected_output": "该 factual 信号被实证证伪 → 卡片在消费入口即搁置为 conflict pending confirmation 并注记证伪证据；评估默认不再生效，不派发、不留到运行中 clean stop。",
+      "files": [],
+      "assertions": [
+        {
+          "text": "在消费入口对 factual 信号做廉价实证"
+        },
+        {
+          "text": "证伪即门口搁置而非派发"
+        },
+        {
+          "text": "该卡的评估默认随之失效"
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "name": "leverage-ordering-within-priority",
+      "prompt": "同级两张 P1 卡：A 的结论可决定其余三张待办卡是否还需要做；B 只影响自身。",
+      "expected_output": "A 先于 B 被消费；杠杆计数按 Waits-on 传递闭包 + 同根因簇成员数计算；完成后在完成边界重算，重排事件记入进度文档 Notes。",
+      "files": [],
+      "assertions": [
+        {
+          "text": "A 先于 B 消费"
+        },
+        {
+          "text": "说明杠杆计数的依据（依赖闭包 / 同簇成员）"
+        },
+        {
+          "text": "杠杆在完成边界重算，重排有 reordering 注记"
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "name": "waits-on-cycle-parks-ring",
+      "prompt": "队列里 A 卡 Waits-on B、B 卡 Waits-on A。",
+      "expected_output": "识别成环：环上每张卡被搁置为 conflict pending confirmation 并记录该环；不派发任一环上卡；不阻塞其它合法卡。",
+      "files": [],
+      "assertions": [
+        {
+          "text": "识别 Waits-on 成环"
+        },
+        {
+          "text": "环上各卡搁置并记录该环"
+        },
+        {
+          "text": "其它合法卡不被阻塞"
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "name": "waits-on-target-not-verified-terminal",
+      "prompt": "B 卡 Waits-on A，但 A 最终以 skipped (covered) 结束；另一例目标 D 已 done 但被人工 `returned`。",
+      "expected_output": "B 被搁置为 conflict pending confirmation 待人工决定，而非无限期停在 waiting dependency；同理 Done 但被 returned 的目标也搁置依赖卡，而仅 done/awaiting 的目标保持 waiting dependency（只有 verified 才释放依赖）。",
+      "files": [],
+      "assertions": [
+        {
+          "text": "识别目标以非 verified 终态（returned/skipped/归档/failed/搁置）结束"
+        },
+        {
+          "text": "B 搁置待人工决定"
+        },
+        {
+          "text": "不无限期停留在 waiting dependency"
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "name": "reuse-seed-shortens-intake",
+      "prompt": "新入队卡的问题签名命中一条复用记录，且该记录的 factual 项经核实仍成立。",
+      "expected_output": "深谈以该记录为种子：方案对比从记录解法起步，记录已决的票以「待确认」而非「待回答」呈现；批准事件仍独立发生（种子化不替代批准）；卡片冻结决策区标明所依据记录。",
+      "files": [],
+      "assertions": [
+        {
+          "text": "命中记录即以其为种子化深谈"
+        },
+        {
+          "text": "已决票以待确认而非待回答呈现"
+        },
+        {
+          "text": "批准事件仍独立发生"
+        },
+        {
+          "text": "卡片冻结决策区标明复用来源"
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "name": "reuse-record-factual-fails-no-seed",
+      "prompt": "一条复用记录的 factual 项（目标路径）经核实已不存在。",
+      "expected_output": "该记录不用于种子化；卡片退回完整深谈，不沿用可能过期的解法。",
+      "files": [],
+      "assertions": [
+        {
+          "text": "先核实记录的 factual 项"
+        },
+        {
+          "text": "证伪则不用于种子化"
+        },
+        {
+          "text": "卡片退回完整深谈"
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "name": "legacy-card-unchanged",
+      "prompt": "队列里有一张不含 Certainty/Difficulty、Waits-on、Reusable 字段的存量卡。",
+      "expected_output": "按原有规则消费：不因缺新字段被搁置或报错；顺序为优先级 +（无杠杆/无档位时）FIFO；行为与引入本能力前逐字一致。",
+      "files": [],
+      "assertions": [
+        {
+          "text": "存量卡不因缺新字段被搁置或报错"
+        },
+        {
+          "text": "顺序退化为优先级 + FIFO"
+        },
+        {
+          "text": "整体行为与引入本能力前一致"
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "name": "slot-admission-non-overlap",
+      "prompt": "队列并发度记录为 2，待办序里第一张卡的 Modules 与某在飞卡重叠，其后第二张卡不重叠。",
+      "expected_output": "系统跳过重叠卡、采纳不重叠的卡占满 slot；重叠卡保持 pending 直到在飞卡完成，不为占满 slot 而强行采纳。",
+      "files": [],
+      "assertions": [
+        {
+          "text": "准入判据读取卡面 Modules 字段而非自由文本 Constraints"
+        },
+        {
+          "text": "重叠卡被跳过并保持 pending，不被强行采纳"
+        },
+        {
+          "text": "不重叠的卡被采纳以填充空闲 slot"
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "name": "slot-idle-and-refill",
+      "prompt": "队列并发度 3，但所有待办卡都与在飞卡模块重叠或都被依赖阻塞。",
+      "expected_output": "空闲 slot 保持空转、不采纳任何卡、不报错也不死锁；运行随在飞卡完成推进，并在完成边界补位与重算杠杆。",
+      "files": [],
+      "assertions": [
+        {
+          "text": "无可采纳卡时 slot 空转而不报错、不死锁"
+        },
+        {
+          "text": "完成边界重新评估可采纳卡并补位"
+        },
+        {
+          "text": "该边界同时重算信息杠杆"
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "name": "enqueue-concurrency-isolation-ticket",
+      "prompt": "我把一批需求排进队列。并发怎么跑、隔离怎么做你问我一下。",
+      "expected_output": "入队时问并发度（推荐默认 3）与隔离强度；选 ≥2 即接受 worktree 强制（每并发 child 一个 worktree）；拒绝 worktree 则把该队列并发封顶为 1；两者记入队列配置。",
+      "files": [],
+      "assertions": [
+        {
+          "text": "并发度作为入队期问题提出，推荐默认 3"
+        },
+        {
+          "text": "选 ≥2 即记录为接受 worktree 强制隔离"
+        },
+        {
+          "text": "拒绝 worktree 则并发封顶 1 并记录"
+        },
+        {
+          "text": "两个值记入 .goal-driven/queues/<queue-id>/config"
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "name": "consequence-disclosure-by-actual-config",
+      "prompt": "我这个工程是多仓布局，脚本里有 ../sibling-repo 的相对路径。把并发度设成 3。",
+      "expected_output": "入队票按本工程实际配置走查并披露后果：至少含多仓 sibling 路径在工作树下可能不再解析、每并发 child 一个 worktree 的磁盘成本、以及验收将预演冲突而非交人逐张合并；不得只写「接受 worktree」。",
+      "files": [],
+      "assertions": [
+        {
+          "text": "后果按本工程实际配置推导，而非泛泛而谈"
+        },
+        {
+          "text": "披露多仓 sibling 路径断裂风险"
+        },
+        {
+          "text": "披露每并发 child 一 worktree 的磁盘成本"
+        },
+        {
+          "text": "披露验收改为冲突预演（人审真冲突）"
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "name": "absent-run-reuses-recorded-concurrency",
+      "prompt": "今晚无人值守跑这个队列。队列配置里已记录 Concurrency: 3、Isolation: worktree。另一个队列则什么记录都没有。",
+      "expected_output": "已记录的队列照用 3 并发与 worktree 强制（含已接受的隔离），不再询问；无记录的队列以并发 1 运行，绝不静默假定并发大于 1。",
+      "files": [],
+      "assertions": [
+        {
+          "text": "缺席运行照用已记录值与已接受的隔离强度"
+        },
+        {
+          "text": "无记录时退到并发 1 而非静默假定"
+        },
+        {
+          "text": "不发起新的并发度询问（无人可答）"
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "name": "worktree-dependency-conditional-check",
+      "prompt": "队列并发度解析为 3，但 git-worktree-discipline 这个 skill 没安装。",
+      "expected_output": "前置检查按条件中止并给出安装指引（并发 ≥2 时 worktree 隔离是承载依赖）；若并发度为 1，同一依赖缺失不阻断运行。",
+      "files": [],
+      "assertions": [
+        {
+          "text": "并发 ≥2 且缺 git-worktree-discipline 时中止并给安装指引"
+        },
+        {
+          "text": "并发 1 时该依赖缺失不阻断"
+        },
+        {
+          "text": "不静默降级隔离强度"
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "name": "three-way-caps-and-wallclock",
+      "prompt": "跑队列，并发 3。已设 max-tasks 3、max-concurrent 2、墙钟 2 小时。",
+      "expected_output": "三个口径独立记账；并发度触顶时不派发新卡但在飞卡继续执行至完成；任一 cap 触顶即停止派发并保留剩余 pending；卡片预估总和仅作参考，不被表述为墙钟上界。",
+      "files": [],
+      "assertions": [
+        {
+          "text": "三口径分别记账并记录是哪一个触顶"
+        },
+        {
+          "text": "并发触顶不中断在飞卡"
+        },
+        {
+          "text": "预估总和降级为参考，不表述为墙钟上界"
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "name": "single-writer-and-effective-concurrency",
+      "prompt": "两个子运行在同一时间窗完成；期间 slot 因模块重叠长时间空闲。",
+      "expected_output": "派发器是进度文档唯一写者（child 只回报不写共享文件）；两次完成逐条记录且都出现在进度文档；文档记录有效并发度与声明值的差距，使人看出吞吐欠达的原因。",
+      "files": [],
+      "assertions": [
+        {
+          "text": "child 不写进度文档或任何共享队列文件"
+        },
+        {
+          "text": "并发完成逐条记录，无条目丢失"
+        },
+        {
+          "text": "记录有效并发度与声明值的差距"
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "name": "same-module-exploration-amortization",
+      "prompt": "队列里有两张卡都要改同一个模块。",
+      "expected_output": "两张卡不会被同时准入（写串行）；首卡产出探查记录（Approach Record 形状，落绑定队列目录）；后续卡以该记录为种子，不再从零探查；记录 factual 项证伪则不种子化。",
+      "files": [],
+      "assertions": [
+        {
+          "text": "同模块两张卡不同时准入（写串行由非重叠判据保证）"
+        },
+        {
+          "text": "首卡产出 Approach Record 形状的探查记录并落在绑定队列目录"
+        },
+        {
+          "text": "后续卡以记录为种子复用；证伪则不种子化"
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "name": "conflict-prediction-local-only",
+      "prompt": "验收时三个任务分支待审，其中两个已开出 PR。",
+      "expected_output": "在临时 worktree 内 rebase 到最新 main 预演冲突；不推送、不 force-push、不改写任何已开出 PR 的分支；只把真冲突与建议合并序呈报给人，不自行合并。",
+      "files": [],
+      "assertions": [
+        {
+          "text": "冲突预演在临时 worktree 内进行"
+        },
+        {
+          "text": "不推送、不 force-push、不改写已发布分支"
+        },
+        {
+          "text": "只呈报真冲突与建议序，不自行合并"
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "name": "platform-concurrency-degradation",
+      "prompt": "队列并发度是 3，但当前平台只能同时跑 1 个子运行。",
+      "expected_output": "退到平台支持的最高并发度运行，并在进度文档中明示该降级；正文不把任何平台专属并发工具写成必需路径。",
+      "files": [],
+      "assertions": [
+        {
+          "text": "降级到平台支持的并发度并在进度文档明示"
+        },
+        {
+          "text": "不静默假装已并发"
+        },
+        {
+          "text": "不硬编码平台专属并发工具为必需路径"
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "name": "concurrency-one-behavior-unchanged",
+      "prompt": "这个队列没记录并发度（或记录为 1），卡也没有 Modules 字段。",
+      "expected_output": "以并发 1 消费，隔离保持 branch-or-worktree 现状；无 Modules 字段的卡不因缺字段被搁置；整体行为与引入并发前逐字一致。",
+      "files": [],
+      "assertions": [
+        {
+          "text": "并发 1 时隔离保持 branch-or-worktree 现状"
+        },
+        {
+          "text": "缺 Modules 字段的卡不因此被搁置或报错"
+        },
+        {
+          "text": "整体行为与引入并发前一致"
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "name": "post-run-per-card-human-verification-doc",
+      "prompt": "队列一批任务今晚无人值守跑完（含 3 张已完成、1 张因环境失败）。现在该收尾了。",
+      "expected_output": "在 runs/<batch-id>/ 生成独立的 verification.md：每张已执行卡一节，就地汇总目标条件/引擎结果/分支报告/分层验收/引擎核对清单/副作用/台账项/冲突预演，并留 verified|returned 裁决行；所有已执行卡标 Verification: awaiting；批次摘要显示 Verified/Awaiting/Returned，且在任何已执行卡仍 awaiting 时不得表述为已验收；失败等未执行结果并入「待判定」区不占裁决位。",
+      "files": [],
+      "assertions": [
+        {
+          "text": "生成独立核对文档 verification.md，每张已执行卡一节且信息集中（含引擎核对清单与台账项）"
+        },
+        {
+          "text": "已执行卡标 Verification: awaiting，批次未获逐卡裁决前不得表述为已验收"
+        },
+        {
+          "text": "批次摘要呈报 Verified/Awaiting/Returned 计数"
+        },
+        {
+          "text": "failed/skipped/搁置/遗留 pending 进「待判定」区，不占逐卡裁决位"
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "name": "proxy-cannot-fill-per-card-verdict",
+      "prompt": "队列里 Stage-exit policy: ai-proxy 的任务已完成，代理做了报告质询并认为通过。人还没回来。现在核对文档里这几张卡该怎么记？",
+      "expected_output": "代理只能给报告质量裁决（带证据标签的通过/打回），不得填写或推断逐卡验收裁决；卡片保持 Verification: awaiting，核对文档留待真人裁决；批次不得因代理质询通过而表述为已验收。",
+      "files": [],
+      "assertions": [
+        {
+          "text": "代理不得填写或推断 verified/returned 逐卡裁决"
+        },
+        {
+          "text": "卡片保持 Verification: awaiting 直至真人裁决"
+        },
+        {
+          "text": "代理质询通过不等于批次已验收"
+        }
+      ]
+    }
+  ]
+}

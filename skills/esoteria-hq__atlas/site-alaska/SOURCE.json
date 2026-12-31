@@ -1,0 +1,12 @@
+{
+  "name": "site-alaska",
+  "sources": [
+    {
+      "origin": "built-in",
+      "skill": "site-playbooks-alaska (managed)",
+      "files": [
+        "SKILL.md"
+      ]
+    }
+  ]
+}

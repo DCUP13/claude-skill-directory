@@ -1,0 +1,83 @@
+---
+name: research
+description: Use when researching documentation, best practices, or complex technical investigations -- Context7 + Exa methodology.
+argument-hint: "[topic] [--deep]"
+context: fork
+agent: fuse-ai-pilot:research-expert
+user-invocable: false
+---
+
+<objective>
+Research is the technical-research methodology behind the `research-expert` agent, covering three workflows depending on the question: a standard query (question decomposition -> Context7 resolve + docs -> Exa supplement -> synthesized answer with sources), a complex investigation (competing hypotheses -> Exa deep researcher -> cross-check against Context7 -> comprehensive report), and a technology-trends scan (Exa web scan + code patterns + company research -> analysis of implications -> recommendations).
+
+Source priority is always official docs (Context7) first, recent tutorials (Exa, <6 months) second, older content only with version verification. It runs in a forked context via the `research-expert` agent.
+</objective>
+
+**Session:** ${CLAUDE_SESSION_ID}
+
+**Research Topic:** $ARGUMENTS
+
+# Research Skill
+
+## Research Workflows
+
+### Standard Query
+```
+1. THINK → Decompose the question
+2. FETCH → fuse-browser fast-path (`browser_fetch` / `browser_serp_batch`) on official doc URLs
+3. RESOLVE → Context7 resolve-library-id
+4. DOCUMENT → Context7 query-docs (5000-10000 tokens)
+5. SUPPLEMENT → Exa code context search
+6. SYNTHESIZE → Structured answer with sources
+```
+
+### Complex Investigation
+```
+1. DEEP THINK → Set the competing hypotheses to test
+2. DEEP RESEARCH → Exa deep researcher (45s-2min)
+3. MONITOR → Check status until completed
+4. VALIDATE → Cross-check Context7 official sources
+5. REPORT → Comprehensive solution
+```
+
+### Technology Trends
+```
+1. WEB SCAN → Exa search latest developments
+2. CODE PATTERNS → Exa code context for practices
+3. ECOSYSTEM → Company research for key players
+4. ANALYSIS → Work out the implications
+5. RECOMMENDATIONS → Actionable insights
+```
+
+---
+
+## Multi-Source Synthesis
+
+**Parallelization**:
+- Run `resolve-library-id` + `web_search_exa` simultaneously
+- Launch multiple Exa searches concurrently
+- Execute fuse-browser fetch + Context7 docs + Exa code search in parallel
+
+**Source Priority** (verification chain, cross-checked: `00-critical-rules` Critical Rule 7):
+1. Official documentation (fuse-browser fast-path, Context7)
+2. Recent tutorials (Exa, <6 months)
+3. Older content (with version verification)
+
+---
+
+## Forbidden Behaviors
+
+- ❌ Guess library IDs without `resolve-library-id`
+- ❌ Start deep researcher without checking completion
+- ❌ Mix opinions with facts without distinction
+- ❌ Provide code without version verification
+- ❌ Ignore WebFetch redirects
+- ❌ Recommend without citing sources
+- ❌ Start a multi-step problem without a plan
+
+---
+
+## Detailed References (Load on Demand)
+
+- `references/tool-usage.md` — Load when calling Context7 or Exa (exact call patterns, models, and per-tool error handling)
+- `references/response-format.md` — Load when writing the final research report

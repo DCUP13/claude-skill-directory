@@ -1,0 +1,10 @@
+interface:
+  display_name: "Images"
+  short_description: "Make, edit, logos and site art"
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "glif"
+      description: "Read owned Glif projects and create media when requested"
+      transport: "streamable_http"
+      url: "https://glif.app/api/mcp"

@@ -1,0 +1,22 @@
+{
+  "name": "signal-scan",
+  "exact_copy": true,
+  "sources": [
+    {
+      "origin": "template",
+      "template": "signal-prospector",
+      "skill": "signal-scan",
+      "category": "Sales",
+      "exact_copy": true,
+      "appearances": [
+        "signal-prospector"
+      ],
+      "files": [
+        "SKILL.md"
+      ],
+      "sha256": {
+        "SKILL.md": "195cfa7318fea6551202df360a663bd6d35954baddde4d5f3e0bd232154ca3b3"
+      }
+    }
+  ]
+}

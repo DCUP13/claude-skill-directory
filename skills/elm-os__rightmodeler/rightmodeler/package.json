@@ -1,0 +1,13 @@
+{
+  "name": "@rightmodeler/rightmodeler-skill",
+  "private": true,
+  "license": "MIT",
+  "packageManager": "pnpm@11.7.0",
+  "scripts": {
+    "build": "prettier --check SKILL.md package.json \"reference/**/*.md\"",
+    "format": "prettier --write SKILL.md package.json \"reference/**/*.md\"",
+    "lint": "prettier --check SKILL.md package.json \"reference/**/*.md\"",
+    "check": "pnpm run lint",
+    "check-types": "pnpm run lint"
+  }
+}

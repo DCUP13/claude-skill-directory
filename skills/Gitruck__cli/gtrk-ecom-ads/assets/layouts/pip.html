@@ -1,0 +1,82 @@
+<!--
+版式骨架 · 画中画（场景 / 工艺 / 意象满幅 + 产品小窗）——起点，不是成品；长相全部来自 theme.css 的主题变量。
+
+适用内容形态：
+  - 开场钩子：首帧要有产品，但最抓人的画面是生产过程、原料、使用场景 ⇒ 大画面放那个，小窗放产品；
+  - 场景段："通勤路上 / 健身后 / 加班夜里"这类使用场景（实拍或 AI 生活场景，AI 镜头不生成产品）⇒ 场景满幅，产品在小窗里把货带进来；
+  - 意象段："像咬了一口冰西瓜""像海边的风"这类比喻 ⇒ 意象满幅，产品小窗。
+别用：大画面本身就有清楚的产品（不用再开窗）；小窗里的东西小到看不清（换成上下对比）；同时要放两个以上小窗（用宫格）。
+
+结构：大画面满幅不动（绑底轨，与窗口外同一画面、进窗不跳，底轨换场景它就跟着换）；
+      产品小窗在右上，开窗首帧就在（60% 不透明起），0.35 秒内由小到大落位，带阴影与细描边；
+      左上随口播换场景词签（每个场景一个词）；字幕照常，场景词加粗高亮。
+
+要替换的地方：
+  1. 规格段 id / stage / window：用 scaffold 产出的值覆盖，别手改；
+  2. slots.prod 的 pin：产品那段素材（shots 选片，选产品清楚、动作少的一段）；
+  3. anchors.w1 / w2：两个场景词在原句里的说法，逐字抄；只有一个场景就删 w2 与 lo-w2；
+  4. 屏上文本 {{…}}：场景词（2–4 个字，用口播里的词）、小窗下的品名签（可删）；
+  5. #cap 的 class：换成工程字幕同款的字幕类。
+
+槽位怎么绑：scene = ref-lane（底轨 track 0，场景 / 工艺 / 意象画面已按用段清单铺在底轨上）；
+            prod = own（不写 starts_at，窗口一开始就播；产品镜头不够长就末帧定格，不拉伸、不变速）。subs 不用也留着。
+小窗位置：竖屏右上，避开平台右侧按钮区（大致是右侧中下部）与顶栏；产品主体被字幕或按钮压住时，改放左上并把场景词签挪到右上。
+横屏（1920×1080）：stage 换 [1920,1080]；FULL 改 [0,0,1920,1080]；R0 / R1 改右上（例 R1 = [1380,90,480,270] 横画面小窗）；
+        场景词签放左上。
+-->
+<script type="application/x-cp-spec">
+{
+  "id": "cp-wNN",
+  "stage": [1080, 1920],
+  "window": [0, 4],
+  "takeover": ["subtitles", "overlay"],
+  "slots": {
+    "scene": { "bind": { "kind": "ref-lane", "role": "b-roll" }, "label": "{{大画面：场景 / 工艺 / 意象}}", "pin": { "track": 0 } },
+    "prod": { "bind": { "kind": "own", "facet": "{{产品画面}}" }, "label": "{{产品小窗}}", "pin": { "material": "{{素材 id}}", "src_in_ms": 0, "dur_t": 4 } },
+    "subs": { "bind": { "kind": "text", "source": "subtitles" }, "label": "字幕" }
+  },
+  "anchors": {
+    "w1": ["{{句 id}}", "{{场景词 1}}"],
+    "w2": ["{{句 id}}", "{{场景词 2}}"]
+  }
+}
+</script>
+<style>
+  .lo-frame { border: 3px solid color-mix(in srgb, var(--bg) 85%, transparent); border-radius: 22px; }
+  .lo-drop { border-radius: 22px; background: var(--ink); box-shadow: 0 14px 40px color-mix(in srgb, var(--ink) 45%, transparent); }
+  .lo-word { height: 112px; line-height: 112px; padding: 0 36px; border-radius: 10px; white-space: nowrap;
+    background: color-mix(in srgb, var(--bg) 82%, transparent); color: var(--ink);
+    font-family: var(--font-serif); font-weight: 800; font-size: 80px; letter-spacing: .08em; }
+  .lo-chip { height: 64px; line-height: 64px; padding: 0 24px; border-radius: 8px; white-space: nowrap;
+    background: color-mix(in srgb, var(--bg) 86%, transparent); color: var(--ink);
+    font-family: var(--font); font-weight: 700; font-size: 36px; letter-spacing: .08em; }
+  #cap { left: 60px; width: 960px; top: 1613px; height: auto; white-space: normal; line-height: 1.4; }
+</style>
+<div class="bed"></div>
+<div data-slot="scene" data-z="10" data-fit="cover"></div>
+<div class="lo-drop" data-for="prod"></div>
+<div data-slot="prod" data-z="20" data-fit="cover" data-shape="roundrect" data-radius="22"></div>
+<div class="lo-frame" data-for="prod" data-layer="front"></div>
+<div id="lo-w1" class="lo-word" data-layer="front">{{场景词 1}}</div>
+<div id="lo-w2" class="lo-word" data-layer="front">{{场景词 2}}</div>
+<div id="lo-chip" class="lo-chip" data-layer="front">{{品名签（可删）}}</div>
+<div id="cap" class="cap" data-layer="front"></div>
+<script>
+const { A, prog, at, mix, place, look, caption, ease } = CP;
+const FULL = [0, 0, 1080, 1920];
+/* 小窗竖画面 9:16；R0 起始小框，R1 落位 */
+const R0 = [760, 250, 240, 427], R1 = [660, 200, 360, 640];
+CP.render = (t) => {
+  at("scene", FULL, 1);
+  const p = prog(t, 0, 0.35, ease.out);
+  at("prod", mix(R0, R1, p), Math.min(1, 0.6 + p));
+  place("lo-chip", 680, 870, prog(t, 0.3, 0.3, ease.out));
+  const a = prog(t, A("w1") - 0.1, 0.3, ease.out) * (1 - prog(t, A("w2") - 0.3, 0.2));
+  const b = prog(t, A("w2") - 0.1, 0.3, ease.out);
+  look("lo-w1", a, 0, 20 * (1 - a));
+  look("lo-w2", b, 0, 20 * (1 - b));
+  place("lo-w1", 56, 230, a);
+  place("lo-w2", 56, 230, b);
+  caption("cap", "subs", t, ["{{场景词 1}}", "{{场景词 2}}"]);
+};
+</script>

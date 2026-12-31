@@ -1,0 +1,4 @@
+interface:
+  display_name: "Splunk AppDynamics Setup"
+  short_description: "Route Splunk AppDynamics requests and render coverage reports"
+  default_prompt: "Use $splunk-appdynamics-setup to route Splunk AppDynamics requests and render coverage reports."

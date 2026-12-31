@@ -1,0 +1,4 @@
+interface:
+  display_name: "Splunk SPL2 Pipeline Kit"
+  short_description: "Render and lint shared SPL2 pipeline templates"
+  default_prompt: "Use $splunk-spl2-pipeline-kit to render and lint shared SPL2 pipeline templates."

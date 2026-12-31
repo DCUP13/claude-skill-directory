@@ -1,0 +1,69 @@
+{
+  "slug": "abel-sell-the-alpha",
+  "sources": [
+    {
+      "url": "https://podscripts.co/podcasts/lennys-podcast-product-career-growth/sell-the-alpha-not-the-feature-the-enterprise-sales-playbook-for-1m-to-10m-arr-jen-abel"
+    },
+    {
+      "url": "https://www.jjellyfish.com/content-library/articles/10-tips-for-navigating-procurement-in-the-age-of-ai-hint-this-list-will-likely-evolve"
+    },
+    {
+      "url": "https://www.jjellyfish.com/content-library/articles/design-partners-are-far-messier-than-you-thinknbsp"
+    },
+    {
+      "url": "https://www.jjellyfish.com/content-library/articles/were-different-is-far-superior-to-were-better-in-b2b-sales"
+    },
+    {
+      "url": "https://www.jjellyfish.com/content-library/articles/why-the-founder-managed-sales-step-is-so-critical-and-often-skipped"
+    },
+    {
+      "url": "https://www.lennysnewsletter.com/p/master-founder-led-sales-jen-abel"
+    },
+    {
+      "url": "https://www.linkedin.com/posts/lennyrachitsky_sell-the-alpha-not-the-feature-the-enterprise-activity-7393315917297803264-tFYn"
+    },
+    {
+      "url": "https://www.primevp.in/content/podcast/saas-deep-dives-early-stage-sales-product-demos-right-sell-jen-abel-co-founder-jjellyfish"
+    }
+  ],
+  "method": "Original text written for Edge from Jen Abel's public material (posts, essays, talks, interviews), paraphrased with every rule cited to a public source. Not affiliated with or endorsed by Jen Abel. No paywalled or book text copied.",
+  "license": "Apache-2.0 applies to the new text only. Ideas and methods remain credited to Jen Abel; no license is asserted over their original works.",
+  "copy_files": [
+    {
+      "path": "LICENSE",
+      "sha256": "d0d0b1377c7be4c0094f0a1e0a84c4bb2c4d3c2a4d1c0355eb7cfe118d3bf1f1",
+      "size_bytes": 10756
+    },
+    {
+      "path": "SKILL.md",
+      "sha256": "e1f6753facf4231b09c1320145bff02ff5ccea9c23641ea44d337f3aae1bf1a6",
+      "size_bytes": 6587
+    },
+    {
+      "path": "checklists/review-checklist.md",
+      "sha256": "5500afec7f4efbefd017f1ce6651192c4df99e08afb792df2c7fda760272364a",
+      "size_bytes": 4681
+    },
+    {
+      "path": "examples/worked-examples.md",
+      "sha256": "972473b8450e1c49e075f1450b4b2b6da675d7cc971be8db7fcf6e0b4f409678",
+      "size_bytes": 9067
+    },
+    {
+      "path": "references/method.md",
+      "sha256": "c9ac42eb02c4b8215b9c52fa9644b80d49cce9bac98ea4c4bd82fbf516f7601d",
+      "size_bytes": 13358
+    },
+    {
+      "path": "references/sources.md",
+      "sha256": "16d839af073937beec92deec62c695031be8412aa59ecc9df107c5fe333d825a",
+      "size_bytes": 4100
+    },
+    {
+      "path": "templates/output-template.md",
+      "sha256": "8a4013f85edef998b6a09f6dcaeb837190014b26c764bc33a38cd413f2669fc0",
+      "size_bytes": 6087
+    }
+  ],
+  "copy_files_sha256": "36c2a604268c749e33011d664d703e123eeccee8da687d013cba78d6c0fdfb68"
+}

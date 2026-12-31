@@ -1,0 +1,22 @@
+{
+  "name": "ebr-deck",
+  "exact_copy": true,
+  "sources": [
+    {
+      "origin": "template",
+      "template": "ebr-value-deck-builder",
+      "skill": "ebr-deck",
+      "category": "Sales",
+      "exact_copy": true,
+      "appearances": [
+        "ebr-value-deck-builder"
+      ],
+      "files": [
+        "SKILL.md"
+      ],
+      "sha256": {
+        "SKILL.md": "6fd5aee65a983a1c79fd60ffffcbe33fb3376ddc4b66804426d3aced8a6c555f"
+      }
+    }
+  ]
+}

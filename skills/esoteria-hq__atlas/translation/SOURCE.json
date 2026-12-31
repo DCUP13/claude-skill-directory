@@ -1,0 +1,12 @@
+{
+  "name": "translation",
+  "sources": [
+    {
+      "origin": "built-in",
+      "skill": "translation",
+      "files": [
+        "SKILL.md"
+      ]
+    }
+  ]
+}

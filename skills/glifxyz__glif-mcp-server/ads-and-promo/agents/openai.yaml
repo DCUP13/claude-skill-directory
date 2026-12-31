@@ -1,0 +1,10 @@
+interface:
+  display_name: "Ads and promo"
+  short_description: "Ads, product shots and launches"
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "glif"
+      description: "Read owned Glif projects and create media when requested"
+      transport: "streamable_http"
+      url: "https://glif.app/api/mcp"

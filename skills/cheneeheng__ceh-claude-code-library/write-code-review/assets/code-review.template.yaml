@@ -1,0 +1,18 @@
+schema: code-review/v4
+branch: <branch>
+rounds:
+  - date: YYYY-MM-DD
+    verdict: <Approve | Request changes | Comment | Cannot verify>
+    verdict_detail: <what flips or settles it>
+    summary: |
+      <summary>
+findings:
+  - round: <n>
+    location: <path:line>
+    label: <blocking | advisory | question>
+    comment: <comment>
+    status: <open | fixed | won't fix>
+    resolution:
+      - <resolution>
+    reopened:
+      - <why it is open again>

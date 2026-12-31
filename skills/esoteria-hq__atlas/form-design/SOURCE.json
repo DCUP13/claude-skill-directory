@@ -1,0 +1,12 @@
+{
+  "name": "form-design",
+  "sources": [
+    {
+      "origin": "built-in",
+      "skill": "form-design",
+      "files": [
+        "SKILL.md"
+      ]
+    }
+  ]
+}

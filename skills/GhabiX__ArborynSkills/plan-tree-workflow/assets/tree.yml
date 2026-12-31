@@ -1,0 +1,22 @@
+task: TASK_NAME
+updated_at: YYYY-MM-DDTHH:MM:SS+08:00
+active: root
+
+nodes:
+  root:
+    status: in_progress
+    path: nodes/root.md
+  01-stage-name:
+    status: pending
+    path: nodes/01-stage-name.md
+
+resume:
+  read:
+    - tree.yml
+    - active node
+    - git status --short
+    - git diff --stat
+
+notes:
+  owned_paths: []
+  unrelated_dirty_paths: []

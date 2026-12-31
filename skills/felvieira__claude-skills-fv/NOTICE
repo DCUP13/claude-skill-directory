@@ -1,0 +1,552 @@
+Dev Team Kit (claude-skills-fv)
+Copyright 2025-present Felipe Vieira
+
+This product includes software developed by Felipe Vieira and contributors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0
+
+================================================================================
+Third-party attribution (inspiration and adapted material)
+================================================================================
+
+The projects below inspired independent kit implementations, except where
+explicitly marked as adapted material. Skill 87 adapts text from REA under MIT;
+its local LICENSE-REA retains the upstream license and copyright. The
+`README.md → Acknowledgements` section provides additional context; this file
+also records attribution for redistributions.
+
+--------------------------------------------------------------------------------
+morluto/rea
+  https://github.com/morluto/rea
+  License: MIT
+  skills/87-reverse-engineer-anything/SKILL.md and its five local references
+  adapt REA's reverse-engineer-anything skill at commit
+  6d8f95e38dfc847d911430483b812ff4951b373d. Its copyright and full MIT
+  license are preserved in skills/87-reverse-engineer-anything/LICENSE-REA.
+
+--------------------------------------------------------------------------------
+wheresryan22/anatomy
+  https://github.com/wheresryan22/anatomy
+  License: MIT
+  skills/88-anatomy/ adapts Anatomy (detailed interactive isometric figures in
+  SVG, WebGL and 3D) by Ryan (@wheresryan22). Upstream engine in kit/,
+  references, examples, scripts, and full MIT license are preserved in
+  skills/88-anatomy/LICENSE-ANATOMY.
+
+--------------------------------------------------------------------------------
+zazencodes/zazencodes-season-3
+  https://github.com/zazencodes/zazencodes-season-3
+  License: MIT
+  Inspired the /factory multi-agent assembly line architecture (spec-writer,
+  builder in isolated worktree, 4D parallel review board with PASS/CHANGES
+  contract, risk approver gate, backlog queue, and visual dashboard).
+
+Washi1337/ghidra-nativeaot
+  https://github.com/Washi1337/ghidra-nativeaot
+  License: MIT
+  Referenced as an optional external analyzer in REA's native-artifact guide;
+  no plugin code is included.
+
+github/spec-kit
+  https://github.com/github/spec-kit
+  License: MIT
+  Inspired the spec-driven workflow and the /constitution, /analyze, /checklist
+  commands.
+
+anombyte93/prd-taskmaster
+  https://github.com/anombyte93/prd-taskmaster
+  License: MIT
+  Inspired the 13-check PRD quality validation taxonomy.
+
+algorithmicsuperintelligence/optillm
+  https://github.com/algorithmicsuperintelligence/optillm
+  License: Apache-2.0
+  Inspired the inference-time compute patterns documentation
+  (MoA, Self-Consistency, BoN, PlanSearch, SPL, RTO).
+
+mattpocock/skills
+  https://github.com/mattpocock/skills
+  License: MIT
+  Inspired the /grill-me, /to-prd, /to-issues commands.
+
+davidkimai/Context-Engineering
+  https://github.com/davidkimai/Context-Engineering
+  License: MIT
+  Inspired protocol shells (Pareto-lang), the atom-to-field taxonomy, and the
+  programs layer.
+
+rohitg00/agentmemory
+  https://github.com/rohitg00/agentmemory
+  License: MIT
+  Inspired the 4-tier memory consolidation model and privacy filter.
+
+ClickUp — Agent Prompting Guide
+  https://clickup.com/blog/agent-prompting-guide/
+  Inspired the Five Building Block framework and A→B→C layering.
+
+sandeco/reversa
+  https://github.com/sandeco/reversa
+  License: MIT
+  Inspired the Detective Spec pipeline for legacy reverse-engineering.
+
+aihero.dev — "5 Agent Skills I Use Every Day"
+  https://www.aihero.dev/5-agent-skills-i-use-every-day
+  Inspired the documentation format used for the kit's WIKI and
+  SKILLS-OVERVIEW pages.
+
+sopaco/deepwiki-rs (Litho)
+  https://github.com/sopaco/deepwiki-rs
+  License: MIT
+  Inspired the Repo-Wiki documentation mode: staged repository
+  preprocessing, research by architectural domain, C4 composition, local
+  knowledge categorization and chunking, incremental cache/provenance,
+  summary reporting, and diagram/document integrity checks. No upstream code
+  is bundled; the kit reimplements these ideas in Markdown and zero-dependency
+  Node tooling.
+
+Anthropic Skills (anthropic-skills:*)
+  Inspired the MCP builder patterns documentation, the memory consolidation
+  policy, and the /consolidate-memory command.
+
+Superpowers (superpowers:*)
+  Inspired the verification-before-completion and receiving-code-review
+  policies, plus the parallelization framing.
+
+Claude Code Setup (claude-code-setup:claude-automation-recommender)
+  Inspired the --recommend-automation mode in the Repo Auditor skill.
+
+Claude MD Management (claude-md-management:claude-md-improver)
+  Inspired the audit mode in the CLAUDE.md generator skill.
+
+blader/humanizer
+  https://github.com/blader/humanizer
+  License: MIT
+  Inspired the 29 anti-AI writing patterns, the /humanize command, and the
+  "Personality and Soul" voice-injection framing (combined with the public
+  "Signs of AI writing" essay from Wikipedia).
+
+coleam00/archon
+  https://github.com/coleam00/archon
+  License: see upstream
+  Inspired the program engine primitives (prompt/bash/loop step types,
+  fresh context, per-step provider/model, trigger rule) and two workflow
+  patterns (adversarial-dev, comprehensive-review).
+
+Birgitta Böckeler (Thoughtworks) — "Harness engineering"
+  Inspired the harness-categories policy, the /drift-scan command, the harness
+  templates per topology, the approved-fixtures pattern, and the
+  harnessability score.
+  A second, later piece by the same author — "Harness Engineering: Build a
+  Reliable AI Agent in 6 Layers" (thread: x.com/iiiichigo_chan/status/
+  2093765205276713218) — inspired five further additions after gap analysis
+  against the existing kit: the task-contract schema
+  (policies/goal-driven-execution.md, schemas/task-contract.schema.json,
+  scripts/auto-loop/contract.mjs — wired into /loop via --contract), tool-
+  response schema + named permission ladder (policies/tool-safety.md,
+  enforced opt-in by hooks/scripts/permission-ladder-guard.mjs), the
+  fix-destination failure taxonomy (agents/debugger.md, recorded by
+  scripts/auto-loop/runner.mjs into .auto/runs/<id>/status.json), and the
+  "accepted outputs / human review minutes" target metric
+  (policies/savings-metrics.md — documented as a target, not implemented,
+  since it needs human review-time data the kit's hooks cannot observe). No
+  text or code copied from either piece — concepts reformulated in the
+  kit's own structure.
+
+multica-ai/andrej-karpathy-skills (Jiayuan Yu)
+  https://github.com/multica-ai/andrej-karpathy-skills
+  License: not declared upstream (treated as idea attribution only).
+  Original framing comes from Andrej Karpathy's public observations on
+  LLM coding pitfalls.
+  Inspired the "Goal-Driven Execution" policy (define verifiable success
+  criteria, loop until met) — the fourth pillar in our policy set.
+
+claudioemmanuel/squeez
+  https://github.com/claudioemmanuel/squeez
+  License: Apache-2.0
+  Inspired the cross-call output deduplication approach (MinHash + Jaccard)
+  and the public benchmark methodology.
+
+bytedance/deer-flow
+  https://github.com/bytedance/deer-flow
+  License: MIT
+  Inspired three conventions: observability trace tags (session/user/trace
+  identifiers and tags for JSONL events), skill manifest frontmatter v2
+  (version/author/compatibility/requires), and the progressive skill loading
+  framing.
+
+anthropics/skills (frontend-design subdir)
+  https://github.com/anthropics/skills/tree/main/skills/frontend-design
+  License: custom (see source LICENSE.txt)
+  Inspired the aesthetic anchors framework and the "ban generic fonts" rule
+  in the UI/UX skill.
+
+AgriciDaniel/claude-seo
+  https://github.com/AgriciDaniel/claude-seo
+  License: MIT
+  Inspired the GEO/AEO (Generative/Answer Engine Optimization) section in
+  the SEO skill — atomic claims, quotable H2/H3 as direct questions, TL;DR
+  at top, structured data with author/datePublished, E-E-A-T framing,
+  llms.txt convention.
+
+garrytan/gstack
+  https://github.com/garrytan/gstack
+  License: MIT
+  Inspired the /canary skill — 3 deployment strategies (traffic-based,
+  feature flag, blue-green), 7-metric observation table, automatic rollback
+  triggers.
+
+obra/superpowers
+  https://github.com/obra/superpowers
+  License: MIT
+  Inspired the "Iron Law" framing and the rationalization-prevention
+  excuses-vs-reality table in the verification-before-completion policy.
+
+anthropics/financial-services
+  https://github.com/anthropics/financial-services
+  License: Apache-2.0
+  Inspired the vertical-plugin architectural pattern documented for future
+  adoption (no refactor executed at this time).
+
+openai/codex-plugin-cc
+  https://github.com/openai/codex-plugin-cc
+  License: Apache-2.0
+  Inspired the Codex integration guide for the seven /codex:* commands.
+  We don't reimplement the plugin — the integration guide documents how
+  users install Codex directly via the plugin system.
+
+alirezarezvani/claude-skills
+  https://github.com/alirezarezvani/claude-skills
+  License: MIT
+  Inspired programmatic skill quality scoring and the trigger eval format
+  (should/shouldn't pairs in JSON).
+
+Tencent/TencentDB-Agent-Memory
+  https://github.com/Tencent/TencentDB-Agent-Memory
+  License: NOASSERTION upstream (README shows an MIT badge; the LICENSE file
+  lists no SPDX identifier).
+  Inspired two policies — symbolic memory (Mermaid canvas with node_id
+  drill-down for long-horizon agents) and memory pyramid (L0→L3 layering
+  on top of the existing 4-tier model). Both reimplemented from scratch as
+  policies + zero-dep Node scripts to fit the kit's no-runtime model.
+
+bradautomates/claude-video
+  https://github.com/bradautomates/claude-video
+  License: MIT
+  Inspired the video-analysis skill's download → native-caption-or-frame →
+  transcribe flow. The kit implementation defaults to local, offline
+  transcription via faster-whisper (zero cost, audio never leaves the
+  machine) with hosted Groq/OpenAI Whisper as an opt-in override — the
+  upstream project only offers the hosted path.
+
+Leonxlnx/taste-skill
+  https://github.com/Leonxlnx/taste-skill
+  License: not declared upstream (treated as idea attribution only).
+  Inspired the DESIGN_VARIANCE/VISUAL_DENSITY/MOTION_INTENSITY intensity
+  dials and the em-dash ban in the UI/UX skill; the GSAP ScrollTrigger
+  skeletons (sticky-stack, horizontal-pan) in the Motion Design skill; and
+  the Scan → Diagnose → Fix redesign-audit protocol with its 7-dimension
+  checklist in the Design Intelligence skill's "Modo Redesign".
+
+nextlevelbuilder/ui-ux-pro-max-skill
+  https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+  License: not declared upstream (treated as idea attribution only).
+  Inspired the industry/vertical anti-pattern table (banned palettes,
+  typography, and schema per vertical) in the UI/UX skill — curated to the
+  6 most common verticals in this kit, not a literal port of the
+  upstream's 161 industry mappings.
+
+nateherkai/scroll-craft
+  https://github.com/nateherkai/scroll-craft
+  License: MIT
+  Source of the Scroll Storytelling skill (64). Unlike the idea-level
+  entries above, this one includes bundled code: engine/scrollcraft.js and
+  engine/scrollcraft.css are copied near-verbatim (the zero-dependency
+  scroll runtime), permitted under the upstream MIT license. The skill's
+  prose (interview protocol, page grammars, device kit, verification
+  procedure) is translated to Portuguese and restructured into this kit's
+  skill format, not a literal port. Full curation detail, including what
+  was intentionally left out, is in
+  skills/64-scroll-storytelling/references/PROVENANCE.md.
+
+Yuki001/game-dev-skills
+  https://github.com/Yuki001/game-dev-skills
+  License: not declared upstream (no LICENSE file, licenseInfo: null —
+  treated as idea attribution only, no text or code reuse).
+  Inspired the scope of the Game Architecture Design skill (66) — the
+  existence of a real gap in this kit (no coverage of game architecture,
+  design review, or numeric balance) and which topics that coverage would
+  need to address (architecture paradigm selection, game system catalog,
+  design review modes, balance playbooks by domain). All prose, tables,
+  and examples in skill 66 were written from scratch for this kit; no
+  file from the upstream repository was downloaded, copied, or adapted.
+
+Jeffallan/claude-skills
+  https://github.com/Jeffallan/claude-skills
+  License: MIT
+  Source of the Game Engine Development skill (67). The skill's five
+  references (unity-patterns.md, unreal-cpp.md, ecs-patterns.md,
+  performance-optimization.md, multiplayer-networking.md) port the C#/C++
+  code examples from the upstream game-developer skill near-verbatim,
+  permitted under the upstream MIT license — surrounding prose and
+  comments are translated/expanded in Portuguese. The skill format
+  (frontmatter, governance sections, Handoff) is this kit's own structure,
+  not present upstream. Only the game-developer skill was used; the other
+  65 skills in the upstream repository are out of scope (non-game
+  domains). Godot/GDScript has no dedicated reference in skill 67 because
+  the upstream source has no coverage of that engine — documented as a
+  known gap in the skill rather than inferred.
+
+bojieli/ai-agent-book
+  https://github.com/bojieli/ai-agent-book
+  Commit: bb86b64acd1c4f01a8e631cf39bde14f3d600f92 (book-en directory)
+  License: none declared upstream (no LICENSE file at the pinned commit).
+  No text or code copied — concepts read from the book-en chapters were
+  reformulated in this kit's own words and structure. Inspired six additions:
+  KV-cache-aware prompt construction (policies/context-engineering.md),
+  persistent-memory prompt-injection risk + sidecar tool-call validation
+  (skills/06-security-review/SKILL.md), cross-vendor handoff trajectory
+  portability (skills/45-handoff-context/SKILL.md), the 4-destination
+  learning-signal routing plus boundary/retention set discipline
+  (policies/memory-consolidation.md), the agentic-system failure-layer
+  taxonomy (agents/debugger.md), and the MAST failure taxonomy plus
+  "new information" test before fan-out (skills/40-parallel-dispatcher/SKILL.md).
+
+199-biotechnologies/claude-deep-research-skill
+  https://github.com/199-biotechnologies/claude-deep-research-skill
+  License: not declared upstream at time of review (treated as idea
+  attribution only, no text or code reuse).
+  Inspired the evidence/claims JSONL ledger and the citation-verification
+  gate (Fase 3.5) in skills/48-research-prep/SKILL.md — reimplemented from
+  scratch in this kit's own format, no code copied.
+
+mvanhorn/last30days-skill
+  https://github.com/mvanhorn/last30days-skill
+  License: not declared upstream at time of review (treated as idea
+  attribution only, no text or code reuse — the upstream SKILL.md is
+  258KB/2424 lines, not copyable in any form).
+  Inspired the Query Quality Pre-Flight (Fase 1.5) and the engagement-based
+  scoring mode (Fase 3, as an alternative to authority scoring) in
+  skills/48-research-prep/SKILL.md.
+
+cookiy-ai/user-research-skill
+  https://github.com/cookiy-ai/user-research-skill
+  License: MIT
+  Inspired the 5-phase thematic synthesis pipeline (familiarização → coding
+  → temas → revisão → síntese) in
+  skills/51-ux-research/references/sintese-tematica.md, itself an
+  application of Braun & Clarke thematic analysis. Only the analysis
+  methodology was extracted — the upstream skill's product-promotion
+  instructions (suggesting the Cookiy platform mid-conversation) were
+  excluded entirely, not adapted.
+
+Vincentwei1021/video-shotcraft
+  https://github.com/Vincentwei1021/video-shotcraft
+  License: Apache-2.0
+  Inspired the camera-movement and shot-framing vocabulary tables, plus the
+  "one movement verb per shot" and fixed-seed determinism principles, in
+  skills/27-video-integration-specialist/references/vocabulario-cinematografico.md.
+  The upstream's 157 shot recipe cards were not copied verbatim — the
+  vocabulary was rewritten as a framework-agnostic reference; the upstream
+  Remotion composition stack was not adopted.
+
+ksimback/tech-debt-skill
+  https://github.com/ksimback/tech-debt-skill
+  License: none declared upstream (no LICENSE file — treated as idea
+  attribution only, no text reuse of any kind).
+  Inspired the mandatory "Parece problema, mas está correto" section and
+  the churn-based orientation gate (20 largest files ∩ 20 most-modified
+  files) in skills/18-repo-auditor/SKILL.md. Both were written from
+  scratch in this kit's own words — the absence of an upstream license
+  means the mechanism's *existence* was the idea taken, not any phrasing.
+
+nicobailon/visual-explainer
+  https://github.com/nicobailon/visual-explainer
+  License: MIT
+  Inspired the content-to-representation routing table (when to use
+  Mermaid vs. CSS Grid vs. table vs. Chart.js) referenced from
+  skills/10-documenter/SKILL.md. The upstream's four slash commands
+  (/diff-review, /plan-review, /project-recap, /generate-slides) were not
+  adopted — they overlap with this kit's skills 11, 53, 31/45 respectively.
+
+DietrichGebert/ponytail
+  https://github.com/DietrichGebert/ponytail
+  License: not declared upstream at time of review (treated as idea
+  attribution only, no text or code reuse).
+  Inspired policies/deliberate-simplification.md (the `simplify:` comment
+  convention and its harvester) — reimplemented from scratch with this
+  kit's own vocabulary and wired to skills 11/18/23. The upstream's "lazy
+  senior dev" core persona (7-step ladder before writing any code) was
+  deliberately NOT adopted — it conflicts with this kit's directive to
+  propose structural fixes whenever the architecture calls for them.
+
+kajisho5/ffmpeg-skill
+  https://github.com/kajisho5/ffmpeg-skill
+  License: MIT
+  Source of the FFmpeg Media skill (75). The 42 Python scripts (stdlib +
+  subprocess wrapping ffmpeg/ffprobe), the intent-to-script mapping table,
+  the prescribed chaining order (color/look -> cut -> join -> silence ->
+  fit -> caption/overlay -> sync -> audio -> loudness -> export), the
+  lossless-first strategy, and the mechanical-vs-subjective boundary were
+  translated and adapted to this kit's skill format. The upstream's
+  planning-agent schema mechanism is the `contract --json` command
+  (documented as such, not renamed).
+
+yizhiyanhua-ai/fireworks-tech-graph
+  https://github.com/yizhiyanhua-ai/fireworks-tech-graph
+  License: MIT
+  Source of the Diagram Validated skill (76). The "evaluate, don't
+  assert" governing principle (quoted verbatim from the upstream
+  README), the 14 UML diagram types, the 12 named visual styles, the
+  validate->render->check pipeline, and the geometry-verification
+  discipline (marker/reserved-region/label/canvas/edge-overlap/edge-
+  crossing checks) were translated and adapted. Deliberate divergence:
+  the upstream SVG->PNG conversion engine is Puppeteer/headless Chrome
+  (scripts/svg2png.js); this kit's skill uses ImageMagick (`magick`)
+  instead, to avoid the Node + Chromium-binary-download dependency —
+  visual fidelity tested and confirmed for common technical-diagram SVG
+  elements (rect with rx, text, linearGradient, marker/arrow), not
+  tested for foreignObject/filter/embedded custom fonts.
+
+zarazhangrui/frontend-slides
+  https://github.com/zarazhangrui/frontend-slides
+  License: MIT
+  Source of the Frontend Slides skill (77). engine/viewport-base.css is
+  copied near-verbatim (generic fixed-16:9-stage mechanism, no coupling
+  to the rest of the upstream repo) — same curation pattern applied to
+  the Scroll Storytelling skill (64). references/extract-pptx.py,
+  deploy.sh and export-pdf.sh are also copied near-verbatim (reviewed
+  for hardcoded credentials or hidden external calls before inclusion —
+  none found). The 12 named style presets (typography + color palette
+  per preset), the 3-preview discovery mechanism (Fase 2), the anti-
+  AI-slop principles, and a CSS gotcha about negating CSS functions
+  (right: -clamp(...) is silently discarded; wrap in calc(-1 * ...))
+  were translated and adapted. Maintenance note: the upstream repository
+  has been inactive since 2026-06-23 with unaddressed issues/PRs; this
+  kit assumes independent maintenance of the curated content going
+  forward, per explicit user decision (not a default assumption).
+
+Mark Kashef — "The Perfect Agentic OS Kit" (/silver-platter skill)
+  https://markkashef.gumroad.com/l/perfect-agentic-os-kit
+  License: none declared upstream (pay-what-you-want digital product,
+  from CAD$0, distributed via Gumroad — not a GitHub repo with an SPDX
+  license; treated as idea attribution only, no text or code reuse).
+  Inspired the Business Discovery skill (78) — the concept of a plain-
+  language interview with a non-technical business owner that produces
+  a Pantry/Prep/Plate-style data map (renamed to Despensa/Bancada de
+  Preparo/Prato), 9 business archetypes, recipe cards with time-saved
+  estimates, a 30-day setup plan, and a "no developer" branch with a
+  freelancer hiring path. All prose, example dialogue, per-archetype
+  questions, recipe templates, and the two Python scripts
+  (audit_pasta_existente.py, renderizar_mapa.py) in skills/
+  78-business-discovery/ were written from scratch in Portuguese, in
+  this kit's own skill format — no text or code copied from the
+  original SKILL.md or its reference files.
+
+typesafe-ai/skills
+  https://github.com/typesafe-ai/skills
+  License: MIT
+  Domain knowledge about the Jev/System One primitives (Choice, Noul,
+  Score), request/response shapes, and pricing (used in skills/
+  80-jev-opportunity-scout/references/) came from the official
+  documentation at docs.typesafe.ai and this repository. No text or
+  code copied verbatim — the mechanism (scanning a codebase for fragile
+  heuristic decisions and reporting migration candidates) is this
+  kit's own, written from scratch. The official skill remains the
+  installation path for users who decide to integrate
+  (`npx skills add typesafe-ai/skills --skill typesafe-ai`).
+
+browser-use/jev-ultrafast
+  https://github.com/browser-use/jev-ultrafast
+  License: MIT
+  Referenced (not bundled) in skills/80-jev-opportunity-scout/
+  references/jev-ultrafast-local.md as a real, tested example of a
+  Jev-based decision replacing a full-LLM decision (25% faster on a
+  measured task). Installed locally at D:\Repos\GERAL\jev-ultrafast
+  with a 2-line patch (documented in the same reference file) making
+  the TypeSafe API URL configurable via env var, so it can route
+  through OpenRouter instead of the TypeSafe direct-API waitlist.
+
+Hanako (@hanakoxbt) — "Loops and Graphs"
+  https://x.com/hanakoxbt/status/2091515787366306154
+  License: none declared (a public post; no code accompanies it).
+  No text copied — the ten claims were audited against this kit's code by a
+  subagent first, and only the five that had no existing mechanism were
+  implemented, in the kit's own words and structure. Inspired: the false-edge
+  validator rule, i.e. `depends_on` that carries no data is ordering rather
+  than dependency (scripts/validate-program.mjs, policies/programs-schema.md);
+  the return envelope with a SCOPE field, so a failed unit is returned instead
+  of the whole batch (scripts/auto-loop/return-envelope.mjs); `split_by` as a
+  declared cut dimension on parallel blocks (policies/programs-schema.md); the
+  closed lane that no approval opens, distinct from a high threshold
+  (hooks/scripts/permission-ladder-guard.mjs, policies/tool-safety.md); and the
+  `bad_plan` fix destination for a unit that fails the same correction
+  repeatedly (agents/debugger.md, scripts/auto-loop/runner.mjs). The article's
+  remaining claims were either already enforced in code (loop with a check that
+  can fail, loop-inside-node/graph-between-nodes, worker/code-node/gate) or
+  judged disproportionate to mechanize.
+
+google/artemis
+  https://github.com/google/artemis
+  License: Apache-2.0
+  Referenced (not bundled) in skills/81-artemis-android-testing/ as the
+  underlying tool for natural-language Android UI testing on an emulator.
+  Installed locally at D:\Repos\GERAL\artemis (Flash/Pro execution
+  profiles, Accessibility Helper on-device, Gemini-backed Planner). No
+  code copied -- the skill documents the local setup, invocation protocol,
+  and failure diagnosis learned from a real install/debug session
+  (references/setup-local.md), written from scratch in this kit's own
+  format.
+
+User-consolidated UX/conversion/growth skill pack (2026-09)
+  Seven skills supplied by the user, themselves summaries of public
+  videos/studies. License: none declared (idea attribution only; the
+  text was rewritten in this kit's format, and no number from the
+  sources was independently verified -- every case figure is labeled
+  ANALOGIA where it appears). Upstream material summarized by the pack:
+  - Mobbin + Jonathan Parra, "We Studied 2995 Paywalls" -> skills/
+    73-saas-conversion-playbook/references/paywall-flow.md
+  - Wyatt Feaster, "I Analyzed 1000 Apps With High Retention Rates" ->
+    skills/82-retention-loops/
+  - Wyatt Feaster, "The psychology trick that makes any app feel 10x
+    better" -> skills/02-ui-ux-design/references/session-psychology.md
+  - uxpeak, "This UI/UX Redesign Will Teach You More Than 100 Tutorials
+    Combined" -> skills/02-ui-ux-design/references/
+    product-page-conversion.md
+  - Tech Mentor Maria, "15000 Installs on Day One" (Bola 2026) ->
+    skills/61-content-growth-engine/references/distribuicao-por-agentes.md
+  The pack's saas-conversion-audit skill was identical to skill 73 and
+  was not re-imported. skills/83-growth-action-plan/ is the user's own
+  report prompt, incorporated near-verbatim.
+
+vshulcz/deja-vu
+  https://github.com/vshulcz/deja-vu
+  License: MIT
+  Idea-level inspiration, no code copied. Inspired policies/compaction-recovery.md
+  (capture a bounded packet at PreCompact; hand it back once; compare the git
+  state at delivery; never infer a passed verification without a recorded
+  result), the rejected/superseded/stale lifecycle states and the freshness line
+  in policies/learned-skills.md, working-tree-aware ranking, the negative-control
+  design of scripts/eval-memory-recall.mjs, and the value-shape redaction plus
+  transcript audit in scripts/memory-secrets-scan.mjs. Deliberately not adopted:
+  the command-warning hook (the project's own measurement found it did not
+  change outcomes), the Go binary, the multi-harness parsers and the embedding
+  sidecar. The retention numbers quoted from its README were not verified here.
+
+kaventro/motion-designer
+  https://github.com/kaventro/motion-designer
+  License: MIT
+  Idea-level inspiration, no code or text copied. Inspired in skill 86
+  (skills/86-code-motion-film/): the determinism verifier
+  scripts/check-film.mjs (static scan for clocks/timers/randomness/CSS
+  animation, seek-order independence, loop closure), the audio analysis
+  scripts/beats.mjs (tempo, downbeat, per-bar energy, drops, whole-bar
+  cuts), the clean-context reviewer protocol with per-dimension scores and
+  the failure catalogue in references/REVISORES.md, the motion vocabulary in
+  references/VOCABULARIO.md, the film-type, style and effects decision guides (references/TIPOS.md, ESTILOS.md, EFEITOS.md), the agent-actions table (references/AGENTES.md), the
+  read-the-product-first section of references/BRIEF.md, the supersampling and range/tile options of
+  scripts/render-seek.mjs and the rights checklist in references/SHIP.md.
+  All implementations and texts were written independently. Not adopted:
+  the device-frame templates, the SF Symbols/asset packers, the local
+  voice and music generation models and the single-file bundler.

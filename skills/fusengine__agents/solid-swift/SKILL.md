@@ -1,0 +1,112 @@
+---
+name: solid-swift
+description: Use when applying SOLID principles to Swift 6/SwiftUI code — file-size limits, protocol separation, @Observable, actors, feature-modular architecture.
+versions:
+  swift: "6.4.2"
+  ios: "27.2"
+user-invocable: true
+references: references/solid-principles.md, references/single-responsibility.md, references/open-closed.md, references/liskov-substitution.md, references/interface-segregation.md, references/dependency-inversion.md, references/concurrency-patterns.md, references/state-machines.md, references/anti-patterns.md, references/templates/view.md, references/templates/viewmodel.md, references/templates/service.md, references/templates/protocol.md, references/templates/model.md
+related-skills: swift-core, swiftui-core, ios, macos, ipados, watchos, visionos, tvos
+---
+
+<objective>
+Enforces SOLID and DRY principles for Swift 6 and SwiftUI (iOS 27 SDK, Xcode 27.2) projects: a Features/[Feature]/ modular directory structure for new projects, one responsibility per file with the hook's ceiling (`FUSE_SOLID_MAX_LINES`) as the only line limit, protocols separated into their own Protocols/ directories, @Observable + @MainActor for ViewModels, Sendable structs for models, and mandatory #Preview on every View.
+
+Covers all five SOLID principles with dedicated references (SRP, OCP, LSP, ISP, DIP), concurrency patterns (actors, @MainActor, Sendable), an anti-pattern catalog, and code templates for views, view models, services, protocols, and models.
+
+Requires grepping the codebase for reusable protocols/services before writing new code, and checking shared locations (Core/Extensions/, Core/Utilities/, Core/Protocols/) before duplicating logic used by 2+ features.
+</objective>
+
+# SOLID Swift - Apple Best Practices 2026
+
+## Agent Workflow (mandatory)
+
+Before any implementation, launch steps 1 and 2 in parallel (two `Agent` calls, each with a `name`):
+
+1. **fuse-ai-pilot:explore-codebase** - Analyze existing architecture
+2. **fuse-ai-pilot:research-expert** - Verify Swift/Apple docs via Apple Docs MCP + Context7
+3. After implementation: **XcodeBuildMCP** build validation (a direct tool call), then **fuse-ai-pilot:sniper**.
+
+---
+
+## DRY - Reuse Before Creating (mandatory)
+
+**Before writing any new code:**
+1. **Grep the codebase** for similar protocols, services, or logic
+2. Check shared locations: `Core/Extensions/`, `Core/Utilities/`, `Core/Protocols/`
+3. If similar code exists -> extend/reuse instead of duplicate
+4. If code will be used by 2+ features -> create it in `Core/` directly
+
+---
+
+## Architecture
+
+```text
+Sources/
+├── Core/                  # Shared by several features: Models/, Protocols/, Services/, Extensions/, Utilities/
+└── Features/[Feature]/
+    ├── Views/             # SwiftUI, UI only
+    ├── ViewModels/        # @MainActor @Observable state
+    ├── Services/          # Business logic, API calls
+    ├── Protocols/         # Protocols only
+    └── Models/            # Sendable structs of this feature
+```
+
+File size: the only line limit is the hook ceiling (`FUSE_SOLID_MAX_LINES`). Split by responsibility well before it; if a legitimate fix cannot fit, report it - never bypass the hook.
+
+A new project follows this tree; an existing one keeps its own layout (rule `04-solid-dry-rules`).
+
+---
+
+## Critical Rules (mandatory)
+
+| Rule | Value |
+|------|-------|
+| File limit | Hook ceiling `FUSE_SOLID_MAX_LINES` only; one responsibility per file |
+| ViewModels | `@MainActor @Observable` |
+| Protocols | `Features/[Feature]/Protocols/` or `Core/Protocols/` only |
+| Models | `Sendable` structs |
+| Documentation | `///` on all public APIs |
+| Previews | Every View must have `#Preview` |
+
+---
+
+## Reference Guide
+
+### Concepts
+
+| Topic | Reference | When to consult |
+|-------|-----------|-----------------|
+| **SOLID Overview** | [solid-principles.md](references/solid-principles.md) | Quick reference all principles |
+| **SRP** | [single-responsibility.md](references/single-responsibility.md) | Fat views/VMs, splitting files |
+| **OCP** | [open-closed.md](references/open-closed.md) | Adding providers, extensibility |
+| **LSP** | [liskov-substitution.md](references/liskov-substitution.md) | Protocol contracts, testing |
+| **ISP** | [interface-segregation.md](references/interface-segregation.md) | Fat protocols, splitting |
+| **DIP** | [dependency-inversion.md](references/dependency-inversion.md) | Injection, testing, mocking |
+| **Concurrency** | [concurrency-patterns.md](references/concurrency-patterns.md) | Actors, @MainActor, Sendable |
+| **State modeling** | [state-machines.md](references/state-machines.md) | Boolean soup, `LoadState`, transitions |
+| **Anti-Patterns** | [anti-patterns.md](references/anti-patterns.md) | Code smells detection |
+
+### Templates
+
+| Template | When to use |
+|----------|-------------|
+| [view.md](references/templates/view.md) | SwiftUI View with subviews and #Preview |
+| [viewmodel.md](references/templates/viewmodel.md) | @Observable ViewModel with @MainActor |
+| [service.md](references/templates/service.md) | API Service, Mock, Cache actor |
+| [protocol.md](references/templates/protocol.md) | Service protocol, CQRS, Auth |
+| [model.md](references/templates/model.md) | Model, DTO, Error, Enum |
+
+---
+
+## Forbidden
+
+| Anti-Pattern | Fix |
+|--------------|-----|
+| File with several responsibilities, or blocked by the hook ceiling | Split by responsibility |
+| Protocols in impl files | Move to `Protocols/` directory |
+| `ObservableObject` | Use `@Observable` |
+| Completion handlers | Use `async/await` |
+| Missing `#Preview` | Add preview for every View |
+| Non-Sendable in async | Use `struct` with `let` |
+| Flat `Sources/` in a new project | Use `Features/[Feature]/` |

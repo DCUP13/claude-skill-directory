@@ -1,0 +1,12 @@
+{
+  "name": "voice",
+  "sources": [
+    {
+      "origin": "built-in",
+      "skill": "voice (managed)",
+      "files": [
+        "SKILL.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "html-report",
+  "exact_copy": true,
+  "sources": [
+    {
+      "origin": "template",
+      "template": "marketing-analyst",
+      "skill": "html-report",
+      "category": "Marketing",
+      "exact_copy": true,
+      "appearances": [
+        "marketing-analyst"
+      ],
+      "files": [
+        "SKILL.md"
+      ],
+      "sha256": {
+        "SKILL.md": "bc17908f20034c68abc2c2932a67703e4929b3c70d139c18136f36de80e4243f"
+      }
+    }
+  ]
+}

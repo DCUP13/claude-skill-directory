@@ -1,0 +1,436 @@
+{
+  "title": "Full [fcode forms](https://code.factorialhr.com) form sample",
+  "description": "This is a sample form specification showing all available attribute types for [fcode forms](https://code.factorialhr.com)",
+  "type": "object",
+  "properties": {
+    "oneStringField": {
+      "title": "![alt text](https://code.factorialhr.com/logo.svg)  *[fcode](https://code.factorialhr.com)* form title",
+      "description": "Visit [fcode](https://code.factorialhr.com) form description",
+      "type": "string"
+    },
+    "onePasswordField": {
+      "title": "One password field",
+      "type": "string",
+      "description": "Password should be: \n 1. At least 12 characters long \n 2. Include a combination of uppercase and lowercase letters \n 3. At least one special character such as @, #, $, %",
+      "isSensitive": true,
+      "ui": {
+        "ui:placeholder": "Use a secure password"
+      }
+    },
+    "oneHiddenField": {
+      "title": "One hidden field",
+      "type": "string",
+      "ui": {
+        "ui:widget": "hidden"
+      }
+    },
+    "oneIntegerField": {
+      "title": "One integer field with range",
+      "description": "Values must be between 0 and 500",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 500
+    },
+    "oneBooleanField": {
+      "title": "One boolean field with [link](https://code.factorialhr.com)",
+      "type": "boolean"
+    },
+    "oneSwitchField": {
+      "title": "Import sick leaves every day",
+      "description": "An on/off setting drawn as a switch. The value is still true or false.",
+      "type": "boolean",
+      "default": true,
+      "ui": {
+        "ui:options": {
+          "display": "switch"
+        }
+      }
+    },
+    "oneEmailField": {
+      "title": "One email field",
+      "type": "string",
+      "format": "email"
+    },
+    "oneTextAreaField": {
+      "title": "One textarea field",
+      "type": "string",
+      "description": "> Block quote description",
+      "ui": {
+        "ui:widget": "textarea"
+      }
+    },
+    "oneColorField": {
+      "title": "One color field",
+      "type": "string",
+      "ui": {
+        "ui:widget": "color"
+      }
+    },
+    "oneFileField": {
+      "title": "One file field",
+      "type": "string",
+      "ui": {
+        "ui:widget": "file"
+      }
+    },
+    "oneObjectField": {
+      "title": "One object field",
+      "description": "This sample has two nested fields.",
+      "required": [
+        "anotherString",
+        "anotherInteger"
+      ],
+      "type": "object",
+      "properties": {
+        "anotherString": {
+          "type": "string"
+        },
+        "anotherInteger": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        }
+      }
+    },
+    "oneStringArrayField": {
+      "title": "One string array field",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "oneObjectsArrayField": {
+      "title": "One object array field",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "oneProperty": {
+            "description": "One property",
+            "type": "string"
+          },
+          "anotherProperty": {
+            "description": "Another property, a textarea in every entry: a ui inside items applies to the whole list",
+            "type": "string",
+            "ui": {
+              "ui:widget": "textarea"
+            }
+          }
+        }
+      }
+    },
+    "oneRadioField": {
+      "title": "One string radio field",
+      "type": "string",
+      "ui": {
+        "ui:widget": "radio"
+      },
+      "oneOf": [
+        {
+          "const": "option-1",
+          "title": "Option 1 Label"
+        },
+        {
+          "const": "option-2",
+          "title": "Option 2 Label"
+        },
+        {
+          "const": "option-3",
+          "title": "Option 3 Label"
+        }
+      ]
+    },
+    "oneCheckboxField": {
+      "title": "One string checkboxes field",
+      "type": "array",
+      "ui": {
+        "ui:widget": "checkboxes"
+      },
+      "items": {
+        "type": "string",
+        "enum": [
+          "option 1",
+          "option 2",
+          "option 3"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "oneCardsField": {
+      "title": "What do you want to enable?",
+      "description": "A checkboxes list drawn as selectable cards.",
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "oneOf": [
+          {
+            "const": "absences",
+            "title": "Sick leaves",
+            "description": "Import new sick leaves every morning."
+          },
+          {
+            "const": "contracts",
+            "title": "Contract changes",
+            "description": "Send contract and working-hours changes."
+          }
+        ]
+      },
+      "ui": {
+        "ui:widget": "checkboxes",
+        "ui:options": {
+          "display": "cards"
+        }
+      }
+    },
+    "oneSelectField": {
+      "title": "One string select field",
+      "type": "string",
+      "ui": {
+        "ui:placeholder": "Pick one option"
+      },
+      "enum": [
+        "option 1",
+        "option 2",
+        "option 3"
+      ]
+    },
+    "oneJsonParameter": {
+      "title": "A JSON field",
+      "description": "Block quote description",
+      "type": "object",
+      "ui": {
+        "ui:field": "json"
+      }
+    },
+    "anotherBooleanField": {
+      "title": "A input that shows other inputs",
+      "type": "boolean"
+    },
+    "oneOauthConnectField": {
+      "type": "string",
+      "title": "Provider account",
+      "description": "Renders a Connect button that completes an OAuth flow in a popup. The authorizationUrl must come from a preRenderProcess variable via $ref.",
+      "ui": {
+        "ui:widget": "oauth",
+        "ui:options": {
+          "authorizationUrl": {
+            "$ref": "#/variables/authorizeUrl"
+          },
+          "connectLabel": "Connect provider",
+          "connectedLabel": "Connected",
+          "onComplete": "reload"
+        }
+      }
+    },
+    "employees": {
+      "type": "array",
+      "title": "Employees",
+      "description": "Factorial's employee picker inside Factorial. The value is a list of employee IDs.",
+      "items": {
+        "type": "string"
+      },
+      "x-fcode-entity": "employee",
+      "ui": {
+        "ui:widget": "employee",
+        "ui:options": {
+          "filters": [
+            "team",
+            "legalEntity"
+          ]
+        }
+      }
+    },
+    "legalEntity": {
+      "type": "string",
+      "title": "Legal entity",
+      "description": "Factorial's legal entity picker inside Factorial. The value is one legal entity ID. team and workplace work the same way.",
+      "x-fcode-entity": "legalEntity",
+      "ui": {
+        "ui:widget": "legalEntity"
+      }
+    },
+    "accountPairing": {
+      "type": "object",
+      "title": "Expense accounts",
+      "description": "Renders one table pairing each Factorial record (a property) with a record of the other system (the section's shared x-fcode-choices). x-fcode-suggestion proposes a match the user accepts; default is a stored pair; \"\" is an explicit \"Not mapped\".",
+      "ui": {
+        "ui:field": "pairing",
+        "ui:options": {
+          "columns": [
+            "Factorial",
+            "NetSuite"
+          ],
+          "inUseNote": "Only the accounts in use are listed.",
+          "labels": {
+            "addRow": "Add account"
+          }
+        }
+      },
+      "x-fcode-choices": [
+        {
+          "const": "",
+          "title": "Not mapped"
+        },
+        {
+          "const": "6100",
+          "title": "6100 · Travel"
+        },
+        {
+          "const": "6200",
+          "title": "6200 · Meals"
+        }
+      ],
+      "properties": {
+        "acc_travel": {
+          "type": "string",
+          "title": "Travel",
+          "default": "6100"
+        },
+        "acc_meals": {
+          "type": "string",
+          "title": "Meals",
+          "x-fcode-suggestion": {
+            "value": "6200",
+            "reason": "Same name"
+          },
+          "x-fcode-in-use": true
+        },
+        "acc_gifts": {
+          "type": "string",
+          "title": "Gifts"
+        }
+      }
+    },
+    "oneTableField": {
+      "type": "object",
+      "title": "Expense categories",
+      "description": "Renders one editable table inside Factorial: each property is a fixed row, its properties are the row's cells, and each cell's kind comes from its schema. x-fcode-choices gives a column its choices once.",
+      "ui": {
+        "ui:field": "table",
+        "ui:options": {
+          "rowHeader": "Category",
+          "selectAll": "billable",
+          "columns": [
+            "account",
+            "tax",
+            "billable",
+            {
+              "key": "state",
+              "title": "State",
+              "width": 140
+            }
+          ]
+        }
+      },
+      "x-fcode-choices": {
+        "tax": [
+          {
+            "const": "vat21",
+            "title": "VAT 21%"
+          },
+          {
+            "const": "vat10",
+            "title": "VAT 10%"
+          }
+        ]
+      },
+      "properties": {
+        "cat_travel": {
+          "type": "object",
+          "title": "Travel",
+          "required": [
+            "account"
+          ],
+          "properties": {
+            "account": {
+              "type": "string",
+              "title": "Account",
+              "default": "6100"
+            },
+            "tax": {
+              "type": "string",
+              "title": "Tax"
+            },
+            "billable": {
+              "type": "boolean",
+              "title": "Billable"
+            },
+            "state": {
+              "type": "string",
+              "default": "Synced",
+              "ui": {
+                "ui:widget": "badge",
+                "ui:options": {
+                  "variant": "positive"
+                }
+              }
+            }
+          }
+        },
+        "cat_meals": {
+          "type": "object",
+          "title": "Meals",
+          "properties": {
+            "account": {
+              "type": "string",
+              "title": "Account"
+            },
+            "tax": {
+              "type": "string",
+              "title": "Tax"
+            },
+            "billable": {
+              "type": "boolean",
+              "title": "Billable"
+            }
+          }
+        }
+      }
+    },
+    "oneActionButton": {
+      "title": "Check connection",
+      "description": "A button beside the submit: a click sets this property to true and submits the form, so the process knows which action was taken.",
+      "type": "boolean",
+      "ui": {
+        "ui:field": "button"
+      }
+    }
+  },
+  "dependencies": {
+    "anotherBooleanField": {
+      "oneOf": [
+        {
+          "properties": {
+            "anotherBooleanField": {
+              "enum": [
+                true
+              ]
+            },
+            "aDependencyValueProperty": {
+              "title": "This is shown when anotherBooleanField is true",
+              "type": "string"
+            }
+          }
+        },
+        {
+          "properties": {
+            "anotherBooleanField": {
+              "enum": [
+                false
+              ]
+            },
+            "aDependencyValueProperty": {
+              "title": "This is shown when anotherBooleanField is false",
+              "type": "string"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "required": [
+    "oneStringField"
+  ]
+}

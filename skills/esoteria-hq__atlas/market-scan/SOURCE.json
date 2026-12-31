@@ -1,0 +1,22 @@
+{
+  "name": "market-scan",
+  "exact_copy": true,
+  "sources": [
+    {
+      "origin": "template",
+      "template": "distro-bot",
+      "skill": "market-scan",
+      "category": "Marketing",
+      "exact_copy": true,
+      "appearances": [
+        "distro-bot"
+      ],
+      "files": [
+        "SKILL.md"
+      ],
+      "sha256": {
+        "SKILL.md": "d8c5c37faf03e3c2e6123104f577b429315649874241746db417db45ecb9e499"
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "miro-mcp",
+  "sources": [
+    {
+      "origin": "plugin",
+      "plugin": "2911-miro",
+      "skill": "miro-mcp",
+      "folder": "2911-miro/skills/miro-mcp/",
+      "upstream": "https://github.com/miroapp/miro-ai/tree/9627168a40c694c61a8734cbcdd452d21e560bdc/cursor-plugins/miro/skills/miro-mcp",
+      "files": [
+        "SKILL.md"
+      ],
+      "sha256": {
+        "SKILL.md": "95c723ca27ef08204cea5299100ca3be43ca9e1b70b59ce24104d72ca7ba3267"
+      }
+    }
+  ]
+}

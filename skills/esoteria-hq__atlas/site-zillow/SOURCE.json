@@ -1,0 +1,12 @@
+{
+  "name": "site-zillow",
+  "sources": [
+    {
+      "origin": "built-in",
+      "skill": "site-playbooks-zillow (managed)",
+      "files": [
+        "SKILL.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+---
+name: caching
+description: Caching strategies with use cache directive, tags, and revalidation
+when-to-use: performance optimization, cache invalidation, stale-while-revalidate patterns
+keywords: cache, revalidate, cacheTag, cacheLife, ISR
+priority: medium
+requires: data-fetching.md, cache-components.md
+related: rendering.md, static-generation.md
+---
+
+# Caching with Cache Components
+
+## When to Use
+
+- Optimizing data fetching performance
+- Implementing stale-while-revalidate patterns
+- Caching expensive computations
+- Managing cache invalidation
+
+## Why Cache Components
+
+| Feature | Benefit |
+|---------|---------|
+| `use cache` | Explicit, predictable caching |
+| cacheTag | Granular invalidation |
+| cacheLife | Automatic TTL management |
+| updateTag | Immediate cache refresh |
+
+## Enable Cache Components
+```typescript
+// next.config.ts
+const nextConfig = { cacheComponents: true, partialPrefetching: true }
+export default nextConfig
+// Recommended for every app since 16.4 (create-next-app default; Next.js 17 default). See cache-components.md.
+```
+
+## use cache Directive
+```typescript
+// modules/public/products/src/queries/product.queries.ts
+async function getProducts() {
+  'use cache'
+  return await db.product.findMany()
+}
+```
+
+## Cache with Tags & Lifetime
+```typescript
+import { cacheTag, cacheLife } from 'next/cache'
+
+async function getProducts() {
+  'use cache'
+  cacheTag('products')
+  cacheLife('hours')  // 'minutes', 'days', 'weeks', 'max'
+  return await db.product.findMany()
+}
+```
+
+## Revalidation
+```typescript
+// modules/auth/products/src/actions/product.actions.ts
+'use server'
+import { revalidateTag, updateTag, revalidatePath } from 'next/cache'
+
+export async function updateProduct(id: string, name: string) {
+  await db.product.update({ where: { id }, data: { name } })
+  revalidateTag('products', 'max')  // Background refresh (single-arg form deprecated in v16)
+}
+
+export async function updateProfile(userId: string, name: string) {
+  await db.user.update({ where: { id: userId }, data: { name } })
+  updateTag(`user-${userId}`)  // Immediate refresh
+}
+
+export async function createPost(title: string) {
+  await db.post.create({ data: { title } })
+  revalidatePath('/blog')  // Revalidate page
+}
+```
+
+## Fetch Caching
+```typescript
+const plain = await fetch(url)                               // Default `auto no cache` — caching is opt-in
+const cached = await fetch(url, { cache: 'force-cache' })    // Cached
+const dynamic = await fetch(url, { cache: 'no-store' })      // No cache
+const timed = await fetch(url, { next: { revalidate: 60 } }) // Revalidate 60s
+const tagged = await fetch(url, { next: { tags: ['posts'] }})// Tagged
+```
+
+## Dynamic Rendering
+```typescript
+import { connection } from 'next/server'  // replaces legacy unstable_noStore (deprecated since v15)
+
+export default async function Page() {
+  await connection()  // Opt out of prerendering, render at request time
+  return <div>{await fetchDynamicData()}</div>
+}
+```
