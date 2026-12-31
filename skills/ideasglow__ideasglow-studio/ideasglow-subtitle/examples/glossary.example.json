@@ -1,0 +1,5 @@
+[
+  { "wrong": "Claude Core", "correct": "Claude Code" },
+  { "wrong": "Grok 46", "correct": "Grok 4.6" },
+  { "wrong": "GPT 55", "correct": "GPT 5.5" }
+]

@@ -1,0 +1,8 @@
+interface:
+  display_name: "Repair PR"
+  short_description: "Repair PR conflicts, reviews, CI, and CodSpeed regressions with stack ownership"
+  default_prompt: "Use $repair-pr to repair the current or specified GitHub PR once, then push the finished fixes."
+
+policy:
+  # Require explicit user invocation via $repair-pr.
+  allow_implicit_invocation: false

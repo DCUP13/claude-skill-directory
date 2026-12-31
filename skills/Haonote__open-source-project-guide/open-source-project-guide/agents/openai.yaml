@@ -1,0 +1,4 @@
+interface:
+  display_name: "开源项目导读"
+  short_description: "按熟悉程度与阅读目标制定计划，逐步讲清命令、源码、练习和工程知识"
+  default_prompt: "使用 $open-source-project-guide 带我阅读这个开源项目，先查看目录，再按我的基础和目标安排学习。"

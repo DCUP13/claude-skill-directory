@@ -1,0 +1,23 @@
+{
+  "version": "2.0.0",
+  "problemMatcher": [],
+  "presentation": {"clear": true},
+  "tasks": [
+    {
+      "label": "Task: verify",
+      "detail": "Run the completion gate of the active workspace folder.",
+      "type": "process",
+      "command": "task",
+      "args": ["verify"],
+      "presentation": {"panel": "dedicated"}
+    },
+    {
+      "label": "Task: test",
+      "detail": "Run the tests of the active workspace folder.",
+      "type": "process",
+      "command": "task",
+      "args": ["test"],
+      "presentation": {"panel": "dedicated"}
+    }
+  ]
+}

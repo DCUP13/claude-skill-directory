@@ -1,0 +1,36 @@
+# Prometheus 3 configuration for the local observability stack. Copy to
+# prometheus.yaml next to the compose file and check with:
+#   promtool check config prometheus.yaml
+# Application metrics arrive by OTLP push from the collector
+# (prometheus --web.enable-otlp-receiver), so only Prometheus itself is scraped.
+global:
+  # Twice as often as the 1m defaults, so local dashboards and alerts react quickly.
+  scrape_interval: 30s
+  evaluation_interval: 30s
+
+rule_files:
+  - /etc/prometheus/rules/*.yaml
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]
+
+# Keep a few OpenTelemetry resource attributes as labels; everything else
+# stays in target_info to protect cardinality.
+otlp:
+  promote_resource_attributes:
+    - service.instance.id
+    - service.name
+    - service.namespace
+    - deployment.environment.name
+
+storage:
+  tsdb:
+    # OTLP senders batch and retry, so samples can arrive slightly late.
+    out_of_order_time_window: 30m
+    # A week of local history instead of the 15d default. Replaces the
+    # --storage.tsdb.retention.time flag, deprecated since Prometheus 3.8; pin
+    # 3.11 or later, because earlier releases misread this field's unit.
+    retention:
+      time: 7d

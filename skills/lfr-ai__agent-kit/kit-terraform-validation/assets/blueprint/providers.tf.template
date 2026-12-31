@@ -1,0 +1,12 @@
+# Provider configuration lives only in the root module; child modules inherit it.
+# Authentication is supplied by the environment, never by variables or files:
+#   CI:    ARM_USE_OIDC=true, ARM_CLIENT_ID, ARM_TENANT_ID, ARM_SUBSCRIPTION_ID
+#   Local: 'az login' and ARM_SUBSCRIPTION_ID
+# AzureRM 5.x defaults already refuse to delete non-empty resource groups and
+# register no resource providers; keep them unset.
+provider "azurerm" {
+  features {}
+
+  # Use Entra ID data-plane auth for storage instead of shared keys.
+  storage_use_azuread = true
+}

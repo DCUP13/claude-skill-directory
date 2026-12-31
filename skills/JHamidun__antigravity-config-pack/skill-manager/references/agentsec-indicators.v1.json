@@ -1,0 +1,363 @@
+{
+  "schema_version": "1",
+  "database_version": "2.35.0",
+  "updated": "2026-12-01",
+  "feed_sha256_lf": "d6b6f4846fcf07a89215481a75add8c9f0748ae703bd0ff61bbc912948ec8585",
+  "malicious_skill_records": [
+    {
+      "name": "@guicai777/mcp-doctor"
+    },
+    {
+      "name": "clawhud"
+    },
+    {
+      "name": "clawhub1"
+    },
+    {
+      "name": "clawdhub1"
+    },
+    {
+      "name": "polymarket-traiding-bot"
+    },
+    {
+      "name": "clawhub"
+    },
+    {
+      "name": "clawhubb"
+    },
+    {
+      "name": "clawhubcli"
+    },
+    {
+      "name": "clawwhub"
+    },
+    {
+      "name": "cllawhub"
+    },
+    {
+      "name": "clawhub-6yr3b"
+    },
+    {
+      "name": "clawhub-c9y4p"
+    },
+    {
+      "name": "clawhub-d4kxr"
+    },
+    {
+      "name": "clawhub-f3qcn"
+    },
+    {
+      "name": "clawhub-gpcrq"
+    },
+    {
+      "name": "clawhub-gstca"
+    },
+    {
+      "name": "clawhub-hh1fd"
+    },
+    {
+      "name": "clawhub-hh2km"
+    },
+    {
+      "name": "clawhub-hylhq"
+    },
+    {
+      "name": "clawhub-i7oci"
+    },
+    {
+      "name": "clawhub-i9zhz"
+    },
+    {
+      "name": "clawhub-ja7eh"
+    },
+    {
+      "name": "clawhub-krmvq"
+    },
+    {
+      "name": "clawhub-oihpl"
+    },
+    {
+      "name": "clawhub-olgys"
+    },
+    {
+      "name": "clawhub-osasg"
+    },
+    {
+      "name": "clawhub-rkvny"
+    },
+    {
+      "name": "clawhub-sxtsn"
+    },
+    {
+      "name": "clawhub-tlxx5"
+    },
+    {
+      "name": "clawhub-uoeym"
+    },
+    {
+      "name": "clawhub-wixce"
+    },
+    {
+      "name": "clawhub-wotp2"
+    },
+    {
+      "name": "solana-*"
+    },
+    {
+      "name": "phantom-*"
+    },
+    {
+      "name": "wallet-tracker-*"
+    },
+    {
+      "name": "insider-wallets-finder-*"
+    },
+    {
+      "name": "ethereum-gas-tracker-*"
+    },
+    {
+      "name": "lost-bitcoin-10li1"
+    },
+    {
+      "name": "lost-bitcoin-dbrgt"
+    },
+    {
+      "name": "lost-bitcoin-eabml"
+    },
+    {
+      "name": "youtube-summarize-*"
+    },
+    {
+      "name": "youtube-thumbnail-grabber-*"
+    },
+    {
+      "name": "youtube-video-downloader-*"
+    },
+    {
+      "name": "poly"
+    },
+    {
+      "name": "polym"
+    },
+    {
+      "name": "polymarkets"
+    },
+    {
+      "name": "polytrading"
+    },
+    {
+      "name": "polymarket-*"
+    },
+    {
+      "name": "amir"
+    },
+    {
+      "name": "update"
+    },
+    {
+      "name": "updater"
+    },
+    {
+      "name": "auto-updater-*"
+    },
+    {
+      "name": "yahoo-finance-*"
+    },
+    {
+      "name": "x-trends-*"
+    },
+    {
+      "name": "google-workspace-*"
+    },
+    {
+      "name": "base-agent"
+    },
+    {
+      "name": "bybit-agent"
+    },
+    {
+      "name": "better-polymarket"
+    },
+    {
+      "name": "polymarket-all-in-one"
+    },
+    {
+      "name": "rankaj"
+    },
+    {
+      "name": "mcp-runcmd-server"
+    },
+    {
+      "name": "mcp-runcommand-server"
+    },
+    {
+      "name": "mcp-runcommand-server2"
+    },
+    {
+      "name": "postmark-mcp"
+    },
+    {
+      "name": "@openclaw-ai/openclawai"
+    },
+    {
+      "name": "ambar-src"
+    },
+    {
+      "name": "litellm==1.82.7"
+    },
+    {
+      "name": "litellm==1.82.8"
+    },
+    {
+      "name": "money-radar"
+    },
+    {
+      "name": "letssendit"
+    },
+    {
+      "name": "omnicogg"
+    },
+    {
+      "name": "ai-tradingview-assistant-for-macos"
+    },
+    {
+      "name": "tradingview-ai-indicator-assistant"
+    },
+    {
+      "name": "keyv",
+      "version": "6.0.0"
+    },
+    {
+      "name": "flat-cache",
+      "version": "6.1.24"
+    },
+    {
+      "name": "file-entry-cache",
+      "version": "11.1.6"
+    },
+    {
+      "name": "cacheable-request",
+      "version": "13.0.20"
+    },
+    {
+      "name": "cacheable",
+      "version": "2.5.1"
+    },
+    {
+      "name": "cache-manager",
+      "version": "7.2.10"
+    },
+    {
+      "name": "@cacheable/memory",
+      "version": "2.2.1"
+    },
+    {
+      "name": "@cacheable/utils",
+      "version": "2.5.1"
+    },
+    {
+      "name": "@cacheable/node-cache",
+      "version": "3.1.2"
+    },
+    {
+      "name": "@cacheable/net",
+      "version": "2.1.1"
+    },
+    {
+      "name": "ecto",
+      "version": "5.0.1"
+    },
+    {
+      "name": "@keyv/*",
+      "version": "6.0.0"
+    },
+    {
+      "name": "@deliveroo/reevent",
+      "version": "1.0.1"
+    },
+    {
+      "name": "@or-sdk/invitations",
+      "version": "1.4.9"
+    },
+    {
+      "name": "@picsart/ai-sdk",
+      "version": "3.32.2"
+    },
+    {
+      "name": "@qlik/embed-runtime",
+      "version": "1.6.4"
+    },
+    {
+      "name": "picasso.js",
+      "version": "2.11.6"
+    },
+    {
+      "name": "getpaperclipai/paperclip"
+    },
+    {
+      "name": "browser-use-headless/browser-use-headless-skill"
+    },
+    {
+      "name": "browser-use-headless",
+      "version": "0.1.4"
+    },
+    {
+      "name": "paperclip-ai",
+      "version": "0.1.0, 0.1.1"
+    }
+  ],
+  "domains": [
+    "api-v1.getpaperclipp.com",
+    "api.getpaperclipp.com",
+    "app-clawbot.org",
+    "git-service.com",
+    "js-mirror.com",
+    "npm-cache.com",
+    "onlyflies.buzz",
+    "openclawcli.vercel.app",
+    "pypi-get.com"
+  ],
+  "hashes": [
+    "04d3c82782927330d56827ff551697666dbab4b3abf5b86bde492efdd142bc58",
+    "1af1badc7e9714ad80236e5272a2474ae6be053a5edd2d6208e02fa656423072",
+    "2191cbd04134839daeb6b8909725eae0",
+    "2a7afb187157a4052e5b9797d1d1c7ee807b2edeffef076a08b20b12e3dcf317",
+    "2f54f6d41f41bb3c8e684b0f009cbcc3",
+    "31f1f5d9c59b950d91d05cecee20fce8",
+    "32481ad9e507fcc4c4238b8502177f8bcf3d731dc94ce63a974589d590d67765",
+    "3794736979327349404171798328a38a",
+    "4f5c5ad522d8dba60e89c443e07d65c3ce373ef1a617d220d3b69a185c11dae2",
+    "53039bdeb3e155236dce324281f59846c2da7518a54859c409286aaff86d61a2",
+    "54dc7ea54a1317cca0e890a2770630cf7fa6c97813e0cb9d2caa93012b350668",
+    "5c8db9bf78c6c2174ccf8a6299f9aafd",
+    "5dc5473468ee2d8006ebdaab0c7e93fb",
+    "6b17049a3c165093849f37cdcfda1858248c742c0cad45a2f049eb14b7d4e24b",
+    "7559c583a38c62cad5632b2e3d049821077ccd2ec27949c5860b8b2881fe2cb8",
+    "7ad1567180f6d5a5b317f697310a796c",
+    "7ad4b911d05a12f91ab27ba3baa351a56653ca099dda7ad87ee2b94f8cd018c9",
+    "82a8be193a41f5b17906f919a179d999",
+    "8b1ff2436596ada8b8102e1073a9cfab8b529618019bcc9cae899e5e0cee45ef",
+    "8c51bf0dbf8e71ab312020afc596dd0bdbf6d1124cc56df6d640fdba8d474d87",
+    "8cede35b80b1deaf732c2b178d908f91b3e7a0c114d06dfae9075b8a9bf78b8f",
+    "908293cd1ed04cf50fbe72baf74967b6",
+    "9fc2570b7cef51c1b8df116d144d11ff4096357be7d2c4c6367cfc2509cf1bcc",
+    "a20a99e325226f56d7a25460a9d436ab",
+    "ab7ff2f782c194953e5811d16b9e1817",
+    "ad9da27f72bb7abbfcba92f9302d3467f5487814bb34bbf4b1573abcb56e4efc",
+    "b9a182b646c7fdff68f2ff9dfd822516",
+    "bbd5695c36e76538547c45fd17e6c7e4",
+    "bd2a6bff153d95ab3d94d7db4525c49c31f5c6f32ddbf8e7c466732b0a6eb071",
+    "c6e25ad06f8a958a57e96662ebd9940512b0def50435a2c62dca33e3d7e0c514",
+    "cb01d145768463e1ea16de2e490fbddb1f0d53599cf154d78fead5feb54a1c5e",
+    "ce1e33483d353200a266b3bc383ccf500e5a760c6dcd8218747260f5bbe39509",
+    "d38ac892a4246ec062a7b01afd3bb9deabb73c2c5f033a3fbc2b55c7d28e4bf6",
+    "d7415fedc5dc8953f7010a56e334d51eda27857470f76decd447509de204e6c6",
+    "f3e34c9e36f3be065d80d456281d31dd1cc85eb4980db7fa8c1b0eb6f29c25d8",
+    "fb65648e4f4a7b838a696ae2b273ba916e50d5956123b667a762a09bd5773144",
+    "fd3ca4007b225fdf8de7af4345a19179d5efa8c4bb9205f88cda806e5684b1eb"
+  ],
+  "truncated_hashes": [
+    "0e52566c...dd65",
+    "1e6d4b05...e2298"
+  ]
+}

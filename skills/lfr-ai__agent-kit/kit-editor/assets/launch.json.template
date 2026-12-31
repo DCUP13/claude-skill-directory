@@ -1,0 +1,43 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Python: current file",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${file}"
+    },
+    {
+      "name": "Python: package module",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "REPLACE_WITH_PACKAGE",
+      "args": ["--help"],
+      "envFile": "${workspaceFolder}/.env.local"
+    },
+    {
+      "name": "Python: pytest current file",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pytest",
+      "args": ["${file}", "-q"],
+      "justMyCode": false
+    },
+    {
+      "name": "Python: attach to local debug server",
+      "type": "debugpy",
+      "request": "attach",
+      "connect": {"host": "127.0.0.1", "port": 5678},
+      "pathMappings": [
+        {"localRoot": "${workspaceFolder}", "remoteRoot": "."}
+      ]
+    },
+    {
+      "name": "Node: current file",
+      "type": "node",
+      "request": "launch",
+      "program": "${file}",
+      "console": "integratedTerminal"
+    }
+  ]
+}

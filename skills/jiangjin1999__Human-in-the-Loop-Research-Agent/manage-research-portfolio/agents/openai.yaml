@@ -1,0 +1,4 @@
+interface:
+  display_name: "Research Portfolio Manager"
+  short_description: "Coordinate registries and dashboards across research projects"
+  default_prompt: "Use $manage-research-portfolio to reconcile the shared registry with each project's latest verified status."

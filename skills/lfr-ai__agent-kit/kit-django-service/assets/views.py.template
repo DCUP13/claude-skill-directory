@@ -1,0 +1,22 @@
+"""Thin JSON views for an API-only Django project.
+
+Copy into ``src/app/views.py``. Views stay thin: parse, call one application
+service, map the result. Raise ``app.exceptions`` errors for expected failures;
+``app.errors`` renders them, so views never build error bodies. Views
+authenticated by a bearer token, never by cookies, add ``csrf_exempt``;
+cookie-authenticated views keep CSRF protection.
+
+Extend:
+    Add one view function here or in a feature app's ``views.py``, then one
+    ``path`` in the matching ``urls.py``.
+"""
+
+from django.http import HttpRequest, JsonResponse
+from django.views.decorators.http import require_GET
+
+
+@require_GET
+def version(request: HttpRequest) -> JsonResponse:
+    """Return the API version; replace with real resources."""
+    del request
+    return JsonResponse({"version": "1"})

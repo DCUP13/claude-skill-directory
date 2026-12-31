@@ -1,0 +1,16 @@
+[
+  {"query": "SQLAlchemy returned tenant A's rows to tenant B after we added a do_orm_execute filter whose lambda calls current_owner()", "should_trigger": true},
+  {"query": "FastAPI started crashing on the first request with unresolved type hints after adding from __future__ import annotations and TYPE_CHECKING imports", "should_trigger": true},
+  {"query": "uv run --locked fails in CI because the 24-hour exclude-newer setting is only in my local uv.toml instead of the repo", "should_trigger": true},
+  {"query": "replace unittest.mock.patch in tests/test_orders.py with a Protocol fake and block accidental outbound HTTP calls in pytest", "should_trigger": true},
+  {"query": "this Python worker spawns asyncio.create_task in a loop over 500 items and swallows exceptions when a downstream call hangs", "should_trigger": true},
+  {"query": "we have a plain CRUD table for shipping zones with no domain rules — do we need both SQLAlchemy Mapped models and frozen dataclasses?", "should_trigger": true},
+  {"query": "add a click subcommand that outputs JSON and test stdout and stderr separately without isolated_filesystem", "should_trigger": true},
+  {"query": "add httpx to pyproject.toml with the right upper bound and fix pyright's match exhaustiveness errors on the outcome union", "should_trigger": true},
+  {"query": "should the invoice discount calculation live inside the handler slice or move to a shared pure domain module?", "should_trigger": false},
+  {"query": "what histogram buckets and span status rules should our Python order service emit when a caller sends a 404 vs a 503?", "should_trigger": false},
+  {"query": "pin the Python base image by sha256 digest in the CI pipeline and add Trivy scanning", "should_trigger": false},
+  {"query": "fix the EF Core global query filter and TUnit fixture in OrderService", "should_trigger": false},
+  {"query": "harden scripts/release.sh with strict mode, an ERR trap, and a dry-run default", "should_trigger": false},
+  {"query": "update our zod 4 parser and MSW handlers in the Next.js checkout form test", "should_trigger": false}
+]

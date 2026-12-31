@@ -1,0 +1,99 @@
+# OpenTelemetry Collector template (otelcol-contrib distribution).
+# Copy to otel-collector.yaml and run:
+#   otelcol-contrib --config otel-collector.yaml
+# Validate before rollout:
+#   otelcol-contrib validate --config otel-collector.yaml
+# Environment variables:
+#   DEPLOYMENT_ENVIRONMENT  e.g. dev, prod
+#   OTLP_BACKEND_ENDPOINT   host:port of the telemetry backend (TLS)
+
+# The 0.0.0.0 endpoints override the localhost defaults so other containers
+# and the orchestrator's probes can reach the collector.
+extensions:
+  health_check:
+    endpoint: 0.0.0.0:13133
+
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+        # Raises the 4 MiB gRPC limit so large batches from SDKs are not rejected.
+        max_recv_msg_size_mib: 8
+      http:
+        endpoint: 0.0.0.0:4318
+
+processors:
+  # First in every pipeline: refuse data before the process runs out of memory.
+  # check_interval has no usable default and must be set.
+  memory_limiter:
+    check_interval: 1s
+    limit_percentage: 80
+    # The default is 20% of limit_percentage (16); 20 starts refusing earlier.
+    spike_limit_percentage: 20
+
+  # Drop health-check noise before it costs anything downstream.
+  filter/health:
+    # A filter evaluation error must not discard otherwise exportable traces.
+    error_mode: ignore
+    traces:
+      span:
+        - 'attributes["url.path"] == "/healthz"'
+        - 'attributes["url.path"] == "/readyz"'
+        - 'attributes["url.path"] == "/health/live"'
+        - 'attributes["url.path"] == "/health/ready"'
+
+  # Remove attributes that may carry credentials or personal data.
+  attributes/scrub:
+    actions:
+      - key: http.request.header.authorization
+        action: delete
+      - key: http.request.header.cookie
+        action: delete
+      - key: user.email
+        action: delete
+      - key: enduser.id
+        action: hash
+
+  # Stamp environment centrally so services cannot mislabel it.
+  resource:
+    attributes:
+      - key: deployment.environment.name
+        value: ${env:DEPLOYMENT_ENVIRONMENT}
+        action: upsert
+
+  # Last before export: fewer, larger requests.
+  batch:
+    # Caps a batch (default 0, unbounded) so one export stays under backend limits.
+    send_batch_max_size: 16384
+    # Waits longer than the 200ms default to send fewer, fuller batches.
+    timeout: 5s
+
+# gzip compression and retry_on_failure are exporter defaults.
+exporters:
+  otlp:
+    endpoint: ${env:OTLP_BACKEND_ENDPOINT}
+    # A deeper queue (default 1000) drained by fewer workers (default 10)
+    # rides out short backend outages without parallel bursts.
+    sending_queue:
+      num_consumers: 4
+      queue_size: 5000
+
+  # Local troubleshooting only, at the default 'basic' verbosity.
+  debug:
+
+service:
+  extensions: [health_check]
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [memory_limiter, filter/health, attributes/scrub, resource, batch]
+      exporters: [otlp]
+    metrics:
+      receivers: [otlp]
+      processors: [memory_limiter, resource, batch]
+      exporters: [otlp]
+    logs:
+      receivers: [otlp]
+      processors: [memory_limiter, attributes/scrub, resource, batch]
+      exporters: [otlp]

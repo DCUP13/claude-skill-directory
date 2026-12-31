@@ -1,0 +1,2329 @@
+#!/bin/sh
+':' //; b=$(command -v bun) && exec "$b" --bun "$0" "$@"; exec node "$0" "$@"
+// @bun
+
+// src/timeline/parse-args.ts
+var SESSION_ID_RE = /^[0-9a-f][0-9a-f-]*$/;
+var PURE_NUMBER_RE = /^\d{1,4}$/;
+function isInputArg(arg) {
+  if (PURE_NUMBER_RE.test(arg))
+    return false;
+  if (SESSION_ID_RE.test(arg))
+    return true;
+  if (arg.includes("/") || arg.endsWith(".jsonl"))
+    return true;
+  return false;
+}
+function parseRange(range) {
+  if (range === "") {
+    return { from: "", to: "" };
+  }
+  const dotIdx = range.indexOf("..");
+  if (dotIdx === -1) {
+    return { from: range, to: range };
+  }
+  return {
+    from: range.slice(0, dotIdx),
+    to: range.slice(dotIdx + 2)
+  };
+}
+function takeValue(argv, i, name) {
+  const v = argv[i];
+  if (v === undefined)
+    throw new Error(`${name} requires a value`);
+  return v;
+}
+function takeNumber(argv, i, name) {
+  const v = takeValue(argv, i, name);
+  if (!/^-?\d+$/.test(v))
+    throw new Error(`${name} requires an integer, got: ${v}`);
+  return Number(v);
+}
+var COLOR_MODES = ["auto", "always", "none"];
+var isColorMode = (v) => COLOR_MODES.includes(v);
+var MD_MODES = ["auto", "source", "render", "none"];
+var isMdMode = (v) => MD_MODES.includes(v);
+var JSONL_MODES = ["none", "redact", "full"];
+var isJsonlMode = (v) => JSONL_MODES.includes(v);
+function parseArgs(argv) {
+  const result = {
+    types: "UTRFWBGASQDI",
+    width: 55,
+    timestamps: false,
+    color: "auto",
+    jsonlMode: "none",
+    inputs: [],
+    from: "",
+    to: "",
+    mdMode: "none",
+    emoji: "auto",
+    grep: "",
+    since: "",
+    lastTurn: 0,
+    lastSince: "",
+    after: 0,
+    before: 0,
+    help: false
+  };
+  const positional = [];
+  for (let i = 0;i < argv.length; i++) {
+    const arg = argv[i];
+    if (arg === undefined)
+      break;
+    if (arg === "-t") {
+      i++;
+      result.types = takeValue(argv, i, arg);
+    } else if (arg === "--width") {
+      i++;
+      result.width = takeNumber(argv, i, arg);
+    } else if (arg === "--timestamps") {
+      result.timestamps = true;
+    } else if (arg === "--no-timestamps") {
+      result.timestamps = false;
+    } else if (arg === "--color") {
+      result.color = "always";
+    } else if (arg.startsWith("--color=")) {
+      const value = arg.slice("--color=".length);
+      if (!isColorMode(value)) {
+        throw new Error(`Invalid --color value: ${value} (expected: ${COLOR_MODES.join(", ")})`);
+      }
+      result.color = value;
+    } else if (arg === "--md") {
+      result.mdMode = "auto";
+    } else if (arg.startsWith("--md=")) {
+      const value = arg.slice("--md=".length);
+      if (!isMdMode(value)) {
+        throw new Error(`Invalid --md value: ${value} (expected: ${MD_MODES.join(", ")})`);
+      }
+      result.mdMode = value;
+    } else if (arg === "--emoji") {
+      result.emoji = "always";
+    } else if (arg === "--no-emoji") {
+      result.emoji = "never";
+    } else if (arg === "--jsonl") {
+      result.jsonlMode = "redact";
+    } else if (arg.startsWith("--jsonl=")) {
+      const value = arg.slice("--jsonl=".length);
+      if (!isJsonlMode(value)) {
+        throw new Error(`Invalid --jsonl value: ${value} (expected: ${JSONL_MODES.join(", ")})`);
+      }
+      result.jsonlMode = value;
+    } else if (arg === "--grep") {
+      i++;
+      result.grep = takeValue(argv, i, arg);
+    } else if (arg === "--since") {
+      i++;
+      result.since = takeValue(argv, i, arg);
+    } else if (arg === "--last-turn") {
+      i++;
+      result.lastTurn = takeNumber(argv, i, arg);
+    } else if (arg === "--last-since") {
+      i++;
+      result.lastSince = takeValue(argv, i, arg);
+    } else if (arg === "-A" || arg === "--after") {
+      i++;
+      result.after = takeNumber(argv, i, arg);
+    } else if (arg === "-B" || arg === "--before") {
+      i++;
+      result.before = takeNumber(argv, i, arg);
+    } else if (arg === "-C" || arg === "--context") {
+      i++;
+      const n = takeNumber(argv, i, arg);
+      result.before = n;
+      result.after = n;
+    } else if (arg === "--help") {
+      result.help = true;
+    } else if (arg.startsWith("-") && arg !== "-") {
+      throw new Error(`Unknown option: ${arg}`);
+    } else {
+      positional.push(arg);
+    }
+  }
+  for (const arg of positional) {
+    if (isInputArg(arg)) {
+      result.inputs.push(arg);
+    } else {
+      const { from, to } = parseRange(arg);
+      result.from = from;
+      result.to = to;
+    }
+  }
+  if (!result.help && result.inputs.length === 0) {
+    result.help = true;
+  }
+  return result;
+}
+
+// src/lib.ts
+function getConfigDirs(claudeConfigDir, home) {
+  const configDir = claudeConfigDir ?? process.env.CLAUDE_CONFIG_DIR;
+  const homeDir = home ?? process.env.HOME;
+  const dirs = [];
+  const seen = new Set;
+  const add = (d) => {
+    if (!seen.has(d)) {
+      seen.add(d);
+      dirs.push(d);
+    }
+  };
+  if (configDir)
+    add(configDir);
+  if (homeDir) {
+    const glob = new Bun.Glob(".claude*/settings.json");
+    for (const match of glob.scanSync({ cwd: homeDir, dot: true })) {
+      const dir = `${homeDir}/${match.replace(/\/settings\.json$/, "")}`;
+      add(dir);
+    }
+  }
+  return dirs;
+}
+function truncate(str, width) {
+  if (width <= 0)
+    return str;
+  if (str.length <= width)
+    return str;
+  return `${str.slice(0, width)}[+${str.length - width}]`;
+}
+function formatSize(bytes) {
+  if (bytes >= 1048576)
+    return `${(Math.floor(bytes / 1048576 * 10) / 10).toFixed(1)}M`;
+  if (bytes >= 1024)
+    return `${(Math.floor(bytes / 1024 * 10) / 10).toFixed(1)}K`;
+  return `${bytes}B`;
+}
+function omit(obj, keys) {
+  if (Array.isArray(obj)) {
+    return obj.map((item) => omit(item, keys));
+  }
+  if (obj !== null && typeof obj === "object") {
+    const result = {};
+    for (const [k, v] of Object.entries(obj)) {
+      if (!keys.includes(k)) {
+        result[k] = omit(v, keys);
+      }
+    }
+    return result;
+  }
+  return obj;
+}
+function redact(obj, keys) {
+  if (Array.isArray(obj)) {
+    return obj.map((item) => redact(item, keys));
+  }
+  if (obj !== null && typeof obj === "object") {
+    const result = {};
+    for (const [k, v] of Object.entries(obj)) {
+      if (keys.includes(k)) {
+        const size = typeof v === "string" ? v.length : JSON.stringify(v).length;
+        result[k] = `[omitted:${formatSize(size)}]`;
+      } else {
+        result[k] = redact(v, keys);
+      }
+    }
+    return result;
+  }
+  return obj;
+}
+function redactWithHint(obj, keys) {
+  if (Array.isArray(obj)) {
+    return obj.map((item) => redactWithHint(item, keys));
+  }
+  if (obj !== null && typeof obj === "object") {
+    const result = {};
+    for (const [k, v] of Object.entries(obj)) {
+      if (keys.includes(k)) {
+        const size = typeof v === "string" ? v.length : JSON.stringify(v).length;
+        result[k] = `[omitted:${formatSize(size)} --raw --no-redact]`;
+      } else {
+        result[k] = redactWithHint(v, keys);
+      }
+    }
+    return result;
+  }
+  return obj;
+}
+function isUserTurn(entry) {
+  if (entry.type !== "user")
+    return false;
+  if (entry.isMeta === true)
+    return false;
+  if (entry.isCompactSummary === true)
+    return false;
+  const message = entry.message;
+  if (!message)
+    return false;
+  const text = extractUserTurnText(entry);
+  if (!text)
+    return false;
+  if (text.startsWith("[Request interrupted"))
+    return false;
+  if (text.startsWith("<task-notification>"))
+    return false;
+  if (text.startsWith("<teammate-message"))
+    return false;
+  return true;
+}
+var SYSTEM_TAGS = ["system-reminder", "user-prompt-submit-hook", "local-command-stdout"];
+var HIDDEN_TAG_RESIDUE_MAX = 20;
+function isAsciiOnly(text) {
+  return /^[\u0000-\u007f]*$/.test(text);
+}
+function isHiddenTag(text) {
+  let remaining = text;
+  let stripped = false;
+  for (const tag of SYSTEM_TAGS) {
+    const re = new RegExp(`<${tag}>[\\s\\S]*?</${tag}>`, "g");
+    if (re.test(remaining)) {
+      stripped = true;
+      remaining = remaining.replace(re, "");
+    }
+  }
+  if (!stripped)
+    return false;
+  const residue = remaining.trim();
+  if (residue.length === 0)
+    return true;
+  return residue.length <= HIDDEN_TAG_RESIDUE_MAX && isAsciiOnly(residue);
+}
+function isShortAscii(text) {
+  const t = text.trim();
+  if (t.length === 0 || !isAsciiOnly(t))
+    return false;
+  return t.split(/\s+/).filter((w) => w.length > 0).length <= 2;
+}
+function classifyUserTurnKind(text) {
+  if (isHiddenTag(text))
+    return "hidden_tag";
+  if (isShortAscii(text))
+    return "short_ascii";
+  return "effective";
+}
+function isSlashCommandContent(text) {
+  const trimmed = text.trim();
+  return trimmed.startsWith("<") && trimmed.endsWith(">") && trimmed.includes("<command-name>");
+}
+function extractUserTurnText(entry) {
+  const content = entry.message?.content;
+  if (typeof content === "string")
+    return content;
+  if (Array.isArray(content)) {
+    return content.filter((b) => b.type === "text").map((b) => b.text ?? "").join(`
+`);
+  }
+  return "";
+}
+function classifyUserTurn(entry) {
+  const text = extractUserTurnText(entry);
+  if (isSlashCommandContent(text))
+    return "slash_only";
+  return classifyUserTurnKind(text);
+}
+function getForkedFromSessionId(entry) {
+  const ff = entry.forkedFrom;
+  if (ff && typeof ff.sessionId === "string")
+    return ff.sessionId;
+  return null;
+}
+function findForkSplit(entries) {
+  let parentSessionId = null;
+  let lastCopyIndex = -1;
+  let splitIndex = entries.length;
+  let forkFirstNewUuid = null;
+  let sawCopy = false;
+  for (let i = 0;i < entries.length; i++) {
+    const entry = entries[i];
+    if (entry === undefined)
+      continue;
+    const ff = getForkedFromSessionId(entry);
+    if (ff !== null) {
+      if (parentSessionId === null)
+        parentSessionId = ff;
+      lastCopyIndex = i;
+      sawCopy = true;
+    } else if (sawCopy && forkFirstNewUuid === null && entry.type === "user" && typeof entry.uuid === "string") {
+      forkFirstNewUuid = entry.uuid;
+      splitIndex = i;
+    }
+  }
+  return {
+    hasFork: sawCopy,
+    parentSessionId,
+    lastCopyIndex,
+    splitIndex,
+    forkFirstNewUuid
+  };
+}
+function shortenPath(path, n = 2) {
+  if (!path)
+    return "";
+  const segments = path.split("/").filter((s) => s !== "");
+  if (segments.length <= n)
+    return path;
+  return `…/${segments.slice(-n).join("/")}`;
+}
+function lastSegments(path, n = 2) {
+  if (!path)
+    return "";
+  const segments = path.split("/").filter((s) => s !== "");
+  if (segments.length <= n)
+    return path;
+  return segments.slice(-n).join("/");
+}
+function progName(defaultName) {
+  return process.env._PROG || defaultName || "claude-session-analysis";
+}
+function formatTzOffset(date) {
+  const off = -date.getTimezoneOffset();
+  const sign = off >= 0 ? "+" : "-";
+  const hh = String(Math.floor(Math.abs(off) / 60)).padStart(2, "0");
+  const mm = String(Math.abs(off) % 60).padStart(2, "0");
+  return `${sign}${hh}:${mm}`;
+}
+var DURATION_RE = /^(\d+[smhd])+$/;
+function parseDuration(spec) {
+  if (spec === "")
+    return 0;
+  if (!DURATION_RE.test(spec)) {
+    throw new Error(`Invalid duration: ${spec} (expected like "5m", "1h30m", "2d")`);
+  }
+  const units = { s: 1, m: 60, h: 3600, d: 86400 };
+  let total = 0;
+  const re = /(\d+)([smhd])/g;
+  let m;
+  while ((m = re.exec(spec)) !== null) {
+    const num = m[1];
+    const unit = m[2];
+    total += parseInt(num, 10) * units[unit];
+  }
+  return total;
+}
+function getSessionCwd(entries) {
+  for (const entry of entries) {
+    const cwd = entry.cwd;
+    if (typeof cwd === "string" && cwd) {
+      return cwd;
+    }
+  }
+  return "";
+}
+function parseJsonl(jsonl) {
+  const entries = [];
+  for (const line of jsonl.split(`
+`)) {
+    if (!line.trim())
+      continue;
+    try {
+      entries.push(JSON.parse(line));
+    } catch {}
+  }
+  return entries;
+}
+async function writeJsonl(text) {
+  if (!text)
+    return;
+  if (process.stdout.isTTY) {
+    const which = Bun.spawnSync(["which", "jq"]);
+    if (which.exitCode === 0) {
+      const proc = Bun.spawn(["jq", "-c", "."], {
+        stdin: "pipe",
+        stdout: "inherit",
+        stderr: "inherit"
+      });
+      proc.stdin.write(text + `
+`);
+      proc.stdin.end();
+      await proc.exited;
+      return;
+    }
+  }
+  process.stdout.write(text + `
+`);
+}
+
+// src/resolve-session.ts
+async function resolveSessionAll(input) {
+  if (await Bun.file(input).exists()) {
+    return [input];
+  }
+  if (!/^[a-f0-9-]+$/i.test(input)) {
+    throw new Error(`Invalid session ID: ${input}`);
+  }
+  const searchDirs = getConfigDirs();
+  const glob = new Bun.Glob(`projects/*/${input}*.jsonl`);
+  const results = [];
+  for (const dir of searchDirs) {
+    for (const match of glob.scanSync(dir)) {
+      results.push(`${dir}/${match}`);
+    }
+  }
+  if (results.length === 0) {
+    throw new Error(`Session not found: ${input}`);
+  }
+  return results;
+}
+async function resolveSession(input) {
+  const results = await resolveSessionAll(input);
+  const first = results[0];
+  if (first === undefined) {
+    throw new Error(`Internal error: resolveSessionAll returned empty for "${input}"`);
+  }
+  return first;
+}
+
+// src/timeline/extract.ts
+function extractTag(xml, tag) {
+  const re = new RegExp(`<${tag}>(.*?)</${tag}>`, "s");
+  const m = xml.match(re);
+  return m?.[1] ?? "";
+}
+function extractAttr(xml, attr) {
+  const re = new RegExp(`${attr}="([^"]*)"`, "s");
+  const m = xml.match(re);
+  return m?.[1] ?? "";
+}
+function extractRawEvents(entries) {
+  const raw = [];
+  const sessionCwd = getSessionCwd(entries);
+  for (const entry of entries) {
+    switch (entry.type) {
+      case "user":
+        extractUserEvents(entry, raw);
+        break;
+      case "assistant":
+        extractAssistantEvents(entry, raw);
+        break;
+      case "system":
+        extractSystemEvents(entry, raw);
+        break;
+      case "file-history-snapshot":
+        extractFileSnapshotEvents(entry, sessionCwd, raw);
+        break;
+    }
+  }
+  return raw;
+}
+function assignTurns(raw) {
+  let turn = 0;
+  const events = [];
+  for (const r of raw) {
+    if (r.kind === "U") {
+      turn++;
+    }
+    events.push({ ...r, turn });
+  }
+  return events;
+}
+function extractEvents(entries) {
+  return assignTurns(extractRawEvents(entries));
+}
+function extractEventsWithFork(entries) {
+  const split = findForkSplit(entries);
+  if (!split.hasFork) {
+    return { events: extractEvents(entries), fork: null };
+  }
+  const copyEntries = entries.slice(0, split.lastCopyIndex + 1);
+  const forkedEntries = entries.slice(split.splitIndex);
+  const events = assignTurns(extractRawEvents(forkedEntries));
+  const copyEvents = extractRawEvents(copyEntries);
+  const last = copyEvents[copyEvents.length - 1];
+  const marker = last ? `${last.kind}${last.ref}` : "";
+  const fork = {
+    parentSessionId: split.parentSessionId ?? "",
+    marker
+  };
+  return { events, fork };
+}
+function extractUserEvents(entry, events) {
+  const ref = entry.uuid.slice(0, 8);
+  const time = entry.timestamp;
+  if (isUserTurn(entry)) {
+    const content2 = entry.message.content;
+    if (typeof content2 === "string") {
+      extractUserStringContent(content2, ref, time, events);
+    } else if (Array.isArray(content2)) {
+      extractUserArrayContent(content2, ref, time, events);
+    }
+    return;
+  }
+  if (entry.isCompactSummary === true) {
+    events.push({ kind: "I", ref, time, desc: "[auto-compact]" });
+    return;
+  }
+  if (entry.isMeta === true) {
+    return;
+  }
+  const content = entry.message?.content;
+  if (!content)
+    return;
+  if (typeof content === "string") {
+    classifyNonUserStringContent(content, ref, time, events);
+  } else if (Array.isArray(content)) {
+    classifyNonUserArrayContent(content, ref, time, events);
+  }
+}
+function extractUserStringContent(content, ref, time, events) {
+  if (isSlashCommandContent(content)) {
+    const cmd = extractTag(content, "command-name");
+    const args = extractTag(content, "command-args");
+    events.push({ kind: "U", ref, time, desc: `${cmd} ${args}` });
+    return;
+  }
+  events.push({ kind: "U", ref, time, desc: content });
+}
+function extractUserArrayContent(content, ref, time, events) {
+  for (const block of content) {
+    if (block.type !== "text")
+      continue;
+    const text = block.text;
+    events.push({ kind: "U", ref, time, desc: text });
+  }
+}
+function classifyNonUserStringContent(content, ref, time, events) {
+  if (content.startsWith("[Request interrupted")) {
+    events.push({ kind: "I", ref, time, desc: content });
+    return;
+  }
+  if (content.startsWith("<task-notification>")) {
+    const summary = extractTag(content, "summary");
+    events.push({ kind: "I", ref, time, desc: `[task-notification] ${summary}` });
+    return;
+  }
+  if (content.startsWith("<teammate-message")) {
+    const teammateId = extractAttr(content, "teammate_id");
+    events.push({ kind: "I", ref, time, desc: `[teammate-message] ${teammateId}` });
+    return;
+  }
+}
+function classifyNonUserArrayContent(content, ref, time, events) {
+  for (const block of content) {
+    if (block.type !== "text")
+      continue;
+    classifyNonUserStringContent(block.text, ref, time, events);
+  }
+}
+function extractAssistantEvents(entry, events) {
+  const ref = entry.uuid.slice(0, 8);
+  const timestamp = entry.timestamp;
+  const content = entry.message.content;
+  for (let i = 0;i < content.length; i++) {
+    const block = content[i];
+    if (block === undefined)
+      continue;
+    const timeSuffix = `${timestamp}_${String(i).padStart(5, "0")}`;
+    if (block.type === "thinking") {
+      const thinking = block.thinking;
+      if (thinking.replace(/\s/g, "").length === 0)
+        continue;
+      events.push({ kind: "T", ref, time: timestamp, desc: thinking });
+    } else if (block.type === "text") {
+      const text = block.text;
+      if (text.replace(/\s/g, "").length === 0)
+        continue;
+      events.push({ kind: "R", ref, time: timestamp, desc: text });
+    } else if (block.type === "tool_use") {
+      extractToolUseEvent(block, ref, timeSuffix, events);
+    }
+  }
+}
+function extractToolUseEvent(block, ref, time, events) {
+  const name = block.name;
+  const input = block.input || {};
+  if (name === "Read") {
+    events.push({
+      kind: "F",
+      ref,
+      time,
+      desc: lastSegments(input.file_path)
+    });
+    return;
+  }
+  if (name === "Write" || name === "Edit") {
+    events.push({
+      kind: "F",
+      ref,
+      time,
+      desc: `${lastSegments(input.file_path)} no-backup-${name.toLowerCase()}`
+    });
+    return;
+  }
+  if (name === "WebFetch" || name === "WebSearch") {
+    events.push({
+      kind: "W",
+      ref,
+      time,
+      desc: input.url || input.query || "",
+      notrunc: true
+    });
+    return;
+  }
+  if (name === "Bash" || name === "BashOutput") {
+    let desc = input.command || input.description || "";
+    if (desc.startsWith("/")) {
+      const parts = desc.split(" ");
+      parts[0] = shortenPath(parts[0]);
+      desc = parts.join(" ");
+    }
+    events.push({ kind: "B", ref, time, desc });
+    return;
+  }
+  if (name === "Grep" || name === "Glob") {
+    events.push({
+      kind: "G",
+      ref,
+      time,
+      desc: `${name}: ${input.pattern}`
+    });
+    return;
+  }
+  if (name === "Task") {
+    const blockId = (block.id || "").slice(-8);
+    const description = input.description || "";
+    const prompt = input.prompt || "";
+    const desc = `${blockId} ${description}: ${prompt}`;
+    events.push({ kind: "A", ref, time, desc });
+    return;
+  }
+  if (name === "TaskOutput") {
+    events.push({
+      kind: "A",
+      ref,
+      time,
+      desc: `${input.task_id} output`
+    });
+    return;
+  }
+  if (name === "Skill") {
+    events.push({
+      kind: "S",
+      ref,
+      time,
+      desc: input.skill
+    });
+    return;
+  }
+  if (name === "AskUserQuestion") {
+    const questions = input.questions;
+    events.push({
+      kind: "Q",
+      ref,
+      time,
+      desc: questions?.[0]?.question || ""
+    });
+    return;
+  }
+  if (name === "TodoWrite") {
+    const todos = input.todos;
+    events.push({
+      kind: "D",
+      ref,
+      time,
+      desc: `Todo: ${todos?.length || 0} items`
+    });
+    return;
+  }
+}
+function extractSystemEvents(entry, events) {
+  const ref = entry.uuid.slice(0, 8);
+  const time = entry.timestamp;
+  const content = entry.content;
+  if (!content)
+    return;
+  const trimmed = content.trim();
+  if (trimmed.startsWith("<") && trimmed.endsWith(">") && trimmed.includes("<command-name>")) {
+    const cmd = extractTag(content, "command-name");
+    const args = extractTag(content, "command-args");
+    events.push({ kind: "U", ref, time, desc: `${cmd} ${args}` });
+  }
+}
+function extractFileSnapshotEvents(entry, sessionCwd, events) {
+  const ref = entry.messageId.slice(0, 8);
+  const backups = entry.snapshot.trackedFileBackups;
+  for (const [key, backup] of Object.entries(backups)) {
+    if (!backup.backupFileName)
+      continue;
+    let path = key;
+    if (!path.startsWith("/")) {
+      path = `${sessionCwd}/${path}`;
+    }
+    const bfn = backup.backupFileName;
+    const [hashFull = "", version = ""] = bfn.split("@");
+    const hash = hashFull.slice(0, 8);
+    events.push({
+      kind: "F",
+      ref,
+      time: backup.backupTime,
+      desc: `${lastSegments(path)} ${hash}@${version}`
+    });
+  }
+}
+
+// src/timeline/filter.ts
+function dedup(events) {
+  const seen = new Set;
+  const result = [];
+  for (const e of events) {
+    const key = `${e.time}\x00${e.kind}\x00${e.desc}`;
+    if (!seen.has(key)) {
+      seen.add(key);
+      result.push(e);
+    }
+  }
+  return result;
+}
+function removeNoBackup(events) {
+  const groups = new Map;
+  for (const e of events) {
+    const group = groups.get(e.ref);
+    if (group) {
+      group.push(e);
+    } else {
+      groups.set(e.ref, [e]);
+    }
+  }
+  const result = [];
+  for (const group of groups.values()) {
+    const hasBackup = group.some((e) => e.desc.includes("@v"));
+    if (hasBackup) {
+      for (const e of group) {
+        if (!e.desc.includes("no-backup")) {
+          result.push(e);
+        }
+      }
+    } else {
+      result.push(...group);
+    }
+  }
+  return result.sort((a, b) => a.time < b.time ? -1 : a.time > b.time ? 1 : 0);
+}
+function parseRangeMarker(s) {
+  if (s === "")
+    return { id: "", offset: 0 };
+  let rest = s;
+  if (/^[A-Z][a-f0-9]/.test(rest)) {
+    rest = rest.slice(1);
+  }
+  const offsetMatch = rest.match(/([+-]\d+)$/);
+  let offset = 0;
+  const offsetStr = offsetMatch?.[1];
+  if (offsetStr !== undefined) {
+    offset = parseInt(offsetStr, 10);
+    rest = rest.slice(0, -offsetStr.length);
+  }
+  return { id: rest, offset };
+}
+function isNumeric(s) {
+  return /^\d+$/.test(s);
+}
+function filterByRange(events, from, to, onWarn = () => {}) {
+  if (events.length === 0)
+    return [];
+  const fromIsNum = from !== "" && isNumeric(from);
+  const toIsNum = to !== "" && isNumeric(to);
+  if (fromIsNum || toIsNum) {
+    const fromTurn = fromIsNum ? parseInt(from, 10) : 0;
+    const toTurn = toIsNum ? parseInt(to, 10) : Infinity;
+    return events.filter((e) => e.turn >= fromTurn && e.turn <= toTurn);
+  }
+  const fromMarker = parseRangeMarker(from);
+  const toMarker = parseRangeMarker(to);
+  let fromIdx;
+  if (fromMarker.id === "") {
+    fromIdx = 0;
+  } else {
+    const idx = events.findIndex((e) => e.ref.startsWith(fromMarker.id));
+    if (idx === -1) {
+      onWarn(`timeline: range marker not found: "${fromMarker.id}"`);
+      return [];
+    }
+    fromIdx = idx + fromMarker.offset;
+  }
+  let toIdx;
+  if (toMarker.id === "") {
+    toIdx = events.length - 1;
+  } else {
+    let lastIdx = -1;
+    for (let i = events.length - 1;i >= 0; i--) {
+      const ev = events[i];
+      if (ev && ev.ref.startsWith(toMarker.id)) {
+        lastIdx = i;
+        break;
+      }
+    }
+    if (lastIdx === -1) {
+      onWarn(`timeline: range marker not found: "${toMarker.id}"`);
+      return [];
+    }
+    toIdx = lastIdx + toMarker.offset;
+  }
+  if (fromIdx < 0 || fromIdx > events.length - 1)
+    return [];
+  if (toIdx < 0 || toIdx > events.length - 1)
+    return [];
+  return events.slice(fromIdx, toIdx + 1);
+}
+function filterByGrep(events, pattern) {
+  const re = new RegExp(pattern);
+  return events.filter((e) => re.test(e.desc));
+}
+function filterByType(events, types) {
+  return events.filter((e) => types.includes(e.kind));
+}
+function parseSinceSpec(spec) {
+  if (spec === "")
+    return "";
+  if (DURATION_RE.test(spec)) {
+    const seconds = parseDuration(spec);
+    return new Date(Date.now() - seconds * 1000).toISOString();
+  }
+  const d = new Date(spec);
+  if (isNaN(d.getTime())) {
+    throw new Error(`Invalid --since value: ${spec}`);
+  }
+  return d.toISOString();
+}
+function filterBySince(events, since) {
+  if (since === "")
+    return events;
+  const cutoff = parseSinceSpec(since);
+  return events.filter((e) => {
+    const time = e.time.split("_")[0] ?? "";
+    return time >= cutoff;
+  });
+}
+function splitTurns(events) {
+  if (events.length === 0)
+    return [];
+  const turns = [];
+  let current = [];
+  for (const e of events) {
+    if (e.kind === "U" && current.length > 0) {
+      turns.push(current);
+      current = [];
+    }
+    current.push(e);
+  }
+  if (current.length > 0)
+    turns.push(current);
+  return turns;
+}
+function filterByLastTurn(events, n) {
+  if (n <= 0)
+    return events;
+  const turns = splitTurns(events);
+  const start = Math.max(0, turns.length - n);
+  return turns.slice(start).flat();
+}
+function filterByLastSince(events, spec) {
+  if (spec === "" || events.length === 0)
+    return events;
+  const lastEvent = events[events.length - 1];
+  if (!lastEvent)
+    return events;
+  const lastTime = lastEvent.time.split("_")[0] ?? "";
+  const lastMs = new Date(lastTime).getTime();
+  if (!DURATION_RE.test(spec)) {
+    throw new Error(`Invalid --last-since value: ${spec} (expected duration like 1h, 30m, 2d)`);
+  }
+  const seconds = parseDuration(spec);
+  const cutoff = new Date(lastMs - seconds * 1000).toISOString();
+  return events.filter((e) => {
+    const time = e.time.split("_")[0] ?? "";
+    return time >= cutoff;
+  });
+}
+function filterByGrepContext(events, pattern, before, after) {
+  const turns = splitTurns(events);
+  const re = new RegExp(pattern);
+  const matchIndices = new Set;
+  for (let i = 0;i < turns.length; i++) {
+    const turn = turns[i];
+    if (turn && turn.some((e) => re.test(e.desc))) {
+      matchIndices.add(i);
+    }
+  }
+  if (matchIndices.size === 0)
+    return [];
+  const includeIndices = new Set;
+  for (const idx of matchIndices) {
+    for (let j = Math.max(0, idx - before);j <= Math.min(turns.length - 1, idx + after); j++) {
+      includeIndices.add(j);
+    }
+  }
+  const sorted = [...includeIndices].sort((a, b) => a - b);
+  return sorted.flatMap((i) => turns[i] ?? []);
+}
+function pipeline(events, opts, onWarn = () => {}) {
+  let result = dedup(events);
+  result = removeNoBackup(result);
+  result = result.sort((a, b) => a.time < b.time ? -1 : a.time > b.time ? 1 : a.ref < b.ref ? -1 : a.ref > b.ref ? 1 : a.desc < b.desc ? -1 : a.desc > b.desc ? 1 : 0);
+  if (opts.since) {
+    result = filterBySince(result, opts.since);
+  }
+  if (opts.lastSince && opts.lastTurn && opts.lastTurn > 0) {
+    const bySince = filterByLastSince(result, opts.lastSince);
+    const byTurn = filterByLastTurn(result, opts.lastTurn);
+    result = bySince.length >= byTurn.length ? bySince : byTurn;
+  } else if (opts.lastSince) {
+    result = filterByLastSince(result, opts.lastSince);
+  } else if (opts.lastTurn && opts.lastTurn > 0) {
+    result = filterByLastTurn(result, opts.lastTurn);
+  }
+  result = filterByRange(result, opts.from, opts.to, onWarn);
+  result = filterByType(result, opts.types);
+  if (opts.grep) {
+    const hasContext = opts.before && opts.before > 0 || opts.after && opts.after > 0;
+    if (hasContext) {
+      result = filterByGrepContext(result, opts.grep, opts.before ?? 0, opts.after ?? 0);
+    } else {
+      result = filterByGrep(result, opts.grep);
+    }
+  }
+  return result;
+}
+
+// src/timeline/format.ts
+function cleanTime(time) {
+  if (!time)
+    return "";
+  return time.split("_")[0] ?? "";
+}
+function localTime(time) {
+  if (!time)
+    return "";
+  const d = new Date(time.split("_")[0] ?? "");
+  const pad = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}${formatTzOffset(d)}`;
+}
+function localTimeMs() {
+  const d = new Date;
+  const pad = (n) => String(n).padStart(2, "0");
+  const ms = String(d.getMilliseconds()).padStart(3, "0");
+  const tz = formatTzOffset(d).replace(":", "");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}.${ms}${tz}`;
+}
+var EMOJI_MAP = {
+  U: "\uD83D\uDC64",
+  T: "\uD83E\uDDE0",
+  R: "\uD83E\uDD16",
+  Q: "\uD83E\uDD16",
+  B: "▶️",
+  F: "\uD83D\uDC40",
+  W: "\uD83D\uDEDC",
+  S: "⚡️",
+  G: "\uD83D\uDD0D",
+  A: "\uD83D\uDC7B",
+  D: "✅",
+  I: "ℹ️"
+};
+var ANSI_MAP = {
+  U: "\x1B[32m",
+  T: "\x1B[3;34m",
+  R: "\x1B[34m",
+  Q: "\x1B[34m",
+  B: "\x1B[2m",
+  F: "\x1B[2m",
+  W: "\x1B[2m",
+  S: "\x1B[2m",
+  G: "\x1B[2m",
+  A: "\x1B[2m",
+  D: "\x1B[2m",
+  I: "\x1B[2m"
+};
+function colorize(line, opts) {
+  const useColors = opts?.colors ?? true;
+  if (!useColors)
+    return line;
+  const m = line.match(/([UTRFWBGASQDI])[0-9a-f]{8} \d+/);
+  if (!m)
+    return line;
+  const kind = m[1];
+  if (kind === undefined)
+    return line;
+  const ansi = ANSI_MAP[kind];
+  if (!ansi)
+    return line;
+  return `${ansi}${line}\x1B[0m`;
+}
+var QTRU_KINDS = new Set(["Q", "T", "R", "U"]);
+function eventEmoji(event) {
+  if (event.kind === "F") {
+    if (event.desc.includes("no-backup-") || /@v/.test(event.desc)) {
+      return "\uD83D\uDCDD";
+    }
+    return "\uD83D\uDC40";
+  }
+  return EMOJI_MAP[event.kind] || "";
+}
+function formatEvent(event, opts) {
+  const useEmoji = opts.emoji ?? false;
+  const emojiPrefix = useEmoji ? `${eventEmoji(event)} ` : "";
+  if (opts.jsonlMode !== "none") {
+    return `${event.kind}${event.ref} ${event.turn}`;
+  }
+  const isMd = opts.mdMode === "render" || opts.mdMode === "source";
+  const fmtTime = isMd ? localTime : cleanTime;
+  const head = opts.timestamps ? `${emojiPrefix}${fmtTime(event.time)} ${event.kind}${event.ref} ${event.turn}` : `${emojiPrefix}${event.kind}${event.ref} ${event.turn}`;
+  if (isMd && QTRU_KINDS.has(event.kind)) {
+    return head;
+  }
+  let desc;
+  if (isMd || event.notrunc) {
+    desc = event.notrunc ? event.desc : event.desc.replace(/\n/g, " ");
+  } else {
+    desc = truncate(event.desc.replace(/\n/g, " "), opts.width);
+  }
+  return `${head} ${desc}`;
+}
+function computeRangeMarker(events) {
+  const first = events[0];
+  if (!first)
+    return "";
+  let lo = first;
+  let hi = first;
+  for (const e of events) {
+    if (e.turn < lo.turn)
+      lo = e;
+    if (e.turn > hi.turn)
+      hi = e;
+  }
+  return `${lo.turn} ${lo.kind}${lo.ref}..${hi.turn} ${hi.kind}${hi.ref}`;
+}
+function buildForkValues(forkInfos) {
+  return forkInfos.filter((f) => f.parentSessionId !== "" && f.marker !== "").map((f) => `${f.parentSessionId} ..${f.marker}`);
+}
+function mdFrontMatter(command, commandComputed, commandHelp, now, forkHints = []) {
+  const forkBlock = forkHints.length > 0 ? `forked_from:
+${forkHints.map((h) => `  - ${h}`).join(`
+`)}
+` : "";
+  return `---
+command: ${command}
+command_computed: ${commandComputed}
+command_help: ${commandHelp}
+now: ${now}
+${forkBlock}---
+
+`;
+}
+function formatEvents(events, opts) {
+  const isMd = opts.mdMode === "render" || opts.mdMode === "source";
+  const output = [];
+  let mdQtruSeen = false;
+  for (const e of events) {
+    let line = formatEvent(e, opts);
+    if (opts.colors) {
+      line = colorize(line, { colors: opts.colors, emoji: opts.emoji });
+    }
+    if (isMd && QTRU_KINDS.has(e.kind)) {
+      if (mdQtruSeen) {
+        output.push("");
+        output.push("---");
+        output.push("");
+      }
+      mdQtruSeen = true;
+      output.push(line);
+      output.push("");
+      output.push(e.desc);
+      output.push("");
+    } else {
+      output.push(line);
+    }
+  }
+  return output.join(`
+`);
+}
+
+// src/timeline/index.ts
+var OMIT_KEYS = [
+  "signature",
+  "isSidechain",
+  "userType",
+  "version",
+  "slug",
+  "requestId",
+  "sessionId",
+  "stop_reason",
+  "stop_sequence",
+  "usage",
+  "id",
+  "role",
+  "parentUuid",
+  "uuid",
+  "thinkingMetadata"
+];
+var REDACT_KEYS = ["data"];
+async function loadSession(sessionFile) {
+  const text = await Bun.file(sessionFile).text();
+  return parseJsonl(text);
+}
+function buildCommandHelp() {
+  const prog = progName("timeline");
+  return `${prog} <SESSION_ID ..> [[RANGE1][..][RANGE2] ..] [--width <55>] [-t <UTRFWBGASQDI>] [--color [always|=[=none]] [--md [render|=source|[=none]] [--grep <REGEXP>] [-B <N>] [-A <N>] [-C <N>] [--since <DURATION|DATE>] [--last-since <DURATION>] [--last-turn <N>] [--jsonl [=redact|full|[=none]]] [--help]`;
+}
+function buildCommandComputed(opts, resolvedInputs, filtered, isTty) {
+  const prog = progName("timeline");
+  const parts = [prog];
+  parts.push(resolvedInputs.join(" "));
+  const range = computeRangeMarker(filtered);
+  if (range)
+    parts.push(range);
+  parts.push(`-t ${opts.types}`);
+  parts.push(`--width 0`);
+  const colorResolved = opts.color === "auto" ? isTty ? "always" : "none" : opts.color;
+  parts.push(`--color ${colorResolved}`);
+  const mdResolved = opts.mdMode === "auto" ? isTty ? "render" : "source" : opts.mdMode;
+  parts.push(`--md ${mdResolved}`);
+  parts.push(`--jsonl ${opts.jsonlMode}`);
+  return parts.join(" ");
+}
+async function run(args) {
+  const opts = parseArgs(args);
+  if (opts.inputs.length === 0 && !args.includes("--help") && opts.from && opts.from === opts.to && PURE_NUMBER_RE.test(opts.from)) {
+    try {
+      await resolveSession(opts.from);
+      opts.inputs.push(opts.from);
+      opts.from = "";
+      opts.to = "";
+      opts.help = false;
+    } catch {}
+  }
+  if (opts.help) {
+    const explicit = args.includes("--help");
+    printUsage(explicit ? process.stdout : process.stderr);
+    process.exit(explicit ? 0 : 1);
+  }
+  const isTty = process.stdout.isTTY ?? false;
+  const resolved = [];
+  for (const input of opts.inputs) {
+    const file = await resolveSession(input);
+    const entries = await loadSession(file);
+    const fullId = (file.split("/").pop() || "").replace(/\.jsonl$/, "");
+    const first = entries[0];
+    const startTime = first && "timestamp" in first ? new Date(first.timestamp).getTime() : Infinity;
+    resolved.push({ file, startTime, fullId, entries });
+  }
+  resolved.sort((a, b) => a.startTime - b.startTime);
+  let allEntries;
+  let allEvents = [];
+  const forkInfos = [];
+  for (const { entries } of resolved) {
+    if (opts.jsonlMode !== "none") {
+      allEntries = (allEntries || []).concat(entries);
+    }
+    const { events, fork } = extractEventsWithFork(entries);
+    allEvents = allEvents.concat(events);
+    if (fork)
+      forkInfos.push(fork);
+  }
+  let filtered;
+  try {
+    filtered = pipeline(allEvents, {
+      types: opts.types,
+      from: opts.from,
+      to: opts.to,
+      grep: opts.grep,
+      since: opts.since,
+      lastTurn: opts.lastTurn,
+      lastSince: opts.lastSince,
+      before: opts.before,
+      after: opts.after
+    }, (msg) => console.error(msg));
+  } catch (e) {
+    if (e instanceof SyntaxError) {
+      console.error(`Error: Invalid regex pattern: ${opts.grep} (${e.message})`);
+      process.exit(1);
+    }
+    throw e;
+  }
+  const mdMode = opts.mdMode === "auto" ? isTty ? "render" : "source" : opts.mdMode;
+  if (opts.jsonlMode !== "none") {
+    const parsed = allEntries;
+    const output2 = [];
+    for (const event of filtered) {
+      const id = event.ref;
+      const matchType = event.kind;
+      const matches = parsed.filter((e) => {
+        if (matchType === "F") {
+          return (e.messageId || "").slice(0, 8) === id || (e.uuid || "").slice(0, 8) === id;
+        }
+        return (e.uuid || "").slice(0, 8) === id;
+      });
+      for (const entry of matches) {
+        let processed;
+        if (opts.jsonlMode === "full") {
+          processed = redactWithHint(entry, REDACT_KEYS);
+        } else {
+          processed = redact(omit(entry, OMIT_KEYS), REDACT_KEYS);
+        }
+        output2.push(JSON.stringify(processed));
+      }
+    }
+    await writeJsonl(output2.join(`
+`));
+    return;
+  }
+  const useColors = opts.color === "always" ? true : opts.color === "none" ? false : isTty;
+  const useEmoji = opts.emoji === "always" ? true : opts.emoji === "never" ? false : useColors;
+  const timestamps = mdMode !== "none" && !args.includes("--no-timestamps") ? true : opts.timestamps;
+  const isMd = mdMode === "render" || mdMode === "source";
+  const resolvedInputs = resolved.map((r) => r.fullId);
+  const command = `${progName("timeline")} ${args.join(" ")}`;
+  const commandComputed = buildCommandComputed(opts, resolvedInputs, filtered, isTty);
+  const commandHelp = buildCommandHelp();
+  const now = localTimeMs();
+  const forkValues = buildForkValues(forkInfos);
+  const metaBlock = isMd ? mdFrontMatter(command, commandComputed, commandHelp, now, forkValues) : `# command: ${command}
+# command_computed: ${commandComputed}
+# command_help: ${commandHelp}
+# now: ${now}
+` + forkValues.map((v) => `# forked_from: ${v}
+`).join("");
+  const output = metaBlock + formatEvents(filtered, {
+    jsonlMode: opts.jsonlMode,
+    width: opts.width,
+    timestamps,
+    colors: useColors,
+    emoji: useEmoji,
+    mdMode
+  });
+  if (mdMode === "render") {
+    const which = Bun.spawnSync(["which", "mdp"]);
+    if (which.exitCode !== 0) {
+      console.error("Error: mdp not found. Install mdp to use --md=render.");
+      process.exit(1);
+    }
+    const proc = Bun.spawn(["mdp"], {
+      stdin: "pipe",
+      stdout: "inherit",
+      stderr: "inherit"
+    });
+    proc.stdin.write(output + `
+`);
+    proc.stdin.end();
+    await proc.exited;
+    return;
+  }
+  console.log(output);
+}
+function printUsage(out = process.stdout) {
+  const prog = progName("timeline");
+  out.write(`Usage: ${prog} [options] <session_id_or_file> [range]
+
+Options:
+  -t <types>                  Filter by type (default: UTRFWBGASQDI)
+  --width <width>             Truncation width (default: 55)
+  --timestamps                Show timestamps
+  --no-timestamps             Disable timestamps (overrides md default)
+  --color[=auto|always|none]  Color output (default: auto)
+  --emoji                     Always show emoji
+  --no-emoji                  Never show emoji
+  --grep <pattern>            Filter events by desc (regex)
+  -A N, --after N             Show N turns after grep match
+  -B N, --before N            Show N turns before grep match
+  -C N, --context N           Show N turns before and after grep match
+  --since <spec>              Show events since (duration: 1h,30m,2d or date)
+  --last-since <duration>     Show events since duration before session end
+  --last-turn <N>             Show last N turns (U starts a turn)
+                              Both: use whichever gives more events
+  --md[=auto|source|render|none]  Full text for Q/T/R/U (default: none)
+                              auto=render if tty, source otherwise
+  --jsonl[=none|redact|full]  JSONL output (default: none)
+                              redact: omit+redact, full: redact only
+  --help                      Show this help
+
+Types:
+  U=User T=Think R=Response F=File W=Web B=Bash
+  G=Grep/Glob A=Agent S=Skill Q=Question D=toDo I=Info
+
+Range:
+  N          Turn N only
+  N..M       Turns N to M
+  N..        Turn N to end
+  ..M        Start to turn M
+  marker..   From marker to end (e.g. Uabc1234..)
+  from..to   Between markers
+  marker     Single marker only
+
+Examples:
+  ${prog} SID                                          Show timeline
+  ${prog} /path/to/session.jsonl                       Show timeline from file
+  ${prog} SID --md -t RU                               User & Response full text
+  ${prog} SID --md -t RUT                              With Think for more context
+  ${prog} SID --md -t TRU --last-since 2h --last-turn 10
+                                                       Recent turns for context recovery
+  ${prog} SID --timestamps                             Show with timestamps
+  ${prog} SID --grep "README"                          Filter events matching pattern
+  ${prog} SID --grep README -C 1                       Grep with 1 turn context
+  ${prog} SID --since 1h                               Show events from last 1 hour
+  ${prog} SID --last-turn 3                            Show last 3 turns
+  ${prog} SID --last-since 30m                         Show events from last 30m of session
+  ${prog} SID Uabc1234..Rabc5678                       Show range between markers
+  ${prog} SID 3                                        Show turn 3 only
+  ${prog} SID 3..5                                     Show turns 3 to 5
+  ${prog} SID 3..                                      Show from turn 3 to end
+`);
+}
+
+// src/file-ops/extract.ts
+var FILE_OPS_TOOLS = new Set(["Read", "Write", "Edit"]);
+function extractFileOps(entries) {
+  const pathMap = new Map;
+  for (const entry of entries) {
+    if (entry.type !== "assistant")
+      continue;
+    const message = entry.message;
+    if (!message)
+      continue;
+    const content = message.content;
+    if (!Array.isArray(content))
+      continue;
+    for (const block of content) {
+      if (block.type !== "tool_use")
+        continue;
+      const name = block.name;
+      if (!FILE_OPS_TOOLS.has(name))
+        continue;
+      const input = block.input;
+      if (!input)
+        continue;
+      const filePath = input.file_path;
+      if (!filePath)
+        continue;
+      let rec = pathMap.get(filePath);
+      if (!rec) {
+        rec = { Read: 0, Write: 0 };
+        pathMap.set(filePath, rec);
+      }
+      const category = name === "Edit" ? "Write" : name;
+      rec[category]++;
+    }
+  }
+  const sorted = [...pathMap.entries()].sort(([a], [b]) => a.localeCompare(b));
+  return sorted.map(([path, rec]) => ({
+    Read: rec.Read,
+    Write: rec.Write,
+    path
+  }));
+}
+function extractFileOpsDetailed(entries, opts) {
+  const fullDetail = opts?.fullDetail ?? false;
+  const snapshotMap = buildSnapshotMap(entries);
+  const result = [];
+  let turn = 0;
+  for (const entry of entries) {
+    if (isUserTurn(entry)) {
+      turn++;
+      continue;
+    }
+    if (entry.type !== "assistant")
+      continue;
+    const uuid = entry.uuid;
+    const timestamp = entry.timestamp || "";
+    const message = entry.message;
+    if (!message)
+      continue;
+    const content = message.content;
+    if (!Array.isArray(content))
+      continue;
+    for (const block of content) {
+      if (block.type !== "tool_use")
+        continue;
+      const name = block.name;
+      if (!FILE_OPS_TOOLS.has(name))
+        continue;
+      const input = block.input;
+      if (!input)
+        continue;
+      const filePath = input.file_path;
+      if (!filePath)
+        continue;
+      const op = { timestamp, turn, tool: name, path: filePath };
+      if (uuid) {
+        const snapshot = snapshotMap.get(uuid)?.get(filePath);
+        if (snapshot)
+          op.snapshot = snapshot;
+      }
+      if (fullDetail) {
+        if (name === "Read") {
+          if (typeof input.offset === "number")
+            op.offset = input.offset;
+          if (typeof input.limit === "number")
+            op.limit = input.limit;
+        } else if (name === "Edit") {
+          if (typeof input.old_string === "string")
+            op.old_string = input.old_string;
+          if (typeof input.new_string === "string")
+            op.new_string = input.new_string;
+        } else if (name === "Write") {
+          const writeContent = input.content;
+          if (typeof writeContent === "string") {
+            op.content_lines = writeContent.split(`
+`).length;
+          }
+        }
+      }
+      result.push(op);
+    }
+  }
+  return result;
+}
+function extractFileOpsFullDetail(entries) {
+  return extractFileOpsDetailed(entries, { fullDetail: true });
+}
+function buildSnapshotMap(entries) {
+  const result = new Map;
+  const sessionCwd = getSessionCwd(entries);
+  for (const entry of entries) {
+    if (entry.type !== "file-history-snapshot")
+      continue;
+    const messageId = entry.messageId;
+    if (!messageId)
+      continue;
+    const snapshot = entry.snapshot;
+    const backups = snapshot?.trackedFileBackups;
+    if (!backups)
+      continue;
+    let fileMap = result.get(messageId);
+    if (!fileMap) {
+      fileMap = new Map;
+      result.set(messageId, fileMap);
+    }
+    for (const [key, backup] of Object.entries(backups)) {
+      if (!backup.backupFileName)
+        continue;
+      let path = key;
+      if (!path.startsWith("/") && sessionCwd) {
+        path = `${sessionCwd}/${path}`;
+      }
+      fileMap.set(path, backup.backupFileName);
+    }
+  }
+  return result;
+}
+
+// src/file-diff/resolve.ts
+import { statSync } from "fs";
+async function findSessionDir(sessionId, configDirs) {
+  const glob = new Bun.Glob(`${sessionId}*`);
+  for (const dir of configDirs) {
+    const fileHistoryDir = `${dir}/file-history`;
+    try {
+      for (const match of glob.scanSync({ cwd: fileHistoryDir, onlyFiles: false })) {
+        const fullPath = `${fileHistoryDir}/${match}`;
+        try {
+          if (statSync(fullPath).isDirectory()) {
+            return fullPath;
+          }
+        } catch {
+          continue;
+        }
+      }
+    } catch {
+      continue;
+    }
+  }
+  return null;
+}
+
+// src/file-ops/index.ts
+import * as path from "node:path";
+async function run2(args) {
+  let detail = 0;
+  let input;
+  for (let i = 0;i < args.length; i++) {
+    const arg = args[i];
+    if (arg === undefined)
+      break;
+    if (arg === "--help") {
+      printUsage2(process.stdout);
+      process.exit(0);
+    } else if (arg === "--detail") {
+      const next = args[i + 1];
+      if (next && /^[0-2]$/.test(next)) {
+        detail = Number(next);
+        i++;
+      } else {
+        detail++;
+      }
+    } else if (/^-d+$/.test(arg)) {
+      detail += arg.length - 1;
+    } else if (/^-d[0-2]$/.test(arg)) {
+      detail = Number(arg.slice(2));
+    } else if (arg.startsWith("-")) {
+      process.stderr.write(`Unknown option: ${arg}
+`);
+      printUsage2(process.stderr);
+      process.exit(1);
+    } else {
+      input = arg;
+    }
+  }
+  if (!input) {
+    printUsage2(process.stderr);
+    process.exit(1);
+  }
+  const sessionFile = await resolveSession(input);
+  const text = await Bun.file(sessionFile).text();
+  const entries = parseJsonl(text);
+  if (detail >= 1) {
+    const sessionId = path.basename(sessionFile, ".jsonl");
+    const configDirs = getConfigDirs();
+    const sessionDir = await findSessionDir(sessionId, configDirs);
+    const ops = detail >= 2 ? extractFileOpsFullDetail(entries) : extractFileOpsDetailed(entries);
+    const lines = [];
+    for (const op of ops) {
+      if (op.snapshot && sessionDir) {
+        op.snapshot = `${sessionDir}/${op.snapshot}`;
+      }
+      lines.push(JSON.stringify(op));
+    }
+    await writeJsonl(lines.join(`
+`));
+  } else {
+    const result = extractFileOps(entries);
+    const lines = result.map((entry) => JSON.stringify(entry));
+    await writeJsonl(lines.join(`
+`));
+  }
+}
+function printUsage2(out) {
+  const prog = progName("file-ops");
+  out.write(`Usage: ${prog} [options] <session_id_or_file>
+
+Options:
+  -d, --detail [N]  Detail level (default: 0, repeatable: -d, -dd)
+                      0: Per-path summary (JSONL)
+                      1: Chronological operation list (JSONL)
+                      2: Operations with tool input details (JSONL)
+  --help            Show this help
+`);
+}
+
+// src/sessions/search.ts
+import { stat } from "node:fs/promises";
+async function searchSessions(opts) {
+  const { configDirs, since, keywords, path: path2, files } = opts;
+  let allFiles;
+  if (files) {
+    allFiles = files;
+  } else {
+    const projectDirs = [];
+    for (const dir of configDirs) {
+      const pDir = `${dir}/projects`;
+      try {
+        const s = await stat(pDir);
+        if (s.isDirectory())
+          projectDirs.push(pDir);
+      } catch {}
+    }
+    const glob = new Bun.Glob("**/*.jsonl");
+    allFiles = [];
+    for (const pDir of projectDirs) {
+      for await (const match of glob.scan(pDir)) {
+        const filename = match.split("/").pop() ?? "";
+        if (filename.startsWith("agent-"))
+          continue;
+        allFiles.push(`${pDir}/${match}`);
+      }
+    }
+  }
+  const statResults = await Promise.all(allFiles.map(async (file) => {
+    try {
+      const s = await stat(file);
+      if (s.size === 0)
+        return null;
+      const mtime = Math.floor(s.mtimeMs / 1000);
+      return { file, size: s.size, mtime };
+    } catch {
+      return null;
+    }
+  }));
+  const allValidFiles = statResults.filter((r) => r != null);
+  const stats = {
+    total: allValidFiles.length,
+    oldestMtime: allValidFiles.length > 0 ? Math.min(...allValidFiles.map((f) => f.mtime)) : 0,
+    newestMtime: allValidFiles.length > 0 ? Math.max(...allValidFiles.map((f) => f.mtime)) : 0
+  };
+  const validFiles = since != null ? allValidFiles.filter((f) => f.mtime >= since) : allValidFiles;
+  const parseFile = async (entry) => {
+    let text;
+    try {
+      text = await Bun.file(entry.file).text();
+    } catch {
+      return null;
+    }
+    const lines = text.split(`
+`);
+    let sessionId = "?";
+    let cwd = "?";
+    let startTime = 0;
+    let endTime = 0;
+    let turns = 0;
+    let effectiveUserTurns = 0;
+    let lineCount = 0;
+    const forkEntries = [];
+    for (const line of lines) {
+      if (line.trim() === "")
+        continue;
+      lineCount++;
+      let obj;
+      try {
+        obj = JSON.parse(line);
+      } catch {
+        continue;
+      }
+      if (typeof obj.timestamp === "string" && obj.timestamp) {
+        const ts = Math.floor(new Date(obj.timestamp).getTime() / 1000);
+        if (startTime === 0)
+          startTime = ts;
+        endTime = ts;
+      }
+      if (cwd === "?" && typeof obj.cwd === "string" && obj.cwd) {
+        if (typeof obj.sessionId === "string")
+          sessionId = obj.sessionId;
+        cwd = obj.cwd;
+      }
+      forkEntries.push({ type: obj.type, uuid: obj.uuid, forkedFrom: obj.forkedFrom });
+      if (isUserTurn(obj)) {
+        turns++;
+        if (classifyUserTurn(obj) === "effective") {
+          effectiveUserTurns++;
+        }
+      }
+    }
+    if (startTime === 0)
+      startTime = entry.mtime;
+    if (endTime === 0)
+      endTime = entry.mtime;
+    if (cwd === "?" && sessionId === "?")
+      return null;
+    const split = findForkSplit(forkEntries);
+    const forkedFrom = split.parentSessionId;
+    const forkFirstNewUuid = split.forkFirstNewUuid;
+    return {
+      file: entry.file,
+      mtime: entry.mtime,
+      startTime,
+      endTime,
+      size: entry.size,
+      sessionId,
+      cwd,
+      turns,
+      lines: lineCount,
+      effectiveUserTurns,
+      forkedFrom,
+      forkFirstNewUuid
+    };
+  };
+  const parseResults = await Promise.all(validFiles.map(parseFile));
+  const all = parseResults.filter((r) => r != null);
+  let filtered = all;
+  if (path2) {
+    const re = new RegExp(path2);
+    filtered = filtered.filter((e) => re.test(e.cwd));
+  }
+  if (keywords && keywords.length > 0) {
+    const res = keywords.map((k) => new RegExp(k));
+    const searchFile = async (e) => {
+      const text = await Bun.file(e.file).text();
+      const lines = text.split(`
+`);
+      const firstCtx = res.map(() => null);
+      const hitCounts = res.map(() => 0);
+      for (const line of lines) {
+        for (let k = 0;k < res.length; k++) {
+          const re = res[k];
+          if (!re)
+            continue;
+          const m = re.exec(line);
+          if (m) {
+            hitCounts[k] = (hitCounts[k] ?? 0) + 1;
+            if (firstCtx[k] === null) {
+              const idx = m.index;
+              const matchLen = m[0].length;
+              const preStart = Math.max(0, idx - 20);
+              let pre = line.slice(preStart, idx);
+              pre = pre.replace(/.*\n/s, "");
+              let post = line.slice(idx + matchLen, idx + matchLen + 50);
+              post = post.replace(/\n.*/s, "");
+              firstCtx[k] = `${pre}${m[0]}${post}`.replace(/[\r\n]/g, " ");
+            }
+          }
+        }
+      }
+      if (firstCtx.some((c) => c === null))
+        return null;
+      const totalHits = hitCounts.reduce((a, b) => a + b, 0);
+      const header = res.length === 1 ? `[${totalHits} hit${totalHits > 1 ? "s" : ""}]` : `[${totalHits} hits / ${res.length} kw]`;
+      const ctx = `${header} ${firstCtx.join(" | ")}`;
+      return { ...e, context: ctx };
+    };
+    const matchResults = await Promise.all(filtered.map(searchFile));
+    filtered = matchResults.filter((r) => r != null);
+  }
+  filtered.sort((a, b) => a.mtime - b.mtime);
+  return { sessions: filtered, stats };
+}
+
+// src/sessions/format.ts
+function formatHumanSize(bytes) {
+  const WIDTH = 4;
+  let v;
+  let u;
+  if (bytes >= 1e9) {
+    v = bytes / 1e9;
+    u = "G";
+  } else if (bytes >= 1e6) {
+    v = bytes / 1e6;
+    u = "M";
+  } else {
+    v = bytes / 1000;
+    u = "K";
+  }
+  let str;
+  if (v >= 10) {
+    str = `${Math.floor(v)}${u}`;
+  } else {
+    str = `${v.toFixed(1)}${u}`;
+  }
+  return str.padStart(WIDTH);
+}
+function formatAgo(seconds) {
+  let v;
+  let u;
+  if (seconds < 60) {
+    v = seconds;
+    u = "s";
+  } else if (seconds < 3600) {
+    v = Math.floor(seconds / 60);
+    u = "m";
+  } else if (seconds < 86400) {
+    v = Math.floor(seconds / 3600);
+    u = "h";
+  } else {
+    v = Math.floor(seconds / 86400);
+    u = "d";
+  }
+  return `${v.toString().padStart(2)}${u}`;
+}
+function formatDuration(seconds) {
+  const WIDTH = 3;
+  let v;
+  let u;
+  if (seconds >= 86400) {
+    v = seconds / 86400;
+    u = "d";
+  } else if (seconds >= 3600) {
+    v = seconds / 3600;
+    u = "h";
+  } else if (seconds >= 60) {
+    v = seconds / 60;
+    u = "m";
+  } else {
+    v = seconds;
+    u = "s";
+  }
+  return `${Math.floor(v)}${u}`.padStart(WIDTH);
+}
+function formatDateTime(epochSeconds) {
+  const d = new Date(epochSeconds * 1000);
+  const p = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}${formatTzOffset(d)}`;
+}
+function formatSessionLine(session) {
+  const endStr = formatDateTime(session.endTime).replace(/[+-]\d{2}:\d{2}$/, "");
+  const duration = Math.max(0, session.endTime - session.startTime);
+  const durStr = formatDuration(duration);
+  const sizeStr = formatHumanSize(session.size);
+  const turnStr = String(session.turns).padStart(4);
+  const path2 = session.cwd;
+  const ctx = session.context ? `  ${session.context}` : "";
+  return `${endStr}  ${durStr}  ${sizeStr}  ${turnStr}  ${session.sessionId.slice(0, 8)}  ${path2}${ctx}`;
+}
+function formatSessionsJsonl(filtered, opts) {
+  const output = opts.tail > 0 && filtered.length > opts.tail ? filtered.slice(-opts.tail) : filtered;
+  if (output.length === 0)
+    return "";
+  const lines = [];
+  for (const s of output) {
+    const obj = {
+      sessionId: s.sessionId,
+      file: s.file,
+      cwd: s.cwd,
+      startTime: formatDateTime(s.startTime),
+      endTime: formatDateTime(s.endTime),
+      duration_ms: Math.max(0, s.endTime - s.startTime) * 1000,
+      bytes: s.size,
+      lines: s.lines,
+      turns: s.turns,
+      effectiveUserTurns: s.effectiveUserTurns,
+      forkedFrom: s.forkedFrom,
+      forkFirstNewUuid: s.forkFirstNewUuid
+    };
+    if (s.context) {
+      obj.context = s.context;
+    }
+    lines.push(JSON.stringify(obj));
+  }
+  return lines.join(`
+`);
+}
+function formatSessionsOutput(stats, filtered, opts) {
+  const now = opts.now ?? Math.floor(Date.now() / 1000);
+  const lines = [];
+  if (opts.command)
+    lines.push(`# command: ${opts.command}`);
+  if (opts.commandComputed)
+    lines.push(`# command_computed: ${opts.commandComputed}`);
+  if (opts.commandHelp)
+    lines.push(`# command_help: ${opts.commandHelp}`);
+  const nowStr = new Date(now * 1000).toISOString();
+  lines.push(`# now: ${nowStr}`);
+  if (stats.total > 0) {
+    const oldestAgo = formatAgo(now - stats.oldestMtime);
+    const newestAgo = formatAgo(now - stats.newestMtime);
+    lines.push(`# ${stats.total} sessions (${oldestAgo} .. ${newestAgo})`);
+  }
+  const tsHeader = `TIMESTAMP_END${formatTzOffset(new Date)}`;
+  lines.push(`${tsHeader.padEnd(19)}  ${"DUR".padStart(3)}  ${"SIZE".padStart(4)}  TURN  SESSION8  PATH`);
+  const output = opts.tail > 0 && filtered.length > opts.tail ? filtered.slice(-opts.tail) : filtered;
+  for (const session of output) {
+    lines.push(formatSessionLine(session));
+  }
+  return lines.join(`
+`);
+}
+
+// src/sessions/index.ts
+function printUsage3(exitCode = 0) {
+  const prog = progName("sessions");
+  const out = exitCode !== 0 ? process.stderr : process.stdout;
+  out.write(`Usage: ${prog} [options] [<session_id_or_file> ...]
+
+Options:
+  --grep <pattern>      Filter sessions by content (regex). 複数指定可（AND: 全キーワードを含むセッションのみ）
+  --path <pattern>      Filter sessions by path (regex)
+  --since <spec>        Time filter. Duration: 5m, 1h, 2d, 1h30m
+                        or date string: 2024-01-01, 2024-01-01T12:00:00
+                        (default: 2d, disabled when session IDs given)
+  --limit <N>           Show last N sessions (default: 20)
+  --format <list|jsonl>  Output format (default: list)
+  --help                Show this help
+`);
+  process.exit(exitCode);
+}
+function parseSince(spec) {
+  if (DURATION_RE.test(spec)) {
+    const seconds = parseDuration(spec);
+    return Math.floor(Date.now() / 1000) - seconds;
+  }
+  const d = new Date(spec);
+  if (isNaN(d.getTime())) {
+    console.error(`Error: Invalid --since value: ${spec}`);
+    process.exit(1);
+  }
+  return Math.floor(d.getTime() / 1000);
+}
+var DEFAULT_SINCE = "2d";
+var DEFAULT_LIMIT = 20;
+function parseOpts(rawArgs) {
+  const keywords = [];
+  let pathFilter = "";
+  let since = DEFAULT_SINCE;
+  let tail = DEFAULT_LIMIT;
+  let format = "list";
+  const positionals = [];
+  let sinceExplicit = false;
+  let limitExplicit = false;
+  let grepExplicit = false;
+  let i = 0;
+  while (i < rawArgs.length) {
+    switch (rawArgs[i]) {
+      case "--help":
+        printUsage3(0);
+        break;
+      case "--grep":
+        i++;
+        if (i >= rawArgs.length) {
+          console.error("Error: --grep requires a value");
+          printUsage3(1);
+        }
+        keywords.push(rawArgs[i] ?? "");
+        grepExplicit = true;
+        break;
+      case "--path":
+        i++;
+        if (i >= rawArgs.length) {
+          console.error("Error: --path requires a value");
+          printUsage3(1);
+        }
+        pathFilter = rawArgs[i] ?? "";
+        break;
+      case "--since":
+        i++;
+        if (i >= rawArgs.length) {
+          console.error("Error: --since requires a value");
+          printUsage3(1);
+        }
+        since = rawArgs[i] ?? DEFAULT_SINCE;
+        sinceExplicit = true;
+        break;
+      case "--limit":
+        i++;
+        if (i >= rawArgs.length) {
+          console.error("Error: --limit requires a value");
+          printUsage3(1);
+        }
+        tail = parseInt(rawArgs[i] ?? String(DEFAULT_LIMIT), 10);
+        limitExplicit = true;
+        break;
+      case "--format":
+        i++;
+        if (i >= rawArgs.length) {
+          console.error("Error: --format requires a value");
+          printUsage3(1);
+        }
+        {
+          const v = rawArgs[i] ?? "";
+          if (v !== "list" && v !== "jsonl") {
+            console.error(`Error: --format must be 'list' or 'jsonl', got '${v}'`);
+            printUsage3(1);
+          }
+          format = v;
+        }
+        break;
+      default: {
+        const cur = rawArgs[i];
+        if (cur === undefined)
+          break;
+        if (cur.startsWith("-")) {
+          console.error(`Unknown option: ${cur}`);
+          printUsage3(1);
+        }
+        positionals.push(cur);
+        break;
+      }
+    }
+    i++;
+  }
+  return {
+    keywords,
+    pathFilter,
+    since,
+    tail,
+    format,
+    positionals,
+    sinceExplicit,
+    limitExplicit,
+    grepExplicit
+  };
+}
+function buildCommandHelp2() {
+  const prog = progName("sessions");
+  return `${prog} [--since <=${DEFAULT_SINCE}>] [--limit <N=${DEFAULT_LIMIT}>] [--path <REGEXP>] [--grep <REGEXP>]... [--format <list|jsonl>] [--help]`;
+}
+function buildCommandComputed2(opts) {
+  const prog = progName("sessions");
+  const parts = [prog];
+  parts.push(`--since ${opts.since}`);
+  parts.push(`--limit ${opts.tail}`);
+  if (opts.pathFilter) {
+    parts.push(`--path ${opts.pathFilter}`);
+  }
+  for (const k of opts.keywords) {
+    parts.push(`--grep ${k}`);
+  }
+  if (opts.format !== "list") {
+    parts.push(`--format ${opts.format}`);
+  }
+  return parts.join(" ");
+}
+async function run3(args) {
+  const opts = parseOpts(args);
+  const cutoff = parseSince(opts.since);
+  const configDirs = getConfigDirs();
+  const prog = progName("sessions");
+  const command = `${prog} ${args.join(" ")}`;
+  const commandHelp = buildCommandHelp2();
+  let sessionFiles;
+  if (opts.positionals.length > 0) {
+    sessionFiles = new Set;
+    for (const input of opts.positionals) {
+      try {
+        const resolved = await resolveSessionAll(input);
+        for (const f of resolved)
+          sessionFiles.add(f);
+      } catch (e) {
+        console.error(`Error: ${e.message}`);
+        process.exit(1);
+      }
+    }
+  }
+  try {
+    const { sessions: filtered, stats } = await searchSessions({
+      configDirs,
+      since: sessionFiles ? undefined : cutoff,
+      keywords: opts.keywords.length > 0 ? opts.keywords : undefined,
+      path: opts.pathFilter || undefined,
+      files: sessionFiles ? [...sessionFiles] : undefined
+    });
+    if (opts.format === "jsonl") {
+      const output = formatSessionsJsonl(filtered, { tail: opts.tail });
+      await writeJsonl(output);
+    } else {
+      const output = formatSessionsOutput(stats, filtered, {
+        tail: opts.tail,
+        command,
+        commandComputed: buildCommandComputed2(opts),
+        commandHelp
+      });
+      if (output)
+        console.log(output);
+    }
+  } catch (e) {
+    if (e instanceof SyntaxError) {
+      const pattern = opts.keywords.join(", ") || opts.pathFilter || "";
+      console.error(`Error: Invalid regex pattern: ${pattern} (${e.message})`);
+      process.exit(1);
+    }
+    throw e;
+  }
+}
+
+// src/resolve-session/index.ts
+import * as path2 from "node:path";
+var UUID_RE = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/;
+function printUsage4(exitCode = 0) {
+  const prog = progName("resolve");
+  const out = exitCode !== 0 ? process.stderr : process.stdout;
+  out.write(`Usage: ${prog} [--path] [--all] <session_id_or_prefix>...
+
+Options:
+  --all   Show all matches per prefix (default: first match only)
+  --path  Force file path output
+  --help  Show this help
+
+Examples:
+  ${prog} a2119bae                          # → a2119bae-022b-...-749a7
+  ${prog} a2119bae-022b-4830-8b07-88c3...   # → ~/.claude/.../a2119bae-....jsonl
+  ${prog} --path a2119bae                   # → ~/.claude/.../a2119bae-....jsonl
+  ${prog} --all 4                           # → all sessions starting with 4
+  ${prog} a2119bae b3220cdf                 # resolve multiple sessions
+`);
+  process.exit(exitCode);
+}
+async function run4(args) {
+  let showPath = false;
+  let showAll = false;
+  const inputs = [];
+  for (const arg of args) {
+    switch (arg) {
+      case "--help":
+        printUsage4(0);
+        break;
+      case "--path":
+        showPath = true;
+        break;
+      case "--all":
+        showAll = true;
+        break;
+      default:
+        if (arg.startsWith("-")) {
+          process.stderr.write(`Unknown option: ${arg}
+`);
+          printUsage4(1);
+        }
+        inputs.push(arg);
+        break;
+    }
+  }
+  if (inputs.length === 0) {
+    printUsage4(1);
+  }
+  const resolve = showAll ? resolveSessionAll : async (s) => [await resolveSession(s)];
+  let hasError = false;
+  for (const input of inputs) {
+    const effectiveShowPath = showPath || UUID_RE.test(input);
+    try {
+      const resolved = await resolve(input);
+      for (const r of resolved) {
+        if (effectiveShowPath) {
+          process.stdout.write(r + `
+`);
+        } else {
+          process.stdout.write(path2.basename(r, ".jsonl") + `
+`);
+        }
+      }
+    } catch (e) {
+      hasError = true;
+      const msg = e instanceof Error ? e.message : String(e);
+      process.stderr.write(`${msg}
+`);
+    }
+  }
+  if (hasError) {
+    process.exit(1);
+  }
+}
+
+// completions/_claude-session-analysis
+var _claude_session_analysis_default = `#compdef claude-session-analysis
+
+_claude-session-analysis() {
+  local -a subcommands=(
+    'sessions:List available Claude sessions with filtering and search'
+    'timeline:Display session events with filtering and formatting options'
+    'file-ops:Extract file operations from a session'
+    'resolve:Resolve session ID prefix to full ID or file path'
+    'completion:Output shell completion script'
+  )
+
+  if (( CURRENT == 2 )); then
+    _describe 'subcommand' subcommands
+    return
+  fi
+
+  local subcmd="$words[2]"
+
+  case "$subcmd" in
+    sessions)
+      _arguments -s \\
+        '--grep[Filter by content (regex)]:pattern:' \\
+        '--path[Filter by path (regex)]:pattern:' \\
+        '--since[Time filter (duration: 5m,1h,2d or date string)]:spec:' \\
+        '--limit[Show last N sessions]:count:' \\
+        '--format[Output format]:format:(list jsonl)' \\
+        '--help[Show help]' \\
+        '*:session:_files'
+      ;;
+    timeline)
+      _arguments -s \\
+        '-t[Filter by type (UTRFWBGASQDI)]:types:' \\
+        '--width[Truncation width]:width:' \\
+        '--timestamps[Show timestamps]' \\
+        '--no-timestamps[Disable timestamps]' \\
+        '--color=-[Color output]::mode:(auto always none)' \\
+        '--emoji[Always show emoji]' \\
+        '--no-emoji[Never show emoji]' \\
+        '--grep[Filter events by desc (regex)]:pattern:' \\
+        '-A[Show N turns after grep match]:count:' \\
+        '--after[Show N turns after grep match]:count:' \\
+        '-B[Show N turns before grep match]:count:' \\
+        '--before[Show N turns before grep match]:count:' \\
+        '-C[Show N turns before and after grep match]:count:' \\
+        '--context[Show N turns before and after grep match]:count:' \\
+        '--since[Show events since (duration or date)]:spec:' \\
+        '--last-since[Show events since duration before session end]:duration:' \\
+        '--last-turn[Show last N turns]:count:' \\
+        '--md=-[Full text for Q/T/R/U events]::mode:(auto source render none)' \\
+        '--jsonl=-[JSONL output]::mode:(none redact full)' \\
+        '--help[Show help]' \\
+        '*:session:_files'
+      ;;
+    file-ops)
+      _arguments -s \\
+        '*-d[Detail level (repeatable: -d, -dd)]' \\
+        '--detail=-[Detail level (0/1/2)]::level:(0 1 2)' \\
+        '--help[Show help]' \\
+        ':session:_files'
+      ;;
+    resolve)
+      _arguments -s \\
+        '--path[Force file path output]' \\
+        '--all[Show all matches per prefix]' \\
+        '--help[Show help]' \\
+        '*:session_id_prefix:'
+      ;;
+    completion)
+      _arguments -s \\
+        '--help[Show help]' \\
+        ':shell:(zsh)'
+      ;;
+    *)
+      _files
+      ;;
+  esac
+}
+
+_claude-session-analysis "$@"
+`;
+
+// src/cli.ts
+process.on("SIGPIPE", () => process.exit(0));
+process.stdout?.on("error", (e) => {
+  if (e.code === "EPIPE")
+    process.exit(0);
+  throw e;
+});
+process.stderr?.on("error", (e) => {
+  if (e.code === "EPIPE")
+    process.exit(0);
+  throw e;
+});
+var PROG = "claude-session-analysis";
+async function completionRun(args) {
+  const shell = args[0];
+  if (!shell || shell === "--help") {
+    const out = shell === "--help" ? process.stdout : process.stderr;
+    out.write(`Usage: ${PROG} completion <shell>
+
+Shells:
+  zsh    Output zsh completion script
+
+Example:
+  ${PROG} completion zsh > ~/.zsh/completions/_${PROG}
+`);
+    process.exit(shell === "--help" ? 0 : 1);
+  }
+  if (shell !== "zsh") {
+    console.error(`Error: unsupported shell: ${shell}`);
+    process.exit(1);
+  }
+  process.stdout.write(_claude_session_analysis_default);
+}
+var SUBCOMMANDS = {
+  sessions: { desc: "List available Claude sessions with filtering and search", run: run3 },
+  timeline: {
+    desc: "Display session events with filtering and formatting options",
+    run
+  },
+  "file-ops": { desc: "Extract file operations from a session", run: run2 },
+  resolve: { desc: "Resolve session ID prefix to full ID or file path", run: run4 },
+  completion: { desc: "Output shell completion script", run: completionRun }
+};
+function printUsage5(exitCode = 0) {
+  const names = Object.keys(SUBCOMMANDS);
+  const maxLen = Math.max(...names.map((n) => n.length));
+  const lines = Object.entries(SUBCOMMANDS).map(([name, { desc }]) => `  ${name.padEnd(maxLen)}  ${desc}`);
+  const out = exitCode !== 0 ? process.stderr : process.stdout;
+  out.write(`Usage: ${PROG} <command> [options]
+
+Commands:
+${lines.join(`
+`)}
+
+Run '${PROG} <command> --help' for more information on a command.
+`);
+  process.exit(exitCode);
+}
+var subcmd = process.argv[2];
+if (!subcmd) {
+  printUsage5(1);
+}
+if (subcmd === "--help") {
+  printUsage5();
+}
+var entry = SUBCOMMANDS[subcmd];
+if (!entry) {
+  console.error(`Unknown command: ${subcmd}
+`);
+  printUsage5(1);
+}
+process.env._PROG = `${PROG} ${subcmd}`;
+try {
+  await entry.run(process.argv.slice(3));
+} catch (err) {
+  console.error(err instanceof Error ? err.message : err);
+  process.exit(1);
+}

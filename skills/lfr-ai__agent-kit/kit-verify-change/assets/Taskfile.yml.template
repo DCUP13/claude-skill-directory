@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+# Copy to `Taskfile.yml`. Few entry points over the repository gate
+# (`scripts/run_gate.py`, from the gate script template), so CI, pre-commit and
+# editor tasks agree on what "passing" means. Keep the target names: editor
+# tasks call `check`, `verify`, `test` and `pr`; agents may run only
+# `task pr -- status`. Narrow the gate with
+# options after `--` (`task verify -- --only lint`) instead of adding alias
+# targets. Replace the uv commands with the project's package manager; never
+# add a second definition of a check here.
+version: "3"
+
+vars:
+  # The operator-only pull-request delivery helper from kit-repository-setup;
+  # use `.claude/skills/...` for a Claude-only installation.
+  PR_DELIVERY: .agents/skills/kit-repository-setup/assets/pr_delivery.py
+
+tasks:
+  default:
+    desc: List the available targets
+    silent: true
+    cmds:
+      - '"{{.TASK_EXE}}" --list'
+
+  bootstrap:
+    desc: Install the locked toolchain and the Git hooks
+    preconditions:
+      - sh: uv --version
+        msg: Install uv (https://docs.astral.sh/uv/), then rerun `task bootstrap`.
+    cmds:
+      - uv sync --locked
+      - uv run --locked --no-sync pre-commit install --install-hooks
+
+  check:
+    desc: Inner loop (writes files) - safe lint fixes, then the formatter, then the gate, stopping at the first failure (--keep-going continues); gate options after --
+    cmds:
+      - uv run --locked --no-sync python scripts/run_gate.py --fix {{.CLI_ARGS}}
+
+  verify:
+    desc: Read-only completion gate; gate options after -- (--only lint, --only types, ...)
+    cmds:
+      - uv run --locked --no-sync python scripts/run_gate.py {{.CLI_ARGS}}
+
+  test:
+    desc: Run the tests; pass pytest paths, markers or options after --
+    cmds:
+      - uv run --locked --no-sync pytest {{.CLI_ARGS}}
+
+  pr:
+    desc: 'Resumable delivery - commit staged changes only, push, open, watch, repair, squash-merge, back to base (operator). Read-only: -- status'
+    interactive: true
+    cmds:
+      - uv run --locked --no-sync python {{.PR_DELIVERY}} {{.CLI_ARGS}}

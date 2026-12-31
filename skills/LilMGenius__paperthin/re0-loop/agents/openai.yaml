@@ -1,0 +1,4 @@
+interface:
+  display_name: "re0-loop"
+  short_description: "Loop build, drive, memo and decide so learning compounds"
+  default_prompt: "Use $re0-loop to run this project as build, drive and memo cycles."

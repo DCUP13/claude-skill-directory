@@ -1,0 +1,30 @@
+[
+  {
+    "cite_id": "he2016deep",
+    "title": "Deep Residual Learning for Image Recognition",
+    "authors": "He, Kaiming and Zhang, Xiangyu and Ren, Shaoqing and Sun, Jian",
+    "year": "2016",
+    "venue": "Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)",
+    "core_claim": "Identity shortcut residual connections alleviate optimization degradation so deeper convolutional networks can be trained directly from scratch.",
+    "mechanism": "Residual blocks learning F(x) + x with identity skip mappings and spatial convolution inductive biases.",
+    "assumptions": "Translation equivariance and hierarchical spatial locality inside convolutional receptive fields.",
+    "datasets_and_splits": "ImageNet-1K (standard train/val split), CIFAR-10, COCO [verify exact split counts in PDF].",
+    "baselines_and_compute": "Plain VGG-style ConvNets without skip connections; trained from scratch on ImageNet-1K.",
+    "reported_results": "[UNVERIFIED — check source PDF for exact ResNet-50 / ResNet-152 Top-1 and Top-5 error rates].",
+    "failure_modes": "Limited global long-range receptive field within single early blocks; fixed spatial convolution kernels."
+  },
+  {
+    "cite_id": "dosovitskiy2021image",
+    "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
+    "authors": "Dosovitskiy, Alexey and Beyer, Lucas and Kolesnikov, Alexander and Weissenborn, Dirk and others",
+    "year": "2021",
+    "venue": "International Conference on Learning Representations (ICLR)",
+    "core_claim": "A pure self-attention Transformer applied directly to image patch sequences matches or surpasses ConvNets when pre-trained on sufficiently large datasets.",
+    "mechanism": "Linear patch projection + positional embeddings + multi-head self-attention encoder across global patch tokens.",
+    "assumptions": "Large-scale pre-training corpus (e.g., ImageNet-21k / JFT-300M) compensates for weaker image-specific inductive bias.",
+    "datasets_and_splits": "ImageNet-1K, ImageNet-21k, JFT-300M, VTAB (fine-tuning transfer splits).",
+    "baselines_and_compute": "BiT ResNet ConvNet baselines under matched TPU pre-training compute budgets.",
+    "reported_results": "[UNVERIFIED — check source PDF for exact ViT-L/16 vs BiT-L Top-1 accuracies].",
+    "failure_modes": "Underperforms comparably sized ResNets when trained solely on medium-scale datasets such as ImageNet-1K without heavy regularization or pre-training."
+  }
+]

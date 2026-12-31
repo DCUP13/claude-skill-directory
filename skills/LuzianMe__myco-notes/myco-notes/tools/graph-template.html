@@ -1,0 +1,1406 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>%%TITLE%% - mycelium</title>
+<link rel="icon" href="data:,">
+<style>
+%%THEME_CSS%%
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,var(--bg2),var(--bg) 70%);color:var(--fg);font:14px/1.45 var(--font)}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#bench{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:40;font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;background:rgba(10,14,12,.92);color:#e6efe8;padding:12px 14px;border-radius:10px;max-width:min(720px,calc(100vw - 24px));pointer-events:none}
+#bench.done{pointer-events:auto}#bench table{border-collapse:collapse;margin:8px 0}#bench th,#bench td{padding:2px 8px;text-align:right;border-bottom:1px solid #345}#bench th:first-child,#bench td:first-child,#bench th:nth-child(2),#bench td:nth-child(2){text-align:left}
+#bench button{font:inherit;padding:3px 9px;border:1px solid #6b8;border-radius:6px;background:transparent;color:#cfe;cursor:pointer}
+#perf{position:fixed;left:12px;bottom:12px;z-index:30;font:11px/1.4 ui-monospace,Menlo,Consolas,monospace;background:rgba(10,14,12,.82);color:#e6efe8;padding:8px 10px;border-radius:8px;max-width:min(440px,calc(100vw - 24px));white-space:pre-wrap;pointer-events:none}
+#perf button{font:inherit;margin-top:6px;padding:2px 8px;border:1px solid #6b8;border-radius:6px;background:transparent;color:#cfe;cursor:pointer;pointer-events:auto}
+#g,#t{pointer-events:none;cursor:default}#g[hidden],#t[hidden]{display:none}canvas.hover{cursor:pointer}canvas.drag{cursor:grabbing}
+.box{position:fixed;background:var(--panel);border:1px solid var(--line);border-radius:12px;backdrop-filter:blur(8px)}
+#left{position:fixed;top:12px;left:12px;width:min(330px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow-y:auto;display:flex;flex-direction:column;gap:10px;pointer-events:none;scrollbar-width:none}
+#left>.box{position:static;pointer-events:auto}
+#head{padding:12px 14px}
+#head h1{font-size:17px;margin:0 0 2px;letter-spacing:.2px}#head p{margin:0 0 8px;color:var(--muted);font-size:12.5px}
+input[type=search]{width:100%;font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--fg)}
+input[type=search]:focus-visible,button:focus-visible,a:focus-visible,input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#legend{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.chip{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:12px;padding:2px 9px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer}
+.chip i{width:9px;height:9px;border-radius:50%;display:inline-block}.chip.off{opacity:.42;text-decoration:line-through}
+#tools{top:12px;right:12px;display:flex;gap:6px;padding:6px}
+#tools a,#tools button{font:inherit;font-size:12.5px;padding:4px 10px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--fg);text-decoration:none;cursor:pointer}
+#tools a:hover,#tools button:hover,.chip:hover{border-color:var(--accent)}
+.theme-pick{display:inline-flex;align-items:center}.theme-pick select{font:inherit;font-size:12.5px;padding:3px 4px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--fg);cursor:pointer}
+.theme-pick select:hover{border-color:var(--accent)}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#depth[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+#panel{top:64px;right:12px;width:min(310px,calc(100vw - 24px));padding:14px;max-height:calc(100vh - 170px);overflow:auto}
+#panel[hidden]{display:none}#panel h2{font-size:16px;margin:0 0 2px;padding-right:22px}#panel .rel{color:var(--muted);font:12px ui-monospace,Menlo,Consolas,monospace;word-break:break-all}
+#panel dl{margin:10px 0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:13px}#panel dt{color:var(--muted)}#panel dd{margin:0}
+#panel .warn{color:#e6a45c}#panel .open{display:inline-block;margin:4px 0 8px;color:var(--accent)}
+#panel .sum{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--muted);margin-top:4px}#panel .sum span{flex:1;white-space:pre}
+#panel .sum a{color:var(--accent)}#panel .sum button{font:inherit;font-size:12.5px;padding:2px 12px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--fg);cursor:pointer}
+#panel .det .open{display:none}
+#panel.min h2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}#panel.min .rel,#panel.min .det{display:none}
+#panel h2{cursor:pointer}
+#left>#head{position:relative}#head h1{padding-right:26px}
+#fold{position:absolute;top:9px;right:9px;width:24px;height:24px;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--muted);font-size:16px;line-height:1;cursor:pointer;padding:0}
+#fold:hover{border-color:var(--accent);color:var(--fg)}
+@media (min-width:641px){#head.fold #q,#head.fold #legend{display:none}#head.fold p{margin:0}}
+#panel .side{color:var(--muted);font-size:12px;margin:8px 0 4px}#panel .nb{display:flex;flex-wrap:wrap;gap:4px}#panel .nb button{font:inherit;font-size:12px;padding:1px 8px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer}
+#close{position:absolute;top:8px;right:8px;border:0;background:transparent;color:var(--muted);font-size:18px;cursor:pointer;line-height:1}
+#time{padding:10px 40px 10px 14px;display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:center}
+#tfold{position:absolute;top:7px;right:7px;width:24px;height:24px;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--muted);font-size:16px;line-height:1;cursor:pointer;padding:0}
+#tfold:hover{border-color:var(--accent);color:var(--fg)}
+#time #tfold{min-width:0;width:24px;padding:0;border-color:transparent}#time #tfold:hover{border-color:var(--accent)}
+#time.fold #slide,#time.fold #what,#time.fold #speedl{display:none}
+.saver #left,.saver #panel,.saver #hint{display:none!important}
+.saver #find,.saver #tools>a{display:none!important}.saver #tools{background:transparent;border-color:transparent;backdrop-filter:none}
+.saver #tools>*{opacity:.45;transition:opacity .3s}.saver #tools>*:hover,.saver #tools>*:focus-within,.saver #tools:active>*{opacity:1}
+#time[hidden]{display:none}
+#hint{position:fixed;left:50%;bottom:18px;transform:translate(-50%,6px);width:max-content;max-width:calc(100vw - 32px);box-sizing:border-box;padding:6px 14px;border-radius:16px;background:var(--panel);border:1px solid var(--line);color:var(--muted);font-size:12.5px;text-align:center;pointer-events:none;opacity:0;transition:opacity .6s,transform .6s}
+#hint.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:640px){#hint{bottom:96px}.notime #hint{bottom:18px}}
+#time button{font:inherit;padding:4px 12px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--fg);cursor:pointer;min-width:84px}
+#time button:hover{border-color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+#when{font-size:12.5px;color:var(--muted);white-space:nowrap;justify-self:end}#slide{grid-column:1/-1}
+#what{grid-column:1/-1;font-size:12.5px;line-height:1.4;min-height:2.8em;color:var(--fg);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#speedl{grid-column:1/-1;font-size:12px;color:var(--muted)}
+#time select{font:inherit;font-size:12px;background:transparent;color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:2px 4px}
+.sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#empty{position:fixed;inset:0;display:none;align-items:center;justify-content:center;color:var(--muted)}
+#find{display:none}
+/* embed: only the network on a transparent page (color-scheme normal, so a host page without its own color-scheme shows through) */
+:root[data-embed][data-embed],:root[data-embed] body{background:transparent;color-scheme:normal}
+[data-embed] #left,[data-embed] #tools,[data-embed] #panel,[data-embed] #hint,[data-embed] #time,[data-embed] #empty,[data-embed] .sr{display:none!important}
+[data-still] canvas{pointer-events:none;touch-action:auto;cursor:default}
+[data-embed] canvas{-webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent);mask-image:radial-gradient(closest-side,#000 70%,transparent)}   /* embed: the network fades out towards the edges, so it never looks boxed in */
+@media (max-width:640px){
+#left{display:contents}#left>.box{position:fixed}
+/* header: title and counts only; search and legend open with Find */
+#left>#head{position:fixed}#fold{display:none}
+#head{top:12px;left:12px;width:calc(100vw - 24px);padding:8px 12px}
+#head h1{font-size:15px;margin:0;padding-right:var(--barw,280px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stackbar #head{padding-top:var(--barh,39px)}.stackbar #head h1{padding-right:0}   /* too narrow for the title beside the buttons: the buttons get a row of their own */
+#head p{margin:0;font-size:11.5px}
+#head:not(.open) #q,#head:not(.open) #legend{display:none}
+#head.open #q{margin-top:8px}#legend{max-height:96px;overflow:auto}
+#tools{top:17px;right:20px;max-width:calc(100vw - 40px);flex-wrap:wrap;justify-content:flex-end;padding:0;background:none;border:0;backdrop-filter:none;gap:5px}
+#tools a,#tools button{padding:3px 8px;font-size:12px}.theme-pick select{max-width:104px;font-size:12px}
+.saver #tools{top:12px;right:12px}#find{display:inline-block}
+#find[aria-expanded=true]{border-color:var(--accent)}
+/* replay: one row of controls and one line of text */
+#time{bottom:12px;left:12px;right:12px;padding:6px 36px 6px 10px;gap:3px 8px;grid-template-columns:auto 1fr auto;grid-template-areas:"p s v" "w x x";align-items:center}
+#play{grid-area:p;min-width:0;padding:3px 12px}#slide{grid-area:s;grid-column:auto;margin:0}#speedl{grid-area:v;grid-column:auto}#speedl .lbl{display:none}
+#when{grid-area:w;justify-self:start;font-size:11.5px}
+#what{grid-area:x;grid-column:auto;min-height:0;display:block;white-space:nowrap;text-overflow:ellipsis;font-size:11.5px;color:var(--muted);cursor:pointer}
+#what.full{white-space:normal}
+#panel{top:auto;right:12px;left:12px;bottom:92px;width:auto;max-height:34vh;padding:10px 14px}
+.notime #panel{bottom:12px}
+#time.fold{grid-template-columns:auto 1fr;grid-template-areas:"p w";padding:5px 36px 5px 8px}#time.fold #when{justify-self:start}#time.fold #tfold{top:5px}
+.tfolded #panel{bottom:56px}.tfolded #hint{bottom:60px}
+}
+</style>
+<script>(function(){   /* embed mode (?embed=1, or a public graph): only the network; ?interactive=0: no pointer, wheel or touch handling */
+  var r=document.documentElement,q=null;try{q=new URLSearchParams(location.search)}catch(e){}
+  if(%%PUBLIC%%||q&&q.get("embed")==="1")r.setAttribute("data-embed","1");
+  if(r.hasAttribute("data-embed")&&q&&q.get("interactive")==="0")r.setAttribute("data-still","1")})()</script>
+%%THEME_HEAD%%
+</head>
+<body>
+<canvas id="g" aria-hidden="true" hidden></canvas><canvas id="t" aria-hidden="true"></canvas><canvas id="c" role="img" aria-label="Graph of the notes: each note is a node, each mention between notes is a thread. The list of all notes follows for keyboard and screen reader use."></canvas>
+<div id="empty">No notes to draw yet.</div>
+<div id="hint" role="status"></div>
+<div id="left"><div id="head" class="box"><button id="fold" type="button" aria-expanded="true" aria-controls="head" title="Hide the search and the legend">&minus;</button><h1>%%TITLE%%</h1><p id="stats"></p>
+<input id="q" type="search" placeholder="Find a note..." aria-label="Find a note"><div id="legend" role="group" aria-label="Show or hide a group of notes"></div></div>
+<div id="time" class="box" hidden><button id="tfold" type="button" aria-expanded="true" aria-controls="time" title="Hide the timeline">&minus;</button><button id="play" type="button">Replay</button><span id="when"></span><input id="slide" type="range" min="0" value="0" aria-label="Position in the history of the notes"><div id="what"></div><label id="speedl"><span class="lbl">Speed </span><select id="speed" aria-label="Replay speed"><option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="2">2x</option><option value="4">4x</option></select></label></div></div>
+<div id="tools" class="box"><button id="find" type="button" aria-expanded="false" aria-controls="head">Find</button><a href="index.html">Map</a><button id="fit" type="button" title="Fit the whole network in view">Fit</button><button id="depth" type="button" aria-pressed="true" title="Depth: the colony as a ball that grows outward from the read-order notes; recently changed notes reach a little further out. Turn the view by dragging (one finger); move it sideways with Shift-drag or right-drag, or two fingers moved together; Fit turns it back.">Depth</button><button id="hold" type="button" aria-pressed="false" title="Let the network turn by itself when left alone">Spin</button><button id="saver" type="button" aria-pressed="false" title="Screensaver: hide the panels, centre the network and let it turn">&#9790;</button>%%THEME_PICKER%%</div>
+<aside id="panel" class="box" hidden aria-live="polite"></aside>
+<nav class="sr" aria-label="All notes"><ul>%%LINKS%%</ul></nav>
+<script id="data" type="application/json">%%DATA%%</script>
+<script id="themes" type="application/json">%%THEMES%%</script>
+<script>
+(function(){
+"use strict";
+/* in an iframe: tell the host page when the first frame is drawn ({type:"myco-ready"}) or when something fails ({type:"myco-error"}) */
+var IN_FRAME=window.parent&&window.parent!==window,told=false,readySent=false;
+function tell(type,extra){if(!IN_FRAME)return;var m={type:type};if(extra)for(var k in extra)m[k]=extra[k];try{window.parent.postMessage(m,"*")}catch(e){}}
+function fail(e,log){if(log)try{console.error(e)}catch(_){}if(told)return;told=true;tell("myco-error",{message:String(e&&e.message||e).slice(0,200)})}
+window.addEventListener("error",function(ev){fail(ev.error||ev.message,false)});
+window.addEventListener("unhandledrejection",function(ev){fail(ev.reason,false)});
+var D=JSON.parse(document.getElementById("data").textContent);
+var cv=document.getElementById("c"),cx=cv.getContext("2d");
+/* the quiet threads are drawn into this second canvas, a layer under the main one (#t), and reused until something changes (the
+   view, the layout, the focus, the theme); while the network turns by itself they are redrawn about 20 times a second, the notes on
+   top every frame. A layer of its own means the browser composes the two, and no full-screen copy is made in every frame. */
+var tc=document.getElementById("t"),tcx=tc.getContext("2d"),gc=document.createElement("canvas"),gcx=gc.getContext("2d"),tKey="",tLast=0,busyNow=false,handNow=false,coasting=false,tcache={},spikes=[],ambT=0;   /* gc: the threads' glow at quarter resolution (soft, and a sixteenth of the pixels) */
+var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+var NODES=D.nodes,NN=NODES.length,NC=D.commits.length;
+var root=document.documentElement;
+var EZ=1,EMBED=root.hasAttribute("data-embed"),INTER=!root.hasAttribute("data-still"),MAXK=EMBED?4:5,QS=new URLSearchParams(location.search);
+
+/* ---------- theme ---------- */
+/* every theme's node, group and thread colours (map_themes.py): pal = vivid groups, quiet = the method's record groups */
+var TH=JSON.parse(document.getElementById("themes").textContent);
+/* the method's record and reference groups get quiet colours, so the vivid ones go to the read order, the plans and the project's own areas */
+var QUIET={logs:1,archive:1,docs:1,inbox:1,sources:1,imported:1,reviews:1,other:1},GCI=[];
+(function(){var v=0,q=0;D.groups.forEach(function(g,i){GCI[i]=QUIET[g.id]?[1,q++]:[0,v++]})})();
+var T={};
+/* The theme is set on <html> before the first paint (the script in <head>); no attribute means Auto: light when the system asks
+   for it, otherwise dark, as before themes existed. The picker sends a "myco-theme" event when the choice changes. */
+function readTheme(){
+  var id=root.getAttribute("data-theme");
+  if(!TH[id])id=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";
+  var x=TH[id];
+  T={id:id,dark:x.dark,pal:x.pal,quiet:x.quiet,hypha:x.hypha,wilt:x.wilt,halo:x.halo,text:x.text,font:x.font,style:x.style||"organic",nodes:x.nodes||"",rings:x.rings||"rings",hit:x.hit||"glow",glow:x.glow==null?1:x.glow,tglow:x.tglow==null?(x.glow==null?1:x.glow):x.tglow};
+  sprites={};shades={};tcache={};tKey="";
+  paintLegend();
+}
+var sprites={};
+function sprite(color){
+  if(sprites[color])return sprites[color];
+  var c=document.createElement("canvas");c.width=c.height=96;var g=c.getContext("2d");
+  var r=g.createRadialGradient(48,48,0,48,48,48);r.addColorStop(0,color);r.addColorStop(.35,color+"88");r.addColorStop(1,color+"00");
+  g.fillStyle=r;g.fillRect(0,0,96,96);sprites[color]=c;return c;
+}
+
+/* ---------- model ---------- */
+var hidden={},adj=[],E=[];
+function hash(i){var s=Math.sin(i*127.1+311.7)*43758.5453;return s-Math.floor(s)}
+NODES.forEach(function(n,i){
+  n.name=n.name||"";n.title=n.title||"";n.rel=n.rel||"";n.kb=n.kb||0;   /* a public graph keeps none of these (only an approved label as the name) */
+  n.i=i;n.vis=false;n.ap=0;n.vx=0;n.vy=0;n.touch=-1;n.z=n.zt=.5;n.rec=.5;n.ring=0;n.spore=true;n.px=n.py=0;n.ps=1;n.pz=0;n.pr=n.r||1;
+  var a=i*2.399963,r=24*Math.sqrt(i+1);n.x0=n.x=Math.cos(a)*r;n.y0=n.y=Math.sin(a)*r;
+  n.r=(2.8+Math.min(3.8,Math.sqrt(n.in)*1.05)+Math.min(1.2,Math.log10(1+n.kb)*.6)+(n.hub?1:0))*(n.hist?.8:1);   /* about 2.8 to 8.8: the largest note about three times the smallest, so hubs do not swamp their neighbours */
+  n.low=(n.name+" "+n.title+" "+n.rel).toLowerCase();adj.push([]);
+});
+D.edges.forEach(function(e,k){
+  /* dir: 1 = a mentions b, -1 = b mentions a, 0 = they mention each other */
+  var a=NODES[e[0]],b=NODES[e[1]],o={a:a,b:b,w:e[2]+e[3],k:k,off:(hash(k)-.5)*.34,dir:e[2]&&e[3]?0:e[2]?1:-1};
+  a.spore=b.spore=false;E.push(o);adj[a.i].push({n:b,e:o,out:e[2]>0,inn:e[3]>0});adj[b.i].push({n:a,e:o,out:e[3]>0,inn:e[2]>0});
+});
+var cur=NC;                                   /* commits applied: 0..NC */
+var hov=-1,sel=-1,match=null,alpha=1,playing=false,acc=0,ripples=[];
+var cam={x:0,y:0,k:1,tx:0,ty:0,tk:1},autoFit=true,W=0,H=0,DPR=1,lastT=0,VS=1,DPRCAP=EMBED?1.5:2,slowT=0,runT=0,TCAD=3,LITE=false,FOGLO=0,FOGHI=0;   /* DPRCAP: most device pixels per pixel; lowered once, to 1.5, when frames stay slow (see governor) */
+function gcol(g){var c=GCI[g]||[0,g],p=c[0]?T.quiet:T.pal;return p[c[1]%p.length]}
+
+/* ---------- depth ----------
+   In depth the colony (below) is a ball: the notes fill it outward from the read-order notes in the middle. Recency is a rank
+   among the notes in view (ties share it), so it spreads evenly whatever the project's pace: recently changed notes reach a
+   little further out and glow, the ones untouched for longest are smaller, fainter and without their shine, and a replay grows
+   each commit's notes outward. The ball turns about the vertical axis through its centre of mass (or a selected note), like a
+   planet. The camera looks from
+   slightly above; left alone for a few seconds the network turns slowly, about once a minute, around its centre after Fit, around
+   the selected note if there is one, otherwise around the note nearest the middle of the screen (not with reduced motion, and not
+   while the pointer rests on a note). A turn keeps its momentum when it is let go, slows to that idle pace and sets its direction
+   until the next turn. Panning tilts the view a little; a plain drag (one finger) or a sideways trackpad swipe turns it (Shift-drag,
+   right-drag or two fingers moved together pan it instead), all the way round, and tilt it up to about 70 degrees (never over the
+   top). The network turns about its own centre; notes fade with their distance from the viewer, so from behind the oldest
+   notes are the near, bright ones. Fit (or a double-click) turns it back to the front. With the Depth button off, the
+   projection is exactly the flat view. */
+var depthOn=true,depthAmt=1,rot={x:0,y:0,home:false},tilt={x:0,y:0},ZS=0,cyw=1,syw=0,cpt=1,spt=0,C=null,P=null;
+/* the idle turn: on = turning by itself; dir = its direction (set by the last turn the reader made); vy, vx = the current turning
+   speed in radians per ms (a released turn starts at its own speed); last = time of the last interaction; node = the pivot note
+   chosen when the turn started without a selection; samples = recent positions of a turn in progress, for its release speed */
+var SPIN=6.2832/60000,IDLE=3000,spin={on:false,dir:1,vy:0,vx:0,last:performance.now(),node:-1,samples:[]};
+function poke(){spin.last=performance.now();spin.on=false;spin.node=-1}   /* the reader did something: stop turning by itself for a while */
+function sample(){var t=performance.now();spin.samples.push({t:t,y:rot.y,x:rot.x});while(spin.samples.length>2&&t-spin.samples[0].t>120)spin.samples.shift()}
+function release(){   /* a turn was let go: keep its speed (then slow to the idle pace) and its direction */
+  var s=spin.samples,t=performance.now();spin.samples=[];spin.last=t;spin.on=depthOn&&!reduce&&!held;spin.node=-1;
+  if(reduce||s.length<2||t-s[s.length-1].t>90){spin.vy=spin.vx=0;return}
+  var a=s[0],b=s[s.length-1],d=Math.max(16,b.t-a.t),vy=(b.y-a.y)/d,vx=(b.x-a.x)/d;
+  spin.vy=Math.max(-.006,Math.min(.006,vy));spin.vx=EMBED?0:Math.max(-.004,Math.min(.004,vx));   /* at most about one turn a second */
+  if(Math.abs(vy)>.00025)spin.dir=vy>0?1:-1;
+}
+function pivotTarget(){   /* the point the network turns about */
+  if(autoFit||!P){var mx=0,my=0,mz=0,c=0;NODES.forEach(function(n){if(n.vis){mx+=n.x;my+=n.y;mz+=n.z;c++}});return c?{x:mx/c,y:my/c,z:mz/c}:{x:0,y:0,z:.5}}   /* the centre of mass of the notes in view */
+  var n=sel>=0?NODES[sel]:spin.node>=0?NODES[spin.node]:null;
+  return spin.on&&n&&n.vis?{x:n.x,y:n.y,z:n.z}:P;
+}
+function nearMiddle(){   /* the note drawn nearest the middle of the free part of the screen */
+  var m=W>700?350:0,cxs=(W+m)/2,best=-1,bd=1e9;
+  NODES.forEach(function(n){if(!n.vis||n.ap<.3)return;var d=Math.hypot(n.px-cxs,n.py-H/2);if(d<bd){bd=d;best=n.i}});
+  return best;
+}
+function notesInView(){var m=W>700?350:0,c=0;NODES.forEach(function(n){if(n.vis&&n.ap>.3&&n.px>m&&n.px<W&&n.py>0&&n.py<H)c++});return c}
+function needOn(){var c=0;NODES.forEach(function(n){if(n.vis&&n.ap>.3)c++});return Math.min(cam.k>(cam.fk||1)*1.5?1:3,c)}   /* zoomed in closely, one note on screen is enough */
+function leash(){   /* never lose the network: when fewer than three notes are on screen, bring the nearest ones back to the middle */
+  var need=needOn();if(!need||notesInView()>=need)return;
+  var m=W>700?350:0,cxs=(W+m)/2,vs=NODES.filter(function(n){return n.vis&&n.ap>.3});
+  vs.sort(function(a,b){return Math.hypot(a.px-cxs,a.py-H/2)-Math.hypot(b.px-cxs,b.py-H/2)});
+  var gx=0,gy=0;vs.slice(0,need).forEach(function(n){gx+=n.wx;gy+=n.wy});
+  cam.tx=gx/need-(m/2)/cam.k;cam.ty=gy/need;
+}
+function minK(){return Math.max(.12,(cam.fk||.3)*.5)}   /* zooming out stops at half the size Fit gives */
+function depthTargets(){
+  var vs=NODES.filter(function(n){return n.vis&&n.touch>=0}).sort(function(a,b){return b.touch-a.touch}),m=Math.max(1,vs.length-1),k0=0;
+  NODES.forEach(function(n){if(n.touch<0)n.rec=1});
+  vs.forEach(function(n,k){if(k&&n.touch!==vs[k-1].touch)k0=k;n.rec=Math.max(0,Math.min(1,.8*k0/m+.2*hash(n.i+11)))});
+  colony();
+}
+/* ---------- the colony ----------
+   The notes grow like a fungal colony from its food, in all three dimensions, the way mycelium grows into a ball: the
+   read-order notes (the "Start here" group; without it the hubs) sit in the middle, and every other note at a distance by how
+   many links it is from them. The notes one link away point in directions spread evenly over a sphere (neighbours in the same
+   group side by side); each further note grows on in roughly its parent's direction, so the threads radiate outward through
+   the volume. Distances vary a little inside each ring, so the colony fills a ball rather than sitting on shells. Recently
+   changed notes reach a little further out: a colony grows at its tips. Notes no link reaches float just outside, like spores.
+   n.cx, n.cy are a note's place in the picture, n.zt its depth (0 front, 1 back; .5 is the middle). */
+var RR=[0],RM=200;
+function colony(){
+  var vs=NODES.filter(function(n){return n.vis}),core=vs.filter(function(n){return D.groups[n.g]&&D.groups[n.g].id==="start"});
+  if(!core.length)core=vs.filter(function(n){return n.hub});
+  if(!core.length&&vs.length)core=[vs.slice().sort(function(a,b){return b.in-a.in})[0]];
+  var key=function(n){return n.g*1e4+n.i};
+  NODES.forEach(function(n){n.ring=-1;n.par=null});core.sort(function(a,b){return key(a)-key(b)}).forEach(function(n){n.ring=0});
+  var fr=core,d=0;   /* breadth first: a note's parent is the first ring-closer note that links to it */
+  while(fr.length){var nx=[];fr.forEach(function(n){adj[n.i].map(function(a){return a.n}).sort(function(a,b){return key(a)-key(b)}).forEach(function(m){
+    if(m.vis&&m.ring<0){m.ring=d+1;m.par=n;nx.push(m)}})});fr=nx;d++}
+  var mx=0;vs.forEach(function(n){if(n.ring>mx)mx=n.ring});
+  var spores=vs.filter(function(n){return n.ring<0});spores.forEach(function(n){n.ring=mx+1});
+  var cnt=[];vs.forEach(function(n){cnt[n.ring]=(cnt[n.ring]||0)+1});
+  var big=0;for(var k=1;k<cnt.length;k++)big=Math.max(big,cnt[k]||0);
+  var S=Math.max(70,Math.min(130,Math.sqrt(big)*12));   /* ring spacing: room for the busiest ring around its sphere */
+  RR=[core.length>1?S*.4:0];for(k=1;k<=mx;k++)RR[k]=k*S;if(spores.length)RR[mx+1]=(mx||1)*S*.85;   /* spores: inside the outer third, not beyond */
+  function fib(list){var m=list.length;list.forEach(function(n,i){var z=1-2*(i+.5)/m,r=Math.sqrt(Math.max(0,1-z*z)),a=i*2.39996;n.dx=r*Math.cos(a);n.dy=r*Math.sin(a);n.dz=z})}
+  fib(core);fib(vs.filter(function(n){return n.ring===1}).sort(function(a,b){return key(a)-key(b)}));fib(spores);
+  vs.slice().sort(function(a,b){return a.ring-b.ring}).forEach(function(n){   /* further notes: the parent's direction, bent a little */
+    if(n.ring<2||!n.par)return;var p=n.par,j=.55,x=p.dx+(hash(n.i+1)-.5)*j,y=p.dy+(hash(n.i+2)-.5)*j,z=p.dz+(hash(n.i+3)-.5)*j,l=Math.hypot(x,y,z)||1;
+    n.dx=x/l;n.dy=y/l;n.dz=z/l});
+  var top=1;vs.forEach(function(n){var r=(RR[n.ring]||0)*(n.ring?(.78+.22*hash(n.i+7))*(1+.1*(1-(n.rec==null?.5:n.rec))):1);n.rad=r;if(r>top)top=r});
+  RM=top+30;
+  vs.forEach(function(n){n.cx=n.dx*n.rad;n.cy=n.dy*n.rad;n.zt=Math.max(0,Math.min(1,.5+n.dz*n.rad/(2*RM)))});
+}
+function proj(x,y,z){   /* world position and depth (0 front, 1 back) -> [screen x, screen y, scale, distance after turning, apparent x, apparent y] */
+  var ax=x,ay=y,sc=1,Z2=0;
+  if(depthAmt>0&&P){   /* turn about the pivot (the network's centre, or a note), then look at the result like a flat picture: the camera pans and zooms it */
+    var X=x-P.x,Y=(y-P.y)*VS,Z=(z-P.z)*ZS*depthAmt,X1=X*cyw+Z*syw,Z1=Z*cyw-X*syw,Y1=Y*cpt-Z1*spt,f=ZS*1.6;   /* turn about the vertical axis, like a planet, then look from slightly above */
+    Z2=Z1*cpt+Y*spt;sc=f/Math.max(f*.3,f+Z2);ax=P.x+X1*sc;ay=P.y+Y1*sc/VS;
+  }
+  return [(ax-cam.x)*cam.k+W/2,(ay-cam.y)*cam.k*VS+H/2,sc,Z2,ax,ay];
+}
+function turnTo(ry,rx){hintDone();rot.home=false;rot.y=ry;rot.x=EMBED?0:rx}   /* embed: only about the upright axis, seen from slightly above */   /* without limit both ways; Fit turns it back */
+function turnSign(rx){return Math.cos(rx+.2)<0?-1:1}   /* upside down, a sideways drag still moves the near side the way the finger goes */
+function turnHome(){rot.home=true}
+function project(now,dt){
+  var tg=depthOn?1:0;depthAmt+=(tg-depthAmt)*(reduce?1:Math.min(1,dt/260));if(Math.abs(tg-depthAmt)<.003)depthAmt=tg;
+  tilt.x*=.93;tilt.y*=.93;coasting=false;
+  if(rot.home){   /* back to the front by the shortest way round */
+    var gy=Math.round(rot.y/6.2832)*6.2832,gx=Math.round(rot.x/6.2832)*6.2832,e=reduce?1:Math.min(1,dt/300);rot.y+=(gy-rot.y)*e;rot.x+=(gx-rot.x)*e;
+    if(Math.abs(gy-rot.y)<.002&&Math.abs(gx-rot.x)<.002){rot.y=rot.x=0;rot.home=false}
+    spin.vy=spin.vx=0;
+  }else if(!(drag&&drag.turn&&drag.moved)&&!(pinch&&depthOn)){   /* momentum of a released turn, easing to the idle pace (or to rest) */
+    var sg=spin.on&&depthOn&&!reduce&&hov<0?spin.dir*SPIN:0;
+    spin.vy=sg+(spin.vy-sg)*Math.exp(-dt/(Math.abs(spin.vy)>Math.abs(sg)?700:1600));spin.vx*=Math.exp(-dt/350);
+    rot.y+=spin.vy*dt;rot.x+=spin.vx*dt;
+    coasting=Math.abs(spin.vy)>Math.abs(sg)+SPIN/4||Math.abs(spin.vx)>SPIN/4;   /* still faster than the idle pace (or than rest) after a swing */
+  }
+  var yaw=depthAmt*(rot.y+tilt.y),pitch=depthAmt*(rot.x+tilt.x+.2);
+  cyw=Math.cos(yaw);syw=Math.sin(yaw);cpt=Math.cos(pitch);spt=Math.sin(pitch);
+  var x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+  NODES.forEach(function(n){if(!n.vis)return;n.z+=(n.zt-n.z)*(n.ap<.05?1:Math.min(1,dt/900));x0=Math.min(x0,n.x);x1=Math.max(x1,n.x);y0=Math.min(y0,n.y);y1=Math.max(y1,n.y)});
+  var ra=0,rt=0;NODES.forEach(function(n){if(n.vis&&n.cx!=null){ra+=Math.hypot(n.x-(P?P.x:0),n.y-(P?P.y:0));rt+=n.rad||0}});   /* the layout spreads a little wider than its targets: depth follows, so the ball stays round */
+  var zs=Math.max(240,2*RM*(rt>0?Math.max(.8,Math.min(1.6,ra/rt)):1));ZS=ZS?ZS+(zs-ZS)*.05:zs;
+  if(x0<x1||y0<y1){var cx1=(x0+x1)/2,cy1=(y0+y1)/2;if(!C)C={x:cx1,y:cy1};else{C.x+=(cx1-C.x)*.1;C.y+=(cy1-C.y)*.1}}
+  if(C){var pt=pivotTarget();if(!P)P={x:pt.x,y:pt.y,z:pt.z};else if(pt!==P){var pe=reduce?1:Math.min(1,dt/450);P.x+=(pt.x-P.x)*pe;P.y+=(pt.y-P.y)*pe;P.z+=(pt.z-P.z)*pe}}
+  var kk=Math.max(.7,Math.min(T.nodes?2.6:1.6,cam.k)),   /* the digital themes' notes grow further when zoomed in, so their facets and pads can be seen */lo=1e9,hi=-1e9;
+  NODES.forEach(function(n){var q=proj(n.x,n.y,n.z);n.px=q[0];n.py=q[1];n.ps=q[2];n.pz=q[3];n.wx=q[4];n.wy=q[5];n.pr=n.r*kk*q[2];
+    if(n.vis){lo=Math.min(lo,n.pz);hi=Math.max(hi,n.pz)}});
+  FOGLO=lo;FOGHI=hi;NODES.forEach(function(n){n.fz=hi>lo?depthAmt*(n.pz-lo)/(hi-lo):0});   /* fog by the distance from the viewer, not by age, so it stays right from any side */
+  /* crowding: the distance on screen to the nearest other note, so a glow never spreads far over its neighbours (a small screen packs the notes close) */
+  var gc=48,grid={};
+  NODES.forEach(function(n){if(!n.vis||n.ap<=0)return;var k=Math.floor(n.px/gc)+","+Math.floor(n.py/gc);(grid[k]||(grid[k]=[])).push(n)});
+  NODES.forEach(function(n){if(!n.vis||n.ap<=0)return;var gx=Math.floor(n.px/gc),gy=Math.floor(n.py/gc),best=gc*2;
+    for(var i=-2;i<=2;i++)for(var j=-2;j<=2;j++){var c=grid[(gx+i)+","+(gy+j)];if(c)c.forEach(function(m){if(m!==n){var d=Math.hypot(m.px-n.px,m.py-n.py);if(d<best)best=d}})}
+    n.nn=n.nn?n.nn+(best-n.nn)*.2:best});   /* eased, so a glow does not flicker as notes pass each other */
+}
+function fogOf(n){return n.fz||0}
+function when(t){return new Date(t*1000).toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"})}
+
+/* ---------- history (timeline) ---------- */
+function setStep(v,rip){
+  v=Math.max(0,Math.min(NC,v));cur=v;
+  NODES.forEach(function(n){
+    var show=!hidden[n.g]&&(NC===0||n.b<v);
+    if(show&&!n.vis){
+      var near=adj[n.i].filter(function(m){return m.n.vis});
+      if(near.length){   /* sprout outward from a neighbour at about the length of a thread, so the new note does not start inside the others and get kicked away */
+        var m=near[Math.floor(hash(n.i)*near.length)].n,ang=(m.x||m.y?Math.atan2(m.y,m.x):hash(n.i+3)*6.2832)+(hash(n.i+3)-.5)*1.8,dist=n.r+m.r+34+hash(n.i+7)*14;
+        n.x=m.x+Math.cos(ang)*dist;n.y=m.y+Math.sin(ang)*dist}
+      else{n.x=n.x0*.6+(hash(n.i+1)-.5)*20;n.y=n.y0*.6+(hash(n.i+5)-.5)*20}
+      n.vx=n.vy=0;n.ap=reduce?1:0;
+    }
+    n.vis=show;
+  });
+  NODES.forEach(function(n){n.touch=-1});
+  for(var c=0;c<v;c++){var cm=D.commits[c];for(var j=0;j<cm.n.length;j++)NODES[cm.n[j]].touch=c}
+  depthTargets();
+  if(rip&&!reduce&&v>0){D.commits[v-1].n.forEach(function(i){if(NODES[i].vis)ripples.push({i:i,t:performance.now(),born:D.commits[v-1].a.indexOf(i)>=0})})}
+  var sl=document.getElementById("slide");sl.value=v;
+  var small=window.matchMedia&&matchMedia("(max-width:640px)").matches;   /* on a phone: "Nov 1 · 5/134" */
+  document.getElementById("when").textContent=v>0?(small?new Date(D.commits[v-1].t*1000).toLocaleDateString(undefined,{month:"short",day:"numeric"})+" · "+v+"/"+NC:when(D.commits[v-1].t)+"  ("+v+" / "+NC+")"):"before the first commit";
+  document.getElementById("what").textContent=v>0?D.commits[v-1].s||"":"";
+  document.getElementById("stats").textContent=visCount()+" of "+NN+" notes, "+E.filter(edgeVis).length+" links"+(NC?", "+NC+" commits":"");
+  alpha=Math.max(alpha,playing&&rip?.1:.4);   /* a replay step only nudges the layout; a jump or a click on the legend re-settles it */
+}
+function edgeVis(e){return e.a.vis&&e.b.vis}
+function visCount(){var c=0;NODES.forEach(function(n){if(n.vis)c++});return c}
+function recency(n){
+  if(n.touch<0||cur===0)return 0;
+  var ref=D.commits[cur-1].t,age=Math.max(0,(ref-D.commits[n.touch].t)/86400);
+  return Math.exp(-age/30);
+}
+
+/* ---------- physics ---------- */
+function tick(){
+  var vs=NODES.filter(function(n){return n.vis});if(vs.length===0)return;
+  var a=alpha,cell=110,grid={},i,j,calm=playing&&!reduce;   /* calm: during a replay the nodes move slowly and settle, no shaking */
+  vs.forEach(function(n){var k=Math.floor(n.x/cell)+","+Math.floor(n.y/cell);(grid[k]=grid[k]||[]).push(n)});
+  vs.forEach(function(n){
+    var cx0=Math.floor(n.x/cell),cy0=Math.floor(n.y/cell);
+    for(var gx=-1;gx<=1;gx++)for(var gy=-1;gy<=1;gy++){
+      var bucket=grid[(cx0+gx)+","+(cy0+gy)];if(!bucket)continue;
+      for(var q=0;q<bucket.length;q++){
+        var m=bucket[q];if(m===n)continue;
+        var dx=n.x-m.x,dy=n.y-m.y,d2=dx*dx+dy*dy+.01;
+        if(d2<cell*cell){var f=(260+n.r*m.r*5)/(d2+60)*a;n.vx+=dx*f;n.vy+=dy*f}
+      }
+    }
+  });
+  E.forEach(function(e){
+    if(!e.a.vis||!e.b.vis)return;
+    var dx=e.b.x-e.a.x,dy=e.b.y-e.a.y,d=Math.sqrt(dx*dx+dy*dy)+.01,L=40+e.a.r+e.b.r+26/Math.sqrt(e.w);
+    var f=(d-L)/d*.016*a*Math.min(2,.6+Math.sqrt(e.w)*.3);   /* soft: the colony's shape leads, the links bend it */
+    e.a.vx+=dx*f;e.a.vy+=dy*f;e.b.vx-=dx*f;e.b.vy-=dy*f;
+  });
+  vs.forEach(function(n){
+    if(n.cx!=null){var f=.1*a;n.vx+=(n.cx-n.x)*f;n.vy+=(n.cy-n.y)*f;
+      var rr=Math.hypot(n.x,n.y),cap=RM-20;if(rr>cap){n.vx-=n.x*(rr-cap)/rr*.08;n.vy-=n.y*(rr-cap)/rr*.08}}   /* nothing drifts beyond the colony's edge */   /* each note toward its place in the colony: its ring, in its branch's direction */
+    if(n.fixed){n.vx=n.vy=0;return}
+    var dmp=calm?.6:.8,cap=calm?3:14;
+    n.vx*=dmp;n.vy*=dmp;var sp=Math.sqrt(n.vx*n.vx+n.vy*n.vy);if(sp>cap){n.vx*=cap/sp;n.vy*=cap/sp}
+    n.x+=n.vx;n.y+=n.vy;
+  });
+  alpha*=.988;if(alpha<.004)alpha=0;
+}
+function fitTarget(soft){
+  var vs=NODES.filter(function(n){return n.vis});if(!vs.length)return;
+  var x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+  vs.forEach(function(n){var x=n.wx==null?n.x:n.wx,y=n.wy==null?n.y:n.wy,r=n.r*2*(n.ps||1);x0=Math.min(x0,x-r);x1=Math.max(x1,x+r);y0=Math.min(y0,y-r);y1=Math.max(y1,y+r)});   /* what is on screen: with depth, the turned picture */
+  var wide=W>700&&!EMBED,bw=Math.max(80,x1-x0),bh=Math.max(80,y1-y0)*VS,padX=EMBED?W*.22:wide?382:32,padY=EMBED?H*.22:wide?80:176;
+  var nk=Math.max(.15,Math.min(2.2,Math.min((W-padX)/bw,(H-padY)/bh)))*(1-.04*depthAmt)*(EMBED?EZ:1),nx=(x0+x1)/2-(wide?171/nk:0),ny=(y0+y1)/2;   /* centre the network in the space right of the left column */
+  if(saverOn){nk=saverK;nx=(x0+x1)/2;ny=(y0+y1)/2}
+  if(cam.fit&&!soft){var e=Math.min(1,(fitTarget.dt||16)/1100);cam.tk+=(nk-cam.tk)*e;cam.tx+=(nx-cam.tx)*e;cam.ty+=(ny-cam.ty)*e;cam.fk=cam.tk/(EMBED?EZ:1);return}   /* the zoom glides to what fills the screen now */
+  /* soft (during a replay): ignore small changes of the bounding box, so one node drifting at the edge does not make the whole picture breathe */
+  if(soft&&cam.fit&&Math.abs(nk-cam.tk)/cam.tk<.07&&Math.hypot(nx-cam.tx,ny-cam.ty)*cam.tk<30)return;
+  cam.tk=nk;cam.tx=nx;cam.ty=ny;cam.fit=true;cam.fk=nk/(EMBED?EZ:1);
+}
+
+/* ---------- drawing ---------- */
+function dim(n){
+  var a=1;
+  if(match&&!match[n.i])a=Math.min(a,.14);
+  if(sel>=0||hov>=0){var f=sel>=0?sel:hov;if(n.i!==f&&!adj[f].some(function(m){return m.n===n}))a=Math.min(a,.22)}
+  return a;
+}
+function ease(t){t=Math.min(1,t);var c=1.7;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)}
+function curve(e,t){
+  var x1=e.a.x,y1=e.a.y,x2=e.b.x,y2=e.b.y,mx=(x1+x2)/2-(y2-y1)*e.off,my=(y1+y2)/2+(x2-x1)*e.off;
+  var u=1-t;return {x:u*u*x1+2*u*t*mx+t*t*x2,y:u*u*y1+2*u*t*my+t*t*y2,mx:mx,my:my};
+}
+/* A hypha grows out of the note that writes the mention and reaches the note it names: it leaves its source broad, thins
+   as it goes and ends in a small swollen tip (a hyphal tip) on the rim of the target. Two notes that mention each other are
+   joined by an even thread with a tip at both ends, like two hyphae that met and fused. A new thread grows along its length
+   instead of fading in. Everything is in screen pixels. */
+function srad(n){return n.pr}
+/* Threads are fractal, like hyphae: midpoint displacement bends the curve sideways and in depth, each halving step with about
+   half the amplitude, so there are slow bends with small wiggles on them. The shape comes from the thread's own seed, so it
+   never flickers. Long threads carry one or two faint side branches that lead nowhere (decoration, not links). */
+function frac(seed,n){var a=[],i,amp=1,st=n;for(i=0;i<=n;i++)a[i]=0;while(st>1){var h=st/2;for(i=h;i<n;i+=st)a[i]=(a[i-h]+a[i+h])/2+(hash(seed+i*7.13)-.5)*amp;amp*=.55;st=h}return a}
+function hyphaPath(e){
+  var P=[],N=32,s,p,W=[];
+  if(!e.fx){e.fx=frac(e.k*3.1+.7,N);e.fz=frac(e.k*5.7+1.3,N)}
+  var dx=e.b.x-e.a.x,dy=e.b.y-e.a.y,L=Math.hypot(dx,dy)||1,am=T.style==="smooth"?0:.11,   /* smooth: the original curve */ux=-dy/L,uy=dx/L;
+  var px=L*cam.k,st=px<50?8:px<110||EMBED?4:px<220?2:1;   /* level of detail: a short thread on screen needs few points */
+  for(s=0;s<=N;s+=st){p=curve(e,s/N);var o=e.fx[s]*L*am,wx=p.x+ux*o,wy=p.y+uy*o,wz=e.a.z+(e.b.z-e.a.z)*s/N+(ZS?e.fz[s]*L*am/ZS:0);
+    W.push([wx,wy,wz]);var q=proj(wx,wy,wz);P.push([q[0],q[1]])}
+  e.W=W;e.L=L;
+  var C=clipEnd(clipEnd(P,srad(e.b)+1.5).reverse(),srad(e.a)+1.5).reverse();   /* from the rim of a to the rim of b */
+  if(T.style==="circuit")C=circuit(e,C);else if(T.style==="fractal")C=latticeTrace(e,C[0],C[C.length-1]);else e.cs=null;
+  e.SP=C;e.SPL=plen(C);return C;
+}
+function circuit(e,P){   /* the digital themes: a trace through a few points of the thread, straight runs turning by 45 or 90 degrees */
+  if(P.length<2)return P;var n=P.length-1,ks=[0,Math.round(n*.35),Math.round(n*.7),n].filter(function(v,i,a){return a.indexOf(v)===i}),Q=[P[0]],cs=[];
+  for(var i=1;i<ks.length;i++){var A=Q[Q.length-1],B=P[ks[i]],dx=B[0]-A[0],dy=B[1]-A[1],d=Math.min(Math.abs(dx),Math.abs(dy)),sx=dx<0?-1:1,sy=dy<0?-1:1,M;
+    if(hash(e.k+i*1.7)<.5)M=[A[0]+sx*d,A[1]+sy*d];else M=Math.abs(dx)>Math.abs(dy)?[B[0]-sx*d,A[1]]:[A[0],B[1]-sy*d];
+    if(A.length>2)M.push((A[2]+B[2])/2);
+    Q.push(M);cs.push(M);Q.push(B);if(i<ks.length-1)cs.push(B)}
+  e.cs=cs;return Q;
+}
+function polyUpto(P,upto){var Q=[P[0]],acc=0;for(var i=1;i<P.length;i++){var sl=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);
+  if(acc+sl>=upto){var f=(upto-acc)/(sl||1);Q.push([P[i-1][0]+(P[i][0]-P[i-1][0])*f,P[i-1][1]+(P[i][1]-P[i-1][1])*f]);return Q}acc+=sl;Q.push(P[i])}return Q}
+function linePath(Q){cx.moveTo(Q[0][0],Q[0][1]);for(var i=1;i<Q.length;i++)cx.lineTo(Q[i][0],Q[i][1])}
+function digiHypha(e,P,w,grow,col,tipA,tot,tr){   /* the digital themes: an even trace is a line, far cheaper than an outline */
+  cx.strokeStyle=col;cx.fillStyle=col;cx.lineWidth=Math.max(.8,w*1.4);cx.lineJoin="miter";
+  if(e.dir===0){cx.beginPath();linePath(polyUpto(P,tot*grow));cx.stroke();if(grow>=1){cx.fillStyle="rgba("+budRGB(e.a)+","+tipA+")";tip(P[P.length-1],tr);cx.fillStyle="rgba("+budRGB(e.b)+","+tipA+")";tip(P[0],tr)}return}
+  var S=e.dir>0?P:P.slice().reverse(),Q=polyUpto(S,tot*grow);cx.beginPath();linePath(Q);cx.stroke();
+  if(grow>=1){cx.beginPath();pads(e,w);cx.fill()}
+  cx.fillStyle="rgba("+budRGB(e.dir>0?e.a:e.b)+","+tipA+")";tip(Q[Q.length-1],tr);
+}
+function latticeTrace(e,A,B){   /* Matrix: a trace on the pi/6 lattice that only moves forward. The way from A to B is split into the two
+                                  lattice directions either side of it (30 and 60 degrees, say) and walked in 1 to 4 alternating steps whose
+                                  lengths come from a small set of ratios, so the same staircase shapes recur; a handful of points per thread */
+  var vx=B[0]-A[0],vy=B[1]-A[1],L=Math.hypot(vx,vy);if(L<4){e.cs=[];return [A,B]}
+  var st=Math.PI/6,t1=Math.floor(Math.atan2(vy,vx)/st)*st,t2=t1+st,c1=Math.cos(t1),s1=Math.sin(t1),c2=Math.cos(t2),s2=Math.sin(t2),det=c1*s2-s1*c2,
+    a=(vx*s2-vy*c2)/det,b=(c1*vy-s1*vx)/det,n=Math.max(1,Math.min(4,Math.round(L/80))),fst=hash(e.k)<.5;
+  function parts(tot,seed){var w=[],sum=0;for(var i=0;i<n;i++){var r=[1,2,3][Math.floor(hash(seed+i*1.3)*3)];w.push(r);sum+=r}return w.map(function(x){return tot*x/sum})}
+  var pa=parts(a,e.k+.1),pb=parts(b,e.k+.7),out=[A],cs=[],p=A;
+  for(var i=0;i<n;i++){var u=[c1*pa[i],s1*pa[i]],v=[c2*pb[i],s2*pb[i]],d1=fst?u:v,d2=fst?v:u;
+    p=[p[0]+d1[0],p[1]+d1[1]];out.push(p);if(i%2===0)cs.push(p);p=[p[0]+d2[0],p[1]+d2[1]];out.push(p)}
+  out[out.length-1]=B;e.cs=cs;return out;
+}
+function pads(e,w){if(!e.cs)return;var r=Math.max(1.2,w*.9);e.cs.forEach(function(c){if(T.nodes==="pixel")dia(c[0],c[1],r*1.2);else cx.rect(c[0]-r,c[1]-r,2*r,2*r)})}
+function clipEnd(P,r){   /* drop the points inside the circle of radius r around the last point, ending exactly on its rim */
+  var c=P[P.length-1],k=P.length-1;
+  while(k>0&&Math.hypot(P[k-1][0]-c[0],P[k-1][1]-c[1])<r)k--;
+  if(k===0)return [P[0],P[0]];
+  var p=P[k-1],q=P[k],dp=Math.hypot(p[0]-c[0],p[1]-c[1]),dq=Math.hypot(q[0]-c[0],q[1]-c[1]),f=dp-dq>1e-6?(dp-r)/(dp-dq):1;
+  return P.slice(0,k).concat([[p[0]+(q[0]-p[0])*f,p[1]+(q[1]-p[1])*f]]);
+}
+function plen(P){var t=0;for(var i=1;i<P.length;i++)t+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);return t}
+function strand(P,upto,w0,w1){cx.beginPath();var e=strandPath(P,upto,w0,w1);cx.fill();return e}
+function strandPath(P,upto,w0,w1){   /* add the path P up to the length `upto` to the current path, half-width going from w0 to w1; returns the end point */
+  var L=[0],i;for(i=1;i<P.length;i++)L.push(L[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));
+  var tot=L[L.length-1]||1,Q=[P[0]];
+  for(i=1;i<P.length;i++){if(L[i]<upto){Q.push(P[i]);continue}var f=(upto-L[i-1])/((L[i]-L[i-1])||1);Q.push([P[i-1][0]+(P[i][0]-P[i-1][0])*f,P[i-1][1]+(P[i][1]-P[i-1][1])*f]);break}
+  if(Q.length<2)return null;
+  var lft=[],rgt=[],d=0;
+  for(i=0;i<Q.length;i++){
+    var A=Q[Math.max(0,i-1)],B=Q[Math.min(Q.length-1,i+1)],dx=B[0]-A[0],dy=B[1]-A[1],m=Math.hypot(dx,dy)||1;
+    if(i)d+=Math.hypot(Q[i][0]-Q[i-1][0],Q[i][1]-Q[i-1][1]);
+    var hw=w0+(w1-w0)*Math.min(1,d/tot);lft.push([Q[i][0]-dy/m*hw,Q[i][1]+dx/m*hw]);rgt.push([Q[i][0]+dy/m*hw,Q[i][1]-dx/m*hw]);
+  }
+  cx.moveTo(lft[0][0],lft[0][1]);
+  for(i=1;i<lft.length;i++)cx.lineTo(lft[i][0],lft[i][1]);
+  for(i=rgt.length-1;i>=0;i--)cx.lineTo(rgt[i][0],rgt[i][1]);
+  cx.closePath();
+  return Q[Q.length-1];
+}
+function tip(p,r){cx.beginPath();if((T.style==="circuit"||T.style==="fractal"))cx.rect(p[0]-r,p[1]-r,2*r,2*r);else cx.arc(p[0],p[1],r,0,6.3);cx.fill()}
+/* A bud has the colour of the note the thread comes from (as that note is drawn: its group, or the wilt colour), a little
+   darker on the dark theme and a little lighter on the light one, so it reads as part of the source and still stands out. */
+var shades={};
+/* the digital themes draw notes as pads (Amber terminal: an octagon with a drill hole, like the vias circuit traces end on, octagon
+   frames on hubs) or as pixels (Matrix: a diamond, or a diamond of 4 or 9 small diamonds of uneven brightness), without the shine */
+function sqSprite(color){var dm=T.nodes==="pixel",k=(dm?"dm":"sq")+color;if(sprites[k])return sprites[k];var c=document.createElement("canvas");c.width=c.height=96;var g=c.getContext("2d");g.fillStyle=color;
+  for(var i=0;i<12;i++){var q=48-i*3.6;g.globalAlpha=.075;g.beginPath();if(dm){g.moveTo(48,48-q);g.lineTo(48+q,48);g.lineTo(48,48+q);g.lineTo(48-q,48);g.closePath()}else g.rect(48-q,48-q,2*q,2*q);g.fill()}sprites[k]=c;return c}
+function dia(x,y,q){cx.moveTo(x,y-q);cx.lineTo(x+q,y);cx.lineTo(x,y+q);cx.lineTo(x-q,y);cx.closePath()}   /* Matrix: a diamond (a square turned by 45 degrees) */
+function oct(x,y,q){var a=q*.4142;cx.moveTo(x-a,y-q);cx.lineTo(x+a,y-q);cx.lineTo(x+q,y-a);cx.lineTo(x+q,y+a);cx.lineTo(x+a,y+q);cx.lineTo(x-a,y+q);cx.lineTo(x-q,y+a);cx.lineTo(x-q,y-a);cx.closePath()}   /* Amber terminal: an octagon */
+function ringPath(x,y,R){if(T.nodes==="pixel")dia(x,y,R*1.25);else if(T.nodes==="pad")oct(x,y,R*1.08);else cx.arc(x,y,R,0,6.3)}
+function shade(col,f){var k="sh"+col+Math.round(f*8);if(tcache[k])return tcache[k];var v=parseInt(col.slice(1),16);   /* f>0 toward white, f<0 toward black */
+  return tcache[k]="rgb("+[v>>16&255,v>>8&255,v&255].map(function(x){return Math.round(f>0?x+(255-x)*f*.55:x*(1+f*.6))}).join(",")+")"}
+function octE(x,y,qx,qy){var ax=qx*.4142,ay=qy*.4142;cx.moveTo(x-ax,y-qy);cx.lineTo(x+ax,y-qy);cx.lineTo(x+qx,y-ay);cx.lineTo(x+qx,y+ay);cx.lineTo(x+ax,y+qy);cx.lineTo(x-ax,y+qy);cx.lineTo(x-qx,y+ay);cx.lineTo(x-qx,y-ay);cx.closePath()}
+/* The digital themes' notes are small 3D objects, turned by the same view as the network (and, for crystals, slowly by themselves),
+   drawn face by face and lit from the upper left, so turning the network turns them too. */
+function rotV(X,Y,Z){var X1=X*cyw+Z*syw,Z1=Z*cyw-X*syw;return [X1,Y*cpt-Z1*spt,Z1*cpt+Y*spt]}   /* the view's turn, for an object at a note */
+var LGT=[-.48,-.62,-.62];
+function crystal(n,x,y,r,col){   /* Matrix: an octahedron standing upright (its axis is the colony's vertical) and turning about it; only the faces turned toward the viewer, each shaded by how it faces the light */
+  var a=hash(n.i)*6.28+(reduce?0:performance.now()*.00035*(.6+hash(n.i+1))),ca=Math.cos(a),sa=Math.sin(a),s=r*1.3;
+  function own(X,Y,Z){return rotV(X*ca+Z*sa,Y,Z*ca-X*sa)}
+  var ax=[own(1,0,0),own(-1,0,0)],ay=[own(0,1,0),own(0,-1,0)],az=[own(0,0,1),own(0,0,-1)];
+  for(var i=0;i<2;i++)for(var j=0;j<2;j++)for(var k=0;k<2;k++){
+    var A=ax[i],B=ay[j],C=az[k],nx=A[0]+B[0]+C[0],ny=A[1]+B[1]+C[1],nz=A[2]+B[2]+C[2];if(nz>=0)continue;   /* facing away */
+    var b=(nx*LGT[0]+ny*LGT[1]+nz*LGT[2])/(Math.hypot(nx,ny,nz)||1);
+    cx.fillStyle=shade(col,-.6+1.35*Math.max(0,b));cx.beginPath();cx.moveTo(x+A[0]*s,y+A[1]*s);cx.lineTo(x+B[0]*s,y+B[1]*s);cx.lineTo(x+C[0]*s,y+C[1]*s);cx.closePath();cx.fill()}
+}
+function glassPad(n,x,y,r,col){   /* Amber terminal: a glass disc with eight sides, facing outward from the centre of the colony like a scale:
+                                     faint glass faces, bright edges, a drill hole and a glint; at the sides of the ball it is seen edge-on */
+  var px0=P?P.x:0,py0=P?P.y:0,pz0=P?P.z:.5,nx=n.x-px0,ny=(n.y-py0)*VS,nz=(n.z-pz0)*ZS,l=Math.hypot(nx,ny,nz);if(l<1){nx=0;ny=0;nz=-1;l=1}nx/=l;ny/=l;nz/=l;
+  var ux=nz,uy=0,uz=-nx,ul=Math.hypot(ux,uy,uz);if(ul<.2){ux=1;uy=0;uz=0;ul=1}ux/=ul;uz/=ul;
+  var vx=ny*uz-nz*uy,vy=nz*ux-nx*uz,vz=nx*uy-ny*ux,q=r*1.15,th=r*.3,F=[],Bk=[],rn=rotV(nx,ny,nz),fs=rn[2]<0?1:-1;
+  for(var k=0;k<8;k++){var an=k*.7854+.3927,c=Math.cos(an)*q,d=Math.sin(an)*q;
+    var bx=ux*c+vx*d,by=uy*c+vy*d,bz=uz*c+vz*d,f=rotV(bx+nx*th*fs,by+ny*th*fs,bz+nz*th*fs),g=rotV(bx-nx*th*fs,by-ny*th*fs,bz-nz*th*fs);
+    F.push([x+f[0],y+f[1]]);Bk.push([x+g[0],y+g[1]])}
+  var ga=cx.globalAlpha,poly=function(L){cx.moveTo(L[0][0],L[0][1]);for(var i=1;i<L.length;i++)cx.lineTo(L[i][0],L[i][1]);cx.closePath()};
+  cx.fillStyle=col;cx.globalAlpha=ga*.16;cx.beginPath();for(k=0;k<8;k++){var k2=(k+1)%8;cx.moveTo(F[k][0],F[k][1]);cx.lineTo(F[k2][0],F[k2][1]);cx.lineTo(Bk[k2][0],Bk[k2][1]);cx.lineTo(Bk[k][0],Bk[k][1]);cx.closePath()}cx.fill();
+  cx.globalAlpha=ga*.3;cx.beginPath();poly(F);cx.fill();
+  cx.globalAlpha=ga*.85;cx.strokeStyle=shade(col,.55);cx.lineWidth=1;cx.beginPath();poly(F);cx.stroke();
+  cx.globalAlpha=ga*.35;cx.beginPath();poly(Bk);cx.stroke();
+  var mx=0,my=0;F.forEach(function(p){mx+=p[0];my+=p[1]});mx/=8;my/=8;
+  cx.globalAlpha=ga*.6;cx.fillStyle=shade(col,-.65);cx.beginPath();poly(F.map(function(p){return [mx+(p[0]-mx)*.38,my+(p[1]-my)*.38]}));cx.fill();
+  var gi=0;F.forEach(function(p,i){if(p[0]+p[1]<F[gi][0]+F[gi][1])gi=i});var g1=F[gi],g2=F[(gi+1)%8];   /* a glint on the upper-left edge */
+  cx.globalAlpha=ga*.9;cx.strokeStyle="rgba(255,255,255,.8)";cx.lineWidth=1.3;cx.beginPath();cx.moveTo(g1[0]+(mx-g1[0])*.12,g1[1]+(my-g1[1])*.12);cx.lineTo(g2[0]+(mx-g2[0])*.12,g2[1]+(my-g2[1])*.12);cx.stroke();
+  cx.globalAlpha=ga;
+}
+/* ---------- particles ----------
+   One small system for three effects: powder orbiting a Mycelium hub, spores puffing out of a Mycelium note a spike reaches, and
+   air bubbles rising from Deep sea hubs and from a Deep sea note a spike reaches. A burst is a handful of dots that drift and fade
+   in under a second; the orbits and the rising bubbles around hubs are worked out from the time, so they cost no state. Bursts do
+   not happen with reduced motion, and the hub particles stand still. */
+var parts=[];
+function burst(n,amt,now){
+  if(reduce||(T.hit!=="spores"&&T.hit!=="bubbles"))return;var b=T.hit==="bubbles",k=Math.round((b?4:14)*amt);
+  if(!b)parts.push({n:n,puff:1,t0:now,life:260,vx:0,vy:0});   /* spores: a quick bright puff, then the spores fly */
+  for(var i=0;i<k;i++){var a=Math.random()*6.28,sp=b?.008+Math.random()*.01:.035+Math.random()*.045;
+    parts.push({n:n,dx:0,dy:0,vx:b?(Math.random()-.5)*.012:Math.cos(a)*sp,vy:b?-(.025+Math.random()*.02):Math.sin(a)*sp,t0:now,life:b?900+Math.random()*300:700+Math.random()*400,sz:b?1.2+Math.random()*1.4:1+Math.random()*1.3,w:Math.random()*6.28,b:b})}
+  if(parts.length>160)parts.splice(0,parts.length-160);
+}
+function drawParts(now){
+  parts=parts.filter(function(p){var a=(now-p.t0)/p.life;if(a>=1||!p.n.vis)return false;var dt=now-p.t0,x=p.n.px+p.vx*dt+(p.b?Math.sin(p.w+dt*.008)*2:0),y=p.n.py+p.vy*dt,
+    col=p.n.due?T.wilt:gcol(p.n.g);
+    if(p.puff){var pr=(p.n.pr||4)*(1.5+a*2.5);cx.globalAlpha=(1-a)*.75;cx.drawImage(sprite(shade(col,.5).replace(/rgb\((\d+),(\d+),(\d+)\)/,function(m,r,g,b){return "#"+[r,g,b].map(function(v){return (+v).toString(16).padStart(2,"0")}).join("")})),x-pr,y-pr,pr*2,pr*2);return true}
+    cx.globalAlpha=(1-a)*(p.b?.7:.95);
+    if(p.b){cx.strokeStyle=shade(col,.55);cx.lineWidth=.9;cx.beginPath();cx.arc(x,y,p.sz*(1+a*.6),0,6.3);cx.stroke()}else{cx.fillStyle=shade(col,.5);cx.beginPath();cx.arc(x,y,p.sz*(1-a*.4),0,6.3);cx.fill()}
+    return true});
+  cx.globalAlpha=1;
+}
+function hubParticles(n,x,y,r,col,t,ra){   /* powder orbiting a hub on tilted rings, or bubbles rising from it */
+  var tt=reduce?0:t,ga=cx.globalAlpha;
+  if(T.rings==="powder"){cx.fillStyle=shade(col,.35);cx.beginPath();
+    for(var k=0;k<13;k++){var h1=hash(n.i*13+k),h2=hash(n.i*7+k+3),w=(.00025+h1*.0005)*(k%2?1:-1),a=h1*6.28+tt*w,R=r*(1.5+h2*1.1),tl=.5+h2*.25,
+      px=x+Math.cos(a)*R,py=y+Math.sin(a)*R*tl,sz=.6+hash(n.i+k*5)*.8;cx.moveTo(px+sz,py);cx.arc(px,py,sz,0,6.3)}
+    cx.globalAlpha=ra*.55;cx.fill()}
+  else if(T.rings==="ink"){cx.strokeStyle=shade(col,-.35);cx.lineWidth=.9;cx.globalAlpha=ra*.6;   /* a circle drawn twice by hand, slightly off */
+    for(k=0;k<2;k++){var o=hash(n.i+k*4)*6.28;cx.beginPath();cx.ellipse(x+Math.cos(o)*.8,y+Math.sin(o)*.8,r*(1.55+k*.12),r*(1.48+k*.14),o,0,6.1);cx.stroke()}}
+  else if(T.rings==="bubbles"){cx.strokeStyle=shade(col,.55);cx.lineWidth=.9;
+    for(k=0;k<5;k++){var ph=((tt*.00022*(.7+hash(n.i+k)*.6))+hash(n.i*3+k))%1,bx=x+(hash(n.i+k*9)-.5)*r*1.6+Math.sin(ph*9+k)*r*.25,by=y-r*.6-ph*r*4.5;
+      cx.globalAlpha=ra*(1-ph)*.65;cx.beginPath();cx.arc(bx,by,.9+ph*1.8,0,6.3);cx.stroke()}}
+  cx.globalAlpha=ga;
+}
+function berry(n,x,y,r,col){   /* Fruit: a glossy berry with a little green calyx; a hub is a cluster of drupelets, like a raspberry */
+  var dark=shade(col,-.35),lite=shade(col,.75),parts=n.hub?[[0,0,.55]].concat([0,1,2,3,4,5].map(function(k){var a=k*1.047+.3;return [Math.cos(a)*r*.62,Math.sin(a)*r*.58,.48]})):[[0,0,1]];
+  parts.sort(function(a,b){return a[1]-b[1]}).forEach(function(p){var px=x+p[0],py=y+p[1],rr=r*p[2]*1.05;
+    cx.fillStyle=dark;cx.beginPath();cx.ellipse(px,py+rr*.06,rr,rr*.93,0,0,6.3);cx.fill();
+    cx.fillStyle=col;cx.beginPath();cx.ellipse(px-rr*.06,py-rr*.04,rr*.86,rr*.8,0,0,6.3);cx.fill();
+    cx.fillStyle=lite;cx.globalAlpha*=.85;cx.beginPath();cx.ellipse(px-rr*.35,py-rr*.38,rr*.28,rr*.18,-.6,0,6.3);cx.fill();cx.globalAlpha/=.85});
+  var ty=y-r*(n.hub?1.05:.88);cx.strokeStyle="#3f8a2e";cx.lineWidth=Math.max(.8,r*.16);cx.beginPath();
+  for(var k=0;k<5;k++){var a=-1.57+(k-2)*.55;cx.moveTo(x,ty);cx.lineTo(x+Math.cos(a)*r*.45,ty+Math.sin(a)*r*.3+r*.18)}cx.stroke();
+}
+function inkNote(n,x,y,r,col){   /* Paper: a watercolour wash inside an ink outline drawn a little unevenly */
+  cx.fillStyle=col;var ga=cx.globalAlpha;cx.globalAlpha=ga*.38;cx.beginPath();cx.arc(x+.4,y+.3,r*1.02,0,6.3);cx.fill();cx.globalAlpha=ga;
+  cx.strokeStyle=shade(col,-.45);cx.lineWidth=Math.max(.9,r*.18);var o=hash(n.i)*6.28;cx.beginPath();cx.ellipse(x,y,r,r*.94,o,.15,6.2);cx.stroke();
+  cx.lineWidth=Math.max(.6,r*.1);cx.beginPath();cx.ellipse(x+.5,y-.3,r*.96,r,o+.8,3.4,5.6);cx.stroke();
+}
+function digiNode(n,x,y,r,col){
+  if(n.spore){cx.strokeStyle=col;cx.lineWidth=1.2;var q=Math.max(1.5,r*.75);cx.beginPath();if(T.nodes==="pixel")dia(x,y,q*1.25);else if(T.nodes==="pad")oct(x,y,q*1.08);else cx.arc(x,y,q,0,6.3);cx.stroke();return}
+  cx.fillStyle=col;
+  if(T.nodes==="pad")return glassPad(n,x,y,r,col);
+  if(T.nodes==="berry")return berry(n,x,y,r,col);
+  if(T.nodes==="ink")return inkNote(n,x,y,r,col);
+  crystal(n,x,y,r,col);
+}
+function budRGB(n){
+  var c=n.due?T.wilt:gcol(n.g),k=T.id+c;
+  if(!shades[k]){var v=parseInt(c.slice(1),16),r=v>>16&255,g=v>>8&255,b=v&255;
+    shades[k]=(T.dark?[r*.72,g*.72,b*.72]:[r+(255-r)*.3,g+(255-g)*.3,b+(255-b)*.3]).map(Math.round).join(",")}
+  return shades[k];
+}
+/* A thread has the colour of the note it comes from, mixed toward the theme's thread colour; two notes that mention each other
+   are joined by a thread that fades from one note's colour to the other's. */
+function threadRGB(n){var c=n.due?T.wilt:gcol(n.g),k=T.id+c;if(!tcache[k]){var v=parseInt(c.slice(1),16),h=T.hypha.split(",").map(Number),m=.42;
+  tcache[k]=[v>>16&255,v>>8&255,v&255].map(function(x,i){return Math.round(x*(1-m)+h[i]*m)}).join(",")}return tcache[k]}
+var HANDGLOW=2.15;   /* the width of the hand glow's lines, in average thread widths: about as much ink as the filled shapes */
+function threadFill(e,P,al){if(e.dir!==0)return "rgba("+threadRGB(e.dir>0?e.a:e.b)+","+al+")";
+  var g=cx.createLinearGradient(P[0][0],P[0][1],P[P.length-1][0],P[P.length-1][1]);g.addColorStop(0,"rgba("+threadRGB(e.a)+","+al+")");g.addColorStop(1,"rgba("+threadRGB(e.b)+","+al+")");return g}
+function along(e,t){
+  if((T.style==="circuit"||T.style==="fractal")&&e.SP&&e.SP.length>1){var S=e.SP,d=t*(e.SPL||plen(S)),acc=0,i=1;for(;i<S.length-1;i++){var sl=Math.hypot(S[i][0]-S[i-1][0],S[i][1]-S[i-1][1]);if(acc+sl>=d)break;acc+=sl}
+    var A=S[i-1],B=S[i],u=Math.max(0,Math.min(1,(d-acc)/(Math.hypot(B[0]-A[0],B[1]-A[1])||1)));return [A[0]+(B[0]-A[0])*u,A[1]+(B[1]-A[1])*u,(e.a.ps+e.b.ps)/2]}
+  var W=e.W;if(!W||W.length<2){var p=curve(e,t);return proj(p.x,p.y,e.a.z+(e.b.z-e.a.z)*t)}   /* a point on the wavy thread, 0 at a, 1 at b */
+  var f=t*(W.length-1),i=Math.min(W.length-2,Math.floor(f)),u=f-i,A=W[i],B=W[i+1];return proj(A[0]+(B[0]-A[0])*u,A[1]+(B[1]-A[1])*u,A[2]+(B[2]-A[2])*u)}
+function hypha(e,w,grow,al,tipA){
+  var P=hyphaPath(e);if(P.length<2)return;var col=threadFill(e,P,al);
+  var tot=0,i;for(i=1;i<P.length;i++)tot+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);
+  if(tot<2)return;
+  var tr=.9+w*.9;cx.fillStyle=col;if((T.style==="circuit"||T.style==="fractal"))return digiHypha(e,P,w,grow,col,tipA,tot,tr);
+  if(e.dir===0){   /* each side grows half the way; the two meet in the middle */
+    var R=P.slice().reverse(),h=w*.5;
+    strand(P,tot*grow/2+.5,h,h);var q=strand(R,tot*grow/2+.5,h,h);
+    var bud=function(n){cx.fillStyle="rgba("+budRGB(n)+","+tipA+")"};   /* the bud on b's rim comes from a, and the other way round */
+    if(grow<1){if(q){bud(e.b);tip(q,tr*.8)}}else{bud(e.a);tip(P[P.length-1],tr);bud(e.b);tip(P[0],tr)}
+  }else{
+    var ci=(T.style==="circuit"||T.style==="fractal"),S=e.dir>0?P:P.slice().reverse(),end=strand(S,tot*grow,ci?w*.7:w*1.15,ci?w*.7:w*.12);if(ci&&grow>=1){cx.beginPath();pads(e,w);cx.fill()}
+    if(end){cx.fillStyle="rgba("+budRGB(e.dir>0?e.a:e.b)+","+tipA+")";tip(end,tr)}
+  }
+}
+/* ---------- spikes ----------
+   A spike leaves the note that writes the mention and runs to the note it names (either way on a fused thread), fast, with a
+   short tail; the note it reaches flashes, and may fire on along one of its own threads (a chain reaction, see passOn). A
+   selected note fires about 2 to 3 spikes a second in all, at random moments, now and then in a quick burst. In standby a
+   spike runs along a thread on screen every one to two seconds, nearer the middle of the view more often.
+   On the digital themes a spike is a square packet that glitches now and then. None of this with reduced motion. */
+var CHAIN=1/3,MAXFLY=6,MAXHOP=8,spOld=null;
+function flying(){return spikes.length+(spOld?spOld.length:0)}   /* the chance that a note a spike reaches fires on; at most 6 spikes at once, a chain stops after 8 hops */
+function launch(e,amb,now,d,hop){if(!e)return;spikes.push({e:e,d:d||(e.dir>0?1:e.dir<0?-1:(Math.random()<.5?1:-1)),t0:now,dur:(amb?950:650)+Math.random()*350,amb:amb,hop:hop||0})}
+function fire(e,now,fm){if(!e.nf)e.nf=now+Math.random()*1600*fm;if(now<e.nf)return;if(flying()<MAXFLY)launch(e,false,now);e.nf=now+(Math.random()<.15?100+Math.random()*120:(600+Math.random()*2000)*fm)}   /* fm: a selected note fires about 2 to 3 spikes a second in all, however many threads it has */
+function pickEdge(list){   /* standby: a thread on screen, near the middle of the view more often, busy and fresh notes more often */
+  var m=W>700?350:0,cxs=(W+m)/2,on=list.filter(function(e){return e.a.px>m&&e.a.px<W&&e.a.py>0&&e.a.py<H&&e.b.px>m&&e.b.px<W&&e.b.py>0&&e.b.py<H});if(!on.length)return null;
+  var ws=on.map(function(e){var d=Math.hypot((e.a.px+e.b.px)/2-cxs,(e.a.py+e.b.py)/2-H/2);return (1+(e.a.in+e.b.in)*.2+2*(recency(e.a)+recency(e.b)))/(1+d/250)}),sum=ws.reduce(function(a,b){return a+b},0),r=Math.random()*sum;
+  for(var i=0;i<on.length;i++){r-=ws[i];if(r<=0)return on[i]}return on[on.length-1]}
+function passOn(s,tn,now){   /* a chain reaction: the note a spike reached may fire on along one of its own threads, not straight back */
+  if(reduce||s.hop+1>=MAXHOP||flying()>=MAXFLY||Math.random()>=CHAIN)return;
+  var opts=adj[tn.i].filter(function(a){return a.e!==s.e&&a.n.vis&&a.n.ap>.5}),ws=opts.map(function(a){return a.out?2:1}),sum=ws.reduce(function(a,b){return a+b},0),r=Math.random()*sum;
+  for(var i=0;i<opts.length;i++){r-=ws[i];if(r<=0){var e=opts[i].e;launch(e,s.amb,now,e.a===tn?1:-1,s.hop+1);return}}
+}
+function drawSpikes(now){
+  var ci=(T.style==="circuit"||T.style==="fractal");
+  spOld=spikes;spikes=[];   /* spikes passed on while these are drawn land in the new list */
+  var kept=spOld.filter(function(s){var p=(now-s.t0)/s.dur;if(!edgeVis(s.e))return false;
+    if(p>=1){var tn=s.d>0?s.e.b:s.e.a;tn.fl=now;tn.flA=s.amb?.6:.7;burst(tn,s.amb?.6:1,now);passOn(s,tn,now);return false}
+    if(!s.e.W)hyphaPath(s.e);var rgb=threadRGB(s.d>0?s.e.a:s.e.b),al=s.amb?.85:.95,gx=ci&&Math.random()<.05?(Math.random()-.5)*6:0,nk=s.amb?7:5;
+    for(var k=0;k<nk;k++){var pp=p-k*.03;if(pp<0)break;var q=along(s.e,s.d>0?pp:1-pp),r=(s.amb?2.1:2.2)*q[2]*(1-k*.12);
+      cx.fillStyle="rgba("+rgb+","+(al*(1-k*.14)).toFixed(3)+")";cx.beginPath();if(ci)cx.rect(q[0]+gx-r,q[1]-r,2*r,2*r);else cx.arc(q[0],q[1],r,0,6.3);cx.fill()}
+    return true});
+  spikes=kept.concat(spikes);spOld=null;
+}
+function handGlow(g){   /* the same glow as one line per thread through every third point, as wide as the group's threads are on average: it is blurred anyway */
+  var w=0;g.it.forEach(function(x){w+=x[1]});cx.strokeStyle="rgba("+T.hypha+","+(g.al*.4*T.tglow).toFixed(3)+")";cx.lineWidth=w/g.it.length*HANDGLOW;cx.lineCap="round";cx.lineJoin="bevel";cx.beginPath();
+  g.it.forEach(function(x){if(x[2]<1)return;var P=x[0],n=P.length-1,i;cx.moveTo(P[0][0],P[0][1]);for(i=3;i<n;i+=3)cx.lineTo(P[i][0],P[i][1]);cx.lineTo(P[n][0],P[n][1])});cx.stroke();
+}
+function quietThreads(list){   /* into the cache: one fill per colour (the theme's glow, the thread, the buds), fused threads with their fade */
+  var keep=cx;cx=tcx;cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,tc.width,tc.height);cx.setTransform(DPR,0,0,DPR,0,0);
+  var groups={},fused=[],dig=(T.style==="circuit"||T.style==="fractal"),lite=EMBED||LITE;   /* embed, or a machine too slow for the rest: plain lines, no glow, fused threads in one colour: a fraction of the work */
+  list.forEach(function(e){var a=Math.min(e.a.ap,e.b.ap),d=Math.min(dim(e.a),dim(e.b)),w=Math.min(2.6,.6+Math.sqrt(e.w)*.45)*Math.min(1.4,cam.k+.3),al=.26*Math.min(1,a*2)*Math.max(d,.35);
+    var ef=(fogOf(e.a)+fogOf(e.b))/2;w*=(e.a.ps+e.b.ps)/2;al*=1-.7*ef;
+    if(e.dir===0&&!lite){fused.push([e,w,a,al]);return}
+    var P=hyphaPath(e);if(P.length<2)return;var src=e.dir>=0?e.a:e.b,ab=Math.round(al*25)/25,wb=dig||lite?Math.round(w*2)/2:0,k=threadRGB(src)+"|"+ab+"|"+wb;
+    (groups[k]||(groups[k]={rgb:threadRGB(src),bud:budRGB(src),al:ab,w:wb,it:[]})).it.push([e.dir>=0?P:P.slice().reverse(),w,a,e])});
+  cx=gcx;cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,gc.width,gc.height);cx.setTransform(DPR/4,0,0,DPR/4,0,0);   /* a soft glow in the theme's thread colour, drawn small and scaled up */
+  if(!lite)Object.keys(groups).forEach(function(k){var g=groups[k];
+    if(dig){cx.strokeStyle="rgba("+T.hypha+","+(g.al*.4*T.tglow).toFixed(3)+")";cx.lineWidth=Math.max(1.5,g.w*3);cx.lineJoin="miter";cx.beginPath();g.it.forEach(function(x){if(x[2]<1)return;var P=x[0],e=x[3];var cs=e.cs||[];linePath([P[0]].concat(e.dir<0?cs.slice().reverse():cs,[P[P.length-1]]))});cx.stroke();return}   /* the glow follows the trace's main route only: a blur needs no zigzag */
+    if(handNow){handGlow(g);return}   /* every frame rebuilds this cache while the view is moved: filling the tapered shapes would be about half of the frame */
+    cx.fillStyle="rgba("+T.hypha+","+(g.al*.4*T.tglow).toFixed(3)+")";cx.beginPath();g.it.forEach(function(x){strandPath(x[0],plen(x[0])*x[2],x[1]*2.2,x[1]*.6)});cx.fill()});
+  cx=tcx;if(!lite){cx.setTransform(1,0,0,1,0,0);cx.drawImage(gc,0,0,tc.width,tc.height)}cx.setTransform(DPR,0,0,DPR,0,0);
+  Object.keys(groups).forEach(function(k){var g=groups[k],ends=[];
+    if(dig||lite){cx.strokeStyle="rgba("+g.rgb+","+g.al+")";cx.lineWidth=Math.max(.8,g.w*(dig?1.4:1));cx.lineJoin=dig?"miter":"round";cx.lineCap=dig?"butt":"round";cx.beginPath();
+      g.it.forEach(function(x){var Q=polyUpto(x[0],plen(x[0])*x[2]);linePath(Q);ends.push([Q[Q.length-1],.9+x[1]*.9])});cx.stroke();
+      cx.fillStyle="rgba("+g.rgb+","+g.al+")";cx.beginPath();g.it.forEach(function(x){if(x[2]>=1)pads(x[3],x[1])});cx.fill();
+      cx.fillStyle="rgba("+g.bud+","+Math.min(1,g.al*3).toFixed(3)+")";cx.beginPath();ends.forEach(function(t){var r=t[1];if(dig)cx.rect(t[0][0]-r,t[0][1]-r,2*r,2*r);else{cx.moveTo(t[0][0]+r,t[0][1]);cx.arc(t[0][0],t[0][1],r,0,6.3)}});cx.fill();
+      return}
+    var ci=(T.style==="circuit"||T.style==="fractal");cx.fillStyle="rgba("+g.rgb+","+g.al+")";cx.beginPath();g.it.forEach(function(x){var end=strandPath(x[0],plen(x[0])*x[2],ci?x[1]*.7:x[1]*1.15,ci?x[1]*.7:x[1]*.12);if(end)ends.push([end,.9+x[1]*.9]);if(ci&&x[2]>=1)pads(x[3],x[1])});cx.fill();
+    cx.fillStyle="rgba("+g.bud+","+Math.min(1,g.al*3).toFixed(3)+")";cx.beginPath();ends.forEach(function(t){var r=t[1];if(ci)cx.rect(t[0][0]-r,t[0][1]-r,2*r,2*r);else{cx.moveTo(t[0][0]+r,t[0][1]);cx.arc(t[0][0],t[0][1],r,0,6.3)}});cx.fill();
+  });
+  fused.forEach(function(f){hypha(f[0],f[1],f[2],f[3].toFixed(3),Math.min(1,f[3]*3).toFixed(3))});
+  cx=keep;
+}
+function label(txt,x,y,bold,a){
+  cx.globalAlpha=a;cx.font=(bold?"600 ":"")+"12px "+T.font;cx.textAlign="center";cx.lineWidth=3.5;cx.strokeStyle=T.halo;cx.fillStyle=T.text;
+  cx.strokeText(txt,x,y);cx.fillText(txt,x,y);cx.globalAlpha=1;
+}
+
+/* ---------- labels ----------
+   A few notes carry their name at a time and take turns, like spores catching the light: one label fades in about every
+   second until the slots are full, each stays about 7 s, fades out, and a note that was just named waits ~25 s before it is
+   picked again. Well-mentioned, hub and recently changed notes are picked more often; a label never lands on another one.
+   With a note selected, only its neighbours take turns (all of them stay, when they fit in the slots). Zoomed in past the
+   fitted view there are more slots. The hovered and the selected note and search matches are always named. */
+var LDWELL=reduce?11000:7000,LFADE=reduce?1:1400,LGAP=reduce?0:1100,lastAdd=-1e9,spotFor=-2;
+NODES.forEach(function(n){n.la=0;n.lt=0;n.lu=0;n.ls=-1e9});
+function forced(n){return n.i===hov||n.i===sel||(match&&match[n.i])}
+function onScreen(n){var x=n.px,y=n.py;return x>24&&x<W-24&&y>24&&y<H-24}
+function slotCount(pool){   /* about the square root of the notes in view; zoomed in past the fitted view, up to three times more */
+  var z=Math.max(1,Math.min(3,cam.k/(cam.fk||cam.k))),b=sel>=0?8:Math.round(Math.sqrt(pool)*.9*z);if(W<640)b--;return Math.max(2,Math.min(sel>=0?8:16,b))}
+function lrad(n){return n.pr}
+function lbox(n){var w=n.name.length*6.6-14,x=n.px,y=n.py+lrad(n)*(n.hub?2.1:1)+14;return [x-w/2-8,y-13,x+w/2+8,y+5]}
+function overlaps(b,c){return b[0]<c[2]&&c[0]<b[2]&&b[1]<c[3]&&c[1]<b[3]}
+function embedLabels(){   /* embed: no names on a small frame, zoomed out past the fit, or where the notes crowd together */
+  if(W<360||H<240||cam.k<(cam.fk||cam.k)*.9)return false;
+  var d=NODES.filter(function(n){return n.vis&&n.ap>0&&n.nn}).map(function(n){return n.nn}).sort(function(a,b){return a-b});
+  return d.length<2||d[d.length>>1]>=18;
+}
+var uiAt=-1e9,uiList=[];
+function uiRects(now){   /* names stay clear of the search, timeline, tools and detail panel; measured at most four times a second while nothing is being done (reading the sizes of the panels makes the browser lay the page out) */
+  if(pace>0&&now-uiAt<250)return uiList;
+  uiAt=now;uiList=[];document.querySelectorAll(".box").forEach(function(el){if(el.hidden)return;var r=el.getBoundingClientRect();if(r.width&&r.height)uiList.push([r.left,r.top,r.right,r.bottom])});return uiList;
+}
+function updateLabels(now,dt){
+  var fresh0=sel!==spotFor,eL=!EMBED||sel>=0||embedLabels();
+  if(fresh0){spotFor=sel;NODES.forEach(function(n){n.ls=-1e9});lastAdd=-1e9}   /* a new focus: every note may be named again, and the names come quicker */
+  var pool=NODES.filter(function(n){return eL&&n.name&&(!EMBED||sel>=0||n.nn>=18)&&n.vis&&n.ap>=1&&n.i!==sel&&(sel<0||adj[sel].some(function(m){return m.n===n}))&&dim(n)>.5});
+  var ui=uiRects(now);
+  var S=slotCount(pool.filter(onScreen).length),keep=pool.length<=S,on=0;
+  NODES.forEach(function(n){   /* a name outside the new neighbourhood, past its time, or now under a panel fades out; one that still belongs stays */
+    if(n.lt&&((!keep&&now>n.lu)||pool.indexOf(n)<0||ui.some(function(u){return overlaps(lbox(n),u)}))){n.lt=0;n.ls=now}
+    if(n.lt)on++;
+  });
+  if(on<S&&now-lastAdd>=(sel>=0?LGAP*.4:LGAP)){
+    var boxes=NODES.filter(function(n){return n.vis&&(n.la>.05||n.lt||forced(n))}).map(lbox).concat(ui);
+    var cand=pool.filter(function(n){return !n.lt&&!forced(n)&&n.la<.05&&onScreen(n)});
+    var fresh=cand.filter(function(n){return now-n.ls>25000});   /* rested notes first; in a small neighbourhood, the longest-rested */
+    if(fresh.length)cand=fresh;else{cand=cand.filter(function(n){return now-n.ls>3000}).sort(function(a,b){return a.ls-b.ls}).slice(0,3)}
+    for(var tries=0;tries<10&&cand.length;tries++){
+      var ws=cand.map(function(n){return 1+Math.sqrt(n.in)*1.2+(n.hub?3:0)+recency(n)*2}),sum=ws.reduce(function(a,b){return a+b},0),r=Math.random()*sum,k=0;
+      while(k<cand.length-1&&(r-=ws[k])>0)k++;
+      var c=cand[k],b=lbox(c);
+      if(!boxes.some(function(o){return overlaps(b,o)})){c.lt=1;c.lu=now+LDWELL*(sel>=0?1.4:1)+Math.random()*1500;lastAdd=now;break}
+      cand.splice(k,1);
+    }
+  }
+  NODES.forEach(function(n){   /* fade towards the target; a hovered or selected note is named at once */
+    var f=forced(n),tg=n.lt||f?1:0;if(n.la===tg)return;
+    var st=dt/(f?220:LFADE);n.la=tg>n.la?Math.min(1,n.la+st):Math.max(0,n.la-st);
+  });
+}
+function draw(now){
+  cx.setTransform(DPR,0,0,DPR,0,0);if(c2)cx.clearRect(0,0,W,H);   /* c2: the 2D canvas has something on it (with the notes on the card it is often empty) */
+  var focus=sel>=0?sel:hov,t=now;
+  /* hyphae: the quiet ones from the cache, the ones of the focused note live on top */
+  var hotE=[],coldE=[],gon=glActive(),gn=gon&&!T.nodes&&!!GLR.node;   /* gn: the card draws the notes too (the themes whose notes are plain discs) */
+  E.forEach(function(e){e._g=0;if(!edgeVis(e)||Math.min(e.a.ap,e.b.ap)<=0)return;if(focus>=0&&(e.a.i===focus||e.b.i===focus)){hotE.push(e);if(gn)e._g=2}else{coldE.push(e);e._g=1}});
+  busyNow=!!(drag||pinch)||now-spin.last<400;
+  handNow=!!(drag&&drag.moved||pinch||coasting||BENCH&&BENCH.drive);   /* the view is moved by hand (a drag, two fingers, the coast after a swing; the benchmark's turn by hand): a cheaper glow */
+  var mk=match?Object.keys(match).length+":"+Object.keys(match)[0]:"",settling=settlingNow=alpha>0||NODES.some(function(n){return n.vis&&(n.ap<1||Math.abs(n.zt-n.z)>.003)});
+  var key=[W,H,DPR,cam.x.toFixed(2),cam.y.toFixed(2),cam.k.toFixed(4),cyw.toFixed(4),syw.toFixed(4),cpt.toFixed(4),spt.toFixed(4),depthAmt.toFixed(3),focus,mk,T.id,cur,coldE.length,settling?now:0,handNow].join("|");
+  var tT=PERF?performance.now():0;
+  if(gon!==glWas){glWas=gon;gcv.hidden=!gon;tc.hidden=gon;tKey="";if(gon)tcx.clearRect(0,0,tc.width,tc.height);else glClear()}   /* the layer of the 2D threads is not needed while the card draws them */
+  if(gon)glThreads();   /* the card draws every thread every frame, from the layout's coordinates */
+  else{tLast++;if(key!==tKey&&!(spin.on&&!playing&&!busyNow&&tLast<TCAD)){tKey=key;tLast=0;quietThreads(coldE)}}
+  if(PERF){PF.thr+=performance.now()-tT;tT=performance.now()}   /* turning by itself: every third frame */
+  if(depthAmt>0)hotE.sort(function(p,q){return (q.a.pz+q.b.pz)-(p.a.pz+p.b.pz)});
+  hotE.forEach(function(e){
+    var a=Math.min(e.a.ap,e.b.ap),w=Math.min(2.6,.6+Math.sqrt(e.w)*.45)*1.5*Math.min(1.4,cam.k+.3),al=.85*Math.min(1,a*2);
+    var ef=(fogOf(e.a)+fogOf(e.b))/2;w*=(e.a.ps+e.b.ps)/2;al*=1-.7*ef;
+    if(!gn)hypha(e,w,a,al.toFixed(3),Math.min(1,al*3).toFixed(3));
+    if(!reduce&&a>=1)fire(e,t,Math.max(1,hotE.length/2.5));   /* a lit thread fires now and then, like a neuron */
+  });
+  /* now and then, in standby, a faint spike runs along a random thread */
+  if(!reduce&&sel<0&&hov<0&&t-spin.last>IDLE&&!playing&&coldE.length){if(!ambT)ambT=t+1500;
+    if(t>=ambT){if(spikes.filter(function(s){return s.amb&&!s.hop}).length<2&&spikes.length<MAXFLY)launch(pickEdge(coldE),true,t);ambT=t+1000+Math.random()*1000}}else ambT=0;
+  drawSpikes(t);
+  /* notes */
+  if(PERF)tT=performance.now();
+  var order=NODES.filter(function(n){return n.vis&&n.ap>0}).sort(function(a,b){return depthAmt>0?b.pz-a.pz:(a.hub?1:0)-(b.hub?1:0)});   /* with depth: back to front */
+  var noteDraw=function(n){
+    var rec=recency(n),pulse=reduce||playing?1:1+.1*Math.sin(t/650+n.i)*rec,d=dim(n),sc=ease(n.ap),r=n.pr*sc*pulse,x=n.px,y=n.py,fz=fogOf(n),fog=1-.68*fz;   /* further back: fainter, a softer wider glow, no shine */
+    var col=n.due?T.wilt:gcol(n.g);
+    cx.globalAlpha=Math.min(1,n.ap)*d*(n.hist?.55:1)*(.14+.6*rec+(n.hub?.2:0)+.12*fz)*(1-.3*fz)*T.glow;
+    var gs=r*(n.hub?3.4:2.8)*(1+.25*fz),gm=Math.max(r*1.6,(n.nn||1e9)*(n.hub?1.3:1.15));if(gs>gm){cx.globalAlpha*=.25+.75*gm/gs;gs=gm}   /* crowded: a smaller, fainter glow */
+    if(!n.spore)cx.drawImage(T.nodes==="pixel"?sqSprite(col):sprite(col),x-gs,y-gs,gs*2,gs*2);   /* a spore (no link at all) has no glow */
+    if(n.fl&&t-n.fl<500&&T.hit!=="spores"&&T.hit!=="bubbles"){var fa=(t-n.fl)/500;cx.globalAlpha=(1-fa)*n.flA*Math.max(.4,T.glow);if(T.hit==="ink"){cx.fillStyle=col;cx.globalAlpha*=.35;cx.beginPath();cx.arc(x,y,r*(1.2+fa*1.6),0,6.3);cx.fill()}else if(T.nodes==="chip"||T.nodes==="pad"){var fq=r*(1.3+fa*2);cx.strokeStyle=col;cx.lineWidth=1.5;cx.beginPath();if(T.nodes==="pad")oct(x,y,fq);else cx.rect(x-fq,y-fq,2*fq,2*fq);cx.stroke()}else{var fs=r*5;cx.drawImage(T.nodes==="pixel"?sqSprite(col):sprite(col),x-fs,y-fs,fs*2,fs*2)}}   /* a spike just arrived */
+    cx.globalAlpha=Math.min(1,n.ap)*d*(n.hist?.6:1)*fog;
+    if(T.nodes)digiNode(n,x,y,r,col);else{if(n.spore){cx.strokeStyle=col;cx.lineWidth=1.3;cx.beginPath();cx.arc(x,y,Math.max(1.5,r*.8),0,6.3);cx.stroke();cx.globalAlpha=0}else{cx.fillStyle=col;cx.beginPath();cx.arc(x,y,r,0,6.3);cx.fill()}cx.globalAlpha*=1-fz;cx.fillStyle="rgba(255,255,255,"+(T.dark?.28:.4)+")";cx.beginPath();cx.arc(x-r*.28,y-r*.3,r*.38,0,6.3);cx.fill();}cx.globalAlpha=Math.min(1,n.ap)*d*(n.hist?.6:1)*fog;
+    if(n.hub&&T.rings!=="rings"){var ra0=Math.min(1,n.ap)*d*fog;hubParticles(n,x,y,r,col,t,ra0)}
+    else if(n.hub){   /* a hub (one of the most-mentioned notes of this project) carries two soft rings, like a fruiting body pushing up through the network */
+      var ra=Math.min(1,n.ap)*d*fog;cx.strokeStyle=col;cx.lineWidth=1.4;
+      cx.globalAlpha=ra*.55;cx.beginPath();ringPath(x,y,Math.max(0,r*1.55+(reduce||playing?0:1.2*Math.sin(t/900+n.i))));cx.stroke();
+      cx.globalAlpha=ra*.25;cx.beginPath();ringPath(x,y,r*2.1);cx.stroke();
+    }
+    if(n.due){cx.setLineDash([2,3]);cx.strokeStyle=T.wilt;cx.lineWidth=1.2;cx.beginPath();cx.arc(x,y,r+3.5,0,6.3);cx.stroke();cx.setLineDash([])}
+    if(n.miss&&(cam.k>.7||focus===n.i)){var ang=hash(n.i+9)*6.28,x2=x+Math.cos(ang)*(r+13),y2=y+Math.sin(ang)*(r+13);cx.setLineDash([2,2]);cx.strokeStyle=T.wilt;cx.lineWidth=1;cx.beginPath();cx.moveTo(x+Math.cos(ang)*r,y+Math.sin(ang)*r);cx.lineTo(x2,y2);cx.stroke();cx.setLineDash([]);cx.fillStyle=T.wilt;cx.font="10px system-ui";cx.textAlign="center";cx.fillText("?",x2+Math.cos(ang)*4,y2+Math.sin(ang)*4+3)}
+    cx.globalAlpha=1;
+    if(n.name&&n.la>.01&&d>.5&&!saverOn){var la=n.la*n.la*(3-2*n.la);label(n.name.replace(/\.md$/,""),x,y+r*(n.hub?2.1:1)+14+(1-la)*5,n.hub||n.i===sel,la*(forced(n)?1:1-.4*fz))}   /* a name rises a few pixels as it fades in */
+  };
+  var drew2=false;
+  var noteOverlay=function(n){   /* when the card draws the notes: what stays on the 2D canvas (the hub particles of the themes with them, the mark of a missing reference, the name) */
+    var rec=recency(n),pulse=reduce||playing?1:1+.1*Math.sin(t/650+n.i)*rec,d=dim(n),sc=ease(n.ap),r=n.pr*sc*pulse,x=n.px,y=n.py,fz=fogOf(n),fog=1-.68*fz,col=n.due?T.wilt:gcol(n.g);
+    if(n.hub&&T.rings!=="rings"){drew2=true;cx.globalAlpha=Math.min(1,n.ap)*d*(n.hist?.6:1)*fog;hubParticles(n,x,y,r,col,t,Math.min(1,n.ap)*d*fog)}
+    if(n.miss&&(cam.k>.7||focus===n.i)){drew2=true;cx.globalAlpha=Math.min(1,n.ap)*d*(n.hist?.6:1)*fog;var ang=hash(n.i+9)*6.28,x2=x+Math.cos(ang)*(r+13),y2=y+Math.sin(ang)*(r+13);cx.setLineDash([2,2]);cx.strokeStyle=T.wilt;cx.lineWidth=1;cx.beginPath();cx.moveTo(x+Math.cos(ang)*r,y+Math.sin(ang)*r);cx.lineTo(x2,y2);cx.stroke();cx.setLineDash([]);cx.fillStyle=T.wilt;cx.font="10px system-ui";cx.textAlign="center";cx.fillText("?",x2+Math.cos(ang)*4,y2+Math.sin(ang)*4+3)}
+    cx.globalAlpha=1;
+    if(n.name&&n.la>.01&&d>.5&&!saverOn){drew2=true;var la=n.la*n.la*(3-2*n.la);label(n.name.replace(/\.md$/,""),x,y+r*(n.hub?2.1:1)+14+(1-la)*5,n.hub||n.i===sel,la*(forced(n)?1:1-.4*fz))}
+  };
+  if(gn){glNodes(order,t);order.forEach(noteOverlay)}else order.forEach(noteDraw);
+  drawParts(t);
+  /* ripples: a new or changed note lets out a ring, in the theme's own shape (a circle, a diamond, an octagon) */
+  ripples=ripples.filter(function(rp){return t-rp.t<1100});
+  ripples.forEach(function(rp){
+    var n=NODES[rp.i];if(!n.vis)return;if(T.hit==="spores"||T.hit==="bubbles"){if(!rp.b){rp.b=1;burst(n,rp.born?1.4:1,t)}return}var p=(t-rp.t)/1100,x=n.px,y=n.py;
+    cx.strokeStyle=gcol(n.g);cx.globalAlpha=(1-p)*(rp.born?.9:.55);cx.lineWidth=rp.born?2.4:1.4;
+    cx.beginPath();ringPath(x,y,(n.r*Math.max(.7,cam.k)+8+p*(rp.born?46:26))*n.ps);cx.stroke();cx.globalAlpha=1;   /* in the shape of the theme's notes */
+  });
+  c2=!gn||drew2||spikes.length>0||parts.length>0||ripples.length>0;
+  if(PERF)PF.notes+=performance.now()-tT;
+}
+
+/* ---------- the GPU thread layer (?gl=1) ----------
+   The quiet threads (every thread that is not the selected note's) drawn by the graphics card instead of the processor. A thread is
+   32 steps of a path in the layout's own coordinates; those points go into a texture once, and again only when a note moves. Every frame
+   the card turns them with the same arithmetic as proj(), makes a ribbon of each (tapering from the note that writes the mention,
+   or an even fused one, with the soft glow as a wider ribbon underneath, and a bud at its end) and fades it with the depth. The processor
+   only sends a few numbers per thread (colour, strength, width). Nothing is rebuilt while the network turns, so the threads move with
+   the notes. Notes, labels, spikes and the selected note's threads stay on the 2D canvas. Without WebGL 2, or for the digital themes
+   (Matrix, Amber terminal: traces on a grid), or in an embed, the 2D drawing above is used as before. */
+var GLSCALE=Math.max(.4,Math.min(1,+QS.get("scale")||1)),GLGLOW=QS.get("glow")!=="0",glEs=0,glEk="",glEdgesDone=false,glMatch=null,glMk="",gcv=document.getElementById("g"),GLR=null,glSg=-1,glT="",glZ=0,glPathDirty=true,glWas=false,c2=true,GN=32,GT=7,RGBV={};
+var GL_COMMON="#version 300 es\nprecision highp float;precision highp int;precision highp sampler2D;\n"+
+"uniform sampler2D u_path;uniform sampler2D u_edge;uniform vec4 u_c;uniform vec4 u_p;uniform vec4 u_cam;uniform vec4 u_v;uniform vec2 u_fog;uniform vec3 u_glow;\n"+
+"const int N=32;\n"+
+"vec4 proj(vec3 w){float ax=w.x,ay=w.y,sc=1.,Z2=0.;\n"+
+" if(u_p.w>0.){float X=w.x-u_p.x,Y=(w.y-u_p.y)*u_cam.w,Z=(w.z-u_p.z)*u_v.z*u_p.w,X1=X*u_c.x+Z*u_c.y,Z1=Z*u_c.x-X*u_c.y,Y1=Y*u_c.z-Z1*u_c.w,f=u_v.z*1.6;\n"+
+"  Z2=Z1*u_c.z+Y*u_c.w;sc=f/max(f*.3,f+Z2);ax=u_p.x+X1*sc;ay=u_p.y+Y1*sc/u_cam.w;}\n"+
+" return vec4((ax-u_cam.x)*u_cam.z+u_v.x*.5,(ay-u_cam.y)*u_cam.z*u_cam.w+u_v.y*.5,sc,Z2);}\n"+
+"vec4 ed(int e,int k){return texelFetch(u_edge,ivec2(k,e),0);}\n"+
+"vec3 pathAt(int e,float t,bool rev){if(rev)t=1.-t;float f=clamp(t,0.,1.)*float(N);int i=min(int(floor(f)),N-1);float u=f-float(i);\n"+
+" return mix(texelFetch(u_path,ivec2(i,e),0).xyz,texelFetch(u_path,ivec2(i+1,e),0).xyz,u);}\n"+
+"float fogOf(float z){return u_p.w>0.?clamp((z-u_fog.x)*u_fog.y,0.,1.)*u_p.w:0.;}\n"+
+"vec4 clip(vec2 p){return vec4(p.x/u_v.x*2.-1.,1.-p.y/u_v.y*2.,0.,1.);}\n";
+var GL_VS_RIBBON=GL_COMMON+
+"out vec4 v_col;out vec2 v_d;out vec2 v_k;\n"+
+"void main(){int e=gl_InstanceID;int vi=gl_VertexID>>1;float side=float((gl_VertexID&1)*2-1);\n"+
+" vec4 c0=ed(e,0),c1=ed(e,1),g=ed(e,2),m=ed(e,3),ga=ed(e,5);bool glow=u_v.w>.5;float a=glow?c1.a:c0.a;\n"+
+" if(a<=.002){gl_Position=vec4(2.,2.,2.,1.);v_col=vec4(0.);v_d=vec2(0.);v_k=vec2(0.);return;}\n"+
+" bool rev=m.y<0.;float t0=g.z,span=max(1.-g.z-g.w,1e-4),te=t0+span*m.x;float u=float(vi)/float(N),t=t0+(te-t0)*u;\n"+
+" vec4 q=proj(pathAt(e,t,rev));float dt=.5/float(N);\n"+
+" vec4 qa=proj(pathAt(e,max(0.,t-dt),rev)),qb=proj(pathAt(e,min(1.,t+dt),rev));\n"+
+" vec2 dir=qb.xy-qa.xy;float l=length(dir);dir=l>1e-4?dir/l:vec2(1.,0.);vec2 n=vec2(-dir.y,dir.x);\n"+
+" float hw=(glow?mix(ga.x,ga.y,u):mix(g.x,g.y,u))*q.z;float ext=glow?max(hw,.5):hw+.75;\n"+
+" gl_Position=clip(q.xy+n*side*ext);\n"+
+" vec3 col=glow?u_glow:mix(c0.rgb,c1.rgb,(t-t0)/span);\n"+
+" v_col=vec4(col,a*(1.-.7*fogOf(q.w)));v_d=vec2(side*ext,ext);v_k=vec2(hw,glow?1.:0.);}\n";
+var GL_FS_RIBBON="#version 300 es\nprecision highp float;in vec4 v_col;in vec2 v_d;in vec2 v_k;out vec4 o;\n"+
+"void main(){float d=abs(v_d.x);float cov=v_k.y>.5?pow(max(0.,1.-d/max(v_d.y,.001)),2.):clamp(v_k.x-d+.5,0.,1.);float a=v_col.a*cov;o=vec4(v_col.rgb*a,a);}\n";
+var GL_VS_TIP=GL_COMMON+
+"out vec4 v_col;out vec2 v_d;out vec2 v_k;\n"+
+"void main(){int inst=gl_InstanceID;int e=inst>>1;int end=inst&1;vec4 g=ed(e,2),m=ed(e,3),tc=ed(e,end==0?4:6);\n"+
+" if(tc.a<.5||m.w<=.002){gl_Position=vec4(2.,2.,2.,1.);v_col=vec4(0.);v_d=vec2(0.);v_k=vec2(0.);return;}\n"+
+" bool rev=m.y<0.;float t0=g.z,span=max(1.-g.z-g.w,1e-4),te=t0+span*m.x;vec4 q=proj(pathAt(e,end==0?t0:te,rev));\n"+
+" float R=m.z;vec2 corner=vec2(float(gl_VertexID&1)*2.-1.,float(gl_VertexID>>1)*2.-1.);float ext=R+1.;\n"+
+" gl_Position=clip(q.xy+corner*ext);v_col=vec4(tc.rgb,min(1.,m.w*(1.-.7*fogOf(q.w))));v_d=corner*ext;v_k=vec2(R,0.);}\n";
+var GL_FS_TIP="#version 300 es\nprecision highp float;in vec4 v_col;in vec2 v_d;in vec2 v_k;out vec4 o;\n"+
+"void main(){float cov=clamp(v_k.x-length(v_d)+.5,0.,1.);float a=v_col.a*cov;o=vec4(v_col.rgb*a,a);}\n";
+function glProgram(gl,vs,fs,names){
+  function sh(t,src){var o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o}
+  var p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,vs));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(p);
+  if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));
+  var u={};(names||["u_path","u_edge","u_c","u_p","u_cam","u_v","u_fog","u_glow"]).forEach(function(k){u[k]=gl.getUniformLocation(p,k)});return {p:p,u:u};
+}
+function glTex(gl,w,h){var t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA32F,w,h,0,gl.RGBA,gl.FLOAT,null);return t}
+function initGL(){
+  if(QS.get("gl")==="0"||EMBED||!E.length)return;
+  try{
+    var gl=gcv.getContext("webgl2",{alpha:true,premultipliedAlpha:true,antialias:false,depth:false,stencil:false,powerPreference:"high-performance"});
+    if(!gl)return;
+    var R={gl:gl,rib:glProgram(gl,GL_VS_RIBBON,GL_FS_RIBBON),tip:glProgram(gl,GL_VS_TIP,GL_FS_TIP),n:E.length};
+    R.path=glTex(gl,GN+1,R.n);R.edge=glTex(gl,GT,R.n);R.pdata=new Float32Array((GN+1)*R.n*4);R.edata=new Float32Array(GT*R.n*4);
+    gcv.addEventListener("webglcontextlost",function(ev){ev.preventDefault();GLR=null;glWas=false;gcv.hidden=true;tc.hidden=false;tKey=""});
+    initNodes(R);GLR=R;
+  }catch(e){GLR=null;try{console.warn("WebGL 2 is not available, the threads are drawn by the processor:",e&&e.message||e)}catch(_){}}
+}
+var GL_VS_NODE="#version 300 es\nprecision highp float;\n"+
+"layout(location=0) in vec4 a0;layout(location=1) in vec4 a1;layout(location=2) in vec4 a2;layout(location=3) in vec4 a3;layout(location=4) in vec4 a4;layout(location=5) in vec4 a5;\n"+
+"uniform vec2 u_size;flat out vec4 f0;flat out vec4 f1;flat out vec4 f2;flat out vec4 f3;flat out vec4 f4;flat out vec4 f5;out vec2 v_p;\n"+
+"void main(){vec2 corner=vec2(float(gl_VertexID&1)*2.-1.,float(gl_VertexID>>1)*2.-1.);\n"+
+" float ext=max(max(a0.w,a2.z),max(a3.z+2.,a0.z+6.))+2.;vec2 p=a0.xy+corner*ext;\n"+
+" gl_Position=vec4(p.x/u_size.x*2.-1.,1.-p.y/u_size.y*2.,0.,1.);v_p=corner*ext;f0=a0;f1=a1;f2=a2;f3=a3;f4=a4;f5=a5;}\n";
+var GL_FS_NODE="#version 300 es\nprecision highp float;flat in vec4 f0;flat in vec4 f1;flat in vec4 f2;flat in vec4 f3;flat in vec4 f4;flat in vec4 f5;in vec2 v_p;out vec4 o;\n"+
+"vec4 over(vec4 dst,vec3 c,float a){return vec4(c*a,a)+dst*(1.-a);}\n"+
+"float prof(float u){return u>=1.?0.:(u<.35?mix(1.,.5333,u/.35):mix(.5333,0.,(u-.35)/.65));}\n"+
+"float ring(float d,float R,float lw){return clamp(lw*.5+.5-abs(d-R),0.,1.);}\n"+
+"void main(){float d=length(v_p),r=f0.z;vec3 col=f1.rgb;vec4 c=vec4(0.);\n"+
+" if(f0.w>0.&&f1.a>0.)c=over(c,col,f1.a*prof(d/f0.w));\n"+
+" if(f2.z>0.&&f2.w>0.)c=over(c,col,f2.w*prof(d/f2.z));\n"+
+" if(f4.x<.5){c=over(c,col,f2.x*clamp(r-d+.5,0.,1.));float ds=length(v_p-vec2(-.28,-.3)*r);c=over(c,vec3(1.),f2.y*clamp(.38*r-ds+.5,0.,1.));}\n"+
+" else c=over(c,col,f2.x*ring(d,max(1.5,r*.8),1.3));\n"+
+" if(f3.y>0.)c=over(c,col,f3.y*ring(d,f3.x,1.4));if(f3.w>0.)c=over(c,col,f3.w*ring(d,f3.z,1.4));\n"+
+" if(f4.y>.5){float rr=r+3.5,an=atan(v_p.y,v_p.x),on=step(mod(an*rr+1000.,5.),2.);c=over(c,f5.rgb,f2.x*ring(d,rr,1.2)*on);}\n"+
+" o=c;}\n";
+var HEXV={};
+function hexv(c){var v=HEXV[c];if(!v){var n=parseInt(c.slice(1),16);v=HEXV[c]=[(n>>16&255)/255,(n>>8&255)/255,(n&255)/255]}return v}
+function initNodes(R){   /* the notes: a glow, a disc with its shine, the hub's rings, the mark of a note past its review date, one quad each (a failure leaves the notes to the 2D canvas) */
+  try{
+    var gl=R.gl;R.node=glProgram(gl,GL_VS_NODE,GL_FS_NODE,["u_size"]);
+    R.nvao=gl.createVertexArray();gl.bindVertexArray(R.nvao);R.nbuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,R.nbuf);
+    for(var i=0;i<6;i++){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,4,gl.FLOAT,false,96,i*16);gl.vertexAttribDivisor(i,1)}
+    gl.bindVertexArray(null);R.ndata=new Float32Array(Math.max(1,NN)*24);
+  }catch(e){R.node=null;try{console.warn("The notes stay on the 2D canvas:",e&&e.message||e)}catch(_){}}
+}
+function glNodes(order,t){
+  var R=GLR,gl=R.gl,d=R.ndata,k=0,rg=T.rings==="rings",wl=hexv(T.wilt);
+  order.forEach(function(n){
+    var rec=recency(n),pulse=reduce||playing?1:1+.1*Math.sin(t/650+n.i)*rec,dm=dim(n),sc=ease(n.ap),r=n.pr*sc*pulse,fz=fogOf(n),fog=1-.68*fz,col=hexv(n.due?T.wilt:gcol(n.g)),ap=Math.min(1,n.ap),
+      ga=ap*dm*(n.hist?.55:1)*(.14+.6*rec+(n.hub?.2:0)+.12*fz)*(1-.3*fz)*T.glow,gs=r*(n.hub?3.4:2.8)*(1+.25*fz),gm=Math.max(r*1.6,(n.nn||1e9)*(n.hub?1.3:1.15)),fr=0,fa=0,
+      da=ap*dm*(n.hist?.6:1)*fog,ra=ap*dm*fog;
+    if(gs>gm){ga*=.25+.75*gm/gs;gs=gm}
+    if(n.spore||!GLGLOW)ga=0;
+    if(n.fl&&t-n.fl<500&&T.hit!=="spores"&&T.hit!=="bubbles"&&T.hit!=="ink"){var q=(t-n.fl)/500;fr=r*5;fa=(1-q)*n.flA*Math.max(.4,T.glow)}
+    var o=k*24,h=n.hub&&rg;k++;
+    d[o]=n.px;d[o+1]=n.py;d[o+2]=r;d[o+3]=gs;
+    d[o+4]=col[0];d[o+5]=col[1];d[o+6]=col[2];d[o+7]=ga;
+    d[o+8]=da;d[o+9]=n.spore?0:da*(1-fz)*(T.dark?.28:.4);d[o+10]=fr;d[o+11]=fa;
+    d[o+12]=h?Math.max(0,r*1.55+(reduce||playing?0:1.2*Math.sin(t/900+n.i))):0;d[o+13]=h?ra*.55:0;d[o+14]=h?r*2.1:0;d[o+15]=h?ra*.25:0;
+    d[o+16]=n.spore?1:0;d[o+17]=n.due?1:0;d[o+18]=0;d[o+19]=0;d[o+20]=wl[0];d[o+21]=wl[1];d[o+22]=wl[2];d[o+23]=0;
+  });
+  if(!k)return;
+  gl.useProgram(R.node.p);gl.uniform2f(R.node.u.u_size,W,H);gl.bindVertexArray(R.nvao);gl.bindBuffer(gl.ARRAY_BUFFER,R.nbuf);gl.bufferData(gl.ARRAY_BUFFER,d.subarray(0,k*24),gl.DYNAMIC_DRAW);
+  gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,k);gl.bindVertexArray(null);
+}
+function glActive(){return !!GLR&&!GLOFF&&!EMBED&&(T.style==="organic"||T.style==="smooth")}
+function rgbv(str){var v=RGBV[str];if(!v){v=RGBV[str]=str.split(",").map(function(x){return (+x)/255})}return v}
+function glPaths(){   /* the 33 points of every thread in the layout's coordinates (what hyphaPath makes before it projects them) */
+  var R=GLR,buf=R.pdata,am=T.style==="smooth"?0:.11;
+  E.forEach(function(e){
+    if(!e.fx){e.fx=frac(e.k*3.1+.7,GN);e.fz=frac(e.k*5.7+1.3,GN)}
+    var dx=e.b.x-e.a.x,dy=e.b.y-e.a.y,L=Math.hypot(dx,dy)||1,ux=-dy/L,uy=dx/L,o=e.k*(GN+1)*4;
+    for(var s=0;s<=GN;s++){var p=curve(e,s/GN),off=e.fx[s]*L*am;buf[o]=p.x+ux*off;buf[o+1]=p.y+uy*off;buf[o+2]=e.a.z+(e.b.z-e.a.z)*s/GN+(ZS?e.fz[s]*L*am/ZS:0);buf[o+3]=1;o+=4}
+  });
+  var gl=R.gl;gl.bindTexture(gl.TEXTURE_2D,R.path);gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,GN+1,R.n,gl.RGBA,gl.FLOAT,buf);
+}
+function glEdges(){   /* what each thread looks like now: seven texels of four numbers (see the vertex shaders) */
+  var R=GLR,d=R.edata,kc=Math.min(1.4,cam.k+.3),load=E.length*W*H*DPR*DPR/1e6,gf=load<400?1:load>1600?.35:1-(load-400)/1200*.65;   /* gf: the glow gets thinner and fainter as threads times pixels grow (it costs the most per pixel and shows the least in a dense graph) */
+  E.forEach(function(e){
+    var o=e.k*GT*4,i;
+    if(!e._g){d[o+3]=0;d[o+7]=0;d[o+19]=0;d[o+27]=0;return}
+    var hot=e._g===2,a=Math.min(e.a.ap,e.b.ap),dm=Math.min(dim(e.a),dim(e.b)),w=Math.min(2.6,.6+Math.sqrt(e.w)*.45)*kc*(hot?1.5:1),al=hot?.85*Math.min(1,a*2):.26*Math.min(1,a*2)*Math.max(dm,.35),
+      src=e.dir>=0?e.a:e.b,dst=e.dir>=0?e.b:e.a,Ls=Math.hypot(e.a.px-e.b.px,e.a.py-e.b.py)||1,
+      tc0=Math.min(.45,(src.pr+1.5)/Ls),tc1=Math.min(.45,(dst.pr+1.5)/Ls),ps=(e.a.ps+e.b.ps)/2,fused=e.dir===0,ca=rgbv(threadRGB(e.a)),cb=fused?rgbv(threadRGB(e.b)):null,cs=fused?ca:rgbv(threadRGB(src));
+    d[o]=cs[0];d[o+1]=cs[1];d[o+2]=cs[2];d[o+3]=al;                                        /* 0: colour at the start, strength */
+    i=fused?cb:cs;d[o+4]=i[0];d[o+5]=i[1];d[o+6]=i[2];d[o+7]=fused||hot?0:al*.4*T.tglow*gf;       /* 1: colour at the end, strength of the glow */
+    d[o+8]=fused?w*.5:w*1.15;d[o+9]=fused?w*.5:w*.12;d[o+10]=tc0;d[o+11]=tc1;               /* 2: half widths (start, end), the rim of the notes */
+    d[o+12]=a;d[o+13]=e.dir;d[o+14]=.9+w*ps*.9;d[o+15]=al*3;                                /* 3: growth, direction, bud radius, bud strength */
+    if(fused){var ba=rgbv(budRGB(e.b)),bb=rgbv(budRGB(e.a));d[o+16]=ba[0];d[o+17]=ba[1];d[o+18]=ba[2];d[o+19]=a>=1?1:0;d[o+24]=bb[0];d[o+25]=bb[1];d[o+26]=bb[2];d[o+27]=a>=1?1:0}
+    else{d[o+19]=0;var bs=rgbv(budRGB(src));d[o+24]=bs[0];d[o+25]=bs[1];d[o+26]=bs[2];d[o+27]=1}   /* 4, 6: the buds at the two ends */
+    d[o+20]=w*2.2*gf;d[o+21]=w*.6*gf;d[o+22]=0;d[o+23]=0;                                         /* 5: half widths of the glow */
+  });
+  var gl=R.gl;gl.bindTexture(gl.TEXTURE_2D,R.edge);gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,GT,R.n,gl.RGBA,gl.FLOAT,d);
+}
+function glMatchKey(){if(match!==glMatch){glMatch=match;glMk=match?Object.keys(match).length+":"+Object.keys(match)[0]:""}return glMk}
+function glThreads(){
+  var R=GLR,gl=R.gl,sg=0;
+  NODES.forEach(function(n){if(n.vis)sg+=n.x*1.37+n.y*2.11+n.z*53.7});
+  if(sg!==glSg||T.id!==glT||Math.abs(ZS-glZ)>.5){glSg=sg;glT=T.id;glZ=ZS;glPaths()}
+  var es=cam.k*977+cur*7.3+W*3+H,ek=T.id+"|"+(sel>=0?sel:hov)+"|"+glMatchKey();
+  NODES.forEach(function(n){if(n.vis)es+=n.px*1.01+n.py*1.73+n.pr*13.1+n.ps*29.3+n.ap*31.7});
+  if(es!==glEs||ek!==glEk||!glEdgesDone){glEs=es;glEk=ek;glEdgesDone=true;glEdges()}   /* the data of the threads is sent again only when something that shapes it changed */
+  gl.viewport(0,0,gcv.width,gcv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,R.path);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,R.edge);
+  var hy=T.hypha.split(",").map(Number);
+  function use(pr,pass){var u=pr.u;gl.useProgram(pr.p);gl.uniform1i(u.u_path,0);gl.uniform1i(u.u_edge,1);gl.uniform4f(u.u_c,cyw,syw,cpt,spt);
+    if(P&&depthAmt>0)gl.uniform4f(u.u_p,P.x,P.y,P.z,depthAmt);else gl.uniform4f(u.u_p,0,0,0,0);
+    gl.uniform4f(u.u_cam,cam.x,cam.y,cam.k,VS);gl.uniform4f(u.u_v,W,H,ZS,pass);gl.uniform2f(u.u_fog,FOGLO,FOGHI>FOGLO?1/(FOGHI-FOGLO):0);gl.uniform3f(u.u_glow,hy[0]/255,hy[1]/255,hy[2]/255)}
+  if(GLGLOW){use(R.rib,1);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,2*(GN+1),R.n)}   /* the glow, then the threads, then the buds */
+  use(R.rib,0);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,2*(GN+1),R.n);
+  use(R.tip,0);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,R.n*2);
+}
+function glClear(){if(!GLR)return;var gl=GLR.gl;gl.viewport(0,0,gcv.width,gcv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT)}
+function glSize(){if(!GLR)return;gcv.width=Math.max(1,Math.round(cv.width*GLSCALE));gcv.height=Math.max(1,Math.round(cv.height*GLSCALE))}   /* the card's canvas can be smaller than the page's: the browser scales it up, and everything is worked out in the page's own pixels */
+
+/* ---------- the performance overlay (?perf=1) ----------
+   Frame rate, how long a frame's own work took, and where it went, with the settings that decide the cost, so two ways of drawing (?gl=1 and
+   the default) can be compared on the same machine. "Copy" puts the numbers in the clipboard as one line. */
+var PERF=QS.get("perf")==="1"||QS.get("bench")==="1",PF={t:0,n:0,work:0,sim:0,thr:0,notes:0,long:0,worst:0,last:0,ivs:0,fr:0,ivF:0,frF:0,cn:0,cov:-1,el:null,tx:null,gpu:"",line:""};
+function perfGpu(){try{var c=document.createElement("canvas"),g=c.getContext("webgl2")||c.getContext("webgl");if(!g)return "no WebGL";var x=g.getExtension("WEBGL_debug_renderer_info");return x?String(g.getParameter(x.UNMASKED_RENDERER_WEBGL)):"unknown"}catch(e){return "unknown"}}
+function perfInit(){
+  if(!PERF)return;
+  var d=document.createElement("div");d.id="perf";PF.tx=document.createElement("div");d.appendChild(PF.tx);
+  var b=document.createElement("button");b.type="button";b.textContent="Copy numbers";b.addEventListener("click",function(ev){ev.stopPropagation();
+    try{navigator.clipboard.writeText(PF.line).then(function(){b.textContent="Copied"},function(){window.prompt("Copy this line",PF.line)})}catch(e){window.prompt("Copy this line",PF.line)}
+    setTimeout(function(){b.textContent="Copy numbers"},1500)});
+  d.appendChild(b);var bb=document.createElement("button");bb.type="button";bb.textContent="Run benchmark";bb.style.marginLeft="6px";bb.addEventListener("click",function(ev){ev.stopPropagation();benchStart()});d.appendChild(bb);
+  document.body.appendChild(d);PF.el=d;PF.gpu=perfGpu();PF.t=performance.now();
+}
+function perfFrame(now){   /* the time between two frames */
+  if(!PERF)return;
+  if(BENCH&&BENCH.rec&&PF.last){BENCH.rec.iv.push(now-PF.last);BENCH.rec.pace.push(pace)}
+  if(PF.last){var iv=now-PF.last;PF.ivs+=iv;PF.fr++;if(pace===0){PF.ivF+=iv;PF.frF++;if(iv>34)PF.long++;if(iv>PF.worst)PF.worst=iv}}PF.last=now;   /* the numbers that count are those of frames drawn at full pace */
+}
+function perfCoverage(){   /* the share of the screen the thread layer paints (percent), read back in the first three seconds only: it checks that the two ways of drawing show the same */
+  try{var k=0,i,w,h;
+    if(glActive()){var gl=GLR.gl,px;w=gcv.width;h=gcv.height;px=new Uint8Array(w*h*4);gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,px);for(i=3;i<px.length;i+=4)if(px[i]>8)k++}
+    else{w=tc.width;h=tc.height;var d=tcx.getImageData(0,0,w,h).data;for(i=3;i<d.length;i+=4)if(d[i]>8)k++}
+    return Math.round(1000*k/Math.max(1,w*h))/10}catch(e){return -1}
+}
+function perfShow(){
+  if(!PERF||!PF.n)return;var t=performance.now();if(t-PF.t<1000)return;
+  var n=PF.n,uf=PF.frF>0,fr=Math.max(1,uf?PF.frF:PF.fr),ivs=Math.max(1,uf?PF.ivF:PF.ivs),fps=1000*fr/ivs,f=function(x){return (x/n).toFixed(1)},mode=glActive()?(!T.nodes&&GLR.node?"GPU threads and notes (WebGL 2)":"GPU threads (WebGL 2), notes on the 2D canvas"):QS.get("gl")==="0"?"2D (the GPU drawing is switched off with ?gl=0)":GLR?"2D (theme not supported by the GPU path)":"2D (WebGL 2 not available)";
+  var o={mode:glActive()?(!T.nodes&&GLR.node?"gl":"gl-threads"):"2d",fps:+fps.toFixed(1),frameMs:+(ivs/fr).toFixed(1),worstMs:+PF.worst.toFixed(0),slowPct:+(100*PF.long/fr).toFixed(0),workMs:+f(PF.work),simMs:+f(PF.sim),threadsMs:+f(PF.thr),notesMs:+f(PF.notes),
+    notes:NN,edges:E.length,dpr:+DPR.toFixed(2),cap:DPRCAP,canvas:cv.width+"x"+cv.height,theme:T.id,cadence:TCAD,lite:LITE,spin:!held,turn:+rot.y.toFixed(2),pace:paceName(),paceWhy:paceWhy,glScale:+GLSCALE.toFixed(2),glow:GLGLOW,gpu:PF.gpu,ua:navigator.userAgent.slice(0,90)};
+  if(PF.cn<3){PF.cn++;PF.cov=perfCoverage()}o.threadCover=PF.cov;
+  PF.line=JSON.stringify(o);
+  PF.tx.textContent="Myco graph performance\n"+mode+"\nfps "+o.fps+"   frame "+o.frameMs+" ms   worst "+o.worstMs+" ms   over 33 ms: "+o.slowPct+"%\nown work per frame "+o.workMs+" ms (simulation "+o.simMs+", threads "+o.threadsMs+", notes "+o.notesMs+")\n"+
+    o.notes+" notes, "+o.edges+" threads   canvas "+o.canvas+" (pixel density "+o.dpr+", cap "+o.cap+")\ntheme "+o.theme+"   redraw every "+(glActive()?"1":o.cadence)+" frames"+(o.lite?", plain lines":"")+"   GPU canvas "+Math.round(100*o.glScale)+"%"+(o.glow?"":", no glow")+"   turning by itself "+(o.spin?"on":"off")+" (view turned "+o.turn+" rad)\nframe pace now: "+o.pace+" ("+paceWhy+")"+(uf?"":" (no full-pace frames in this second: the numbers above are of paced frames)")+"\nthe thread layer paints "+o.threadCover+"% of the screen\n"+o.gpu;
+  PF.t=t;PF.n=0;PF.work=PF.sim=PF.thr=PF.notes=0;PF.long=0;PF.worst=0;PF.ivs=0;PF.fr=0;PF.ivF=0;PF.frF=0;
+}
+
+/* ---------- the benchmark (?bench=1, or "Run benchmark" in the ?perf=1 panel) ----------
+   The page measures itself and hands over a file. With nobody touching the mouse it runs the same four situations, once drawn by the graphics
+   card (when the browser has WebGL 2) and once drawn by the processor: left alone (still), turning by itself (spin), turned by hand (hand: a
+   steady drag), and with a note selected (select). Each lasts six seconds after a short warm-up. The result (frame rate, the spread of frame
+   times, the page's own work, the pace the page chose, the machine's graphics card; no note names, paths or text) is shown
+   in a panel and saved as a JSON file, for sending to whoever tunes the drawing. ?quick=1 makes each situation 1.5 seconds. */
+var BENCHON=QS.get("bench")==="1",BQ=QS.get("quick")==="1",BENCH=null,GLOFF=false;
+function benchPct(a,q){if(!a.length)return 0;var b=a.slice().sort(function(x,y){return x-y});return b[Math.min(b.length-1,Math.floor(q*b.length))]}
+function benchStats(ph){
+  var iv=ph.iv,n=iv.length,sum=iv.reduce(function(a,b){return a+b},0)||1,pc={full:0,live:0,calm:0},fullN=0,slowFull=0;   /* a frame is slow only if it was meant to come at full pace and took over 33 ms */
+  iv.forEach(function(x,k){if(ph.pace[k]===0){fullN++;if(x>33.4)slowFull++}});
+  ph.pace.forEach(function(p){pc[p===0?"full":p<=33?"live":"calm"]++});
+  return {mode:ph.mode,name:ph.name,seconds:+(sum/1000).toFixed(1),frames:n,fps:+(1000*n/sum).toFixed(1),frameMs:+(sum/Math.max(1,n)).toFixed(1),p50Ms:+benchPct(iv,.5).toFixed(1),p95Ms:+benchPct(iv,.95).toFixed(1),p99Ms:+benchPct(iv,.99).toFixed(1),
+    worstMs:+Math.max.apply(null,iv.concat([0])).toFixed(0),slowPct:fullN?+(100*slowFull/fullN).toFixed(0):null,pacedByDesign:fullN<n/2,
+    ownWorkMs:+(ph.work.reduce(function(a,b){return a+b},0)/Math.max(1,ph.work.length)).toFixed(1),paceShare:{full:+(100*pc.full/Math.max(1,n)).toFixed(0),live:+(100*pc.live/Math.max(1,n)).toFixed(0),calm:+(100*pc.calm/Math.max(1,n)).toFixed(0)},touched:ph.touched}
+}
+function benchPanel(html,done){
+  var d=document.getElementById("bench");if(!d){d=document.createElement("div");d.id="bench";document.body.appendChild(d)}
+  d.innerHTML=html;d.className=done?"done":"";return d;
+}
+function benchStart(){
+  if(BENCH)return;
+  var modes=GLR?["gpu","2d"]:["2d"],list=[],dur=BQ?1500:6000,warm=BQ?500:1200;
+  modes.forEach(function(m){["still","spin","hand","select"].forEach(function(k){list.push({mode:m,name:k,iv:[],pace:[],work:[],touched:false})})});
+  BENCH={list:list,i:-1,out:[],rec:null,drive:null,held:held,t0:Date.now(),dur:dur,warm:warm,touched:false};
+  var feel=function(){if(BENCH&&BENCH.rec)BENCH.rec.touched=true;if(BENCH)BENCH.touched=true};
+  BENCH.listen=feel;["pointerdown","keydown","wheel","touchstart"].forEach(function(t){addEventListener(t,feel,true)});
+  window.MYCO_BENCH=null;benchNext();
+}
+function benchNext(){
+  var B=BENCH;if(!B)return;
+  if(B.rec){B.out.push(benchStats(B.rec));B.rec=null}
+  B.i++;B.drive=null;
+  if(B.i>=B.list.length)return benchFinish();
+  var ph=B.list[B.i];
+  benchPanel("<b>Benchmark running</b> ("+(B.i+1)+" of "+B.list.length+": "+(ph.mode==="gpu"?"graphics card":"processor")+", "+ph.name+")<br>Please do not touch the mouse or keyboard, and keep this tab in front.");
+  GLOFF=ph.mode==="2d";tKey="";glEdgesDone=false;select(-1);spin.vy=spin.vx=0;spin.on=false;
+  var now=performance.now();
+  if(ph.name==="still"){setHold(true,true);lastAct=now-5000;spin.last=now}
+  else if(ph.name==="spin"){setHold(false,true);spin.last=now-IDLE-1000}
+  else if(ph.name==="hand"){setHold(true,true);B.drive=function(dt){turnTo(rot.y+.0008*dt,rot.x);spin.last=performance.now();lastAct=spin.last}}
+  else{var best=-1,bi=-1;NODES.forEach(function(n){if(n.vis&&n.in>bi){bi=n.in;best=n.i}});setHold(false,true);select(best);spin.last=now-IDLE-1000}
+  setTimeout(function(){if(BENCH!==B)return;B.rec=ph;setTimeout(function(){if(BENCH===B)benchNext()},B.dur)},B.warm);
+}
+function benchFinish(){
+  var B=BENCH;BENCH=null;removeEventListener("pointerdown",B.listen,true);removeEventListener("keydown",B.listen,true);removeEventListener("wheel",B.listen,true);removeEventListener("touchstart",B.listen,true);
+  GLOFF=false;tKey="";glEdgesDone=false;select(-1);setHold(B.held,true);
+  var res={tool:"myco-notes graph benchmark",startedAt:new Date(B.t0).toISOString(),seconds:+((Date.now()-B.t0)/1000).toFixed(0),quick:BQ,theme:T.id,notes:NN,edges:E.length,
+    window:{w:innerWidth,h:innerHeight,dpr:+(window.devicePixelRatio||1).toFixed(2),canvas:cv.width+"x"+cv.height,cap:DPRCAP,glScale:+GLSCALE.toFixed(2)},
+    webgl2:!!GLR,gpu:PF.gpu,ua:navigator.userAgent,phases:B.out,touchedDuringRun:B.touched};
+  window.MYCO_BENCH=res;var txt=JSON.stringify(res,null,1),rows=B.out.map(function(p){return "<tr><td>"+(p.mode==="gpu"?"card":"processor")+"</td><td>"+p.name+"</td><td>"+p.fps+(p.pacedByDesign?"*":"")+"</td><td>"+p.p95Ms+"</td><td>"+(p.slowPct===null?"-":p.slowPct+"%")+"</td><td>"+p.ownWorkMs+"</td><td>"+p.paceShare.full+"/"+p.paceShare.live+"/"+p.paceShare.calm+"</td></tr>"}).join("");
+  var d=benchPanel("<b>Benchmark done</b>"+(B.touched?" (input was detected during the run: those numbers may be off)":"")+"<table><tr><th>drawn by</th><th>situation</th><th>fps</th><th>95% of frames under (ms)</th><th>slow</th><th>own ms</th><th>full/live/calm %</th></tr>"+rows+"</table><div>* paced on purpose (30 or 15 frames a second when nothing needs more), not a slow machine. Slow = a full-pace frame over 33 ms.</div><button type=button id=bdl>Download the results</button> <button type=button id=bcp>Copy</button> <button type=button id=bcl>Close</button>",true);
+  var name="myco-graph-bench-"+new Date(B.t0).toISOString().replace(/[-:]/g,"").slice(0,15)+".json",save=function(){try{var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"application/json"}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}catch(e){}};
+  d.querySelector("#bdl").addEventListener("click",save);d.querySelector("#bcl").addEventListener("click",function(){d.remove()});
+  d.querySelector("#bcp").addEventListener("click",function(){try{navigator.clipboard.writeText(txt).then(function(){d.querySelector("#bcp").textContent="Copied"},function(){window.prompt("Copy this",txt)})}catch(e){window.prompt("Copy this",txt)}});
+  save();   /* the browser may ask or refuse a download that no click started: the button is there then */
+}
+
+/* ---------- loop ---------- */
+function fitBar(){   /* phone: the title leaves room for the buttons beside it, measured (their number and the font vary) */
+  var tl=document.getElementById("tools"),hd=document.getElementById("head");
+  if(W>640){root.classList.remove("stackbar");return}
+  var h1=hd.querySelector("h1"),hr=h1.getBoundingClientRect(),tw=Math.max(0,hr.right-tl.getBoundingClientRect().left+10);root.style.setProperty("--barw",tw+"px");root.style.setProperty("--barh",(tl.getBoundingClientRect().height+12)+"px");
+  var rg=document.createRange();rg.selectNodeContents(h1);var need=rg.getBoundingClientRect().width,room=hr.width-tw;
+  root.classList.toggle("stackbar",need>room&&room<150);   /* a long title is shortened with an ellipsis while there is reasonable room */
+}
+function resize(){
+  var had=W>0&&H>0;
+  DPR=Math.min(DPRCAP,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;VS=W>700?1:Math.max(1,Math.min(1.7,(H-(EMBED?24:176))/(W-(EMBED?24:32))*.9));   /* embed: at most 1.5 device pixels per pixel, to spare phone batteries */   /* tall phone screen: the picture is stretched vertically (positions only, nodes stay round) so the network fills the height */
+  cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);tc.width=cv.width;tc.height=cv.height;glSize();gc.width=Math.ceil(cv.width/4);gc.height=Math.ceil(cv.height/4);tKey="";fitBar();
+  if(!had&&W>0&&H>0&&started&&autoFit){cam.fit=false;fitTarget();cam.x=cam.tx;cam.y=cam.ty;cam.k=cam.tk}   /* the first real size (a hidden iframe or tab shown): fit at once */
+}
+/* the loop: one frame at a time while nothing pauses it (the page hidden, or the host page's {type:"myco-pause"}); an error in a
+   frame is reported and the loop goes on, and while the page has no size yet (a hidden iframe or a background tab opened with
+   0x0) frames draw nothing and wait for the size */
+var raf=0,tmo=0,pause={},started=false,pace=0,paceWhy="",lastAct=performance.now(),settlingNow=false;
+function paused(){for(var k in pause)if(pause[k])return true;return false}
+/* Pacing. A frame is drawn at once while something moves or the reader is at work (pace 0: dragging, zooming, hovering, a turn, a replay, a
+   settling layout, a glide of the camera, a ripple, and for a second and a half after any input); at about 30 a second while only
+   spikes, flashes, particles, the lit threads of a selected note or the screensaver run (pace 33 ms); and at about 15 a second when all that moves is the
+   slow life of the view (names fading in and out, the pulse of recent notes; pace 66 ms). Any input wakes it at once. A cooler laptop keeps its
+   clock speed, so the turns and drags stay smooth. */
+function paceOf(now){
+  if(EMBED)return drag||pinch||playing?(paceWhy="input",0):(paceWhy="embed",33);
+  var w=drag?"drag":pinch?"pinch":playing?"replay":spin.on?"turning":now-lastAct<1500?"input":alpha>0?"layout":rot.home?"turning home":settlingNow?"settling":
+    Math.abs(spin.vy)>1e-5||Math.abs(spin.vx)>1e-5?"momentum":Math.abs((depthOn?1:0)-depthAmt)>.003?"depth":
+    Math.abs(cam.tx-cam.x)*cam.k>.5||Math.abs(cam.ty-cam.y)*cam.k>.5||Math.abs(cam.tk-cam.k)>.004*cam.k?"camera":ripples.length?"ripple":"";
+  if(w){paceWhy=w;return 0}
+  var fl=false;for(var i=0;!fl&&i<NODES.length;i++){var n=NODES[i];if(n.fl&&now-n.fl<500)fl=true}
+  if(spikes.length||parts.length||fl||sel>=0||saverOn){paceWhy=spikes.length?"spikes":parts.length?"particles":fl?"flash":sel>=0?"selection":"screensaver";return 33}
+  paceWhy="names, pulse";return 66;
+}
+function paceName(){return pace===0?"full":pace<=33?"live":"calm"}
+function loop(){
+  if(raf||tmo||paused())return;
+  var wait=pace?pace-(performance.now()-lastStep):0;
+  if(wait>6)tmo=setTimeout(function(){tmo=0;if(!raf&&!paused())raf=requestAnimationFrame(frame)},wait);
+  else raf=requestAnimationFrame(frame);
+}
+function wake(){lastAct=performance.now();if(tmo){clearTimeout(tmo);tmo=0}if(!raf&&!paused())raf=requestAnimationFrame(frame)}
+["pointermove","pointerdown","pointerup","wheel","keydown","input","change","click","touchstart","touchmove"].forEach(function(t){addEventListener(t,wake,{capture:true,passive:true})});
+function setPause(why,on){pause[why]=on;if(!on){lastT=0;lastAct=performance.now();loop()}}
+var lastStep=0;
+function frame(now){
+  raf=0;
+  lastStep=now;perfFrame(now);
+  try{step(now)}catch(e){fail(e,true)}
+  loop();
+}
+function step(now){
+  if(innerWidth!==W||innerHeight!==H)resize();
+  if(W<=0||H<=0){lastT=now;return}
+  var dt=Math.min(64,now-(lastT||now));lastT=now;
+  governor(now);
+  var pt0=PERF?performance.now():0;
+  if(BENCH&&BENCH.drive)BENCH.drive(dt);
+  if(playing){
+    acc+=dt;var iv=Math.max(45,Math.min(700,24000/Math.max(NC,1)))/parseFloat(document.getElementById("speed").value);
+    while(acc>=iv&&playing){acc-=iv;if(cur>=NC){stopPlay();break}setStep(cur+1,true)}
+  }
+  NODES.forEach(function(n){if(n.vis&&n.ap<1)n.ap=Math.min(1,n.ap+dt/650);if(!n.vis)n.ap=0});
+  if(alpha>0){tick();if(!playing)tick()}
+  if(!spin.on&&!held&&!drag&&!pinch&&depthOn&&!reduce&&!(EMBED&&sel>=0)&&now-spin.last>(saverOn?1200:IDLE)){spin.on=true;if(sel>=0)autoFit=false;else if(!autoFit)spin.node=nearMiddle()}
+  fitTarget.dt=dt;if(autoFit)fitTarget(playing);   /* the fit glides with the turning picture; during a replay small changes are ignored */
+  else if(spin.on&&P&&(sel>=0||spin.node>=0)){cam.tx=P.x;cam.ty=P.y}   /* turning about a note: keep it in the middle */
+  else if(!drag&&!pinch)leash();
+  var k=playing?.045:.1;cam.x+=(cam.tx-cam.x)*k;cam.y+=(cam.ty-cam.y)*k;cam.k+=(cam.tk-cam.k)*k;
+  project(now,dt);
+  updateLabels(now,dt);
+  if(PERF)PF.sim+=performance.now()-pt0;
+  draw(now);
+  pace=paceOf(now);
+  if(PERF){var wk=performance.now()-pt0;PF.work+=wk;PF.n++;if(BENCH&&BENCH.rec)BENCH.rec.work.push(wk);perfShow()}
+  if(!readySent){readySent=true;tell("myco-ready")}
+}
+/* Governor for a slow machine. Steps, each taken once and never undone (so nothing can flicker), the next only if the one before was not
+   enough, each after three seconds of frames spaced more than 40 ms apart (under 25 a second), counted after the first five seconds of
+   full-pace frames (paced frames are slow on purpose): (1) on a screen with more than 1.5 device pixels per pixel, the density drops to 1.5
+   (44% fewer pixels). Then, when the card draws: (2) its canvas drops to 75% and (3) to 60% of the page's size, scaled up by the browser (a
+   little softer, far fewer pixels to fill); when the processor draws: (2) the threads are redrawn every 6th frame instead of every 3rd, (3) they
+   become plain lines without glow. ?scale=0.5 starts the card at a given size. It does nothing when frames are fast or during a replay. */
+var govLast=0;
+function governor(now){
+  var dt=govLast?Math.min(1000,now-govLast):0;govLast=now;   /* the real time between frames (the animation's own step is capped at 64 ms) */
+  if(pace>0||BENCH){govLast=0;return}   /* paced frames are slow on purpose; a benchmark measures what is, so nothing steps down in it */
+  if(playing||!dt)return;
+  var gon=glActive(),dense=DPRCAP>1.5&&(window.devicePixelRatio||1)>1.5,more=!EMBED&&!gon&&(TCAD<6||!LITE),gls=gon&&GLSCALE>.6;
+  if(!dense&&!more&&!gls)return;
+  runT+=dt;if(runT<5000)return;
+  slowT=dt>40?slowT+dt:Math.max(0,slowT-dt*2);
+  if(slowT>3000){slowT=0;if(dense){DPRCAP=1.5;resize()}else if(gls){GLSCALE=GLSCALE>.75?.75:.6;glSize();glEdgesDone=false}else if(TCAD<6){TCAD=6}else{LITE=true;tKey=""}}
+}
+function startPlay(){
+  if(cur>=NC){setStep(0,false);alpha=.1}
+  playing=true;acc=0;document.getElementById("play").textContent="Pause";
+}
+function stopPlay(){playing=false;if(cur>=NC)alpha=Math.max(alpha,.2);document.getElementById("play").textContent=cur>=NC?"Replay":"Play"}
+
+/* ---------- interaction ---------- */
+function world(px,py){return {x:(px-W/2)/cam.k+cam.x,y:(py-H/2)/(cam.k*VS)+cam.y}}
+function pick(px,py){
+  var best=-1,bd=1e9;
+  NODES.forEach(function(n){   /* on screen, where the note is drawn (with depth, its projected place and size) */
+    if(!n.vis||n.ap<.5||(match&&!match[n.i]))return;
+    var d=Math.hypot(n.px-px,n.py-py),hit=(n.hub?n.r*1.4:n.r)*cam.k*n.ps+6;
+    if(d<hit&&d<bd){bd=d;best=n.i}
+  });
+  return best;
+}
+var drag=null,ptr={},pinch=null;
+function onCv(type,fn,opt){if(INTER)cv.addEventListener(type,fn,opt)}   /* ?interactive=0: the canvas takes no pointer, wheel or touch at all */   /* ptr: the pointers that are down; two of them (fingers) pinch to zoom around their midpoint */
+function downPts(){return Object.keys(ptr).map(function(k){return ptr[k]})}
+function pinchState(){var p=downPts(),a=p[0],b=p[1];return {d:Math.hypot(a.x-b.x,a.y-b.y)||1,mx:(a.x+b.x)/2,my:(a.y+b.y)/2}}
+function endPointer(ev){
+  delete ptr[ev.pointerId];
+  if(pinch){if(downPts().length<2){if(depthOn)release();pinch=null}drag=null;cv.classList.remove("drag");return true}   /* lifting a finger after a pinch selects nothing */
+  return false;
+}
+onCv("pointerdown",function(ev){
+  cv.setPointerCapture(ev.pointerId);poke();spin.vy=spin.vx=0;spin.samples=[];
+  ptr[ev.pointerId]={x:ev.clientX,y:ev.clientY};
+  if(downPts().length>=2){
+    if(drag&&drag.id>=0)NODES[drag.id].fixed=false;
+    drag=null;if(!EMBED)autoFit=false;var s=pinchState();pinch={d:s.d,k:cam.tk,z:EZ,w:world(s.mx,s.my),mx:s.mx,my:s.my,ry:rot.y,rx:rot.x};return;
+  }
+  var pan=ev.button===2||ev.shiftKey,i=EMBED||pan?-1:pick(ev.clientX,ev.clientY);   /* the right button and Shift always pan, even over a note */
+  drag={pk:EMBED&&ev.button!==2?pick(ev.clientX,ev.clientY):-1,id:i,sx:ev.clientX,sy:ev.clientY,lx:ev.clientX,ly:ev.clientY,cx:cam.tx,cy:cam.ty,moved:false,turn:depthOn&&(EMBED||i<0&&!pan),ry:rot.y,rx:rot.x,nx:i>=0?NODES[i].x:0,ny:i>=0?NODES[i].y:0};
+  if(i>=0){NODES[i].fixed=true}
+  cv.classList.add("drag");
+});
+onCv("pointermove",function(ev){
+  if(ptr[ev.pointerId]){ptr[ev.pointerId].x=ev.clientX;ptr[ev.pointerId].y=ev.clientY}
+  if(pinch){   /* zoom by the change of the finger distance around the midpoint; moving both fingers together pans (one finger
+                  turns the view with depth) */
+    if(downPts().length<2)return;
+    var s=pinchState();spin.last=performance.now();
+    if(EMBED){ezoom(pinch.z*s.d/pinch.d);if(depthOn){turnTo(pinch.ry+turnSign(pinch.rx)*(s.mx-pinch.mx)*.006,0);sample()}return}
+    cam.tk=cam.k=Math.max(minK(),Math.min(MAXK,pinch.k*s.d/pinch.d));
+    cam.tx=cam.x=pinch.w.x-(s.mx-W/2)/cam.k;cam.ty=cam.y=pinch.w.y-(s.my-H/2)/(cam.k*VS);
+    return;
+  }
+  if(!drag){var i=pick(ev.clientX,ev.clientY);if(i!==hov){hov=i;cv.classList.toggle("hover",i>=0)}return}
+  var dx=ev.clientX-drag.sx,dy=ev.clientY-drag.sy;
+  if(!drag.moved&&Math.abs(dx)+Math.abs(dy)>4)drag.moved=true;
+  if(!drag.moved)return;
+  spin.last=performance.now();
+  if(drag.turn){turnTo(drag.ry+turnSign(drag.rx)*dx*.005,drag.rx-dy*.005);sample();return}   /* a plain drag on empty space turns the view */
+  if(drag.id>=0){var n=NODES[drag.id];
+    if(depthAmt>0){n.x=drag.nx+dx*cyw/(cam.k*n.ps);n.y=drag.ny+dy*cpt/(cam.k*n.ps*VS)}   /* turned: follow the finger along the note's own axes */else{var w=world(ev.clientX,ev.clientY);n.x=w.x;n.y=w.y}
+    alpha=Math.max(alpha,.35)}
+  else{autoFit=false;var ex=ev.clientX-drag.lx,ey=ev.clientY-drag.ly,res=notesInView()<needOn()?.3:1;drag.lx=ev.clientX;drag.ly=ev.clientY;   /* past the edge of the network the view pulls back like a rubber band */
+    cam.tx-=ex*res/cam.k;cam.ty-=ey*res/(cam.k*VS);cam.x=cam.tx;cam.y=cam.ty;
+    if(depthOn&&!reduce){tilt.x=Math.max(-.2,Math.min(.2,tilt.x-(ev.movementY||0)*.002))}}   /* a pan tilts the view a little; it springs back */
+});
+onCv("pointercancel",function(ev){endPointer(ev);if(drag&&drag.id>=0)NODES[drag.id].fixed=false;drag=null;cv.classList.remove("drag")});
+onCv("pointerup",function(ev){
+  if(endPointer(ev))return;
+  cv.classList.remove("drag");
+  if(!drag)return;
+  if(drag.id>=0)NODES[drag.id].fixed=false;
+  if(drag.turn&&drag.moved)release();
+  if(!drag.moved&&ev.button!==2){if(EMBED)select(drag.pk>=0&&drag.pk!==sel?drag.pk:-1);else if(drag.id>=0)select(drag.id);else select(-1)}   /* embed: a tap selects a note, a tap on it again or on empty space clears */
+  drag=null;
+});
+onCv("wheel",function(ev){
+  ev.preventDefault();
+  /* a sideways two-finger swipe on a trackpad turns the view (with depth); a mouse wheel and a vertical swipe zoom, and so
+     does a trackpad pinch (which the browser sends as a wheel with ctrlKey) */
+  var px=ev.deltaMode===1?16:ev.deltaMode===2?400:1;
+  if(depthOn&&!ev.ctrlKey&&Math.abs(ev.deltaX)>Math.abs(ev.deltaY)){   /* the trackpad brings its own momentum; the swipe sets the turning direction */
+    turnTo(rot.y-turnSign(rot.x)*ev.deltaX*px*.004,rot.x);spin.vy=0;spin.last=performance.now();if(Math.abs(ev.deltaX)>1)spin.dir=ev.deltaX*turnSign(rot.x)>0?-1:1;spin.on=!reduce&&!held;spin.node=-1;return}
+  var f=Math.exp(-ev.deltaY*.0015);
+  if(EMBED){poke();ezoom(EZ*f);return}
+  poke();autoFit=false;
+  var before=world(ev.clientX,ev.clientY);
+  cam.tk=Math.max(minK(),Math.min(MAXK,cam.tk*f));cam.k=cam.tk;if(saverOn){saverK=cam.tk;autoFit=true;return}
+  var after=world(ev.clientX,ev.clientY);cam.tx+=before.x-after.x;cam.ty+=before.y-after.y;cam.x=cam.tx;cam.y=cam.ty;
+},{passive:false});
+onCv("contextmenu",function(ev){ev.preventDefault()});   /* right-drag pans, so no menu over the network */
+onCv("dblclick",function(){poke();autoFit=true;if(EMBED)ezoom(1);turnHome()});
+function ezoom(z){   /* embed: the zoom is a factor on the fitted size, about the middle of the network, which stays centred (half to four times) */
+  EZ=Math.max(.5,Math.min(4,z));autoFit=true;cam.fit=true;if(cam.fk){cam.tk=cam.k=cam.fk*EZ}}
+document.getElementById("fit").addEventListener("click",function(){poke();autoFit=true;turnHome()});
+document.addEventListener("myco-theme",readTheme);   /* the picker changed the theme */
+if(window.matchMedia){var mq=matchMedia("(prefers-color-scheme: light)"),onSys=function(){if(!root.getAttribute("data-theme"))readTheme()};
+  if(mq.addEventListener)mq.addEventListener("change",onSys);else if(mq.addListener)mq.addListener(onSys)}   /* Auto follows a system change */
+var panel=document.getElementById("panel");
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+/* The detail panel can shrink to a strip (title, counts, Open, More) and the search box can fold to the title and counts.
+   On a phone the panel starts as a strip; on a larger screen it starts open. A choice made with the buttons is kept in this
+   browser (localStorage, if allowed). */
+function pref(k,v){try{if(v===undefined)return localStorage.getItem("myco-graph-"+k);localStorage.setItem("myco-graph-"+k,v)}catch(e){return null}}
+var panelFull=pref("panel")?pref("panel")==="full":!(window.matchMedia&&matchMedia("(max-width:640px)").matches);
+function togglePanel(){setPanelFull(!panelFull);pref("panel",panelFull?"full":"min")}
+function setFold(f){var h=document.getElementById("head"),b=document.getElementById("fold");h.classList.toggle("fold",f);b.innerHTML=f?"+":"&minus;";b.setAttribute("aria-expanded",f?"false":"true");b.title=f?"Show the search and the legend":"Hide the search and the legend"}
+document.getElementById("fold").addEventListener("click",function(){var f=!document.getElementById("head").classList.contains("fold");setFold(f);pref("head",f?"fold":"open")});
+setFold(pref("head")==="fold");
+function setTFold(f){var tm=document.getElementById("time"),b=document.getElementById("tfold");tm.classList.toggle("fold",f);root.classList.toggle("tfolded",f);b.innerHTML=f?"+":"&minus;";b.setAttribute("aria-expanded",f?"false":"true");b.title=f?"Show the timeline":"Hide the timeline"}
+document.getElementById("tfold").addEventListener("click",function(){var f=!document.getElementById("time").classList.contains("fold");setTFold(f);pref("time",f?"fold":"open")});
+setTFold(pref("time")==="fold");
+/* Screensaver: the panels go, the network is centred at the current zoom, labels are off, and it turns by itself; dragging and
+   zooming still work and it starts turning again soon after. The same button (or Escape) brings everything back. */
+var saverOn=false,saverK=1,held=!EMBED&&QS.get("spin")!=="1"&&pref("spin")!=="on";   /* held: no turning by itself (the default; the Spin button, ?spin=1 or an embed turns it on) */
+/* Spin: the network turns by itself when left alone for a few seconds. Off by default (a still view feels more responsive, and the threads
+   keep up with the notes); the choice is kept in this browser, ?spin=1 turns it on for one visit, an embedded graph always turns, and the
+   screensaver turns it for as long as it is on. Dragging turns the network by hand either way; with turning off, a drag still coasts to a stop. */
+function setHold(on,temp){held=on;var b=document.getElementById("hold");b.setAttribute("aria-pressed",on?"false":"true");
+  b.title=on?"Let the network turn by itself when left alone":"Stop the network turning by itself";
+  if(!temp)pref("spin",on?"off":"on");
+  if(on){spin.on=false;if(!temp)spin.vy=spin.vx=0}else spin.last=performance.now()}
+document.getElementById("hold").addEventListener("click",function(ev){ev.stopPropagation();setHold(!held)});
+setHold(held,true);
+function setSaver(on){saverOn=on;root.classList.toggle("saver",on);var b=document.getElementById("saver");b.setAttribute("aria-pressed",on?"true":"false");
+  b.title=on?"Leave the screensaver (or press Escape)":"Screensaver: hide the panels, centre the network and let it turn";
+  autoFit=true;if(on){if(held)setHold(false,true);saverK=cam.tk;select(-1);spin.on=depthOn&&!reduce;spin.node=-1;spin.last=performance.now()-IDLE}
+  else if(!EMBED&&QS.get("spin")!=="1"&&pref("spin")!=="on")setHold(true,true)}
+document.getElementById("saver").addEventListener("click",function(ev){ev.stopPropagation();setSaver(!saverOn)});
+function setPanelFull(f){panelFull=f;panel.classList.toggle("min",!f);var m=document.getElementById("more");if(m){m.textContent=f?"Less":"More";m.setAttribute("aria-expanded",f?"true":"false")}}
+function select(i){
+  var was=sel;sel=i;poke();
+  if(EMBED){if(i!==was)tell("myco-select",{selected:i>=0,label:i>=0&&NODES[i].name||null});return}   /* embed: the highlight only, no panel; the host hears the label (a public graph: an approved label or null) */
+  if(i<0){panel.hidden=true;return}
+  var n=NODES[i],g=D.groups[n.g];panel.hidden=false;panel.textContent="";
+  var x=el("button",null,"×");x.id="close";x.setAttribute("aria-label","Close");x.addEventListener("click",function(){select(-1)});panel.appendChild(x);
+  var h=el("h2",null,n.title);h.addEventListener("click",togglePanel);panel.appendChild(h);panel.appendChild(el("div","rel",n.rel));
+  var sum=el("div","sum");   /* the strip: shown on a phone only */
+  sum.appendChild(el("span",null,"→ "+n.out+"  ← "+n.in+(n.due?"  · wilting":"")+(n.miss?"  · missing refs":"")));
+  var so=el("a",null,"Open →");so.href="p/"+n.id+".html";sum.appendChild(so);
+  var mb=el("button",null,"More");mb.id="more";mb.type="button";mb.setAttribute("aria-controls","panel");mb.addEventListener("click",togglePanel);sum.appendChild(mb);
+  panel.appendChild(sum);
+  var det=el("div","det");panel.appendChild(det);
+  var dl=el("dl");
+  function row(k,v,cls){dl.appendChild(el("dt",null,k));dl.appendChild(el("dd",cls,v))}
+  row("Group",g?g.name:"");
+  row("Mentions",n.out+(n.out===1?" note":" notes"));row("Mentioned by",n.in+(n.in===1?" note":" notes"));
+  row("Size",n.kb+" KB");
+  if(n.l!=null)row("Last changed",when(D.commits[n.l].t)+" - "+D.commits[n.l].s);
+  if(n.due)row("Follow-ups",n.due+" past due","warn");
+  if(n.miss)row("Missing refs",n.miss.join(", "),"warn");
+  if(!n.in&&!n.out)row("Links","none: no note mentions this one");
+  det.appendChild(dl);
+  var a=el("a","open","Open the note →");a.href="p/"+n.id+".html";det.appendChild(a);
+  [["out","Mentions →"],["inn","Mentioned by ←"]].forEach(function(side){
+    var list=adj[i].filter(function(m){return m[side[0]]});if(!list.length)return;
+    det.appendChild(el("div","side",side[1]));var nb=el("div","nb");
+    list.sort(function(p,q){return q.e.w-p.e.w}).slice(0,14).forEach(function(m){
+      var b=el("button",null,m.n.name.replace(/\.md$/,""));b.addEventListener("click",function(){select(m.n.i);focusOn(m.n.i)});nb.appendChild(b)});
+    det.appendChild(nb)});
+  setPanelFull(panelFull);
+}
+function focusOn(i){var n=NODES[i];autoFit=false;cam.tx=n.wx==null?n.x:n.wx;cam.ty=n.wy==null?n.y:n.wy;cam.tk=Math.max(cam.tk,1.4)}
+var q=document.getElementById("q");
+q.addEventListener("input",function(){
+  var s=q.value.trim().toLowerCase();
+  if(!s){match=null;return}
+  match={};NODES.forEach(function(n){if(n.low.indexOf(s)>=0)match[n.i]=true});
+});
+q.addEventListener("keydown",function(ev){
+  if(ev.key==="Enter"&&match){var f=NODES.filter(function(n){return match[n.i]&&n.vis})[0];if(f){select(f.i);focusOn(f.i)}}
+  if(ev.key==="Escape"){q.value="";match=null;select(-1)}
+});
+function paintLegend(){
+  var lg=document.getElementById("legend");lg.textContent="";
+  D.groups.forEach(function(g,gi){
+    var b=el("button","chip"+(hidden[gi]?" off":""));var d=el("i");d.style.background=gcol(gi);b.appendChild(d);b.appendChild(document.createTextNode(g.name||""));
+    b.setAttribute("aria-pressed",hidden[gi]?"false":"true");
+    b.addEventListener("click",function(){hidden[gi]=!hidden[gi];setStep(cur,false);paintLegend()});lg.appendChild(b);
+  });
+}
+document.getElementById("find").addEventListener("click",function(){
+  var h=document.getElementById("head"),o=h.classList.toggle("open");this.setAttribute("aria-expanded",o?"true":"false");if(o)q.focus();
+});
+document.getElementById("what").addEventListener("click",function(){this.classList.toggle("full")});
+var slide=document.getElementById("slide"),playBtn=document.getElementById("play");
+slide.max=NC;
+slide.addEventListener("input",function(){stopPlay();setStep(parseInt(slide.value,10),false)});
+playBtn.addEventListener("click",function(){playing?stopPlay():startPlay()});
+document.addEventListener("keydown",function(ev){
+  if(EMBED){if(ev.key==="Escape"&&INTER)select(-1);return}
+  poke();if(ev.target===q)return;
+  if(ev.key===" "&&NC>1){ev.preventDefault();playing?stopPlay():startPlay()}
+  if(ev.key==="Escape"){if(saverOn)setSaver(false);else select(-1)}
+});
+addEventListener("resize",resize);
+document.addEventListener("visibilitychange",function(){setPause("hidden",document.hidden)});
+/* messages from the page that embeds this one, only from it (event.source is window.parent): {type:"myco-theme", theme:"<id>"}
+   switches the theme ("auto" follows the system), {type:"myco-pause"} and {type:"myco-resume"} stop and restart the drawing */
+window.addEventListener("message",function(ev){
+  if(!IN_FRAME||ev.source!==window.parent)return;
+  var m=ev.data;if(!m||typeof m!=="object"||typeof m.type!=="string")return;
+  if(m.type==="myco-theme"){var t=String(m.theme||"");if(t==="auto")root.removeAttribute("data-theme");else if(TH[t])root.setAttribute("data-theme",t);else return;
+    var sp=document.getElementById("theme-pick");if(sp)sp.value=t;readTheme();tKey="";wake()}
+  else if(m.type==="myco-pause")setPause("host",true);
+  else if(m.type==="myco-resume")setPause("host",false);
+});
+
+var dpq=new URLSearchParams(location.search).get("depth");
+depthOn=dpq?dpq!=="0":EMBED||pref("depth")!=="off";depthAmt=depthOn?1:0;
+function paintDepth(){document.getElementById("depth").setAttribute("aria-pressed",depthOn?"true":"false")}
+document.getElementById("depth").addEventListener("click",function(){depthOn=!depthOn;turnHome();pref("depth",depthOn?"on":"off");paintDepth();if(autoFit)fitTarget()});
+paintDepth();
+
+/* a short hint on how to turn the view: shown with depth on, for a few seconds, on the first visits until the view has been
+   turned once (kept in this browser); the wording follows the device (mouse or touch) */
+var hintEl=document.getElementById("hint"),hintT=0;
+function hintDone(){if(hintT){clearTimeout(hintT);hintT=0;hintEl.classList.remove("on")}if(pref("hint2")!=="done")pref("hint2","done")}
+function showHint(){
+  if(EMBED)return;
+  var seen=pref("hint2");if(!depthOn||NN<2||seen==="done"||(+seen||0)>=3)return;
+  pref("hint2",String((+seen||0)+1));
+  var fine=!navigator.maxTouchPoints||window.matchMedia&&matchMedia("(any-hover:hover)").matches;   /* a mouse or trackpad is there (also on a laptop with a touch screen) */
+  hintEl.textContent=fine?"Drag to turn the view; Shift-drag or right-drag moves it sideways. Fit faces the front.":"Drag to turn the view; two fingers moved together move it sideways. Fit faces the front.";
+  setTimeout(function(){if(!depthOn)return;hintEl.classList.add("on");hintT=setTimeout(function(){hintT=0;hintEl.classList.remove("on")},7000)},1200);
+}
+
+/* ---------- start ---------- */
+initGL();perfInit();
+if(BENCHON)setTimeout(benchStart,2500);   /* after the first frames and the card's start */
+readTheme();resize();
+if(NN===0){document.getElementById("empty").style.display="flex"}
+document.getElementById("time").hidden=NC<2;root.classList.toggle("notime",NC<2);
+setStep(NC,false);
+NODES.forEach(function(n){n.ap=1});
+for(var w=0;w<320;w++){alpha=Math.max(alpha,.2*(w<200));tick()}
+alpha=0;fitTarget();cam.x=cam.tx;cam.y=cam.ty;cam.k=cam.tk;NODES.forEach(function(n){n.z=n.zt});project(0,16);fitTarget();cam.x=cam.tx;cam.y=cam.ty;cam.k=cam.tk;project(0,16);
+started=true;pause.hidden=!!document.hidden;
+var rpq=QS.get("replay");
+if(NC>1&&(location.hash==="#replay"||rpq&&rpq!=="0")){if(EMBED)startPlay();else setTimeout(function(){startPlay()},700)}   /* embed: the finished graph at once, unless ?replay=1 */
+loop();
+showHint();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitBar);
+})();
+</script>
+</body>
+</html>

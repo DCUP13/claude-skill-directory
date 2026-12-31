@@ -1,0 +1,2168 @@
+#!/usr/bin/env python3
+"""memctl — history, audit and wiring checks for a Markdown memory shared by coding agents.
+
+The store stays plain Markdown (by default Claude Code's auto-memory directory, reached through
+~/.shared-memory) and `memory.py` next to this script stays the format owner. memctl adds what
+the store itself lacks, without writing anything new inside it:
+
+  history  every change is a commit in a local git history kept *outside* the store (separate
+           git dir, no remote) plus one JSON line in ledger.jsonl: who, when, why, which files
+  audit    `log` / `show` read that history back; `restore` brings a topic back as a new commit
+  wiring   `doctor` checks that every agent, from every working directory it is started in,
+           loads the shared guidance and skill, and that the contexts that must stay separate
+           (an OpenClaw workspace) do not get the shared index
+
+Writes go through `memory.py` (or an agent's own file tools). memory.py hands each finished
+write to `memctl snapshot`, which attributes it to the calling agent; Claude Code edits are
+also caught by its PostToolUse hook, and anything else by the snapshot timer (unattributed).
+
+Usage:
+  memctl init                                  create the history repo and baseline commit
+  memctl snapshot [--reason R] [--op OP] [--settle S] [--if-ready] [--timer] [--quiet]
+                                               commit pending store changes
+  memctl read|search|index|add|update|archive|forget|normalize ...
+                                               run memory.py with the same store
+  memctl log [<topic>] [-n N]                  audit history
+  memctl show <commit>                         one change in full
+  memctl restore <topic> --at <commit>         bring back a topic's content (never deletes)
+  memctl attest --reason R [--agent A] [--expect-sha256 HASH] <topic.md>...
+                                               append receipts for reviewed current snapshots
+  memctl reattribute [--agent A] [--reason R] [<topic>...]
+                                               append a correction for unattributed ledger entries
+  memctl resolve-deletion <ledger-hash> --reason R
+                                               acknowledge a deletion after proving it recoverable
+  memctl inject-worker <cwd> <brief-file>        print bounded summaries for a coding dispatch
+  memctl doctor [--deep] [--json] [--write-status] [--quiet]
+                                               wiring + store + history self-check
+  memctl retention [--apply|--scheduled]       inspect or prune expired private history
+  memctl bundle [--keep N]                     write a git bundle backup of the history
+  memctl verify [--since DAYS] [--json]        report store changes with no matching memctl write
+  memctl index-view [--output DIR] [--limit N] [--check] [--json] [--print-config]
+                                               build the real-file vector staging view (never symlinks)
+  memctl hook claude-post | claude-start | codex-prompt  agent hook handlers (stdin JSON)
+
+Environment: SHARED_MEMORY_DIR (store, default ~/.shared-memory), SHARED_MEMORY_STATE
+(history/ledger, default ~/.local/state/shared-memory), SHARED_MEMORY_WIRING (wiring file,
+default wiring.json in the skill directory), MEMCTL_AGENT (attribution override).
+"""
+
+from __future__ import annotations
+
+import datetime as dt
+import fcntl
+import hashlib
+import json
+import os
+from pathlib import Path
+
+# Also support importing this executable as a module by audit tools.
+sys_path_here = str(Path(__file__).resolve().parent)
+import re
+import shlex
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+import tomllib
+
+if sys_path_here not in sys.path:
+    sys.path.insert(0, sys_path_here)
+
+HOME = Path.home()
+SKILL_DIR = Path(__file__).resolve().parent.parent
+DEFAULT_STORE = Path("~/.shared-memory").expanduser()
+DEFAULT_STATE = Path("~/.local/state/shared-memory").expanduser()
+STORE = Path(os.environ.get("SHARED_MEMORY_DIR", "~/.shared-memory")).expanduser()
+STATE = Path(os.environ.get("SHARED_MEMORY_STATE", "~/.local/state/shared-memory")).expanduser()
+WIRING = Path(os.environ.get("SHARED_MEMORY_WIRING") or SKILL_DIR / "wiring.json").expanduser()
+GIT_DIR = STATE / "history.git"
+LEDGER = STATE / "ledger.jsonl"
+STATUS = STATE / "doctor.json"
+HEAD = STATE / "ledger.head.json"
+BUNDLES = STATE / "bundles"
+HELD = STATE / "held.json"  # files kept out of history because they look like they hold a credential
+DEFAULT_VECTOR_VIEW = "~/.openclaw/state/shared-memory-vector"
+MEMORY_PY = Path(os.environ.get("SHARED_MEMORY_PY") or SKILL_DIR / "scripts" / "memory.py")
+HOOK_SCRIPT = SKILL_DIR / "hooks" / "claude-hook.sh"
+CODEX_RECALL_COMMAND = f"{shlex.quote(str(SKILL_DIR / 'scripts' / 'memctl'))} hook codex-prompt"
+WORKER_MARKER = "【共享记忆摘要（仅 worker 上下文）】"
+CODEX_MARKER = "【共享记忆摘要】"
+PASSTHROUGH = ("read", "search", "index", "inject", "add", "update", "archive", "forget", "normalize", "regenerate-index")
+EXCLUDES = (".*", "__pycache__/", "*.pyc", "*.tmp", "*.bak*")
+AGENT_NAMES = ("claude-code", "codex", "opencode", "dsh", "agy", "rick")
+# Operations that legitimately change store files without a memory.py receipt: an import,
+# a structural move/restore, the format normalizer, and a Claude hook-captured native edit.
+UNRECEIPTED_OK = {"init", "baseline", "archive", "restore", "forget", "normalize", "claude-edit",
+                 "reattribute", "attest", "resolve-deletion"}
+
+# Credentials never belong in memory. Each pattern is checked on lines a change adds; the
+# OpenClaw corpus plugin redacts with the same list (tests hold the two together).
+SECRET_PATTERNS = [re.compile(p) for p in (
+    r"-----BEGIN [A-Z ]*PRIVATE KEY-----",
+    r"\bsk-(?:ant-)?[A-Za-z0-9_-]{24,}",
+    r"\bgh[pousr]_[A-Za-z0-9]{30,}",
+    r"\bgithub_pat_[A-Za-z0-9_]{30,}",
+    r"\bAKIA[0-9A-Z]{16}\b",
+    r"\bLTAI[0-9A-Za-z]{12,}\b",
+    r"\bxox[baprs]-[A-Za-z0-9-]{10,}",
+    r"\b\d{8,10}:AA[A-Za-z0-9_-]{30,}\b",
+    r"\bctxdb-[A-Za-z0-9]{16,}",
+    r"\bAIza[0-9A-Za-z_-]{35}\b",
+    r"\btvly-[A-Za-z0-9_-]{20,}",
+    r"\btp-[A-Za-z0-9]{30,}",
+    r"\bnsec1[02-9ac-hj-np-z]{50,}",
+    r"(?i)\b(?:api[_-]?key|secret|token|passw(?:or)?d)\b[\"']?\s*[:=]\s*[\"']?[A-Za-z0-9_\-/+=]{24,}",
+)]
+
+
+def now() -> str:
+    return dt.datetime.now().astimezone().isoformat(timespec="seconds")
+
+
+def die(msg: str, code: int = 2) -> None:
+    print(f"memctl: {msg}", file=sys.stderr)
+    raise SystemExit(code)
+
+
+def store_root() -> Path:
+    if not STORE.is_dir():
+        die(f"shared memory directory not found: {STORE}")
+    return STORE.resolve()
+
+
+def secret_hits(text: str) -> list[str]:
+    hits = []
+    for line in text.splitlines():
+        for pat in SECRET_PATTERNS:
+            m = pat.search(line)
+            if m:
+                hits.append(m.group(0)[:8] + "…")
+    return hits
+
+
+def redact(text: str) -> str:
+    for pat in SECRET_PATTERNS:
+        text = pat.sub("[REDACTED]", text)
+    return text
+
+
+# --- attribution -----------------------------------------------------------
+
+def _ancestry() -> list[str]:
+    names, pid = [], os.getppid()
+    for _ in range(16):
+        try:
+            cmd = Path(f"/proc/{pid}/cmdline").read_bytes().replace(b"\0", b" ").decode(errors="replace")
+            stat = Path(f"/proc/{pid}/stat").read_text()
+        except OSError:
+            break
+        names.append(cmd[:300])
+        pid = int(stat.rsplit(")", 1)[1].split()[1])
+        if pid <= 1:
+            break
+    return names
+
+
+def agent_of(cmd: str) -> str | None:
+    """The coding agent a process command line belongs to, if any."""
+    words = cmd.split()
+    if not words:
+        return None
+    exe = Path(words[0]).name
+    script = Path(words[1]).name if len(words) > 1 and exe in ("node", "bun", "python3", "python") else ""
+    # agy is a symlink to the native Antigravity binary. Match the executable only.
+    if exe in ("agy", "antigravity"):
+        return "agy"
+    for agent, marks in (("codex", ("codex",)), ("opencode", ("opencode", ".opencode")), ("dsh", ("dsh",)),
+                         ("claude-code", ("claude",))):
+        if exe in marks or script in marks or any(f"/bin/{m} " in cmd + " " for m in marks):
+            return agent
+        # Node CLIs are often launched as `node .../node_modules/<pkg>/bin.js`, where neither
+        # the executable nor the script basename is the agent. Match the package/dir component
+        # instead (`@deepseek-ai/dsh`, `@openai/codex`, `opencode-ai`, `@anthropic-ai/claude-code`).
+        if any(re.search(rf"(?:^|[/@]){re.escape(mark)}(?:[/.-]|$)", cmd) for mark in marks):
+            return agent
+    return None
+
+
+def detect_agent() -> dict[str, str]:
+    """Who is writing: explicit override, agent env markers, then the nearest agent process.
+
+    The marker order is the same as memory.py's detect_agent: OpenClaw's assistant runs on
+    the claude-cli backend, so OPENCLAW_* must win over CLAUDECODE. Keeping the two tables
+    aligned is what stops a legitimate `memory.py add` from looking like a bypass.
+    """
+    info: dict[str, str] = {}
+    if os.environ.get("AGENT_DISPATCH_TASK_ID"):
+        info["dispatch"] = os.environ["AGENT_DISPATCH_TASK_ID"]
+    override = os.environ.get("MEMCTL_AGENT") or os.environ.get("AGENT_DISPATCH_AGENT")
+    if override:
+        info["agent"] = override
+        return info
+    if os.environ.get("OPENCLAW_AGENT") or os.environ.get("OPENCLAW_SESSION_ID"):
+        info["agent"] = "rick"
+        return info
+    if os.environ.get("DSH_SESSION_ID") or os.environ.get("DSH_PROFILE") or os.environ.get("DSH_HOME"):
+        info["agent"] = "dsh"
+        return info
+    if os.environ.get("CLAUDECODE"):
+        info["agent"] = "claude-code"
+        if os.environ.get("CLAUDE_CODE_SESSION_ID"):
+            info["session"] = os.environ["CLAUDE_CODE_SESSION_ID"]
+        return info
+    marker = os.environ.get("AI_AGENT", "").lower()
+    for agent in AGENT_NAMES:
+        if marker.startswith(agent):
+            info["agent"] = agent
+            return info
+    for cmd in _ancestry():
+        agent = agent_of(cmd)
+        if agent:
+            info["agent"] = agent
+            return info
+    info["agent"] = "unattributed"
+    return info
+
+
+# --- git history (separate git dir, the store is the work tree) -------------
+
+def git(*args: str, check: bool = True, input_text: str | None = None, env_extra: dict | None = None) -> str:
+    env = {**os.environ, "GIT_DIR": str(GIT_DIR), "GIT_WORK_TREE": str(store_root()),
+           "GIT_CONFIG_NOSYSTEM": "1", "GIT_TERMINAL_PROMPT": "0", "LC_ALL": "C"}
+    env.update(env_extra or {})
+    proc = subprocess.run(["git", *args], env=env, text=True, input=input_text,
+                          capture_output=True, cwd=str(store_root()))
+    if check and proc.returncode != 0:
+        die(f"git {' '.join(args)} failed: {proc.stderr.strip()[:400]}")
+    return proc.stdout
+
+
+class StateLock:
+    """Serialises memctl's own git/ledger work. memory.py keeps its own store lock."""
+
+    def __init__(self, timeout: float = 30.0):
+        self.timeout = timeout
+
+    def __enter__(self):
+        STATE.mkdir(parents=True, exist_ok=True)
+        self.handle = (STATE / "memctl.lock").open("a+")
+        deadline = time.monotonic() + self.timeout
+        while True:
+            try:
+                fcntl.flock(self.handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                return self
+            except BlockingIOError:
+                if time.monotonic() > deadline:
+                    die("another memctl run holds the lock; retry shortly", 75)
+                time.sleep(0.2)
+
+    def __exit__(self, *exc):
+        fcntl.flock(self.handle, fcntl.LOCK_UN)
+        self.handle.close()
+
+
+def history_ready() -> bool:
+    return (GIT_DIR / "HEAD").is_file()
+
+
+def _resolved(path: Path) -> Path:
+    try:
+        return path.resolve()
+    except OSError:
+        return path
+
+
+def guard_state_isolation() -> None:
+    """Refuse to write history/ledger when a copied store points at the live state.
+
+    This is the 2026-11-08 incident: `SHARED_MEMORY_DIR` was a throwaway copy while
+    `SHARED_MEMORY_STATE` stayed at the live default, so a test store was committed into the
+    real history and briefly made HEAD a tree that deleted 314 files. A write now requires the
+    state directory to be isolated together with the store, and the history's configured
+    worktree to be this store.
+    """
+    store = _resolved(STORE)
+    if store != _resolved(DEFAULT_STORE):
+        if not os.environ.get("SHARED_MEMORY_STATE"):
+            die("refusing to write live history: SHARED_MEMORY_STATE must be set when "
+                f"SHARED_MEMORY_DIR is not the default store ({STORE})")
+        if _resolved(STATE) == _resolved(DEFAULT_STATE):
+            die("refusing to write live history: SHARED_MEMORY_STATE is still the live state "
+                f"({STATE}); isolate it with SHARED_MEMORY_DIR")
+    if history_ready():
+        configured = git("config", "--get", "core.worktree", check=False).strip()
+        if configured and _resolved(Path(configured)) != store:
+            die(f"refusing to write: history worktree {configured} != store {store}")
+
+
+def init_history() -> bool:
+    """Create the history repo (idempotent). Returns True when it was created now."""
+    if history_ready():
+        return False
+    STATE.mkdir(parents=True, exist_ok=True)
+    os.chmod(STATE, 0o700)
+    subprocess.run(["git", "init", "--quiet", "--bare", str(GIT_DIR)], check=True)
+    git("config", "core.bare", "false")
+    git("config", "core.worktree", str(store_root()))
+    git("config", "core.quotepath", "false")
+    git("config", "gc.auto", "0")
+    (GIT_DIR / "info").mkdir(exist_ok=True)
+    (GIT_DIR / "info" / "exclude").write_text("\n".join(EXCLUDES) + "\n")
+    return True
+
+
+def pending_changes(settle: float = 0.0) -> list[tuple[str, str]]:
+    """(status, path) for changed store files; files touched within `settle` seconds are held back."""
+    out = git("status", "--porcelain=v1", "-z", "--untracked-files=all")
+    items, entries = [], out.split("\0")
+    i = 0
+    while i < len(entries):
+        entry = entries[i]
+        i += 1
+        if not entry:
+            continue
+        code, path = entry[:2], entry[3:]
+        if code[0] == "R":
+            i += 1  # skip the rename source
+        if settle:
+            p = store_root() / path
+            if p.exists() and time.time() - p.stat().st_mtime < settle:
+                continue
+        items.append((code.strip() or "?", path))
+    return items
+
+
+def git_ok(*args: str) -> bool:
+    env = {**os.environ, "GIT_DIR": str(GIT_DIR), "GIT_WORK_TREE": str(store_root()), "GIT_CONFIG_NOSYSTEM": "1"}
+    return subprocess.run(["git", *args], env=env, capture_output=True, cwd=str(store_root())).returncode == 0
+
+
+def added_text(paths: list[str]) -> dict[str, str]:
+    """Lines each path adds relative to HEAD (whole file when it is new)."""
+    out: dict[str, str] = {}
+    for path in paths:
+        full = store_root() / path
+        if not full.is_file():
+            continue
+        if git_ok("cat-file", "-e", f"HEAD:{path}"):
+            diff = git("diff", "--no-color", "-U0", "HEAD", "--", path, check=False)
+            out[path] = "\n".join(l[1:] for l in diff.splitlines() if l.startswith("+") and not l.startswith("+++"))
+        else:
+            out[path] = full.read_text(encoding="utf-8", errors="replace")
+    return out
+
+
+def deleted_md(changes: list[tuple[str, str]]) -> list[str]:
+    """Markdown files that disappeared without a same-named file appearing (archive is a move)."""
+    gone = [p for code, p in changes if code.startswith("D") and p.endswith(".md")]
+    arrived = {Path(p).name for code, p in changes if not code.startswith("D")}
+    return [p for p in gone if Path(p).name not in arrived]
+
+
+def _entry_hash(entry: dict) -> str:
+    """A stable digest of one ledger entry, excluding the digest itself."""
+    payload = {key: value for key, value in entry.items() if key != "hash"}
+    raw = json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:16]
+
+
+def _ledger_lines() -> list[str]:
+    if not LEDGER.is_file():
+        return []
+    return [line for line in LEDGER.read_text(encoding="utf-8").splitlines() if line.strip()]
+
+
+def ensure_ledger_anchor() -> dict:
+    """Pin the pre-upgrade ledger tail once, so a later truncation/rewrite is visible.
+
+    The anchor lives outside the ledger (STATE/ledger.head.json) and is never rewritten to
+    match a shorter ledger. A ledger that existed before this version is blessed as the
+    baseline; entries written afterwards are hash-chained from that baseline.
+    """
+    if HEAD.is_file():
+        try:
+            return json.loads(HEAD.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            pass
+    lines = _ledger_lines()
+    baseline_hash = ""
+    if lines:
+        try:
+            baseline_hash = _entry_hash(json.loads(lines[-1]))
+        except (ValueError, TypeError):
+            baseline_hash = ""
+    anchor = {"baseline_entries": len(lines), "baseline_hash": baseline_hash,
+              "baseline_ts": now(), "last_entries": len(lines),
+              "last_hash": baseline_hash, "last_seq": 0, "last_ts": now()}
+    STATE.mkdir(parents=True, exist_ok=True)
+    tmp = HEAD.with_suffix(".tmp")
+    tmp.write_text(json.dumps(anchor, ensure_ascii=False, sort_keys=True), encoding="utf-8")
+    os.chmod(tmp, 0o600)
+    os.replace(tmp, HEAD)
+    return anchor
+
+
+def ledger_append(entry: dict) -> dict:
+    STATE.mkdir(parents=True, exist_ok=True)
+    anchor = ensure_ledger_anchor()
+    seq = int(anchor.get("last_seq") or 0) + 1
+    entry = {**entry, "seq": seq, "prev": anchor.get("last_hash") or ""}
+    entry["hash"] = _entry_hash(entry)
+    line = json.dumps(entry, ensure_ascii=False, sort_keys=True)
+    with LEDGER.open("a", encoding="utf-8") as handle:
+        handle.write(line + "\n")
+        handle.flush()
+        os.fsync(handle.fileno())
+    anchor.update(last_entries=seq + int(anchor.get("baseline_entries") or 0),
+                  last_hash=entry["hash"], last_seq=seq, last_ts=entry["ts"])
+    tmp = HEAD.with_suffix(".tmp")
+    tmp.write_text(json.dumps(anchor, ensure_ascii=False, sort_keys=True), encoding="utf-8")
+    os.chmod(tmp, 0o600)
+    os.replace(tmp, HEAD)
+    return entry
+
+
+def file_sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def commit(op: str, reason: str, who: dict[str, str], settle: float = 0.0, extra: dict | None = None,
+           wrote: dict[str, str] | None = None,
+           expected_changes: dict[str, str] | None = None) -> dict | None:
+    """Commit pending changes (minus files holding new secrets). Caller holds StateLock.
+
+    `wrote` is memory.py's receipt for the files it just wrote (relative path -> sha256).
+    A commit that changes a topic without a matching receipt is recorded as `unreceipted`
+    even when a named agent ran the snapshot; `verify` reports those by filename without
+    trusting the agent field.
+    """
+    changes = pending_changes(settle)
+    if expected_changes is not None and {path: code for code, path in changes} != expected_changes:
+        die("store changed during forget; refusing to snapshot unexpected changes")
+    held_before = _load_held()
+    if not changes:
+        if held_before and not settle:
+            HELD.write_text("{}")
+        return None
+    paths = [p for _, p in changes]
+    blocked = {p: hits for p, text in added_text(paths).items() if (hits := secret_hits(text))}
+    if expected_changes is not None and blocked:
+        die("forget edit failed the credential scan")
+    commit_paths = [p for p in paths if p not in blocked]
+    # Report a held file once per content version, not on every snapshot.
+    held_now = {p: git("hash-object", "--", p).strip() for p in blocked}
+    newly_held = sorted(p for p, h in held_now.items() if held_before.get(p) != h)
+    if held_now != held_before:
+        HELD.write_text(json.dumps(held_now, indent=1))
+    entry = {"ts": now(), "op": op, "reason": redact(reason)[:300], **who, **(extra or {})}
+    if newly_held:
+        entry["secret_blocked"] = newly_held
+    lost = deleted_md(changes)
+    if lost:
+        entry["md_deleted"] = lost
+    if commit_paths:
+        git("add", "-A", "--", *commit_paths)
+        staged = git("diff", "--cached", "--name-status", "-M").strip()
+        if expected_changes is not None and dict(
+                (path, code) for code, path in (line.split("\t") for line in staged.splitlines())
+        ) != expected_changes:
+            die("unexpected staged changes during forget")
+        if staged:
+            agent = who.get("agent", "unattributed")
+            trailers = "\n".join(f"{k}: {v}" for k, v in sorted(who.items()))
+            msg = f"{op}: {redact(reason)[:200]}\n\n{trailers}\n"
+            if lost:
+                msg += "md-deleted: " + ", ".join(lost) + "\n"
+            git("commit", "--quiet", "--no-verify", "-F", "-", input_text=msg,
+                env_extra={"GIT_AUTHOR_NAME": agent, "GIT_AUTHOR_EMAIL": f"{agent}@agents.local",
+                           "GIT_COMMITTER_NAME": "memctl", "GIT_COMMITTER_EMAIL": "memctl@agents.local"})
+            entry["commit"] = git("rev-parse", "--short=12", "HEAD").strip()
+            entry["tree"] = git("rev-parse", "HEAD^{tree}").strip()
+            staged_paths = [line.split("\t")[-1] for line in staged.splitlines()]
+            entry["files"] = staged_paths
+            receipts = {p: digest for p, digest in (wrote or {}).items() if p in staged_paths}
+            if receipts:
+                entry["wrote"] = receipts
+            if op not in UNRECEIPTED_OK:
+                unreceipted = [p for p in staged_paths if p.endswith(".md")
+                               and (not (store_root() / p).is_file()
+                                    or receipts.get(p) != file_sha256(store_root() / p))]
+                if unreceipted:
+                    entry["unreceipted"] = unreceipted
+    if "commit" not in entry and not newly_held:
+        return None
+    entry = ledger_append(entry)
+    if newly_held:
+        print(f"memctl: NOT committed (looks like a credential): {', '.join(newly_held)}", file=sys.stderr)
+    return entry
+
+
+def _load_held() -> dict[str, str]:
+    try:
+        return json.loads(HELD.read_text())
+    except (OSError, ValueError):
+        return {}
+
+
+# --- commands --------------------------------------------------------------
+
+def cmd_init(_args: list[str]) -> int:
+    guard_state_isolation()
+    with StateLock():
+        created = init_history()
+        entry = commit("baseline", "import existing shared memory into history", {"agent": "memctl"})
+    print(f"history: {GIT_DIR} ({'created' if created else 'exists'})")
+    if entry:
+        print(f"baseline commit {entry.get('commit')} ({len(entry.get('files', []))} files)")
+    return 0
+
+
+def _opt_all(args: list[str], name: str) -> list[str]:
+    values = []
+    while name in args:
+        i = args.index(name)
+        if i + 1 >= len(args):
+            die(f"{name} needs a value")
+        values.append(args[i + 1])
+        del args[i:i + 2]
+    return values
+
+
+def _opt(args: list[str], name: str, default: str | None = None, flag: bool = False):
+    if name in args:
+        i = args.index(name)
+        if flag:
+            del args[i]
+            return True
+        if i + 1 >= len(args):
+            die(f"{name} needs a value")
+        value = args[i + 1]
+        del args[i:i + 2]
+        return value
+    return False if flag else default
+
+
+def cmd_snapshot(args: list[str]) -> int:
+    reason = _opt(args, "--reason", "periodic snapshot")
+    op = _opt(args, "--op", "snapshot")
+    settle = float(_opt(args, "--settle", "0"))
+    quiet = _opt(args, "--quiet", flag=True)
+    if_ready = _opt(args, "--if-ready", flag=True)
+    wrote: dict[str, str] = {}
+    for item in _opt_all(args, "--wrote"):
+        path, sep, digest = item.partition("=")
+        if not sep or not re.fullmatch(r"[A-Za-z0-9_./-]+\.md", path) or ".." in path:
+            die(f"--wrote needs a store-relative .md path and sha256, got {item!r}")
+        wrote[path.removesuffix(".md") + ".md"] = digest
+    who = detect_agent()
+    if _opt(args, "--timer", flag=True):
+        who = {"agent": "unattributed", "via": "snapshot-timer"}
+    elif op != "snapshot":
+        who["via"] = "memory.py"
+    if not re.fullmatch(r"[a-z][a-z-]{0,30}", op):
+        die("--op is a short lowercase word")
+    guard_state_isolation()
+    if not history_ready():
+        if if_ready:
+            return 0
+        die("history not initialised; run `memctl init`")
+    with StateLock(timeout=60):
+        entry = commit(op, reason, who, settle=settle, wrote=wrote)
+    if not quiet:
+        print(json.dumps(entry, ensure_ascii=False) if entry else "nothing to commit")
+    return 0
+
+
+def topic_file(topic: str) -> Path:
+    from memory import structured, topic_path
+
+    if structured(store_root()):
+        return topic_path(store_root(), topic)
+    name = topic.removesuffix(".md")
+    if not re.fullmatch(r"(?:(?:archive|indexes)/)?[A-Za-z0-9][A-Za-z0-9_.-]*", name) or ".." in name:
+        die("topic must be a filename, indexes/filename or archive/filename")
+    return store_root() / f"{name}.md"
+
+
+def memory_py(argv: list[str], *, prompt: str | None = None) -> subprocess.CompletedProcess:
+    env = {**os.environ, "SHARED_MEMORY_DIR": str(STORE)}
+    if prompt is not None:
+        env["SHARED_MEMORY_RECALL"] = "0"
+    return subprocess.run([sys.executable, str(MEMORY_PY), *argv], env=env, text=True,
+                          input=prompt, capture_output=True)
+
+
+def cmd_passthrough(argv: list[str]) -> int:
+    proc = memory_py(argv)
+    sys.stdout.write(proc.stdout)
+    sys.stderr.write(proc.stderr)
+    return proc.returncode
+
+
+def cmd_inject_worker(args: list[str]) -> int:
+    if len(args) != 2:
+        die("usage: memctl inject-worker <cwd> <brief-file>")
+    cwd, brief = args
+    if not shares_worker_memory(Path(cwd), load_wiring()):
+        return 0
+    return cmd_passthrough(worker_recall_args(brief))
+
+
+def worker_recall_args(brief: str) -> list[str]:
+    return ["inject", "--audience", "worker", "--brief-file", brief, "--max-bytes", "2048"]
+
+
+def _deletion_ledger() -> tuple[list[dict], str]:
+    try:
+        entries = [json.loads(line) for line in _ledger_lines()]
+    except ValueError:
+        die("ledger contains a non-JSON line; repair it before resolving deletions")
+    head = git("rev-parse", "HEAD").strip()
+    last = entries[-1].get("commit", "") if entries else ""
+    if not last or git("rev-parse", f"{last}^{{commit}}", check=False).strip() != head:
+        die("history HEAD differs from the last recorded commit")
+    return entries, head
+
+
+def _resolve_deletion(digest: str, reason: str) -> dict:
+    """Append a recovery receipt while the caller holds StateLock."""
+    entries, head = _deletion_ledger()
+    target = next((entry for entry in entries if entry.get("hash") == digest), None)
+    if not target or not target.get("md_deleted") or _entry_hash(target) != digest:
+        die("no matching ledger entry with Markdown deletions")
+    if any(entry.get("op") == "resolve-deletion" and entry.get("resolves") == digest for entry in entries):
+        die("this deletion already has a resolution")
+    commit_id = target.get("commit", "")
+    if not commit_id or not git_ok("merge-base", "--is-ancestor", commit_id, "HEAD"):
+        die("deletion commit is missing from current history")
+    parent = git("rev-parse", f"{commit_id}^", check=False).strip()
+    paths = target["md_deleted"]
+    missing = [path for path in paths if not parent or _commit_bytes(parent, path) is None]
+    if missing:
+        die("missing pre-deletion blobs: " + ", ".join(missing))
+    return ledger_append({"ts": now(), **detect_agent(), "op": "resolve-deletion",
+                          "reason": redact(reason), "resolves": digest, "recoverable_at": parent,
+                          "recoverable_files": len(paths), "files": [], "via": "memctl", "commit": head,
+                          "tree": git("rev-parse", f"{head}^{{tree}}").strip()})
+
+
+def cmd_resolve_deletion(args: list[str]) -> int:
+    reason = (_opt(args, "--reason") or "").strip()
+    if len(args) != 1 or not re.fullmatch(r"[0-9a-f]{16}", args[0]) or not reason:
+        die("usage: memctl resolve-deletion <ledger-hash> --reason R")
+    guard_state_isolation()
+    if not history_ready():
+        die("history not initialised; run `memctl init`")
+    with StateLock():
+        entry = _resolve_deletion(args[0], reason)
+    print(json.dumps(entry, ensure_ascii=False))
+    return 0
+
+
+# --- private historical retention ------------------------------------------
+
+RETENTION_DAYS = {"superseded": 2, "historical": 14}
+RETENTION_ENABLED = STATE / "retention.enabled"
+RETENTION_REPORT = STATE / "retention.json"
+
+
+def private_record(path):
+    """Reject ambiguous headers even when the general reader accepts last-key wins."""
+    from memory import split_frontmatter
+
+    raw = path.read_text(encoding="utf-8")
+    fields, meta, _ = split_frontmatter(raw) or ({}, {}, "")
+    keys = re.findall(r"(?m)^([ \t]*)([\w-]+):", raw[4:].split("\n---\n", 1)[0])
+    scoped = [(bool(indent), key) for indent, key in keys]
+    valid = (not path.is_symlink() and len(scoped) == len(set(scoped))
+             and fields.get("name") == path.stem
+             and meta.get("publish") == "private" and fields.get("publish", "private") == "private")
+    return fields, meta, valid
+
+
+def retention_hold(root, path):
+    """Called again inside both writer locks before any automatic removal."""
+    from memory import NEW_SLUG_RE, lifecycle, topic_in_store, topic_list
+
+    fields, meta, private = private_record(path)
+    status = fields.get("status")
+    if not private:
+        return "missing publish" if "publish" not in meta and "publish" not in fields else "visibility or header"
+    if status not in RETENTION_DAYS or not NEW_SLUG_RE.fullmatch(path.stem):
+        return "lifecycle or slug"
+    if (fields.get("aliases", "[]") != "[]" or fields.get("redirect_to") or meta.get("redirect_to")
+            or fields.get("index_pin") == "true" or "aliases" in meta):
+        return "route review"
+    if status == "superseded":
+        seen = {path.stem}
+        cur_fields, cur_meta = fields, meta
+        while True:
+            successor = cur_fields.get("superseded_by", "")
+            if not NEW_SLUG_RE.fullmatch(successor) or cur_meta.get("superseded_by", successor) != successor:
+                return "missing or inconsistent successor"
+            if successor in seen:
+                return "successor cycle"
+            seen.add(successor)
+            dest = topic_in_store(root, successor)
+            if not dest.is_file() or dest.resolve() != dest:
+                return "missing successor"
+            other, evidence, safe = private_record(dest)
+            if not safe:
+                return "successor must own alias and be active and private"
+            other_lifecycle = lifecycle(other, evidence)
+            if other_lifecycle == "active" and other.get("status", "active") == "active":
+                if path.stem not in topic_list(other, "aliases"):
+                    return "successor must own alias and be active and private"
+                break
+            if other_lifecycle == "superseded" and other.get("status") == "superseded":
+                cur_fields, cur_meta = other, evidence
+                continue
+            return "successor must own alias and be active and private"
+    elif fields.get("superseded_by") or meta.get("superseded_by"):
+        return "route review"
+    stamp = git("log", "-1", "--format=%ct", "HEAD", "--", str(path.relative_to(root))).strip()
+    try:
+        latest = max(float(stamp), dt.datetime.fromisoformat(fields["archived_at"]).timestamp(),
+                     dt.datetime.fromisoformat(meta["updated"]).timestamp())
+    except (KeyError, ValueError, OverflowError, OSError):
+        return "missing or invalid dates"
+    if time.time() - latest < RETENTION_DAYS[status] * 86400:
+        return "cooldown"
+    return ""
+
+
+def retention_inventory(root):
+    from memory import forget_plan, lifecycle, split_frontmatter, topic_files
+
+    rows = []
+    for path in topic_files(root):
+        fields, meta, _ = split_frontmatter(path.read_text(encoding="utf-8")) or ({}, {}, "")
+        status = lifecycle(fields, meta)
+        if status not in RETENTION_DAYS:
+            continue
+        hold = retention_hold(root, path)
+        if not hold:
+            _, edits, refs = forget_plan(root, path.stem)
+            if edits or refs:
+                hold = "index, alias or inbound reference"
+        rows.append(dict(path=str(path.relative_to(root)), status=status, hold=hold, sha256=file_sha256(path)))
+    return rows
+
+
+def cmd_retention(args):
+    from memory import atomic_write, locked, structured
+
+    scheduled = args == ["--scheduled"]
+    if scheduled and not RETENTION_ENABLED.is_file():
+        return 0
+    if args not in ([], ["--apply"], ["--scheduled"]):
+        die("usage: memctl retention [--apply|--scheduled]")
+    guard_state_isolation()
+    root = store_root()
+    if not structured(root) or not history_ready():
+        die("retention requires initialized structured history")
+    with locked(root), StateLock():
+        if pending_changes() or _load_held():
+            die("retention requires clean history and no held files")
+        _, head = _deletion_ledger()
+        rows = retention_inventory(root)
+    ready = [r for r in rows if not r["hold"]]
+    print(f"retention: {len(rows)} retired, {len(ready)} ready, {len(rows)-len(ready)} held")
+    if not args:
+        print(json.dumps(rows, ensure_ascii=False))
+        return 0
+    if ready:
+        if memory_py(["doctor"]).returncode or cmd_verify(["--since", "30"]):
+            die("retention preflight failed")
+    report = dict(started=now(), head=head, rows=rows, deleted=[])
+
+    def save():
+        atomic_write(RETENTION_REPORT, json.dumps(report, indent=2) + "\n", mode=0o600)
+
+    save()
+    if ready:
+        cmd_bundle([])
+        for row in ready[:5 if scheduled else 20]:
+            result = memory_py(["forget", row["path"], "--confirm", "--reason",
+                                f"private {row['status']} retention after {RETENTION_DAYS[row['status']]} days",
+                                "--retire-sha256", row["sha256"], "--retire-head", head])
+            if result.returncode:
+                die(result.stderr or "forget failed")
+            print(result.stdout, end="")
+            with StateLock():
+                expected_parent = head
+                entries, head = _deletion_ledger()
+                deletion, receipt = entries[-2:]
+                if (deletion["op"] != "forget" or deletion["files"] != [row["path"]]
+                        or receipt["op"] != "resolve-deletion" or receipt["resolves"] != deletion["hash"]
+                        or receipt["recoverable_at"] != expected_parent):
+                    die("retention receipt mismatch")
+                report["deleted"].append(dict(path=row["path"], receipt=receipt["hash"],
+                                              restore=receipt["recoverable_at"]))
+                save()
+        if memory_py(["doctor"]).returncode or cmd_verify(["--since", "30"]):
+            die("retention postflight failed")
+    report.update(finished=now(), final_head=head)
+    save()
+    return 0
+
+
+def cmd_forget_topic(args: list[str]) -> int:
+    from memory import atomic_write, forget_plan, locked
+
+    reason = (_opt(args, "--reason") or "").strip()
+    confirmed = _opt(args, "--confirm", flag=True)
+    allow_public = _opt(args, "--allow-public", flag=True)
+    digest = _opt(args, "--retire-sha256")
+    expected_head = _opt(args, "--retire-head")
+    if len(args) != 1 or not reason:
+        die("usage: memory.py forget <topic> --confirm [--allow-public] --reason R")
+    guard_state_isolation()
+    if not history_ready():
+        die("history not initialised; run `memctl init`")
+    root = store_root()
+    with locked(root), StateLock():
+        path, edits, refs = forget_plan(root, args[0], allow_public=allow_public)
+        if refs:
+            print(f"refusing to forget {path.stem}: still referenced", file=sys.stderr)
+            for ref in refs:
+                print(f"  {ref}", file=sys.stderr)
+            return 1
+        if not confirmed:
+            die(f"refusing to forget {path.stem} without --confirm")
+        _, restore_at = _deletion_ledger()
+        if pending_changes():
+            die("store has pending changes; snapshot or resolve them before forgetting")
+        relative = path.relative_to(root).as_posix()
+        if digest is not None or expected_head is not None:
+            if (allow_public or edits or expected_head != restore_at or file_sha256(path) != digest
+                    or retention_hold(root, path) or _load_held()):
+                die("retention plan is stale or unsafe")
+        originals = {file: file.read_bytes().decode("utf-8") for file in (path, *edits)}
+        changes = {relative: "D", **{file.relative_to(root).as_posix(): "M" for file in edits}}
+        who = {**detect_agent(), "via": "memory.py"}
+        message = f"forget {path.stem}: {reason}"
+        entry = None
+        wrote: dict[str, str] = {}
+        try:
+            path.unlink()
+            for file, content in edits.items():
+                atomic_write(file, content)
+            wrote = {file.relative_to(root).as_posix(): file_sha256(file) for file in edits}
+            entry = commit("forget", message, who, wrote=wrote, expected_changes=changes)
+            receipt = _resolve_deletion(entry["hash"], message)
+        except (Exception, SystemExit, KeyboardInterrupt):
+            for file, original in originals.items():
+                atomic_write(file, original)
+            head_now = git("rev-parse", "HEAD").strip()
+            if head_now == restore_at:
+                git("restore", "--staged", "--", *changes)
+            else:
+                try:
+                    if entry is None:
+                        last_entry = None
+                        for raw in reversed(_ledger_lines()):
+                            try:
+                                last_entry = json.loads(raw)
+                                break
+                            except ValueError:
+                                continue
+                        last_commit = (last_entry or {}).get("commit", "")
+                        if last_commit and git("rev-parse", f"{last_commit}^{{commit}}", check=False).strip() == head_now:
+                            entry = last_entry
+                        else:
+                            committed_files = [
+                                line for line in git("diff-tree", "--no-commit-id", "--name-only", "-r", "HEAD").splitlines()
+                                if line.strip()
+                            ] or sorted(changes)
+                            pending = {
+                                "ts": now(),
+                                "op": "forget",
+                                "reason": redact(message)[:300],
+                                **who,
+                                "md_deleted": [relative],
+                                "commit": git("rev-parse", "--short=12", "HEAD").strip(),
+                                "tree": git("rev-parse", "HEAD^{tree}").strip(),
+                                "files": committed_files,
+                            }
+                            if wrote:
+                                pending["wrote"] = wrote
+                            entry = ledger_append(pending)
+                    commit("restore", f"rollback failed {message}", who, extra={"from": restore_at})
+                    # Resolve the recorded deletion even if issuing its original receipt failed.
+                    _resolve_deletion(entry["hash"], f"rolled back {message}")
+                except (Exception, SystemExit) as rb_exc:
+                    last_line = _ledger_lines()[-1:] or ["<empty>"]
+                    status_out = git("status", "--porcelain", check=False).strip()
+                    print(
+                        f"memctl: rollback incomplete ({rb_exc}); "
+                        f"HEAD={head_now} restore_at={restore_at} "
+                        f"ledger_last={last_line[0]} status={status_out!r}",
+                        file=sys.stderr,
+                    )
+            raise
+    print(f"history: {entry['commit']}")
+    print(f"receipt: {receipt['hash']} (resolves {entry['hash']})")
+    for affected in changes:
+        print(f"restore: {sys.executable} {Path(__file__).resolve()} restore {affected} --at {restore_at}")
+    return 0
+
+
+def cmd_log(args: list[str]) -> int:
+    n = _opt(args, "-n", "20")
+    if not history_ready():
+        die("history not initialised; run `memctl init`")
+    topic = str(topic_file(args[0]).relative_to(store_root())) if args else None
+    paths = ["--follow", "--", topic] if topic else []
+    fmt = "%x1e%h %ad %an%x09%s"
+    out = git("log", f"-n{n}", "--date=format-local:%Y-%m-%d %H:%M", f"--format={fmt}", "--name-status", "-M", *paths)
+    for block in out.split("\x1e")[1:]:
+        head, *files = [l for l in block.splitlines() if l.strip()]
+        print(head)
+        for line in files[:8]:
+            print("    " + line)
+        if len(files) > 8:
+            print(f"    … {len(files) - 8} more (memctl show {head.split()[0]})")
+    attestations = []
+    for line in reversed(_ledger_lines()):
+        try:
+            entry = json.loads(line)
+        except ValueError:
+            continue
+        if entry.get("op") == "attest" and (topic is None or topic in entry["wrote"]):
+            attestations.append(entry)
+    for entry in attestations[:int(n)]:
+        print(f"ledger seq {entry['seq']} {entry['ts']} {entry['agent']} attest: {entry['reason']}")
+        for path, digest in entry["wrote"].items():
+            if topic is None or topic == path:
+                print(f"    {path} sha256={digest}")
+    if not out.strip() and not attestations:
+        print("(no history)")
+    return 0
+
+
+def cmd_show(args: list[str]) -> int:
+    if len(args) != 1:
+        die("usage: memctl show <commit>")
+    print(git("show", "--stat", "--patch", "--no-color", args[0]).rstrip())
+    return 0
+
+
+def cmd_restore(args: list[str]) -> int:
+    guard_state_isolation()
+    at = _opt(args, "--at")
+    reason = _opt(args, "--reason", "restore from history")
+    if len(args) != 1 or not at:
+        die("usage: memctl restore <topic> --at <commit> [--reason R]")
+    path = topic_file(args[0])
+    rel = str(path.relative_to(store_root()))
+    with StateLock():
+        commit("snapshot", "drift recorded before restore", {"agent": "unattributed", "via": "pre-restore"})
+        content = subprocess.run(["git", "show", f"{at}:{rel}"], env={**os.environ, "GIT_DIR": str(GIT_DIR)},
+                                 capture_output=True, cwd=str(STATE))
+        if content.returncode != 0:
+            die(f"{rel} does not exist at {at}; restore never deletes, so nothing was changed")
+        tmp = path.with_name(f".{path.name}.restore")
+        tmp.write_bytes(content.stdout)
+        os.chmod(tmp, 0o644)
+        os.replace(tmp, path)
+        entry = commit("restore", f"{reason} ({rel} @ {at})", detect_agent(), extra={"targets": [rel], "from": at})
+    print(f"restored {rel} from {at}" + (f" as {entry['commit']}" if entry else " (already identical)"))
+    print("note: index routes are not changed by restore; run `memory.py doctor`.", file=sys.stderr)
+    return 0
+
+
+def cmd_attest(args: list[str]) -> int:
+    """Append receipts for reviewed snapshot bytes without writing the store."""
+    reason = (_opt(args, "--reason") or "").strip()
+    agent = _opt(args, "--agent")
+    expected = _opt(args, "--expect-sha256")
+    if not reason or not args or any(arg.startswith("-") for arg in args):
+        die("usage: memctl attest --reason R [--agent A] [--expect-sha256 HASH] <topic.md>...")
+    if agent is not None and not agent.strip():
+        die("--agent must not be empty")
+    if expected is not None and (len(args) != 1 or not re.fullmatch(r"[a-fA-F0-9]{64}", expected)):
+        die("--expect-sha256 needs a SHA-256 and exactly one topic")
+    guard_state_isolation()
+    if not history_ready():
+        die("history not initialised; run `memctl init`")
+    root = store_root()
+    with StateLock():
+        head = git("rev-parse", "HEAD").strip()
+        try:
+            recorded_commit = next(
+                (entry["commit"] for entry in map(json.loads, reversed(_ledger_lines()))
+                 if entry.get("commit")), None)
+        except ValueError:
+            die("ledger contains a non-JSON line; repair it before attesting")
+        if not recorded_commit or git("rev-parse", f"{recorded_commit}^{{commit}}").strip() != head:
+            die("history HEAD differs from the last recorded commit")
+        wrote = {}
+        for arg in args:
+            path = (root / Path(arg).expanduser()).resolve()
+            if not path.is_relative_to(root) or Path(arg).suffix != ".md" or path.suffix != ".md":
+                die(f"attest needs an in-store .md path: {arg!r}")
+            relative = path.relative_to(root).as_posix()
+            if not path.is_file():
+                die(f"topic not found: {relative}")
+            try:
+                digest = file_sha256(path)
+            except OSError as exc:
+                die(f"cannot hash topic {relative}: {exc}")
+            if expected is not None and digest != expected.lower():
+                die(f"SHA-256 mismatch for {relative}")
+            committed = _commit_bytes(head, relative)
+            if committed is None or hashlib.sha256(committed).hexdigest() != digest:
+                die(f"current bytes differ from the history snapshot: {relative}")
+            wrote[relative] = digest
+        attribution = detect_agent()
+        if agent is not None:
+            attribution["agent"] = agent.strip()
+        entry = ledger_append({
+            "ts": now(), **attribution, "op": "attest", "reason": redact(reason),
+            "files": [], "wrote": wrote, "via": "memctl",
+            "commit": head, "tree": git("rev-parse", f"{head}^{{tree}}").strip(),
+        })
+    print(json.dumps(entry, ensure_ascii=False))
+    return 0
+
+
+def cmd_reattribute(args: list[str]) -> int:
+    """Append a correction entry for ledger writes attributed to `unattributed`.
+
+    The ledger stays append-only: the original lines are untouched, and `verify` accepts a
+    later reattribution for the same path. No store file is changed.
+    """
+    guard_state_isolation()
+    agent = (_opt(args, "--agent") or detect_agent().get("agent") or "unattributed").strip()
+    reason = _opt(args, "--reason", "correct unattributed ledger attribution")
+    paths = [p for p in args if not p.startswith("-")]
+    if not history_ready():
+        die("history not initialised; run `memctl init`")
+    with StateLock(timeout=60):
+        entries: list[dict] = []
+        for line in _ledger_lines():
+            try:
+                entries.append(json.loads(line))
+            except ValueError:
+                die("ledger contains a non-JSON line; repair it before reattributing")
+        latest: dict[str, dict] = {}
+        for entry in entries:
+            changed = (list(entry.get("files") or []) + list((entry.get("wrote") or {}))
+                       + list(entry.get("targets") or []))
+            for path in dict.fromkeys(changed):
+                latest[path] = entry
+        if paths:
+            targets = []
+            for path in paths:
+                path = path.removeprefix("./")
+                if path.startswith("archive/") or ".." in Path(path).parts or not path.endswith(".md"):
+                    die(f"reattribute needs an active store-relative .md path, got {path!r}")
+                if not (store_root() / path).is_file():
+                    die(f"topic not found: {path}")
+                targets.append(path)
+        else:
+            targets = [path for path, entry in latest.items()
+                       if path.endswith(".md") and not path.startswith("archive/")
+                       and (store_root() / path).is_file()
+                       and entry.get("agent") in (None, "", "unattributed")]
+        targets = list(dict.fromkeys(targets))
+        todo = [path for path in targets
+                if latest.get(path, {}).get("agent") in (None, "", "unattributed")]
+        if not todo:
+            print("nothing to reattribute")
+            return 0
+        entry = {"ts": now(), "op": "reattribute", "reason": reason[:300], "agent": agent,
+                 "via": "memctl", "targets": todo,
+                 "commit": git("rev-parse", "--short=12", "HEAD").strip(),
+                 "tree": git("rev-parse", "HEAD^{tree}").strip()}
+        entry = ledger_append(entry)
+    print(f"reattribute: {len(todo)} topic(s) -> {agent} (ledger seq {entry['seq']}, no files changed)")
+    return 0
+
+
+def _parse_ts(value: str | None) -> float | None:
+    try:
+        return dt.datetime.fromisoformat(value or "").timestamp()
+    except (TypeError, ValueError):
+        return None
+
+
+def _changed_paths(commit: str) -> list[str]:
+    out = git("diff-tree", "--root", "--no-commit-id", "--name-status", "-r", commit, check=False)
+    paths = []
+    for line in out.splitlines():
+        parts = line.split("\t")
+        if len(parts) >= 2:
+            paths.append(parts[-1])
+    return paths
+
+
+def _commit_bytes(commit: str, path: str) -> bytes | None:
+    env = {**os.environ, "GIT_DIR": str(GIT_DIR), "GIT_CONFIG_NOSYSTEM": "1"}
+    proc = subprocess.run(["git", "show", f"{commit}:{path}"], env=env,
+                          capture_output=True, cwd=str(STATE))
+    return proc.stdout if proc.returncode == 0 else None
+
+
+def _reflog_rewrites(anchor: dict) -> list[dict]:
+    """Resets/rewrites newer than the ledger anchor. The anchor is the migration baseline:
+    history before it (including the 2026-11-08 incident) is reported once in the report,
+    not forever by verify. Anything after it must show up here."""
+    started = _parse_ts(anchor.get("baseline_ts"))
+    out = git("reflog", "--date=iso", "--format=%gd%x09%gs", check=False)
+    found = []
+    for line in out.splitlines():
+        selector, _, subject = line.partition("\t")
+        match = re.search(r"@\{([^}]+)\}", selector)
+        when = _parse_ts(match[1] if match else None)
+        if when is None or (started is not None and when < started):
+            continue
+        if re.match(r"(reset|rebase|filter-branch|commit \(amend\))", subject):
+            found.append({"kind": "history-reset", "file": "history.git",
+                          "detail": f"{selector}: {subject}"})
+    return found
+
+
+def _ledger_problems() -> list[dict]:
+    """Verify the hash chain and the external anchor without trusting either side alone."""
+    if not HEAD.is_file():
+        return []
+    try:
+        anchor = json.loads(HEAD.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return [{"kind": "ledger-rewritten", "file": "ledger.head.json", "detail": "unreadable anchor"}]
+    lines = _ledger_lines()
+    baseline = int(anchor.get("baseline_entries") or 0)
+    problems: list[dict] = []
+    if len(lines) < baseline:
+        problems.append({"kind": "ledger-rewritten", "file": "ledger.jsonl",
+                         "detail": f"{len(lines)} entries < baseline {baseline}"})
+        return problems
+    if baseline:
+        try:
+            first = json.loads(lines[baseline - 1])
+        except (ValueError, TypeError):
+            first = None
+        if first is None or _entry_hash(first) != anchor.get("baseline_hash"):
+            problems.append({"kind": "ledger-rewritten", "file": "ledger.jsonl",
+                             "detail": f"baseline entry {baseline} no longer matches the anchor"})
+    prev, expected = anchor.get("baseline_hash") or "", 1
+    for index, line in enumerate(lines[baseline:], baseline + 1):
+        try:
+            entry = json.loads(line)
+        except (ValueError, TypeError):
+            problems.append({"kind": "ledger-rewritten", "file": "ledger.jsonl",
+                             "detail": f"line {index} is not JSON"})
+            prev, expected = "", expected + 1
+            continue
+        if entry.get("seq") != expected:
+            problems.append({"kind": "ledger-rewritten", "file": "ledger.jsonl",
+                             "detail": f"line {index} seq {entry.get('seq')} != {expected}"})
+        if entry.get("prev") != prev:
+            problems.append({"kind": "ledger-rewritten", "file": "ledger.jsonl",
+                             "detail": f"line {index} prev does not match the previous hash"})
+        if entry.get("hash") != _entry_hash(entry):
+            problems.append({"kind": "ledger-rewritten", "file": "ledger.jsonl",
+                             "detail": f"line {index} hash does not match its content"})
+        prev = entry.get("hash") or ""
+        expected += 1
+    if len(lines) != int(anchor.get("last_entries") or 0):
+        problems.append({"kind": "ledger-rewritten", "file": "ledger.jsonl",
+                         "detail": f"{len(lines)} entries != anchor {anchor.get('last_entries')}"})
+    if prev != (anchor.get("last_hash") or ""):
+        problems.append({"kind": "ledger-rewritten", "file": "ledger.jsonl",
+                         "detail": "last hash does not match the external anchor"})
+    return problems
+
+
+def cmd_verify(args: list[str]) -> int:
+    """Report store changes with no matching memory.py write, by filename.
+
+    Three signals, none of them keyed on the agent name:
+      * a work-tree file with no commit yet;
+      * a commit whose changed .md files have no receipt hash from `memory.py`
+        (`memctl snapshot` of a hand-written file is caught here even when a named
+        agent runs it);
+      * history/ledger tampering: a commit tree or ledger line that disagrees with
+        the recorded hash chain/anchor, a ref reset, or a HEAD that moved without
+        a ledger entry.
+    """
+    since_days = float(_opt(args, "--since", "7"))
+    as_json = _opt(args, "--json", flag=True)
+    quiet = _opt(args, "--quiet", flag=True)
+    if since_days <= 0:
+        die("--since must be a positive number of days")
+    if not history_ready():
+        die("history not initialised; run `memctl init`")
+    cutoff = time.time() - since_days * 86400
+    bypasses: list[dict] = []
+    for status, path in pending_changes():
+        bypasses.append({"kind": "uncommitted", "file": path, "status": status})
+
+    entries: list[dict] = []
+    unattributed: list[tuple[dict, str]] = []
+    receipt_hashes: dict[str, set[str]] = {}
+    latest_change: dict[str, dict] = {}
+    reattributed: dict[str, int] = {}
+    if LEDGER.is_file():
+        for line in LEDGER.read_text(encoding="utf-8").splitlines():
+            try:
+                entry = json.loads(line)
+            except (ValueError, TypeError):
+                bypasses.append({"kind": "ledger-rewritten", "file": "ledger.jsonl",
+                                 "detail": "a ledger line is not JSON"})
+                continue
+            ts = _parse_ts(entry.get("ts"))
+            if ts is None or ts < cutoff:
+                continue
+            entries.append(entry)
+            for path, digest in (entry.get("wrote") or {}).items():
+                receipt_hashes.setdefault(path, set()).add(digest)
+            if entry.get("op") == "reattribute":
+                for path in entry.get("targets") or []:
+                    reattributed[path] = max(reattributed.get(path, 0), int(entry.get("seq") or 0))
+            for path in entry.get("files") or []:
+                latest_change[path] = entry
+                if entry.get("agent") in (None, "", "unattributed"):
+                    unattributed.append((entry, path))
+
+    # Report a file only while its latest change is still unreceipted: a later receipted write
+    # repairs an earlier bypass, and an earlier receipt for the same content repairs a later
+    # unattributed snapshot that restored that content. The hash comparison, not the agent name,
+    # decides; an untouched hand edit is still reported.
+    for entry, path in unattributed:
+        if reattributed.get(path, 0) > int(entry.get("seq") or 0):
+            continue
+        if latest_change.get(path) is not entry:
+            continue
+        commit = entry.get("commit")
+        if not commit:
+            bypasses.append({"kind": "unattributed", "file": path, "ts": entry.get("ts"),
+                             "commit": commit, "op": entry.get("op")})
+            continue
+        resolved = git("rev-parse", f"{commit}^{{commit}}", check=False).strip()
+        if not resolved:
+            continue  # the history-reset signal below names the missing commit
+        content_hash = hashlib.sha256(_commit_bytes(resolved, path) or b"").hexdigest()
+        receipts = entry.get("wrote") or {}
+        if path in receipts and content_hash == receipts[path]:
+            continue
+        if content_hash in receipt_hashes.get(path, set()):
+            continue
+        bypasses.append({"kind": "unattributed", "file": path, "ts": entry.get("ts"),
+                         "commit": commit, "op": entry.get("op")})
+
+    head = git("rev-parse", "HEAD", check=False).strip()
+    for entry in entries:
+        commit = entry.get("commit")
+        if not commit:
+            continue
+        resolved = git("rev-parse", f"{commit}^{{commit}}", check=False).strip()
+        if not resolved:
+            bypasses.append({"kind": "history-reset", "file": "history.git",
+                             "detail": f"ledger commit {commit} is missing"})
+            continue
+        if head and not git_ok("merge-base", "--is-ancestor", resolved, head):
+            bypasses.append({"kind": "history-reset", "file": "history.git",
+                             "detail": f"ledger commit {commit} is not an ancestor of HEAD"})
+        if entry.get("tree"):
+            actual_tree = git("rev-parse", f"{resolved}^{{tree}}", check=False).strip()
+            if actual_tree != entry["tree"]:
+                bypasses.append({"kind": "tree-mismatch", "file": "history.git",
+                                 "detail": f"{commit} tree {actual_tree} != ledger {entry['tree']}"})
+        # Legacy entries predate receipts and the hash chain; only new entries are judged.
+        if entry.get("seq") is None or entry.get("op") in UNRECEIPTED_OK:
+            continue
+        receipts = entry.get("wrote") or {}
+        for path in _changed_paths(resolved):
+            if not path.endswith(".md"):
+                continue
+            content_hash = hashlib.sha256(_commit_bytes(resolved, path) or b"").hexdigest()
+            expected = receipts.get(path)
+            if expected and content_hash == expected:
+                continue
+            if latest_change.get(path) is not entry:
+                continue
+            if content_hash in receipt_hashes.get(path, set()):
+                continue
+            bypasses.append({"kind": "unreceipted", "file": path, "ts": entry.get("ts"),
+                             "commit": commit, "op": entry.get("op")})
+
+    if LEDGER.is_file():
+        chain = _ledger_problems()
+        bypasses.extend(chain)
+        if HEAD.is_file():
+            try:
+                anchor = json.loads(HEAD.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                anchor = {}
+            bypasses.extend(_reflog_rewrites(anchor))
+    lines = _ledger_lines()
+    if lines:
+        try:
+            last = json.loads(lines[-1])
+        except (ValueError, TypeError):
+            last = {}
+        last_commit = git("rev-parse", f"{last.get('commit', '')}^{{commit}}", check=False).strip()
+        if last_commit and head and last_commit != head:
+            bypasses.append({"kind": "history-head-moved", "file": "history.git",
+                             "detail": f"HEAD {head[:12]} != last ledger commit {last_commit[:12]}"})
+
+    if as_json:
+        print(json.dumps({"status": "BYPASS" if bypasses else "OK",
+                          "since_days": since_days, "bypasses": bypasses}, ensure_ascii=False))
+    elif not quiet:
+        for item in bypasses:
+            if item["kind"] == "uncommitted":
+                print(f"UNRECORDED   {item['file']} ({item['status']}; no memctl commit yet)")
+            elif item["kind"] == "unattributed":
+                print(f"UNATTRIBUTED {item['ts']} {item['file']} "
+                      f"({item.get('op') or 'snapshot'} {item.get('commit') or '?'})")
+            elif item["kind"] == "unreceipted":
+                print(f"UNRECEIPTED  {item.get('ts')} {item['file']} "
+                      f"({item.get('op') or 'snapshot'} {item.get('commit') or '?'}; no memory.py receipt)")
+            else:
+                print(f"{item['kind'].upper().replace('-', ' '):12} {item.get('file')} ({item.get('detail')})")
+        print(f"verify: {len(bypasses)} direct-write signal(s) in the last {since_days:g} day(s)")
+    return 1 if bypasses else 0
+
+def vector_view_path() -> Path:
+    return Path(os.environ.get("SHARED_MEMORY_VECTOR_VIEW") or DEFAULT_VECTOR_VIEW).expanduser()
+
+
+def vector_sources(root: Path, limit: int):
+    """Filter and project the same source bytes, even across atomic replacements."""
+    from memory import lifecycle, split_frontmatter, structured, topic_files
+
+    is_structured = structured(root)
+    selected = 0
+    for page in topic_files(root):
+        if not is_structured and limit and selected >= limit:
+            break
+        data = page.read_bytes()
+        if is_structured:
+            # Match read_text's universal newlines only for lifecycle parsing.
+            text = data.decode("utf-8").replace("\r\n", "\n").replace("\r", "\n")
+            parsed = split_frontmatter(text)
+            if not parsed or lifecycle(parsed[0], parsed[1]) != "active":
+                continue
+        # Preserve validation of structured sources beyond a requested limit.
+        if not limit or selected < limit:
+            yield page, vector_bytes(page, data)
+            selected += 1
+
+
+def vector_bytes(page: Path, data: bytes) -> bytes:
+    from memory import current_body
+
+    if page.parent.parent.name != "topics":
+        return data
+    text = data.decode("utf-8")
+    current = current_body(text)
+    return (current + "\n").encode() if current != text.rstrip() else data
+
+
+def _sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def cmd_index_view(args: list[str]) -> int:
+    """Build a real-file copy of the active store for OpenClaw's extraPaths.
+
+    OpenClaw 2026.7.1-2 skips symlinks at the extraPath root and inside the walk,
+    so the view is a real copy. It is atomic (temp directory + rename), excludes
+    the store index and archive, and never writes inside the store or the repo.
+    """
+    output = Path(_opt(args, "--output", str(vector_view_path()))).expanduser()
+    limit = int(_opt(args, "--limit", "0"))
+    check = _opt(args, "--check", flag=True)
+    as_json = _opt(args, "--json", flag=True)
+    print_config = _opt(args, "--print-config", flag=True)
+    quiet = _opt(args, "--quiet", flag=True)
+    root = store_root()
+    if _within(output, root) or _within(root, output):
+        die("vector view must live outside the shared store and cannot contain it")
+    if limit < 0:
+        die("--limit must be non-negative")
+    pages = []
+    content = {}
+    for page, data in vector_sources(root, limit):
+        pages.append(page)
+        content[page.name] = data
+    desired = {name: hashlib.sha256(data).hexdigest() for name, data in content.items()}
+    if len(desired) != len(pages):
+        die("duplicate slug in vector sources")
+    manifest_path = output / "manifest.json"
+    current: dict[str, str] = {}
+    if manifest_path.is_file():
+        try:
+            current = {row["file"]: row["sha256"] for row in json.loads(manifest_path.read_text())["topics"]}
+        except (OSError, ValueError, KeyError, TypeError):
+            current = {}
+    if check:
+        stale = sorted(name for name, digest in desired.items()
+                       if name in current and current[name] != digest)
+        missing = sorted(name for name in desired if name not in current)
+        extra = sorted(name for name in current if name not in desired)
+        # The manifest is a receipt, not evidence that the indexed files still
+        # exist or contain those bytes. Validate the actual view as well.
+        for name, digest in desired.items():
+            path = output / name
+            if not path.is_file() or path.is_symlink():
+                missing.append(name)
+            elif _sha256(path) != digest:
+                stale.append(name)
+        extra += [path.name for path in output.glob("*.md") if path.name not in desired]
+        stale, missing, extra = sorted(set(stale)), sorted(set(missing)), sorted(set(extra))
+        result = {"status": "STALE" if stale or extra or missing else "OK",
+                  "output": str(output), "count": len(desired),
+                  "stale": stale, "missing": missing, "extra": extra}
+        if as_json:
+            print(json.dumps(result, ensure_ascii=False))
+        elif not quiet:
+            for name in stale:
+                print(f"STALE {name}")
+            for name in missing:
+                print(f"MISSING {name}")
+            for name in extra:
+                print(f"EXTRA {name}")
+            print(f"index-view: {result['status']} ({len(desired)} topics at {output})")
+        return 1 if result["status"] == "STALE" else 0
+
+    if current == desired and set(output.glob("*.md")) == {output / name for name in desired} and all(
+        not (output / name).is_symlink() and _sha256(output / name) == digest
+        for name, digest in desired.items()
+    ):
+        if print_config:
+            print(json.dumps({"agents": {"defaults": {"memorySearch": {"extraPaths": [str(output)]}}}}))
+        if as_json:
+            print(json.dumps({"status": "OK", "output": str(output), "count": len(desired),
+                              "manifest": str(manifest_path)}))
+        elif not quiet:
+            print(f"index-view: unchanged ({len(desired)} topics at {output})")
+        return 0
+    output.parent.mkdir(parents=True, exist_ok=True)
+    tmp = output.with_name(f".{output.name}.tmp-{os.getpid()}")
+    old = output.with_name(f".{output.name}.old-{os.getpid()}")
+    for path in (tmp, old):
+        if path.exists():
+            shutil.rmtree(path)
+    tmp.mkdir(mode=0o700)
+    topics = []
+    for page in pages:
+        target = tmp / page.name
+        existing = output / page.name
+        if existing.is_file() and not existing.is_symlink() and _sha256(existing) == desired[page.name]:
+            shutil.copy2(existing, target)
+        else:
+            target.write_bytes(content[page.name])
+        os.chmod(target, 0o644)
+        topic = {"file": page.name, "sha256": desired[page.name], "bytes": target.stat().st_size}
+        if page.parent.parent.name == "topics":
+            from memory import split_frontmatter
+
+            _, meta, _ = split_frontmatter(content[page.name].decode())
+            topic.update(topic_id=page.stem, type=meta["type"], scope=meta["scope"], updated=meta.get("updated", ""))
+        topics.append(topic)
+    manifest = {"generated_at": now(), "source": str(root), "count": len(topics),
+                "limit": limit, "topics": topics}
+    (tmp / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n")
+    os.chmod(tmp / "manifest.json", 0o600)
+    if output.exists():
+        os.replace(output, old)
+    try:
+        os.replace(tmp, output)
+    except BaseException:
+        if old.exists():
+            os.replace(old, output)
+        raise
+    if old.exists():
+        shutil.rmtree(old)
+    if print_config:
+        print(json.dumps({"agents": {"defaults": {"memorySearch": {"extraPaths": [str(output)]}}}}))
+    if as_json:
+        print(json.dumps({"status": "OK", "output": str(output), "count": len(topics),
+                          "manifest": str(output / "manifest.json")}, ensure_ascii=False))
+    elif not quiet:
+        print(f"index-view: {len(topics)} real files at {output}")
+        if print_config:
+            print(f"extraPaths: {output}")
+    return 0
+
+
+def cmd_bundle(args: list[str]) -> int:
+    guard_state_isolation()
+    keep = int(_opt(args, "--keep", "14"))
+    if not history_ready():
+        die("history not initialised; run `memctl init`")
+    BUNDLES.mkdir(parents=True, exist_ok=True)
+    with StateLock():
+        target = BUNDLES / f"history-{dt.date.today().isoformat()}.bundle"
+        git("bundle", "create", str(target) + ".tmp", "--all")
+        os.replace(str(target) + ".tmp", target)
+        os.chmod(target, 0o600)
+    bundles = sorted(BUNDLES.glob("history-*.bundle"))
+    for old in bundles[:-keep]:
+        old.unlink()  # generated backups only; the history repo itself is never pruned
+    print(f"bundle {target} ({target.stat().st_size // 1024}KB), keeping {min(keep, len(bundles))}")
+    return 0
+
+
+# --- wiring: where each agent looks, per working directory -------------------
+
+def load_wiring() -> dict:
+    try:
+        return json.loads(WIRING.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def xp(path: str) -> Path:
+    return Path(os.path.expandvars(os.path.expanduser(path)))
+
+
+def contexts(wiring: dict) -> dict[str, dict]:
+    """Working directories agents are started in. `shared: true` contexts use the shared store;
+    `shared: false` ones (an OpenClaw workspace) keep their own memory and never get its index."""
+    return {name: {**ctx, "cwd": xp(ctx["cwd"])} for name, ctx in (wiring.get("contexts") or {}).items()
+            if isinstance(ctx, dict) and ctx.get("cwd")}
+
+
+def claude_project_memory(cwd: Path) -> Path:
+    """Claude Code's project-scoped auto-memory directory for sessions started in `cwd`."""
+    return HOME / ".claude" / "projects" / re.sub(r"[^A-Za-z0-9]", "-", str(cwd)) / "memory"
+
+
+def isolated_context(cwd: Path, wiring: dict) -> str | None:
+    """Name of the separate-memory context `cwd` lies in (itself or below), if any."""
+    for name, ctx in contexts(wiring).items():
+        if not ctx.get("shared", True) and _within(cwd, ctx["cwd"]):
+            return name
+    for raw in wiring.get("no_inject_under") or []:
+        if _within(cwd, xp(raw)):
+            return raw
+    return None
+
+
+def shares_worker_memory(cwd: Path, wiring: dict) -> bool:
+    return (not isolated_context(cwd, wiring)
+            and any(ctx.get("shared", True) and _within(cwd, ctx["cwd"])
+                    for ctx in contexts(wiring).values()))
+
+
+def _within(path: Path, root: Path) -> bool:
+    try:
+        return path.resolve() == root.resolve() or path.resolve().is_relative_to(root.resolve())
+    except (OSError, ValueError):
+        return False
+
+
+def start_output(cwd: Path, wiring: dict) -> str:
+    """What the Claude SessionStart hook prints for a session started in `cwd`."""
+    if isolated_context(cwd, wiring):
+        return ""  # e.g. OpenClaw's workspace: its assistant keeps its own (public) memory
+    out = []
+    try:
+        status = json.loads(STATUS.read_text())
+        if status.get("status") == "FAIL":
+            out.append(f"[shared-memory] wiring self-check FAILED at {status.get('ts')}: "
+                       f"{', '.join(status.get('fail', []))}. Run `{Path(__file__).resolve()} doctor`.")
+    except (OSError, ValueError):
+        pass
+    native = _same(claude_project_memory(cwd), STORE)  # Claude Code already injects this index here
+    if not native and os.environ.get("SHARED_MEMORY_INJECT", "1") != "0" and (STORE / "MEMORY.md").is_file():
+        index = (STORE / "MEMORY.md").read_text(encoding="utf-8").splitlines()[:200]
+        out.append(f"Shared agent memory index ({STORE}/MEMORY.md; topic bodies are read on demand):\n\n"
+                   + "\n".join(index))
+    return "\n\n".join(out)
+
+
+def _norm_line(line: str) -> str:
+    return re.sub(r"\s+", " ", line.strip().lstrip("-*>#| ").strip())
+
+
+def shared_text_in(cwd: Path, names: list[str], min_chars: int = 40) -> list[str]:
+    """`file:line -> topic` for every line of `cwd`'s listed files that repeats a shared topic line."""
+    if not names or not STORE.is_dir():
+        return []
+    # The projection deliberately repeats public topics. Keep the diagnostic
+    # focused on private/legacy/invalid topics after the public-store migration.
+    sys.path.insert(0, str(SKILL_DIR / "scripts"))
+    from memory import lifecycle, metadata_problems, missing_metadata, split_frontmatter, topic_files
+
+    shared: dict[str, str] = {}
+    for topic in topic_files(STORE, legacy_archive=True):
+        text = topic.read_text(encoding="utf-8", errors="replace")
+        try:
+            parsed = split_frontmatter(text)
+        except ValueError:
+            parsed = None
+        if parsed:
+            fields, meta, _ = parsed
+            if ((meta.get("publish") or fields.get("publish")) == "public"
+                    and lifecycle(fields, meta) == "active"
+                    and (meta.get("status") or fields.get("status")) != "stale"
+                    and not missing_metadata(fields, meta) and not metadata_problems(fields, meta)):
+                continue
+        for line in text.splitlines():
+            key = _norm_line(line)
+            if len(key) >= min_chars:
+                shared.setdefault(key, topic.name)
+    hits = []
+    for name in names:
+        path = cwd / name
+        if path.is_file():
+            for i, line in enumerate(path.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+                if _norm_line(line) in shared:
+                    hits.append(f"{name}:{i} -> {shared[_norm_line(line)]}")
+    return hits
+
+
+# --- doctor ----------------------------------------------------------------
+
+def _same(a: Path, b: Path) -> bool:
+    try:
+        return a.exists() and a.resolve() == b.resolve()
+    except OSError:
+        return False
+
+
+def _run(cmd: list[str], timeout: int = 60, cwd: Path | str | None = None, env: dict | None = None) -> tuple[int, str]:
+    try:
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, cwd=str(cwd or HOME), env=env)
+        return proc.returncode, proc.stdout + proc.stderr
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        return 127, str(exc)
+
+
+def dispatch_env() -> dict[str, str]:
+    """The environment a dispatched (headless) agent starts with: a systemd unit, so only
+    HOME and PATH — no DSH_HOME, CODEX_HOME, XDG_* or agent markers from this shell."""
+    return {"HOME": str(HOME), "PATH": os.environ.get("PATH", "/usr/local/bin:/usr/bin:/bin"),
+            "LANG": "C.UTF-8", "TZ": os.environ.get("TZ", "UTC")}
+
+
+def _launcher_words(path: Path) -> list[list[str]]:
+    """The shell words on each line of a launcher script, continuations joined."""
+    try:
+        text = path.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return []
+    if "\x00" in text[:1024]:
+        return []
+    rows = []
+    for line in re.sub(r"\\\r?\n", " ", text).splitlines():
+        try:
+            words = shlex.split(line, comments=True)
+        except ValueError:
+            continue
+        if words:
+            rows.append(words)
+    return rows
+
+
+def _node_cli(binary: str) -> tuple[Path | None, str]:
+    """(package directory, node executable) for a Node CLI found on PATH.
+
+    A CLI may be a shell wrapper that execs a pinned Node and the package's JS
+    entry (dsh pins Node 24 while the host's default node is older). Follow the
+    wrapper: taking its parent as the package would read an unrelated
+    package.json, such as the user's ~/package.json, and import from the wrong
+    tree.
+    """
+    found = shutil.which(binary)
+    if not found:
+        return None, "node"
+    path = Path(found).resolve()
+    node = shutil.which("node") or "node"
+    targets = [path] if path.suffix == ".js" else []
+    for words in _launcher_words(path):
+        for word in words:
+            name = Path(word).name
+            if name == "node" or re.fullmatch(r"node(?:js)?-?\d+(?:\.\d+)*", name):
+                if os.access(word, os.X_OK) or shutil.which(word):
+                    node = word
+            if word.endswith(".js"):
+                target = Path(word)
+                if not target.is_absolute():
+                    target = path.parent / target
+                if target.is_file():
+                    targets.append(target.resolve())
+    for target in targets:
+        for parent in target.parents:
+            if "node_modules" in parent.parts and (parent / "package.json").is_file():
+                return parent, node
+    return None, node
+
+
+def _dsh_profile_tree(profile: str, env: dict) -> tuple[list[dict], str]:
+    """The composed plugin rows of a dsh profile (`dsh --profile P --dump-config`, no model)."""
+    rc, out = _run(["dsh", "--profile", profile, "--dump-config"], timeout=90, env=env)
+    if rc != 0:
+        return [], out.strip()[-200:]
+    try:
+        import yaml  # optional: only this check needs it
+    except ImportError:
+        return [], "PyYAML is not installed"
+
+    class Loader(yaml.SafeLoader):
+        pass
+    Loader.add_multi_constructor("tag:yaml.org,2002:js", lambda *_: None)
+    Loader.add_multi_constructor("!", lambda *_: None)
+    try:
+        rows = yaml.load(out, Loader=Loader) or []
+    except yaml.YAMLError as exc:
+        return [], f"unparseable dump: {exc}"[:200]
+    return rows if isinstance(rows, list) else [], ""
+
+
+def _dsh_mounted(rows: list, plugin: str, path: tuple = ()) -> list[tuple[str, dict]]:
+    """(where, config) for every enabled row of `plugin`, top level or inside an agent preset."""
+    found = []
+    for row in rows:
+        if not isinstance(row, dict) or row.get("disabled"):
+            continue
+        cfg = row.get("config")
+        if row.get("id") == plugin:
+            found.append(("/".join(path) or "top", cfg if isinstance(cfg, dict) else {}))
+        nested = cfg.get("plugins") if isinstance(cfg, dict) else cfg if isinstance(cfg, list) else None
+        if nested:
+            found += _dsh_mounted(nested, plugin, (*path, str(row.get("id"))))
+    return found
+
+
+def _dsh_discovery(cwd: Path, env: dict) -> tuple[list[str], list[str], str]:
+    """dsh's own instruction discovery and default skill roots for `cwd` under `env`."""
+    pkg, node = _node_cli("dsh")
+    if not pkg:
+        return [], [], "dsh not on PATH"
+    # Bare specifiers resolve from the CLI's package directory, which also finds
+    # dependencies npm hoisted above it; absolute file URLs would bake in a layout.
+    js = ("const i=await import('@deepseek-ai/dsh-agent-instructions');"
+          "const h=await import('@deepseek-ai/dsh-home-paths');"
+          f"const files=(await i.discoverBaselineInstructionFiles({{cwd:{json.dumps(str(cwd))}}})).map(f=>f.absolutePath);"
+          "const p=await import('node:path');"
+          "console.log(JSON.stringify({files,roots:[p.join(h.resolveDshHome(),'skills'),p.join(h.resolveAgentsHome(),'skills')]}))")
+    rc, out = _run([node, "--input-type=module", "-e", js], timeout=30, cwd=pkg, env=env)
+    try:
+        data = json.loads(out.strip().splitlines()[-1])
+        return data["files"], data["roots"], ""
+    except (ValueError, IndexError, KeyError, TypeError):
+        return [], [], out.strip()[-200:]
+
+
+def _skill_list_paths(raw: str) -> list[str] | None:
+    """Registered skill paths from one `opencode api skill.list` JSON response."""
+    try:
+        rows = json.loads(raw).get("data")
+    except (ValueError, AttributeError):
+        return None
+    if not isinstance(rows, list):
+        return None
+    return [row["path"] for row in rows
+            if isinstance(row, dict) and isinstance(row.get("path"), str)]
+
+
+def _opencode_skill_paths(cwd: Path, env: dict | None) -> list[str] | None:
+    # A real file avoids a truncated JSON response when OpenCode exits before its pipe drains.
+    # Keep the response private: skill.list contains all the registered skill bodies.
+    with tempfile.TemporaryFile(dir=STATE) as response:
+        try:
+            result = subprocess.run(["opencode", "api", "skill.list", "--param", f"directory={cwd}"],
+                                    stdout=response, stderr=subprocess.DEVNULL,
+                                    timeout=10, cwd=cwd, env=env)
+        except (OSError, subprocess.TimeoutExpired):
+            return None
+        response.seek(0)
+        return _skill_list_paths(response.read().decode("utf-8", errors="replace")) if result.returncode == 0 else None
+
+
+def _opencode_skill_check(cwd: Path, env: dict | None, skill_md: Path) -> tuple[str, str]:
+    STATE.mkdir(parents=True, exist_ok=True)
+    populated = False
+    for delay in (0, 0.3, 0.8):
+        if delay:
+            time.sleep(delay)
+        paths = _opencode_skill_paths(cwd, env) or []
+        found = [path for path in paths if _same(Path(path), skill_md)]
+        if found:
+            return "OK", str(found)
+        # The cold API can return success with no filesystem skills (including
+        # a built-ins-only response). The separate static check still checks the link.
+        populated |= any(not path.startswith("/builtin/") for path in paths)
+    if populated:
+        return "FAIL", "filesystem skills listed, shared-memory absent"
+    return "SKIP", "no filesystem skill list after retries; static wiring checked separately"
+
+
+def codex_recall_config(path: Path, cfg: dict, features: dict) -> tuple[bool, str]:
+    try:
+        hooks = cfg.get("hooks", {})
+        own = [(f"{path}:user_prompt_submit:{group_num}:{handler_num}", handler)
+               for group_num, group in enumerate(hooks.get("UserPromptSubmit", []))
+               for handler_num, handler in enumerate(group.get("hooks", []))
+               if handler.get("command") == CODEX_RECALL_COMMAND]
+        state = hooks.get("state", {})
+    except (AttributeError, TypeError):
+        return False, "invalid Codex hooks config"
+    if not own:
+        return True, "shared recall hook is off (opt-in)"
+    if len(own) != 1:
+        return False, "expected a single shared recall hook"
+    key, handler = own[0]
+    trust_record = state.get(key, {}) if isinstance(state, dict) else {}
+    trusted = trust_record.get("trusted_hash", "") if isinstance(trust_record, dict) else ""
+    ready = (isinstance(features, dict) and features.get("hooks", True) is True
+             and handler.get("type") == "command" and not handler.get("async", False)
+             and isinstance(trusted, str) and bool(re.fullmatch(r"sha256:[0-9a-f]{64}", trusted))
+             and trust_record.get("enabled", True) is True
+             and os.access(SKILL_DIR / "scripts" / "memctl", os.X_OK))
+    return ready, "shared UserPromptSubmit hook has a trust record" if ready else "shared hook needs approval or repair"
+
+
+def doctor_checks(deep: bool) -> list[dict]:
+    checks: list[dict] = []
+    wiring = load_wiring()
+
+    def add(cid: str, ok: bool, detail: str, level: str = "FAIL") -> None:
+        checks.append({"id": cid, "status": "OK" if ok else level, "detail": detail})
+
+    add("wiring.file", bool(wiring), f"{WIRING}" + ("" if wiring else " missing or not JSON"))
+    guidance = xp(wiring.get("guidance", "~/.agents/AGENTS.md"))
+    skill_md = SKILL_DIR / "SKILL.md"
+    agents = wiring.get("agents") or {}
+
+    # 1. static wiring: one guidance file, one store, one skill, for every agent
+    for name, agent in agents.items():
+        if agent.get("instructions"):
+            link = xp(agent["instructions"])
+            add(f"wiring.{name}.instructions", _same(link, guidance), f"{link} -> {os.path.realpath(link)}")
+        if agent.get("entry"):
+            link = xp(agent["entry"])
+            add(f"wiring.{name}.entry", _same(link, xp(wiring["entry"]["file"])),
+                f"{link} -> {os.path.realpath(link)}")
+        if agent.get("skill"):
+            link = xp(agent["skill"])
+            add(f"wiring.{name}.skill", _same(link / "SKILL.md", skill_md), f"{link} -> {os.path.realpath(link)}")
+    entry = wiring.get("entry") or {}
+    for raw in entry.get("links", []):
+        link = xp(raw)
+        add(f"wiring.entry.{link.name}", _same(link, xp(entry["file"])), f"{link} -> {os.path.realpath(link)}")
+    for raw in wiring.get("store_links", []):
+        link = xp(raw)
+        add(f"wiring.store.{link.parent.name.strip('.') or 'home'}", _same(link, STORE),
+            f"{link} -> {os.path.realpath(link)}")
+    add("wiring.memory_py", MEMORY_PY.is_file(), str(MEMORY_PY))
+    text = guidance.read_text(encoding="utf-8") if guidance.is_file() else ""
+    routes = wiring.get("guidance_routes", [])
+    add("wiring.guidance.routes", bool(text) and all(r in text for r in routes),
+        f"{guidance} names: {', '.join(routes)}")
+    add("wiring.dsh.home", os.environ.get("DSH_HOME") in (None, "", str(HOME / ".dsh")),
+        f"DSH_HOME={os.environ.get('DSH_HOME', '(unset)')} in this environment", level="WARN")
+
+    # Native writer and bounded shared recall are independent.
+    codex_home = HOME / ".codex"
+    codex_cfg = codex_home / "config.toml"
+    try:
+        cfg = tomllib.loads(codex_cfg.read_text(encoding="utf-8")) if codex_cfg.is_file() else {}
+        features = cfg.get("features", {})
+        disabled = isinstance(features, dict) and all(
+            features.get(key, False) is False for key in ("memories", "memory_tool")
+        )
+    except (OSError, ValueError):
+        cfg, features, disabled = {}, {}, False
+    add("codex.memories.config", disabled, "native memory read/write feature is off")
+    extra = sorted(f"{root.name}/{p.name}"
+                   for root in (codex_home / "memories", codex_home / "memories_v2")
+                   if root.is_dir() for p in root.iterdir()
+                   if (root.name, p.name) != ("memories", "shared"))
+    add("codex.memories.dir", not extra, "no native memory artifacts" + (f"; found: {extra}" if extra else ""))
+    if "codex" in agents:
+        ready, detail = codex_recall_config(codex_cfg, cfg, features)
+        add("codex.shared_recall", ready, detail)
+
+    # Claude Code hooks that capture native writes and surface doctor failures.
+    try:
+        settings = json.loads((HOME / ".claude/settings.json").read_text())
+        hooks = json.dumps(settings.get("hooks", {}))
+    except (OSError, ValueError):
+        hooks = ""
+    add("claude.hooks", str(HOOK_SCRIPT) in hooks and os.access(HOOK_SCRIPT, os.X_OK),
+        f"settings.json PostToolUse/SessionStart run {HOOK_SCRIPT}")
+    known = {claude_project_memory(c["cwd"]).resolve() for c in contexts(wiring).values()}
+    islands = [str(d) for d in (HOME / ".claude/projects").glob("*/memory")
+               if d.resolve() != STORE.resolve() and d.resolve() not in known and any(d.iterdir())]
+    add("claude.memory.islands", not islands,
+        "Claude auto-memory outside the listed contexts is not shared" + (f": {islands}" if islands else ""),
+        level="WARN")
+
+    # 2. per working directory: which memory a session started there gets
+    for name, ctx in contexts(wiring).items():
+        cwd, shared = ctx["cwd"], bool(ctx.get("shared", True))
+        native = claude_project_memory(cwd)
+        injected = "Shared agent memory index" in start_output(cwd, wiring)
+        if shared:
+            gets = "native auto-memory" if _same(native, STORE) else "SessionStart hook" if injected else "nothing"
+            add(f"context.{name}.claude.index", gets != "nothing", f"cwd {cwd}: Claude gets the shared index via {gets}")
+        else:
+            add(f"context.{name}.claude.index", not _same(native, STORE) and not injected,
+                f"cwd {cwd}: own auto-memory {native.parent.name}, shared index "
+                + ("INJECTED (must not be)" if injected else "not injected"))
+            leaks = [str(p) for p in ([cwd, *cwd.iterdir()] if cwd.is_dir() else [])
+                     if p.is_symlink() and _within(p, STORE)]
+            leaks += [str(p) for p in (cwd / "memory").glob("*") if p.is_symlink() and _within(p, STORE)] \
+                if (cwd / "memory").is_dir() else []
+            inside = _within(STORE, cwd)
+            add(f"context.{name}.store_separate", not leaks and not inside,
+                f"shared store {'is INSIDE' if inside else 'outside'} {cwd}" + (f"; links into it: {leaks}" if leaks else ""))
+            # The context's own memory may be published (OpenClaw's dreaming commits MEMORY.md and
+            # DREAMS.md). Its assistant can read shared notes and could repeat one in a chat that
+            # dreaming later summarises, so look for shared lines in those files.
+            copied = shared_text_in(cwd, ctx.get("public_files") or [])
+            add(f"context.{name}.no_shared_text", not copied,
+                f"{', '.join(ctx.get('public_files') or []) or 'no public files listed'}: "
+                + (f"lines copied from the shared store: {copied[:5]}" if copied else "no line copied from the shared store"),
+                level="WARN")
+
+    # 3. store: format owner's doctor, injection budget, writable
+    root = store_root()
+    proc = memory_py(["doctor"])
+    add("store.doctor", proc.returncode == 0, (proc.stdout.strip() or proc.stderr.strip())[-300:])
+    index = root / "MEMORY.md"
+    lines = index.read_text(encoding="utf-8").count("\n") if index.is_file() else 0
+    add("store.index.injectable", 0 < lines <= 200, f"MEMORY.md {lines} lines (Claude injects the first 200)")
+    add("store.writable", os.access(root, os.W_OK), f"{root} writable by uid {os.getuid()}")
+    stray = sorted(p.name for p in root.iterdir() if p.is_file() and not p.name.startswith(".")
+                   and p.suffix not in (".md", ".tsv"))
+    add("store.stray_files", not stray, "non-topic files in the store" + (f": {stray}" if stray else ": none"),
+        level="WARN")
+
+    # 4. history, audit and backups
+    held = sorted(_load_held())
+    add("history.repo", history_ready(), str(GIT_DIR))
+    if history_ready():
+        rc, out = _run([sys.executable, str(Path(__file__).resolve()), "verify", "--json"])
+        add("history.verify", rc == 0, out.strip() or "verify returned no report")
+        dirty = pending_changes()
+        stale = [p for _, p in dirty if p not in held and (root / p).exists()
+                 and time.time() - (root / p).stat().st_mtime > 1800]
+        add("history.uncommitted", not stale,
+            f"{len(dirty)} pending change(s), {len(stale)} older than 30 min", level="WARN")
+        last = git("log", "-1", "--format=%cI %h %s", check=False).strip()
+        add("history.head", bool(last), last or "no commits")
+        if deep:
+            rc, out = _run(["git", f"--git-dir={GIT_DIR}", "fsck", "--connectivity-only", "--no-progress"])
+            add("history.fsck", rc == 0, out.strip()[:200] or "ok")
+    bundles = sorted(BUNDLES.glob("history-*.bundle")) if BUNDLES.is_dir() else []
+    age = (time.time() - bundles[-1].stat().st_mtime) / 3600 if bundles else None
+    add("backup.bundle", age is not None and age < 50,
+        f"latest bundle {bundles[-1].name} ({age:.0f}h old)" if bundles else "no bundle yet", level="WARN")
+    if RETENTION_ENABLED.is_file():
+        try:
+            finished = json.loads(RETENTION_REPORT.read_text())["finished"]
+            elapsed = time.time() - dt.datetime.fromisoformat(finished).timestamp()
+        except (OSError, ValueError, KeyError, TypeError, OverflowError):
+            elapsed = -1
+        add("retention.fresh", 0 <= elapsed < 30 * 3600, f"last successful run age {elapsed:.0f}s")
+        rc, out = _run(["systemctl", "is-active", "shared-memory-retire.timer"], timeout=10)
+        add("retention.timer", rc == 0 and out.strip() == "active", out.strip())
+    for unit in wiring.get("timers", []):
+        rc, out = _run(["systemctl", "is-active", unit], timeout=10)
+        add(f"timer.{unit.split('.')[0]}", out.strip() == "active", f"{unit}: {out.strip()}", level="WARN")
+    add("audit.secret_held", not held, ("kept out of history, redact the credential in: " + ", ".join(held))
+        if held else "no store file holds a credential-looking string", level="WARN")
+    flagged, resolved = [], set()
+    if LEDGER.is_file():
+        cutoff = time.time() - 7 * 86400
+        for line in reversed(_ledger_lines()):
+            try:
+                e = json.loads(line)
+                ts = dt.datetime.fromisoformat(e["ts"]).timestamp()
+            except (ValueError, KeyError):
+                continue
+            if e.get("op") == "resolve-deletion" and e.get("resolves") and _entry_hash(e) == e.get("hash"):
+                resolved.add(e["resolves"])
+            deleted = e.get("md_deleted") if e.get("hash") not in resolved else None
+            if ts >= cutoff and (e.get("secret_blocked") or deleted):
+                flagged.append(f"{e['ts']} {e.get('agent')}: "
+                               + ("secret held back " + ",".join(e.get("secret_blocked", [])) if e.get("secret_blocked") else "")
+                               + (f" md deleted [{e.get('hash', 'legacy')}] " + ",".join(deleted) if deleted else ""))
+    add("audit.flags", not flagged, "; ".join(reversed(flagged[:3])) or "no open secret/deletion flags in 7 days", level="WARN")
+
+    # 5. discovery by the real entry points, without calling a model (slower, --deep): every
+    #    shared context × every agent, in the interactive environment and in the bare
+    #    environment a dispatched (headless) task starts with.
+    if deep:
+        marker = next((l.strip() for l in text.splitlines() if l.strip()), "")
+        envs = {"interactive": None, "dispatch": dispatch_env()}
+        for name, ctx in contexts(wiring).items():
+            if not ctx.get("shared", True):
+                continue
+            cwd = ctx["cwd"]
+            for env_name, env in envs.items():
+                tag = f"discovery.{name}.{env_name}"
+                if "agy" in agents:
+                    rc, out = _run(["agy", "--help"], timeout=10, cwd=cwd, env=env)
+                    add(f"{tag}.agy.cli", rc == 0 and all(
+                        flag in out for flag in ("--print", "--conversation", "--output-format")
+                    ), f"agy print and conversation flags are available in {cwd}")
+                    entry_path = cwd / "AGENTS.md"
+                    entry_text = entry_path.read_text(encoding="utf-8") if entry_path.is_file() else ""
+                    add(f"{tag}.agy.instructions", _same(entry_path, xp(agents["agy"]["entry"]))
+                        and str(guidance) in entry_text, f"{entry_path} routes to {guidance}")
+                    skill_path = cwd / ".agents/skills/shared-memory/SKILL.md"
+                    add(f"{tag}.agy.skill", _same(skill_path, skill_md), str(skill_path))
+                if "codex" in agents:
+                    rc, out = _run(["codex", "debug", "prompt-input", "noop"], timeout=90, cwd=cwd, env=env)
+                    add(f"{tag}.codex.instructions", rc == 0 and marker in out,
+                        f"`codex debug prompt-input` in {cwd} contains {guidance.name}")
+                    add(f"{tag}.codex.skill", rc == 0 and "shared-memory" in out,
+                        f"Codex prompt in {cwd} lists the shared-memory skill")
+                if "opencode" in agents:
+                    status, detail = _opencode_skill_check(cwd, env, skill_md)
+                    add(f"{tag}.opencode.skill", status == "OK", f"`opencode api skill.list` in {cwd}: {detail}", status)
+                    rc, out = _run(["opencode", "debug", "paths"], timeout=60, cwd=cwd, env=env)
+                    cfg_dir = re.search(r"^config\s+(\S+)", out, re.M)
+                    loaded = xp(cfg_dir.group(1)) / "AGENTS.md" if cfg_dir else None
+                    add(f"{tag}.opencode.instructions", bool(loaded) and _same(loaded, guidance),
+                        f"OpenCode global instructions {loaded or out.strip()[-120:]}")
+                if "dsh" in agents:
+                    files, roots, err = _dsh_discovery(cwd, env or dict(os.environ))
+                    add(f"{tag}.dsh.instructions", any(_same(Path(f), guidance) for f in files),
+                        f"dsh instruction files in {cwd}: {files or err}")
+                    found = [r for r in roots if _same(Path(r) / "shared-memory" / "SKILL.md", skill_md)]
+                    add(f"{tag}.dsh.skill_roots", bool(found), f"dsh default skill roots {roots}: shared-memory in {found}")
+        # Each dsh profile must mount instruction loading and filesystem skills; a profile
+        # that disabled either (or pointed it elsewhere) would hide the memory from its agents.
+        for profile in (agents.get("dsh") or {}).get("profiles", []):
+            rows, err = _dsh_profile_tree(profile, dispatch_env())
+            for plugin in ("agent-instructions", "skill-filesystem"):
+                mounted = _dsh_mounted(rows, plugin)
+                bad = [w for w, cfg in mounted if cfg.get("dshHome") or cfg.get("agentsHome")
+                       or cfg.get("includeDefaultRoots") is False]
+                add(f"discovery.dsh.profile.{profile}.{plugin}", bool(mounted) and not bad,
+                    f"`dsh --profile {profile}` mounts {plugin} at {[w for w, _ in mounted] or err or 'nowhere'}"
+                    + (f"; overrides its roots at {bad}" if bad else ""))
+    return checks
+
+
+def cmd_doctor(args: list[str]) -> int:
+    deep = _opt(args, "--deep", flag=True)
+    as_json = _opt(args, "--json", flag=True)
+    write_status = _opt(args, "--write-status", flag=True)
+    quiet = _opt(args, "--quiet", flag=True)
+    checks = doctor_checks(deep)
+    fails = [c for c in checks if c["status"] == "FAIL"]
+    warns = [c for c in checks if c["status"] == "WARN"]
+    summary = {"ts": now(), "deep": deep, "status": "FAIL" if fails else ("WARN" if warns else "OK"),
+               "fail": [c["id"] for c in fails], "warn": [c["id"] for c in warns], "checks": checks}
+    if write_status:
+        STATE.mkdir(parents=True, exist_ok=True)
+        tmp = STATUS.with_suffix(".tmp")
+        tmp.write_text(json.dumps(summary, ensure_ascii=False, indent=1))
+        os.replace(tmp, STATUS)
+    if as_json:
+        print(json.dumps(summary, ensure_ascii=False, indent=1))
+    else:
+        for c in checks:
+            if not quiet or c["status"] != "OK":
+                print(f"{c['status']:4} {c['id']:44} {c['detail']}")
+        print(f"{summary['status']} {len(checks)} checks, {len(fails)} fail, {len(warns)} warn")
+    return 1 if fails else 0
+
+
+# --- Claude Code hooks -----------------------------------------------------
+
+def _under(path: str, root: Path) -> bool:
+    try:
+        return Path(path).resolve().is_relative_to(root)
+    except (OSError, ValueError):
+        return False
+
+
+def hook_claude_post(data: dict) -> None:
+    """After a Write/Edit/Bash touching the store, commit it attributed to this Claude session."""
+    if not history_ready() or not STORE.is_dir():
+        return
+    root = store_root()
+    tool = data.get("tool_name", "")
+    tin = data.get("tool_input") or {}
+    target = tin.get("file_path") or tin.get("notebook_path") or ""
+    if target:
+        if not _under(target, root):
+            return
+        what = f"{tool} {Path(target).resolve().relative_to(root)}"
+    else:
+        what = f"{tool}: {' '.join(str(tin.get('command', '')).split())[:160]}"
+    who = {"agent": "claude-code", "via": "PostToolUse"}
+    if data.get("session_id"):
+        who["session"] = data["session_id"]
+    if os.environ.get("AGENT_DISPATCH_TASK_ID"):
+        who["dispatch"] = os.environ["AGENT_DISPATCH_TASK_ID"]
+    with StateLock(timeout=15):
+        commit("claude-edit", what, who)
+
+
+def hook_claude_start(data: dict) -> None:
+    """SessionStart: the shared index where Claude does not inject it natively, never inside a
+    separate-memory context; doctor failures."""
+    out = start_output(Path(data.get("cwd") or os.getcwd()), load_wiring())
+    if out:
+        print(out)
+
+
+def hook_codex_prompt(data: dict) -> None:
+    if (os.environ.get("AGENT_DISPATCH_TASK_ID") or os.environ.get("SHARED_MEMORY_INJECT") == "0"
+            or data.get("hook_event_name") != "UserPromptSubmit"):
+        return
+    cwd, prompt = data.get("cwd"), data.get("prompt")
+    if not isinstance(cwd, str) or not Path(cwd).is_absolute() or not isinstance(prompt, str):
+        return
+    if not prompt.strip() or WORKER_MARKER in prompt or not shares_worker_memory(Path(cwd), load_wiring()):
+        return
+    proc = memory_py(worker_recall_args("/dev/stdin"), prompt=prompt[:8192])
+    if proc.returncode == 0 and proc.stdout:
+        context = proc.stdout.replace(WORKER_MARKER, CODEX_MARKER, 1).strip()
+        print(json.dumps({"hookSpecificOutput": {"hookEventName": "UserPromptSubmit",
+                                                  "additionalContext": context}}, ensure_ascii=False))
+
+
+def cmd_hook(args: list[str]) -> int:
+    if not args:
+        die("usage: memctl hook claude-post|claude-start|codex-prompt")
+    try:
+        data = json.loads(sys.stdin.read() or "{}")
+    except ValueError:
+        data = {}
+    try:
+        {"claude-post": hook_claude_post, "claude-start": hook_claude_start,
+         "codex-prompt": hook_codex_prompt}[args[0]](data)
+    except SystemExit:
+        pass  # hooks must never break the agent turn
+    except Exception as exc:  # noqa: BLE001
+        print(f"memctl hook {args[0]}: {exc}", file=sys.stderr)
+    return 0
+
+
+def main(argv: list[str]) -> int:
+    if not argv or argv[0] in ("-h", "--help", "help"):
+        print(__doc__)
+        return 0
+    cmd, rest = argv[0], argv[1:]
+    if cmd in PASSTHROUGH:
+        return cmd_passthrough(argv)
+    table = {"init": cmd_init, "snapshot": cmd_snapshot, "log": cmd_log, "show": cmd_show,
+             "restore": cmd_restore, "reattribute": cmd_reattribute, "attest": cmd_attest,
+             "resolve-deletion": cmd_resolve_deletion, "forget-topic": cmd_forget_topic,
+             "inject-worker": cmd_inject_worker, "retention": cmd_retention,
+             "bundle": cmd_bundle, "verify": cmd_verify,
+             "index-view": cmd_index_view, "doctor": cmd_doctor, "hook": cmd_hook}
+    if cmd not in table:
+        die(f"unknown command {cmd!r}; see `memctl --help`")
+    return table[cmd](rest)
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

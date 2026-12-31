@@ -1,0 +1,56 @@
+# Audit tool tables for pyproject.toml.
+# Merge only the tables the audit needs into the project's pyproject.toml on an
+# audit branch, or keep them in a copy passed with each tool's --config option.
+# Replace "shop" and the module names with the real package layout. Every
+# ignore entry needs a comment with a reason.
+
+[tool.deptry]
+# deptry . --json-output $AUDIT_DIR/deptry.json
+# Documentation and maintainer scripts are outside app dependencies.
+extend_exclude = ["docs", "scripts"]
+known_first_party = ["shop"]
+
+[tool.deptry.per_rule_ignores]
+# DEP002 unused: loaded as a plugin through an entry point, never imported.
+DEP002 = ["uvicorn"]
+
+[tool.importlinter]
+# lint-imports   (reads this table when no .importlinter file exists)
+include_external_packages = true
+root_package = "shop"
+
+[[tool.importlinter.contracts]]
+name = "Presentation over application over domain"
+type = "layers"
+layers = ["shop.presentation", "shop.application", "shop.domain"]
+
+[[tool.importlinter.contracts]]
+name = "Domain stays free of frameworks and drivers"
+type = "forbidden"
+source_modules = ["shop.domain"]
+forbidden_modules = ["fastapi", "sqlalchemy", "httpx"]
+
+[[tool.importlinter.contracts]]
+name = "Only the composition root imports infrastructure"
+type = "forbidden"
+source_modules = ["shop.presentation", "shop.application"]
+forbidden_modules = ["shop.infrastructure"]
+# Reason: shop.presentation.main is the composition root that wires adapters.
+ignore_imports = ["shop.presentation.main -> shop.infrastructure.**"]
+
+[tool.ty.environment]
+# ty check --output-format gitlab --exit-zero > $AUDIT_DIR/ty.json
+python-version = "3.13"
+
+[tool.vulture]
+# vulture --config pyproject.toml   (paths below are scanned)
+# Revision entry points are loaded by the migration tool; generated code is
+# maintained through its generator rather than dead-code edits.
+exclude = ["*/migrations/*", "*/generated/*"]
+# Framework entry points that are called by name, not by import.
+ignore_decorators = ["@app.get", "@app.post", "@pytest.fixture"]
+# Visitor methods and Pydantic configuration are looked up by name.
+ignore_names = ["visit_*", "model_config"]
+min_confidence = 80
+paths = ["src", "tests"]
+sort_by_size = true

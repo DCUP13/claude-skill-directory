@@ -1,0 +1,65 @@
+# Self-review checklist
+
+Task: <one-line outcome>
+Changed paths: <from the diff, not memory>
+Review target and base/head revisions: <include working-tree/untracked scope>
+Governing context checked: <policy, matching instructions, relevant skill gates>
+Acceptance criteria and assumptions: <link; identify missing or disputed intent>
+Runtime claims: <supported provider, host/harness/version, or outside task scope>
+
+## 1. Deterministic checks (after the last edit)
+
+| Check | Command | Result |
+| --- | --- | --- |
+| Format (check mode) | `<command>` | pass / fail: first line |
+| Lint | `<command>` | |
+| Types | `<command>` | |
+| Conventions / architecture | `<command>` | |
+| Focused tests | `<command>` | |
+
+## 2. Inspection (cite path:line for every finding)
+
+- [ ] Names state meaning and unit; no abbreviations a newcomer must guess.
+- [ ] Constants, units and literal exceptions follow the project's conventions.
+- [ ] Suppressions name the narrow rule and explain why it does not apply;
+      reasons use syntax the tool accepts, and obsolete exceptions are removed.
+- [ ] Public API and docstring documentation follows the project's policy and
+      matches changed arguments, returns and errors.
+- [ ] Types are concrete; no `Any`, casts or untyped public signatures.
+- [ ] Code sits in the owning layer; dependencies point inward; I/O at edges.
+- [ ] Errors are specific, chained and actionable; nothing is swallowed.
+- [ ] Failure paths and boundary values have tests, not only the happy path.
+- [ ] Documentation, examples and changelog match the new behavior.
+- [ ] No secrets, personal data, absolute local paths or debug leftovers.
+- [ ] No generated file was edited by hand.
+- [ ] Risk-relevant callers, defaults, permissions and unchanged consumers checked.
+- [ ] Each candidate has a concrete failure scenario and contrary evidence checked.
+- [ ] Duplicate symptoms merged; introduced and pre-existing issues distinguished.
+- [ ] Passing checks used only for the contracts they actually test.
+- [ ] Revised patches resolve the original finding without new regressions.
+
+| Severity | Confidence | Location | Failure scenario and impact | Disposition |
+| --- | --- | --- | --- | --- |
+| | | | | |
+
+Review exclusions and unavailable execution: <explicit paths/surfaces and reasons>
+Missing access is not an exclusion from an agreed acceptance criterion.
+
+## 3. Acceptance criteria
+
+| Criterion | Status (met / partial / unmet) | Evidence |
+| --- | --- | --- |
+| | | |
+
+## 4. Simpler and current
+
+- Deletable code or options: <none / list>
+- Standard library or locked dependency that replaces custom code: <none / name>
+- Newer official tool or API checked at: <URL and review date, or "not applicable">
+
+## 5. Decision
+
+- Outcome: COMPLETE / ITERATE / BLOCKED
+- Reason (rule from the iterate-or-stop table):
+- Remaining findings by severity:
+- Required next action and owner if blocked:

@@ -1,0 +1,20 @@
+[
+  {"query": "the upstream API client keeps getting 429s and both the HTTP client and worker are retrying, how should retries work?", "should_trigger": true},
+  {"query": "add a nightly job that recalculates every customer's weekly usage and alerts if it misses a run", "should_trigger": true},
+  {"query": "add a use-case span and a duration histogram in seconds to the invoice handler", "should_trigger": true},
+  {"query": "our failure alert queries log text with LIKE and never fires after a log rewording, fix it", "should_trigger": true},
+  {"query": "add /alive and /health endpoints that check the database and Redis with per-dependency timeouts", "should_trigger": true},
+  {"query": "when an order is placed we need another service to receive the event reliably, should we use an outbox or a job queue?", "should_trigger": true},
+  {"query": "our LLM calls keep timing out after 30 seconds and we need token usage spans per model", "should_trigger": true},
+  {"query": "propagate W3C traceparent from the web client to the backend API so one trace covers both", "should_trigger": true},
+  {"query": "write a 3 AM on-call runbook linked to our database failover alert and set up an independently hosted status page", "should_trigger": true},
+  {"query": "draft a blameless internal postmortem and customer-facing RFO after yesterday's webhook outage", "should_trigger": true},
+  {"query": "where should the pricing logic live, in the vertical slice handler or a shared domain core?", "should_trigger": false},
+  {"query": "make OrderId a Vogen value object and add an EF Core migration", "should_trigger": false},
+  {"query": "write pytest tests with a hand-written Protocol fake for the billing client", "should_trigger": false},
+  {"query": "the React settings page re-renders on every keystroke and throws a hydration warning", "should_trigger": false},
+  {"query": "write a bash script with a curl timeout that rotates nightly database backups", "should_trigger": false},
+  {"query": "add a ZAP baseline scan and pinned Trivy check to our CI pipeline", "should_trigger": false},
+  {"query": "which tier and playbook should I follow before building this new export feature?", "should_trigger": false},
+  {"query": "feed this recurring PR review finding back into the house rules and template", "should_trigger": false}
+]

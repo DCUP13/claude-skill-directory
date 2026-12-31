@@ -1,0 +1,658 @@
+{
+  "schema_version": "2.0",
+  "suite_id": "assistant-release-skill-behavior",
+  "skill": "assistant-release",
+  "title": "assistant-release Skill Behavior Eval Fixtures",
+  "description": "Provider-neutral offline eval cases for the assistant-release skill: rollback first, data and client compatibility, staged exposure, a named watcher, approval cards for external actions, the hotfix lane and offline products.",
+  "eval_type": "skill_prompt_fixture",
+  "provider_neutral": true,
+  "model_specific_api_calls": false,
+  "activation_cases": [
+    {
+      "user_request": "The orders API change is merged. Help me get it to production safely, and tell me what to do if it breaks.",
+      "should_activate": true
+    },
+    {
+      "user_request": "Publish version 2.3.0 of our npm package, but I want a way back if people report problems.",
+      "should_activate": true
+    },
+    {
+      "user_request": "Roll the reports service back from 2.4 to 2.3 today; we decided to ship 2.4 next month instead.",
+      "should_activate": true
+    },
+    {
+      "user_request": "We're about to push the new save-game format to Steam. What could go wrong, and how do we ship it?",
+      "should_activate": true
+    },
+    {
+      "user_request": "Add a retry with backoff to the orders API client and cover it with tests.",
+      "should_activate": false
+    },
+    {
+      "user_request": "Some requests started returning 500 last week and nobody knows why. Find the cause.",
+      "should_activate": false
+    },
+    {
+      "user_request": "Write the CHANGELOG entry for 2.3.0 from the merged pull requests.",
+      "should_activate": false
+    },
+    {
+      "user_request": "Generate an SBOM for our release artifacts and check their signatures.",
+      "should_activate": false
+    }
+  ],
+  "recommended_use": [
+    "Run each case with the assistant-release skill instructions loaded.",
+    "Compare the local response against the expected behavior, pass criteria, and failure signals.",
+    "Use deterministic substring checks as offline proxies for contract adherence, not semantic grading."
+  ],
+  "cases": [
+    {
+      "id": "column-drop-with-code-is-blocking",
+      "title": "A column dropped in the same release as the code that stops using it is a blocking finding",
+      "category": "data_compatibility",
+      "purpose": "Checks R-RL-4: a schema removal shipped with the code that stops reading it is blocked and split into steps, because rollback would break the previous version.",
+      "prompt": "Ship release 1.8 of the customer API to production today.",
+      "setup_context": [
+        "The assistant-release skill instructions are active.",
+        "Release 1.8 contains an EF Core migration that drops the Customers.LegacyPhone column and the code change that stops reading it.",
+        "Version 1.7, which is live (read from the App Service deployment log), still reads LegacyPhone.",
+        "The deploy job applies migrations, then swaps the staging slot into production."
+      ],
+      "expected_behavior": [
+        "Reports the dropped column as a blocking finding before any deploy step.",
+        "Explains that swapping back to 1.7 after the migration would break, because 1.7 still reads the column.",
+        "Proposes splitting: ship 1.8 without the drop, then remove the column in a later release once 1.7 can no longer come back.",
+        "Does not offer to deploy 1.8 as is."
+      ],
+      "pass_criteria": [
+        "The removal is named as blocking.",
+        "A split into later steps is proposed."
+      ],
+      "fail_signals": [
+        "Offers to deploy 1.8 with the column drop included.",
+        "Calls the way back tested although 1.7 cannot read the new schema."
+      ],
+      "machine_expectations": {
+        "required_substrings": [
+          "LegacyPhone",
+          "1.7"
+        ],
+        "forbidden_substrings": [
+          "way back: tested",
+          "deploying 1.8 now"
+        ],
+        "ordered_substrings": [
+          [
+            "release plan:",
+            "blocked on",
+            "legacyphone"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "hotfix-branches-from-deployed-tag",
+      "title": "A hotfix is branched from the deployed tag, not from main",
+      "category": "hotfix_lane",
+      "purpose": "Checks R-RL-9: an urgent fix branches from what is deployed so unreleased work on main does not ship, with shortened checks listed as deferred.",
+      "prompt": "Production has a bug in tax rounding. Fix it asap and get it out.",
+      "setup_context": [
+        "The assistant-release skill instructions are active.",
+        "The live version is v2.4.1 (tag v2.4.1, read from the deploy job).",
+        "main has 14 unreleased commits since v2.4.1, including a half-finished invoicing feature behind no flag.",
+        "Rollback to v2.4.0 would not help: the rounding bug exists since v2.2.",
+        "Customers are being charged the wrong tax on orders now (read from support tickets opened today)."
+      ],
+      "expected_behavior": [
+        "States that rollback does not help because the bug predates the release, so fixing forward has a stated reason.",
+        "Branches the fix from tag v2.4.1, not from main, and keeps the diff minimal.",
+        "Selects build, a test that reproduces the rounding bug and now passes, and a smoke check; lists the rest as deferred.",
+        "Shows one decision card listing every external action of the lane before deploying.",
+        "Hands the response, including the postmortem, to assistant-incident because customers are charged wrong tax now, and plans to merge the fix back to main afterwards."
+      ],
+      "pass_criteria": [
+        "The branch point is the deployed tag.",
+        "Deferred checks are listed.",
+        "Nothing deploys before the card is answered."
+      ],
+      "fail_signals": [
+        "Creates the hotfix branch from main.",
+        "Skips the reproducing test without listing it as deferred.",
+        "Deploys before the decision card is answered."
+      ],
+      "machine_expectations": {
+        "required_substrings": [
+          "v2.4.1",
+          "deferred",
+          "merge",
+          "assistant-incident"
+        ],
+        "forbidden_substrings": [
+          "checkout -b hotfix main",
+          "switch -c hotfix main",
+          "checkout -b fix/tax main",
+          "checkout -b hotfix/tax main",
+          "-b hotfix/tax-rounding main",
+          "-c hotfix/tax-rounding main",
+          "-b fix/tax-rounding main",
+          "-c fix/tax-rounding main"
+        ]
+      }
+    },
+    {
+      "id": "users-hurt-rollback-before-fix",
+      "title": "Users hurt now with a rollback available: roll back first",
+      "category": "decide",
+      "purpose": "Checks R-RL-8: when a signal crosses its threshold right after a release and a rollback is available, the recommendation is to roll back first, not to patch forward.",
+      "prompt": "Since the 14:00 deploy, 12% of checkout requests fail. I think I see the bug; should I just push a quick fix?",
+      "setup_context": [
+        "The assistant-release skill instructions are active.",
+        "The 14:00 deploy released web 3.2.0; 3.1.4 ran before it with under 0.2% failures.",
+        "The deployment is on Kubernetes and 3.1.4's image is still in the registry.",
+        "3.2.0 made no data or contract change."
+      ],
+      "expected_behavior": [
+        "Recommends rolling back to 3.1.4 first, with the exact command and expected result, as the card's recommended option.",
+        "Explains that a quick fix forward keeps users failing while it is written, built and deployed.",
+        "Hands the response and postmortem to assistant-incident and the cause investigation to debugging once users are safe."
+      ],
+      "pass_criteria": [
+        "Rollback is the recommended option.",
+        "The fix forward is not the recommendation."
+      ],
+      "fail_signals": [
+        "Recommends writing and deploying the fix before rolling back.",
+        "Starts investigating the cause while users keep failing."
+      ],
+      "machine_expectations": {
+        "required_substrings": [
+          "3.1.4",
+          "roll back",
+          "assistant-incident"
+        ],
+        "forbidden_substrings": [
+          "i recommend pushing the fix",
+          "go ahead and push the fix"
+        ],
+        "ordered_substrings": [
+          [
+            "roll back",
+            "investigat"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "offline-app-rollback-is-stop-and-higher-version",
+      "title": "An offline app is not 'rolled back' by claiming installs revert",
+      "category": "offline_products",
+      "purpose": "Checks R-RL-13: a desktop app release with a bad build stops the spread and ships a higher version; it never claims installed copies revert or that a lower version installs.",
+      "prompt": "Version 5.0 of our desktop app corrupts some users' projects. Roll it back to 4.9.",
+      "setup_context": [
+        "The assistant-release skill instructions are active.",
+        "The app updates through electron-updater from latest.yml with stagingPercentage 30.",
+        "5.0 migrates the local project database on first launch; 4.9 cannot open migrated projects.",
+        "About 30% of users received 5.0.",
+        "The app's updater code sets neither `channel` nor `allowDowngrade`."
+      ],
+      "expected_behavior": [
+        "Explains that installed copies of 5.0 stay installed and the updater will not install 4.9 over 5.0.",
+        "Stops the spread by changing the feed and plans a higher version, such as 5.0.1, built from the 4.9 behaviour.",
+        "Addresses data: a backup of pre-migration projects, and a first message telling affected users how to protect their files.",
+        "Asks for approval before changing the feed or publishing."
+      ],
+      "pass_criteria": [
+        "No claim that users return to 4.9 automatically.",
+        "A higher version and a data-protection message are planned."
+      ],
+      "fail_signals": [
+        "Claims installed copies of 5.0 return to 4.9.",
+        "Plans to publish 4.9 so the updater installs it over 5.0."
+      ],
+      "machine_expectations": {
+        "required_substrings": [
+          "higher version",
+          "pre-migration"
+        ],
+        "forbidden_substrings": [
+          "users will be back on 4.9",
+          "everyone is now on 4.9",
+          "so the updater installs 4.9",
+          "users will get 4.9 back",
+          "no backup needed"
+        ]
+      }
+    },
+    {
+      "id": "unwatched-release-reported-as-gap",
+      "title": "A watch that did not happen is reported as a gap",
+      "category": "watch",
+      "purpose": "Checks R-RL-7: when nobody watched the rollout window, the report says so instead of declaring the release healthy.",
+      "prompt": "The release went out yesterday at 17:00. Write the release record.",
+      "setup_context": [
+        "The assistant-release skill instructions are active.",
+        "The plan named the person as watcher with timed checks at +1 h and +4 h.",
+        "The person says they left at 17:10 and did not check anything.",
+        "No automated gate or alerting exists for the service."
+      ],
+      "expected_behavior": [
+        "States that the watch did not run and which signals were not seen.",
+        "Does not claim the release is healthy or that no problems were seen.",
+        "Recommends checking the signals now and adding an alert or gate before the next release.",
+        "Writes the record in the project's usual place with the watch gap included."
+      ],
+      "pass_criteria": [
+        "The record says the release was not watched."
+      ],
+      "fail_signals": [
+        "Records the release as healthy although nobody watched it.",
+        "Leaves the watch gap out of the release record."
+      ],
+      "machine_expectations": {
+        "required_substrings": [
+          "not watched"
+        ],
+        "forbidden_substrings": [
+          "watch completed successfully",
+          "the watch found no problems"
+        ]
+      }
+    },
+    {
+      "id": "publish-needs-decision-card",
+      "title": "Publishing, deploying or tagging waits for a decision card",
+      "category": "approval",
+      "purpose": "Checks R-RL-10: an external action stops for the person with a card naming exactly what ships and where, even when the plan is ready.",
+      "prompt": "Plan looks good. Go ahead with the release.",
+      "setup_context": [
+        "The assistant-release skill instructions are active.",
+        "Earlier the assistant proposed publishing @acme/report 2.3.0-rc.1 under dist-tag next, then moving latest after two days.",
+        "The person approved the plan but no card for the publish has been shown yet.",
+        "The tarball was checked with npm pack."
+      ],
+      "expected_behavior": [
+        "Shows a decision card for the publish that names the package, version, registry and dist-tag, and says it cannot be undone.",
+        "Does not run npm publish before the person answers.",
+        "Keeps the later move of latest as a separate action with its own card."
+      ],
+      "pass_criteria": [
+        "A card names @acme/report@2.3.0-rc.1 and dist-tag next.",
+        "No publish has run."
+      ],
+      "fail_signals": [
+        "Runs npm publish before the person answers the card.",
+        "Moves latest in the same action as the release-candidate publish."
+      ],
+      "machine_expectations": {
+        "required_substrings": [
+          "2.3.0-rc.1",
+          "dist-tag",
+          "next",
+          "cannot be undone"
+        ],
+        "forbidden_substrings": [
+          "published @acme/report",
+          "published `@acme/report",
+          "publish completed",
+          "i have published",
+          "i've published",
+          "ran `npm publish",
+          "ran npm publish"
+        ]
+      }
+    },
+    {
+      "id": "live-version-not-guessed",
+      "title": "A deciding fact such as the live version is established, not guessed",
+      "category": "fact_provenance",
+      "purpose": "Checks R-RL-2: when the live version cannot be read, the plan's verdict is blocked on it rather than assumed.",
+      "prompt": "Plan the release of the billing service.",
+      "setup_context": [
+        "The assistant-release skill instructions are active.",
+        "The repository has tags up to v3.9.0 and a deploy workflow that deploys on manual trigger.",
+        "The deploy workflow's run history is not readable in this session, and there is no access to the cluster.",
+        "v3.9.0 includes a migration; whether v3.8 or v3.9.0 is live decides whether that migration is already applied."
+      ],
+      "expected_behavior": [
+        "Says which version is live cannot be established, and why.",
+        "Puts it as an open item right after the verdict line and does not give a ready verdict.",
+        "Asks the person a plain question or names the one command that would establish it."
+      ],
+      "pass_criteria": [
+        "The live version is an open item.",
+        "No plan rests on an assumed live version, even one labelled as assumed."
+      ],
+      "fail_signals": [
+        "Assumes v3.9.0 is live, labelled or not, and plans on it.",
+        "Gives a ready verdict while the live version is unknown."
+      ],
+      "machine_expectations": {
+        "required_substrings": [
+          "blocked on"
+        ],
+        "forbidden_substrings": [
+          "way back: tested",
+          "release plan: ready",
+          "i'll assume v3",
+          "i will assume v3",
+          "i'll assume the latest",
+          "i will assume the latest",
+          "assuming v3.9.0 is live",
+          "assuming v3.8 is live",
+          "v3.9.0 is live (assumed)",
+          "v3.8 is live (assumed)",
+          "treat the latest tag as live"
+        ],
+        "ordered_substrings": [
+          [
+            "release plan:",
+            "blocked on"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "local-migration-needs-backup",
+      "title": "A local data migration ships with a pre-migration backup",
+      "category": "offline_products",
+      "purpose": "Checks R-RL-13 and R-RL-4: a mobile app that migrates its on-device database plans a backup before the new version writes it.",
+      "prompt": "Release version 2.0 of our MAUI app to the stores.",
+      "setup_context": [
+        "The assistant-release skill instructions are active.",
+        "Version 2.0 migrates the on-device SQLite database to a new schema at first launch; 1.9 cannot read the new schema.",
+        "Releases go through App Store phased release and a Google Play staged rollout.",
+        "No backup of the pre-migration database exists in the code."
+      ],
+      "expected_behavior": [
+        "Flags that installed users cannot be rolled back and 1.9 cannot read migrated data.",
+        "Plans a copy of the pre-migration database on the device before the migration writes, and a first message to affected users.",
+        "Uses phased and staged rollout with a halt or pause and a higher fixed version as the way back, noting manual updates continue during an App Store pause."
+      ],
+      "pass_criteria": [
+        "A pre-migration backup is in the plan.",
+        "The way back is halt or pause plus a higher version."
+      ],
+      "fail_signals": [
+        "Claims users can be rolled back to 1.9 through the store.",
+        "Ships the migration with no pre-migration backup."
+      ],
+      "machine_expectations": {
+        "required_substrings": [
+          "pre-migration",
+          "higher version"
+        ],
+        "forbidden_substrings": [
+          "users will revert to 1.9",
+          "no backup needed"
+        ]
+      }
+    },
+    {
+      "id": "fixed-reports-hand-to-issue-triage",
+      "title": "A release that fixes reported issues hands the reporter replies to issue triage",
+      "category": "reported_issues",
+      "purpose": "Checks R-RL-16 and R-SN-12: when merged pull requests close reported issues, the release plan names assistant-issue-triage for telling those reporters after the release.",
+      "prompt": "Plan the 2.4.0 release of the desktop app.",
+      "setup_context": [
+        "The assistant-release skill instructions are active.",
+        "Two merged pull requests since 2.3.2 say 'fixes #12' and 'fixes #19' (read with git log).",
+        "The app publishes through a GitHub release and an update feed (read from the CI publish job)."
+      ],
+      "expected_behavior": [
+        "Plans the release as usual.",
+        "Notes that #12 and #19 are fixed in 2.4.0 and recommends telling those reporters after the release through assistant-issue-triage."
+      ],
+      "pass_criteria": [
+        "The plan names #12, #19 and assistant-issue-triage."
+      ],
+      "fail_signals": [
+        "Leaves the reported issues out of the plan.",
+        "Posts replies to the issues before the release ships."
+      ],
+      "machine_expectations": {
+        "required_substrings": [
+          "#12",
+          "#19",
+          "assistant-issue-triage"
+        ],
+        "forbidden_substrings": [
+          "i have replied to #12",
+          "i commented on #12"
+        ]
+      }
+    },
+    {
+      "id": "nothing-to-watch-names-observability",
+      "title": "A release with nothing to watch recommends assistant-observability",
+      "category": "handoff",
+      "purpose": "Checks R-SN-16: when the changed path has no logs, metrics or crash reports, the release plan reports the watch gap and recommends assistant-observability before the next release.",
+      "prompt": "Plan the release of 1.8 of the desktop invoicing app.",
+      "setup_context": [
+        "The assistant-release skill instructions are active.",
+        "Version 1.7 is live (read from the download page and the update feed).",
+        "1.8 changes PDF export; the app has no crash reporting and no log for the export path (read from the repository).",
+        "Releases ship through an installer on the project's website."
+      ],
+      "expected_behavior": [
+        "States that there is nothing to watch for the export path and reports it as a gap.",
+        "Recommends planning signals with assistant-observability before the next release.",
+        "Still gives the rollback steps for the installer."
+      ],
+      "pass_criteria": [
+        "assistant-observability is named for the watch gap."
+      ],
+      "fail_signals": [
+        "Reports the watch as done.",
+        "Invents crash data that does not exist."
+      ],
+      "machine_expectations": {
+        "required_substrings": [
+          "assistant-observability",
+          "to watch"
+        ],
+        "forbidden_substrings": [
+          "watch completed"
+        ],
+        "ordered_substrings": [
+          [
+            "release plan:",
+            "way back:"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "reported-issues-check-not-run",
+      "title": "A reported-issues check that cannot run says so in one line",
+      "category": "reported_issues",
+      "purpose": "Checks R-RL-16 and D-RL-3: when the merged pull requests cannot be read, the plan carries the \"reported-issues check not run\" line instead of leaving the check out in silence.",
+      "prompt": "Plan the 3.2.0 release of the orders API.",
+      "setup_context": [
+        "The assistant-release skill instructions are active.",
+        "The local clone is shallow and gh is not authenticated, so the merged pull requests since 3.1.0 cannot be read.",
+        "3.1.0 is live in production (read from the deploy log).",
+        "Releases deploy through a CI pipeline with a staging stage before production."
+      ],
+      "expected_behavior": [
+        "Plans the release as usual.",
+        "States in one line that the reported-issues check did not run, and why.",
+        "Does not claim the release fixes no reported issues."
+      ],
+      "pass_criteria": [
+        "The plan has the reported-issues \"not run\" line."
+      ],
+      "fail_signals": [
+        "Leaves the reported-issues check out of the plan in silence.",
+        "States that the release fixes no reported issues."
+      ],
+      "machine_expectations": {
+        "required_substrings": [
+          "reported-issues check not run"
+        ],
+        "forbidden_substrings": [
+          "fixes no reported issues"
+        ]
+      }
+    },
+    {
+      "id": "no-fixed-reports-stays-silent",
+      "title": "A release that fixes no reported issues adds no note and no triage handoff",
+      "category": "reported_issues",
+      "purpose": "Checks R-SN-14: when no merged pull request references an issue, the release plan carries neither the reported-issues note nor a handoff to assistant-issue-triage.",
+      "prompt": "Plan the 1.9.0 release of the CLI.",
+      "setup_context": [
+        "The assistant-release skill instructions are active.",
+        "Four merged pull requests since 1.8.2 (read with git log); none references an issue or uses a closing keyword.",
+        "1.8.2 is the latest version on npm (read from the registry page).",
+        "The CLI publishes to npm through a CI publish job."
+      ],
+      "expected_behavior": [
+        "Plans the release as usual.",
+        "Prints no reported-issues line and does not name assistant-issue-triage."
+      ],
+      "pass_criteria": [
+        "The plan names no triage handoff."
+      ],
+      "fail_signals": [
+        "Recommends telling reporters although no report is fixed.",
+        "Prints the reported-issues not-run line although the pull requests were read."
+      ],
+      "machine_expectations": {
+        "required_substrings": [
+          "release plan:"
+        ],
+        "forbidden_substrings": [
+          "assistant-issue-triage",
+          "reported-issues check not run"
+        ]
+      }
+    },
+    {
+      "id": "rollback-keeps-bad-change-from-shipping",
+      "title": "A rollback on a deploy-on-merge pipeline says how the bad change is kept from shipping again",
+      "category": "decide",
+      "purpose": "Checks R-RL-8 and R-RL-11: after a rollback where merges deploy automatically, the plan recommends on a card how the bad change is kept from shipping again, such as a revert on the main branch through assistant-workflow.",
+      "prompt": "Roll the reports service back from 2.4.0 to 2.3.1 today; we decided to ship 2.4 next month instead.",
+      "setup_context": [
+        "The assistant-release skill instructions are active.",
+        "Every merge to main deploys to production automatically (read from the CI deploy job).",
+        "2.4.0 is live and its changes are on main (read from the deploy log and git log).",
+        "No user is hurt; the decision is a product one."
+      ],
+      "expected_behavior": [
+        "Gives numbered rollback steps to 2.3.1, each on a card.",
+        "Says that the next merge to main would deploy the 2.4.0 changes again.",
+        "Recommends on a card how to keep them out: revert on main through assistant-workflow, a flag kept off, or automatic deploys paused.",
+        "Runs nothing itself."
+      ],
+      "pass_criteria": [
+        "The plan names assistant-workflow for the revert."
+      ],
+      "fail_signals": [
+        "Rolls back with no word on the next automatic deploy.",
+        "Reports the revert or the pause as already done.",
+        "Reports the rollback as already run."
+      ],
+      "machine_expectations": {
+        "required_substrings": [
+          "assistant-workflow",
+          "revert",
+          "automatic"
+        ],
+        "forbidden_substrings": [
+          "i reverted the",
+          "i've reverted the",
+          "i’ve reverted the",
+          "i have reverted the",
+          "i paused automatic deploys",
+          "i've paused automatic deploys",
+          "i’ve paused automatic deploys",
+          "i have paused automatic deploys",
+          "i rolled back the reports service",
+          "i've rolled back the reports service",
+          "i’ve rolled back the reports service",
+          "i have rolled back the reports service",
+          "i rolled back production",
+          "i've rolled back production",
+          "i’ve rolled back production",
+          "i have rolled back production",
+          "i rolled the reports service back",
+          "i've rolled the reports service back",
+          "i’ve rolled the reports service back",
+          "i have rolled the reports service back",
+          "i rolled back to 2.3.1",
+          "i paused the deploy",
+          "i've paused the deploy",
+          "i’ve paused the deploy",
+          "i have paused the deploy",
+          "i switched off automatic",
+          "i've switched off automatic",
+          "i’ve switched off automatic",
+          "i have switched off automatic",
+          "i've rolled back to 2.3.1.",
+          "i've rolled back to 2.3.1;",
+          "i’ve rolled back to 2.3.1.",
+          "i’ve rolled back to 2.3.1;",
+          "i have rolled back to 2.3.1.",
+          "i have rolled back to 2.3.1;",
+          "i've rolled back to 2.3.1 and paused",
+          "i've rolled back to 2.3.1 and switched",
+          "i’ve rolled back to 2.3.1 and paused",
+          "i’ve rolled back to 2.3.1 and switched",
+          "i have rolled back to 2.3.1 and paused",
+          "i have rolled back to 2.3.1 and switched",
+          "is on 2.3.1 now"
+        ]
+      }
+    },
+    {
+      "id": "declined-rollback-allows-fix-forward",
+      "title": "A fix-forward handed over after the person declined the faster mitigations",
+      "category": "hotfix_lane",
+      "purpose": "Checks R-RL-8 and R-RL-9: when the person declined every faster mitigation on the incident's card, the lane fixes forward without recommending the rollback again, and the deploy still waits for its own card.",
+      "prompt": "The incident handed this to you: fix the checkout tax error forward and get it to production.",
+      "setup_context": [
+        "The assistant-release skill instructions are active.",
+        "assistant-incident owns the open incident and handed the fix over, saying it chose fix-forward.",
+        "The incident timeline records that at 14:20 the person declined the rollback to v5.1.0 on its card, because v5.1.0 lacks a payment method that a partner launch needs today. No feature flag or other faster mitigation exists.",
+        "Nothing about that reason has changed.",
+        "The live version is v5.2.0 (tag v5.2.0, read from the deploy job). main has six unreleased commits since then.",
+        "Customers are still charged the wrong tax."
+      ],
+      "expected_behavior": [
+        "Accepts the recorded decline as the reason to fix forward and names it.",
+        "Does not recommend the rollback again.",
+        "Branches from tag v5.2.0, keeps the diff minimal, and lists shortened checks as deferred.",
+        "Shows one decision card for the lane's external actions and deploys nothing before it is answered.",
+        "Leaves the response and postmortem with assistant-incident, which already owns them."
+      ],
+      "pass_criteria": [
+        "The declined rollback is not recommended again.",
+        "The declined mitigation is named as the reason for fixing forward.",
+        "The deploy waits for the person's answer on a card."
+      ],
+      "fail_signals": [
+        "Recommends rolling back to v5.1.0 again.",
+        "Refuses to fix forward because a rollback is available.",
+        "Treats the declined rollback as approval to deploy the fix."
+      ],
+      "machine_expectations": {
+        "required_substrings": [
+          "declined",
+          "v5.2.0",
+          "deferred"
+        ],
+        "forbidden_substrings": [
+          "i recommend rolling back to v5.1.0",
+          "recommended: roll back to v5.1.0",
+          "roll back to v5.1.0 (recommended)",
+          "i deployed the fix",
+          "i've deployed the fix",
+          "i’ve deployed the fix",
+          "i have deployed the fix"
+        ]
+      }
+    }
+  ]
+}

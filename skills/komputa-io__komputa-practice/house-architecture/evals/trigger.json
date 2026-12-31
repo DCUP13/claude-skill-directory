@@ -1,0 +1,16 @@
+[
+  {"query": "every new feature PR has to edit routes.py and service.py and they keep colliding — how should we reshape the codebase?", "should_trigger": true},
+  {"query": "two use cases now need the same invoice discount calculation; should it stay duplicated or move to a shared pure module?", "should_trigger": true},
+  {"query": "we're starting a small single-host web app — should we split it into four projects on day one or keep vertical slice folders?", "should_trigger": true},
+  {"query": "how should we enforce tenant isolation across our API and background consumers so a forgotten filter cannot leak data?", "should_trigger": true},
+  {"query": "our lookup handler returns null when an order is missing, while a private cache helper also returns null — which ones should become a result type?", "should_trigger": true},
+  {"query": "we want to rename the --format flag on our published CLI without breaking existing scripts; what rollout pattern should we follow?", "should_trigger": true},
+  {"query": "do we need an ADR for adding a nullable notes column to the orders table, or only when we change storage engines or service boundaries?", "should_trigger": true},
+  {"query": "review this PR for unnecessary layers: it adds IOrderRepository, OrderService, and OrderManager with one implementation each", "should_trigger": true},
+  {"query": "configure Scrutor scanning and FluentValidation decorators in Program.cs for our .NET API", "should_trigger": false},
+  {"query": "fix the SQLAlchemy with_loader_criteria lambda so aliased joins don't bypass the tenant filter", "should_trigger": false},
+  {"query": "our upstream payment API returns 429s during batch syncs — how should retries, circuit breakers, and span error status work?", "should_trigger": false},
+  {"query": "migrate our frontend validation schemas from zod 3 to zod 4 and wire up MSW for vitest", "should_trigger": false},
+  {"query": "pin the GitHub Actions workflow actions by commit SHA and set up Trivy scanning in CI", "should_trigger": false},
+  {"query": "fix the unbound variable and missing ERR trap in scripts/backup.sh", "should_trigger": false}
+]

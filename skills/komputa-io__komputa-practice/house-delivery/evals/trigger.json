@@ -1,0 +1,20 @@
+[
+  {"query": "pin the shared template in azure-pipelines.yml and GitHub reusable workflows so upstream changes can't break us", "should_trigger": true},
+  {"query": "add a Kubernetes deploy job to .onedev-buildspec.yml using Helm 4 with automatic rollback on failure", "should_trigger": true},
+  {"query": "our Helm 3 pipeline still uses --atomic and left a broken release half-applied, migrate it cleanly", "should_trigger": true},
+  {"query": "set up the OpenTofu pipeline so the PR shows a saved plan before apply runs", "should_trigger": true},
+  {"query": "what naming pattern and validation should these Azure resources use in Bicep?", "should_trigger": true},
+  {"query": "should CI build agents be long-lived or fresh per job, and can the release job mount the Docker socket?", "should_trigger": true},
+  {"query": "add a digest-pinned ZAP baseline scan, Trivy lock-file check, and nightly TruffleHog job to CI", "should_trigger": true},
+  {"query": "replace the long-lived service principal secret in the deploy job with OIDC workload identity federation and promote one image digest", "should_trigger": true},
+  {"query": "set up Keep a Changelog release notes automation, audience-segmented release summaries, and bundled third-party NOTICE and SBOM generation in CI", "should_trigger": true},
+  {"query": "add Markdown linting, syntax-aware prose linting, blocking internal link checks, scheduled external link sweeps, and automated a11y checks to our docs CI pipeline", "should_trigger": true},
+  {"query": "add exponential backoff and single-owner retries to the upstream HTTP client in this service", "should_trigger": false},
+  {"query": "write a bash script with set -Eeuo pipefail that rotates nightly database backups", "should_trigger": false},
+  {"query": "add /health and /alive endpoints and a missed-run alert to the billing worker", "should_trigger": false},
+  {"query": "why did OneDev build #412 fail on main? check the build log", "should_trigger": false},
+  {"query": "how should this project store its single semver source and handle breaking CLI flag renames?", "should_trigger": false},
+  {"query": "update NuGet package versions in Directory.Packages.props and refresh the lock file", "should_trigger": false},
+  {"query": "review the authentication handler in this pull request for logic bugs", "should_trigger": false},
+  {"query": "which tier and playbook should we use to plan a new multi-PR feature?", "should_trigger": false}
+]

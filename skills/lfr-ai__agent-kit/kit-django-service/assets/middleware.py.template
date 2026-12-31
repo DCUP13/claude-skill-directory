@@ -1,0 +1,97 @@
+"""Request correlation and one sanitized access record per request.
+
+Copy into ``src/app/middleware.py`` and list
+``app.middleware.RequestContextMiddleware`` first in ``MIDDLEWARE``, so probe
+responses carry ``X-Request-ID`` too. The request ID is bound through
+``app.logging.bind_request_id``, the only owner of request context. Django 5.2
+has no Content-Security-Policy setting, so the API defaults of the FastAPI
+runtime are added here unless a view already set the header.
+
+Extend:
+    Add an access field to the ``extra`` mapping in ``_log_access`` and to the
+    ``app.access`` row of ``app.logging.EVENT_FIELDS``; add a default response
+    header as one ``_RESPONSE_DEFAULTS`` row.
+"""
+
+import logging
+import time
+import uuid
+from collections.abc import Callable
+from http import HTTPMethod, HTTPStatus
+from types import MappingProxyType
+
+from django.http import HttpRequest, HttpResponse, HttpResponseNotAllowed
+from django.middleware.clickjacking import XFrameOptionsMiddleware
+from django.middleware.security import SecurityMiddleware
+
+from app.errors import http_problem
+from app.health import LIVE_PATH, READY_PATH
+from app.logging import REQUEST_ID_HEADER, bind_request_id, is_request_id
+
+_HEALTH_PATHS = frozenset({LIVE_PATH, READY_PATH})
+# JSON APIs render no documents and hold per-caller data; views may override.
+_RESPONSE_DEFAULTS = MappingProxyType(
+    {
+        "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'",
+        "Cache-Control": "no-store",
+    }
+)
+_MILLISECONDS_PER_SECOND = 1_000
+_DURATION_DIGITS = 3
+# OpenTelemetry's placeholder for methods outside the known set.
+_OTHER_METHOD = "_OTHER"
+_ACCESS = logging.getLogger("app.access")
+
+
+class RequestContextMiddleware:
+    """Bind a request ID, echo it in ``X-Request-ID`` and log one access record.
+
+    One valid inbound ID is kept; a missing, repeated or malformed value is
+    replaced with a UUID4. Records hold the method, route template, status,
+    duration and request ID; never paths, queries, headers or bodies. Health
+    probes log at ``DEBUG``.
+    """
+
+    def __init__(self, get_response: Callable[[HttpRequest], HttpResponse]) -> None:
+        """Keep ``get_response``, the next handler in the middleware chain."""
+        self._get_response = get_response
+        # Reuse Django's response policy for early probes and middleware errors.
+        self._security = SecurityMiddleware(get_response)
+        self._frames = XFrameOptionsMiddleware(get_response)
+
+    def __call__(self, request: HttpRequest) -> HttpResponse:
+        """Return the next handler's response with the request ID attached."""
+        inbound = request.headers.get(REQUEST_ID_HEADER)
+        request_id = inbound if is_request_id(inbound) else str(uuid.uuid4())
+        started = time.perf_counter()
+        with bind_request_id(request_id):
+            response = self._get_response(request)
+            if isinstance(response, HttpResponseNotAllowed):
+                response = http_problem(
+                    HTTPStatus.METHOD_NOT_ALLOWED, headers={"Allow": response["Allow"]}
+                )
+            response = self._security.process_response(request, response)
+            response = self._frames.process_response(request, response)
+            for header, value in _RESPONSE_DEFAULTS.items():
+                response.setdefault(header, value)
+            response[REQUEST_ID_HEADER] = request_id
+            _log_access(request, response, started)
+        return response
+
+
+def _log_access(request: HttpRequest, response: HttpResponse, started: float) -> None:
+    duration = (time.perf_counter() - started) * _MILLISECONDS_PER_SECOND
+    match = request.resolver_match
+    _ACCESS.log(
+        logging.DEBUG if request.path in _HEALTH_PATHS else logging.INFO,
+        "HTTP request completed",
+        extra={
+            "event": "app.http_request",
+            "http_method": (
+                request.method if request.method in HTTPMethod else _OTHER_METHOD
+            ),
+            "http_route": match.route if match is not None else None,
+            "http_status": response.status_code,
+            "duration_ms": round(duration, _DURATION_DIGITS),
+        },
+    )
