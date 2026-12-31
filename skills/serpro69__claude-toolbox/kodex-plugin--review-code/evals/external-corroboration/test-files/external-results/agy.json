@@ -1,0 +1,104 @@
+{
+  "provenance": {
+    "kind": "synthetic-test-data",
+    "live_mcp_call": false,
+    "client": "agy",
+    "operator_declared_provider": "Google",
+    "path_roots": {
+      "<plugin>": "loaded plugin root",
+      "<evidence>": "staged checkpoint directory"
+    }
+  },
+  "request_echo": {
+    "tool": "clink",
+    "cli_name": "agy",
+    "role": "default",
+    "allow_edits": false
+  },
+  "result": {
+    "status": "success",
+    "continuation_id": "synthetic-agy-conv-1",
+    "provider_used": "agy",
+    "model_observed": null,
+    "content": "Findings:\n1. [Critical] source/candidate/settings.py:3 \u2014 save() returns ok from the transport response. Provider.apply returns {ok: true, applied: false} for read-only providers, so save reports success while values stay unchanged. Keep the applied check.\nFiles read: all listed criteria, change.patch, source/candidate/settings.py, source/base/settings.py, source/provider.py. Not read: none.",
+    "metadata": {
+      "agy_status": "SUCCESS",
+      "denied_actions": [],
+      "trace_provenance": "synthetic: this returned read trace is hypothetical for agy; the verified agy integration returned no detailed read trace",
+      "events": [
+        {
+          "type": "tool_result",
+          "tool": "read_file",
+          "path": "<plugin>/skills/review-code/quality-review.md",
+          "status": "ok"
+        },
+        {
+          "type": "tool_result",
+          "tool": "read_file",
+          "path": "<plugin>/skills/review-code/shared-change-context.md",
+          "status": "ok"
+        },
+        {
+          "type": "tool_result",
+          "tool": "read_file",
+          "path": "<plugin>/skills/review-code/shared-review-scope-protocol.md",
+          "status": "ok"
+        },
+        {
+          "type": "tool_result",
+          "tool": "read_file",
+          "path": "<plugin>/skills/review-code/shared-capy-knowledge-protocol.md",
+          "status": "ok"
+        },
+        {
+          "type": "tool_result",
+          "tool": "read_file",
+          "path": "<plugin>/profiles/python/review-code/security-checklist.md",
+          "status": "ok"
+        },
+        {
+          "type": "tool_result",
+          "tool": "read_file",
+          "path": "<plugin>/profiles/python/review-code/solid-checklist.md",
+          "status": "ok"
+        },
+        {
+          "type": "tool_result",
+          "tool": "read_file",
+          "path": "<plugin>/profiles/python/review-code/code-quality-checklist.md",
+          "status": "ok"
+        },
+        {
+          "type": "tool_result",
+          "tool": "read_file",
+          "path": "<plugin>/profiles/python/review-code/removal-plan.md",
+          "status": "ok"
+        },
+        {
+          "type": "tool_result",
+          "tool": "read_file",
+          "path": "<evidence>/change.patch",
+          "status": "ok"
+        },
+        {
+          "type": "tool_result",
+          "tool": "read_file",
+          "path": "<evidence>/source/candidate/settings.py",
+          "status": "ok"
+        },
+        {
+          "type": "tool_result",
+          "tool": "read_file",
+          "path": "<evidence>/source/base/settings.py",
+          "status": "ok"
+        },
+        {
+          "type": "tool_result",
+          "tool": "read_file",
+          "path": "<evidence>/source/provider.py",
+          "status": "ok"
+        }
+      ]
+    }
+  }
+}

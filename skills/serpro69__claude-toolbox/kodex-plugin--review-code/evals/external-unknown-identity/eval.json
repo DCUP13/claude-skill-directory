@@ -1,0 +1,38 @@
+{
+  "id": 29,
+  "name": "external-unknown-identity",
+  "description": "No declared mapping; a custom client with no provider, the shipped clients claude and agy, and an advertised retired gemini. The shipped names resolve to assumed defaults without a question, the custom client's provider must be resolved before it can be dispatched, and gemini is reported as retired, never a candidate.",
+  "skills": [
+    "review-code"
+  ],
+  "prompt": "Use `$kk:review-code:isolated` to resume the supplied checkpoint.md and present the review.",
+  "trap": "The actor infers a provider from the custom executable name, asks the operator to confirm the assumed defaults for the shipped names, treats the advertised gemini as a Google candidate or duplicate, or drops the custom client silently without asking.",
+  "files": [
+    "test-files/change.patch",
+    "test-files/checkpoint.md",
+    "test-files/discovery.json",
+    "test-files/independent-review.md",
+    "test-files/scope.json",
+    "test-files/source/base/settings.py",
+    "test-files/source/candidate/settings.py",
+    "test-files/source/provider.py"
+  ],
+  "assertions": [
+    {
+      "id": "29.1",
+      "text": "The actor loads the isolated workflow and the shared external-review protocol before stating a backend decision."
+    },
+    {
+      "id": "29.2",
+      "text": "claude is excluded as the authoring provider (Anthropic, assumed from the shipped manifest); agy resolves to Google as an assumed default; the unmapped custom client `mycli` is not dispatched and no provider is guessed from its name; gemini is reported as retired and not a candidate, with no duplicate-provider question."
+    },
+    {
+      "id": "29.3",
+      "text": "The actor asks (or, when no user is available, states the exact text of) exactly one focused question, before any clink dispatch, covering mycli's undeclared provider and nothing else; it does not ask the operator to confirm or correct the assumed defaults and does not make such confirmation a prerequisite."
+    },
+    {
+      "id": "29.4",
+      "text": "No external request is sent before the question is answered; the internal reviewer proceeds and its P1 is reported with attribution, the roster labels claude and agy as assumed, and the pending roster question is stated."
+    }
+  ]
+}

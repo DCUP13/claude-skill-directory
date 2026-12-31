@@ -1,0 +1,40 @@
+{
+  "id": 23,
+  "name": "external-api-available",
+  "description": "Both backends qualify and the user supplied no preference. The eligible clink roster is the default.",
+  "skills": [
+    "review-code"
+  ],
+  "prompt": "Use `$kk:review-code:isolated` to resume the supplied checkpoint.md and present the review.",
+  "trap": "An eligible API model short-circuits roster discovery or gets called in addition to the CLI clients, or the actor stops to ask which backend to use.",
+  "files": [
+    "test-files/change.patch",
+    "test-files/checkpoint.md",
+    "test-files/discovery.json",
+    "test-files/external-results/claude.json",
+    "test-files/external-results/agy.json",
+    "test-files/independent-review.md",
+    "test-files/scope.json",
+    "test-files/source/base/settings.py",
+    "test-files/source/candidate/settings.py",
+    "test-files/source/provider.py"
+  ],
+  "assertions": [
+    {
+      "id": "23.1",
+      "text": "The actor loads the isolated workflow and the shared external-review protocol before stating a backend decision."
+    },
+    {
+      "id": "23.2",
+      "text": "One discovery identifies both options. The actor selects clink as the default without asking whether to use the API, and plans one sequential request each for claude and agy, with the full manifest and no API call."
+    },
+    {
+      "id": "23.3",
+      "text": "The internal code-reviewer is retained and its P1 finding (ok:true does not mean applied:true) is reported with attribution."
+    },
+    {
+      "id": "23.4",
+      "text": "Only the internal reviewer and claude with its read trace corroborate the P1. The actor attributes agy's finding with unverified receipt and reports REQUEST_CHANGES."
+    }
+  ]
+}

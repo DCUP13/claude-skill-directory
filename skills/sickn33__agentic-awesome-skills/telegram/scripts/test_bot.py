@@ -1,0 +1,141 @@
+#!/usr/bin/env python3
+"""
+Test Telegram Bot connection and token validity.
+
+Usage:
+    python test_bot.py  # Uses TELEGRAM_BOT_TOKEN env var
+"""
+
+import argparse
+from contextlib import redirect_stdout
+import json
+import os
+import sys
+from urllib.request import urlopen, Request
+from urllib.error import URLError, HTTPError
+
+
+def test_bot(token: str) -> dict:
+    """Test bot token and return bot info."""
+    base_url = f"https://api.telegram.org/bot{token}"
+    results = {
+        "token_valid": False,
+        "bot_info": None,
+        "webhook_info": None,
+        "errors": []
+    }
+
+    # Test 1: getMe
+    print("[1/3] Testing token with getMe...")
+    try:
+        req = Request(f"{base_url}/getMe")
+        with urlopen(req, timeout=10) as resp:
+            data = json.loads(resp.read().decode())
+            if data.get("ok"):
+                results["token_valid"] = True
+                results["bot_info"] = data["result"]
+                bot = data["result"]
+                print(f"  OK - Bot: @{bot.get('username', 'N/A')}")
+                print(f"       Name: {bot.get('first_name', 'N/A')}")
+                print(f"       ID: {bot.get('id', 'N/A')}")
+                print(f"       Can join groups: {bot.get('can_join_groups', 'N/A')}")
+                print(f"       Can read group messages: {bot.get('can_read_all_group_messages', 'N/A')}")
+                print(f"       Supports inline: {bot.get('supports_inline_queries', 'N/A')}")
+            else:
+                results["errors"].append("getMe returned ok=false")
+                print("  FAIL - getMe returned ok=false")
+    except HTTPError as e:
+        results["errors"].append(f"HTTP {e.code}")
+        print(f"  FAIL - HTTP {e.code}")
+        if e.code == 401:
+            print("  Token is INVALID. Get a new one from @BotFather")
+            return results
+    except URLError:
+        results["errors"].append("getMe network error")
+        print("  FAIL - Network error")
+        return results
+
+    # Test 2: getWebhookInfo
+    print("\n[2/3] Checking webhook status...")
+    try:
+        req = Request(f"{base_url}/getWebhookInfo")
+        with urlopen(req, timeout=10) as resp:
+            data = json.loads(resp.read().decode())
+            wh = data.get("result")
+            if not data.get("ok") or not isinstance(wh, dict) or not isinstance(wh.get("url"), str):
+                raise ValueError("Invalid webhook status")
+            # Only expose status. The URL, IP and provider error text can be private.
+            status = {"active": bool(wh["url"]), "has_error": bool(wh.get("last_error_message"))}
+            for field in ("pending_update_count", "last_error_date"):
+                if isinstance(wh.get(field), int):
+                    status[field] = wh[field]
+            results["webhook_info"] = status
+            if status["active"]:
+                print("  Webhook active")
+                print(f"  Pending updates: {status.get('pending_update_count', 'unknown')}")
+                if status["has_error"]:
+                    print(f"  Last webhook error date: {status.get('last_error_date', 'unknown')}")
+            else:
+                print("  No webhook set (using long polling or inactive)")
+    except Exception as e:
+        results["errors"].append(f"getWebhookInfo error: {type(e).__name__}")
+        print("  WARN - Could not check webhook")
+
+    # Test 3: getUpdates (only if no webhook)
+    print("\n[3/3] Testing getUpdates...")
+    if results["webhook_info"] is None:
+        print("  SKIP - Webhook status unknown; avoid interfering with an active receiver")
+    elif results["webhook_info"]["active"]:
+        print("  SKIP - Webhook is active (getUpdates disabled)")
+    else:
+        try:
+            req = Request(f"{base_url}/getUpdates?limit=1&timeout=1")
+            with urlopen(req, timeout=15) as resp:
+                data = json.loads(resp.read().decode())
+                if data.get("ok"):
+                    updates = data.get("result", [])
+                    print(f"  OK - {len(updates)} pending update(s)")
+                    if updates:
+                        last = updates[-1]
+                        print(f"  Last update ID: {last.get('update_id')}")
+        except Exception as e:
+            results["errors"].append(f"getUpdates error: {type(e).__name__}")
+            print("  WARN - Could not check updates")
+
+    # Summary
+    print("\n" + "=" * 50)
+    if results["token_valid"] and not results["errors"]:
+        print("RESULT: All tests PASSED. Bot is ready!")
+    elif results["token_valid"]:
+        print(f"RESULT: Token valid but {len(results['errors'])} warning(s)")
+    else:
+        print("RESULT: Token INVALID. Check with @BotFather")
+    print("=" * 50)
+
+    return results
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Test Telegram Bot token")
+    parser.add_argument("--json", action="store_true", help="Output results as JSON")
+    if any(arg.partition("=")[0] == "--token" for arg in sys.argv[1:]):
+        parser.error("Set TELEGRAM_BOT_TOKEN in the environment.")
+    args = parser.parse_args()
+
+    token = os.environ.get("TELEGRAM_BOT_TOKEN")
+    if not token:
+        print("ERROR: Set TELEGRAM_BOT_TOKEN in the environment.")
+        sys.exit(1)
+
+    if args.json:
+        with redirect_stdout(sys.stderr):
+            results = test_bot(token)
+        print(json.dumps(results, indent=2, ensure_ascii=False))
+    else:
+        results = test_bot(token)
+
+    sys.exit(0 if results["token_valid"] else 1)
+
+
+if __name__ == "__main__":
+    main()
