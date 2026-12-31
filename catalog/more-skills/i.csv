@@ -113,6 +113,10 @@ next,iamalisson/jit-speckit,skills/next,not copied yet
 remove,iamalisson/jit-speckit,skills/remove,not copied yet
 report,iamalisson/jit-speckit,skills/report,not copied yet
 security,iamalisson/jit-speckit,skills/security,not copied yet
+docx-official,iamanacarolinarezende/antigravity-awesome-skills,skills/docx-official,license does not clearly allow copying: Unrecognised
+pdf-official,iamanacarolinarezende/antigravity-awesome-skills,skills/pdf-official,license does not clearly allow copying: Unrecognised
+pptx-official,iamanacarolinarezende/antigravity-awesome-skills,skills/pptx-official,license does not clearly allow copying: Unrecognised
+xlsx-official,iamanacarolinarezende/antigravity-awesome-skills,skills/xlsx-official,license does not clearly allow copying: Unrecognised
 pet-preview,IAmAStealer/Claudou,.claude/skills/pet-preview,not copied yet
 release,IAmAStealer/Claudou,.claude/skills/release,not copied yet
 github-pr-describe,IamBiswajitSahoo/ClaudeSkills,plugins/bix-github/skills/github-pr-describe,not copied yet
@@ -276,6 +280,7 @@ xlsx,iamsamyiok/skillhub,skills/xlsx,not copied yet
 zg-search,iamsamyiok/skillhub,skills/zg-search,not copied yet
 quill,iamsikun/quill,skills/quill,not copied yet
 Low-Poly-Modeling-Skill,IAmTheParsifal/Low-Poly-Modeling-Skill,.,not copied yet
+seo-backlinks,iamwaqargulzar/Marketing-Agent-OS,skills/seo-backlinks,license does not clearly allow copying: MIT+terms
 gtd-coach,iamzifei/gtd-coach-plugin,skills/gtd-coach,not copied yet
 linkedin-article-publisher,iamzifei/linkedin-article-publisher-skill,skills/linkedin-article-publisher,not copied yet
 xiaohongshu-publisher,iamzifei/red-publisher-skill,skills/xiaohongshu-publisher,not copied yet
@@ -331,23 +336,13 @@ presentation-video,iart-ai/data-animation-skills,skills/presentation-video,not c
 photo-slideshow,iart-ai/ecommerce-video-skills,skills/photo-slideshow,not copied yet
 product-demo-video,iart-ai/ecommerce-video-skills,skills/product-demo-video,not copied yet
 promo-video,iart-ai/ecommerce-video-skills,skills/promo-video,not copied yet
-diagram-animation,iart-ai/explainer-video-skills,skills/diagram-animation,not copied yet
-isometric-animation,iart-ai/explainer-video-skills,skills/isometric-animation,not copied yet
-whiteboard-animation,iart-ai/explainer-video-skills,skills/whiteboard-animation,not copied yet
-wrapped-video,iart-ai/explainer-video-skills,skills/wrapped-video,not copied yet
 brand-motion-guidelines,iart-ai/freelance-motion-skills,skills/brand-motion-guidelines,not copied yet
 client-revisions,iart-ai/freelance-motion-skills,skills/client-revisions,not copied yet
 creative-brief,iart-ai/freelance-motion-skills,skills/creative-brief,not copied yet
 motion-pricing,iart-ai/freelance-motion-skills,skills/motion-pricing,not copied yet
 video-delivery-specs,iart-ai/freelance-motion-skills,skills/video-delivery-specs,not copied yet
-soundtrack,iart-ai/javascript-animation-skills,skills/soundtrack,not copied yet
-kinetic-typography,iart-ai/kinetic-typography-skills,skills/kinetic-typography,not copied yet
 map-animation,iart-ai/map-animation-skills,skills/map-animation,not copied yet
 text-message-animation,iart-ai/text-message-video-skills,skills/text-message-animation,not copied yet
-caption-animation,iart-ai/tiktok-video-skills,skills/caption-animation,not copied yet
-countdown-video,iart-ai/tiktok-video-skills,skills/countdown-video,not copied yet
-lower-thirds,iart-ai/tiktok-video-skills,skills/lower-thirds,not copied yet
-short-form-video,iart-ai/tiktok-video-skills,skills/short-form-video,not copied yet
 audiogram,iart-ai/youtube-video-skills,skills/audiogram,not copied yet
 youtube-intro-outro,iart-ai/youtube-video-skills,skills/youtube-intro-outro,not copied yet
 skill_doc2ppt,ibadbasit/skill_doc2ppt,.,not copied yet
@@ -551,6 +546,7 @@ manage-packages,Idov31/ai-marketplace,plugins/ai-marketplace-claude/skills/manag
 ai-marketplace,Idov31/ai-marketplace,plugins/ai-marketplace/skills/ai-marketplace,not copied yet
 beos-app-platforms,idumych/beos-app-platforms,.,not copied yet
 codice-amaldicoado,IG1816/codice-amaldicoado,.,"not copied yet, repo has no license file"
+deepface-basic-usage,igamenovoer/magic-context,skills/libraries/deepface/deepface-basic-usage,SKILL.md has no name or description
 ds,igloude/ds-skills,skills/ds,not copied yet
 ds-doctor,igloude/ds-skills,skills/ds-doctor,not copied yet
 ds-drift,igloude/ds-skills,skills/ds-drift,not copied yet
@@ -816,7 +812,6 @@ untrusted-text,ika100/sdlc-foundry,plugins/shared/skills/untrusted-text,not copi
 spec-format,ika100/sdlc-foundry,plugins/svc/skills/spec-format,not copied yet
 misakanet,Ikalus1988/MisakaNet,skills/misakanet,not copied yet
 agent-pack-designer,ikonushok/agent-pack-designer,agent-pack-designer,not copied yet
-app-store-preflight,ilan-uzan/app-store-preflight,skills/app-store-preflight,not copied yet
 duo-audit,ilan-uzan/duo-ready,plugins/duo-ready/skills/duo-audit,not copied yet
 duo-backend,ilan-uzan/duo-ready,plugins/duo-ready/skills/duo-backend,not copied yet
 duo-bars,ilan-uzan/duo-ready,plugins/duo-ready/skills/duo-bars,not copied yet
@@ -834,8 +829,6 @@ hand-back,ilang-ai/autocode,plugin/skills/hand-back,not copied yet
 judge,ilang-ai/autocode,plugin/skills/judge,not copied yet
 memory,ilang-ai/autocode,plugin/skills/memory,not copied yet
 plan,ilang-ai/autocode,plugin/skills/plan,not copied yet
-product-study,ilang-ai/autocode,plugin/skills/product-study,not copied yet
-security,ilang-ai/autocode,plugin/skills/security,not copied yet
 see,ilang-ai/autocode,plugin/skills/see,not copied yet
 ship,ilang-ai/autocode,plugin/skills/ship,not copied yet
 verify,ilang-ai/autocode,plugin/skills/verify,not copied yet
@@ -850,8 +843,6 @@ security,ilang-ai/autocode,skills/security,not copied yet
 see,ilang-ai/autocode,skills/see,not copied yet
 ship,ilang-ai/autocode,skills/ship,not copied yet
 verify,ilang-ai/autocode,skills/verify,not copied yet
-imprint,ilang-ai/Imprint,plugin/skills/imprint,not copied yet
-imprint,ilang-ai/Imprint,skills/imprint,not copied yet
 podcast-editing,ilenkov4you/murrow-podcast-production-skills,skills/podcast-editing,not copied yet
 podcast-guest-prep,ilenkov4you/murrow-podcast-production-skills,skills/podcast-guest-prep,not copied yet
 podcast-release,ilenkov4you/murrow-podcast-production-skills,skills/podcast-release,not copied yet
@@ -985,16 +976,11 @@ setup,ilya-kozyrev/claude-agent-hub,skills/setup,not copied yet
 status,ilya-kozyrev/claude-agent-hub,skills/status,not copied yet
 consilium-principis,ilyautov/consilium-principis,.,not copied yet
 consilium-connect,ilyautov/consilium-principis,skills/consilium-connect,not copied yet
-consilium-principis,ilyautov/consilium-principis,skills/consilium-principis,not copied yet
-cordon-install,ilyautov/cordon,skills/cordon-install,not copied yet
-doc2md,ilyautov/doc2md,skills/doc2md,not copied yet
-humanizer-it,ilyautov/humanizer-it,skills/humanizer-it,not copied yet
 inn-check-ru,ilyautov/inn-check-ru,.,not copied yet
 marketplace-mcp-install,ilyautov/marketplaces-mcp-ru,marketplace-mcp-install,not copied yet
 marketplaces-mcp,ilyautov/marketplaces-mcp-ru,skills/marketplaces-mcp,not copied yet
-rusvoice,ilyautov/rusvoice,skills/rusvoice,not copied yet
+plan-feature,Im5tu/claude,skills/plan-feature,SKILL.md has no name or description
 uae-corporate-tax-registration-skill,imadbadreddine7-bot/uae-corporate-tax-registration-skill,.,not copied yet
-creative-workshop,imagine-art/CreativeWorkshop-for-Agents,skills/creative-workshop,not copied yet
 ads-create,imagine-art/skills,skills/ads-create,not copied yet
 ads-strategy,imagine-art/skills,skills/ads-strategy,not copied yet
 animation,imagine-art/skills,skills/animation,not copied yet
@@ -1166,7 +1152,6 @@ unterlagen-analyst,immoJUMP/immo-agent-skills,skills/unterlagen-analyst,not copi
 verhandlungs-assistent,immoJUMP/immo-agent-skills,skills/verhandlungs-assistent,not copied yet
 vermieterbescheinigung,immoJUMP/immo-agent-skills,skills/vermieterbescheinigung,not copied yet
 wochen-jourfixe,immoJUMP/immo-agent-skills,skills/wochen-jourfixe,not copied yet
-clean-engineering,imnayakshubham/clean-engineering,skills/clean-engineering,not copied yet
 frappe-agent-architect,Impertio-Studio/Frappe_Claude_Skill_Package,skills/source/agents/frappe-agent-architect,not copied yet
 frappe-agent-debugger,Impertio-Studio/Frappe_Claude_Skill_Package,skills/source/agents/frappe-agent-debugger,not copied yet
 frappe-agent-interpreter,Impertio-Studio/Frappe_Claude_Skill_Package,skills/source/agents/frappe-agent-interpreter,not copied yet
@@ -1712,9 +1697,6 @@ Sovereign Sync,infinitegameplayer/sovereign-ecosystem,Council Chamber/Skills/Sov
 Systematic Debugging,infinitegameplayer/sovereign-ecosystem,Council Chamber/Skills/Systematic Debugging,not copied yet
 Weekly Backup,infinitegameplayer/sovereign-ecosystem,Council Chamber/Skills/Weekly Backup,not copied yet
 Weekly Story,infinitegameplayer/sovereign-ecosystem,Council Chamber/Skills/Weekly Story,not copied yet
-tapreel-make,infinity20dragon-lab/tapreel,skills/tapreel-make,not copied yet
-tapreel-qa,infinity20dragon-lab/tapreel,skills/tapreel-qa,not copied yet
-tapreel-setup,infinity20dragon-lab/tapreel,skills/tapreel-setup,not copied yet
 infranodus,infranodus/skills,claude-directory/infranodus,not copied yet
 infranodus,infranodus/skills,infranodus,not copied yet
 skill-cognitive-variability,infranodus/skills,skill-cognitive-variability,not copied yet
@@ -1896,34 +1878,6 @@ setup,Inhibit0r/to-md,skills/setup,not copied yet
 omt-help,inho-team/oh-my-teams,plugins/oh-my-teams/skills/omt-help,not copied yet
 omt-mode,inho-team/oh-my-teams,plugins/oh-my-teams/skills/omt-mode,not copied yet
 omt-setup,inho-team/oh-my-teams,plugins/oh-my-teams/skills/omt-setup,not copied yet
-govisit-get-blog-post,inhotel-io/govisit-toolkit,skills/govisit-get-blog-post,not copied yet
-govisit-get-category-overview,inhotel-io/govisit-toolkit,skills/govisit-get-category-overview,not copied yet
-govisit-get-category-section,inhotel-io/govisit-toolkit,skills/govisit-get-category-section,not copied yet
-govisit-get-collection-overview,inhotel-io/govisit-toolkit,skills/govisit-get-collection-overview,not copied yet
-govisit-get-collection-section,inhotel-io/govisit-toolkit,skills/govisit-get-collection-section,not copied yet
-govisit-get-destination-overview,inhotel-io/govisit-toolkit,skills/govisit-get-destination-overview,not copied yet
-govisit-get-destination-section,inhotel-io/govisit-toolkit,skills/govisit-get-destination-section,not copied yet
-govisit-get-discussion,inhotel-io/govisit-toolkit,skills/govisit-get-discussion,not copied yet
-govisit-get-documentation-page,inhotel-io/govisit-toolkit,skills/govisit-get-documentation-page,not copied yet
-govisit-get-page-faq,inhotel-io/govisit-toolkit,skills/govisit-get-page-faq,not copied yet
-govisit-get-place-overview,inhotel-io/govisit-toolkit,skills/govisit-get-place-overview,not copied yet
-govisit-get-place-section,inhotel-io/govisit-toolkit,skills/govisit-get-place-section,not copied yet
-govisit-get-place-visit-facts,inhotel-io/govisit-toolkit,skills/govisit-get-place-visit-facts,not copied yet
-govisit-get-policies,inhotel-io/govisit-toolkit,skills/govisit-get-policies,not copied yet
-govisit-get-statistics,inhotel-io/govisit-toolkit,skills/govisit-get-statistics,not copied yet
-govisit-list-category-places,inhotel-io/govisit-toolkit,skills/govisit-list-category-places,not copied yet
-govisit-list-collection-places,inhotel-io/govisit-toolkit,skills/govisit-list-collection-places,not copied yet
-govisit-list-destination-activities,inhotel-io/govisit-toolkit,skills/govisit-list-destination-activities,not copied yet
-govisit-list-destination-categories,inhotel-io/govisit-toolkit,skills/govisit-list-destination-categories,not copied yet
-govisit-list-destination-highlights,inhotel-io/govisit-toolkit,skills/govisit-list-destination-highlights,not copied yet
-govisit-list-destination-places,inhotel-io/govisit-toolkit,skills/govisit-list-destination-places,not copied yet
-govisit-list-related-places,inhotel-io/govisit-toolkit,skills/govisit-list-related-places,not copied yet
-govisit-search-availability,inhotel-io/govisit-toolkit,skills/govisit-search-availability,not copied yet
-govisit-search-blog-posts,inhotel-io/govisit-toolkit,skills/govisit-search-blog-posts,not copied yet
-govisit-search-destinations,inhotel-io/govisit-toolkit,skills/govisit-search-destinations,not copied yet
-govisit-search-discussions,inhotel-io/govisit-toolkit,skills/govisit-search-discussions,not copied yet
-govisit-search-documentation,inhotel-io/govisit-toolkit,skills/govisit-search-documentation,not copied yet
-govisit-search-places,inhotel-io/govisit-toolkit,skills/govisit-search-places,not copied yet
 gsc-quick-wins,iniyan/gsc-quick-wins,skills/gsc-quick-wins,not copied yet
 lecture-notes,ink110/tome,lecture-notes,not copied yet
 tome,ink110/tome,tome,not copied yet
@@ -2134,15 +2088,6 @@ genlayer-intelligent-contracts,internet-court/internet-court-skill,integrations/
 uma-optimistic-oracle-sample,internet-court/internet-court-skill,integrations/uma-optimistic-oracle-sample,not copied yet
 x402-erc7710,internet-court/internet-court-skill,integrations/x402-erc7710,not copied yet
 0g-compute,internet-court/internet-court-skill,vendored/0g/0g-compute,not copied yet
-1inch-aqua,internet-court/internet-court-skill,vendored/1inch/1inch-aqua,not copied yet
-1inch-debug,internet-court/internet-court-skill,vendored/1inch/1inch-debug,not copied yet
-1inch-infrastructure,internet-court/internet-court-skill,vendored/1inch/1inch-infrastructure,not copied yet
-1inch-market-data,internet-court/internet-court-skill,vendored/1inch/1inch-market-data,not copied yet
-1inch-mcp-server,internet-court/internet-court-skill,vendored/1inch/1inch-mcp-server,not copied yet
-1inch-orderbook,internet-court/internet-court-skill,vendored/1inch/1inch-orderbook,not copied yet
-1inch-swap,internet-court/internet-court-skill,vendored/1inch/1inch-swap,not copied yet
-1inch-wallet-data,internet-court/internet-court-skill,vendored/1inch/1inch-wallet-data,not copied yet
-1inch-walletconnect,internet-court/internet-court-skill,vendored/1inch/1inch-walletconnect,not copied yet
 altllm-portal-api-keys,internet-court/internet-court-skill,vendored/altlayer/altllm-portal-api-keys,not copied yet
 altllm-portal-auth,internet-court/internet-court-skill,vendored/altlayer/altllm-portal-auth,not copied yet
 altllm-portal-billing,internet-court/internet-court-skill,vendored/altlayer/altllm-portal-billing,not copied yet
@@ -2482,10 +2427,6 @@ writing-skills,isvlasov/rageatc-oss,plugins/rageatc-core-oss/skills/writing-skil
 kompas-3d,IsWaFF/kompas3d-skill,skill/kompas-3d,not copied yet
 trust-report-audit,Itachi3355/verify-ai-output,skills/trust-report-audit,not copied yet
 llvideo,ItachiDevv/llvideo,skills/llvideo,not copied yet
-blender-look,itailiors/donewell,skills/blender-look,not copied yet
-new-repo,itailiors/donewell,skills/new-repo,not copied yet
-repo-check,itailiors/donewell,skills/repo-check,not copied yet
-rules-from-notes,itailiors/donewell,skills/rules-from-notes,not copied yet
 ad-copy-generation,itallstartedwithaidea/claude-googleadsagent,skills/ad-copy-generation,not copied yet
 adversarial-resilience,itallstartedwithaidea/claude-googleadsagent,skills/adversarial-resilience,not copied yet
 agent-instinct-system,itallstartedwithaidea/claude-googleadsagent,skills/agent-instinct-system,not copied yet
@@ -2948,19 +2889,6 @@ start,its-magdy/evalup,evalup/skills/start,not copied yet
 kleinanzeigen-reader,its-me-prash/kleinanzeigen-reader,.,not copied yet
 claude-skill,its-me-prash/kleinanzeigen-reader,claude-skill,not copied yet
 github-pull-skill,its-me-prash/kleinanzeigen-reader,github-pull-skill,not copied yet
-bias-analysis,itsaspacestation/natural-intelligence,skills/bias-analysis,not copied yet
-c4-graph,itsaspacestation/natural-intelligence,skills/c4-graph,not copied yet
-code-review,itsaspacestation/natural-intelligence,skills/code-review,not copied yet
-create-grafana-dashboards,itsaspacestation/natural-intelligence,skills/create-grafana-dashboards,not copied yet
-debug,itsaspacestation/natural-intelligence,skills/debug,not copied yet
-discovery,itsaspacestation/natural-intelligence,skills/discovery,not copied yet
-evidence-based-analysis,itsaspacestation/natural-intelligence,skills/evidence-based-analysis,not copied yet
-git-conventions,itsaspacestation/natural-intelligence,skills/git-conventions,not copied yet
-plan,itsaspacestation/natural-intelligence,skills/plan,not copied yet
-retro,itsaspacestation/natural-intelligence,skills/retro,not copied yet
-skill,itsaspacestation/natural-intelligence,skills/skill,not copied yet
-software-engineer,itsaspacestation/natural-intelligence,skills/software-engineer,not copied yet
-tdd,itsaspacestation/natural-intelligence,skills/tdd,not copied yet
 coolify-cli,itsjavi/skills,plugins/coolify/skills/coolify-cli,not copied yet
 backlog-authoring,itsjavi/skills,plugins/devscout/skills/backlog-authoring,not copied yet
 changelog-authoring,itsjavi/skills,plugins/devscout/skills/changelog-authoring,not copied yet
@@ -2984,7 +2912,6 @@ game-world-building,itsjavi/skills,plugins/gamegen/skills/game-world-building,no
 godot-gameplay,itsjavi/skills,plugins/gamegen/skills/godot-gameplay,not copied yet
 macos-app-development,itsjavi/skills,plugins/nativeapps/skills/macos-app-development,not copied yet
 macos-app-icons,itsjavi/skills,plugins/nativeapps/skills/macos-app-icons,not copied yet
-macos-app-releases,itsjavi/skills,plugins/nativeapps/skills/macos-app-releases,not copied yet
 app-security-review,itsjavi/skills,plugins/safeguard/skills/app-security-review,not copied yet
 trust-and-safety-review,itsjavi/skills,plugins/safeguard/skills/trust-and-safety-review,not copied yet
 accessibility-review,itsjavi/skills,plugins/uxdesign/skills/accessibility-review,not copied yet
@@ -3003,24 +2930,6 @@ react-development,itsjavi/skills,plugins/webcraft/skills/react-development,not c
 react-router,itsjavi/skills,plugins/webcraft/skills/react-router,not copied yet
 ui-screenshots,itsjavi/skills,plugins/webcraft/skills/ui-screenshots,not copied yet
 adhx,itsmemeworks/adhx,skills/adhx,not copied yet
-api-gateway,itsmostafa/aws-agent-skills,skills/api-gateway,not copied yet
-bedrock,itsmostafa/aws-agent-skills,skills/bedrock,not copied yet
-cloudformation,itsmostafa/aws-agent-skills,skills/cloudformation,not copied yet
-cloudwatch,itsmostafa/aws-agent-skills,skills/cloudwatch,not copied yet
-cognito,itsmostafa/aws-agent-skills,skills/cognito,not copied yet
-dynamodb,itsmostafa/aws-agent-skills,skills/dynamodb,not copied yet
-ec2,itsmostafa/aws-agent-skills,skills/ec2,not copied yet
-ecs,itsmostafa/aws-agent-skills,skills/ecs,not copied yet
-eks,itsmostafa/aws-agent-skills,skills/eks,not copied yet
-eventbridge,itsmostafa/aws-agent-skills,skills/eventbridge,not copied yet
-iam,itsmostafa/aws-agent-skills,skills/iam,not copied yet
-lambda,itsmostafa/aws-agent-skills,skills/lambda,not copied yet
-rds,itsmostafa/aws-agent-skills,skills/rds,not copied yet
-s3,itsmostafa/aws-agent-skills,skills/s3,not copied yet
-secrets-manager,itsmostafa/aws-agent-skills,skills/secrets-manager,not copied yet
-sns,itsmostafa/aws-agent-skills,skills/sns,not copied yet
-sqs,itsmostafa/aws-agent-skills,skills/sqs,not copied yet
-step-functions,itsmostafa/aws-agent-skills,skills/step-functions,not copied yet
 blog-post,itsOmidKarami/kraft,.claude/skills/blog-post,not copied yet
 release,itsOmidKarami/kraft,.claude/skills/release,not copied yet
 steward,itsOmidKarami/kraft,.claude/skills/steward,not copied yet
@@ -3108,7 +3017,6 @@ skill-refiner,iuliandita/skills,skills/skill-refiner,not copied yet
 synology-dsm,iuliandita/skills,skills/synology-dsm,not copied yet
 terraform,iuliandita/skills,skills/terraform,not copied yet
 testing,iuliandita/skills,skills/testing,not copied yet
-ui-build,iuliandita/skills,skills/ui-build,not copied yet
 update-docs,iuliandita/skills,skills/update-docs,not copied yet
 virtualization,iuliandita/skills,skills/virtualization,not copied yet
 vulnerability-research,iuliandita/skills,skills/vulnerability-research,not copied yet

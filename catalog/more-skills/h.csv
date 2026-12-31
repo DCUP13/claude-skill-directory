@@ -60,8 +60,6 @@ gist-plan,haabe/mycelium,plugins/mycelium/skills/gist-plan,not copied yet
 handoff,haabe/mycelium,plugins/mycelium/skills/handoff,not copied yet
 harms-check,haabe/mycelium,plugins/mycelium/skills/harms-check,not copied yet
 ice-score,haabe/mycelium,plugins/mycelium/skills/ice-score,not copied yet
-import,haabe/mycelium,plugins/mycelium/skills/import,not copied yet
-intake-status,haabe/mycelium,plugins/mycelium/skills/intake-status,not copied yet
 interview,haabe/mycelium,plugins/mycelium/skills/interview,not copied yet
 jtbd-map,haabe/mycelium,plugins/mycelium/skills/jtbd-map,not copied yet
 launch-tier,haabe/mycelium,plugins/mycelium/skills/launch-tier,not copied yet
@@ -225,7 +223,6 @@ ppt-outline,Hahaknight/digital-employee-pack,free-sample/skills/ppt-outline,not 
 weekly-report,Hahaknight/digital-employee-pack,free-sample/skills/weekly-report,not copied yet
 khan-explainer,haiderfarooq3/khan-explainer,.,not copied yet
 khan-explainer,haiderfarooq3/khan-explainer,skills/khan-explainer,not copied yet
-paper-reel,haiderfarooq3/paper-reel,skills/paper-reel,not copied yet
 physics-reel,haiderfarooq3/physics-reel,.,not copied yet
 physics-reel,haiderfarooq3/physics-reel,skills/physics-reel,not copied yet
 toon-pov,haiderfarooq3/toon-pov,skills/toon-pov,not copied yet
@@ -320,12 +317,7 @@ testing-strategy,halflength-ampleness75/claude-code-recipes,skills/testing-strat
 typescript-strict,halflength-ampleness75/claude-code-recipes,skills/typescript-strict,not copied yet
 acumatica-gotchas,hallboys/acumatica-claude-kit,plugins/acumatica/skills/acumatica-gotchas,not copied yet
 acumatica-learn,hallboys/acumatica-claude-kit,plugins/acumatica/skills/acumatica-learn,not copied yet
-raft-codex-config,Hambaobao/hambaobao-skills,raft/skills/raft-codex-config,not copied yet
-team-skill-maintenance,Hambaobao/hambaobao-skills,raft/skills/team-skill-maintenance,not copied yet
 aliyun-cli,Hambaobao/hambaobao-skills,skills/aliyun-cli,not copied yet
-issue-writing,Hambaobao/hambaobao-skills,skills/issue-writing,not copied yet
-pr-writing,Hambaobao/hambaobao-skills,skills/pr-writing,not copied yet
-workspace-organization,Hambaobao/hambaobao-skills,skills/workspace-organization,not copied yet
 whenship,HamedShams/whenship,plugin/skills/whenship,not copied yet
 whenship-insights,HamedShams/whenship,plugin/skills/whenship-insights,not copied yet
 app-promo-reel,hamen/app-promo-reel,skills/app-promo-reel,not copied yet
@@ -793,8 +785,6 @@ DSD푸팅,hany202507/finance-ai-skills,skills/DSD푸팅,not copied yet
 현금흐름표,hany202507/finance-ai-skills,skills/현금흐름표,not copied yet
 회계기준검토,hany202507/finance-ai-skills,skills/회계기준검토,not copied yet
 persian-text-skill,hanyehkhl/persian-text-skill,skills/persian-text-skill,not copied yet
-agent-chrome,hanzhangzzz/agent-skills-zh,agent-chrome,not copied yet
-audio-inbox,hanzhangzzz/agent-skills-zh,audio-inbox,not copied yet
 ci-review,hanzhangzzz/agent-skills-zh,ci-review,not copied yet
 do-something,hanzhangzzz/agent-skills-zh,do-something,not copied yet
 doc-reader,hanzhangzzz/agent-skills-zh,doc-reader,not copied yet
@@ -804,14 +794,11 @@ hkr-render,hanzhangzzz/agent-skills-zh,hkr-render,not copied yet
 hook-test-kit,hanzhangzzz/agent-skills-zh,hook-test-kit,not copied yet
 launch-video,hanzhangzzz/agent-skills-zh,launch-video,not copied yet
 md2view,hanzhangzzz/agent-skills-zh,md2view,not copied yet
-model-guard,hanzhangzzz/agent-skills-zh,model-guard,not copied yet
-model-prompt-audit,hanzhangzzz/agent-skills-zh,model-prompt-audit,not copied yet
 pdf-triptych,hanzhangzzz/agent-skills-zh,pdf-triptych,not copied yet
 readme-craft,hanzhangzzz/agent-skills-zh,readme-craft,not copied yet
 repo-map,hanzhangzzz/agent-skills-zh,repo-map,not copied yet
 repo-tidy,hanzhangzzz/agent-skills-zh,repo-tidy,not copied yet
 scanned-book-ocr,hanzhangzzz/agent-skills-zh,scanned-book-ocr,not copied yet
-session-handoff,hanzhangzzz/agent-skills-zh,session-handoff,not copied yet
 wechat-article-md-local,hanzhangzzz/agent-skills-zh,wechat-article-md-local,not copied yet
 x-article-download,hanzhangzzz/agent-skills-zh,x-article-download,not copied yet
 x-post,hanzhangzzz/agent-skills-zh,x-post,not copied yet
@@ -819,12 +806,10 @@ xiaohongshu,hanzhangzzz/agent-skills-zh,xiaohongshu,not copied yet
 laohan-chuangzuo,hanzhcn/laohan-skills,laohan-chuangzuo,not copied yet
 laohan-douyinsousuo,hanzhcn/laohan-skills,laohan-douyinsousuo,not copied yet
 laohan-leader,hanzhcn/laohan-skills,laohan-leader,not copied yet
-laohan-pingfen,hanzhcn/laohan-skills,laohan-pingfen,not copied yet
 laohan-sousuo,hanzhcn/laohan-skills,laohan-sousuo,not copied yet
 laohan-sucai,hanzhcn/laohan-skills,laohan-sucai,not copied yet
 laohan-weigui,hanzhcn/laohan-skills,laohan-weigui,not copied yet
 laohan-xiazai,hanzhcn/laohan-skills,laohan-xiazai,not copied yet
-laohan-yinse,hanzhcn/laohan-skills,laohan-yinse,not copied yet
 ruby-markups,hanzipro/ruby-markups,.,not copied yet
 ai-media-generator,Hao0321/ai-media-generator,.,not copied yet
 ai-short-drama,Hao0321/ai-short-drama,.,not copied yet
@@ -1507,7 +1492,6 @@ create-service,harness/harness-skills,skills/infrastructure/create-service,not c
 ai-operations,harness/harness-skills,skills/observability-governance/ai-operations,not copied yet
 analyze-costs,harness/harness-skills,skills/observability-governance/analyze-costs,not copied yet
 audit-report,harness/harness-skills,skills/observability-governance/audit-report,not copied yet
-chaos-code-risk-scan,harness/harness-skills,skills/observability-governance/chaos-code-risk-scan,not copied yet
 chaos-dr-test,harness/harness-skills,skills/observability-governance/chaos-dr-test,not copied yet
 chaos-experiment,harness/harness-skills,skills/observability-governance/chaos-experiment,not copied yet
 create-policy,harness/harness-skills,skills/observability-governance/create-policy,not copied yet
@@ -1556,16 +1540,12 @@ exempt-vuln,harness/harness-skills,skills/security/exempt-vuln,not copied yet
 generate-slsa,harness/harness-skills,skills/security/generate-slsa,not copied yet
 sign-artifact,harness/harness-skills,skills/security/sign-artifact,not copied yet
 verify-sign,harness/harness-skills,skills/security/verify-sign,not copied yet
-write-hql,harness/harness-skills,skills/unified-data-platform/write-hql,not copied yet
 capture,harnessprotocol/harness-kit,plugins/capture/skills/capture,not copied yet
 dependabot-sweep,harnessprotocol/harness-kit,plugins/dependabot-sweep/skills/dependabot-sweep,not copied yet
 docgen,harnessprotocol/harness-kit,plugins/docgen/skills/docgen,not copied yet
 explain,harnessprotocol/harness-kit,plugins/explain/skills/explain,not copied yet
 frontend-design,harnessprotocol/harness-kit,plugins/frontend-design/skills/frontend-design,not copied yet
 harness-compile,harnessprotocol/harness-kit,plugins/harness-share/skills/harness-compile,not copied yet
-harness-export,harnessprotocol/harness-kit,plugins/harness-share/skills/harness-export,not copied yet
-harness-import,harnessprotocol/harness-kit,plugins/harness-share/skills/harness-import,not copied yet
-harness-setup,harnessprotocol/harness-kit,plugins/harness-share/skills/harness-setup,not copied yet
 harness-sync,harnessprotocol/harness-kit,plugins/harness-share/skills/harness-sync,not copied yet
 harness-validate,harnessprotocol/harness-kit,plugins/harness-share/skills/harness-validate,not copied yet
 iterm-notify,harnessprotocol/harness-kit,plugins/iterm-notify/skills/iterm-notify,not copied yet
@@ -1574,7 +1554,6 @@ memory,harnessprotocol/harness-kit,plugins/membrain/skills/memory,not copied yet
 merge-pr,harnessprotocol/harness-kit,plugins/merge-pr/skills/merge-pr,not copied yet
 open-pr,harnessprotocol/harness-kit,plugins/open-pr/skills/open-pr,not copied yet
 orient,harnessprotocol/harness-kit,plugins/orient/skills/orient,not copied yet
-pr-sweep,harnessprotocol/harness-kit,plugins/pr-sweep/skills/pr-sweep,not copied yet
 refresh-research,harnessprotocol/harness-kit,plugins/research/skills/refresh-research,not copied yet
 research,harnessprotocol/harness-kit,plugins/research/skills/research,not copied yet
 review,harnessprotocol/harness-kit,plugins/review/skills/review,not copied yet
@@ -1582,6 +1561,38 @@ rubber-ducky,harnessprotocol/harness-kit,plugins/rubber-ducky/skills/rubber-duck
 stats,harnessprotocol/harness-kit,plugins/stats/skills/stats,not copied yet
 harness-docs,harnessprotocol/harness-kit,skills/harness-docs,not copied yet
 sega-master-system-devkitsms,haroldo-ok/sega-master-system-skill-for-claude,skills/sega-master-system-devkitsms,"not copied yet, repo has no license file"
+mpd-package--debugging,HaroldZ32/My-Power-Dsh,evidence/extensions/extension-lifecycle/2026-09-17T07-30-20.128Z/scratch-pack/mpd-package/skills/debugging,license does not clearly allow copying: Unrecognised+MIT
+mpd-package--dsh-qa,HaroldZ32/My-Power-Dsh,evidence/extensions/extension-lifecycle/2026-09-17T07-30-20.128Z/scratch-pack/mpd-package/skills/dsh-qa,license does not clearly allow copying: Unrecognised+MIT
+mpd-package--init-deep,HaroldZ32/My-Power-Dsh,evidence/extensions/extension-lifecycle/2026-09-17T07-30-20.128Z/scratch-pack/mpd-package/skills/init-deep,license does not clearly allow copying: Unrecognised+MIT
+mpd-package--refactor,HaroldZ32/My-Power-Dsh,evidence/extensions/extension-lifecycle/2026-09-17T07-30-20.128Z/scratch-pack/mpd-package/skills/refactor,license does not clearly allow copying: Unrecognised+MIT
+ulw-plan,HaroldZ32/My-Power-Dsh,evidence/extensions/extension-lifecycle/2026-09-17T07-30-20.128Z/scratch-pack/mpd-package/skills/ulw-plan,license does not clearly allow copying: Unrecognised+MIT
+mpd-package--visual-qa,HaroldZ32/My-Power-Dsh,evidence/extensions/extension-lifecycle/2026-09-17T07-30-20.128Z/scratch-pack/mpd-package/skills/visual-qa,license does not clearly allow copying: Unrecognised+MIT
+demo-ext-skill,HaroldZ32/My-Power-Dsh,evidence/extensions/verify-code-template/20260916T062431Z/raw/scaffold/neg-no-id/skills/demo-ext-skill,license does not clearly allow copying: Unrecognised+MIT
+probe-ext-skill,HaroldZ32/My-Power-Dsh,evidence/pack-closure/impl/20260917T011849Z/raw/after/scaffold/probe-ext/skills/probe-ext-skill,license does not clearly allow copying: Unrecognised+MIT
+packed--dsh-qa,HaroldZ32/My-Power-Dsh,evidence/pack-closure/impl/20260917T011849Z/raw/final/negative-control-refs/packed/skills/dsh-qa,license does not clearly allow copying: Unrecognised+MIT
+final-demo-skill,HaroldZ32/My-Power-Dsh,evidence/pack-closure/impl/20260917T011849Z/raw/final/scaffold/final-demo/skills/final-demo-skill,license does not clearly allow copying: Unrecognised+MIT
+settled-demo-skill,HaroldZ32/My-Power-Dsh,evidence/pack-closure/impl/20260917T011849Z/raw/final/scaffold2/settled-demo/skills/settled-demo-skill,license does not clearly allow copying: Unrecognised+MIT
+ref-demo-skill,HaroldZ32/My-Power-Dsh,evidence/pack-closure/impl/20260917T011849Z/raw/final/scaffold3/ref-demo/skills/ref-demo-skill,license does not clearly allow copying: Unrecognised+MIT
+review-ext-skill,HaroldZ32/My-Power-Dsh,evidence/pack-closure/review/20260917T030041Z/scaffold-out/review-ext/skills/review-ext-skill,license does not clearly allow copying: Unrecognised+MIT
+change-triage,HaroldZ32/My-Power-Dsh,extensions/mpd-ext-example/skills/change-triage,license does not clearly allow copying: Unrecognised+MIT
+mpd-tui,HaroldZ32/My-Power-Dsh,packages/mpd-tui-plugin/skills/mpd-tui,license does not clearly allow copying: Unrecognised+MIT
+autoproject-execute,HaroldZ32/My-Power-Dsh,skills/autoproject-execute,license does not clearly allow copying: Unrecognised+MIT
+autoproject-plan,HaroldZ32/My-Power-Dsh,skills/autoproject-plan,license does not clearly allow copying: Unrecognised+MIT
+autoproject-research,HaroldZ32/My-Power-Dsh,skills/autoproject-research,license does not clearly allow copying: Unrecognised+MIT
+cordis-dev,HaroldZ32/My-Power-Dsh,skills/cordis-dev,license does not clearly allow copying: Unrecognised+MIT
+data-scientist,HaroldZ32/My-Power-Dsh,skills/data-scientist,license does not clearly allow copying: Unrecognised+MIT
+debugging,HaroldZ32/My-Power-Dsh,skills/debugging,license does not clearly allow copying: Unrecognised+MIT
+dsh-qa,HaroldZ32/My-Power-Dsh,skills/dsh-qa,license does not clearly allow copying: Unrecognised+MIT
+git-master,HaroldZ32/My-Power-Dsh,skills/git-master,license does not clearly allow copying: Unrecognised+MIT
+init-deep,HaroldZ32/My-Power-Dsh,skills/init-deep,license does not clearly allow copying: Unrecognised+MIT
+programming,HaroldZ32/My-Power-Dsh,skills/programming,license does not clearly allow copying: Unrecognised+MIT
+refactor,HaroldZ32/My-Power-Dsh,skills/refactor,license does not clearly allow copying: Unrecognised+MIT
+remove-ai-slops,HaroldZ32/My-Power-Dsh,skills/remove-ai-slops,license does not clearly allow copying: Unrecognised+MIT
+review-work,HaroldZ32/My-Power-Dsh,skills/review-work,license does not clearly allow copying: Unrecognised+MIT
+svn-master,HaroldZ32/My-Power-Dsh,skills/svn-master,license does not clearly allow copying: Unrecognised+MIT
+ultimate-browsing,HaroldZ32/My-Power-Dsh,skills/ultimate-browsing,license does not clearly allow copying: Unrecognised+MIT
+visual-qa,HaroldZ32/My-Power-Dsh,skills/visual-qa,license does not clearly allow copying: Unrecognised+MIT
+mpd-extension-template-skill,HaroldZ32/My-Power-Dsh,templates/mpd-extension/skills/mpd-extension-template-skill,license does not clearly allow copying: Unrecognised+MIT
 ghost-decode,haroontrailblazer/ghost-font-decoder,claude-ai-skill/ghost-decode,not copied yet
 ghost-decode,haroontrailblazer/ghost-font-decoder,claude-skills/ghost-decode,not copied yet
 ghost-decode,haroontrailblazer/ghost-font-decoder,codex-skills/ghost-decode,not copied yet
@@ -1626,11 +1637,7 @@ repo-archaeology,HarryHeYu/skills-arsenal,skills/repo-archaeology,not copied yet
 screen-ocr,HarryHeYu/skills-arsenal,skills/screen-ocr,not copied yet
 nelson,harrymunro/nelson,skills/nelson,not copied yet
 proof-cv,Harrypatria/proof-cv,skills/proof-cv,not copied yet
-underhood,harsh-aghara/underhood,skills/underhood,not copied yet
 evolvable-software,harsh51191/evolvable-software,skills/evolvable-software,not copied yet
-design-system,harshadmadaye/OPM,plugins/opm-design/skills/design-system,not copied yet
-frontend-design,harshadmadaye/OPM,plugins/opm-design/skills/frontend-design,not copied yet
-ux-flows,harshadmadaye/OPM,plugins/opm-design/skills/ux-flows,not copied yet
 explainer-video,harshadmadaye/OPM,plugins/opm-video/skills/explainer-video,not copied yet
 assess,harshadmadaye/OPM,skills/assess,not copied yet
 brainstorming,harshadmadaye/OPM,skills/brainstorming,not copied yet
@@ -1726,10 +1733,6 @@ setup,HarzerHeribert/claude-modpack,statusline/skills/setup,not copied yet
 core,Hasan-Laraib/Mirofy,packages/core,not copied yet
 tymm-ders-plani-tasarimcisi,hasanesenn/tymm-ders-etkinlik-tasarimcisi,tymm-ders-plani-tasarimcisi/skills/tymm-ders-plani-tasarimcisi,"not copied yet, repo has no license file"
 claude-skill-html-to-pptx,Hasasasa/claude-skill-html-to-pptx,.,not copied yet
-init,Hasegos/keelkit,plugins/keelkit/skills/init,not copied yet
-commit-pr,Hasegos/keelkit,plugins/keelkit/template/claude/skills/commit-pr,not copied yet
-harness,Hasegos/keelkit,plugins/keelkit/template/claude/skills/harness,not copied yet
-verify,Hasegos/keelkit,plugins/keelkit/template/claude/skills/verify,not copied yet
 Opus-5.6_blender_motion_graphics_skill,Hash-7777/Opus-5.6_blender_motion_graphics_skill,.,not copied yet
 deep-research,hashbulla/deep-research,.,not copied yet
 suggest-tooling,hashbulla/deep-research,suggest-tooling,not copied yet
@@ -2441,7 +2444,6 @@ owasp-top-10,HermeticOrmus/LibreSecOps-Claude-Code,plugins/web-application-secur
 microsegmentation-patterns,HermeticOrmus/LibreSecOps-Claude-Code,plugins/zero-trust-architecture/skills/microsegmentation-patterns,not copied yet
 zero-trust-principles,HermeticOrmus/LibreSecOps-Claude-Code,plugins/zero-trust-architecture/skills/zero-trust-principles,not copied yet
 verify-libreuiux,HermeticOrmus/LibreUIUX-Claude-Code,.grok/skills/verify-libreuiux,not copied yet
-ui-agent-patterns,HermeticOrmus/LibreUIUX-Claude-Code,plugins/agent-orchestration/skills/ui-agent-patterns,not copied yet
 fastapi-templates,HermeticOrmus/LibreUIUX-Claude-Code,plugins/api-scaffolding/skills/fastapi-templates,not copied yet
 archetypal-combinations,HermeticOrmus/LibreUIUX-Claude-Code,plugins/archetypal-alchemy/skills/archetypal-combinations,not copied yet
 jungian-archetypes,HermeticOrmus/LibreUIUX-Claude-Code,plugins/archetypal-alchemy/skills/jungian-archetypes,not copied yet
@@ -2463,7 +2465,6 @@ cost-optimization,HermeticOrmus/LibreUIUX-Claude-Code,plugins/cloud-infrastructu
 hybrid-cloud-networking,HermeticOrmus/LibreUIUX-Claude-Code,plugins/cloud-infrastructure/skills/hybrid-cloud-networking,not copied yet
 multi-cloud-architecture,HermeticOrmus/LibreUIUX-Claude-Code,plugins/cloud-infrastructure/skills/multi-cloud-architecture,not copied yet
 terraform-module-library,HermeticOrmus/LibreUIUX-Claude-Code,plugins/cloud-infrastructure/skills/terraform-module-library,not copied yet
-design-system-context,HermeticOrmus/LibreUIUX-Claude-Code,plugins/context-management/skills/design-system-context,not copied yet
 postgresql,HermeticOrmus/LibreUIUX-Claude-Code,plugins/database-design/skills/postgresql,not copied yet
 design-principles,HermeticOrmus/LibreUIUX-Claude-Code,plugins/design-mastery/skills/design-principles,not copied yet
 auth-implementation-patterns,HermeticOrmus/LibreUIUX-Claude-Code,plugins/developer-essentials/skills/auth-implementation-patterns,not copied yet
@@ -2489,10 +2490,8 @@ k8s-security-policies,HermeticOrmus/LibreUIUX-Claude-Code,plugins/kubernetes-ope
 langchain-architecture,HermeticOrmus/LibreUIUX-Claude-Code,plugins/llm-application-dev/skills/langchain-architecture,not copied yet
 llm-evaluation,HermeticOrmus/LibreUIUX-Claude-Code,plugins/llm-application-dev/skills/llm-evaluation,not copied yet
 prompt-engineering-patterns,HermeticOrmus/LibreUIUX-Claude-Code,plugins/llm-application-dev/skills/prompt-engineering-patterns,not copied yet
-prompt-engineering-ui,HermeticOrmus/LibreUIUX-Claude-Code,plugins/llm-application-dev/skills/prompt-engineering-ui,not copied yet
 rag-implementation,HermeticOrmus/LibreUIUX-Claude-Code,plugins/llm-application-dev/skills/rag-implementation,not copied yet
 ml-pipeline-workflow,HermeticOrmus/LibreUIUX-Claude-Code,plugins/machine-learning-ops/skills/ml-pipeline-workflow,not copied yet
-browser-devtools-mcp,HermeticOrmus/LibreUIUX-Claude-Code,plugins/mcp-integrations/skills/browser-devtools-mcp,not copied yet
 distributed-tracing,HermeticOrmus/LibreUIUX-Claude-Code,plugins/observability-monitoring/skills/distributed-tracing,not copied yet
 grafana-dashboards,HermeticOrmus/LibreUIUX-Claude-Code,plugins/observability-monitoring/skills/grafana-dashboards,not copied yet
 prometheus-configuration,HermeticOrmus/LibreUIUX-Claude-Code,plugins/observability-monitoring/skills/prometheus-configuration,not copied yet
@@ -2510,7 +2509,6 @@ sast-configuration,HermeticOrmus/LibreUIUX-Claude-Code,plugins/security-scanning
 bash-defensive-patterns,HermeticOrmus/LibreUIUX-Claude-Code,plugins/shell-scripting/skills/bash-defensive-patterns,not copied yet
 bats-testing-patterns,HermeticOrmus/LibreUIUX-Claude-Code,plugins/shell-scripting/skills/bats-testing-patterns,not copied yet
 shellcheck-configuration,HermeticOrmus/LibreUIUX-Claude-Code,plugins/shell-scripting/skills/shellcheck-configuration,not copied yet
-rapid-prototyping,HermeticOrmus/LibreUIUX-Claude-Code,plugins/vibe-coding/skills/rapid-prototyping,not copied yet
 hermes-agent-operator,hermeum/hermes-agent-operator,skills/hermes-agent-operator,not copied yet
 board,hermitsh-ai/bridge,directory-plugin/skills/board,not copied yet
 board,hermitsh-ai/bridge,plugin/skills/board,not copied yet
@@ -2689,8 +2687,8 @@ claude-skill-apps-in-toss,heysep/claude-skill-apps-in-toss,.,not copied yet
 codex-feishu-bridge,heyuxuan0209/codex-feishu-bridge,codex-feishu-bridge,not copied yet
 read-anything,heyuxuan0209/read-anything,.,not copied yet
 watch-anything,heyuxuan0209/watch-anything,.,not copied yet
-coordinator,Heyvhuang/copybook-skills,plugins/coordinator/skills/coordinator,not copied yet
-parallel-goal-fleet,Heyvhuang/copybook-skills,plugins/coordinator/skills/parallel-goal-fleet,not copied yet
+coordinator,Heyvhuang/copybook-skills,plugins/coordinator/skills/coordinator,license does not clearly allow copying: MIT+CC-BY-4.0+MIT+terms
+parallel-goal-fleet,Heyvhuang/copybook-skills,plugins/coordinator/skills/parallel-goal-fleet,license does not clearly allow copying: MIT+CC-BY-4.0+MIT+terms
 add-pre-commit-checks,Heyvhuang/copybook-skills,plugins/copybook-skills/skills/add-pre-commit-checks,not copied yet
 build-throwaway-prototype,Heyvhuang/copybook-skills,plugins/copybook-skills/skills/build-throwaway-prototype,not copied yet
 check-current-docs,Heyvhuang/copybook-skills,plugins/copybook-skills/skills/check-current-docs,not copied yet
@@ -2723,16 +2721,16 @@ write-domain-glossary,Heyvhuang/copybook-skills,plugins/copybook-skills/skills/w
 write-issue-briefs,Heyvhuang/copybook-skills,plugins/copybook-skills/skills/write-issue-briefs,not copied yet
 write-session-handoff,Heyvhuang/copybook-skills,plugins/copybook-skills/skills/write-session-handoff,not copied yet
 write-video-brief,Heyvhuang/copybook-skills,plugins/copybook-skills/skills/write-video-brief,not copied yet
-codebase-tips,Heyvhuang/copybook-skills,plugins/copybook-zh/skills/codebase-tips,not copied yet
-copybook,Heyvhuang/copybook-skills,plugins/copybook-zh/skills/copybook,not copied yet
-design-tips,Heyvhuang/copybook-skills,plugins/copybook-zh/skills/design-tips,not copied yet
-launch-tips,Heyvhuang/copybook-skills,plugins/copybook-zh/skills/launch-tips,not copied yet
-long-run-tips,Heyvhuang/copybook-skills,plugins/copybook-zh/skills/long-run-tips,not copied yet
-model-tips,Heyvhuang/copybook-skills,plugins/copybook-zh/skills/model-tips,not copied yet
-review-tips,Heyvhuang/copybook-skills,plugins/copybook-zh/skills/review-tips,not copied yet
-writing-tips,Heyvhuang/copybook-skills,plugins/copybook-zh/skills/writing-tips,not copied yet
-copybook,Heyvhuang/copybook-skills,plugins/directory/copybook/skills/copybook,not copied yet
-install-renamed-plugin,Heyvhuang/copybook-skills,plugins/skills/skills/install-renamed-plugin,not copied yet
+codebase-tips,Heyvhuang/copybook-skills,plugins/copybook-zh/skills/codebase-tips,license does not clearly allow copying: MIT+CC-BY-4.0+MIT+terms
+copybook,Heyvhuang/copybook-skills,plugins/copybook-zh/skills/copybook,license does not clearly allow copying: MIT+CC-BY-4.0+MIT+terms
+design-tips,Heyvhuang/copybook-skills,plugins/copybook-zh/skills/design-tips,license does not clearly allow copying: MIT+CC-BY-4.0+MIT+terms
+launch-tips,Heyvhuang/copybook-skills,plugins/copybook-zh/skills/launch-tips,license does not clearly allow copying: MIT+CC-BY-4.0+MIT+terms
+long-run-tips,Heyvhuang/copybook-skills,plugins/copybook-zh/skills/long-run-tips,license does not clearly allow copying: MIT+CC-BY-4.0+MIT+terms
+model-tips,Heyvhuang/copybook-skills,plugins/copybook-zh/skills/model-tips,license does not clearly allow copying: MIT+CC-BY-4.0+MIT+terms
+review-tips,Heyvhuang/copybook-skills,plugins/copybook-zh/skills/review-tips,license does not clearly allow copying: MIT+CC-BY-4.0+MIT+terms
+writing-tips,Heyvhuang/copybook-skills,plugins/copybook-zh/skills/writing-tips,license does not clearly allow copying: MIT+CC-BY-4.0+MIT+terms
+copybook,Heyvhuang/copybook-skills,plugins/directory/copybook/skills/copybook,license does not clearly allow copying: MIT+CC-BY-4.0+MIT+terms
+install-renamed-plugin,Heyvhuang/copybook-skills,plugins/skills/skills/install-renamed-plugin,license does not clearly allow copying: MIT+CC-BY-4.0+MIT+terms
 add-agents-md-rules,Heyvhuang/copybook-skills,standalone/tips/add-agents-md-rules,not copied yet
 add-writing-rules,Heyvhuang/copybook-skills,standalone/tips/add-writing-rules,not copied yet
 check-before-launch,Heyvhuang/copybook-skills,standalone/tips/check-before-launch,not copied yet
@@ -5355,10 +5353,6 @@ humanize-claude-code,HiMyNameIsDavidKim/humanize-claude-code-skill,skills/humani
 prompt-triwizard,HiMyNameIsDavidKim/prompt-triwizard-skill,skills/prompt-triwizard,not copied yet
 slide-drawer,HiMyNameIsDavidKim/slide-drawer-skill,skills/slide-drawer,not copied yet
 educoder-autopilot,Hinanawi0Tenshi/educoder-autopilot,.,not copied yet
-smart-glasses,hinty-eu/smart-glasses-skills,skills/smart-glasses,not copied yet
-smart-glasses-live-captions,hinty-eu/smart-glasses-skills,skills/smart-glasses-live-captions,not copied yet
-smart-glasses-rokid,hinty-eu/smart-glasses-skills,skills/smart-glasses-rokid,not copied yet
-smart-glasses-vuzix,hinty-eu/smart-glasses-skills,skills/smart-glasses-vuzix,not copied yet
 distill,hiphapis/loopcraft,skills/distill,"not copied yet, repo has no license file"
 loop-init,hiphapis/loopcraft,skills/loop-init,"not copied yet, repo has no license file"
 loop-run,hiphapis/loopcraft,skills/loop-run,"not copied yet, repo has no license file"
@@ -5449,28 +5443,8 @@ open-pr,hjdealba96/claude-code-skills,git-workflow/skills/open-pr,not copied yet
 detekt-setup,hjdealba96/claude-code-skills,kotlin-quality/skills/detekt-setup,not copied yet
 humanizer-kr,hjongc/humanizer-kr,skills/humanizer-kr,not copied yet
 txtskills,hk-vk/txtskills,.,"not copied yet, repo has no license file"
-khe-auto,HKTITAN/skills,skills/khe-auto,not copied yet
-khe-brain-benji,HKTITAN/skills,skills/khe-brain-benji,not copied yet
-khe-brain-emil,HKTITAN/skills,skills/khe-brain-emil,not copied yet
-khe-brain-enrico,HKTITAN/skills,skills/khe-brain-enrico,not copied yet
-khe-brain-gary,HKTITAN/skills,skills/khe-brain-gary,not copied yet
-khe-brain-harshit,HKTITAN/skills,skills/khe-brain-harshit,not copied yet
 khe-brain-isb,HKTITAN/skills,skills/khe-brain-isb,not copied yet
-khe-brain-varun,HKTITAN/skills,skills/khe-brain-varun,not copied yet
-khe-brain-yc,HKTITAN/skills,skills/khe-brain-yc,not copied yet
 khe-content-engine,HKTITAN/skills,skills/khe-content-engine,not copied yet
-khe-decision,HKTITAN/skills,skills/khe-decision,not copied yet
-khe-demo,HKTITAN/skills,skills/khe-demo,not copied yet
-khe-design-tokens,HKTITAN/skills,skills/khe-design-tokens,not copied yet
-khe-diagram,HKTITAN/skills,skills/khe-diagram,not copied yet
-khe-eve,HKTITAN/skills,skills/khe-eve,not copied yet
-khe-launch-film,HKTITAN/skills,skills/khe-launch-film,not copied yet
-khe-package,HKTITAN/skills,skills/khe-package,not copied yet
-khe-poteto-pyramid,HKTITAN/skills,skills/khe-poteto-pyramid,not copied yet
-khe-sound,HKTITAN/skills,skills/khe-sound,not copied yet
-khe-sticker,HKTITAN/skills,skills/khe-sticker,not copied yet
-khe-svg,HKTITAN/skills,skills/khe-svg,not copied yet
-khe-ui,HKTITAN/skills,skills/khe-ui,not copied yet
 multi-pass-video-editing,HKUDS/AgentPilot,openspace/benchmarks/gdpval/skills/multi-pass-video-editing,SKILL.md has no name or description
 robust-file-generation,HKUDS/AgentPilot,openspace/benchmarks/gdpval/skills/robust-file-generation,SKILL.md has no name or description
 spreadsheet-proof-gate-merged-fedf41-merged,HKUDS/AgentPilot,openspace/benchmarks/gdpval/skills/spreadsheet-proof-gate-merged-fedf41-merged,SKILL.md has no name or description
@@ -6431,6 +6405,14 @@ substack-ghostwriting,hssh8917/cc-skills,skills/substack-ghostwriting,not copied
 technical-article-writer,hssh8917/cc-skills,skills/technical-article-writer,not copied yet
 training-report,hssh8917/cc-skills,skills/training-report,not copied yet
 data-vis-coding-v2,hsuan1012/Dataviz-Coding-Agent,skill/data-vis-coding-v2,"not copied yet, repo has no license file"
+accessibility,hsynozdamar-byte/claude-skills-edited,skills/accessibility,license does not clearly allow copying: Unrecognised
+appllama-app-design-skill,hsynozdamar-byte/claude-skills-edited,skills/appllama-app-design-skill,license does not clearly allow copying: Unrecognised
+appllama-usage,hsynozdamar-byte/claude-skills-edited,skills/appllama-usage,license does not clearly allow copying: Unrecognised
+core-web-vitals,hsynozdamar-byte/claude-skills-edited,skills/core-web-vitals,license does not clearly allow copying: Unrecognised
+fixing-metadata,hsynozdamar-byte/claude-skills-edited,skills/fixing-metadata,license does not clearly allow copying: Unrecognised
+gsap-core,hsynozdamar-byte/claude-skills-edited,skills/gsap-core,license does not clearly allow copying: Unrecognised
+gsap-timeline,hsynozdamar-byte/claude-skills-edited,skills/gsap-timeline,license does not clearly allow copying: Unrecognised
+impeccable,hsynozdamar-byte/claude-skills-edited,skills/impeccable,license does not clearly allow copying: Unrecognised
 blueprint,HT0710/claudzilla,claude/skills/blueprint,not copied yet
 claudzilla-compact,HT0710/claudzilla,claude/skills/claudzilla-compact,not copied yet
 claudzilla-doctor,HT0710/claudzilla,claude/skills/claudzilla-doctor,not copied yet
@@ -6551,12 +6533,10 @@ write-readme,huangwb8/skills,skills/alpha/write-readme,not copied yet
 any-picture-format,huangwb8/skills,skills/beta/any-picture-format,not copied yet
 bensz-r-developer,huangwb8/skills,skills/beta/bensz-r-developer,not copied yet
 bensz-rmd-rules,huangwb8/skills,skills/beta/bensz-rmd-rules,not copied yet
-conjecture-solver,huangwb8/skills,skills/beta/conjecture-solver,not copied yet
 download-fulltext-pdf,huangwb8/skills,skills/beta/download-fulltext-pdf,not copied yet
 find-best-skill,huangwb8/skills,skills/beta/find-best-skill,not copied yet
 knit-rmd-html,huangwb8/skills,skills/beta/knit-rmd-html,not copied yet
 md-to-word,huangwb8/skills,skills/beta/md-to-word,not copied yet
-programmatic-video,huangwb8/skills,skills/beta/programmatic-video,not copied yet
 validate-md-ref,huangwb8/skills,skills/beta/validate-md-ref,not copied yet
 which-model,huangwb8/skills,skills/beta/which-model,not copied yet
 GitHub-Renovation,Huanyu-Hibiki/Huanyu-Skills,GitHub-Renovation,"not copied yet, repo has no license file"
@@ -6652,6 +6632,7 @@ dashi-ppt,Huanyu-Hibiki/Huanyu-Skills,xianyu-skill/template/PPT/dashi-ppt-skill/
 guizang-ppt-skill,Huanyu-Hibiki/Huanyu-Skills,xianyu-skill/template/PPT/guizang-ppt-skill,"not copied yet, repo has no license file"
 huashu-design,Huanyu-Hibiki/Huanyu-Skills,xianyu-skill/template/PPT/huashu-design,"not copied yet, repo has no license file"
 ppt-master,Huanyu-Hibiki/Huanyu-Skills,xianyu-skill/template/PPT/ppt-master/skills/ppt-master,"not copied yet, repo has no license file"
+business-plan-skill,huaxialucaicaizi/business-plan-skill,.,license does not clearly allow copying: NonCommercial
 code-video-builder,huaxialucaicaizi/opus5.5-video-skills-,skills/code-video-builder,not copied yet
 footage-editing,huaxialucaicaizi/opus5.5-video-skills-,skills/footage-editing,not copied yet
 video-planner,huaxialucaicaizi/opus5.5-video-skills-,skills/video-planner,not copied yet
@@ -7033,7 +7014,6 @@ tiktok,hyperfx-ai/marketing-skills,skills/tiktok,not copied yet
 tiktok-ads,hyperfx-ai/marketing-skills,skills/tiktok-ads,not copied yet
 twilio,hyperfx-ai/marketing-skills,skills/twilio,not copied yet
 video-generation,hyperfx-ai/marketing-skills,skills/video-generation,not copied yet
-writing,hyperfx-ai/marketing-skills,skills/writing,not copied yet
 youtube,hyperfx-ai/marketing-skills,skills/youtube,not copied yet
 abs-business-system,hypergraphdev/abs-skills,skills/abs-business-system,not copied yet
 hypermemory,hypermemory-ai/hm-plugins-claude,plugins/hypermemory/skills/hypermemory,not copied yet

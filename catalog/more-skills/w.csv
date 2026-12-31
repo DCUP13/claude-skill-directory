@@ -319,6 +319,8 @@ sparkle-that-page,wan-huiyan/cutify-this,plugins/sparkle-that-page/skills/sparkl
 guide-your-ai-art,wan-huiyan/guide-your-ai-art,plugins/guide-your-ai-art/skills/guide-your-ai-art,not copied yet
 overnight-multi-issue-implementation,wan-huiyan/overnight-workflows,plugins/overnight-multi-issue-implementation,not copied yet
 flow,WanessaCelys/claude-google-flow,plugins/google-flow/skills/flow,not copied yet
+xiaxia,Wanfeng1028/muse,source/skill/xiaxia,license does not clearly allow copying: NonCommercial
+yichen-asr,Wanfeng1028/muse,source/skill/yichen-asr,license does not clearly allow copying: NonCommercial
 ambition,Wang-Cankun/cankun-skills,skills/ambition,not copied yet
 art-photo-quiet-light,Wang-Cankun/cankun-skills,skills/art-photo-quiet-light,not copied yet
 art-poster-mondo,Wang-Cankun/cankun-skills,skills/art-poster-mondo,not copied yet
@@ -470,19 +472,7 @@ test-scope-routing,WardLu/skills,test-scope-routing,not copied yet
 hey-codex,warodan/hey-codex,skills/hey-codex,not copied yet
 vscode-claude-chat-context-meter,warodan/vscode-claude-chat-context-meter,skills/vscode-claude-chat-context-meter,not copied yet
 vscode-claude-code-patch,warodan/vscode-claude-code-patch,skills/vscode-claude-code-patch,not copied yet
-check,warrendeanlangeveldt/code-kit,skills/check,not copied yet
-conform,warrendeanlangeveldt/code-kit,skills/conform,not copied yet
-decide,warrendeanlangeveldt/code-kit,skills/decide,not copied yet
-design,warrendeanlangeveldt/code-kit,skills/design,not copied yet
-dispatch,warrendeanlangeveldt/code-kit,skills/dispatch,not copied yet
-init,warrendeanlangeveldt/code-kit,skills/init,not copied yet
-lead,warrendeanlangeveldt/code-kit,skills/lead,not copied yet
-next,warrendeanlangeveldt/code-kit,skills/next,not copied yet
 promote,warrendeanlangeveldt/code-kit,skills/promote,not copied yet
-review,warrendeanlangeveldt/code-kit,skills/review,not copied yet
-spec-check,warrendeanlangeveldt/code-kit,skills/spec-check,not copied yet
-spec-design,warrendeanlangeveldt/code-kit,skills/spec-design,not copied yet
-status,warrendeanlangeveldt/code-kit,skills/status,not copied yet
 team-init,warrendeanlangeveldt/code-kit,skills/team-init,not copied yet
 awwwards-motion-site,Warshoow/agent-setup,experimental/awwwards-motion-site,"not copied yet, repo has no license file"
 cinematic-scroll-site,Warshoow/agent-setup,experimental/cinematic-scroll-site,"not copied yet, repo has no license file"
@@ -664,31 +654,10 @@ reporting-to-user,wayne930242/straw-boss,skills/reporting-to-user,not copied yet
 resolving-app,wayne930242/straw-boss,skills/resolving-app,not copied yet
 shipping-task,wayne930242/straw-boss,skills/shipping-task,not copied yet
 avoid-feature-creep,waynesutton/builder-skills,skills/avoid-feature-creep,not copied yet
-convex-agents,waynesutton/builder-skills,skills/convex-agents,not copied yet
-convex-best-practices,waynesutton/builder-skills,skills/convex-best-practices,not copied yet
 convex-component-authoring,waynesutton/builder-skills,skills/convex-component-authoring,not copied yet
-convex-cron-jobs,waynesutton/builder-skills,skills/convex-cron-jobs,not copied yet
-convex-file-storage,waynesutton/builder-skills,skills/convex-file-storage,not copied yet
 convex-functions,waynesutton/builder-skills,skills/convex-functions,not copied yet
-convex-http-actions,waynesutton/builder-skills,skills/convex-http-actions,not copied yet
-convex-migrations,waynesutton/builder-skills,skills/convex-migrations,not copied yet
-convex-realtime,waynesutton/builder-skills,skills/convex-realtime,not copied yet
 convex-schema-validator,waynesutton/builder-skills,skills/convex-schema-validator,not copied yet
-convex-security-audit,waynesutton/builder-skills,skills/convex-security-audit,not copied yet
-convex-security-check,waynesutton/builder-skills,skills/convex-security-check,not copied yet
-create-prd,waynesutton/builder-skills,skills/create-prd,not copied yet
-dev,waynesutton/builder-skills,skills/dev,not copied yet
 git-safety,waynesutton/builder-skills,skills/git-safety,not copied yet
-lapis-sec-check,waynesutton/builder-skills,skills/lapis-sec-check,not copied yet
-pr-evidence,waynesutton/builder-skills,skills/pr-evidence,not copied yet
-sec-check,waynesutton/builder-skills,skills/sec-check,not copied yet
-state-machines,waynesutton/builder-skills,skills/state-machines,not copied yet
-think-first,waynesutton/builder-skills,skills/think-first,not copied yet
-update-project-docs,waynesutton/builder-skills,skills/update-project-docs,not copied yet
-what-i-need-from-you,waynesutton/builder-skills,skills/what-i-need-from-you,not copied yet
-workflow,waynesutton/builder-skills,skills/workflow,not copied yet
-wrap,waynesutton/builder-skills,skills/wrap,not copied yet
-write,waynesutton/builder-skills,skills/write,not copied yet
 clawhub-skill,wazionapps/nexo,clawhub-skill,not copied yet
 assets,wazzapsenk/pocket-studio,plugins/pocket-studio/skills/assets,not copied yet
 new-unity-project,wazzapsenk/pocket-studio,plugins/pocket-studio/skills/new-unity-project,not copied yet
@@ -1177,15 +1146,6 @@ spec-phase-orchestration,wei18/apple-dev-skills,collaboration-skills/skills/spec
 subagent-conflict-detection,wei18/apple-dev-skills,collaboration-skills/skills/subagent-conflict-detection,not copied yet
 subagent-review-cycles,wei18/apple-dev-skills,collaboration-skills/skills/subagent-review-cycles,not copied yet
 upkeep-audit,wei18/Upkeep,skills/upkeep-audit,not copied yet
-animation-prompt,weibo-job/guagua-animation-skills,animation-prompt,not copied yet
-character-bible,weibo-job/guagua-animation-skills,character-bible,not copied yet
-guagua-animation-pipeline,weibo-job/guagua-animation-skills,guagua-animation-pipeline,not copied yet
-ops-compiler,weibo-job/guagua-animation-skills,ops-compiler,not copied yet
-scene-generator,weibo-job/guagua-animation-skills,scene-generator,not copied yet
-sound-designer,weibo-job/guagua-animation-skills,sound-designer,not copied yet
-story-writer,weibo-job/guagua-animation-skills,story-writer,not copied yet
-video-editor,weibo-job/guagua-animation-skills,video-editor,not copied yet
-visual-comedy-director,weibo-job/guagua-animation-skills,visual-comedy-director,not copied yet
 skill,weijia-89/palamedes,skill,not copied yet
 orchestration-protocol,weijingji/Enterprise-Coding-Agents,eca/skills/orchestration-protocol,not copied yet
 skill-finder-zh,Weiming3/skill-finder-zh,.,not copied yet
@@ -1271,12 +1231,8 @@ wendy-security-baselines,wendylabsinc/claude-skills,wendy-security-baselines,lic
 wendy-self-hosted,wendylabsinc/claude-skills,wendy-self-hosted,license does not clearly allow copying: none
 wendy-swift,wendylabsinc/claude-skills,wendy-swift,license does not clearly allow copying: none
 frontend-engineering,wenken-code-killer/frontend-engineering,.,not copied yet
-wensity-layout,wensity/skills,skills/wensity-layout,not copied yet
-wensity-typography,wensity/skills,skills/wensity-typography,not copied yet
-wensity-ui-copy,wensity/skills,skills/wensity-ui-copy,not copied yet
 agent-acceptance-gate,WenyuChiou/agent-collab-skills,skills/agent-acceptance-gate,not copied yet
 agent-task-splitter,WenyuChiou/agent-collab-skills,skills/agent-task-splitter,not copied yet
-quotation-review,WenyuChiou/awesome-agentic-ai-zh,examples/capstone/quotation-review,not copied yet
 en,WenyuChiou/awesome-agentic-ai-zh,examples/dinner/src/en,not copied yet
 zh-Hans,WenyuChiou/awesome-agentic-ai-zh,examples/dinner/src/zh-Hans,not copied yet
 zh-TW,WenyuChiou/awesome-agentic-ai-zh,examples/dinner/src/zh-TW,not copied yet
@@ -1298,12 +1254,12 @@ add-menu-item,wesammustafa/Claude-Code-Everything-You-Need-to-Know,courses/real-
 add-menu-item,wesammustafa/Claude-Code-Everything-You-Need-to-Know,courses/real-world/solutions/i-capstone/dot-claude/skills/add-menu-item,not copied yet
 onboard,wesammustafa/Claude-Code-Everything-You-Need-to-Know,examples/advanced/06-share-your-setup/plugins/team-kit/skills/onboard,not copied yet
 tdd,wesammustafa/Claude-Code-Everything-You-Need-to-Know,examples/intermediate/01-first-skill/dot-claude/skills/tdd,not copied yet
-review-checklist,wesammustafa/Claude-Code-Everything-You-Need-to-Know,solutions/a-6/team-marketplace/plugins/team-kit/skills/review-checklist,not copied yet
-team-review,wesammustafa/Claude-Code-Everything-You-Need-to-Know,solutions/a-capstone/dot-claude/skills/team-review,not copied yet
+review-checklist,wesammustafa/Claude-Code-Everything-You-Need-to-Know,solutions/a-6/team-marketplace/plugins/team-kit/skills/review-checklist,license does not clearly allow copying: NonCommercial
+team-review,wesammustafa/Claude-Code-Everything-You-Need-to-Know,solutions/a-capstone/dot-claude/skills/team-review,license does not clearly allow copying: NonCommercial
 five-whys,wesammustafa/Claude-Code-Everything-You-Need-to-Know,solutions/i-1/dot-claude/skills/five-whys,not copied yet
-tdd,wesammustafa/Claude-Code-Everything-You-Need-to-Know,solutions/i-1/dot-claude/skills/tdd,not copied yet
-changelog,wesammustafa/Claude-Code-Everything-You-Need-to-Know,solutions/i-3/dot-claude/skills/changelog,not copied yet
-check-links,wesammustafa/Claude-Code-Everything-You-Need-to-Know,solutions/i-capstone/dot-claude/skills/check-links,not copied yet
+tdd,wesammustafa/Claude-Code-Everything-You-Need-to-Know,solutions/i-1/dot-claude/skills/tdd,license does not clearly allow copying: NonCommercial
+changelog,wesammustafa/Claude-Code-Everything-You-Need-to-Know,solutions/i-3/dot-claude/skills/changelog,license does not clearly allow copying: NonCommercial
+check-links,wesammustafa/Claude-Code-Everything-You-Need-to-Know,solutions/i-capstone/dot-claude/skills/check-links,license does not clearly allow copying: NonCommercial
 3d-animation-short-generator,weshopai/weshop-skill-package,skills/3d-animation-short-generator,not copied yet
 add-braces,weshopai/weshop-skill-package,skills/add-braces,not copied yet
 add-speech-bubble,weshopai/weshop-skill-package,skills/add-speech-bubble,not copied yet
@@ -1487,6 +1443,24 @@ pr-comments,WhatIfWeDigDeeper/agent-skills,skills/pr-comments,not copied yet
 pr-human-guide,WhatIfWeDigDeeper/agent-skills,skills/pr-human-guide,not copied yet
 ship-it,WhatIfWeDigDeeper/agent-skills,skills/ship-it,not copied yet
 uv-deps,WhatIfWeDigDeeper/agent-skills,skills/uv-deps,not copied yet
+debug,WhatIfWeDigDeeper/application-tracker,.claude/skills/debug,SKILL.md has no name or description
+document-feature,WhatIfWeDigDeeper/application-tracker,.claude/skills/document-feature,SKILL.md has no name or description
+fix-build,WhatIfWeDigDeeper/application-tracker,.claude/skills/fix-build,SKILL.md has no name or description
+perf-audit,WhatIfWeDigDeeper/application-tracker,.claude/skills/perf-audit,SKILL.md has no name or description
+update-deps,WhatIfWeDigDeeper/application-tracker,.claude/skills/update-deps,SKILL.md has no name or description
+add-feature,WhatIfWeDigDeeper/claude-code-coursera,.claude/skills/add-feature,SKILL.md has no name or description
+add-test,WhatIfWeDigDeeper/claude-code-coursera,.claude/skills/add-test,SKILL.md has no name or description
+audit-and-fix,WhatIfWeDigDeeper/claude-code-coursera,.claude/skills/audit-and-fix,SKILL.md has no name or description
+validate-markdown,WhatIfWeDigDeeper/claude-code-coursera,.claude/skills/validate-markdown,SKILL.md has no name or description
+add-api-route,WhatIfWeDigDeeper/claude-template,.claude/skills/add-api-route,SKILL.md has no name or description
+add-component,WhatIfWeDigDeeper/claude-template,.claude/skills/add-component,SKILL.md has no name or description
+add-feature,WhatIfWeDigDeeper/claude-template,.claude/skills/add-feature,SKILL.md has no name or description
+add-hook,WhatIfWeDigDeeper/claude-template,.claude/skills/add-hook,SKILL.md has no name or description
+add-test,WhatIfWeDigDeeper/claude-template,.claude/skills/add-test,SKILL.md has no name or description
+audit-and-fix,WhatIfWeDigDeeper/claude-template,.claude/skills/audit-and-fix,SKILL.md has no name or description
+debug,WhatIfWeDigDeeper/claude-template,.claude/skills/debug,SKILL.md has no name or description
+e2e-test,WhatIfWeDigDeeper/claude-template,.claude/skills/e2e-test,SKILL.md has no name or description
+update-deps,WhatIfWeDigDeeper/claude-template,.claude/skills/update-deps,SKILL.md has no name or description
 dotagents-standard,whatsnew-fyi/skills,.agents/skills/dotagents-standard,not copied yet
 declarative-changelog,whatsnew-fyi/skills,plugins/whatsnew/skills/declarative-changelog,not copied yet
 outdated-audit,whatsnew-fyi/skills,plugins/whatsnew/skills/outdated-audit,not copied yet
@@ -1505,23 +1479,7 @@ oraclaw-pathfind,Whatsonyourmind/oraclaw,mission-control/packages/clawhub-skills
 oraclaw-risk,Whatsonyourmind/oraclaw,mission-control/packages/clawhub-skills/oraclaw-risk,not copied yet
 oraclaw-simulate,Whatsonyourmind/oraclaw,mission-control/packages/clawhub-skills/oraclaw-simulate,not copied yet
 oraclaw-solver,Whatsonyourmind/oraclaw,mission-control/packages/clawhub-skills/oraclaw-solver,not copied yet
-agent-plugin-architect,wheakerd/axiom,plugin/skills/agent-plugin-architect,not copied yet
-agents-architect,wheakerd/axiom,plugin/skills/agents-architect,not copied yet
-clarify-intent,wheakerd/axiom,plugin/skills/clarify-intent,not copied yet
-confirm-external-action,wheakerd/axiom,plugin/skills/confirm-external-action,not copied yet
-continuous-progress,wheakerd/axiom,plugin/skills/continuous-progress,not copied yet
-coordinate-sessions,wheakerd/axiom,plugin/skills/coordinate-sessions,not copied yet
-delegate-simple-task,wheakerd/axiom,plugin/skills/delegate-simple-task,not copied yet
-local-web-search,wheakerd/axiom,plugin/skills/local-web-search,not copied yet
-optimize-agent-usage,wheakerd/axiom,plugin/skills/optimize-agent-usage,not copied yet
 report-axiom-issue,wheakerd/axiom,plugin/skills/report-axiom-issue,not copied yet
-reversible-system-change,wheakerd/axiom,plugin/skills/reversible-system-change,not copied yet
-review-axiom-task,wheakerd/axiom,plugin/skills/review-axiom-task,not copied yet
-standing-lead,wheakerd/axiom,plugin/skills/standing-lead,not copied yet
-task-planning,wheakerd/axiom,plugin/skills/task-planning,not copied yet
-traceable-git-submit,wheakerd/axiom,plugin/skills/traceable-git-submit,not copied yet
-using-axiom,wheakerd/axiom,plugin/skills/using-axiom,not copied yet
-verify-completion,wheakerd/axiom,plugin/skills/verify-completion,not copied yet
 bt-tournament,whenpoem/aiscientist,skills/bt-tournament,not copied yet
 debug-sop,whenpoem/aiscientist,skills/debug-sop,not copied yet
 preregister,whenpoem/aiscientist,skills/preregister,not copied yet
@@ -2235,9 +2193,6 @@ wiro,wiroai/Wiro-Hermes,wiro-media/skills/wiro,not copied yet
 chatgpt-linkedin-article-publisher,WiselyWise/smartmaya-linkedin-article-publisher,chatgpt-linkedin-article-publisher,not copied yet
 smartmaya-tidy,WiselyWise/smartmaya-tidy,.,not copied yet
 chatgpt-x-article-publisher,WiselyWise/smartmaya-x-article-publisher,chatgpt-x-article-publisher,not copied yet
-claude-promo,wish-motion/skills,claude-promo,not copied yet
-music-mv,wish-motion/skills,music-mv,not copied yet
-real-music,wish-motion/skills,real-music,not copied yet
 monoflow,WispAgents/wisp,.agents/skills/monoflow,not copied yet
 add-command,WispAgents/wisp,.claude/skills/add-command,not copied yet
 add-migration,WispAgents/wisp,.claude/skills/add-migration,not copied yet
@@ -2493,59 +2448,6 @@ animated-native-pptx,wmzspace/claude-motion-skills,skills/animated-native-pptx,n
 animation-html,wmzspace/claude-motion-skills,skills/animation-html,not copied yet
 kinetic-cut-video,wmzspace/claude-motion-skills,skills/kinetic-cut-video,not copied yet
 dpia-generator,wnallen/dpia-generator,.,not copied yet
-delivery-change-contract,wntic/pyhouse,plugins/pyhouse-delivery/skills/delivery-change-contract,not copied yet
-delivery-spec,wntic/pyhouse,plugins/pyhouse-delivery/skills/delivery-spec,not copied yet
-flat-entrypoint,wntic/pyhouse,plugins/pyhouse-flat/skills/flat-entrypoint,not copied yet
-flat-layered,wntic/pyhouse,plugins/pyhouse-flat/skills/flat-layered,not copied yet
-flat-persistence,wntic/pyhouse,plugins/pyhouse-flat/skills/flat-persistence,not copied yet
-flat-project-setup,wntic/pyhouse,plugins/pyhouse-flat/skills/flat-project-setup,not copied yet
-flat-test-entrypoint,wntic/pyhouse,plugins/pyhouse-flat/skills/flat-test-entrypoint,not copied yet
-flat-test-integration-setup,wntic/pyhouse,plugins/pyhouse-flat/skills/flat-test-integration-setup,not copied yet
-flat-test-persistence,wntic/pyhouse,plugins/pyhouse-flat/skills/flat-test-persistence,not copied yet
-flat-test-service-client,wntic/pyhouse,plugins/pyhouse-flat/skills/flat-test-service-client,not copied yet
-git-branching,wntic/pyhouse,plugins/pyhouse-git/skills/git-branching,not copied yet
-git-commit-message,wntic/pyhouse,plugins/pyhouse-git/skills/git-commit-message,not copied yet
-hex-application,wntic/pyhouse,plugins/pyhouse-hex/skills/hex-application,not copied yet
-hex-architecture,wntic/pyhouse,plugins/pyhouse-hex/skills/hex-architecture,not copied yet
-hex-capability-adapter,wntic/pyhouse,plugins/pyhouse-hex/skills/hex-capability-adapter,not copied yet
-hex-conventions,wntic/pyhouse,plugins/pyhouse-hex/skills/hex-conventions,not copied yet
-hex-domain-model,wntic/pyhouse,plugins/pyhouse-hex/skills/hex-domain-model,not copied yet
-hex-domain-ports,wntic/pyhouse,plugins/pyhouse-hex/skills/hex-domain-ports,not copied yet
-hex-domain-service,wntic/pyhouse,plugins/pyhouse-hex/skills/hex-domain-service,not copied yet
-hex-persistence,wntic/pyhouse,plugins/pyhouse-hex/skills/hex-persistence,not copied yet
-hex-project-setup,wntic/pyhouse,plugins/pyhouse-hex/skills/hex-project-setup,not copied yet
-hex-restapi-app,wntic/pyhouse,plugins/pyhouse-hex/skills/hex-restapi-app,not copied yet
-hex-restapi-auth,wntic/pyhouse,plugins/pyhouse-hex/skills/hex-restapi-auth,not copied yet
-hex-restapi-endpoint,wntic/pyhouse,plugins/pyhouse-hex/skills/hex-restapi-endpoint,not copied yet
-hex-restapi-schema,wntic/pyhouse,plugins/pyhouse-hex/skills/hex-restapi-schema,not copied yet
-hex-store-repository,wntic/pyhouse,plugins/pyhouse-hex/skills/hex-store-repository,not copied yet
-hex-test-app-invariants,wntic/pyhouse,plugins/pyhouse-hex/skills/hex-test-app-invariants,not copied yet
-hex-test-application-handler,wntic/pyhouse,plugins/pyhouse-hex/skills/hex-test-application-handler,not copied yet
-hex-test-capability-adapter,wntic/pyhouse,plugins/pyhouse-hex/skills/hex-test-capability-adapter,not copied yet
-hex-test-domain,wntic/pyhouse,plugins/pyhouse-hex/skills/hex-test-domain,not copied yet
-hex-test-integration-setup,wntic/pyhouse,plugins/pyhouse-hex/skills/hex-test-integration-setup,not copied yet
-hex-test-repository-contract,wntic/pyhouse,plugins/pyhouse-hex/skills/hex-test-repository-contract,not copied yet
-hex-test-restapi-auth,wntic/pyhouse,plugins/pyhouse-hex/skills/hex-test-restapi-auth,not copied yet
-hex-test-restapi-endpoint,wntic/pyhouse,plugins/pyhouse-hex/skills/hex-test-restapi-endpoint,not copied yet
-hex-wiring,wntic/pyhouse,plugins/pyhouse-hex/skills/hex-wiring,not copied yet
-architecture-choice,wntic/pyhouse,plugins/pyhouse-universal/skills/architecture-choice,not copied yet
-at-least-once-delivery,wntic/pyhouse,plugins/pyhouse-universal/skills/at-least-once-delivery,not copied yet
-coupling,wntic/pyhouse,plugins/pyhouse-universal/skills/coupling,not copied yet
-exception-catalog,wntic/pyhouse,plugins/pyhouse-universal/skills/exception-catalog,not copied yet
-meta-skill-author,wntic/pyhouse,plugins/pyhouse-universal/skills/meta-skill-author,not copied yet
-naming,wntic/pyhouse,plugins/pyhouse-universal/skills/naming,not copied yet
-persistence,wntic/pyhouse,plugins/pyhouse-universal/skills/persistence,not copied yet
-python-cli,wntic/pyhouse,plugins/pyhouse-universal/skills/python-cli,not copied yet
-python-container-image,wntic/pyhouse,plugins/pyhouse-universal/skills/python-container-image,not copied yet
-python-logging,wntic/pyhouse,plugins/pyhouse-universal/skills/python-logging,not copied yet
-python-packaging,wntic/pyhouse,plugins/pyhouse-universal/skills/python-packaging,not copied yet
-python-settings,wntic/pyhouse,plugins/pyhouse-universal/skills/python-settings,not copied yet
-python-style,wntic/pyhouse,plugins/pyhouse-universal/skills/python-style,not copied yet
-python-toolchain,wntic/pyhouse,plugins/pyhouse-universal/skills/python-toolchain,not copied yet
-python-versioning,wntic/pyhouse,plugins/pyhouse-universal/skills/python-versioning,not copied yet
-python-workspace,wntic/pyhouse,plugins/pyhouse-universal/skills/python-workspace,not copied yet
-test-architecture-rule,wntic/pyhouse,plugins/pyhouse-universal/skills/test-architecture-rule,not copied yet
-test-principles,wntic/pyhouse,plugins/pyhouse-universal/skills/test-principles,not copied yet
 repair-tests,wo658/redpact,merge-plugin/skills/repair-tests,not copied yet
 resolve-conflicts,wo658/redpact,merge-plugin/skills/resolve-conflicts,not copied yet
 redpact,wo658/redpact,plugin/skills/redpact,not copied yet
@@ -2784,23 +2686,9 @@ sigma-rule-reviewer,WRG-11/wrg-sigma-rules,skills/sigma-rule-reviewer,not copied
 sigma-rule-writer,WRG-11/wrg-sigma-rules,skills/sigma-rule-writer,not copied yet
 threat-coverage-gap-analyzer,WRG-11/wrg-sigma-rules,skills/threat-coverage-gap-analyzer,not copied yet
 aeo-seo-geo-marketing,wrg32786/aeo-seo-geo-marketing,.,not copied yet
-od,wrg32786/aeo-seo-geo-marketing,skills/od,not copied yet
-od-agentic,wrg32786/aeo-seo-geo-marketing,skills/od-agentic,not copied yet
-od-audit,wrg32786/aeo-seo-geo-marketing,skills/od-audit,not copied yet
-od-content,wrg32786/aeo-seo-geo-marketing,skills/od-content,not copied yet
-od-domain-move,wrg32786/aeo-seo-geo-marketing,skills/od-domain-move,not copied yet
-od-geo,wrg32786/aeo-seo-geo-marketing,skills/od-geo,not copied yet
-od-images,wrg32786/aeo-seo-geo-marketing,skills/od-images,not copied yet
-od-page,wrg32786/aeo-seo-geo-marketing,skills/od-page,not copied yet
-od-performance,wrg32786/aeo-seo-geo-marketing,skills/od-performance,not copied yet
-od-plan,wrg32786/aeo-seo-geo-marketing,skills/od-plan,not copied yet
-od-schema,wrg32786/aeo-seo-geo-marketing,skills/od-schema,not copied yet
-od-sitemap,wrg32786/aeo-seo-geo-marketing,skills/od-sitemap,not copied yet
-od-technical,wrg32786/aeo-seo-geo-marketing,skills/od-technical,not copied yet
 aigent-design-system,wrg32786/aigent-design-system,.,not copied yet
 aigent-3d-scroll-system,wrg32786/aigent-design-system,skills/aigent-3d-scroll-system,not copied yet
 aigent-asset-gallery-system,wrg32786/aigent-design-system,skills/aigent-asset-gallery-system,not copied yet
-aigent-business-sites,wrg32786/aigent-design-system,skills/aigent-business-sites,not copied yet
 aigent-design,wrg32786/aigent-design-system,skills/aigent-design,not copied yet
 aigent-landing-page-polish,wrg32786/aigent-design-system,skills/aigent-landing-page-polish,not copied yet
 asset-provenance-audit,wrg32786/aigent-design-system,skills/asset-provenance-audit,not copied yet
@@ -2824,10 +2712,7 @@ video-asset-pipeline,wrg32786/aigent-design-system,skills/video-asset-pipeline,n
 video-scrub-deck,wrg32786/aigent-design-system,skills/video-scrub-deck,not copied yet
 visual-design-critic,wrg32786/aigent-design-system,skills/visual-design-critic,not copied yet
 web-3d-asset-pipeline,wrg32786/aigent-design-system,skills/web-3d-asset-pipeline,not copied yet
-context-capsule,wrg32786/aigent-os,plugins/context-capsule/skills/context-capsule,not copied yet
-resume,wrg32786/aigent-os,plugins/context-capsule/skills/resume,not copied yet
 agent-fitness,wrg32786/aigent-os,skills/agent-fitness,not copied yet
-aigent-inbox,wrg32786/aigent-os,skills/aigent-inbox,not copied yet
 body-check,wrg32786/aigent-os,skills/body-check,not copied yet
 brief,wrg32786/aigent-os,skills/brief,not copied yet
 capsule-compact,wrg32786/aigent-os,skills/capsule-compact,not copied yet
@@ -2853,7 +2738,6 @@ honesty-check,wrg32786/aigent-os,skills/honesty-check,not copied yet
 humanize-docs,wrg32786/aigent-os,skills/humanize-docs,not copied yet
 impeccable,wrg32786/aigent-os,skills/impeccable,not copied yet
 learn,wrg32786/aigent-os,skills/learn,not copied yet
-learn-from-failure,wrg32786/aigent-os,skills/learn-from-failure,not copied yet
 memory-bridge,wrg32786/aigent-os,skills/memory-bridge,not copied yet
 meta-improve,wrg32786/aigent-os,skills/meta-improve,not copied yet
 meta-improve-vault,wrg32786/aigent-os,skills/meta-improve-vault,not copied yet
@@ -2862,8 +2746,6 @@ nightly-close-parity,wrg32786/aigent-os,skills/nightly-close-parity,not copied y
 nightly-ledger-capture,wrg32786/aigent-os,skills/nightly-ledger-capture,not copied yet
 open,wrg32786/aigent-os,skills/open,not copied yet
 operator-setup,wrg32786/aigent-os,skills/operator-setup,not copied yet
-orient,wrg32786/aigent-os,skills/orient,not copied yet
-pause,wrg32786/aigent-os,skills/pause,not copied yet
 ponytail,wrg32786/aigent-os,skills/ponytail,not copied yet
 port-spec,wrg32786/aigent-os,skills/port-spec,not copied yet
 promote,wrg32786/aigent-os,skills/promote,not copied yet
@@ -2877,12 +2759,8 @@ semantic-search,wrg32786/aigent-os,skills/semantic-search,not copied yet
 setup,wrg32786/aigent-os,skills/setup,not copied yet
 ship-adapter,wrg32786/aigent-os,skills/ship-adapter,not copied yet
 skill-audit,wrg32786/aigent-os,skills/skill-audit,not copied yet
-skill-hunt,wrg32786/aigent-os,skills/skill-hunt,not copied yet
-skill-recall,wrg32786/aigent-os,skills/skill-recall,not copied yet
-solution-hunt,wrg32786/aigent-os,skills/solution-hunt,not copied yet
 sprite-spec,wrg32786/aigent-os,skills/sprite-spec,not copied yet
 start,wrg32786/aigent-os,skills/start,not copied yet
-status,wrg32786/aigent-os,skills/status,not copied yet
 stuck,wrg32786/aigent-os,skills/stuck,not copied yet
 supersede,wrg32786/aigent-os,skills/supersede,not copied yet
 sweep-heat,wrg32786/aigent-os,skills/sweep-heat,not copied yet
@@ -2897,47 +2775,6 @@ trust-decay,wrg32786/aigent-os,skills/trust-decay,not copied yet
 ui-architecture,wrg32786/aigent-os,skills/ui-architecture,not copied yet
 visual-polish,wrg32786/aigent-os,skills/visual-polish,not copied yet
 aigent-studio,wrg32786/aigent-talking-head,skills/aigent-studio,not copied yet
-aigent-talking-head,wrg32786/aigent-talking-head,skills/aigent-talking-head,not copied yet
-clip-raw-footage,wrg32786/aigent-talking-head,skills/clip-raw-footage,not copied yet
-motion-match,wrg32786/aigent-talking-head,skills/motion-match,not copied yet
-script-craft,wrg32786/aigent-talking-head,skills/script-craft,not copied yet
-style-aigent,wrg32786/aigent-talking-head,skills/style-aigent,not copied yet
-style-barsolmedia,wrg32786/aigent-talking-head,skills/style-barsolmedia,not copied yet
-style-justyn-ai,wrg32786/aigent-talking-head,skills/style-justyn-ai,not copied yet
-style-kalylsfilms,wrg32786/aigent-talking-head,skills/style-kalylsfilms,not copied yet
-style-kinetic-room-light,wrg32786/aigent-talking-head,skills/style-kinetic-room-light,not copied yet
-style-nick-saraev,wrg32786/aigent-talking-head,skills/style-nick-saraev,not copied yet
-style-sebintel,wrg32786/aigent-talking-head,skills/style-sebintel,not copied yet
-talking-head-ad,wrg32786/aigent-talking-head,skills/talking-head-ad,not copied yet
-talking-head-brand,wrg32786/aigent-talking-head,skills/talking-head-brand,not copied yet
-talking-head-recipe,wrg32786/aigent-talking-head,skills/talking-head-recipe,not copied yet
-talking-head-reel,wrg32786/aigent-talking-head,skills/talking-head-reel,not copied yet
-talking-head-teardown,wrg32786/aigent-talking-head,skills/talking-head-teardown,not copied yet
-technique-bold-plus-script-key-phrase,wrg32786/aigent-talking-head,skills/technique-bold-plus-script-key-phrase,not copied yet
-technique-caption-pill-with-highlight-word,wrg32786/aigent-talking-head,skills/technique-caption-pill-with-highlight-word,not copied yet
-technique-explainer-card-stack,wrg32786/aigent-talking-head,skills/technique-explainer-card-stack,not copied yet
-technique-flat-clean-type,wrg32786/aigent-talking-head,skills/technique-flat-clean-type,not copied yet
-technique-kinetic-cluster-build,wrg32786/aigent-talking-head,skills/technique-kinetic-cluster-build,not copied yet
-technique-one-word-top-band,wrg32786/aigent-talking-head,skills/technique-one-word-top-band,not copied yet
-technique-quiet-hook-strong-footage,wrg32786/aigent-talking-head,skills/technique-quiet-hook-strong-footage,not copied yet
-technique-red-heavy-plus-white-small,wrg32786/aigent-talking-head,skills/technique-red-heavy-plus-white-small,not copied yet
-technique-scene-per-concept,wrg32786/aigent-talking-head,skills/technique-scene-per-concept,not copied yet
-technique-serif-plus-black-sans-plate,wrg32786/aigent-talking-head,skills/technique-serif-plus-black-sans-plate,not copied yet
-technique-text-around-the-face,wrg32786/aigent-talking-head,skills/technique-text-around-the-face,not copied yet
-technique-ui-card-proof,wrg32786/aigent-talking-head,skills/technique-ui-card-proof,not copied yet
-trained-eye,wrg32786/aigent-talking-head,skills/trained-eye,not copied yet
-cashvertising,wrg32786/aigent-talking-head,video-ai-skills/cashvertising,not copied yet
-designing-with-type,wrg32786/aigent-talking-head,video-ai-skills/designing-with-type,not copied yet
-edit-better,wrg32786/aigent-talking-head,video-ai-skills/edit-better,not copied yet
-grammar-of-the-edit,wrg32786/aigent-talking-head,video-ai-skills/grammar-of-the-edit,not copied yet
-graphic-design-bible,wrg32786/aigent-talking-head,video-ai-skills/graphic-design-bible,not copied yet
-in-the-blink-of-an-eye,wrg32786/aigent-talking-head,video-ai-skills/in-the-blink-of-an-eye,not copied yet
-made-to-stick,wrg32786/aigent-talking-head,video-ai-skills/made-to-stick,not copied yet
-motion-design-toolkit,wrg32786/aigent-talking-head,video-ai-skills/motion-design-toolkit,not copied yet
-reel-craft,wrg32786/aigent-talking-head,video-ai-skills/reel-craft,not copied yet
-the-visual-story,wrg32786/aigent-talking-head,video-ai-skills/the-visual-story,not copied yet
-typography-principle,wrg32786/aigent-talking-head,video-ai-skills/typography-principle,not copied yet
-visual-design,wrg32786/aigent-talking-head,video-ai-skills/visual-design,not copied yet
 echo,wrg32786/operator-kit,skills/echo,not copied yet
 hypatia,wrg32786/operator-kit,skills/hypatia,not copied yet
 iris,wrg32786/operator-kit,skills/iris,not copied yet
@@ -3031,8 +2868,6 @@ code-review,WST2002/claude-code-skills,skills/code-review,not copied yet
 codebase-onboarding,WST2002/claude-code-skills,skills/codebase-onboarding,not copied yet
 database-schema-design,WST2002/claude-code-skills,skills/database-schema-design,not copied yet
 dependency-upgrade,WST2002/claude-code-skills,skills/dependency-upgrade,not copied yet
-design-handoff-spec,WST2002/claude-code-skills,skills/design-handoff-spec,not copied yet
-design-review,WST2002/claude-code-skills,skills/design-review,not copied yet
 dockerize-app,WST2002/claude-code-skills,skills/dockerize-app,not copied yet
 figma-design-compare,WST2002/claude-code-skills,skills/figma-design-compare,not copied yet
 flaky-test-fixer,WST2002/claude-code-skills,skills/flaky-test-fixer,not copied yet
@@ -3048,8 +2883,6 @@ seo-audit,WST2002/claude-code-skills,skills/seo-audit,not copied yet
 test-case-generator,WST2002/claude-code-skills,skills/test-case-generator,not copied yet
 test-plan-writer,WST2002/claude-code-skills,skills/test-plan-writer,not copied yet
 test-writer,WST2002/claude-code-skills,skills/test-writer,not copied yet
-ux-research-synthesis,WST2002/claude-code-skills,skills/ux-research-synthesis,not copied yet
-ux-writing,WST2002/claude-code-skills,skills/ux-writing,not copied yet
 web-performance-audit,WST2002/claude-code-skills,skills/web-performance-audit,not copied yet
 agent-taskgraph-protocol,wu736139669/agent-taskgraph-protocol,.,not copied yet
 agent-gep-lite,wu736139669/agent-taskgraph-protocol,plugins/agent-gep-lite/skills/agent-gep-lite,not copied yet
@@ -3128,17 +2961,13 @@ jev-route,WXK-AI/jev-opus,plugin/skills/jev-route,not copied yet
 claude-detection,wxmb01/Claude-Detection,skills/claude-detection,not copied yet
 accept-handoff,wxxb789/hoa,skills/engineering/accept-handoff,not copied yet
 bench-evidence,wxxb789/hoa,skills/engineering/bench-evidence,not copied yet
-dotnet-repo-workflow,wxxb789/hoa,skills/engineering/dotnet-repo-workflow,not copied yet
 git-auto-sync,wxxb789/hoa,skills/engineering/git-auto-sync,not copied yet
-harness-engineering,wxxb789/hoa,skills/engineering/harness-engineering,not copied yet
 inference-latency,wxxb789/hoa,skills/engineering/inference-latency,not copied yet
 mechanical-gate-design,wxxb789/hoa,skills/engineering/mechanical-gate-design,not copied yet
-privileged-host-handoff,wxxb789/hoa,skills/engineering/privileged-host-handoff,not copied yet
 release-verify,wxxb789/hoa,skills/engineering/release-verify,not copied yet
 secret-leak-audit,wxxb789/hoa,skills/engineering/secret-leak-audit,not copied yet
 site-media,wxxb789/hoa,skills/engineering/site-media,not copied yet
 ssh-access-forensics,wxxb789/hoa,skills/engineering/ssh-access-forensics,not copied yet
-tmux-agent-control,wxxb789/hoa,skills/engineering/tmux-agent-control,not copied yet
 upstream-tree-carry,wxxb789/hoa,skills/engineering/upstream-tree-carry,not copied yet
 verification-probes,wxxb789/hoa,skills/engineering/verification-probes,not copied yet
 web-perf-audit,wxxb789/hoa,skills/engineering/web-perf-audit,not copied yet
@@ -3151,25 +2980,14 @@ exact-deliverable,wxxb789/hoa,skills/productivity/exact-deliverable,not copied y
 harness-parity,wxxb789/hoa,skills/productivity/harness-parity,not copied yet
 reverse-align,wxxb789/hoa,skills/productivity/reverse-align,not copied yet
 revise-candidate,wxxb789/hoa,skills/productivity/revise-candidate,not copied yet
-rubric-judge,wxxb789/hoa,skills/productivity/rubric-judge,not copied yet
-rubric-tune,wxxb789/hoa,skills/productivity/rubric-tune,not copied yet
-spec-convergence,wxxb789/hoa,skills/productivity/spec-convergence,not copied yet
-spin-breaker,wxxb789/hoa,skills/productivity/spin-breaker,not copied yet
 claim-boundary,wxxb789/hoa,skills/research-writing/claim-boundary,not copied yet
-ghc-search,wxxb789/hoa,skills/research-writing/ghc-search,not copied yet
 llm-corpus-structuring,wxxb789/hoa,skills/research-writing/llm-corpus-structuring,not copied yet
 merge-research,wxxb789/hoa,skills/research-writing/merge-research,not copied yet
-report-claim-audit,wxxb789/hoa,skills/research-writing/report-claim-audit,not copied yet
 sourced-analysis,wxxb789/hoa,skills/research-writing/sourced-analysis,not copied yet
-writing,wxxb789/hoa,skills/research-writing/writing,not copied yet
 hoa-mine,wxxb789/hoa,skills/skill-authoring/hoa-mine,not copied yet
 hoa-reckon,wxxb789/hoa,skills/skill-authoring/hoa-reckon,not copied yet
 hoa-retro,wxxb789/hoa,skills/skill-authoring/hoa-retro,not copied yet
 hoa-skill-audit,wxxb789/hoa,skills/skill-authoring/hoa-skill-audit,not copied yet
-hoa-skill-create,wxxb789/hoa,skills/skill-authoring/hoa-skill-create,not copied yet
-hoa-skill-curate,wxxb789/hoa,skills/skill-authoring/hoa-skill-curate,not copied yet
-hoa-skill-port,wxxb789/hoa,skills/skill-authoring/hoa-skill-port,not copied yet
-hoa-skill-review,wxxb789/hoa,skills/skill-authoring/hoa-skill-review,not copied yet
 studio-arch-design,wxxzy/Claude-Code-Software-Studios,.claude/skills/studio-arch-design,not copied yet
 studio-discovery,wxxzy/Claude-Code-Software-Studios,.claude/skills/studio-discovery,not copied yet
 studio-gate-check,wxxzy/Claude-Code-Software-Studios,.claude/skills/studio-gate-check,not copied yet
@@ -3281,7 +3099,6 @@ groups,WYRE-AI/msp-claude-plugins,msp-claude-plugins/cipp/cipp/skills/groups,not
 licenses,WYRE-AI/msp-claude-plugins,msp-claude-plugins/cipp/cipp/skills/licenses,not copied yet
 mailboxes,WYRE-AI/msp-claude-plugins,msp-claude-plugins/cipp/cipp/skills/mailboxes,not copied yet
 ops,WYRE-AI/msp-claude-plugins,msp-claude-plugins/cipp/cipp/skills/ops,not copied yet
-secure-score,WYRE-AI/msp-claude-plugins,msp-claude-plugins/cipp/cipp/skills/secure-score,not copied yet
 security,WYRE-AI/msp-claude-plugins,msp-claude-plugins/cipp/cipp/skills/security,not copied yet
 standards,WYRE-AI/msp-claude-plugins,msp-claude-plugins/cipp/cipp/skills/standards,not copied yet
 tenants,WYRE-AI/msp-claude-plugins,msp-claude-plugins/cipp/cipp/skills/tenants,not copied yet
@@ -3316,8 +3133,6 @@ projects,WYRE-AI/msp-claude-plugins,msp-claude-plugins/connectwise/manage/skills
 scheduling,WYRE-AI/msp-claude-plugins,msp-claude-plugins/connectwise/manage/skills/scheduling,not copied yet
 tickets,WYRE-AI/msp-claude-plugins,msp-claude-plugins/connectwise/manage/skills/tickets,not copied yet
 time-entries,WYRE-AI/msp-claude-plugins,msp-claude-plugins/connectwise/manage/skills/time-entries,not copied yet
-access-review,WYRE-AI/msp-claude-plugins,msp-claude-plugins/cove/cove/skills/access-review,not copied yet
-api-patterns,WYRE-AI/msp-claude-plugins,msp-claude-plugins/cove/cove/skills/api-patterns,not copied yet
 backup-health,WYRE-AI/msp-claude-plugins,msp-claude-plugins/cove/cove/skills/backup-health,not copied yet
 customer-inventory,WYRE-AI/msp-claude-plugins,msp-claude-plugins/cove/cove/skills/customer-inventory,not copied yet
 api-patterns,WYRE-AI/msp-claude-plugins,msp-claude-plugins/crewhu/crewhu/skills/api-patterns,not copied yet
@@ -3411,7 +3226,6 @@ identity-governance,WYRE-AI/msp-claude-plugins,msp-claude-plugins/inforcer/infor
 tenant-management,WYRE-AI/msp-claude-plugins,msp-claude-plugins/inforcer/inforcer/skills/tenant-management,not copied yet
 api-patterns,WYRE-AI/msp-claude-plugins,msp-claude-plugins/ironscales/ironscales/skills/api-patterns,not copied yet
 incidents,WYRE-AI/msp-claude-plugins,msp-claude-plugins/ironscales/ironscales/skills/incidents,not copied yet
-api-patterns,WYRE-AI/msp-claude-plugins,msp-claude-plugins/jamf/jamf/skills/api-patterns,not copied yet
 device-compliance,WYRE-AI/msp-claude-plugins,msp-claude-plugins/jamf/jamf/skills/device-compliance,not copied yet
 device-offboarding,WYRE-AI/msp-claude-plugins,msp-claude-plugins/jamf/jamf/skills/device-offboarding,not copied yet
 patch-management,WYRE-AI/msp-claude-plugins,msp-claude-plugins/jamf/jamf/skills/patch-management,not copied yet
@@ -3616,7 +3430,6 @@ containment-playbooks,WYRE-AI/msp-claude-plugins,msp-claude-plugins/secops-pack/
 exposure-sweep,WYRE-AI/msp-claude-plugins,msp-claude-plugins/secops-pack/skills/exposure-sweep,not copied yet
 msp-tool-compromise-response,WYRE-AI/msp-claude-plugins,msp-claude-plugins/secops-pack/skills/msp-tool-compromise-response,not copied yet
 screenconnect-session-hijack-response,WYRE-AI/msp-claude-plugins,msp-claude-plugins/secops-pack/skills/screenconnect-session-hijack-response,not copied yet
-shadow-ai,WYRE-AI/msp-claude-plugins,msp-claude-plugins/secops-pack/skills/shadow-ai,not copied yet
 alerts,WYRE-AI/msp-claude-plugins,msp-claude-plugins/sentinelone/sentinelone/skills/alerts,not copied yet
 api-patterns,WYRE-AI/msp-claude-plugins,msp-claude-plugins/sentinelone/sentinelone/skills/api-patterns,not copied yet
 inventory,WYRE-AI/msp-claude-plugins,msp-claude-plugins/sentinelone/sentinelone/skills/inventory,not copied yet

@@ -21,31 +21,6 @@ verify-badge,m1kapp/m1kskills,plugins/verify-badge/skills/verify-badge,not copie
 work-coordinates,m1kapp/m1kskills,plugins/work-coordinates/skills/work-coordinates,not copied yet
 setup,m1nga/sidecourt-plugin,skills/setup,not copied yet
 sidecourt,m1nga/sidecourt-plugin,skills/sidecourt,not copied yet
-breakinggap,m1nga/skills,breakinggap,not copied yet
-build-in-public-content,m1nga/skills,build-in-public-content,not copied yet
-clear-interface,m1nga/skills,clear-interface,not copied yet
-context-budget,m1nga/skills,context-budget,not copied yet
-daily-brief,m1nga/skills,daily-brief,not copied yet
-design-agent,m1nga/skills,design-agent,not copied yet
-diagnose-project-rebuild,m1nga/skills,diagnose-project-rebuild,not copied yet
-experience-pack,m1nga/skills,experience-pack,not copied yet
-first-principles,m1nga/skills,first-principles,not copied yet
-iteration-close,m1nga/skills,iteration-close,not copied yet
-major-tom,m1nga/skills,major-tom,not copied yet
-map-product-system,m1nga/skills,map-product-system,not copied yet
-mixtape,m1nga/skills,mixtape,not copied yet
-network-environment-check,m1nga/skills,network-environment-check,not copied yet
-podcast-revival,m1nga/skills,podcast-revival,not copied yet
-product-experience-officer,m1nga/skills,product-experience-officer,not copied yet
-prompt-distill,m1nga/skills,prompt-distill,not copied yet
-publish-skill-product,m1nga/skills,publish-skill-product,not copied yet
-redbot,m1nga/skills,redbot,not copied yet
-scenario-probe,m1nga/skills,scenario-probe,not copied yet
-study-evidence-packet,m1nga/skills,study-evidence-packet,not copied yet
-taskdock,m1nga/skills,taskdock,not copied yet
-thinking-partner,m1nga/skills,thinking-partner,not copied yet
-wifi-max-optimizer,m1nga/skills,wifi-max-optimizer,not copied yet
-work-memory,m1nga/skills,work-memory,not copied yet
 eng-flow-analytics,m3dcodie/eng-flow,.claude/skills/eng-flow-analytics,not copied yet
 eng-flow-architecture,m3dcodie/eng-flow,.claude/skills/eng-flow-architecture,not copied yet
 eng-flow-browse,m3dcodie/eng-flow,.claude/skills/eng-flow-browse,not copied yet
@@ -62,324 +37,27 @@ eng-flow-ship,m3dcodie/eng-flow,.claude/skills/eng-flow-ship,not copied yet
 eng-flow-spec,m3dcodie/eng-flow,.claude/skills/eng-flow-spec,not copied yet
 eng-flow-ui-design,m3dcodie/eng-flow,.claude/skills/eng-flow-ui-design,not copied yet
 aizee,m3taz-ahmed/aizee,.,not copied yet
-global-os,m3taz-ahmed/aizee,.claude/skills/global-os,not copied yet
-graphify,m3taz-ahmed/aizee,.claude/skills/graphify,not copied yet
-ab-testing,m3taz-ahmed/aizee,skills/ab-testing,not copied yet
-ad-creative,m3taz-ahmed/aizee,skills/ad-creative,not copied yet
-ads,m3taz-ahmed/aizee,skills/ads,not copied yet
-aeo-audit,m3taz-ahmed/aizee,skills/aeo-audit,not copied yet
-affiliate-manager,m3taz-ahmed/aizee,skills/affiliate-manager,not copied yet
-agent-governance-lord,m3taz-ahmed/aizee,skills/agent-governance-lord,not copied yet
-agent-orchestration-lord,m3taz-ahmed/aizee,skills/agent-orchestration-lord,not copied yet
-ai-code-review-lord,m3taz-ahmed/aizee,skills/ai-code-review-lord,not copied yet
-ai-ml-lord,m3taz-ahmed/aizee,skills/ai-ml-lord,not copied yet
-ai-observability-lord,m3taz-ahmed/aizee,skills/ai-observability-lord,not copied yet
-ai-redteam-lord,m3taz-ahmed/aizee,skills/ai-redteam-lord,not copied yet
-ai-seo,m3taz-ahmed/aizee,skills/ai-seo,not copied yet
-ai-writing-detector,m3taz-ahmed/aizee,skills/ai-writing-detector,not copied yet
-ai-writing-false-positive-reviewer,m3taz-ahmed/aizee,skills/ai-writing-false-positive-reviewer,not copied yet
-aizee-lite,m3taz-ahmed/aizee,skills/aizee-lite,not copied yet
 algorithmic-art,m3taz-ahmed/aizee,skills/algorithmic-art,not copied yet
-analytics,m3taz-ahmed/aizee,skills/analytics,not copied yet
 anatomy-illustration,m3taz-ahmed/aizee,skills/anatomy-illustration,not copied yet
-arabic-dialect-lord,m3taz-ahmed/aizee,skills/arabic-dialect-lord,not copied yet
-arabic-freelance,m3taz-ahmed/aizee,skills/arabic-freelance,not copied yet
 archify,m3taz-ahmed/aizee,skills/archify,not copied yet
-aso,m3taz-ahmed/aizee,skills/aso,not copied yet
-attribution,m3taz-ahmed/aizee,skills/attribution,not copied yet
-automotive-hardware-safety-lord,m3taz-ahmed/aizee,skills/automotive-hardware-safety-lord,not copied yet
-avoid-ai-writing,m3taz-ahmed/aizee,skills/avoid-ai-writing,not copied yet
-avoid-ai-writing-router,m3taz-ahmed/aizee,skills/avoid-ai-writing-router,not copied yet
-b2b-cold-outreach,m3taz-ahmed/aizee,skills/b2b-cold-outreach,not copied yet
-backend-frameworks-lord,m3taz-ahmed/aizee,skills/backend-frameworks-lord,not copied yet
-baoyu-article-illustrator,m3taz-ahmed/aizee,skills/baoyu-article-illustrator,not copied yet
-baoyu-comic,m3taz-ahmed/aizee,skills/baoyu-comic,not copied yet
-baoyu-cover-image,m3taz-ahmed/aizee,skills/baoyu-cover-image,not copied yet
-baoyu-diagram,m3taz-ahmed/aizee,skills/baoyu-diagram,not copied yet
-baoyu-image-gen,m3taz-ahmed/aizee,skills/baoyu-image-gen,not copied yet
-baoyu-infographic,m3taz-ahmed/aizee,skills/baoyu-infographic,not copied yet
-baoyu-slide-deck,m3taz-ahmed/aizee,skills/baoyu-slide-deck,not copied yet
-baoyu-xhs-images,m3taz-ahmed/aizee,skills/baoyu-xhs-images,not copied yet
-bmad,m3taz-ahmed/aizee,skills/bmad,not copied yet
-bmad-advanced-elicitation,m3taz-ahmed/aizee,skills/bmad-advanced-elicitation,not copied yet
-bmad-agent-analyst,m3taz-ahmed/aizee,skills/bmad-agent-analyst,not copied yet
-bmad-agent-architect,m3taz-ahmed/aizee,skills/bmad-agent-architect,not copied yet
-bmad-agent-dev,m3taz-ahmed/aizee,skills/bmad-agent-dev,not copied yet
-bmad-agent-pm,m3taz-ahmed/aizee,skills/bmad-agent-pm,not copied yet
-bmad-agent-po,m3taz-ahmed/aizee,skills/bmad-agent-po,not copied yet
-bmad-agent-ux-designer,m3taz-ahmed/aizee,skills/bmad-agent-ux-designer,not copied yet
-bmad-architecture,m3taz-ahmed/aizee,skills/bmad-architecture,not copied yet
-bmad-brainstorming,m3taz-ahmed/aizee,skills/bmad-brainstorming,not copied yet
-bmad-build,m3taz-ahmed/aizee,skills/bmad-build,not copied yet
-bmad-build-auto,m3taz-ahmed/aizee,skills/bmad-build-auto,not copied yet
-bmad-code-review,m3taz-ahmed/aizee,skills/bmad-code-review,not copied yet
-bmad-customize,m3taz-ahmed/aizee,skills/bmad-customize,not copied yet
-bmad-deep-recon,m3taz-ahmed/aizee,skills/bmad-deep-recon,not copied yet
-bmad-eval,m3taz-ahmed/aizee,skills/bmad-eval,not copied yet
-bmad-facilitate,m3taz-ahmed/aizee,skills/bmad-facilitate,not copied yet
-bmad-forge-idea,m3taz-ahmed/aizee,skills/bmad-forge-idea,not copied yet
-bmad-ingest,m3taz-ahmed/aizee,skills/bmad-ingest,not copied yet
-bmad-party-mode,m3taz-ahmed/aizee,skills/bmad-party-mode,not copied yet
-bmad-project-context,m3taz-ahmed/aizee,skills/bmad-project-context,not copied yet
-bmad-qa-generate-e2e-tests,m3taz-ahmed/aizee,skills/bmad-qa-generate-e2e-tests,not copied yet
-bmad-retrospective,m3taz-ahmed/aizee,skills/bmad-retrospective,not copied yet
-bmad-review,m3taz-ahmed/aizee,skills/bmad-review,not copied yet
-bmad-shard-pro,m3taz-ahmed/aizee,skills/bmad-shard-pro,not copied yet
-bmad-toolsmith,m3taz-ahmed/aizee,skills/bmad-toolsmith,not copied yet
-sample-skill,m3taz-ahmed/aizee,skills/bmad-toolsmith/shapes/plain-skill/assets/sample-skill,not copied yet
-bmad-ux,m3taz-ahmed/aizee,skills/bmad-ux,not copied yet
-bmad-walkthrough,m3taz-ahmed/aizee,skills/bmad-walkthrough,not copied yet
-bmod-core-tools,m3taz-ahmed/aizee,skills/bmod-core-tools,not copied yet
-bmod-founder,m3taz-ahmed/aizee,skills/bmod-founder,not copied yet
-bmod-method,m3taz-ahmed/aizee,skills/bmod-method,not copied yet
-bmod-toolsmith,m3taz-ahmed/aizee,skills/bmod-toolsmith,not copied yet
 brand-guidelines,m3taz-ahmed/aizee,skills/brand-guidelines,not copied yet
-brand-kit,m3taz-ahmed/aizee,skills/brand-kit,not copied yet
-bridge-anything,m3taz-ahmed/aizee,skills/bridge-anything,not copied yet
-browser-automation,m3taz-ahmed/aizee,skills/browser-automation,not copied yet
-can-bus-lord,m3taz-ahmed/aizee,skills/can-bus-lord,not copied yet
 canvas-design,m3taz-ahmed/aizee,skills/canvas-design,not copied yet
-churn-prevention,m3taz-ahmed/aizee,skills/churn-prevention,not copied yet
-client-onboarding,m3taz-ahmed/aizee,skills/client-onboarding,not copied yet
-client-retention,m3taz-ahmed/aizee,skills/client-retention,not copied yet
-cloud-platforms-lord,m3taz-ahmed/aizee,skills/cloud-platforms-lord,not copied yet
-co-marketing,m3taz-ahmed/aizee,skills/co-marketing,not copied yet
-cold-email,m3taz-ahmed/aizee,skills/cold-email,not copied yet
-coloring-book-generator,m3taz-ahmed/aizee,skills/coloring-book-generator,not copied yet
-community-builder,m3taz-ahmed/aizee,skills/community-builder,not copied yet
-community-marketing,m3taz-ahmed/aizee,skills/community-marketing,not copied yet
-competitor-profiling,m3taz-ahmed/aizee,skills/competitor-profiling,not copied yet
-competitors,m3taz-ahmed/aizee,skills/competitors,not copied yet
-compliance-lord,m3taz-ahmed/aizee,skills/compliance-lord,not copied yet
 compose-expert,m3taz-ahmed/aizee,skills/compose-expert,not copied yet
-content-marketing,m3taz-ahmed/aizee,skills/content-marketing,not copied yet
-content-quality-lord,m3taz-ahmed/aizee,skills/content-quality-lord,not copied yet
-content-strategy,m3taz-ahmed/aizee,skills/content-strategy,not copied yet
-contract-studio,m3taz-ahmed/aizee,skills/contract-studio,not copied yet
-conversion-tracking,m3taz-ahmed/aizee,skills/conversion-tracking,not copied yet
-copy-editing,m3taz-ahmed/aizee,skills/copy-editing,not copied yet
-copy-frameworks,m3taz-ahmed/aizee,skills/copy-frameworks,not copied yet
-copywriting,m3taz-ahmed/aizee,skills/copywriting,not copied yet
-cro,m3taz-ahmed/aizee,skills/cro,not copied yet
-cro-optimization,m3taz-ahmed/aizee,skills/cro-optimization,not copied yet
-customer-research,m3taz-ahmed/aizee,skills/customer-research,not copied yet
-cv-writer,m3taz-ahmed/aizee,skills/cv-writer,not copied yet
-database-lord,m3taz-ahmed/aizee,skills/database-lord,not copied yet
-database-migration-lord,m3taz-ahmed/aizee,skills/database-migration-lord,not copied yet
-design-innovation-lord,m3taz-ahmed/aizee,skills/design-innovation-lord,not copied yet
-design-md-lord,m3taz-ahmed/aizee,skills/design-md-lord,not copied yet
-design-research,m3taz-ahmed/aizee,skills/design-research,not copied yet
-devops-lord,m3taz-ahmed/aizee,skills/devops-lord,not copied yet
-diagnostic-protocols-lord,m3taz-ahmed/aizee,skills/diagnostic-protocols-lord,not copied yet
-diagnostic-safety-lord,m3taz-ahmed/aizee,skills/diagnostic-safety-lord,not copied yet
 directing-stickman-videos,m3taz-ahmed/aizee,skills/directing-stickman-videos,not copied yet
-directory-submissions,m3taz-ahmed/aizee,skills/directory-submissions,not copied yet
-dispute-resolution,m3taz-ahmed/aizee,skills/dispute-resolution,not copied yet
-durable-execution-lord,m3taz-ahmed/aizee,skills/durable-execution-lord,not copied yet
-email-marketing,m3taz-ahmed/aizee,skills/email-marketing,not copied yet
-emails,m3taz-ahmed/aizee,skills/emails,not copied yet
-embedded-firmware-lord,m3taz-ahmed/aizee,skills/embedded-firmware-lord,not copied yet
-eval-reliability-lord,m3taz-ahmed/aizee,skills/eval-reliability-lord,not copied yet
-events,m3taz-ahmed/aizee,skills/events,not copied yet
-filament-performance-lord,m3taz-ahmed/aizee,skills/filament-performance-lord,not copied yet
-file-edit-in-place,m3taz-ahmed/aizee,skills/file-edit-in-place,not copied yet
-flutter-architect,m3taz-ahmed/aizee,skills/flutter-architect,not copied yet
-flutter-design,m3taz-ahmed/aizee,skills/flutter-design,not copied yet
-flutter-developer,m3taz-ahmed/aizee,skills/flutter-developer,not copied yet
-free-tools,m3taz-ahmed/aizee,skills/free-tools,not copied yet
-freelance-financials,m3taz-ahmed/aizee,skills/freelance-financials,not copied yet
-freelance-niche,m3taz-ahmed/aizee,skills/freelance-niche,not copied yet
-freelance-platforms,m3taz-ahmed/aizee,skills/freelance-platforms,not copied yet
 frontend-design,m3taz-ahmed/aizee,skills/frontend-design,not copied yet
-frontend-frameworks-lord,m3taz-ahmed/aizee,skills/frontend-frameworks-lord,not copied yet
-game-architect,m3taz-ahmed/aizee,skills/game-architect,not copied yet
-game-design-lord,m3taz-ahmed/aizee,skills/game-design-lord,not copied yet
-game-economy-lord,m3taz-ahmed/aizee,skills/game-economy-lord,not copied yet
-game-level-design-lord,m3taz-ahmed/aizee,skills/game-level-design-lord,not copied yet
-game-narrative-lord,m3taz-ahmed/aizee,skills/game-narrative-lord,not copied yet
-game-production-lord,m3taz-ahmed/aizee,skills/game-production-lord,not copied yet
-game-qa-lord,m3taz-ahmed/aizee,skills/game-qa-lord,not copied yet
-gitops-lord,m3taz-ahmed/aizee,skills/gitops-lord,not copied yet
-gm-opel-lord,m3taz-ahmed/aizee,skills/gm-opel-lord,not copied yet
-google-play-warlord,m3taz-ahmed/aizee,skills/google-play-warlord,not copied yet
-growth-loops,m3taz-ahmed/aizee,skills/growth-loops,not copied yet
-gsap-animated-frontend,m3taz-ahmed/aizee,skills/gsap-animated-frontend,not copied yet
-gsap-new,m3taz-ahmed/aizee,skills/gsap-animated-frontend/subskills/gsap-new,not copied yet
-gsap-refactor,m3taz-ahmed/aizee,skills/gsap-animated-frontend/subskills/gsap-refactor,not copied yet
-image,m3taz-ahmed/aizee,skills/image,not copied yet
-inference-optimisation,m3taz-ahmed/aizee,skills/inference-optimisation,not copied yet
-influencer-marketing,m3taz-ahmed/aizee,skills/influencer-marketing,not copied yet
-influencer-outreach,m3taz-ahmed/aizee,skills/influencer-outreach,not copied yet
-invoice-manager,m3taz-ahmed/aizee,skills/invoice-manager,not copied yet
-kdp-book-production,m3taz-ahmed/aizee,skills/kdp-book-production,not copied yet
-kdp-launch-marketing,m3taz-ahmed/aizee,skills/kdp-launch-marketing,not copied yet
-kdp-listing-pricing,m3taz-ahmed/aizee,skills/kdp-listing-pricing,not copied yet
-kdp-niche-research,m3taz-ahmed/aizee,skills/kdp-niche-research,not copied yet
-kdp-operations,m3taz-ahmed/aizee,skills/kdp-operations,not copied yet
-kindle-book-formatter,m3taz-ahmed/aizee,skills/kindle-book-formatter,not copied yet
-kindlepub,m3taz-ahmed/aizee,skills/kindlepub,not copied yet
 kmp-mobile-expert,m3taz-ahmed/aizee,skills/kmp-mobile-expert,not copied yet
-language-lord,m3taz-ahmed/aizee,skills/language-lord,not copied yet
-laravel-ai-lord,m3taz-ahmed/aizee,skills/laravel-ai-lord,not copied yet
-laravel-filament-lord,m3taz-ahmed/aizee,skills/laravel-filament-lord,not copied yet
-laravel-rust-lord,m3taz-ahmed/aizee,skills/laravel-rust-lord,not copied yet
-laravel-testing-lord,m3taz-ahmed/aizee,skills/laravel-testing-lord,not copied yet
-launch,m3taz-ahmed/aizee,skills/launch,not copied yet
-lead-generation-crm,m3taz-ahmed/aizee,skills/lead-generation-crm,not copied yet
-lead-magnets,m3taz-ahmed/aizee,skills/lead-magnets,not copied yet
-link-building,m3taz-ahmed/aizee,skills/link-building,not copied yet
-linkedin-platform,m3taz-ahmed/aizee,skills/linkedin-platform,not copied yet
-linux-systems-lord,m3taz-ahmed/aizee,skills/linux-systems-lord,not copied yet
 llm-evals-lord,m3taz-ahmed/aizee,skills/llm-evals-lord,not copied yet
-local-ai-lord,m3taz-ahmed/aizee,skills/local-ai-lord,not copied yet
-local-seo,m3taz-ahmed/aizee,skills/local-seo,not copied yet
-manga-page-generator,m3taz-ahmed/aizee,skills/manga-page-generator,not copied yet
-mariadb-lord,m3taz-ahmed/aizee,skills/mariadb-lord,not copied yet
-marketing-analytics,m3taz-ahmed/aizee,skills/marketing-analytics,not copied yet
-marketing-automation,m3taz-ahmed/aizee,skills/marketing-automation,not copied yet
-marketing-compliance,m3taz-ahmed/aizee,skills/marketing-compliance,not copied yet
-marketing-council,m3taz-ahmed/aizee,skills/marketing-council,not copied yet
-marketing-ideas,m3taz-ahmed/aizee,skills/marketing-ideas,not copied yet
-marketing-loops,m3taz-ahmed/aizee,skills/marketing-loops,not copied yet
-marketing-plan,m3taz-ahmed/aizee,skills/marketing-plan,not copied yet
-marketing-psychology,m3taz-ahmed/aizee,skills/marketing-psychology,not copied yet
-marketing-strategy,m3taz-ahmed/aizee,skills/marketing-strategy,not copied yet
-mcp-architect-lord,m3taz-ahmed/aizee,skills/mcp-architect-lord,not copied yet
-messaging-streaming-lord,m3taz-ahmed/aizee,skills/messaging-streaming-lord,not copied yet
-mobile-architect,m3taz-ahmed/aizee,skills/mobile-architect,not copied yet
 mobile-data-offline,m3taz-ahmed/aizee,skills/mobile-data-offline,not copied yet
 mobile-design-systems,m3taz-ahmed/aizee,skills/mobile-design-systems,not copied yet
-mobile-game-producer,m3taz-ahmed/aizee,skills/mobile-game-producer,not copied yet
 mobile-release-security,m3taz-ahmed/aizee,skills/mobile-release-security,not copied yet
-novelist-longform,m3taz-ahmed/aizee,skills/novelist-longform,not copied yet
-offers,m3taz-ahmed/aizee,skills/offers,not copied yet
 office-academic,m3taz-ahmed/aizee,skills/office-academic,not copied yet
-office-docs-pro,m3taz-ahmed/aizee,skills/office-docs-pro,not copied yet
-onboarding,m3taz-ahmed/aizee,skills/onboarding,not copied yet
-oneirloom,m3taz-ahmed/aizee,skills/oneirloom,not copied yet
-oneirloom-brand-identity,m3taz-ahmed/aizee,skills/oneirloom-brand-identity,not copied yet
-oneirloom-camera-composition,m3taz-ahmed/aizee,skills/oneirloom-camera-composition,not copied yet
-oneirloom-character-sheet,m3taz-ahmed/aizee,skills/oneirloom-character-sheet,not copied yet
-oneirloom-color-light,m3taz-ahmed/aizee,skills/oneirloom-color-light,not copied yet
-oneirloom-craft-construction,m3taz-ahmed/aizee,skills/oneirloom-craft-construction,not copied yet
-oneirloom-digital-form,m3taz-ahmed/aizee,skills/oneirloom-digital-form,not copied yet
-oneirloom-dream-weaving,m3taz-ahmed/aizee,skills/oneirloom-dream-weaving,not copied yet
-oneirloom-expression-stickers,m3taz-ahmed/aizee,skills/oneirloom-expression-stickers,not copied yet
-oneirloom-figure-art,m3taz-ahmed/aizee,skills/oneirloom-figure-art,not copied yet
-oneirloom-icon-design,m3taz-ahmed/aizee,skills/oneirloom-icon-design,not copied yet
-oneirloom-image-tutorial,m3taz-ahmed/aizee,skills/oneirloom-image-tutorial,not copied yet
-oneirloom-product-art-direction,m3taz-ahmed/aizee,skills/oneirloom-product-art-direction,not copied yet
-oneirloom-prompt-card,m3taz-ahmed/aizee,skills/oneirloom-prompt-card,not copied yet
-oneirloom-result-diagnosis,m3taz-ahmed/aizee,skills/oneirloom-result-diagnosis,not copied yet
-oneirloom-space-conception,m3taz-ahmed/aizee,skills/oneirloom-space-conception,not copied yet
-oneirloom-style-design,m3taz-ahmed/aizee,skills/oneirloom-style-design,not copied yet
-oneirloom-style-illustration,m3taz-ahmed/aizee,skills/oneirloom-style-illustration,not copied yet
-oneirloom-style-photography,m3taz-ahmed/aizee,skills/oneirloom-style-photography,not copied yet
-oneirloom-visual-analysis,m3taz-ahmed/aizee,skills/oneirloom-visual-analysis,not copied yet
-page-sections-lord,m3taz-ahmed/aizee,skills/page-sections-lord,not copied yet
-paid-ads,m3taz-ahmed/aizee,skills/paid-ads,not copied yet
-paywalls,m3taz-ahmed/aizee,skills/paywalls,not copied yet
-personal-branding,m3taz-ahmed/aizee,skills/personal-branding,not copied yet
-photo-style-transfer,m3taz-ahmed/aizee,skills/photo-style-transfer,not copied yet
-pixel-art-studio,m3taz-ahmed/aizee,skills/pixel-art-studio,not copied yet
-pixel-grid-recover,m3taz-ahmed/aizee,skills/pixel-grid-recover,not copied yet
-ponytail,m3taz-ahmed/aizee,skills/ponytail,not copied yet
-ponytail-audit,m3taz-ahmed/aizee,skills/ponytail-audit,not copied yet
-ponytail-debt,m3taz-ahmed/aizee,skills/ponytail-debt,not copied yet
-ponytail-gain,m3taz-ahmed/aizee,skills/ponytail-gain,not copied yet
-ponytail-help,m3taz-ahmed/aizee,skills/ponytail-help,not copied yet
-ponytail-review,m3taz-ahmed/aizee,skills/ponytail-review,not copied yet
-popups,m3taz-ahmed/aizee,skills/popups,not copied yet
-post-quantum-lord,m3taz-ahmed/aizee,skills/post-quantum-lord,not copied yet
-pr-pitch,m3taz-ahmed/aizee,skills/pr-pitch,not copied yet
-preservation-verifier,m3taz-ahmed/aizee,skills/preservation-verifier,not copied yet
-pricing,m3taz-ahmed/aizee,skills/pricing,not copied yet
-pricing-strategy,m3taz-ahmed/aizee,skills/pricing-strategy,not copied yet
-problem-solving-lord,m3taz-ahmed/aizee,skills/problem-solving-lord,not copied yet
-product-marketing,m3taz-ahmed/aizee,skills/product-marketing,not copied yet
-production-readiness-lord,m3taz-ahmed/aizee,skills/production-readiness-lord,not copied yet
-productized-service,m3taz-ahmed/aizee,skills/productized-service,not copied yet
-programmatic-seo,m3taz-ahmed/aizee,skills/programmatic-seo,not copied yet
-project-voice,m3taz-ahmed/aizee,skills/project-voice,not copied yet
-proposal-writer,m3taz-ahmed/aizee,skills/proposal-writer,not copied yet
-prospecting,m3taz-ahmed/aizee,skills/prospecting,not copied yet
-public-relations,m3taz-ahmed/aizee,skills/public-relations,not copied yet
-python-ui-lord,m3taz-ahmed/aizee,skills/python-ui-lord,not copied yet
 react-native-expo-expert,m3taz-ahmed/aizee,skills/react-native-expo-expert,not copied yet
-referrals,m3taz-ahmed/aizee,skills/referrals,not copied yet
-research-paper-writing,m3taz-ahmed/aizee,skills/research-paper-writing,not copied yet
-research-writing,m3taz-ahmed/aizee,skills/research-writing,not copied yet
-reverse-engineer-anything,m3taz-ahmed/aizee,skills/reverse-engineer-anything,not copied yet
-reverse-engineer-marketing,m3taz-ahmed/aizee,skills/reverse-engineer-marketing,not copied yet
-reverse-engineering-lord,m3taz-ahmed/aizee,skills/reverse-engineering-lord,not copied yet
-revops,m3taz-ahmed/aizee,skills/revops,not copied yet
-rewrite-preservation-verifier,m3taz-ahmed/aizee,skills/rewrite-preservation-verifier,not copied yet
-sales-enablement,m3taz-ahmed/aizee,skills/sales-enablement,not copied yet
-schema,m3taz-ahmed/aizee,skills/schema,not copied yet
 scientific-toolkit,m3taz-ahmed/aizee,skills/scientific-toolkit,not copied yet
-search-vector-lord,m3taz-ahmed/aizee,skills/search-vector-lord,not copied yet
-security-lord,m3taz-ahmed/aizee,skills/security-lord,not copied yet
-seo-audit,m3taz-ahmed/aizee,skills/seo-audit,not copied yet
-seo-lord,m3taz-ahmed/aizee,skills/seo-lord,not copied yet
-sepia-hemingway,m3taz-ahmed/aizee,skills/sepia-hemingway,not copied yet
-sepia-prose,m3taz-ahmed/aizee,skills/sepia-prose,not copied yet
-sepia-recreate,m3taz-ahmed/aizee,skills/sepia-recreate,not copied yet
-sepia-refactor,m3taz-ahmed/aizee,skills/sepia-refactor,not copied yet
-sepia-review,m3taz-ahmed/aizee,skills/sepia-review,not copied yet
-sepia-write,m3taz-ahmed/aizee,skills/sepia-write,not copied yet
-server-ops-lord,m3taz-ahmed/aizee,skills/server-ops-lord,not copied yet
-signup,m3taz-ahmed/aizee,skills/signup,not copied yet
-site-architecture,m3taz-ahmed/aizee,skills/site-architecture,not copied yet
-skill-finder,m3taz-ahmed/aizee,skills/skill-finder,not copied yet
 slack-gif-creator,m3taz-ahmed/aizee,skills/slack-gif-creator,not copied yet
-sms,m3taz-ahmed/aizee,skills/sms,not copied yet
-social,m3taz-ahmed/aizee,skills/social,not copied yet
-social-media-marketing,m3taz-ahmed/aizee,skills/social-media-marketing,not copied yet
-sprite-stacking,m3taz-ahmed/aizee,skills/sprite-stacking,not copied yet
-spritecook-animate-assets,m3taz-ahmed/aizee,skills/spritecook-animate-assets,not copied yet
-spritecook-build-ui-kits,m3taz-ahmed/aizee,skills/spritecook-build-ui-kits,not copied yet
-spritecook-generate-sprites,m3taz-ahmed/aizee,skills/spritecook-generate-sprites,not copied yet
-spritecook-generate-tilesets,m3taz-ahmed/aizee,skills/spritecook-generate-tilesets,not copied yet
-spritecook-polish-sprites,m3taz-ahmed/aizee,skills/spritecook-polish-sprites,not copied yet
-spritecook-upload-assets,m3taz-ahmed/aizee,skills/spritecook-upload-assets,not copied yet
-spritecook-use-assets-in-godot,m3taz-ahmed/aizee,skills/spritecook-use-assets-in-godot,not copied yet
-spritecook-use-dual-grid-tilesets,m3taz-ahmed/aizee,skills/spritecook-use-dual-grid-tilesets,not copied yet
-spritecook-use-presets,m3taz-ahmed/aizee,skills/spritecook-use-presets,not copied yet
-spritecook-workflow-essentials,m3taz-ahmed/aizee,skills/spritecook-workflow-essentials,not copied yet
-story-cover,m3taz-ahmed/aizee,skills/story-cover,not copied yet
-story-deslop,m3taz-ahmed/aizee,skills/story-deslop,not copied yet
-story-import,m3taz-ahmed/aizee,skills/story-import,not copied yet
-story-long-analyze,m3taz-ahmed/aizee,skills/story-long-analyze,not copied yet
-story-long-scan,m3taz-ahmed/aizee,skills/story-long-scan,not copied yet
-story-long-write,m3taz-ahmed/aizee,skills/story-long-write,not copied yet
-story-publish,m3taz-ahmed/aizee,skills/story-publish,not copied yet
-story-review,m3taz-ahmed/aizee,skills/story-review,not copied yet
-story-short-analyze,m3taz-ahmed/aizee,skills/story-short-analyze,not copied yet
-story-short-scan,m3taz-ahmed/aizee,skills/story-short-scan,not copied yet
-story-short-write,m3taz-ahmed/aizee,skills/story-short-write,not copied yet
-story-toolbox,m3taz-ahmed/aizee,skills/story-toolbox,not copied yet
-supply-chain-lord,m3taz-ahmed/aizee,skills/supply-chain-lord,not copied yet
-svg-assembly,m3taz-ahmed/aizee,skills/svg-assembly,not copied yet
-svg-climate-garden,m3taz-ahmed/aizee,skills/svg-climate-garden,not copied yet
-svg-glyph-rain,m3taz-ahmed/aizee,skills/svg-glyph-rain,not copied yet
-svg-kinetic-cut,m3taz-ahmed/aizee,skills/svg-kinetic-cut,not copied yet
-svg-layered-svg,m3taz-ahmed/aizee,skills/svg-layered-svg,not copied yet
-svg-monoline-geometric,m3taz-ahmed/aizee,skills/svg-monoline-geometric,not copied yet
-svg-optical-mesh,m3taz-ahmed/aizee,skills/svg-optical-mesh,not copied yet
-svg-sdf-glass,m3taz-ahmed/aizee,skills/svg-sdf-glass,not copied yet
-svg-ui-moments,m3taz-ahmed/aizee,skills/svg-ui-moments,not copied yet
 swiftui-expert,m3taz-ahmed/aizee,skills/swiftui-expert,not copied yet
 taste-skill,m3taz-ahmed/aizee,skills/taste-skill,not copied yet
 theme-factory,m3taz-ahmed/aizee,skills/theme-factory,not copied yet
-ui-design-lord,m3taz-ahmed/aizee,skills/ui-design-lord,not copied yet
-uml-drawing,m3taz-ahmed/aizee,skills/uml-drawing,not copied yet
-vector-db-lord,m3taz-ahmed/aizee,skills/vector-db-lord,not copied yet
-video,m3taz-ahmed/aizee,skills/video,not copied yet
-video-produce,m3taz-ahmed/aizee,skills/video-produce,not copied yet
-video-prompt,m3taz-ahmed/aizee,skills/video-prompt,not copied yet
-voice-preserving-rewriter,m3taz-ahmed/aizee,skills/voice-preserving-rewriter,not copied yet
 web-security-checklist,m3taz-ahmed/aizee,skills/web-security-checklist,not copied yet
-whatsapp-sms,m3taz-ahmed/aizee,skills/whatsapp-sms,not copied yet
 pixelwright,m4bwav/pixelwright,skills/pixelwright,not copied yet
 pixelwright-animate,m4bwav/pixelwright,skills/pixelwright-animate,not copied yet
 pixelwright-make,m4bwav/pixelwright,skills/pixelwright-make,not copied yet
@@ -748,13 +426,33 @@ weekly-sync,Madrona-Product-Studio/madrona-open,plugins/operating-system/skills/
 presentable-pass,Madrona-Product-Studio/madrona-open,plugins/presentable-pass/skills/presentable-pass,not copied yet
 review-animations,Madrona-Product-Studio/madrona-open,plugins/review-animations/skills/review-animations,not copied yet
 screenshot,Madrona-Product-Studio/madrona-open,plugins/screenshot/skills/screenshot,not copied yet
+basic-review,mae616/ai-template,.claude/skills/basic-review,SKILL.md has no name or description
+bug-fix,mae616/ai-template,.claude/skills/bug-fix,SKILL.md has no name or description
+bug-investigate,mae616/ai-template,.claude/skills/bug-investigate,SKILL.md has no name or description
+bug-new,mae616/ai-template,.claude/skills/bug-new,SKILL.md has no name or description
+bug-propose,mae616/ai-template,.claude/skills/bug-propose,SKILL.md has no name or description
+deep-review,mae616/ai-template,.claude/skills/deep-review,SKILL.md has no name or description
+design-assemble,mae616/ai-template,.claude/skills/design-assemble,SKILL.md has no name or description
+design-components,mae616/ai-template,.claude/skills/design-components,SKILL.md has no name or description
+design-html,mae616/ai-template,.claude/skills/design-html,SKILL.md has no name or description
+design-mock,mae616/ai-template,.claude/skills/design-mock,SKILL.md has no name or description
+design-ssot,mae616/ai-template,.claude/skills/design-ssot,SKILL.md has no name or description
+design-ui,mae616/ai-template,.claude/skills/design-ui,SKILL.md has no name or description
+docs-reverse,mae616/ai-template,.claude/skills/docs-reverse,SKILL.md has no name or description
+manual-gen,mae616/ai-template,.claude/skills/manual-gen,SKILL.md has no name or description
+manual-guide,mae616/ai-template,.claude/skills/manual-guide,SKILL.md has no name or description
+pair,mae616/ai-template,.claude/skills/pair,SKILL.md has no name or description
+repo-tour,mae616/ai-template,.claude/skills/repo-tour,SKILL.md has no name or description
+setup,mae616/ai-template,.claude/skills/setup,SKILL.md has no name or description
+task-detail,mae616/ai-template,.claude/skills/task-detail,SKILL.md has no name or description
+task-list,mae616/ai-template,.claude/skills/task-list,SKILL.md has no name or description
+task-run,mae616/ai-template,.claude/skills/task-run,SKILL.md has no name or description
 checkpoint,maee-co/cc-autoship,skills/checkpoint,not copied yet
 codex-secondary-review,maee-co/cc-autoship,skills/codex-secondary-review,not copied yet
 github-issue-impl,maee-co/cc-autoship,skills/github-issue-impl,not copied yet
 monorepo-manager,maee-co/cc-autoship,skills/monorepo-manager,not copied yet
 pr-context-summary,maee-co/cc-autoship,skills/pr-context-summary,not copied yet
 pptx-math,maenjh/pptx-math,skills/pptx-math,not copied yet
-indicator-details,mafftopia/trade-stories,.claude/skills/indicator-details,not copied yet
 lint-story,mafftopia/trade-stories,.claude/skills/lint-story,not copied yet
 verify-story,mafftopia/trade-stories,.claude/skills/verify-story,not copied yet
 write-story,mafftopia/trade-stories,.claude/skills/write-story,not copied yet
@@ -928,6 +626,10 @@ seo-meta,mahdy-gribkov/arcana,skills/seo-meta,not copied yet
 tailwind-css,mahdy-gribkov/arcana,skills/tailwind-css,not copied yet
 testing,mahdy-gribkov/arcana,skills/testing,not copied yet
 ts-dev,mahdy-gribkov/arcana,skills/ts-dev,not copied yet
+architecture-introspector,mahidalhan/claude-hacks,skills/architecture-introspector/skills/architecture-introspector,license does not clearly allow copying: Complete terms in LICENSE.txt
+ascii-art-explainer,mahidalhan/claude-hacks,skills/ascii-art-explainer/skills/ascii-art-explainer,license does not clearly allow copying: Complete terms in LICENSE.txt
+icp-analysis,mahidalhan/claude-hacks,skills/icp-analysis/skills/icp-analysis,SKILL.md has no name or description
+lead-enrichment,mahidalhan/claude-hacks,skills/lead-enrichment/skills/lead-enrichment,SKILL.md has no name or description
 rich-charts,mahinabrar1998-create/rich-charts,.,not copied yet
 knowledge-bank-lookup,maicon76/sundayhao-plugins,second-brain/skills/knowledge-bank-lookup,not copied yet
 session-recap,maicon76/sundayhao-plugins,second-brain/skills/session-recap,not copied yet
@@ -952,7 +654,6 @@ laravel-upgrade,majdghithan/agent-skills,skills/laravel-upgrade,not copied yet
 livewire,majdghithan/agent-skills,skills/livewire,not copied yet
 skill-authoring,majdghithan/agent-skills,skills/skill-authoring,not copied yet
 skill,majiayu000/skill-checkup,skill,not copied yet
-agent-qa-testing,majiayu000/spellbook,skills/agent-qa-testing,not copied yet
 agentsmd-optimize,majiayu000/spellbook,skills/agentsmd-optimize,not copied yet
 agentsmd-scaffold,majiayu000/spellbook,skills/agentsmd-scaffold,not copied yet
 api-design,majiayu000/spellbook,skills/api-design,not copied yet
@@ -960,21 +661,16 @@ app-ui-design,majiayu000/spellbook,skills/app-ui-design,not copied yet
 app-user-story-qa,majiayu000/spellbook,skills/app-user-story-qa,not copied yet
 architecture-foundation,majiayu000/spellbook,skills/architecture-foundation,not copied yet
 architecture-research,majiayu000/spellbook,skills/architecture-research,not copied yet
-ascii-backdrop,majiayu000/spellbook,skills/ascii-backdrop,not copied yet
 ask-opencli,majiayu000/spellbook,skills/ask-opencli,not copied yet
 auth-security,majiayu000/spellbook,skills/auth-security,not copied yet
-avoidance-coach,majiayu000/spellbook,skills/avoidance-coach,not copied yet
 blender-editable-3d,majiayu000/spellbook,skills/blender-editable-3d,not copied yet
 blender-reference-to-3d,majiayu000/spellbook,skills/blender-reference-to-3d,not copied yet
-brainstorming,majiayu000/spellbook,skills/brainstorming,not copied yet
 build-product-demo,majiayu000/spellbook,skills/build-product-demo,not copied yet
 capability-distill,majiayu000/spellbook,skills/capability-distill,not copied yet
 clash-doctor,majiayu000/spellbook,skills/clash-doctor,not copied yet
 clash-routes,majiayu000/spellbook,skills/clash-routes,not copied yet
 claude-code-reverse,majiayu000/spellbook,skills/claude-code-reverse,not copied yet
 cliproxy-newapi-stack,majiayu000/spellbook,skills/cliproxy-newapi-stack,not copied yet
-code-built-3d,majiayu000/spellbook,skills/code-built-3d,not copied yet
-code-film,majiayu000/spellbook,skills/code-film,not copied yet
 codebase-audit,majiayu000/spellbook,skills/codebase-audit,not copied yet
 codex,majiayu000/spellbook,skills/codex,not copied yet
 codex-agent,majiayu000/spellbook,skills/codex-agent,not copied yet
@@ -995,7 +691,6 @@ elegant-architecture,majiayu000/spellbook,skills/elegant-architecture,not copied
 figma-to-code,majiayu000/spellbook,skills/figma-to-code,not copied yet
 figma-to-react,majiayu000/spellbook,skills/figma-to-react,not copied yet
 flowguard,majiayu000/spellbook,skills/flowguard,not copied yet
-form-motion,majiayu000/spellbook,skills/form-motion,not copied yet
 frontend-design,majiayu000/spellbook,skills/frontend-design,not copied yet
 gemma4-local-deploy,majiayu000/spellbook,skills/gemma4-local-deploy,not copied yet
 git-commit-smart,majiayu000/spellbook,skills/git-commit-smart,not copied yet
@@ -1003,7 +698,6 @@ github-trending,majiayu000/spellbook,skills/github-trending,not copied yet
 golang-web,majiayu000/spellbook,skills/golang-web,not copied yet
 gpu-use,majiayu000/spellbook,skills/gpu-use,not copied yet
 harmonyos-app,majiayu000/spellbook,skills/harmonyos-app,not copied yet
-hud-interface,majiayu000/spellbook,skills/hud-interface,not copied yet
 humanizer,majiayu000/spellbook,skills/humanizer,not copied yet
 idea-analogist,majiayu000/spellbook,skills/idea-analogist,not copied yet
 idea-devils-advocate,majiayu000/spellbook,skills/idea-devils-advocate,not copied yet
@@ -1013,10 +707,8 @@ idea-to-product,majiayu000/spellbook,skills/idea-to-product,not copied yet
 illustrated-gallery,majiayu000/spellbook,skills/illustrated-gallery,not copied yet
 incident-slo-runbook,majiayu000/spellbook,skills/incident-slo-runbook,not copied yet
 ip-check,majiayu000/spellbook,skills/ip-check,not copied yet
-loop-close,majiayu000/spellbook,skills/loop-close,not copied yet
 metric-reconciliation,majiayu000/spellbook,skills/metric-reconciliation,not copied yet
 model-inference-optimize,majiayu000/spellbook,skills/model-inference-optimize,not copied yet
-motion-stack,majiayu000/spellbook,skills/motion-stack,not copied yet
 multi-ai-research,majiayu000/spellbook,skills/multi-ai-research,not copied yet
 multi-model-orchestrator,majiayu000/spellbook,skills/multi-model-orchestrator,not copied yet
 npm-supply-chain-check,majiayu000/spellbook,skills/npm-supply-chain-check,not copied yet
@@ -1030,14 +722,12 @@ product-discovery,majiayu000/spellbook,skills/product-discovery,not copied yet
 product-manager-toolkit,majiayu000/spellbook,skills/product-manager-toolkit,not copied yet
 product-ux-expert,majiayu000/spellbook,skills/product-ux-expert,not copied yet
 project-health-auditor,majiayu000/spellbook,skills/project-health-auditor,not copied yet
-push-all,majiayu000/spellbook,skills/push-all,not copied yet
 python-project,majiayu000/spellbook,skills/python-project,not copied yet
 react-best-practices,majiayu000/spellbook,skills/react-best-practices,not copied yet
 react-hooks-best-practices,majiayu000/spellbook,skills/react-hooks-best-practices,not copied yet
 recap,majiayu000/spellbook,skills/recap,not copied yet
 release-engineering,majiayu000/spellbook,skills/release-engineering,not copied yet
 repo-agent-context-audit,majiayu000/spellbook,skills/repo-agent-context-audit,not copied yet
-repo-film,majiayu000/spellbook,skills/repo-film,not copied yet
 repo-scaffold,majiayu000/spellbook,skills/repo-scaffold,not copied yet
 review-agent-harness,majiayu000/spellbook,skills/review-agent-harness,not copied yet
 review-gate,majiayu000/spellbook,skills/review-gate,not copied yet
@@ -1047,7 +737,6 @@ rustdesk-doctor,majiayu000/spellbook,skills/rustdesk-doctor,not copied yet
 security-threat-model,majiayu000/spellbook,skills/security-threat-model,not copied yet
 server-security,majiayu000/spellbook,skills/server-security,not copied yet
 skill-audit,majiayu000/spellbook,skills/skill-audit,not copied yet
-skill-checkup,majiayu000/spellbook,skills/skill-checkup,not copied yet
 skill-creator,majiayu000/spellbook,skills/skill-creator,not copied yet
 skill-ecosystem-doctor,majiayu000/spellbook,skills/skill-ecosystem-doctor,not copied yet
 skill-lifeguard,majiayu000/spellbook,skills/skill-lifeguard,not copied yet
@@ -1069,7 +758,6 @@ vibeguard,majiayu000/spellbook,skills/vibeguard,not copied yet
 vscode-doctor,majiayu000/spellbook,skills/vscode-doctor,not copied yet
 web-artifacts-builder,majiayu000/spellbook,skills/web-artifacts-builder,not copied yet
 web-asset-generator,majiayu000/spellbook,skills/web-asset-generator,not copied yet
-weekly,majiayu000/spellbook,skills/weekly,not copied yet
 xiaohongshu,majiayu000/spellbook,skills/xiaohongshu,not copied yet
 xiaohongshu-netfeel-guardian,majiayu000/spellbook,skills/xiaohongshu-netfeel-guardian,not copied yet
 xray,majiayu000/spellbook,skills/xray,not copied yet
@@ -1414,7 +1102,6 @@ audit-context,Malo-T/claude-toolbelt,plugins/clean-context/skills/audit-context,
 ignore-setup,Malo-T/claude-toolbelt,plugins/clean-context/skills/ignore-setup,not copied yet
 handoff,Malo-T/claude-toolbelt,plugins/handoff/skills/handoff,not copied yet
 slack-changelog,Malo-T/claude-toolbelt,plugins/slack-changelog/skills/slack-changelog,not copied yet
-icon-lookup,malob/nix-config,configs/claude/plugins/pua-unicode/skills/icon-lookup,not copied yet
 deep-research-team,malob/nix-config,configs/claude/skills/deep-research-team,not copied yet
 web-research,malob/nix-config,configs/claude/skills/web-research,not copied yet
 agent-readability-audit,mambalabsdev/mamba-labs-skills,skills/agent-readability-audit,not copied yet
@@ -2046,18 +1733,6 @@ majia-match-the-venue,maojiebc/majia-match-the-venue,.,not copied yet
 skill,MaoranSun/paper-to-storyboard,skill,not copied yet
 orchestrate,maplenk/claude-orchestrator,skills/orchestrate,not copied yet
 setup,maplenk/claude-orchestrator,skills/setup,not copied yet
-maplibre-cartography,maplibre/maplibre-agent-skills,skills/maplibre-cartography,not copied yet
-maplibre-fonts-glyphs,maplibre/maplibre-agent-skills,skills/maplibre-fonts-glyphs,not copied yet
-maplibre-mapbox-migration,maplibre/maplibre-agent-skills,skills/maplibre-mapbox-migration,not copied yet
-maplibre-native-gl-js-parity,maplibre/maplibre-agent-skills,skills/maplibre-native-gl-js-parity,not copied yet
-maplibre-pmtiles-patterns,maplibre/maplibre-agent-skills,skills/maplibre-pmtiles-patterns,not copied yet
-maplibre-running-evals,maplibre/maplibre-agent-skills,skills/maplibre-running-evals,not copied yet
-maplibre-skill-authoring,maplibre/maplibre-agent-skills,skills/maplibre-skill-authoring,not copied yet
-maplibre-source-wiring,maplibre/maplibre-agent-skills,skills/maplibre-source-wiring,not copied yet
-maplibre-sprites-icons,maplibre/maplibre-agent-skills,skills/maplibre-sprites-icons,not copied yet
-maplibre-terrain-rendering,maplibre/maplibre-agent-skills,skills/maplibre-terrain-rendering,not copied yet
-maplibre-tile-sources,maplibre/maplibre-agent-skills,skills/maplibre-tile-sources,not copied yet
-maplibre-v6-migration,maplibre/maplibre-agent-skills,skills/maplibre-v6-migration,not copied yet
 mappamind,mappamind/mappamind,plugins/mappamind/skills/mappamind,not copied yet
 make-disney-animation,MarcelinoBudiman/make-disney-animation,.,not copied yet
 mock-to-ui,marcellefter/mockship,skills/mock-to-ui,not copied yet
@@ -2640,66 +2315,7 @@ viral-screenwriter,mariozhaofan-pixel/screenplay-generator-skill,viral-screenwri
 config,MarioZZJ/cc-notify-hooks,plugins/cc-notify-hooks/skills/config,not copied yet
 sports-video-coach,mariusDing/sports-video-coach,skills/sports-video-coach,not copied yet
 house-rules,Mariusz-Lazarz/house-rules,skills/house-rules,not copied yet
-android-bugfix,Mark-Hine/ai-toolkit,antigravity/plugins/android-kit/skills/android-bugfix,not copied yet
-android-feature,Mark-Hine/ai-toolkit,antigravity/plugins/android-kit/skills/android-feature,not copied yet
-android-run-app,Mark-Hine/ai-toolkit,antigravity/plugins/android-kit/skills/android-run-app,not copied yet
-android-standards,Mark-Hine/ai-toolkit,antigravity/plugins/android-kit/skills/android-standards,not copied yet
-android-uplift-deps,Mark-Hine/ai-toolkit,antigravity/plugins/android-kit/skills/android-uplift-deps,not copied yet
-design-iterate,Mark-Hine/ai-toolkit,antigravity/plugins/design-kit/skills/design-iterate,not copied yet
-design-standards,Mark-Hine/ai-toolkit,antigravity/plugins/design-kit/skills/design-standards,not copied yet
-ios-bugfix,Mark-Hine/ai-toolkit,antigravity/plugins/ios-kit/skills/ios-bugfix,not copied yet
-ios-feature,Mark-Hine/ai-toolkit,antigravity/plugins/ios-kit/skills/ios-feature,not copied yet
-ios-run-app,Mark-Hine/ai-toolkit,antigravity/plugins/ios-kit/skills/ios-run-app,not copied yet
-ios-standards,Mark-Hine/ai-toolkit,antigravity/plugins/ios-kit/skills/ios-standards,not copied yet
-ios-uplift-deps,Mark-Hine/ai-toolkit,antigravity/plugins/ios-kit/skills/ios-uplift-deps,not copied yet
-pr-review,Mark-Hine/ai-toolkit,antigravity/plugins/pr-review/skills/pr-review,not copied yet
-toolkit-audit,Mark-Hine/ai-toolkit,antigravity/plugins/toolkit/skills/toolkit-audit,not copied yet
-toolkit-check,Mark-Hine/ai-toolkit,antigravity/plugins/toolkit/skills/toolkit-check,not copied yet
-toolkit-orchestrate,Mark-Hine/ai-toolkit,antigravity/plugins/toolkit/skills/toolkit-orchestrate,not copied yet
-web-bugfix,Mark-Hine/ai-toolkit,antigravity/plugins/web-kit/skills/web-bugfix,not copied yet
-web-feature,Mark-Hine/ai-toolkit,antigravity/plugins/web-kit/skills/web-feature,not copied yet
-web-run-app,Mark-Hine/ai-toolkit,antigravity/plugins/web-kit/skills/web-run-app,not copied yet
-web-standards,Mark-Hine/ai-toolkit,antigravity/plugins/web-kit/skills/web-standards,not copied yet
-bugfix,Mark-Hine/ai-toolkit,claude/plugins/android-kit/skills/bugfix,not copied yet
-feature,Mark-Hine/ai-toolkit,claude/plugins/android-kit/skills/feature,not copied yet
-run-app,Mark-Hine/ai-toolkit,claude/plugins/android-kit/skills/run-app,not copied yet
-standards,Mark-Hine/ai-toolkit,claude/plugins/android-kit/skills/standards,not copied yet
-uplift-deps,Mark-Hine/ai-toolkit,claude/plugins/android-kit/skills/uplift-deps,not copied yet
-iterate,Mark-Hine/ai-toolkit,claude/plugins/design-kit/skills/iterate,not copied yet
-standards,Mark-Hine/ai-toolkit,claude/plugins/design-kit/skills/standards,not copied yet
-bugfix,Mark-Hine/ai-toolkit,claude/plugins/ios-kit/skills/bugfix,not copied yet
-feature,Mark-Hine/ai-toolkit,claude/plugins/ios-kit/skills/feature,not copied yet
-run-app,Mark-Hine/ai-toolkit,claude/plugins/ios-kit/skills/run-app,not copied yet
-standards,Mark-Hine/ai-toolkit,claude/plugins/ios-kit/skills/standards,not copied yet
-uplift-deps,Mark-Hine/ai-toolkit,claude/plugins/ios-kit/skills/uplift-deps,not copied yet
-pr-review,Mark-Hine/ai-toolkit,claude/plugins/pr-review/skills/pr-review,not copied yet
-audit,Mark-Hine/ai-toolkit,claude/plugins/toolkit/skills/audit,not copied yet
-check,Mark-Hine/ai-toolkit,claude/plugins/toolkit/skills/check,not copied yet
-orchestrate,Mark-Hine/ai-toolkit,claude/plugins/toolkit/skills/orchestrate,not copied yet
-bugfix,Mark-Hine/ai-toolkit,claude/plugins/web-kit/skills/bugfix,not copied yet
-feature,Mark-Hine/ai-toolkit,claude/plugins/web-kit/skills/feature,not copied yet
-run-app,Mark-Hine/ai-toolkit,claude/plugins/web-kit/skills/run-app,not copied yet
-standards,Mark-Hine/ai-toolkit,claude/plugins/web-kit/skills/standards,not copied yet
-bugfix,Mark-Hine/ai-toolkit,src/skills/android-kit/bugfix,not copied yet
-feature,Mark-Hine/ai-toolkit,src/skills/android-kit/feature,not copied yet
-run-app,Mark-Hine/ai-toolkit,src/skills/android-kit/run-app,not copied yet
-standards,Mark-Hine/ai-toolkit,src/skills/android-kit/standards,not copied yet
-uplift-deps,Mark-Hine/ai-toolkit,src/skills/android-kit/uplift-deps,not copied yet
 iterate,Mark-Hine/ai-toolkit,src/skills/design-kit/iterate,not copied yet
-standards,Mark-Hine/ai-toolkit,src/skills/design-kit/standards,not copied yet
-bugfix,Mark-Hine/ai-toolkit,src/skills/ios-kit/bugfix,not copied yet
-feature,Mark-Hine/ai-toolkit,src/skills/ios-kit/feature,not copied yet
-run-app,Mark-Hine/ai-toolkit,src/skills/ios-kit/run-app,not copied yet
-standards,Mark-Hine/ai-toolkit,src/skills/ios-kit/standards,not copied yet
-uplift-deps,Mark-Hine/ai-toolkit,src/skills/ios-kit/uplift-deps,not copied yet
-pr-review,Mark-Hine/ai-toolkit,src/skills/pr-review/pr-review,not copied yet
-audit,Mark-Hine/ai-toolkit,src/skills/toolkit/audit,not copied yet
-check,Mark-Hine/ai-toolkit,src/skills/toolkit/check,not copied yet
-orchestrate,Mark-Hine/ai-toolkit,src/skills/toolkit/orchestrate,not copied yet
-bugfix,Mark-Hine/ai-toolkit,src/skills/web-kit/bugfix,not copied yet
-feature,Mark-Hine/ai-toolkit,src/skills/web-kit/feature,not copied yet
-run-app,Mark-Hine/ai-toolkit,src/skills/web-kit/run-app,not copied yet
-standards,Mark-Hine/ai-toolkit,src/skills/web-kit/standards,not copied yet
 agent-teams-command,Mark393295827/third-brain-v5-skills,skills/agent-teams-command,not copied yet
 agentic-engineering,Mark393295827/third-brain-v5-skills,skills/agentic-engineering,not copied yet
 ai-six-sigma-property-os,Mark393295827/third-brain-v5-skills,skills/ai-six-sigma-property-os,not copied yet
@@ -2884,60 +2500,9 @@ review-results,markfulton/postsagent-skill,plugins/claude/skills/review-results,
 postsagent,markfulton/postsagent-skill,skills/postsagent,not copied yet
 safe-keys,markfulton/safe-keys,.,not copied yet
 latex-twocol-cjk,markgoob/latex-twocol-cjk,.,not copied yet
-diagnose-underperformer,markifact/markifact-mcp,plugins/antigravity/markifact/skills/diagnose-underperformer,not copied yet
-edit-meta-creative,markifact/markifact-mcp,plugins/antigravity/markifact/skills/edit-meta-creative,not copied yet
-getting-started,markifact/markifact-mcp,plugins/antigravity/markifact/skills/getting-started,not copied yet
-launch-google-search,markifact/markifact-mcp,plugins/antigravity/markifact/skills/launch-google-search,not copied yet
-launch-meta-campaign,markifact/markifact-mcp,plugins/antigravity/markifact/skills/launch-meta-campaign,not copied yet
-launch-pmax,markifact/markifact-mcp,plugins/antigravity/markifact/skills/launch-pmax,not copied yet
-markifact-agent,markifact/markifact-mcp,plugins/antigravity/markifact/skills/markifact-agent,not copied yet
-negative-keyword-sweep,markifact/markifact-mcp,plugins/antigravity/markifact/skills/negative-keyword-sweep,not copied yet
-rotate-creative,markifact/markifact-mcp,plugins/antigravity/markifact/skills/rotate-creative,not copied yet
-ad-library,markifact/markifact-mcp,plugins/claude/ad-library/skills/ad-library,not copied yet
-adjust,markifact/markifact-mcp,plugins/claude/adjust/skills/adjust,not copied yet
-ads,markifact/markifact-mcp,plugins/claude/ads/skills/ads,not copied yet
-ai-search-visibility,markifact/markifact-mcp,plugins/claude/ai-search-visibility/skills/ai-search-visibility,not copied yet
-amazon-ads,markifact/markifact-mcp,plugins/claude/amazon-ads/skills/amazon-ads,not copied yet
-apple-ads,markifact/markifact-mcp,plugins/claude/apple-ads/skills/apple-ads,not copied yet
-bigquery,markifact/markifact-mcp,plugins/claude/bigquery/skills/bigquery,not copied yet
-bing-webmaster,markifact/markifact-mcp,plugins/claude/bing-webmaster/skills/bing-webmaster,not copied yet
-dv360,markifact/markifact-mcp,plugins/claude/dv360/skills/dv360,not copied yet
-facebook-ads,markifact/markifact-mcp,plugins/claude/facebook-ads/skills/facebook-ads,not copied yet
-facebook,markifact/markifact-mcp,plugins/claude/facebook/skills/facebook,not copied yet
-ga4-audit,markifact/markifact-mcp,plugins/claude/ga4-audit/skills/ga4-audit,not copied yet
-google-ads,markifact/markifact-mcp,plugins/claude/google-ads/skills/google-ads,not copied yet
-google-ads-audit,markifact/markifact-mcp,plugins/claude/google-ads/skills/google-ads-audit,not copied yet
-google-analytics,markifact/markifact-mcp,plugins/claude/google-analytics/skills/google-analytics,not copied yet
-google-business-profile,markifact/markifact-mcp,plugins/claude/google-business-profile/skills/google-business-profile,not copied yet
-google-data-manager,markifact/markifact-mcp,plugins/claude/google-data-manager/skills/google-data-manager,not copied yet
-google-merchant-center,markifact/markifact-mcp,plugins/claude/google-merchant-center/skills/google-merchant-center,not copied yet
-google-merchant-center-audit,markifact/markifact-mcp,plugins/claude/google-merchant-center/skills/google-merchant-center-audit,not copied yet
 google-merchant-center-disapprovals,markifact/markifact-mcp,plugins/claude/google-merchant-center/skills/google-merchant-center-disapprovals,not copied yet
 google-merchant-center-products,markifact/markifact-mcp,plugins/claude/google-merchant-center/skills/google-merchant-center-products,not copied yet
 google-merchant-center-promotions-shipping,markifact/markifact-mcp,plugins/claude/google-merchant-center/skills/google-merchant-center-promotions-shipping,not copied yet
-google-merchant-center-reports,markifact/markifact-mcp,plugins/claude/google-merchant-center/skills/google-merchant-center-reports,not copied yet
-google-search-console,markifact/markifact-mcp,plugins/claude/google-search-console/skills/google-search-console,not copied yet
-google-tag-manager,markifact/markifact-mcp,plugins/claude/google-tag-manager/skills/google-tag-manager,not copied yet
-instagram,markifact/markifact-mcp,plugins/claude/instagram/skills/instagram,not copied yet
-keyword-research,markifact/markifact-mcp,plugins/claude/keyword-research/skills/keyword-research,not copied yet
-linkedin-ads,markifact/markifact-mcp,plugins/claude/linkedin-ads/skills/linkedin-ads,not copied yet
-linkedin,markifact/markifact-mcp,plugins/claude/linkedin/skills/linkedin,not copied yet
-meta-ads,markifact/markifact-mcp,plugins/claude/meta-ads/skills/meta-ads,not copied yet
-microsoft-ads,markifact/markifact-mcp,plugins/claude/microsoft-ads/skills/microsoft-ads,not copied yet
-microsoft-clarity,markifact/markifact-mcp,plugins/claude/microsoft-clarity/skills/microsoft-clarity,not copied yet
-openai-ads,markifact/markifact-mcp,plugins/claude/openai-ads/skills/openai-ads,not copied yet
-pinterest-ads,markifact/markifact-mcp,plugins/claude/pinterest-ads/skills/pinterest-ads,not copied yet
-pinterest,markifact/markifact-mcp,plugins/claude/pinterest/skills/pinterest,not copied yet
-reddit-ads,markifact/markifact-mcp,plugins/claude/reddit-ads/skills/reddit-ads,not copied yet
-seo,markifact/markifact-mcp,plugins/claude/seo/skills/seo,not copied yet
-snapchat-ads,markifact/markifact-mcp,plugins/claude/snapchat-ads/skills/snapchat-ads,not copied yet
-social-media,markifact/markifact-mcp,plugins/claude/social-media/skills/social-media,not copied yet
-spotify-ads,markifact/markifact-mcp,plugins/claude/spotify-ads/skills/spotify-ads,not copied yet
-tiktok-ads,markifact/markifact-mcp,plugins/claude/tiktok-ads/skills/tiktok-ads,not copied yet
-tiktok,markifact/markifact-mcp,plugins/claude/tiktok/skills/tiktok,not copied yet
-x-ads,markifact/markifact-mcp,plugins/claude/x-ads/skills/x-ads,not copied yet
-youtube-analytics,markifact/markifact-mcp,plugins/claude/youtube-analytics/skills/youtube-analytics,not copied yet
-getting-started,markifact/markifact-mcp,skills/getting-started,not copied yet
 blog-post-social-summary,markjprice/claude-vb,Files/Book3/blog-post-social-summary,"not copied yet, repo has no license file"
 morning,markjprice/claude-vb,docs/morning,"not copied yet, repo has no license file"
 my-morning,markjprice/claude-vb,docs/my-morning,"not copied yet, repo has no license file"
@@ -3214,7 +2779,6 @@ code-autoresearch,martinffx/atelier,skills/code-autoresearch,not copied yet
 code-commit,martinffx/atelier,skills/code-commit,not copied yet
 code-handoff,martinffx/atelier,skills/code-handoff,not copied yet
 code-pull-request,martinffx/atelier,skills/code-pull-request,not copied yet
-code-retro,martinffx/atelier,skills/code-retro,not copied yet
 code-review,martinffx/atelier,skills/code-review,not copied yet
 code-subagents,martinffx/atelier,skills/code-subagents,not copied yet
 oracle-codebase-design,martinffx/atelier,skills/oracle-codebase-design,not copied yet
@@ -3230,6 +2794,43 @@ spec-loop,martinffx/atelier,skills/spec-loop,not copied yet
 spec-plan,martinffx/atelier,skills/spec-plan,not copied yet
 user-story-mapping,MartinForReal/storymap-skill,skills/user-story-mapping,not copied yet
 qa-bug-hunter,MartinHar/qa-bug-hunter,skills/qa-bug-hunter,not copied yet
+applescript,martinholovsky/claude-skills-generator,skills/applescript,license does not clearly allow copying: NonCommercial
+appsec-expert,martinholovsky/claude-skills-generator,skills/appsec-expert,license does not clearly allow copying: NonCommercial
+argo-expert,martinholovsky/claude-skills-generator,skills/argo-expert,SKILL.md has no name or description
+async-expert,martinholovsky/claude-skills-generator,skills/async-expert,license does not clearly allow copying: NonCommercial
+async-programming,martinholovsky/claude-skills-generator,skills/async-programming,license does not clearly allow copying: NonCommercial
+auto-update-systems,martinholovsky/claude-skills-generator,skills/auto-update-systems,license does not clearly allow copying: NonCommercial
+cicd-expert,martinholovsky/claude-skills-generator,skills/cicd-expert,license does not clearly allow copying: NonCommercial
+cilium-expert,martinholovsky/claude-skills-generator,skills/cilium-expert,license does not clearly allow copying: NonCommercial
+cloud-api-integration,martinholovsky/claude-skills-generator,skills/cloud-api-integration,license does not clearly allow copying: NonCommercial
+dbus,martinholovsky/claude-skills-generator,skills/dbus,license does not clearly allow copying: NonCommercial
+encryption,martinholovsky/claude-skills-generator,skills/encryption,SKILL.md has no name or description
+fastapi-expert,martinholovsky/claude-skills-generator,skills/fastapi-expert,license does not clearly allow copying: NonCommercial
+glsl,martinholovsky/claude-skills-generator,skills/glsl,license does not clearly allow copying: NonCommercial
+graph-database-expert,martinholovsky/claude-skills-generator,skills/graph-database-expert,license does not clearly allow copying: NonCommercial
+graphql-expert,martinholovsky/claude-skills-generator,skills/graphql-expert,license does not clearly allow copying: NonCommercial
+gsap,martinholovsky/claude-skills-generator,skills/gsap,license does not clearly allow copying: NonCommercial
+harbor-expert,martinholovsky/claude-skills-generator,skills/harbor-expert,license does not clearly allow copying: NonCommercial
+json-rpc,martinholovsky/claude-skills-generator,skills/json-rpc,SKILL.md has no name or description
+kanidm-expert,martinholovsky/claude-skills-generator,skills/kanidm-expert,license does not clearly allow copying: NonCommercial
+linux-at-spi2,martinholovsky/claude-skills-generator,skills/linux-at-spi2,license does not clearly allow copying: NonCommercial
+macos-accessibility,martinholovsky/claude-skills-generator,skills/macos-accessibility,license does not clearly allow copying: NonCommercial
+mcp,martinholovsky/claude-skills-generator,skills/mcp,SKILL.md has no name or description
+motion-design,martinholovsky/claude-skills-generator,skills/motion-design,SKILL.md has no name or description
+os-keychain,martinholovsky/claude-skills-generator,skills/os-keychain,SKILL.md has no name or description
+pinia,martinholovsky/claude-skills-generator,skills/pinia,license does not clearly allow copying: NonCommercial
+rabbitmq-expert,martinholovsky/claude-skills-generator,skills/rabbitmq-expert,license does not clearly allow copying: NonCommercial
+speech-to-text,martinholovsky/claude-skills-generator,skills/speech-to-text,license does not clearly allow copying: NonCommercial
+sqlcipher,martinholovsky/claude-skills-generator,skills/sqlcipher,license does not clearly allow copying: NonCommercial
+text-to-speech,martinholovsky/claude-skills-generator,skills/text-to-speech,license does not clearly allow copying: NonCommercial
+threejs-tresjs,martinholovsky/claude-skills-generator,skills/threejs-tresjs,license does not clearly allow copying: NonCommercial
+ui-ux-expert,martinholovsky/claude-skills-generator,skills/ui-ux-expert,license does not clearly allow copying: NonCommercial
+vue-nuxt-expert,martinholovsky/claude-skills-generator,skills/vue-nuxt-expert,SKILL.md has no name or description
+wake-word-detection,martinholovsky/claude-skills-generator,skills/wake-word-detection,license does not clearly allow copying: NonCommercial
+web-audio-api,martinholovsky/claude-skills-generator,skills/web-audio-api,license does not clearly allow copying: NonCommercial
+webgl,martinholovsky/claude-skills-generator,skills/webgl,license does not clearly allow copying: NonCommercial
+websocket,martinholovsky/claude-skills-generator,skills/websocket,license does not clearly allow copying: NonCommercial
+windows-ui-automation,martinholovsky/claude-skills-generator,skills/windows-ui-automation,license does not clearly allow copying: NonCommercial
 sota,martinholovsky/SOTA-skills,skills/sota,not copied yet
 sota-api-design,martinholovsky/SOTA-skills,skills/sota-api-design,not copied yet
 sota-architecture,martinholovsky/SOTA-skills,skills/sota-architecture,not copied yet
@@ -3437,10 +3038,6 @@ llmwiki-ingest,marvec/rock-star-skills,skills/llmwiki-ingest,not copied yet
 llmwiki-init,marvec/rock-star-skills,skills/llmwiki-init,not copied yet
 llmwiki-optimize,marvec/rock-star-skills,skills/llmwiki-optimize,not copied yet
 llmwiki-search,marvec/rock-star-skills,skills/llmwiki-search,not copied yet
-anti-slop,MarvelCollin/agent-skills,skills/anti-slop,not copied yet
-audit,MarvelCollin/agent-skills,skills/audit,not copied yet
-backend-audit,MarvelCollin/agent-skills,skills/backend-audit,not copied yet
-create-creative-design,MarvelCollin/agent-skills,skills/create-creative-design,not copied yet
 animate-text,marvkr/better-design,.agents/skills/animate-text,not copied yet
 better-design,marvkr/better-design,skills/better-design,not copied yet
 takes-ai-video,marvtub/takes-public,skills/takes-ai-video,not copied yet
@@ -4391,13 +3988,10 @@ widget-patterns,Mattakushi432/Claude-Code-Skills-Custom-DevTools-Pack,plugins/de
 zero-trust,Mattakushi432/Claude-Code-Skills-Custom-DevTools-Pack,plugins/devtools-pack/skills/zero-trust,not copied yet
 review-skill-links,mattbrailsford/umbraco-devkit,.claude/skills/review-skill-links,not copied yet
 write-skill-eval,mattbrailsford/umbraco-devkit,.claude/skills/write-skill-eval,not copied yet
-advisory-fix,mattbrailsford/umbraco-devkit,plugins/umbraco-devkit/skills/advisory-fix,not copied yet
 bdd-specs,mattbrailsford/umbraco-devkit,plugins/umbraco-devkit/skills/bdd-specs,not copied yet
 change-backport,mattbrailsford/umbraco-devkit,plugins/umbraco-devkit/skills/change-backport,not copied yet
-change-build,mattbrailsford/umbraco-devkit,plugins/umbraco-devkit/skills/change-build,not copied yet
 decision-review,mattbrailsford/umbraco-devkit,plugins/umbraco-devkit/skills/decision-review,not copied yet
 dependency-review,mattbrailsford/umbraco-devkit,plugins/umbraco-devkit/skills/dependency-review,not copied yet
-diagrams,mattbrailsford/umbraco-devkit,plugins/umbraco-devkit/skills/diagrams,not copied yet
 ef-core-data,mattbrailsford/umbraco-devkit,plugins/umbraco-devkit/skills/ef-core-data,not copied yet
 feature-build,mattbrailsford/umbraco-devkit,plugins/umbraco-devkit/skills/feature-build,not copied yet
 feature-design,mattbrailsford/umbraco-devkit,plugins/umbraco-devkit/skills/feature-design,not copied yet
@@ -4408,22 +4002,16 @@ git-workflow,mattbrailsford/umbraco-devkit,plugins/umbraco-devkit/skills/git-wor
 github-init,mattbrailsford/umbraco-devkit,plugins/umbraco-devkit/skills/github-init,not copied yet
 investigate-bug,mattbrailsford/umbraco-devkit,plugins/umbraco-devkit/skills/investigate-bug,not copied yet
 issue-backlog,mattbrailsford/umbraco-devkit,plugins/umbraco-devkit/skills/issue-backlog,not copied yet
-issue-labels,mattbrailsford/umbraco-devkit,plugins/umbraco-devkit/skills/issue-labels,not copied yet
 issue-resolve,mattbrailsford/umbraco-devkit,plugins/umbraco-devkit/skills/issue-resolve,not copied yet
 issue-triage,mattbrailsford/umbraco-devkit,plugins/umbraco-devkit/skills/issue-triage,not copied yet
 major-upgrade,mattbrailsford/umbraco-devkit,plugins/umbraco-devkit/skills/major-upgrade,not copied yet
-markdown-preview,mattbrailsford/umbraco-devkit,plugins/umbraco-devkit/skills/markdown-preview,not copied yet
 plain-writing,mattbrailsford/umbraco-devkit,plugins/umbraco-devkit/skills/plain-writing,not copied yet
-plan-archive,mattbrailsford/umbraco-devkit,plugins/umbraco-devkit/skills/plan-archive,not copied yet
-pr-demo,mattbrailsford/umbraco-devkit,plugins/umbraco-devkit/skills/pr-demo,not copied yet
 pr-describe,mattbrailsford/umbraco-devkit,plugins/umbraco-devkit/skills/pr-describe,not copied yet
-pr-ready,mattbrailsford/umbraco-devkit,plugins/umbraco-devkit/skills/pr-ready,not copied yet
 pr-review,mattbrailsford/umbraco-devkit,plugins/umbraco-devkit/skills/pr-review,not copied yet
 project-init,mattbrailsford/umbraco-devkit,plugins/umbraco-devkit/skills/project-init,not copied yet
 project-retro,mattbrailsford/umbraco-devkit,plugins/umbraco-devkit/skills/project-retro,not copied yet
 quick-fix,mattbrailsford/umbraco-devkit,plugins/umbraco-devkit/skills/quick-fix,not copied yet
 skill-report,mattbrailsford/umbraco-devkit,plugins/umbraco-devkit/skills/skill-report,not copied yet
-spike-build,mattbrailsford/umbraco-devkit,plugins/umbraco-devkit/skills/spike-build,not copied yet
 umbraco-backoffice-conventions,mattbrailsford/umbraco-devkit,plugins/umbraco-devkit/skills/umbraco-backoffice-conventions,not copied yet
 umbraco-backoffice-testing,mattbrailsford/umbraco-devkit,plugins/umbraco-devkit/skills/umbraco-backoffice-testing,not copied yet
 umbraco-backoffice-ux,mattbrailsford/umbraco-devkit,plugins/umbraco-devkit/skills/umbraco-backoffice-ux,not copied yet
@@ -4438,10 +4026,10 @@ umbraco-package-conventions,mattbrailsford/umbraco-devkit,plugins/umbraco-devkit
 umbraco-performance,mattbrailsford/umbraco-devkit,plugins/umbraco-devkit/skills/umbraco-performance,not copied yet
 umbraco-security,mattbrailsford/umbraco-devkit,plugins/umbraco-devkit/skills/umbraco-security,not copied yet
 user-stories,mattbrailsford/umbraco-devkit,plugins/umbraco-devkit/skills/user-stories,not copied yet
-work-items,mattbrailsford/umbraco-devkit,plugins/umbraco-devkit/skills/work-items,not copied yet
 cv-review,matteobaccan/cv-review,.claude/skills/cv-review,"not copied yet, repo has no license file"
 cartoon-shorts-skill,Matteoikarieth96/cartoon-shorts-skill,.,not copied yet
 whiteboard-video-skill,Matteoikarieth96/whiteboard-video-skill,.,not copied yet
+skill,mattermost/mattermost-ai-marketplace,templates/skill,SKILL.md has no name or description
 emulator,mattgodbolt/jsbeeb,.claude/skills/emulator,not copied yet
 local-review,mattgodbolt/jsbeeb,.claude/skills/local-review,not copied yet
 onboard,MattGrundy/leadkit,internal/onboard,not copied yet
@@ -4883,11 +4471,6 @@ question-drafts,maximlukyanovich/work-agent-tools,plugins/work-tracker/skills/qu
 audit,MaxKarasha/agent-setup,plugin/skills/audit,not copied yet
 measure,MaxKarasha/agent-setup,plugin/skills/measure,not copied yet
 run,MaxKarasha/agent-setup,plugin/skills/run,not copied yet
-ukr-data,MaxKarasha/ukr-dev-kit,skills/ukr-data,not copied yet
-ukr-humanize,MaxKarasha/ukr-dev-kit,skills/ukr-humanize,not copied yet
-ukr-i18n,MaxKarasha/ukr-dev-kit,skills/ukr-i18n,not copied yet
-ukr-proofread,MaxKarasha/ukr-dev-kit,skills/ukr-proofread,not copied yet
-ukr-voice,MaxKarasha/ukr-dev-kit,skills/ukr-voice,not copied yet
 travel_planner,MaxML154/travel_planner,.,not copied yet
 vcangel,maxoliverbr/vcupid-plugin,skills/vcangel,not copied yet
 vcdebrief,maxoliverbr/vcupid-plugin,skills/vcdebrief,not copied yet
@@ -4989,6 +4572,26 @@ keel-writer,Mayank9404/keelcrew,plugins/keelcrew/skills/keel-writer,not copied y
 flow-scoper,mayankjain1717/flow-scoper,.,not copied yet
 skill,maybe-qy/study-tracker,skill,not copied yet
 ibara,MayberryDT/ibara,skills/ibara,not copied yet
+chrome-extension-proxy-interference,maycuatroi1/evo-cli,.claude/skills/.learned/_archived/chrome-extension-proxy-interference,license does not clearly allow copying: NonCommercial
+daemon-stale-state-recovery,maycuatroi1/evo-cli,.claude/skills/.learned/_archived/daemon-stale-state-recovery,license does not clearly allow copying: NonCommercial
+electron-multiinstance-user-data-dir,maycuatroi1/evo-cli,.claude/skills/.learned/_archived/electron-multiinstance-user-data-dir,license does not clearly allow copying: NonCommercial
+git-repository-age-audit,maycuatroi1/evo-cli,.claude/skills/.learned/_archived/git-repository-age-audit,license does not clearly allow copying: NonCommercial
+git-worktree-cleanup,maycuatroi1/evo-cli,.claude/skills/.learned/_archived/git-worktree-cleanup,license does not clearly allow copying: NonCommercial
+safe-folder-cleanup-with-references,maycuatroi1/evo-cli,.claude/skills/.learned/_archived/safe-folder-cleanup-with-references,license does not clearly allow copying: NonCommercial
+socket-rpc-error-recovery,maycuatroi1/evo-cli,.claude/skills/.learned/_archived/socket-rpc-error-recovery,license does not clearly allow copying: NonCommercial
+diagnose-macos-ssh,maycuatroi1/evo-cli,.claude/skills/diagnose-macos-ssh,license does not clearly allow copying: NonCommercial
+html-form-submit-button-name-clobber,maycuatroi1/evo-cli,.claude/skills/html-form-submit-button-name-clobber,license does not clearly allow copying: NonCommercial
+macos-safe-cleanup-sequence,maycuatroi1/evo-cli,.claude/skills/macos-safe-cleanup-sequence,license does not clearly allow copying: NonCommercial
+makefile-oneshell-failure-masking,maycuatroi1/evo-cli,.claude/skills/makefile-oneshell-failure-masking,license does not clearly allow copying: NonCommercial
+nmap-tuning-for-filtered-hosts,maycuatroi1/evo-cli,.claude/skills/nmap-tuning-for-filtered-hosts,license does not clearly allow copying: NonCommercial
+public-repo-pre-commit-security-audit,maycuatroi1/evo-cli,.claude/skills/public-repo-pre-commit-security-audit,license does not clearly allow copying: NonCommercial
+pytest-monkeypatch-iterator-state,maycuatroi1/evo-cli,.claude/skills/pytest-monkeypatch-iterator-state,license does not clearly allow copying: NonCommercial
+railway-graphql-api,maycuatroi1/evo-cli,.claude/skills/railway-graphql-api,license does not clearly allow copying: NonCommercial
+ruff-version-rule-stability,maycuatroi1/evo-cli,.claude/skills/ruff-version-rule-stability,license does not clearly allow copying: NonCommercial
+subprocess-stdin-inheritance-debugging,maycuatroi1/evo-cli,.claude/skills/subprocess-stdin-inheritance-debugging,license does not clearly allow copying: NonCommercial
+uv-managed-python-dev-setup,maycuatroi1/evo-cli,.claude/skills/uv-managed-python-dev-setup,license does not clearly allow copying: NonCommercial
+windows-disk-usage-drill-down,maycuatroi1/evo-cli,.claude/skills/windows-disk-usage-drill-down,license does not clearly allow copying: NonCommercial
+windows-subprocess-resolve-executable,maycuatroi1/evo-cli,.claude/skills/windows-subprocess-resolve-executable,license does not clearly allow copying: NonCommercial
 2d-pixel-asset,maystudios/claude-skills,2d-pixel-asset,not copied yet
 anthropic-skilljar-extractor,maystudios/claude-skills,anthropic-skilljar-extractor,not copied yet
 audio-to-midi,maystudios/claude-skills,audio-to-midi,not copied yet
@@ -5143,6 +4746,69 @@ iq,mdaneshjoo/skills,skills/iq,not copied yet
 scannable-output,mdaneshjoo/skills,skills/scannable-output,not copied yet
 security-audit,mdaneshjoo/skills,skills/security-audit,not copied yet
 visibility-audit,mdaneshjoo/skills,skills/visibility-audit,not copied yet
+compartment-analysis,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/3D_Genomics/hi-c-analysis/compartment-analysis,SKILL.md has no name or description
+tad-detection,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/3D_Genomics/hi-c-analysis/tad-detection,SKILL.md has no name or description
+Plan_and_Solve,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/Agentic_AI/Agent_Architectures/Plan_and_Solve,SKILL.md has no name or description
+Multi_Agent_Systems,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/Agentic_AI/Multi_Agent_Systems,SKILL.md has no name or description
+gnomad-frequencies,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/Clinical/Clinical_Databases/gnomad-frequencies,SKILL.md has no name or description
+tumor-mutational-burden,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/Clinical/Clinical_Databases/tumor-mutational-burden,SKILL.md has no name or description
+Clinical_NLP,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/Clinical/Clinical_NLP,SKILL.md has no name or description
+Digital_Twin_Clinical_Agent,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/Clinical/Digital_Twin_Clinical_Agent,SKILL.md has no name or description
+Multimodal_Radpath_Fusion_Agent,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/Clinical/Multimodal_Radpath_Fusion_Agent,SKILL.md has no name or description
+Prior_Authorization,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/Clinical/Prior_Authorization,SKILL.md has no name or description
+Safety,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/Clinical/Safety,SKILL.md has no name or description
+Trial_Eligibility_Agent,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/Clinical/Trial_Eligibility_Agent,SKILL.md has no name or description
+similarity-searching,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/Drug_Discovery/Chemoinformatics/similarity-searching,SKILL.md has no name or description
+virtual-screening,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/Drug_Discovery/Chemoinformatics/virtual-screening,SKILL.md has no name or description
+motif-deviation,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/Epigenomics/atac-seq/motif-deviation,SKILL.md has no name or description
+methylation-calling,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/Epigenomics/methylation-analysis/methylation-calling,SKILL.md has no name or description
+clinical-trial-matcher,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/External_Collections/Antigravity_Skills/clinical-trial-matcher,SKILL.md has no name or description
+crispr-designer,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/External_Collections/Antigravity_Skills/crispr-designer,SKILL.md has no name or description
+regulatory-drafter,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/External_Collections/Antigravity_Skills/regulatory-drafter,SKILL.md has no name or description
+web-artifacts-builder,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/External_Collections/Babu_Claude-Skills-main/Babu-Skills-main/skills/web-artifacts-builder,SKILL.md has no name or description
+gh-address-comments,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/External_Collections/Babu_OpenAI_skills-main (2)/skills/.curated/gh-address-comments,SKILL.md has no name or description
+linear,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/External_Collections/Babu_OpenAI_skills-main (2)/skills/.experimental/linear,SKILL.md has no name or description
+General_Productivity,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/External_Collections/General_Productivity,SKILL.md has no name or description
+React_Best_Practices,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/External_Collections/React_Best_Practices,SKILL.md has no name or description
+docx,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/External_Collections/awesome-llm-skills/document-skills/docx,SKILL.md has no name or description
+notion-knowledge-capture,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/External_Collections/awesome-llm-skills/notion-knowledge-capture,SKILL.md has no name or description
+notion-research-documentation,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/External_Collections/awesome-llm-skills/notion-research-documentation,SKILL.md has no name or description
+raffle-winner-picker,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/External_Collections/awesome-llm-skills/raffle-winner-picker,SKILL.md has no name or description
+video-downloader,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/External_Collections/awesome-llm-skills/video-downloader,SKILL.md has no name or description
+single-cell-rna-qc,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/External_Collections/life-sciences_Claudeai-main/single-cell-rna-qc,SKILL.md has no name or description
+multimodal-integration,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/Genomics/Single_Cell/multimodal-integration,SKILL.md has no name or description
+Single_Cell_RNA_QC,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/Genomics/Single_Cell_RNA_QC,SKILL.md has no name or description
+Spatial_Transcriptomics,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/Genomics/Spatial_Transcriptomics,SKILL.md has no name or description
+Variant_Interpretation,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/Genomics/Variant_Interpretation,SKILL.md has no name or description
+batch-correction,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/Genomics/crispr-screens/batch-correction,SKILL.md has no name or description
+structural-variants,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/Genomics/long-read-sequencing/structural-variants,SKILL.md has no name or description
+scFoundation_Model_Agent,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/Genomics/scFoundation_Model_Agent,SKILL.md has no name or description
+CHIC_ML_Framework_Agent,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/Hematology/CHIC_ML_Framework_Agent,SKILL.md has no name or description
+differential-analysis,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/Hematology/Flow_Cytometry/differential-analysis,SKILL.md has no name or description
+gating-analysis,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/Hematology/Flow_Cytometry/gating-analysis,SKILL.md has no name or description
+neoantigen-prediction,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/Immunology_Vaccines/bioSkills/neoantigen-prediction,SKILL.md has no name or description
+pathway-mapping,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/Metabolomics/bioSkills/pathway-mapping,SKILL.md has no name or description
+statistical-analysis,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/Metabolomics/bioSkills/statistical-analysis,SKILL.md has no name or description
+targeted-analysis,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/Metabolomics/bioSkills/targeted-analysis,SKILL.md has no name or description
+amplicon-processing,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/Microbiome/bioSkills/amplicon-processing,SKILL.md has no name or description
+taxonomy-assignment,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/Microbiome/bioSkills/taxonomy-assignment,SKILL.md has no name or description
+adapter-trimming,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/NGS_QC/read-qc/adapter-trimming,SKILL.md has no name or description
+rnaseq-qc,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/NGS_QC/read-qc/rnaseq-qc,SKILL.md has no name or description
+umi-processing,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/NGS_QC/read-qc/umi-processing,SKILL.md has no name or description
+fragment-analysis,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/Oncology/Liquid_Biopsy/fragment-analysis,SKILL.md has no name or description
+Radiomics_Pathomics_Fusion_Agent,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/Oncology/Radiomics_Pathomics_Fusion_Agent,SKILL.md has no name or description
+Drug_Interaction,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/Pharma/Drug_Interaction,SKILL.md has no name or description
+pathogen-typing,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/Population_Genetics/epidemiological-genomics/pathogen-typing,SKILL.md has no name or description
+go-enrichment,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/Research_Tools/Pathway_Analysis/go-enrichment,SKILL.md has no name or description
+kegg-pathways,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/Research_Tools/Pathway_Analysis/kegg-pathways,SKILL.md has no name or description
+pairwise-alignment,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/Sequence_Analysis/alignment/pairwise-alignment,SKILL.md has no name or description
+sequence-statistics,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/Sequence_Analysis/sequence-io/sequence-statistics,SKILL.md has no name or description
+Core_Python_Best_Practices,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/Software_Engineering/Core_Python_Best_Practices,SKILL.md has no name or description
+Python_Pandas_Best_Practices,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/Software_Engineering/Data_Science/Python_Pandas_Best_Practices,SKILL.md has no name or description
+NextJS_Best_Practices,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/Software_Engineering/Web_Development/NextJS_Best_Practices,SKILL.md has no name or description
+Web_Development--React_Best_Practices,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/Software_Engineering/Web_Development/React_Best_Practices,SKILL.md has no name or description
+structure-io,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/Structural_Biology/bioSkills/structure-io,SKILL.md has no name or description
+orf-detection,mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills-,Skills/Transcriptomics/ribo-seq/orf-detection,SKILL.md has no name or description
 find-mdedit-document,mdedit-ai/mdedit-agent-plugin,claude/skills/find-mdedit-document,not copied yet
 publish-mdedit-document,mdedit-ai/mdedit-agent-plugin,claude/skills/publish-mdedit-document,not copied yet
 review-mdedit-document,mdedit-ai/mdedit-agent-plugin,claude/skills/review-mdedit-document,not copied yet
@@ -5162,24 +4828,10 @@ handoff,mdorf/agent-skills,skills/handoff,not copied yet
 respawn,mdorf/agent-skills,skills/respawn,not copied yet
 solve,mdorf/agent-skills,skills/solve,not copied yet
 step-back,mdorf/agent-skills,skills/step-back,not copied yet
-bb-access,mdpsec/bug-bounty-hunting-prompts,skills/bb-access,not copied yet
-bb-browser-walk,mdpsec/bug-bounty-hunting-prompts,skills/bb-browser-walk,not copied yet
-bb-closeout,mdpsec/bug-bounty-hunting-prompts,skills/bb-closeout,not copied yet
-bb-critical-hunt,mdpsec/bug-bounty-hunting-prompts,skills/bb-critical-hunt,not copied yet
-bb-duplicate-check,mdpsec/bug-bounty-hunting-prompts,skills/bb-duplicate-check,not copied yet
-bb-hunt,mdpsec/bug-bounty-hunting-prompts,skills/bb-hunt,not copied yet
-bb-pre-gate-escalation,mdpsec/bug-bounty-hunting-prompts,skills/bb-pre-gate-escalation,not copied yet
-bb-recon,mdpsec/bug-bounty-hunting-prompts,skills/bb-recon,not copied yet
-bb-sweep,mdpsec/bug-bounty-hunting-prompts,skills/bb-sweep,not copied yet
-bb-triage,mdpsec/bug-bounty-hunting-prompts,skills/bb-triage,not copied yet
-bb-triage-gate,mdpsec/bug-bounty-hunting-prompts,skills/bb-triage-gate,not copied yet
-bb-validate-escalate,mdpsec/bug-bounty-hunting-prompts,skills/bb-validate-escalate,not copied yet
-bb-verify-escalate,mdpsec/bug-bounty-hunting-prompts,skills/bb-verify-escalate,not copied yet
 nerv-ui,mdrbx/nerv-ui,skills/nerv-ui,not copied yet
 nerv-ui-migrate-v2,mdrbx/nerv-ui,skills/nerv-ui-migrate-v2,not copied yet
 novelist-connector,mds-main/novelist-agent-skill,plugins/novelist/skills/novelist-connector,not copied yet
 novelist,mds-main/novelist-agent-skill,skills/novelist,not copied yet
-tokentaby,mdsami/tokentaby,skills/tokentaby,not copied yet
 board,mdtealvl/guide-sdd,plugin/skills/board,not copied yet
 sdd-doctor,mdtealvl/guide-sdd,plugin/skills/sdd-doctor,not copied yet
 sdd-gates,mdtealvl/guide-sdd,plugin/skills/sdd-gates,not copied yet
@@ -5189,82 +4841,8 @@ sdd-update,mdtealvl/guide-sdd,plugin/skills/sdd-update,not copied yet
 stash,mdtealvl/guide-sdd,plugin/skills/stash,not copied yet
 unstash,mdtealvl/guide-sdd,plugin/skills/unstash,not copied yet
 wrap,mdtealvl/guide-sdd,plugin/skills/wrap,not copied yet
-accessibility-audit,me2resh/apexyard,.claude/skills/accessibility-audit,not copied yet
-agdr,me2resh/apexyard,.claude/skills/agdr,not copied yet
-analytics-audit,me2resh/apexyard,.claude/skills/analytics-audit,not copied yet
-approve-architecture,me2resh/apexyard,.claude/skills/approve-architecture,not copied yet
-approve-design,me2resh/apexyard,.claude/skills/approve-design,not copied yet
-approve-merge,me2resh/apexyard,.claude/skills/approve-merge,not copied yet
-approve-window,me2resh/apexyard,.claude/skills/approve-window,not copied yet
-audit-deps,me2resh/apexyard,.claude/skills/audit-deps,not copied yet
-bug,me2resh/apexyard,.claude/skills/bug,not copied yet
-bulk-reader,me2resh/apexyard,.claude/skills/bulk-reader,not copied yet
-c4,me2resh/apexyard,.claude/skills/c4,not copied yet
-challenge,me2resh/apexyard,.claude/skills/challenge,not copied yet
-code-review,me2resh/apexyard,.claude/skills/code-review,not copied yet
-codify-rule,me2resh/apexyard,.claude/skills/codify-rule,not copied yet
-compliance-check,me2resh/apexyard,.claude/skills/compliance-check,not copied yet
-convoy,me2resh/apexyard,.claude/skills/convoy,not copied yet
-debug,me2resh/apexyard,.claude/skills/debug,not copied yet
-decide,me2resh/apexyard,.claude/skills/decide,not copied yet
-design-review,me2resh/apexyard,.claude/skills/design-review,not copied yet
-design-sync,me2resh/apexyard,.claude/skills/design-sync,not copied yet
-dfd,me2resh/apexyard,.claude/skills/dfd,not copied yet
-docs-audit,me2resh/apexyard,.claude/skills/docs-audit,not copied yet
-drive-to-green,me2resh/apexyard,.claude/skills/drive-to-green,not copied yet
-eval-agents,me2resh/apexyard,.claude/skills/eval-agents,not copied yet
-explain-pr,me2resh/apexyard,.claude/skills/explain-pr,not copied yet
-extract-features,me2resh/apexyard,.claude/skills/extract-features,not copied yet
-fan-out,me2resh/apexyard,.claude/skills/fan-out,not copied yet
-feature,me2resh/apexyard,.claude/skills/feature,not copied yet
-feature-diagram,me2resh/apexyard,.claude/skills/feature-diagram,not copied yet
-geo-audit,me2resh/apexyard,.claude/skills/geo-audit,not copied yet
-handover,me2resh/apexyard,.claude/skills/handover,not copied yet
-harness-map,me2resh/apexyard,.claude/skills/harness-map,not copied yet
-idea,me2resh/apexyard,.claude/skills/idea,not copied yet
-inbox,me2resh/apexyard,.claude/skills/inbox,not copied yet
-investigation,me2resh/apexyard,.claude/skills/investigation,not copied yet
-journey,me2resh/apexyard,.claude/skills/journey,not copied yet
-launch-check,me2resh/apexyard,.claude/skills/launch-check,not copied yet
-migration,me2resh/apexyard,.claude/skills/migration,not copied yet
-monitoring-audit,me2resh/apexyard,.claude/skills/monitoring-audit,not copied yet
-mutation-test,me2resh/apexyard,.claude/skills/mutation-test,not copied yet
-onboard,me2resh/apexyard,.claude/skills/onboard,not copied yet
-orbit,me2resh/apexyard,.claude/skills/orbit,not copied yet
-pdf,me2resh/apexyard,.claude/skills/pdf,not copied yet
-performance-audit,me2resh/apexyard,.claude/skills/performance-audit,not copied yet
 plan-initiative,me2resh/apexyard,.claude/skills/plan-initiative,not copied yet
-pr-status,me2resh/apexyard,.claude/skills/pr-status,not copied yet
-preflight,me2resh/apexyard,.claude/skills/preflight,not copied yet
-process,me2resh/apexyard,.claude/skills/process,not copied yet
-projects,me2resh/apexyard,.claude/skills/projects,not copied yet
-prototype,me2resh/apexyard,.claude/skills/prototype,not copied yet
-release,me2resh/apexyard,.claude/skills/release,not copied yet
-release-sync,me2resh/apexyard,.claude/skills/release-sync,not copied yet
-report-apexyard-bug,me2resh/apexyard,.claude/skills/report-apexyard-bug,not copied yet
-request-apexyard-feature,me2resh/apexyard,.claude/skills/request-apexyard-feature,not copied yet
-roadmap,me2resh/apexyard,.claude/skills/roadmap,not copied yet
-scaffold,me2resh/apexyard,.claude/skills/scaffold,not copied yet
 security-review,me2resh/apexyard,.claude/skills/security-review,not copied yet
-seo-audit,me2resh/apexyard,.claude/skills/seo-audit,not copied yet
-setup,me2resh/apexyard,.claude/skills/setup,not copied yet
-spike,me2resh/apexyard,.claude/skills/spike,not copied yet
-split-portfolio,me2resh/apexyard,.claude/skills/split-portfolio,not copied yet
-stakeholder-update,me2resh/apexyard,.claude/skills/stakeholder-update,not copied yet
-start-ticket,me2resh/apexyard,.claude/skills/start-ticket,not copied yet
-status,me2resh/apexyard,.claude/skills/status,not copied yet
-task,me2resh/apexyard,.claude/skills/task,not copied yet
-tasks,me2resh/apexyard,.claude/skills/tasks,not copied yet
-tech-design,me2resh/apexyard,.claude/skills/tech-design,not copied yet
-tech-vision,me2resh/apexyard,.claude/skills/tech-vision,not copied yet
-threat-model,me2resh/apexyard,.claude/skills/threat-model,not copied yet
-tutorial,me2resh/apexyard,.claude/skills/tutorial,not copied yet
-update,me2resh/apexyard,.claude/skills/update,not copied yet
-validate-idea,me2resh/apexyard,.claude/skills/validate-idea,not copied yet
-walking-skeleton,me2resh/apexyard,.claude/skills/walking-skeleton,not copied yet
-works-check,me2resh/apexyard,.claude/skills/works-check,not copied yet
-write-spec,me2resh/apexyard,.claude/skills/write-spec,not copied yet
-verify,me2resh/apexyard,templates/skills/verify,not copied yet
 agent-monkey,mearlhq/mearl,skills/agent-monkey,not copied yet
 browser-tab-manager,mearlhq/mearl,skills/browser-tab-manager,not copied yet
 design-overlay,mearlhq/mearl,skills/design-overlay,not copied yet
@@ -5536,6 +5114,7 @@ short-editing,Melvynx/video-agent-skills,skills/short-editing,safety scan: compi
 memcell,memcell-ai/cli,plugins/memcell,not copied yet
 gemini-tts,memex-lab/product-launch-video-skill,skills/gemini-tts,not copied yet
 product-launch-video,memex-lab/product-launch-video-skill,skills/product-launch-video,not copied yet
+skill,memoket/memoket-kite,src/memoket_kite/agent/hosts/skill,license does not clearly allow copying: Apache-2.0+NonCommercial
 commit-decision,Memolok/Claude-plugin,skills/commit-decision,"not copied yet, repo has no license file"
 grill-me,Memolok/Claude-plugin,skills/grill-me,"not copied yet, repo has no license file"
 help,Memolok/Claude-plugin,skills/help,"not copied yet, repo has no license file"
@@ -5879,11 +5458,6 @@ rappels,messagingme/messagingme-plugin,skills/rappels,not copied yet
 regles-whatsapp,messagingme/messagingme-plugin,skills/regles-whatsapp,not copied yet
 shopify,messagingme/messagingme-plugin,skills/shopify,not copied yet
 woocommerce,messagingme/messagingme-plugin,skills/woocommerce,not copied yet
-claude-code-subagent-model-routing,mestrecs/skills,skills/claude-code-subagent-model-routing,not copied yet
-codex-gemini-subagents-for-claude-code,mestrecs/skills,skills/codex-gemini-subagents-for-claude-code,not copied yet
-cross-model-code-review-codex-gemini-claude,mestrecs/skills,skills/cross-model-code-review-codex-gemini-claude,not copied yet
-parallel-worktree-pr-merge-end-to-end,mestrecs/skills,skills/parallel-worktree-pr-merge-end-to-end,not copied yet
-stale-worktree-branch-pr-cleanup,mestrecs/skills,skills/stale-worktree-branch-pr-cleanup,not copied yet
 reportsmith,mesubash/reportsmith,skills/reportsmith,not copied yet
 turkce-ai-durulac,mesutbsdgn/turkce-ai-durulac,.,not copied yet
 ai-governance-checklist,metabase/agent-skills,skills/ai-governance-checklist,not copied yet
@@ -6032,7 +5606,6 @@ visual-verify,metraton/gaia,skills/visual-verify,not copied yet
 client-report-generator,metrikia-io/marketing-skills,skills/client-report-generator,not copied yet
 conversion-verifier,metrikia-io/marketing-skills,skills/conversion-verifier,not copied yet
 quit-sponsor,metrox-eth/quit-sponsor,.,not copied yet
-mex-statechart,mex-memory/mex,skills/mex-statechart,not copied yet
 cleanup,mfakharealam/claude-code-engineering-skills,skills/cleanup,not copied yet
 codex-triage,mfakharealam/claude-code-engineering-skills,skills/codex-triage,not copied yet
 day-update,mfakharealam/claude-code-engineering-skills,skills/day-update,not copied yet
@@ -6165,7 +5738,6 @@ mqc-spec-engine,MiaoQichuan/new-litigation-visualization,plugins/mqc-nlv/skills/
 mqc-timeline-master,MiaoQichuan/new-litigation-visualization,plugins/mqc-nlv/skills/mqc-timeline-master,not copied yet
 mqc-trial-confrontation-master,MiaoQichuan/new-litigation-visualization,plugins/mqc-nlv/skills/mqc-trial-confrontation-master,not copied yet
 blogger-tracker,miaqu766520-a11y/blogger-tracker,.,not copied yet
-pstack-routing,michael-denyer/pstack-claude,plugins/pstack/grok/skills/pstack-routing,not copied yet
 architect,michael-denyer/pstack-claude,plugins/pstack/skills/architect,not copied yet
 arena,michael-denyer/pstack-claude,plugins/pstack/skills/arena,not copied yet
 automate-me,michael-denyer/pstack-claude,plugins/pstack/skills/automate-me,not copied yet
@@ -6185,12 +5757,10 @@ how,michael-denyer/pstack-claude,plugins/pstack/skills/how,not copied yet
 in-your-own-words,michael-denyer/pstack-claude,plugins/pstack/skills/in-your-own-words,not copied yet
 interrogate,michael-denyer/pstack-claude,plugins/pstack/skills/interrogate,not copied yet
 ketchup,michael-denyer/pstack-claude,plugins/pstack/skills/ketchup,not copied yet
-ketchup-video,michael-denyer/pstack-claude,plugins/pstack/skills/ketchup-video,not copied yet
 maintain-formal-verification-skill,michael-denyer/pstack-claude,plugins/pstack/skills/maintain-formal-verification-skill,not copied yet
 maintain-verification-skill,michael-denyer/pstack-claude,plugins/pstack/skills/maintain-verification-skill,not copied yet
 make-pr-easy-to-review,michael-denyer/pstack-claude,plugins/pstack/skills/make-pr-easy-to-review,not copied yet
 no-comments,michael-denyer/pstack-claude,plugins/pstack/skills/no-comments,not copied yet
-no-prose,michael-denyer/pstack-claude,plugins/pstack/skills/no-prose,not copied yet
 poteto-help,michael-denyer/pstack-claude,plugins/pstack/skills/poteto-help,not copied yet
 poteto-mode,michael-denyer/pstack-claude,plugins/pstack/skills/poteto-mode,not copied yet
 principle-attack-the-premise,michael-denyer/pstack-claude,plugins/pstack/skills/principle-attack-the-premise,not copied yet
@@ -6219,7 +5789,6 @@ principle-test-behavior-not-implementation,michael-denyer/pstack-claude,plugins/
 principle-type-system-discipline,michael-denyer/pstack-claude,plugins/pstack/skills/principle-type-system-discipline,not copied yet
 recall,michael-denyer/pstack-claude,plugins/pstack/skills/recall,not copied yet
 reflect,michael-denyer/pstack-claude,plugins/pstack/skills/reflect,not copied yet
-reframe,michael-denyer/pstack-claude,plugins/pstack/skills/reframe,not copied yet
 setup-pstack,michael-denyer/pstack-claude,plugins/pstack/skills/setup-pstack,not copied yet
 sharpen,michael-denyer/pstack-claude,plugins/pstack/skills/sharpen,not copied yet
 show-me-your-work,michael-denyer/pstack-claude,plugins/pstack/skills/show-me-your-work,not copied yet
@@ -6235,7 +5804,6 @@ typescript-best-practices,michael-denyer/pstack-claude,plugins/pstack/skills/typ
 unslop,michael-denyer/pstack-claude,plugins/pstack/skills/unslop,not copied yet
 what-did-i-get-done,michael-denyer/pstack-claude,plugins/pstack/skills/what-did-i-get-done,not copied yet
 why,michael-denyer/pstack-claude,plugins/pstack/skills/why,not copied yet
-solo-venturing,michael-ilic/solo-venturing,skills/solo-venturing,not copied yet
 jump-in,michael-L-i/cadence-code,skills/jump-in,not copied yet
 start-talking,michael-L-i/cadence-code,skills/start-talking,not copied yet
 voice-settings,michael-L-i/cadence-code,skills/voice-settings,not copied yet
@@ -6301,10 +5869,7 @@ skill-study,michalstrnadel/source-to-skill,skills/skill-study,not copied yet
 source-to-skill,michalstrnadel/source-to-skill,skills/source-to-skill,not copied yet
 craft-cloud,michtio/craftcms-claude-skills,skills/craft-cloud,not copied yet
 craft-content-modeling,michtio/craftcms-claude-skills,skills/craft-content-modeling,not copied yet
-craft-fortrabbit,michtio/craftcms-claude-skills,skills/craft-fortrabbit,not copied yet
 craft-garnish,michtio/craftcms-claude-skills,skills/craft-garnish,not copied yet
-craft-gated-build,michtio/craftcms-claude-skills,skills/craft-gated-build,not copied yet
-craft-mcp,michtio/craftcms-claude-skills,skills/craft-mcp,not copied yet
 craft-pest,michtio/craftcms-claude-skills,skills/craft-pest,not copied yet
 craft-php-guidelines,michtio/craftcms-claude-skills,skills/craft-php-guidelines,not copied yet
 craft-plugin-release,michtio/craftcms-claude-skills,skills/craft-plugin-release,not copied yet
@@ -6646,8 +6211,16 @@ dv-overview,microsoft/Dataverse-skills,.github/plugins/dataverse/skills/dv-overv
 dv-query,microsoft/Dataverse-skills,.github/plugins/dataverse/skills/dv-query,not copied yet
 dv-security,microsoft/Dataverse-skills,.github/plugins/dataverse/skills/dv-security,not copied yet
 dv-solution,microsoft/Dataverse-skills,.github/plugins/dataverse/skills/dv-solution,not copied yet
-erp-sql,microsoft/Dataverse-skills,.github/plugins/dataverse/skills/erp-sql,not copied yet
 erp-xpp,microsoft/Dataverse-skills,.github/plugins/dataverse/skills/erp-xpp,not copied yet
+aks-cost-optimization,microsoft/GitHub-Copilot-for-Azure,plugins/aks-skills/skills/aks-cost-optimization,license does not clearly allow copying: Unrecognised
+azure-advisor-cost-optimization,microsoft/GitHub-Copilot-for-Azure,plugins/azure-advisor/skills/azure-advisor-cost-optimization,license does not clearly allow copying: Unrecognised
+azure-device-provisioning-onboarding,microsoft/GitHub-Copilot-for-Azure,plugins/azure-device-provisioning/skills/azure-device-provisioning-onboarding,license does not clearly allow copying: Unrecognised
+assess-observability-health,microsoft/GitHub-Copilot-for-Azure,plugins/azure-observability/skills/assess-observability-health,license does not clearly allow copying: Unrecognised
+connect-observability,microsoft/GitHub-Copilot-for-Azure,plugins/azure-observability/skills/connect-observability,license does not clearly allow copying: Unrecognised
+troubleshoot-observability,microsoft/GitHub-Copilot-for-Azure,plugins/azure-observability/skills/troubleshoot-observability,license does not clearly allow copying: Unrecognised
+verify-observability-fix,microsoft/GitHub-Copilot-for-Azure,plugins/azure-observability/skills/verify-observability-fix,license does not clearly allow copying: Unrecognised
+azure-appservice-deploy,microsoft/GitHub-Copilot-for-Azure,plugins/azure-skills/skills/azure-appservice-deploy,license does not clearly allow copying: Unrecognised
+azure-support,microsoft/GitHub-Copilot-for-Azure,plugins/azure-support/skills/azure-support,license does not clearly allow copying: Unrecognised
 add-data-source,microsoft/power-platform-skills,plugins/canvas-apps/skills/add-data-source,not copied yet
 canvas-app,microsoft/power-platform-skills,plugins/canvas-apps/skills/canvas-app,not copied yet
 configure-canvas-mcp,microsoft/power-platform-skills,plugins/canvas-apps/skills/configure-canvas-mcp,not copied yet
@@ -6742,8 +6315,6 @@ add-localization,microsoft/power-platform-skills,plugins/power-pages/skills/add-
 add-sample-data,microsoft/power-platform-skills,plugins/power-pages/skills/add-sample-data,not copied yet
 add-seo,microsoft/power-platform-skills,plugins/power-pages/skills/add-seo,not copied yet
 add-server-logic,microsoft/power-platform-skills,plugins/power-pages/skills/add-server-logic,not copied yet
-analyze-performance,microsoft/power-platform-skills,plugins/power-pages/skills/analyze-performance,not copied yet
-audit-accessibility,microsoft/power-platform-skills,plugins/power-pages/skills/audit-accessibility,not copied yet
 audit-permissions,microsoft/power-platform-skills,plugins/power-pages/skills/audit-permissions,not copied yet
 author-webpage-content,microsoft/power-platform-skills,plugins/power-pages/skills/author-webpage-content,not copied yet
 compare-site-configurations,microsoft/power-platform-skills,plugins/power-pages/skills/compare-site-configurations,not copied yet
@@ -6754,7 +6325,6 @@ deploy-pipeline,microsoft/power-platform-skills,plugins/power-pages/skills/deplo
 deploy-site,microsoft/power-platform-skills,plugins/power-pages/skills/deploy-site,not copied yet
 design-eval,microsoft/power-platform-skills,plugins/power-pages/skills/design-eval,not copied yet
 diagnose-deployment,microsoft/power-platform-skills,plugins/power-pages/skills/diagnose-deployment,not copied yet
-edit-site,microsoft/power-platform-skills,plugins/power-pages/skills/edit-site,not copied yet
 ensure-pipelines-host,microsoft/power-platform-skills,plugins/power-pages/skills/ensure-pipelines-host,not copied yet
 exceptional-web-design,microsoft/power-platform-skills,plugins/power-pages/skills/exceptional-web-design,not copied yet
 export-solution,microsoft/power-platform-skills,plugins/power-pages/skills/export-solution,not copied yet
@@ -6765,7 +6335,6 @@ integrate-webapi,microsoft/power-platform-skills,plugins/power-pages/skills/inte
 manage-firewall,microsoft/power-platform-skills,plugins/power-pages/skills/manage-firewall,not copied yet
 manage-headers,microsoft/power-platform-skills,plugins/power-pages/skills/manage-headers,not copied yet
 migrate-bootstrap,microsoft/power-platform-skills,plugins/power-pages/skills/migrate-bootstrap,not copied yet
-migrate-datamodel,microsoft/power-platform-skills,plugins/power-pages/skills/migrate-datamodel,not copied yet
 migrate-webapi-selectall,microsoft/power-platform-skills,plugins/power-pages/skills/migrate-webapi-selectall,not copied yet
 plan-alm,microsoft/power-platform-skills,plugins/power-pages/skills/plan-alm,not copied yet
 report-issue,microsoft/power-platform-skills,plugins/power-pages/skills/report-issue,not copied yet
@@ -7084,6 +6653,10 @@ use-mifblender,mifsopo1/MifBlender,plugins/mifblender/skills/use-mifblender,not 
 hrevn-baseline-check,miguel-herrero-systems/hrevn-surface-anthropic,.claude/skills/hrevn-baseline-check,not copied yet
 hrevn-sign-on-complete,miguel-herrero-systems/hrevn-surface-anthropic,.claude/skills/hrevn-sign-on-complete,not copied yet
 hrevn-verify-bundle,miguel-herrero-systems/hrevn-surface-anthropic,.claude/skills/hrevn-verify-bundle,not copied yet
+config,miguelbacalhau/orca,skills/config,SKILL.md has no name or description
+council,miguelbacalhau/orca,skills/council,SKILL.md has no name or description
+followup,miguelbacalhau/orca,skills/followup,SKILL.md has no name or description
+new,miguelbacalhau/orca,skills/new,SKILL.md has no name or description
 nuevo-video,miguelcotrinaia/claude-skills-shorts-animados,.claude/skills/nuevo-video,not copied yet
 personajes,miguelcotrinaia/claude-skills-shorts-animados,.claude/skills/personajes,not copied yet
 run,miguelrisero/ultraship,plugins/chief/skills/run,not copied yet
@@ -7203,7 +6776,6 @@ logo-maker,Mikefluff/skills,skills/logo-maker,not copied yet
 meme-card-maker,Mikefluff/skills,skills/meme-card-maker,not copied yet
 microcopy,Mikefluff/skills,skills/microcopy,not copied yet
 model-maker,Mikefluff/skills,skills/model-maker,not copied yet
-motion-site,Mikefluff/skills,skills/motion-site,not copied yet
 music-prompt,Mikefluff/skills,skills/music-prompt,not copied yet
 pelevin-digression,Mikefluff/skills,skills/pelevin-digression,not copied yet
 post-publisher,Mikefluff/skills,skills/post-publisher,not copied yet
@@ -7644,109 +7216,19 @@ routeros-sniffer,mikrotik-mcp/mikrotik-mcp,.agents/skills/routeros-sniffer,not c
 ui-styling,mikrotik-mcp/mikrotik-mcp,.agents/skills/ui-styling,not copied yet
 writing-great-skills,mikrotik-mcp/mikrotik-mcp,.agents/skills/writing-great-skills,not copied yet
 mikrotik-mcp,mikrotik-mcp/mikrotik-mcp,skills/mikrotik-mcp,not copied yet
-a11y-fixer,milad-ahmd/agent-skills,skills/a11y-fixer,not copied yet
-ad-copy-generator,milad-ahmd/agent-skills,skills/ad-copy-generator,not copied yet
-agent-guardrails,milad-ahmd/agent-skills,skills/agent-guardrails,not copied yet
-agent-memory-keeper,milad-ahmd/agent-skills,skills/agent-memory-keeper,not copied yet
 agent-wrapped,milad-ahmd/agent-skills,skills/agent-wrapped,not copied yet
-ai-code-census,milad-ahmd/agent-skills,skills/ai-code-census,not copied yet
-ai-slop-detector,milad-ahmd/agent-skills,skills/ai-slop-detector,not copied yet
-api-auth-auditor,milad-ahmd/agent-skills,skills/api-auth-auditor,not copied yet
-api-to-sdk,milad-ahmd/agent-skills,skills/api-to-sdk,not copied yet
-app-store-optimizer,milad-ahmd/agent-skills,skills/app-store-optimizer,not copied yet
-architecture-doctor,milad-ahmd/agent-skills,skills/architecture-doctor,not copied yet
-brand-voice-guide,milad-ahmd/agent-skills,skills/brand-voice-guide,not copied yet
-bug-detective,milad-ahmd/agent-skills,skills/bug-detective,not copied yet
-bus-factor,milad-ahmd/agent-skills,skills/bus-factor,not copied yet
-changelog-from-git,milad-ahmd/agent-skills,skills/changelog-from-git,not copied yet
 ci-receipt,milad-ahmd/agent-skills,skills/ci-receipt,not copied yet
-claude-md-doctor,milad-ahmd/agent-skills,skills/claude-md-doctor,not copied yet
-code-confessions,milad-ahmd/agent-skills,skills/code-confessions,not copied yet
-code-rings,milad-ahmd/agent-skills,skills/code-rings,not copied yet
 code-vuln-hunter,milad-ahmd/agent-skills,skills/code-vuln-hunter,not copied yet
-codebase-explainer,milad-ahmd/agent-skills,skills/codebase-explainer,not copied yet
-codebase-time-machine,milad-ahmd/agent-skills,skills/codebase-time-machine,not copied yet
-codebase-valuation,milad-ahmd/agent-skills,skills/codebase-valuation,not copied yet
-commit-craft,milad-ahmd/agent-skills,skills/commit-craft,not copied yet
-commit-roast,milad-ahmd/agent-skills,skills/commit-roast,not copied yet
-competitor-spy,milad-ahmd/agent-skills,skills/competitor-spy,not copied yet
-content-repurposer,milad-ahmd/agent-skills,skills/content-repurposer,not copied yet
-copy-paste-detector,milad-ahmd/agent-skills,skills/copy-paste-detector,not copied yet
-cost-cutter,milad-ahmd/agent-skills,skills/cost-cutter,not copied yet
-dead-code-funeral,milad-ahmd/agent-skills,skills/dead-code-funeral,not copied yet
-demo-recorder,milad-ahmd/agent-skills,skills/demo-recorder,not copied yet
-dependency-doctor,milad-ahmd/agent-skills,skills/dependency-doctor,not copied yet
-dependency-weigh-in,milad-ahmd/agent-skills,skills/dependency-weigh-in,not copied yet
-dev-personality,milad-ahmd/agent-skills,skills/dev-personality,not copied yet
-dev-wrapped,milad-ahmd/agent-skills,skills/dev-wrapped,not copied yet
-distinctive-frontend,milad-ahmd/agent-skills,skills/distinctive-frontend,not copied yet
-dockerize-anything,milad-ahmd/agent-skills,skills/dockerize-anything,not copied yet
-domain-modeler,milad-ahmd/agent-skills,skills/domain-modeler,not copied yet
-durable-agent-workflows,milad-ahmd/agent-skills,skills/durable-agent-workflows,not copied yet
-e2e-flow-tester,milad-ahmd/agent-skills,skills/e2e-flow-tester,not copied yet
-email-campaign-writer,milad-ahmd/agent-skills,skills/email-campaign-writer,not copied yet
-env-secrets-guard,milad-ahmd/agent-skills,skills/env-secrets-guard,not copied yet
-gh-actions-auditor,milad-ahmd/agent-skills,skills/gh-actions-auditor,not copied yet
-github-portfolio,milad-ahmd/agent-skills,skills/github-portfolio,not copied yet
-github-to-resume,milad-ahmd/agent-skills,skills/github-to-resume,not copied yet
-hook-generator,milad-ahmd/agent-skills,skills/hook-generator,not copied yet
-iac-security-check,milad-ahmd/agent-skills,skills/iac-security-check,not copied yet
-incident-commander,milad-ahmd/agent-skills,skills/incident-commander,not copied yet
-influencer-outreach,milad-ahmd/agent-skills,skills/influencer-outreach,not copied yet
-instagram-growth-manager,milad-ahmd/agent-skills,skills/instagram-growth-manager,not copied yet
-issue-triage,milad-ahmd/agent-skills,skills/issue-triage,not copied yet
-job-matcher,milad-ahmd/agent-skills,skills/job-matcher,not copied yet
-landing-page-roaster,milad-ahmd/agent-skills,skills/landing-page-roaster,not copied yet
-launch-post-writer,milad-ahmd/agent-skills,skills/launch-post-writer,not copied yet
-license-audit,milad-ahmd/agent-skills,skills/license-audit,not copied yet
-meeting-notes-to-tickets,milad-ahmd/agent-skills,skills/meeting-notes-to-tickets,not copied yet
 meeting-wrapped,milad-ahmd/agent-skills,skills/meeting-wrapped,not copied yet
-merge-conflict-resolver,milad-ahmd/agent-skills,skills/merge-conflict-resolver,not copied yet
-migration-wizard,milad-ahmd/agent-skills,skills/migration-wizard,not copied yet
-name-checker,milad-ahmd/agent-skills,skills/name-checker,not copied yet
 package-vetter,milad-ahmd/agent-skills,skills/package-vetter,not copied yet
 page-weight-roast,milad-ahmd/agent-skills,skills/page-weight-roast,not copied yet
-plan-griller,milad-ahmd/agent-skills,skills/plan-griller,not copied yet
-pr-reviewer-pro,milad-ahmd/agent-skills,skills/pr-reviewer-pro,not copied yet
 pr-wrapped,milad-ahmd/agent-skills,skills/pr-wrapped,not copied yet
-pre-commit-setup,milad-ahmd/agent-skills,skills/pre-commit-setup,not copied yet
-prompt-injection-scanner,milad-ahmd/agent-skills,skills/prompt-injection-scanner,not copied yet
+prompt-injection-scanner,milad-ahmd/agent-skills,skills/prompt-injection-scanner,safety scan: sends credential files out
 readme-fact-check,milad-ahmd/agent-skills,skills/readme-fact-check,not copied yet
-readme-glow-up,milad-ahmd/agent-skills,skills/readme-glow-up,not copied yet
-repo-card,milad-ahmd/agent-skills,skills/repo-card,not copied yet
-repo-diet,milad-ahmd/agent-skills,skills/repo-diet,not copied yet
-repo-tier-list,milad-ahmd/agent-skills,skills/repo-tier-list,not copied yet
-resume-diagnoser,milad-ahmd/agent-skills,skills/resume-diagnoser,not copied yet
-resume-hiring-manager,milad-ahmd/agent-skills,skills/resume-hiring-manager,not copied yet
-resume-recruiter,milad-ahmd/agent-skills,skills/resume-recruiter,not copied yet
-resume-rewriter,milad-ahmd/agent-skills,skills/resume-rewriter,not copied yet
-roast-my-code,milad-ahmd/agent-skills,skills/roast-my-code,not copied yet
-roast-my-github,milad-ahmd/agent-skills,skills/roast-my-github,not copied yet
-screenshot-to-component,milad-ahmd/agent-skills,skills/screenshot-to-component,not copied yet
-seo-blog-writer,milad-ahmd/agent-skills,skills/seo-blog-writer,not copied yet
 shell-wrapped,milad-ahmd/agent-skills,skills/shell-wrapped,not copied yet
-skill-creator-pro,milad-ahmd/agent-skills,skills/skill-creator-pro,not copied yet
-skill-finder,milad-ahmd/agent-skills,skills/skill-finder,not copied yet
-skills-doctor,milad-ahmd/agent-skills,skills/skills-doctor,not copied yet
-social-analytics-reporter,milad-ahmd/agent-skills,skills/social-analytics-reporter,not copied yet
-social-media-calendar,milad-ahmd/agent-skills,skills/social-media-calendar,not copied yet
 social-media-manager,milad-ahmd/agent-skills,skills/social-media-manager,not copied yet
-sql-optimizer,milad-ahmd/agent-skills,skills/sql-optimizer,not copied yet
-stack-roast,milad-ahmd/agent-skills,skills/stack-roast,not copied yet
-startup-idea-validator,milad-ahmd/agent-skills,skills/startup-idea-validator,not copied yet
 supabase-rls-auditor,milad-ahmd/agent-skills,skills/supabase-rls-auditor,not copied yet
-surgical-coder,milad-ahmd/agent-skills,skills/surgical-coder,not copied yet
-tdd-loop,milad-ahmd/agent-skills,skills/tdd-loop,not copied yet
-tech-debt-receipt,milad-ahmd/agent-skills,skills/tech-debt-receipt,not copied yet
-terse-mode,milad-ahmd/agent-skills,skills/terse-mode,not copied yet
-test-gap-hunter,milad-ahmd/agent-skills,skills/test-gap-hunter,not copied yet
 threat-modeler,milad-ahmd/agent-skills,skills/threat-modeler,not copied yet
-tiktok-viral-creator,milad-ahmd/agent-skills,skills/tiktok-viral-creator,not copied yet
-typo-hunter,milad-ahmd/agent-skills,skills/typo-hunter,not copied yet
-ui-taste,milad-ahmd/agent-skills,skills/ui-taste,not copied yet
-website-security-check,milad-ahmd/agent-skills,skills/website-security-check,not copied yet
-youtube-script-writer,milad-ahmd/agent-skills,skills/youtube-script-writer,not copied yet
-youtube-seo-optimizer,milad-ahmd/agent-skills,skills/youtube-seo-optimizer,not copied yet
 adding-a-rule,MilczekT1/Corral,.claude/skills/adding-a-rule,not copied yet
 enforce,MilczekT1/Corral,plugins/corral/skills/enforce,not copied yet
 reduce-debt,MilczekT1/Corral,plugins/corral/skills/reduce-debt,not copied yet
@@ -8158,20 +7640,13 @@ zelda-botw,MIMIFY/skill_everyone,examples/zelda-botw,not copied yet
 zelda-botw-perspective,MIMIFY/skill_everyone,examples/zelda-botw-perspective,not copied yet
 animation,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/animation,not copied yet
 art-bible,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/art-bible,not copied yet
-asset-audit,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/asset-audit,not copied yet
 asset-authoring,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/asset-authoring,not copied yet
 asset-optimization,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/asset-optimization,not copied yet
-balance-check,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/balance-check,not copied yet
 blender,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/blender,not copied yet
 brand-collections-uefn,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/brand-collections-uefn,not copied yet
 camera-audio-uefn,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/camera-audio-uefn,not copied yet
-console-ui,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/console-ui,not copied yet
-content-audit,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/content-audit,not copied yet
 discover-retention,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/discover-retention,not copied yet
-docs-librarian,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/docs-librarian,not copied yet
-dream-illustration,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/dream-illustration,not copied yet
 economy-sim,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/economy-sim,not copied yet
-fab-product,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/fab-product,not copied yet
 fortnite-analytics-coach,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/fortnite-analytics-coach,not copied yet
 fortnite-competitor-analyzer,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/fortnite-competitor-analyzer,not copied yet
 fortnite-growth-lessons,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/fortnite-growth-lessons,not copied yet
@@ -8182,64 +7657,33 @@ fortnite-thumbnail-pro,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/fort
 fortnite-title-description,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/fortnite-title-description,not copied yet
 fortnite-update-writer,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/fortnite-update-writer,not copied yet
 game-ai-uefn,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/game-ai-uefn,not copied yet
-game-design-review,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/game-design-review,not copied yet
-game-feel-uefn,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/game-feel-uefn,not copied yet
 game-ui-designer,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/game-ui-designer,not copied yet
-adventure-rpg,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/genre/adventure-rpg,not copied yet
-deathrun-platformer,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/genre/deathrun-platformer,not copied yet
 llm-npc-conversations,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/genre/llm-npc-conversations,not copied yet
 materials,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/genre/materials,not copied yet
-mechanics,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/genre/mechanics,not copied yet
-party-mini-games,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/genre/party-mini-games,not copied yet
 roguelike,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/genre/roguelike,not copied yet
-shooter,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/genre/shooter,not copied yet
-simulation-tycoon,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/genre/simulation-tycoon,not copied yet
-sports-racing,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/genre/sports-racing,not copied yet
-strategy,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/genre/strategy,not copied yet
 survival,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/genre/survival,not copied yet
 islandsettings,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/islandsettings,not copied yet
 level-design-uefn,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/level-design-uefn,not copied yet
 localization,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/localization,not copied yet
 mcp-tool-contracts,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/mcp-tool-contracts,not copied yet
 metahuman,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/metahuman,not copied yet
-motion-audit-plan,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/motion-audit-plan,not copied yet
-motion-performance,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/motion-performance,not copied yet
-motion-review,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/motion-review,not copied yet
-motion-vocabulary,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/motion-vocabulary,not copied yet
 performance-uefn-checklist,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/performance-uefn-checklist,not copied yet
-playtest-report,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/playtest-report,not copied yet
 playtester,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/playtester,not copied yet
-project-scoring,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/project-scoring,not copied yet
-prototype,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/prototype,not copied yet
-review-all-gdds,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/review-all-gdds,not copied yet
-scenegraph,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/scenegraph,not copied yet
 second-brain-query,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/second-brain-query,not copied yet
-security-audit,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/security-audit,not copied yet
 soak-test,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/soak-test,not copied yet
 tester,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/tester,not copied yet
 token-aware-coding,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/token-aware-coding,not copied yet
-uefn-agent-discipline,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/uefn-agent-discipline,not copied yet
 uefn-asset-budget,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/uefn-asset-budget,not copied yet
 uefn-assets-data,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/uefn-assets-data,not copied yet
 uefn-create-use-remove-one-script,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/uefn-create-use-remove-one-script,not copied yet
 uefn-device-gotchas,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/uefn-device-gotchas,not copied yet
-uefn-disciplines,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/uefn-disciplines,not copied yet
-uefn-editor-automation,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/uefn-editor-automation,not copied yet
-uefn-editor-dispatch,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/uefn-editor-dispatch,not copied yet
 uefn-editor-logs,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/uefn-editor-logs,not copied yet
-uefn-epic-skills,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/uefn-epic-skills,not copied yet
 uefn-lessons,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/uefn-lessons,not copied yet
 uefn-level-devices,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/uefn-level-devices,not copied yet
 uefn-materials,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/uefn-materials,not copied yet
 uefn-mcp-heavy-calls,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/uefn-mcp-heavy-calls,not copied yet
 uefn-mcp-lab-guard,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/uefn-mcp-lab-guard,not copied yet
-uefn-pcg,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/uefn-pcg,not copied yet
 uefn-physics-mesh,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/uefn-physics-mesh,not copied yet
-uefn-plan-verify,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/uefn-plan-verify,not copied yet
-uefn-private-publish,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/uefn-private-publish,not copied yet
-uefn-profiling,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/uefn-profiling,not copied yet
-uefn-quests,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/uefn-quests,not copied yet
-uefn-safe-verification,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/uefn-safe-verification,not copied yet
 uefn-scripting-batch,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/uefn-scripting-batch,not copied yet
 uefn-session-regression,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/uefn-session-regression,not copied yet
 uefn-ui-widgets,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/uefn-ui-widgets,not copied yet
@@ -8247,13 +7691,9 @@ uefn-validation-failure-diagnosis,mimmo-the-root/UEFN-dream-bot-team,user-level-
 uefn-verse-build,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/uefn-verse-build,not copied yet
 uefn-version-upgrade,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/uefn-version-upgrade,not copied yet
 uefn-vfx-niagara,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/uefn-vfx-niagara,not copied yet
-ui-motion-decisions,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/ui-motion-decisions,not copied yet
-ui-stress-test,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/ui-stress-test,not copied yet
 unreal-export,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/unreal-export,not copied yet
-verify,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/verify,not copied yet
 verse-patterns,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/verse-patterns,not copied yet
 verse-ui-kit,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/verse-ui-kit,not copied yet
-vertical-slice,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/vertical-slice,not copied yet
 virtualpointer,mimmo-the-root/UEFN-dream-bot-team,user-level-skills/virtualpointer,not copied yet
 setup-tooluniverse,mims-harvard/ToolUniverse,plugins/tooluniverse/skills/setup-tooluniverse,not copied yet
 tooluniverse,mims-harvard/ToolUniverse,plugins/tooluniverse/skills/tooluniverse,not copied yet
@@ -8726,11 +8166,9 @@ analytics-data-analysis,Mindrally/skills,analytics-data-analysis,not copied yet
 android-development,Mindrally/skills,android-development,not copied yet
 angular,Mindrally/skills,angular,not copied yet
 angular-development,Mindrally/skills,angular-development,not copied yet
-anime-js,Mindrally/skills,anime-js,not copied yet
 anthropic-claude-development,Mindrally/skills,anthropic-claude-development,not copied yet
 api-development,Mindrally/skills,api-development,not copied yet
 apollo-graphql,Mindrally/skills,apollo-graphql,not copied yet
-aspnet-core,Mindrally/skills,aspnet-core,not copied yet
 astro,Mindrally/skills,astro,not copied yet
 auth0-authentication,Mindrally/skills,auth0-authentication,not copied yet
 autogen-development,Mindrally/skills,autogen-development,not copied yet
@@ -8741,12 +8179,9 @@ backend-development,Mindrally/skills,backend-development,not copied yet
 bash-scripting,Mindrally/skills,bash-scripting,not copied yet
 beautifulsoup-parsing,Mindrally/skills,beautifulsoup-parsing,not copied yet
 bitbucket-workflow,Mindrally/skills,bitbucket-workflow,not copied yet
-blazor,Mindrally/skills,blazor,not copied yet
 blender-python-addon,Mindrally/skills,blender-python-addon,not copied yet
-blockchain,Mindrally/skills,blockchain,not copied yet
 bootstrap,Mindrally/skills,bootstrap,not copied yet
 business-central-development,Mindrally/skills,business-central-development,not copied yet
-c-sharp,Mindrally/skills,c-sharp,not copied yet
 cheerio-parsing,Mindrally/skills,cheerio-parsing,not copied yet
 chrome-extension-development,Mindrally/skills,chrome-extension-development,not copied yet
 ci-cd-best-practices,Mindrally/skills,ci-cd-best-practices,not copied yet
@@ -8771,15 +8206,12 @@ devops,Mindrally/skills,devops,not copied yet
 django-python,Mindrally/skills,django-python,not copied yet
 django-rest-api-development,Mindrally/skills,django-rest-api-development,not copied yet
 docker,Mindrally/skills,docker,not copied yet
-dotnet,Mindrally/skills,dotnet,not copied yet
 drizzle-orm,Mindrally/skills,drizzle-orm,not copied yet
 drupal-development,Mindrally/skills,drupal-development,not copied yet
 elasticsearch-best-practices,Mindrally/skills,elasticsearch-best-practices,not copied yet
 electron-development,Mindrally/skills,electron-development,not copied yet
-elixir,Mindrally/skills,elixir,not copied yet
 embedded-stm32,Mindrally/skills,embedded-stm32,not copied yet
 esbuild-bundler,Mindrally/skills,esbuild-bundler,not copied yet
-ethereum,Mindrally/skills,ethereum,not copied yet
 expo-react-native-javascript-best-practices,Mindrally/skills,expo-react-native-javascript-best-practices,not copied yet
 expo-react-native-typescript,Mindrally/skills,expo-react-native-typescript,not copied yet
 express-typescript,Mindrally/skills,express-typescript,not copied yet
@@ -8788,10 +8220,8 @@ fastapi-python,Mindrally/skills,fastapi-python,not copied yet
 fastify-typescript,Mindrally/skills,fastify-typescript,not copied yet
 figma-integration,Mindrally/skills,figma-integration,not copied yet
 firebase-development,Mindrally/skills,firebase-development,not copied yet
-flask-python,Mindrally/skills,flask-python,not copied yet
 flutter,Mindrally/skills,flutter,not copied yet
 fortran,Mindrally/skills,fortran,not copied yet
-fpga,Mindrally/skills,fpga,not copied yet
 framer-motion,Mindrally/skills,framer-motion,not copied yet
 front-end-developer,Mindrally/skills,front-end-developer,not copied yet
 game-development,Mindrally/skills,game-development,not copied yet
@@ -8807,7 +8237,6 @@ go,Mindrally/skills,go,not copied yet
 go-api-development,Mindrally/skills,go-api-development,not copied yet
 go-backend-microservices,Mindrally/skills,go-backend-microservices,not copied yet
 google-adk,Mindrally/skills,google-adk,not copied yet
-graalvm,Mindrally/skills,graalvm,not copied yet
 graphql,Mindrally/skills,graphql,not copied yet
 graphql-development,Mindrally/skills,graphql-development,not copied yet
 grpc-development,Mindrally/skills,grpc-development,not copied yet
@@ -8817,14 +8246,12 @@ hono-typescript,Mindrally/skills,hono-typescript,not copied yet
 html,Mindrally/skills,html,not copied yet
 htmx,Mindrally/skills,htmx,not copied yet
 internationalization-i18n,Mindrally/skills,internationalization-i18n,not copied yet
-ionic,Mindrally/skills,ionic,not copied yet
 java,Mindrally/skills,java,not copied yet
 java-quarkus-development,Mindrally/skills,java-quarkus-development,not copied yet
 java-spring-development,Mindrally/skills,java-spring-development,not copied yet
 jax-best-practices,Mindrally/skills,jax-best-practices,not copied yet
 jest,Mindrally/skills,jest,not copied yet
 julia,Mindrally/skills,julia,not copied yet
-jwt-security,Mindrally/skills,jwt-security,not copied yet
 kafka-development,Mindrally/skills,kafka-development,not copied yet
 koa-typescript,Mindrally/skills,koa-typescript,not copied yet
 kotlin-development,Mindrally/skills,kotlin-development,not copied yet
@@ -8833,20 +8260,16 @@ kysely,Mindrally/skills,kysely,not copied yet
 langchain-development,Mindrally/skills,langchain-development,not copied yet
 laravel,Mindrally/skills,laravel,not copied yet
 laravel-development,Mindrally/skills,laravel-development,not copied yet
-lerna,Mindrally/skills,lerna,not copied yet
 less-best-practices,Mindrally/skills,less-best-practices,not copied yet
 llamaindex-development,Mindrally/skills,llamaindex-development,not copied yet
 llm,Mindrally/skills,llm,not copied yet
 localization-l10n,Mindrally/skills,localization-l10n,not copied yet
 logging-best-practices,Mindrally/skills,logging-best-practices,not copied yet
 lottie,Mindrally/skills,lottie,not copied yet
-lua,Mindrally/skills,lua,not copied yet
 machine-learning,Mindrally/skills,machine-learning,not copied yet
 matplotlib-best-practices,Mindrally/skills,matplotlib-best-practices,not copied yet
 medusa-development,Mindrally/skills,medusa-development,not copied yet
 meta-prompt,Mindrally/skills,meta-prompt,not copied yet
-micronaut,Mindrally/skills,micronaut,not copied yet
-microservices,Mindrally/skills,microservices,not copied yet
 modern-web-development,Mindrally/skills,modern-web-development,not copied yet
 mongodb-development,Mindrally/skills,mongodb-development,not copied yet
 monitoring-guidelines,Mindrally/skills,monitoring-guidelines,not copied yet
@@ -8870,7 +8293,6 @@ nx,Mindrally/skills,nx,not copied yet
 oauth-implementation,Mindrally/skills,oauth-implementation,not copied yet
 observability-guidelines,Mindrally/skills,observability-guidelines,not copied yet
 odoo-development,Mindrally/skills,odoo-development,not copied yet
-onchainkit,Mindrally/skills,onchainkit,not copied yet
 openai-api-development,Mindrally/skills,openai-api-development,not copied yet
 optimized-nextjs-typescript,Mindrally/skills,optimized-nextjs-typescript,not copied yet
 pandas-best-practices,Mindrally/skills,pandas-best-practices,not copied yet
@@ -8878,7 +8300,6 @@ parcel-bundler,Mindrally/skills,parcel-bundler,not copied yet
 performance-optimization,Mindrally/skills,performance-optimization,not copied yet
 phoenix,Mindrally/skills,phoenix,not copied yet
 php-development,Mindrally/skills,php-development,not copied yet
-pixi-js,Mindrally/skills,pixi-js,not copied yet
 playwright,Mindrally/skills,playwright,not copied yet
 playwright-cursor-rules,Mindrally/skills,playwright-cursor-rules,not copied yet
 pnpm,Mindrally/skills,pnpm,not copied yet
@@ -8896,29 +8317,22 @@ python-odoo-cursor-rules,Mindrally/skills,python-odoo-cursor-rules,not copied ye
 python-testing,Mindrally/skills,python-testing,not copied yet
 python-uv,Mindrally/skills,python-uv,not copied yet
 pytorch,Mindrally/skills,pytorch,not copied yet
-quarkus,Mindrally/skills,quarkus,not copied yet
 rabbitmq-development,Mindrally/skills,rabbitmq-development,not copied yet
 react,Mindrally/skills,react,not copied yet
 react-native-cursor-rules,Mindrally/skills,react-native-cursor-rules,not copied yet
 react-native-r3f,Mindrally/skills,react-native-r3f,not copied yet
-react-query,Mindrally/skills,react-query,not copied yet
 react-router-v7,Mindrally/skills,react-router-v7,not copied yet
 readme-best-practices,Mindrally/skills,readme-best-practices,not copied yet
 redis-best-practices,Mindrally/skills,redis-best-practices,not copied yet
-redux-toolkit,Mindrally/skills,redux-toolkit,not copied yet
 remix,Mindrally/skills,remix,not copied yet
 responsive-design,Mindrally/skills,responsive-design,not copied yet
 rest-api-django,Mindrally/skills,rest-api-django,not copied yet
 robocorp-cursor-rules,Mindrally/skills,robocorp-cursor-rules,not copied yet
 rollup-bundler,Mindrally/skills,rollup-bundler,not copied yet
 ros2-robotics,Mindrally/skills,ros2-robotics,not copied yet
-rspec,Mindrally/skills,rspec,not copied yet
 rtl-internationalization,Mindrally/skills,rtl-internationalization,not copied yet
-ruby,Mindrally/skills,ruby,not copied yet
-ruby-rails,Mindrally/skills,ruby-rails,not copied yet
 rust,Mindrally/skills,rust,not copied yet
 salesforce-development,Mindrally/skills,salesforce-development,not copied yet
-salesforce-dx,Mindrally/skills,salesforce-dx,not copied yet
 sanity,Mindrally/skills,sanity,not copied yet
 sass-best-practices,Mindrally/skills,sass-best-practices,not copied yet
 scikit-learn-best-practices,Mindrally/skills,scikit-learn-best-practices,not copied yet
@@ -8929,15 +8343,11 @@ security-best-practices,Mindrally/skills,security-best-practices,not copied yet
 security-devsecops,Mindrally/skills,security-devsecops,not copied yet
 selenium-automation,Mindrally/skills,selenium-automation,not copied yet
 seo-best-practices,Mindrally/skills,seo-best-practices,not copied yet
-sequelize,Mindrally/skills,sequelize,not copied yet
-serverless,Mindrally/skills,serverless,not copied yet
 shopify,Mindrally/skills,shopify,not copied yet
 shopify-theme-development-guidelines,Mindrally/skills,shopify-theme-development-guidelines,not copied yet
 snowflake-cortex-ai,Mindrally/skills,snowflake-cortex-ai,not copied yet
 snowflake-data-engineering,Mindrally/skills,snowflake-data-engineering,not copied yet
 snowflake-snowpark-dbt,Mindrally/skills,snowflake-snowpark-dbt,not copied yet
-solana,Mindrally/skills,solana,not copied yet
-solidity,Mindrally/skills,solidity,not copied yet
 spring-boot,Mindrally/skills,spring-boot,not copied yet
 spring-framework,Mindrally/skills,spring-framework,not copied yet
 sql-best-practices,Mindrally/skills,sql-best-practices,not copied yet
@@ -8951,7 +8361,6 @@ sveltekit,Mindrally/skills,sveltekit,not copied yet
 swift,Mindrally/skills,swift,not copied yet
 swiftui-development,Mindrally/skills,swiftui-development,not copied yet
 swr,Mindrally/skills,swr,not copied yet
-systemverilog,Mindrally/skills,systemverilog,not copied yet
 tailwindcss,Mindrally/skills,tailwindcss,not copied yet
 tanstack-query,Mindrally/skills,tanstack-query,not copied yet
 tanstack-router,Mindrally/skills,tanstack-router,not copied yet
@@ -8966,10 +8375,8 @@ transformers-huggingface,Mindrally/skills,transformers-huggingface,not copied ye
 trpc,Mindrally/skills,trpc,not copied yet
 turbopack-bundler,Mindrally/skills,turbopack-bundler,not copied yet
 turborepo,Mindrally/skills,turborepo,not copied yet
-typeorm,Mindrally/skills,typeorm,not copied yet
 typescript,Mindrally/skills,typescript,not copied yet
 ui-design,Mindrally/skills,ui-design,not copied yet
-unity,Mindrally/skills,unity,not copied yet
 ux-design,Mindrally/skills,ux-design,not copied yet
 vercel-development,Mindrally/skills,vercel-development,not copied yet
 viewcomfy-api-rules,Mindrally/skills,viewcomfy-api-rules,not copied yet
@@ -8982,27 +8389,8 @@ web-scraping,Mindrally/skills,web-scraping,not copied yet
 webpack-bundler,Mindrally/skills,webpack-bundler,not copied yet
 websocket-development,Mindrally/skills,websocket-development,not copied yet
 woocommerce,Mindrally/skills,woocommerce,not copied yet
-wordpress,Mindrally/skills,wordpress,not copied yet
 zod-schema-validation,Mindrally/skills,zod-schema-validation,not copied yet
 zustand-state-management,Mindrally/skills,zustand-state-management,not copied yet
-godot-2d,MindsMaster/godot-claude-code-skills,skills/godot-2d,not copied yet
-godot-2d-in-3d,MindsMaster/godot-claude-code-skills,skills/godot-2d-in-3d,not copied yet
-godot-3d,MindsMaster/godot-claude-code-skills,skills/godot-3d,not copied yet
-godot-animation,MindsMaster/godot-claude-code-skills,skills/godot-animation,not copied yet
-godot-audio,MindsMaster/godot-claude-code-skills,skills/godot-audio,not copied yet
-godot-builtin-first,MindsMaster/godot-claude-code-skills,skills/godot-builtin-first,not copied yet
-godot-csharp,MindsMaster/godot-claude-code-skills,skills/godot-csharp,not copied yet
-godot-editor-tooling,MindsMaster/godot-claude-code-skills,skills/godot-editor-tooling,not copied yet
-godot-gdscript,MindsMaster/godot-claude-code-skills,skills/godot-gdscript,not copied yet
-godot-headless-testing,MindsMaster/godot-claude-code-skills,skills/godot-headless-testing,not copied yet
-godot-input,MindsMaster/godot-claude-code-skills,skills/godot-input,not copied yet
-godot-multiplayer,MindsMaster/godot-claude-code-skills,skills/godot-multiplayer,not copied yet
-godot-performance,MindsMaster/godot-claude-code-skills,skills/godot-performance,not copied yet
-godot-resources-data,MindsMaster/godot-claude-code-skills,skills/godot-resources-data,not copied yet
-godot-scene-architecture,MindsMaster/godot-claude-code-skills,skills/godot-scene-architecture,not copied yet
-godot-scene-authoring,MindsMaster/godot-claude-code-skills,skills/godot-scene-authoring,not copied yet
-godot-shaders-vfx,MindsMaster/godot-claude-code-skills,skills/godot-shaders-vfx,not copied yet
-godot-ui,MindsMaster/godot-claude-code-skills,skills/godot-ui,not copied yet
 devboard,mindtec-victorf/anyboard,skills/devboard,not copied yet
 organize,mindtec-victorf/anyboard,skills/organize,not copied yet
 video-boost,Minerva67/video-boost,skill/video-boost,"not copied yet, repo has no license file"
@@ -9221,9 +8609,6 @@ product-marketing-context-global,minhnv0807/ai-business-skills,skills/en/product
 71-sales-enablement,minhnv0807/ai-business-skills,skills/vi/71-sales-enablement,not copied yet
 72-hoi-dong-marketing,minhnv0807/ai-business-skills,skills/vi/72-hoi-dong-marketing,not copied yet
 74-copy-hai-lop,minhnv0807/ai-business-skills,skills/vi/74-copy-hai-lop,not copied yet
-75-hop-tac-koc-affiliate,minhnv0807/ai-business-skills,skills/vi/75-hop-tac-koc-affiliate,not copied yet
-76-van-hanh-san-tmdt,minhnv0807/ai-business-skills,skills/vi/76-van-hanh-san-tmdt,not copied yet
-77-kich-ban-sale-chatbot,minhnv0807/ai-business-skills,skills/vi/77-kich-ban-sale-chatbot,not copied yet
 product-marketing-context,minhnv0807/ai-business-skills,skills/vi/product-marketing-context,not copied yet
 autodl-app-instance,mini-yifan/open-source-video-gen-skill,skills/autodl-app-instance,not copied yet
 beauty-video-gen,mini-yifan/open-source-video-gen-skill,skills/beauty-video-gen,not copied yet
@@ -9235,8 +8620,6 @@ minimax-music-gen,mini-yifan/open-source-video-gen-skill,skills/minimax-music-ge
 qwen3-tts,mini-yifan/open-source-video-gen-skill,skills/qwen3-tts,not copied yet
 short-drama-production,mini-yifan/open-source-video-gen-skill,skills/short-drama-production,not copied yet
 edu-role-play,minicoursegenerator/skills-for-course-creators,skills/edu-role-play,not copied yet
-product-tour,minicoursegenerator/skills-for-course-creators,skills/product-tour,not copied yet
-scorm-packager,minicoursegenerator/skills-for-course-creators,skills/scorm-packager,not copied yet
 ppt-editing-skill,MiniMax-AI/skills,plugins/pptx-plugin/skills/ppt-editing-skill,license does not clearly allow copying: Proprietary. LICENSE.txt has complete terms
 ppt-orchestra-skill,MiniMax-AI/skills,plugins/pptx-plugin/skills/ppt-orchestra-skill,license does not clearly allow copying: Proprietary. LICENSE.txt has complete terms
 relay-chat-and-work,minioutman/relay-chat-and-work,.,not copied yet
@@ -9245,7 +8628,6 @@ loop-engineering,MinJung-Go/claude-loop-eng,plugins/loop-eng/skills/loop-enginee
 ip-purity-check,minner-fun/ipure-skills,skills/ip-purity-check,not copied yet
 ip-purity-check-zh,minner-fun/ipure-skills,skills/ip-purity-check-zh,not copied yet
 mintlify,mintlify/mintlify-claude-plugin,skills/mintlify,not copied yet
-mira-video-transcript,Mira-AI-Tools/mira-skill,skills/mira-video-transcript,not copied yet
 frame-judge,mirac221/frame-judge,.,not copied yet
 learning-loop,MiracleWeb3/claude-memory-light,skills/learning-loop,not copied yet
 memory-search,MiracleWeb3/claude-memory-light,skills/memory-search,not copied yet
@@ -9255,13 +8637,10 @@ mirai,miraifi/mirai,skills/mirai,not copied yet
 arsenal,mirkobozzetto/arsenal,plugins/arsenal/skills/arsenal,not copied yet
 brief,mirkobozzetto/arsenal,plugins/brief/skills/brief,not copied yet
 issue,mirkobozzetto/arsenal,plugins/issue/skills/issue,not copied yet
-nap,mirkobozzetto/arsenal,plugins/nap/skills/nap,not copied yet
 next,mirkobozzetto/arsenal,plugins/next/skills/next,not copied yet
-optimise,mirkobozzetto/arsenal,plugins/optimise/skills/optimise,not copied yet
 propose,mirkobozzetto/arsenal,plugins/propose/skills/propose,not copied yet
 review,mirkobozzetto/arsenal,plugins/review/skills/review,not copied yet
 ship,mirkobozzetto/arsenal,plugins/ship/skills/ship,not copied yet
-slim,mirkobozzetto/arsenal,plugins/slim/skills/slim,not copied yet
 trace,mirkobozzetto/arsenal,plugins/trace/skills/trace,not copied yet
 websearch,mirkobozzetto/arsenal,plugins/websearch/skills/websearch,not copied yet
 documentation-structure,miroapp/miro-ai,.agents/skills/documentation-structure,not copied yet
@@ -9571,6 +8950,9 @@ verification-before-completion,Mixard/fable-pack,plugins/errata-workflows/skills
 writing-plans,Mixard/fable-pack,plugins/errata-workflows/skills/writing-plans,not copied yet
 cia,mixocreative/cia,.,not copied yet
 ecommerce-cia,mixocreative/ecommerce-cia,.,not copied yet
+writing-use-cases,mixomat/claude-plugins,plugins/backend-development/skills/writing-use-cases,SKILL.md has no name or description
+clean-gone-branches,mixomat/claude-plugins,plugins/git-workflow/skills/clean-gone-branches,SKILL.md has no name or description
+squash-commits,mixomat/claude-plugins,plugins/git-workflow/skills/squash-commits,SKILL.md has no name or description
 github-profile-optimizer,mizane446/github-profile-optimizer,.,not copied yet
 agentic-dev,mizchi/skills,agentic-dev,"not copied yet, repo has no license file"
 ai-models,mizchi/skills,ai-models,"not copied yet, repo has no license file"
@@ -10586,7 +9968,6 @@ kv-theo-doi-booking-lich-tau,mochistudio-vn/kitviet,xuat-nhap-khau/codex/.agents
 kv-tinh-landed-cost,mochistudio-vn/kitviet,xuat-nhap-khau/codex/.agents/skills/kv-tinh-landed-cost,not copied yet
 kv-tra-cuu-ma-hs-chinh-sach,mochistudio-vn/kitviet,xuat-nhap-khau/codex/.agents/skills/kv-tra-cuu-ma-hs-chinh-sach,not copied yet
 kv-xu-ly-claim-hang-hu-hong,mochistudio-vn/kitviet,xuat-nhap-khau/codex/.agents/skills/kv-xu-ly-claim-hang-hu-hong,not copied yet
-ban-giao-ca-sbar,mochistudio-vn/kitviet,y-te/claude-code/kv/skills/ban-giao-ca-sbar,not copied yet
 bang-kiem-an-toan-thu-thuat,mochistudio-vn/kitviet,y-te/claude-code/kv/skills/bang-kiem-an-toan-thu-thuat,not copied yet
 bao-cao-su-co-y-khoa,mochistudio-vn/kitviet,y-te/claude-code/kv/skills/bao-cao-su-co-y-khoa,not copied yet
 chuan-bi-doan-kiem-tra-chat-luong,mochistudio-vn/kitviet,y-te/claude-code/kv/skills/chuan-bi-doan-kiem-tra-chat-luong,not copied yet
@@ -11066,28 +10447,8 @@ book-target-reader,modu-ai/cowork-plugins,plugins/moai-writer/skills/book-target
 book-workflow,modu-ai/cowork-plugins,plugins/moai-writer/skills/book-workflow,not copied yet
 korean-humanize,modu-ai/cowork-plugins,plugins/moai-writer/skills/korean-humanize,not copied yet
 korean-spell-check,modu-ai/cowork-plugins,plugins/moai-writer/skills/korean-spell-check,not copied yet
-moai,modu-ai/moai-adk,skills/moai,not copied yet
-moai-domain-backend,modu-ai/moai-adk,templates/bundle-packs/.claude/skills/moai-domain-backend,not copied yet
 moai-domain-database,modu-ai/moai-adk,templates/bundle-packs/.claude/skills/moai-domain-database,not copied yet
-moai-domain-design-dna,modu-ai/moai-adk,templates/bundle-packs/.claude/skills/moai-domain-design-dna,not copied yet
-moai-domain-frontend,modu-ai/moai-adk,templates/bundle-packs/.claude/skills/moai-domain-frontend,not copied yet
-moai-domain-humanize,modu-ai/moai-adk,templates/bundle-packs/.claude/skills/moai-domain-humanize,not copied yet
-moai-domain-svg-infographic,modu-ai/moai-adk,templates/bundle-packs/.claude/skills/moai-domain-svg-infographic,not copied yet
-moai-foundation-cc,modu-ai/moai-adk,templates/bundle-packs/.claude/skills/moai-foundation-cc,not copied yet
-moai-harness-learner,modu-ai/moai-adk,templates/bundle-packs/.claude/skills/moai-harness-learner,not copied yet
-moai-meta-harness,modu-ai/moai-adk,templates/bundle-packs/.claude/skills/moai-meta-harness,not copied yet
-moai-ref-api-patterns,modu-ai/moai-adk,templates/bundle-packs/.claude/skills/moai-ref-api-patterns,not copied yet
-moai-ref-cross-model-audit,modu-ai/moai-adk,templates/bundle-packs/.claude/skills/moai-ref-cross-model-audit,not copied yet
-moai-ref-git-workflow,modu-ai/moai-adk,templates/bundle-packs/.claude/skills/moai-ref-git-workflow,not copied yet
-moai-ref-llm-security,modu-ai/moai-adk,templates/bundle-packs/.claude/skills/moai-ref-llm-security,not copied yet
-moai-ref-owasp-checklist,modu-ai/moai-adk,templates/bundle-packs/.claude/skills/moai-ref-owasp-checklist,not copied yet
-moai-ref-react-patterns,modu-ai/moai-adk,templates/bundle-packs/.claude/skills/moai-ref-react-patterns,not copied yet
-moai-ref-secops,modu-ai/moai-adk,templates/bundle-packs/.claude/skills/moai-ref-secops,not copied yet
-moai-ref-seo,modu-ai/moai-adk,templates/bundle-packs/.claude/skills/moai-ref-seo,not copied yet
-moai-ref-supply-chain,modu-ai/moai-adk,templates/bundle-packs/.claude/skills/moai-ref-supply-chain,not copied yet
-moai-ref-ui-polish,modu-ai/moai-adk,templates/bundle-packs/.claude/skills/moai-ref-ui-polish,not copied yet
-moai-workflow-docs-claim-check,modu-ai/moai-adk,templates/bundle-packs/.claude/skills/moai-workflow-docs-claim-check,not copied yet
-moai-workflow-loop,modu-ai/moai-adk,templates/bundle-packs/.claude/skills/moai-workflow-loop,not copied yet
+moai-workflow-loop,modu-ai/moai-adk,templates/bundle-packs/.claude/skills/moai-workflow-loop,safety scan: stripe key in files
 benchmark-model,modular/skills,benchmark-model,not copied yet
 debug-model,modular/skills,debug-model,not copied yet
 eval-model,modular/skills,eval-model,not copied yet
@@ -11099,20 +10460,12 @@ mojo-syntax,modular/skills,mojo-syntax,not copied yet
 new-modular-project,modular/skills,new-modular-project,not copied yet
 profile-model,modular/skills,profile-model,not copied yet
 serve-model,modular/skills,serve-model,not copied yet
-change-scope,modulestf/modulestf,.agents/skills/change-scope,not copied yet
-terraform-module-create,modulestf/modulestf,.agents/skills/terraform-module-create,not copied yet
-terraform-module-issue,modulestf/modulestf,.agents/skills/terraform-module-issue,not copied yet
-terraform-module-maintainer,modulestf/modulestf,.agents/skills/terraform-module-maintainer,not copied yet
-terraform-module-pr-fix,modulestf/modulestf,.agents/skills/terraform-module-pr-fix,not copied yet
-terraform-module-pr-merge,modulestf/modulestf,.agents/skills/terraform-module-pr-merge,not copied yet
-terraform-module-pr-review,modulestf/modulestf,.agents/skills/terraform-module-pr-review,not copied yet
-terraform-module-reviewer,modulestf/modulestf,.agents/skills/terraform-module-reviewer,not copied yet
+terraform-module-pr-review,modulestf/modulestf,.agents/skills/terraform-module-pr-review,safety scan: aws key in files
 accessible-slides,moecui22/accessible-slides,.,not copied yet
 code-video-showcase,Moessif/code-video-showcase,.,not copied yet
 mografy,mografy/mografy,.agents/skills/mografy,not copied yet
 skill,mografy/mografy,packages/core/skill,not copied yet
 blueprint-animation,moguzbulbul/blueprint-animation,.,not copied yet
-cinematic-film,Moh4696/cinematic-skill,skills/cinematic-film,not copied yet
 responsive-audit,mohamed-amine-ben-mallessa/iris-screenshots,plugins/iris/skills/responsive-audit,not copied yet
 screenshot,mohamed-amine-ben-mallessa/iris-screenshots,plugins/iris/skills/screenshot,not copied yet
 visual-diff,mohamed-amine-ben-mallessa/iris-screenshots,plugins/iris/skills/visual-diff,not copied yet
@@ -11639,7 +10992,6 @@ async-decision-memo,mohitagw15856/pm-claude-skills,skills/async-decision-memo,no
 async-instead,mohitagw15856/pm-claude-skills,skills/async-instead,not copied yet
 async-standup-compiler,mohitagw15856/pm-claude-skills,skills/async-standup-compiler,not copied yet
 async-update-format,mohitagw15856/pm-claude-skills,skills/async-update-format,not copied yet
-ats-detector,mohitagw15856/pm-claude-skills,skills/ats-detector,not copied yet
 attention-reset,mohitagw15856/pm-claude-skills,skills/attention-reset,not copied yet
 au-centrelink-claim-prep,mohitagw15856/pm-claude-skills,skills/au-centrelink-claim-prep,not copied yet
 au-dismissal-facts-prep,mohitagw15856/pm-claude-skills,skills/au-dismissal-facts-prep,not copied yet
@@ -11750,7 +11102,6 @@ case-closure-summary,mohitagw15856/pm-claude-skills,skills/case-closure-summary,
 case-for-support,mohitagw15856/pm-claude-skills,skills/case-for-support,not copied yet
 case-study-writeup,mohitagw15856/pm-claude-skills,skills/case-study-writeup,not copied yet
 cash-flow-forecast,mohitagw15856/pm-claude-skills,skills/cash-flow-forecast,not copied yet
-cash-watch,mohitagw15856/pm-claude-skills,skills/cash-watch,not copied yet
 category-page-brief,mohitagw15856/pm-claude-skills,skills/category-page-brief,not copied yet
 cease-and-desist-letter,mohitagw15856/pm-claude-skills,skills/cease-and-desist-letter,not copied yet
 cell-capacity-planning-note,mohitagw15856/pm-claude-skills,skills/cell-capacity-planning-note,not copied yet
@@ -12423,7 +11774,6 @@ healthcare-system-primer,mohitagw15856/pm-claude-skills,skills/healthcare-system
 help-center-article,mohitagw15856/pm-claude-skills,skills/help-center-article,not copied yet
 hidden-fee-auditor,mohitagw15856/pm-claude-skills,skills/hidden-fee-auditor,not copied yet
 hipaa-safeguards,mohitagw15856/pm-claude-skills,skills/hipaa-safeguards,not copied yet
-hire-or-pass,mohitagw15856/pm-claude-skills,skills/hire-or-pass,not copied yet
 hiring-rubric,mohitagw15856/pm-claude-skills,skills/hiring-rubric,not copied yet
 hk-cantonese-copy,mohitagw15856/pm-claude-skills,skills/hk-cantonese-copy,not copied yet
 hk-employment-contract-decoder,mohitagw15856/pm-claude-skills,skills/hk-employment-contract-decoder,not copied yet
@@ -12512,7 +11862,6 @@ iso-27001-isms,mohitagw15856/pm-claude-skills,skills/iso-27001-isms,not copied y
 iss-tracker,mohitagw15856/pm-claude-skills,skills/iss-tracker,not copied yet
 issue-triage-live,mohitagw15856/pm-claude-skills,skills/issue-triage-live,not copied yet
 jd-decoder,mohitagw15856/pm-claude-skills,skills/jd-decoder,not copied yet
-jd-gap-score,mohitagw15856/pm-claude-skills,skills/jd-gap-score,not copied yet
 job-application,mohitagw15856/pm-claude-skills,skills/job-application,not copied yet
 job-completion-report,mohitagw15856/pm-claude-skills,skills/job-completion-report,not copied yet
 job-costing-review,mohitagw15856/pm-claude-skills,skills/job-costing-review,not copied yet
@@ -13191,7 +12540,6 @@ stock-take-plan,mohitagw15856/pm-claude-skills,skills/stock-take-plan,not copied
 stoic-setback-debrief,mohitagw15856/pm-claude-skills,skills/stoic-setback-debrief,not copied yet
 stop-overthinking-this,mohitagw15856/pm-claude-skills,skills/stop-overthinking-this,not copied yet
 stop-the-bleed-triage,mohitagw15856/pm-claude-skills,skills/stop-the-bleed-triage,not copied yet
-store-watch,mohitagw15856/pm-claude-skills,skills/store-watch,not copied yet
 storm-readiness-briefing,mohitagw15856/pm-claude-skills,skills/storm-readiness-briefing,not copied yet
 story-pitch,mohitagw15856/pm-claude-skills,skills/story-pitch,not copied yet
 strategic-narrative-generator,mohitagw15856/pm-claude-skills,skills/strategic-narrative-generator,not copied yet
@@ -13366,7 +12714,6 @@ version-chaos-untangler,mohitagw15856/pm-claude-skills,skills/version-chaos-unta
 vertical-slice-definition,mohitagw15856/pm-claude-skills,skills/vertical-slice-definition,not copied yet
 vet-estimate-decoder,mohitagw15856/pm-claude-skills,skills/vet-estimate-decoder,not copied yet
 vibe-app-launch-audit,mohitagw15856/pm-claude-skills,skills/vibe-app-launch-audit,not copied yet
-vibe-app-prd,mohitagw15856/pm-claude-skills,skills/vibe-app-prd,not copied yet
 video-release-plan,mohitagw15856/pm-claude-skills,skills/video-release-plan,not copied yet
 viral-content-framework,mohitagw15856/pm-claude-skills,skills/viral-content-framework,not copied yet
 viva-prep-pack,mohitagw15856/pm-claude-skills,skills/viva-prep-pack,not copied yet
@@ -13491,8 +12838,6 @@ variant,MoizIbnYousaf/ai-agent-skills,skills/variant,not copied yet
 viewport-audit,MoizIbnYousaf/ai-agent-skills,skills/viewport-audit,not copied yet
 vision,MoizIbnYousaf/ai-agent-skills,skills/vision,not copied yet
 wayfinder,MoizIbnYousaf/ai-agent-skills,skills/wayfinder,not copied yet
-ab-testing,MoizIbnYousaf/marketing-cli,skills/ab-testing,not copied yet
-ads,MoizIbnYousaf/marketing-cli,skills/ads,not copied yet
 ai-seo,MoizIbnYousaf/marketing-cli,skills/ai-seo,not copied yet
 audience-research,MoizIbnYousaf/marketing-cli,skills/audience-research,not copied yet
 brand-kit-playground,MoizIbnYousaf/marketing-cli,skills/brand-kit-playground,not copied yet
@@ -13501,7 +12846,6 @@ churn-prevention,MoizIbnYousaf/marketing-cli,skills/churn-prevention,not copied 
 cmo,MoizIbnYousaf/marketing-cli,skills/cmo,not copied yet
 competitive-intel,MoizIbnYousaf/marketing-cli,skills/competitive-intel,not copied yet
 conversion-flow-cro,MoizIbnYousaf/marketing-cli,skills/conversion-flow-cro,not copied yet
-conversion-tracking,MoizIbnYousaf/marketing-cli,skills/conversion-tracking,not copied yet
 create-skill,MoizIbnYousaf/marketing-cli,skills/create-skill,not copied yet
 creative,MoizIbnYousaf/marketing-cli,skills/creative,not copied yet
 direct-response-copy,MoizIbnYousaf/marketing-cli,skills/direct-response-copy,not copied yet
@@ -13509,15 +12853,11 @@ document-review,MoizIbnYousaf/marketing-cli,skills/document-review,not copied ye
 email-sequences,MoizIbnYousaf/marketing-cli,skills/email-sequences,not copied yet
 free-tool-strategy,MoizIbnYousaf/marketing-cli,skills/free-tool-strategy,not copied yet
 frontend-slides,MoizIbnYousaf/marketing-cli,skills/frontend-slides,not copied yet
-higgsfield-generate,MoizIbnYousaf/marketing-cli,skills/higgsfield-generate,not copied yet
 image-gen,MoizIbnYousaf/marketing-cli,skills/image-gen,not copied yet
 landscape-scan,MoizIbnYousaf/marketing-cli,skills/landscape-scan,not copied yet
 lead-generation,MoizIbnYousaf/marketing-cli,skills/lead-generation,not copied yet
 lead-magnet,MoizIbnYousaf/marketing-cli,skills/lead-magnet,not copied yet
-marketing-loops,MoizIbnYousaf/marketing-cli,skills/marketing-loops,not copied yet
 marketing-psychology,MoizIbnYousaf/marketing-cli,skills/marketing-psychology,not copied yet
-marketing-setup,MoizIbnYousaf/marketing-cli,skills/marketing-setup,not copied yet
-marketing-teardown,MoizIbnYousaf/marketing-cli,skills/marketing-teardown,not copied yet
 off-page-seo,MoizIbnYousaf/marketing-cli,skills/off-page-seo,not copied yet
 openseo,MoizIbnYousaf/marketing-cli,skills/openseo,not copied yet
 page-cro,MoizIbnYousaf/marketing-cli,skills/page-cro,not copied yet
@@ -13525,8 +12865,6 @@ positioning-angles,MoizIbnYousaf/marketing-cli,skills/positioning-angles,not cop
 postiz,MoizIbnYousaf/marketing-cli,skills/postiz,not copied yet
 pricing-strategy,MoizIbnYousaf/marketing-cli,skills/pricing-strategy,not copied yet
 referral-program,MoizIbnYousaf/marketing-cli,skills/referral-program,not copied yet
-remotion-video,MoizIbnYousaf/marketing-cli,skills/remotion-video,not copied yet
-reverse-engineer-marketing,MoizIbnYousaf/marketing-cli,skills/reverse-engineer-marketing,not copied yet
 send-email,MoizIbnYousaf/marketing-cli,skills/send-email,not copied yet
 seo-audit,MoizIbnYousaf/marketing-cli,skills/seo-audit,not copied yet
 seo-content,MoizIbnYousaf/marketing-cli,skills/seo-content,not copied yet
@@ -13616,7 +12954,6 @@ upwork-collector,monsterget-com/skills,skills/upwork-collector,not copied yet
 voc-miner,monsterget-com/skills,skills/voc-miner,not copied yet
 x-collector,monsterget-com/skills,skills/x-collector,not copied yet
 toolkit-skill-author,monte-carlo-data/mc-agent-toolkit,.claude/skills/toolkit-skill-author,not copied yet
-account-analytics,monte-carlo-data/mc-agent-toolkit,skills/account-analytics,not copied yet
 analyze-root-cause,monte-carlo-data/mc-agent-toolkit,skills/analyze-root-cause,not copied yet
 asset-health,monte-carlo-data/mc-agent-toolkit,skills/asset-health,not copied yet
 automated-triage,monte-carlo-data/mc-agent-toolkit,skills/automated-triage,not copied yet
@@ -13627,7 +12964,6 @@ incident-response,monte-carlo-data/mc-agent-toolkit,skills/incident-response,not
 instrument-agent,monte-carlo-data/mc-agent-toolkit,skills/instrument-agent,not copied yet
 manage-mac,monte-carlo-data/mc-agent-toolkit,skills/manage-mac,not copied yet
 monitoring-advisor,monte-carlo-data/mc-agent-toolkit,skills/monitoring-advisor,not copied yet
-onboarding,monte-carlo-data/mc-agent-toolkit,skills/onboarding,not copied yet
 performance-diagnosis,monte-carlo-data/mc-agent-toolkit,skills/performance-diagnosis,not copied yet
 prevent,monte-carlo-data/mc-agent-toolkit,skills/prevent,not copied yet
 proactive-monitoring,monte-carlo-data/mc-agent-toolkit,skills/proactive-monitoring,not copied yet
@@ -13966,8 +13302,6 @@ motherduck-cli,motherduckdb/agent-skills,plugins/motherduck-skills-claude/skills
 motherduck-connect,motherduckdb/agent-skills,plugins/motherduck-skills-claude/skills/motherduck-connect,not copied yet
 motherduck-create-dive,motherduckdb/agent-skills,plugins/motherduck-skills-claude/skills/motherduck-create-dive,not copied yet
 motherduck-create-flight,motherduckdb/agent-skills,plugins/motherduck-skills-claude/skills/motherduck-create-flight,not copied yet
-motherduck-deploy-blueprints,motherduckdb/agent-skills,plugins/motherduck-skills-claude/skills/motherduck-deploy-blueprints,not copied yet
-motherduck-dive-components,motherduckdb/agent-skills,plugins/motherduck-skills-claude/skills/motherduck-dive-components,not copied yet
 motherduck-duckdb-sql,motherduckdb/agent-skills,plugins/motherduck-skills-claude/skills/motherduck-duckdb-sql,not copied yet
 motherduck-ducklake,motherduckdb/agent-skills,plugins/motherduck-skills-claude/skills/motherduck-ducklake,not copied yet
 motherduck-enable-self-serve-analytics,motherduckdb/agent-skills,plugins/motherduck-skills-claude/skills/motherduck-enable-self-serve-analytics,not copied yet
@@ -13985,13 +13319,10 @@ motherduck-share-data,motherduckdb/agent-skills,plugins/motherduck-skills-claude
 motherduck-build-cfa-app,motherduckdb/agent-skills,skills/motherduck-build-cfa-app,not copied yet
 motherduck-build-dashboard,motherduckdb/agent-skills,skills/motherduck-build-dashboard,not copied yet
 motherduck-build-data-pipeline,motherduckdb/agent-skills,skills/motherduck-build-data-pipeline,not copied yet
-motherduck-build-malleable-dive,motherduckdb/agent-skills,skills/motherduck-build-malleable-dive,not copied yet
 motherduck-cli,motherduckdb/agent-skills,skills/motherduck-cli,not copied yet
 motherduck-connect,motherduckdb/agent-skills,skills/motherduck-connect,not copied yet
 motherduck-create-dive,motherduckdb/agent-skills,skills/motherduck-create-dive,not copied yet
 motherduck-create-flight,motherduckdb/agent-skills,skills/motherduck-create-flight,not copied yet
-motherduck-deploy-blueprints,motherduckdb/agent-skills,skills/motherduck-deploy-blueprints,not copied yet
-motherduck-dive-components,motherduckdb/agent-skills,skills/motherduck-dive-components,not copied yet
 motherduck-duckdb-sql,motherduckdb/agent-skills,skills/motherduck-duckdb-sql,not copied yet
 motherduck-ducklake,motherduckdb/agent-skills,skills/motherduck-ducklake,not copied yet
 motherduck-enable-self-serve-analytics,motherduckdb/agent-skills,skills/motherduck-enable-self-serve-analytics,not copied yet
@@ -14039,7 +13370,6 @@ arkitect-excalidraw,mouadja02/arkitect,skills/arkitect-excalidraw,not copied yet
 learn-drawio-style,mouadja02/arkitect,skills/learn-drawio-style,not copied yet
 learn-excalidraw-style,mouadja02/arkitect,skills/learn-excalidraw-style,not copied yet
 go-to-damn-bed,moudrkat/go-to-damn-bed,skills/go-to-damn-bed,not copied yet
-vps-forge,mountain-beaver/vps-forge,skills/vps-forge,not copied yet
 arabic-critic-essay-writer,moustafarhat/arabic-critic-essay-writer,skills/arabic-critic-essay-writer,not copied yet
 movekit,movekit-dev/agent-skills,plugins/claude-directory/skills/movekit,not copied yet
 movekit,movekit-dev/agent-skills,skills/movekit,not copied yet
@@ -14093,30 +13423,17 @@ cloudflare,mppyxx/claude-power-pack,skills/cloudflare,not copied yet
 emil-design-eng,mppyxx/claude-power-pack,skills/emil-design-eng,not copied yet
 find-animation-opportunities,mppyxx/claude-power-pack,skills/find-animation-opportunities,not copied yet
 firecrawl,mppyxx/claude-power-pack,skills/firecrawl,not copied yet
-firecrawl-company-directories,mppyxx/claude-power-pack,skills/firecrawl-company-directories,not copied yet
-firecrawl-dashboard-reporting,mppyxx/claude-power-pack,skills/firecrawl-dashboard-reporting,not copied yet
-firecrawl-deep-research,mppyxx/claude-power-pack,skills/firecrawl-deep-research,not copied yet
-firecrawl-knowledge-ingest,mppyxx/claude-power-pack,skills/firecrawl-knowledge-ingest,not copied yet
-firecrawl-lead-gen,mppyxx/claude-power-pack,skills/firecrawl-lead-gen,not copied yet
-firecrawl-lead-research,mppyxx/claude-power-pack,skills/firecrawl-lead-research,not copied yet
-firecrawl-market-research,mppyxx/claude-power-pack,skills/firecrawl-market-research,not copied yet
 firecrawl-monitor,mppyxx/claude-power-pack,skills/firecrawl-monitor,not copied yet
-firecrawl-qa,mppyxx/claude-power-pack,skills/firecrawl-qa,not copied yet
 firecrawl-research-index,mppyxx/claude-power-pack,skills/firecrawl-research-index,not copied yet
-firecrawl-research-papers,mppyxx/claude-power-pack,skills/firecrawl-research-papers,not copied yet
 firecrawl-scrape,mppyxx/claude-power-pack,skills/firecrawl-scrape,not copied yet
 firecrawl-search,mppyxx/claude-power-pack,skills/firecrawl-search,not copied yet
-firecrawl-seo-audit,mppyxx/claude-power-pack,skills/firecrawl-seo-audit,not copied yet
-firecrawl-shop,mppyxx/claude-power-pack,skills/firecrawl-shop,not copied yet
 firecrawl-website-design-clone,mppyxx/claude-power-pack,skills/firecrawl-website-design-clone,not copied yet
-firecrawl-workflows,mppyxx/claude-power-pack,skills/firecrawl-workflows,not copied yet
 graphify,mppyxx/claude-power-pack,skills/graphify,not copied yet
 higgsfield-generate,mppyxx/claude-power-pack,skills/higgsfield-generate,not copied yet
 higgsfield-marketplace-cards,mppyxx/claude-power-pack,skills/higgsfield-marketplace-cards,not copied yet
 higgsfield-product-photoshoot,mppyxx/claude-power-pack,skills/higgsfield-product-photoshoot,not copied yet
 higgsfield-soul-id,mppyxx/claude-power-pack,skills/higgsfield-soul-id,not copied yet
 humanizer,mppyxx/claude-power-pack,skills/humanizer,not copied yet
-impeccable,mppyxx/claude-power-pack,skills/impeccable,not copied yet
 never-get-hacked,mppyxx/claude-power-pack,skills/never-get-hacked,not copied yet
 playwright-cli,mppyxx/claude-power-pack,skills/playwright-cli,not copied yet
 reel-reader,mppyxx/claude-power-pack,skills/reel-reader,not copied yet
@@ -14248,7 +13565,6 @@ kelly-agent-observability,mr-kelly/skills,skills/kelly-agent-observability,not c
 kelly-ai-newsroom,mr-kelly/skills,skills/kelly-ai-newsroom,not copied yet
 kelly-app-skill-creator,mr-kelly/skills,skills/kelly-app-skill-creator,not copied yet
 kelly-app-skill-creator-tests,mr-kelly/skills,skills/kelly-app-skill-creator-tests,not copied yet
-kelly-appsec,mr-kelly/skills,skills/kelly-appsec,not copied yet
 kelly-audit,mr-kelly/skills,skills/kelly-audit,not copied yet
 kelly-beauty-intel,mr-kelly/skills,skills/kelly-beauty-intel,not copied yet
 kelly-behavior-predict,mr-kelly/skills,skills/kelly-behavior-predict,not copied yet
@@ -14409,6 +13725,50 @@ solution-shaping,MrBogomips/skills,skills/solution-shaping,not copied yet
 tldr,MrBogomips/skills,skills/tldr,not copied yet
 work-execution,MrBogomips/skills,skills/work-execution,not copied yet
 work-plan,MrBogomips/skills,skills/work-plan,not copied yet
+add-asset-type,mrbusysky/ecu,skills/add-asset-type,SKILL.md has no name or description
+add-backend-service,mrbusysky/ecu,skills/add-backend-service,SKILL.md has no name or description
+add-commandlet,mrbusysky/ecu,skills/add-commandlet,SKILL.md has no name or description
+add-dedicated-server,mrbusysky/ecu,skills/add-dedicated-server,SKILL.md has no name or description
+add-details-customization,mrbusysky/ecu,skills/add-details-customization,SKILL.md has no name or description
+add-editor-tab,mrbusysky/ecu,skills/add-editor-tab,SKILL.md has no name or description
+add-mcp-toolset,mrbusysky/ecu,skills/add-mcp-toolset,SKILL.md has no name or description
+add-menu-button,mrbusysky/ecu,skills/add-menu-button,SKILL.md has no name or description
+add-module,mrbusysky/ecu,skills/add-module,SKILL.md has no name or description
+add-online-service,mrbusysky/ecu,skills/add-online-service,SKILL.md has no name or description
+add-replicated-feature,mrbusysky/ecu,skills/add-replicated-feature,SKILL.md has no name or description
+add-settings-page,mrbusysky/ecu,skills/add-settings-page,SKILL.md has no name or description
+blueprint,mrbusysky/ecu,skills/blueprint,SKILL.md has no name or description
+build,mrbusysky/ecu,skills/build,SKILL.md has no name or description
+check-generated-layout,mrbusysky/ecu,skills/check-generated-layout,SKILL.md has no name or description
+diagnose-missing-assets,mrbusysky/ecu,skills/diagnose-missing-assets,SKILL.md has no name or description
+doctor,mrbusysky/ecu,skills/doctor,SKILL.md has no name or description
+editor-script,mrbusysky/ecu,skills/editor-script,SKILL.md has no name or description
+fab,mrbusysky/ecu,skills/fab,SKILL.md has no name or description
+fix-bug,mrbusysky/ecu,skills/fix-bug,SKILL.md has no name or description
+fix-crash,mrbusysky/ecu,skills/fix-crash,SKILL.md has no name or description
+inspect-material-shaders,mrbusysky/ecu,skills/inspect-material-shaders,SKILL.md has no name or description
+install-rules,mrbusysky/ecu,skills/install-rules,SKILL.md has no name or description
+new-editor-plugin,mrbusysky/ecu,skills/new-editor-plugin,SKILL.md has no name or description
+package-game,mrbusysky/ecu,skills/package-game,SKILL.md has no name or description
+plan,mrbusysky/ecu,skills/plan,SKILL.md has no name or description
+profile,mrbusysky/ecu,skills/profile,SKILL.md has no name or description
+refactor,mrbusysky/ecu,skills/refactor,SKILL.md has no name or description
+refactor-clean,mrbusysky/ecu,skills/refactor-clean,SKILL.md has no name or description
+review,mrbusysky/ecu,skills/review,SKILL.md has no name or description
+review-blueprint-creation,mrbusysky/ecu,skills/review-blueprint-creation,SKILL.md has no name or description
+review-blueprint-undo-redo,mrbusysky/ecu,skills/review-blueprint-undo-redo,SKILL.md has no name or description
+review-game-features,mrbusysky/ecu,skills/review-game-features,SKILL.md has no name or description
+review-level-switches,mrbusysky/ecu,skills/review-level-switches,SKILL.md has no name or description
+trace-ability,mrbusysky/ecu,skills/trace-ability,SKILL.md has no name or description
+trace-animation,mrbusysky/ecu,skills/trace-animation,SKILL.md has no name or description
+trace-blueprint-branches,mrbusysky/ecu,skills/trace-blueprint-branches,SKILL.md has no name or description
+trace-gameplay-ui,mrbusysky/ecu,skills/trace-gameplay-ui,SKILL.md has no name or description
+trace-mass-smart-objects,mrbusysky/ecu,skills/trace-mass-smart-objects,SKILL.md has no name or description
+trace-pcg,mrbusysky/ecu,skills/trace-pcg,SKILL.md has no name or description
+unreal-mcp,mrbusysky/ecu,skills/unreal-mcp,SKILL.md has no name or description
+unreal-standards,mrbusysky/ecu,skills/unreal-standards,SKILL.md has no name or description
+upgrade-engine,mrbusysky/ecu,skills/upgrade-engine,SKILL.md has no name or description
+validate-content,mrbusysky/ecu,skills/validate-content,SKILL.md has no name or description
 list-learnus-courses,mrcha033/yonsei-skills,plugins/learnus-course-copilot/skills/list-learnus-courses,not copied yet
 list-learnus-deadlines,mrcha033/yonsei-skills,plugins/learnus-course-copilot/skills/list-learnus-deadlines,not copied yet
 list-learnus-materials,mrcha033/yonsei-skills,plugins/learnus-course-copilot/skills/list-learnus-materials,not copied yet
@@ -14552,15 +13912,11 @@ demo-capture,mrieck/demoday-claude-plugin,skills/demo-capture,not copied yet
 demo-script,mrieck/demoday-claude-plugin,skills/demo-script,not copied yet
 demo-shorts,mrieck/demoday-claude-plugin,skills/demo-shorts,not copied yet
 demo-video,mrieck/demoday-claude-plugin,skills/demo-video,not copied yet
-allmystuff,mrjeeves/AllMyStuff,skills/allmystuff,not copied yet
 wcag-accessibility-audit-skill,mrKanoh/wcag-accessibility-audit-skill,.,not copied yet
 academy-learn,MrMarudi/academy-coach,plugins/academy-coach/skills/academy-learn,"not copied yet, repo has no license file"
 academy-review,MrMarudi/academy-coach,plugins/academy-coach/skills/academy-review,"not copied yet, repo has no license file"
 buddy-chat,MrMirhan/claude-buddy-chat,skills/buddy-chat,not copied yet
 sk-efaktura-xml,mrmusmartin/invoice-to-slovak-peppol,skills/sk-efaktura-xml,not copied yet
-blender-car-film,mromidev/claude-blender-skills,skills/blender-car-film,not copied yet
-blender-film,mromidev/claude-blender-skills,skills/blender-film,not copied yet
-blender-forest,mromidev/claude-blender-skills,skills/blender-forest,not copied yet
 ai-audio-sound-design,mrpaidsocial/mrpaidsocial-video-editor-agent,.claude/skills/ai-audio-sound-design,"not copied yet, repo has no license file"
 arcads-broll,mrpaidsocial/mrpaidsocial-video-editor-agent,.claude/skills/arcads-broll,"not copied yet, repo has no license file"
 arcads-video-edit,mrpaidsocial/mrpaidsocial-video-editor-agent,.claude/skills/arcads-video-edit,"not copied yet, repo has no license file"
@@ -14798,23 +14154,6 @@ writing-okrs,msewell/agent-stuff,skills/writing-okrs,not copied yet
 writing-persuasive-documents,msewell/agent-stuff,skills/writing-persuasive-documents,not copied yet
 writing-project-status-reports,msewell/agent-stuff,skills/writing-project-status-reports,not copied yet
 writing-wiki-content,msewell/agent-stuff,skills/writing-wiki-content,not copied yet
-committing,msFoma/foma-skills,plugins/foma-skills/skills/committing,not copied yet
-debugging,msFoma/foma-skills,plugins/foma-skills/skills/debugging,not copied yet
-design-interview,msFoma/foma-skills,plugins/foma-skills/skills/design-interview,not copied yet
-documenting,msFoma/foma-skills,plugins/foma-skills/skills/documenting,not copied yet
-executing,msFoma/foma-skills,plugins/foma-skills/skills/executing,not copied yet
-groundwork,msFoma/foma-skills,plugins/foma-skills/skills/groundwork,not copied yet
-handoff,msFoma/foma-skills,plugins/foma-skills/skills/handoff,not copied yet
-learning,msFoma/foma-skills,plugins/foma-skills/skills/learning,not copied yet
-planning,msFoma/foma-skills,plugins/foma-skills/skills/planning,not copied yet
-refactoring,msFoma/foma-skills,plugins/foma-skills/skills/refactoring,not copied yet
-reviewing,msFoma/foma-skills,plugins/foma-skills/skills/reviewing,not copied yet
-shaping,msFoma/foma-skills,plugins/foma-skills/skills/shaping,not copied yet
-skill-finder,msFoma/foma-skills,plugins/foma-skills/skills/skill-finder,not copied yet
-tdd,msFoma/foma-skills,plugins/foma-skills/skills/tdd,not copied yet
-tidying,msFoma/foma-skills,plugins/foma-skills/skills/tidying,not copied yet
-tuning,msFoma/foma-skills,plugins/foma-skills/skills/tuning,not copied yet
-writing-skills,msFoma/foma-skills,plugins/foma-skills/skills/writing-skills,not copied yet
 verify,mshadmanrahman/claudecode-guide,.claude/skills/verify,not copied yet
 crucible,mshadmanrahman/claudecode-guide,public/skills/crucible,not copied yet
 grill-me,mshadmanrahman/claudecode-guide,public/skills/grill-me,not copied yet
@@ -14856,50 +14195,13 @@ orchestrator,mshadmanrahman/pm-pilot,plugins/pm-productivity/skills/orchestrator
 session-init,mshadmanrahman/pm-pilot,plugins/pm-productivity/skills/session-init,not copied yet
 strategic-compact,mshadmanrahman/pm-pilot,plugins/pm-productivity/skills/strategic-compact,not copied yet
 tech-to-pm-translator,mshadmanrahman/pm-pilot,plugins/tech-to-pm/skills/tech-to-pm-translator,not copied yet
+audit-secrets,MshindiLabs/playbook,skills/audit-secrets,safety scan: private key in files
 mshmsh-code,mshmsh03/mshmsh-code,skills/mshmsh-code,not copied yet
 mshmsh-visual-design,mshmsh03/mshmsh-visual-design,skills/mshmsh-visual-design,not copied yet
 reachweaver,MSKazemi/reachweaver,plugin/skills/reachweaver,not copied yet
 wwxd,MSliwa01/wwxd,skills/wwxd,not copied yet
 kanban,msmorgan/jj-kata,skills/kanban,not copied yet
 kata,msmorgan/jj-kata,skills/kata,not copied yet
-audit-to-backlog,msolecki/developer-os,plugin/skills/audit-to-backlog,not copied yet
-brain-capture,msolecki/developer-os,plugin/skills/brain-capture,not copied yet
-brain-compile,msolecki/developer-os,plugin/skills/brain-compile,not copied yet
-brain-garden,msolecki/developer-os,plugin/skills/brain-garden,not copied yet
-brain-import-memory,msolecki/developer-os,plugin/skills/brain-import-memory,not copied yet
-brain-project-refresh,msolecki/developer-os,plugin/skills/brain-project-refresh,not copied yet
-brain-review,msolecki/developer-os,plugin/skills/brain-review,not copied yet
-brain-search,msolecki/developer-os,plugin/skills/brain-search,not copied yet
-brain-setup,msolecki/developer-os,plugin/skills/brain-setup,not copied yet
-bug-triage,msolecki/developer-os,plugin/skills/bug-triage,not copied yet
-cleanup,msolecki/developer-os,plugin/skills/cleanup,not copied yet
-client-reply,msolecki/developer-os,plugin/skills/client-reply,not copied yet
-code-review,msolecki/developer-os,plugin/skills/code-review,not copied yet
-comments-conventions,msolecki/developer-os,plugin/skills/comments-conventions,not copied yet
-defensive-coding-conventions,msolecki/developer-os,plugin/skills/defensive-coding-conventions,not copied yet
-deploy-checklist,msolecki/developer-os,plugin/skills/deploy-checklist,not copied yet
-docs-sync,msolecki/developer-os,plugin/skills/docs-sync,not copied yet
-error-handling-conventions,msolecki/developer-os,plugin/skills/error-handling-conventions,not copied yet
-fix-pr,msolecki/developer-os,plugin/skills/fix-pr,not copied yet
-implement-backlog,msolecki/developer-os,plugin/skills/implement-backlog,not copied yet
-incident-postmortem,msolecki/developer-os,plugin/skills/incident-postmortem,not copied yet
-instruction-review,msolecki/developer-os,plugin/skills/instruction-review,not copied yet
-merge-when-green,msolecki/developer-os,plugin/skills/merge-when-green,not copied yet
-monitoring-conventions,msolecki/developer-os,plugin/skills/monitoring-conventions,not copied yet
-open-pr,msolecki/developer-os,plugin/skills/open-pr,not copied yet
-parallel-lanes,msolecki/developer-os,plugin/skills/parallel-lanes,not copied yet
-plan-status,msolecki/developer-os,plugin/skills/plan-status,not copied yet
-pr-cycle,msolecki/developer-os,plugin/skills/pr-cycle,not copied yet
-project-baseline,msolecki/developer-os,plugin/skills/project-baseline,not copied yet
-project-init,msolecki/developer-os,plugin/skills/project-init,not copied yet
-release-changelog,msolecki/developer-os,plugin/skills/release-changelog,not copied yet
-session-retro,msolecki/developer-os,plugin/skills/session-retro,not copied yet
-setup-check,msolecki/developer-os,plugin/skills/setup-check,not copied yet
-skill-usage,msolecki/developer-os,plugin/skills/skill-usage,not copied yet
-spec,msolecki/developer-os,plugin/skills/spec,not copied yet
-testing-conventions,msolecki/developer-os,plugin/skills/testing-conventions,not copied yet
-typescript-conventions,msolecki/developer-os,plugin/skills/typescript-conventions,not copied yet
-web-framework-conventions,msolecki/developer-os,plugin/skills/web-framework-conventions,not copied yet
 readytoship,msr2604/readytoship,skills/readytoship,not copied yet
 taskloop,mstephenn/taskloop,skills/taskloop,"not copied yet, repo has no license file"
 taskloop-plan,mstephenn/taskloop,skills/taskloop-plan,"not copied yet, repo has no license file"
@@ -15452,7 +14754,6 @@ get-api-docs,mxyhi/ok-skills,get-api-docs,not copied yet
 kimi-webbridge,mxyhi/ok-skills,kimi-webbridge,not copied yet
 planning-with-files,mxyhi/ok-skills,planning-with-files,not copied yet
 reverse-engineer-anything,mxyhi/ok-skills,reverse-engineer-anything,not copied yet
-security-audit,mxyhi/ok-skills,security-audit,not copied yet
 graphic-testimonials,MyAiFreedomSystems/graphic-testimonials,.,not copied yet
 harvest-testimonials,MyAiFreedomSystems/harvest-testimonials,.,not copied yet
 pre-flight-check,MyAiFreedomSystems/incredagents-site,public-skills/pre-flight-check,"not copied yet, repo has no license file"

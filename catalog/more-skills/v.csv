@@ -121,7 +121,6 @@ validate,valasubramanian-kr/wallet-web-developer,skills/validate,"not copied yet
 codex,Valdemar-Yu/Baton,council/codex,not copied yet
 baton,Valdemar-Yu/Baton,skills/baton,not copied yet
 admin-dashboard-design,ValentinNikolaev/agent-skills,agent-plugins/skills/admin-dashboard-design,not copied yet
-ai-detector,ValentinNikolaev/agent-skills,agent-plugins/skills/ai-detector,not copied yet
 api-and-interface-design,ValentinNikolaev/agent-skills,agent-plugins/skills/api-and-interface-design,not copied yet
 audit-docs,ValentinNikolaev/agent-skills,agent-plugins/skills/audit-docs,not copied yet
 audit-memory,ValentinNikolaev/agent-skills,agent-plugins/skills/audit-memory,not copied yet
@@ -152,7 +151,6 @@ education-orchestrator,ValentinNikolaev/agent-skills,agent-plugins/skills/educat
 end-of-task-report,ValentinNikolaev/agent-skills,agent-plugins/skills/end-of-task-report,not copied yet
 fastapi-development,ValentinNikolaev/agent-skills,agent-plugins/skills/fastapi-development,not copied yet
 fix-pr,ValentinNikolaev/agent-skills,agent-plugins/skills/fix-pr,not copied yet
-flow-timing,ValentinNikolaev/agent-skills,agent-plugins/skills/flow-timing,not copied yet
 github-pages-audit,ValentinNikolaev/agent-skills,agent-plugins/skills/github-pages-audit,not copied yet
 github-pages-content,ValentinNikolaev/agent-skills,agent-plugins/skills/github-pages-content,not copied yet
 github-pages-create,ValentinNikolaev/agent-skills,agent-plugins/skills/github-pages-create,not copied yet
@@ -160,13 +158,11 @@ github-pages-design,ValentinNikolaev/agent-skills,agent-plugins/skills/github-pa
 github-pages-improve,ValentinNikolaev/agent-skills,agent-plugins/skills/github-pages-improve,not copied yet
 go-benchmark,ValentinNikolaev/agent-skills,agent-plugins/skills/go-benchmark,not copied yet
 go-security-audit,ValentinNikolaev/agent-skills,agent-plugins/skills/go-security-audit,not copied yet
-humanizer,ValentinNikolaev/agent-skills,agent-plugins/skills/humanizer,not copied yet
 ingest-memory,ValentinNikolaev/agent-skills,agent-plugins/skills/ingest-memory,not copied yet
 linkedin-featured-proof,ValentinNikolaev/agent-skills,agent-plugins/skills/linkedin-featured-proof,not copied yet
 linkedin-profile-optimizer,ValentinNikolaev/agent-skills,agent-plugins/skills/linkedin-profile-optimizer,not copied yet
 monitor-ci,ValentinNikolaev/agent-skills,agent-plugins/skills/monitor-ci,not copied yet
 php-modernization,ValentinNikolaev/agent-skills,agent-plugins/skills/php-modernization,not copied yet
-plan-docs,ValentinNikolaev/agent-skills,agent-plugins/skills/plan-docs,not copied yet
 plan-review,ValentinNikolaev/agent-skills,agent-plugins/skills/plan-review,not copied yet
 planning-and-task-breakdown,ValentinNikolaev/agent-skills,agent-plugins/skills/planning-and-task-breakdown,not copied yet
 prove-checks,ValentinNikolaev/agent-skills,agent-plugins/skills/prove-checks,not copied yet
@@ -188,7 +184,6 @@ write-developer-docs,ValentinNikolaev/agent-skills,agent-plugins/skills/write-de
 write-spec,ValentinNikolaev/agent-skills,agent-plugins/skills/write-spec,not copied yet
 zod,ValentinNikolaev/agent-skills,agent-plugins/skills/zod,not copied yet
 admin-dashboard-design,ValentinNikolaev/agent-skills,claude/skills/admin-dashboard-design,not copied yet
-ai-detector,ValentinNikolaev/agent-skills,claude/skills/ai-detector,not copied yet
 api-and-interface-design,ValentinNikolaev/agent-skills,claude/skills/api-and-interface-design,not copied yet
 audit-docs,ValentinNikolaev/agent-skills,claude/skills/audit-docs,not copied yet
 audit-memory,ValentinNikolaev/agent-skills,claude/skills/audit-memory,not copied yet
@@ -204,8 +199,6 @@ create-memory,ValentinNikolaev/agent-skills,claude/skills/create-memory,not copi
 cross-repo-development,ValentinNikolaev/agent-skills,claude/skills/cross-repo-development,not copied yet
 debugging-and-error-recovery,ValentinNikolaev/agent-skills,claude/skills/debugging-and-error-recovery,not copied yet
 deprecation-and-migration,ValentinNikolaev/agent-skills,claude/skills/deprecation-and-migration,not copied yet
-discussion-reply,ValentinNikolaev/agent-skills,claude/skills/discussion-reply,not copied yet
-editorial-writing,ValentinNikolaev/agent-skills,claude/skills/editorial-writing,not copied yet
 education-adaptive-tutoring,ValentinNikolaev/agent-skills,claude/skills/education-adaptive-tutoring,not copied yet
 education-assessment-design,ValentinNikolaev/agent-skills,claude/skills/education-assessment-design,not copied yet
 education-curriculum-analysis,ValentinNikolaev/agent-skills,claude/skills/education-curriculum-analysis,not copied yet
@@ -216,29 +209,22 @@ education-learning-diagnostics,ValentinNikolaev/agent-skills,claude/skills/educa
 education-learning-science,ValentinNikolaev/agent-skills,claude/skills/education-learning-science,not copied yet
 education-materials-review,ValentinNikolaev/agent-skills,claude/skills/education-materials-review,not copied yet
 education-orchestrator,ValentinNikolaev/agent-skills,claude/skills/education-orchestrator,not copied yet
-end-of-task-report,ValentinNikolaev/agent-skills,claude/skills/end-of-task-report,not copied yet
 fastapi-development,ValentinNikolaev/agent-skills,claude/skills/fastapi-development,not copied yet
 fix-pr,ValentinNikolaev/agent-skills,claude/skills/fix-pr,not copied yet
-flow-timing,ValentinNikolaev/agent-skills,claude/skills/flow-timing,not copied yet
-github-pages-audit,ValentinNikolaev/agent-skills,claude/skills/github-pages-audit,not copied yet
 github-pages-content,ValentinNikolaev/agent-skills,claude/skills/github-pages-content,not copied yet
 github-pages-create,ValentinNikolaev/agent-skills,claude/skills/github-pages-create,not copied yet
-github-pages-design,ValentinNikolaev/agent-skills,claude/skills/github-pages-design,not copied yet
 github-pages-improve,ValentinNikolaev/agent-skills,claude/skills/github-pages-improve,not copied yet
 go-benchmark,ValentinNikolaev/agent-skills,claude/skills/go-benchmark,not copied yet
 go-security-audit,ValentinNikolaev/agent-skills,claude/skills/go-security-audit,not copied yet
-humanizer,ValentinNikolaev/agent-skills,claude/skills/humanizer,not copied yet
 ingest-memory,ValentinNikolaev/agent-skills,claude/skills/ingest-memory,not copied yet
 linkedin-featured-proof,ValentinNikolaev/agent-skills,claude/skills/linkedin-featured-proof,not copied yet
 linkedin-profile-optimizer,ValentinNikolaev/agent-skills,claude/skills/linkedin-profile-optimizer,not copied yet
 monitor-ci,ValentinNikolaev/agent-skills,claude/skills/monitor-ci,not copied yet
 php-modernization,ValentinNikolaev/agent-skills,claude/skills/php-modernization,not copied yet
-plan-docs,ValentinNikolaev/agent-skills,claude/skills/plan-docs,not copied yet
 plan-review,ValentinNikolaev/agent-skills,claude/skills/plan-review,not copied yet
 planning-and-task-breakdown,ValentinNikolaev/agent-skills,claude/skills/planning-and-task-breakdown,not copied yet
 prove-checks,ValentinNikolaev/agent-skills,claude/skills/prove-checks,not copied yet
 review-arch,ValentinNikolaev/agent-skills,claude/skills/review-arch,not copied yet
-review-replay,ValentinNikolaev/agent-skills,claude/skills/review-replay,not copied yet
 review-retrospective,ValentinNikolaev/agent-skills,claude/skills/review-retrospective,not copied yet
 review-spec,ValentinNikolaev/agent-skills,claude/skills/review-spec,not copied yet
 test-driven-development,ValentinNikolaev/agent-skills,claude/skills/test-driven-development,not copied yet
@@ -714,97 +700,13 @@ movie-homage-launch-film,vargHQ/code2video-templates,movie-homage-launch-film,no
 schizo-edit-music-video,vargHQ/code2video-templates,schizo-edit-music-video,not copied yet
 varg-music-video,vargHQ/code2video-templates,varg-music-video,not copied yet
 varg-previz,vargHQ/code2video-templates,varg-previz,not copied yet
-ad-creative-testing,vargHQ/skills,ad-creative-testing,not copied yet
-ai-ad-compliance-check,vargHQ/skills,ai-ad-compliance-check,not copied yet
-ai-parody-video,vargHQ/skills,ai-parody-video,not copied yet
-ai-ugc-ad-video,vargHQ/skills,ai-ugc-ad-video,not copied yet
-app-ui-mockups,vargHQ/skills,app-ui-mockups,not copied yet
-blender-code-film,vargHQ/skills,blender-code-film,not copied yet
-caption-styles,vargHQ/skills,caption-styles,not copied yet
-character-passport,vargHQ/skills,character-passport,not copied yet
-code-3d-explainer,vargHQ/skills,code-3d-explainer,not copied yet
-code-game-trailer,vargHQ/skills,code-game-trailer,not copied yet
-code-path-traced-film,vargHQ/skills,code-path-traced-film,not copied yet
-code-to-video-previz,vargHQ/skills,code-to-video-previz,not copied yet
-ecommerce-video-ads,vargHQ/skills,ecommerce-video-ads,not copied yet
-ecommerce-video-edit,vargHQ/skills,ecommerce-video-edit,not copied yet
-edit-footage-with-code,vargHQ/skills,edit-footage-with-code,not copied yet
-find-movie-clips,vargHQ/skills,find-movie-clips,not copied yet
-find-references,vargHQ/skills,find-references,not copied yet
-flux-3-1-image,vargHQ/skills,flux-3-1-image,not copied yet
 flux-3-1-video,vargHQ/skills,flux-3-1-video,not copied yet
-footage-effects,vargHQ/skills,footage-effects,not copied yet
-gpt-image-2-6,vargHQ/skills,gpt-image-2-6,not copied yet
-gpt-image-gif,vargHQ/skills,gpt-image-gif,not copied yet
-gpt-image-markup-edit,vargHQ/skills,gpt-image-markup-edit,not copied yet
-gpt-image-sprite-sheet,vargHQ/skills,gpt-image-sprite-sheet,not copied yet
-gpt-image-sticker-pack,vargHQ/skills,gpt-image-sticker-pack,not copied yet
-happy-wan,vargHQ/skills,happy-wan,not copied yet
-how-to-make-ai-video,vargHQ/skills,how-to-make-ai-video,not copied yet
-kinetic-type-art,vargHQ/skills,kinetic-type-art,not copied yet
 kling-4-5,vargHQ/skills,kling-4-5,not copied yet
-kling-4-action-montage,vargHQ/skills,kling-4-action-montage,not copied yet
-kling-4-keyframe-film,vargHQ/skills,kling-4-keyframe-film,not copied yet
-kling-4-prompting,vargHQ/skills,kling-4-prompting,not copied yet
-make-a-woke-profile-with-chatgpt,vargHQ/skills,make-a-woke-profile-with-chatgpt,not copied yet
-maps-and-data-motion,vargHQ/skills,maps-and-data-motion,not copied yet
-media-download,vargHQ/skills,media-download,not copied yet
-media-judge,vargHQ/skills,media-judge,not copied yet
-model-split-screen,vargHQ/skills,model-split-screen,not copied yet
-motion-formats,vargHQ/skills,motion-formats,not copied yet
-multi-angle-monologue,vargHQ/skills,multi-angle-monologue,not copied yet
 muse-video-2,vargHQ/skills,muse-video-2,not copied yet
 nano-banana-3,vargHQ/skills,nano-banana-3,not copied yet
 paper-shaders,vargHQ/skills,paper-shaders,not copied yet
 pixverse-v7,vargHQ/skills,pixverse-v7,not copied yet
-product-photo-to-video,vargHQ/skills,product-photo-to-video,not copied yet
-product-video-hooks,vargHQ/skills,product-video-hooks,not copied yet
-scene-recast-video,vargHQ/skills,scene-recast-video,not copied yet
 seedance-2-6,vargHQ/skills,seedance-2-6,not copied yet
-short-form-ffmpeg-cookbook,vargHQ/skills,short-form-ffmpeg-cookbook,not copied yet
-social-overlays,vargHQ/skills,social-overlays,not copied yet
-stickman-video,vargHQ/skills,stickman-video,not copied yet
-threejs-animatic,vargHQ/skills,threejs-animatic,not copied yet
-tiktok-shop-video,vargHQ/skills,tiktok-shop-video,not copied yet
-title-design,vargHQ/skills,title-design,not copied yet
-transition-craft,vargHQ/skills,transition-craft,not copied yet
-varg-ad-library-remix,vargHQ/skills,varg-ad-library-remix,not copied yet
-varg-ad-localize,vargHQ/skills,varg-ad-localize,not copied yet
-varg-ad-variants,vargHQ/skills,varg-ad-variants,not copied yet
-varg-ai,vargHQ/skills,varg-ai,not copied yet
-varg-birthday-video,vargHQ/skills,varg-birthday-video,not copied yet
-varg-character-absurd,vargHQ/skills,varg-character-absurd,not copied yet
-varg-character-beautiful-woman,vargHQ/skills,varg-character-beautiful-woman,not copied yet
-varg-character-big-guy,vargHQ/skills,varg-character-big-guy,not copied yet
-varg-character-cartoon,vargHQ/skills,varg-character-cartoon,not copied yet
-varg-character-cringe,vargHQ/skills,varg-character-cringe,not copied yet
-varg-character-design,vargHQ/skills,varg-character-design,not copied yet
-varg-character-fitness,vargHQ/skills,varg-character-fitness,not copied yet
-varg-character-grandma,vargHQ/skills,varg-character-grandma,not copied yet
-varg-character-keynote,vargHQ/skills,varg-character-keynote,not copied yet
-varg-consistent-characters,vargHQ/skills,varg-consistent-characters,not copied yet
-varg-dropship-reel,vargHQ/skills,varg-dropship-reel,not copied yet
-varg-mascot-jingle-ad,vargHQ/skills,varg-mascot-jingle-ad,not copied yet
-varg-mockups,vargHQ/skills,varg-mockups,not copied yet
-varg-music-video,vargHQ/skills,varg-music-video,not copied yet
-varg-occasion-video,vargHQ/skills,varg-occasion-video,not copied yet
-varg-podcast-video,vargHQ/skills,varg-podcast-video,not copied yet
-varg-previz,vargHQ/skills,varg-previz,not copied yet
-varg-product-hook,vargHQ/skills,varg-product-hook,not copied yet
-varg-product-lock,vargHQ/skills,varg-product-lock,not copied yet
-varg-publish-skill,vargHQ/skills,varg-publish-skill,not copied yet
-varg-tryon-video,vargHQ/skills,varg-tryon-video,not copied yet
-varg-unboxing-video,vargHQ/skills,varg-unboxing-video,not copied yet
-varg-video-edit-library,vargHQ/skills,varg-video-edit-library,not copied yet
-varg-video-editing,vargHQ/skills,varg-video-editing,not copied yet
-varg-video-prompting,vargHQ/skills,varg-video-prompting,not copied yet
-video-animate,vargHQ/skills,video-animate,not copied yet
-video-asset-sources,vargHQ/skills,video-asset-sources,not copied yet
-video-moodboard,vargHQ/skills,video-moodboard,not copied yet
-video-project-github,vargHQ/skills,video-project-github,not copied yet
-video-script,vargHQ/skills,video-script,not copied yet
-video-skills,vargHQ/skills,video-skills,not copied yet
-video-sound,vargHQ/skills,video-sound,not copied yet
 sticky-device,varo6/reTerminal-sticky-skill,skills/sticky-device,not copied yet
 assumption-mapper,varunk130/ai-customer-discovery-skills,skills/assumption-mapper,not copied yet
 competitive-analyzer,varunk130/ai-customer-discovery-skills,skills/competitive-analyzer,not copied yet
@@ -905,48 +807,6 @@ multi-agent-collaboration,varunk130/ai-workflow-playbooks,skills/multi-agent-col
 production-awareness,varunk130/ai-workflow-playbooks,skills/production-awareness,not copied yet
 requirement-extraction,varunk130/ai-workflow-playbooks,skills/requirement-extraction,not copied yet
 safe-refactoring,varunk130/ai-workflow-playbooks,skills/safe-refactoring,not copied yet
-ai-activation-optimizer,varunk130/claude-code-skills,skills/ai-marketing-growth/ai-activation-optimizer,not copied yet
-ai-content-quality-gate,varunk130/claude-code-skills,skills/ai-marketing-growth/ai-content-quality-gate,not copied yet
-ai-feature-experiment-designer,varunk130/claude-code-skills,skills/ai-marketing-growth/ai-feature-experiment-designer,not copied yet
-ai-launch-playbook,varunk130/claude-code-skills,skills/ai-marketing-growth/ai-launch-playbook,not copied yet
-ai-pricing-margin-modeler,varunk130/claude-code-skills,skills/ai-marketing-growth/ai-pricing-margin-modeler,not copied yet
-ai-product-positioning,varunk130/claude-code-skills,skills/ai-marketing-growth/ai-product-positioning,not copied yet
-ai-search-visibility-optimizer,varunk130/claude-code-skills,skills/ai-marketing-growth/ai-search-visibility-optimizer,not copied yet
-agent-autonomy-level-mapper,varunk130/claude-code-skills,skills/ai-ux-design/agent-autonomy-level-mapper,not copied yet
-ai-failure-state-designer,varunk130/claude-code-skills,skills/ai-ux-design/ai-failure-state-designer,not copied yet
-ai-usability-test-planner,varunk130/claude-code-skills,skills/ai-ux-design/ai-usability-test-planner,not copied yet
-ai-ux-audit,varunk130/claude-code-skills,skills/ai-ux-design/ai-ux-audit,not copied yet
-human-in-the-loop-designer,varunk130/claude-code-skills,skills/ai-ux-design/human-in-the-loop-designer,not copied yet
-prompt-surface-designer,varunk130/claude-code-skills,skills/ai-ux-design/prompt-surface-designer,not copied yet
-uncertainty-and-explainability-patterns,varunk130/claude-code-skills,skills/ai-ux-design/uncertainty-and-explainability-patterns,not copied yet
-ai-agent-financial-analyst,varunk130/claude-code-skills,skills/financial-analysis/ai-agent-financial-analyst,not copied yet
-burn-rate-runway-planner,varunk130/claude-code-skills,skills/financial-analysis/burn-rate-runway-planner,not copied yet
-capital-allocation-framework,varunk130/claude-code-skills,skills/financial-analysis/capital-allocation-framework,not copied yet
-dcf-valuation-builder,varunk130/claude-code-skills,skills/financial-analysis/dcf-valuation-builder,not copied yet
-financial-statement-analyzer,varunk130/claude-code-skills,skills/financial-analysis/financial-statement-analyzer,not copied yet
-saas-cohort-analyzer,varunk130/claude-code-skills,skills/financial-analysis/saas-cohort-analyzer,not copied yet
-competitive-response-modeler,varunk130/claude-code-skills,skills/game-theory/competitive-response-modeler,not copied yet
-mechanism-design-planner,varunk130/claude-code-skills,skills/game-theory/mechanism-design-planner,not copied yet
-nash-equilibrium-solver,varunk130/claude-code-skills,skills/game-theory/nash-equilibrium-solver,not copied yet
-negotiation-strategist,varunk130/claude-code-skills,skills/game-theory/negotiation-strategist,not copied yet
-repeated-game-strategist,varunk130/claude-code-skills,skills/game-theory/repeated-game-strategist,not copied yet
-ai-decision-engine,varunk130/claude-code-skills,skills/product-management/ai-decision-engine,not copied yet
-ai-product-strategy,varunk130/claude-code-skills,skills/product-management/ai-product-strategy,not copied yet
-ai-stakeholder-translator,varunk130/claude-code-skills,skills/product-management/ai-stakeholder-translator,not copied yet
-customer-interview-synthesizer,varunk130/claude-code-skills,skills/product-management/customer-interview-synthesizer,not copied yet
-jobs-to-be-done-extractor,varunk130/claude-code-skills,skills/product-management/jobs-to-be-done-extractor,not copied yet
-opportunity-solution-tree,varunk130/claude-code-skills,skills/product-management/opportunity-solution-tree,not copied yet
-product-discovery-coach,varunk130/claude-code-skills,skills/product-management/product-discovery-coach,not copied yet
-product-roadmap-prioritizer,varunk130/claude-code-skills,skills/product-management/product-roadmap-prioritizer,not copied yet
-blue-ocean-strategy-canvas,varunk130/claude-code-skills,skills/strategic-management/blue-ocean-strategy-canvas,not copied yet
-go-to-market-strategy,varunk130/claude-code-skills,skills/strategic-management/go-to-market-strategy,not copied yet
-gtm-engineering,varunk130/claude-code-skills,skills/strategic-management/gtm-engineering,not copied yet
-market-sizing,varunk130/claude-code-skills,skills/strategic-management/market-sizing,not copied yet
-okr-cascade-planner,varunk130/claude-code-skills,skills/strategic-management/okr-cascade-planner,not copied yet
-porters-five-forces-analyzer,varunk130/claude-code-skills,skills/strategic-management/porters-five-forces-analyzer,not copied yet
-pricing-strategy-analyzer,varunk130/claude-code-skills,skills/strategic-management/pricing-strategy-analyzer,not copied yet
-strategic-landscape-mapper,varunk130/claude-code-skills,skills/strategic-management/strategic-landscape-mapper,not copied yet
-swot-tows-analyzer,varunk130/claude-code-skills,skills/strategic-management/swot-tows-analyzer,not copied yet
 layman,varunmoka7/layman,skills/layman,not copied yet
 bugfix,varuntej07/tej-stack,plugins/tej-core/skills/bugfix,not copied yet
 compound,varuntej07/tej-stack,plugins/tej-core/skills/compound,not copied yet
@@ -1026,10 +886,6 @@ database-migrations,VasulenkoIllia/claude-code-base,skills/vendor-ecc/database-m
 docker-patterns,VasulenkoIllia/claude-code-base,skills/vendor-ecc/docker-patterns,not copied yet
 security-review,VasulenkoIllia/claude-code-base,skills/vendor-ecc/security-review,not copied yet
 comfyui,vavo/comfyui-codex,plugins/comfyui-codex/skills/comfyui,not copied yet
-vawe-approve,vawe-hq/vawe,skills/vawe-approve,not copied yet
-vawe-critique,vawe-hq/vawe,skills/vawe-critique,not copied yet
-vawe-page,vawe-hq/vawe,skills/vawe-page,not copied yet
-vawe-transitions,vawe-hq/vawe,skills/vawe-transitions,not copied yet
 agentservices,vbkotecha/aiservices-api,.well-known/agentskills/agentservices,not copied yet
 aisa-skill,vbkotecha/aiservices-api,aisa-skill,not copied yet
 rainmaker,vcxcvii/rainmaker,plugins/rainmaker/skills/rainmaker,not copied yet
@@ -1073,6 +929,7 @@ tp-status,vdemkiv/taskPlane,skills/tp-status,not copied yet
 tp-tag,vdemkiv/taskPlane,skills/tp-tag,not copied yet
 local-tts,vdk888/local-tts,skills/local-tts,not copied yet
 matchcut-studio,vedantdhande04/matchcut-studio,.,not copied yet
+before-and-after,vedantlavale/billy,skills/before-and-after,license does not clearly allow copying: PolyForm
 claude-scaffold-skill,veekunth217/claude-scaffold-skill,.,not copied yet
 aws,veekunth217/claude-scaffold-skill,skills/aws,not copied yet
 bootstrap,veekunth217/claude-scaffold-skill,skills/bootstrap,not copied yet
@@ -1140,159 +997,63 @@ tune,vegardjorg/ravenseat,plugin/skills/tune,not copied yet
 car-images,vehicleimagery/vehicleimagery-plugin,skills/car-images,not copied yet
 security-audit,velimattiv/claude-security-audit,skills/security-audit,not copied yet
 adversarial-review,velimattiv/claude-security-audit,skills/security-audit/vendored/adversarial-review,not copied yet
-build-llm-seam,VelimirMueller/ai-development-skills,skills/ai/build-llm-seam,not copied yet
-build-mcp-server,VelimirMueller/ai-development-skills,skills/ai/build-mcp-server,not copied yet
 build-rag-pipeline,VelimirMueller/ai-development-skills,skills/ai/build-rag-pipeline,not copied yet
-secure-llm-features,VelimirMueller/ai-development-skills,skills/ai/secure-llm-features,not copied yet
-set-up-llm-evals,VelimirMueller/ai-development-skills,skills/ai/set-up-llm-evals,not copied yet
 build-nextjs-backend,VelimirMueller/ai-development-skills,skills/backend/build-nextjs-backend,not copied yet
 build-supabase-edge-function,VelimirMueller/ai-development-skills,skills/backend/build-supabase-edge-function,not copied yet
 configure-backend-tests,VelimirMueller/ai-development-skills,skills/backend/configure-backend-tests,not copied yet
-design-http-api,VelimirMueller/ai-development-skills,skills/backend/design-http-api,not copied yet
-harden-backend,VelimirMueller/ai-development-skills,skills/backend/harden-backend,not copied yet
 scaffold-fastapi-service,VelimirMueller/ai-development-skills,skills/backend/scaffold-fastapi-service,not copied yet
-scaffold-go-service,VelimirMueller/ai-development-skills,skills/backend/scaffold-go-service,not copied yet
 scaffold-hono-service,VelimirMueller/ai-development-skills,skills/backend/scaffold-hono-service,not copied yet
-secure-supabase-rls,VelimirMueller/ai-development-skills,skills/backend/secure-supabase-rls,not copied yet
 set-up-backend-auth,VelimirMueller/ai-development-skills,skills/backend/set-up-backend-auth,not copied yet
 set-up-background-jobs,VelimirMueller/ai-development-skills,skills/backend/set-up-background-jobs,not copied yet
 set-up-database,VelimirMueller/ai-development-skills,skills/backend/set-up-database,not copied yet
 set-up-nextjs-supabase-auth,VelimirMueller/ai-development-skills,skills/backend/set-up-nextjs-supabase-auth,not copied yet
 set-up-observability,VelimirMueller/ai-development-skills,skills/backend/set-up-observability,not copied yet
-set-up-supabase,VelimirMueller/ai-development-skills,skills/backend/set-up-supabase,not copied yet
-build-cli,VelimirMueller/ai-development-skills,skills/cli/build-cli,not copied yet
-release-cli,VelimirMueller/ai-development-skills,skills/cli/release-cli,not copied yet
 set-up-dev-toolchain,VelimirMueller/ai-development-skills,skills/cli/set-up-dev-toolchain,not copied yet
-audit-security,VelimirMueller/ai-development-skills,skills/core/audit-security,not copied yet
-audit-toolchain,VelimirMueller/ai-development-skills,skills/core/audit-toolchain,not copied yet
-extend-skillset,VelimirMueller/ai-development-skills,skills/core/extend-skillset,not copied yet
-promote-release,VelimirMueller/ai-development-skills,skills/core/promote-release,not copied yet
-set-up-stack-profile,VelimirMueller/ai-development-skills,skills/core/set-up-stack-profile,not copied yet
-write-commit-messages,VelimirMueller/ai-development-skills,skills/core/write-commit-messages,not copied yet
-write-pull-requests,VelimirMueller/ai-development-skills,skills/core/write-pull-requests,not copied yet
-analyze-complexity,VelimirMueller/ai-development-skills,skills/craft/analyze-complexity,not copied yet
-apply-algorithms,VelimirMueller/ai-development-skills,skills/craft/apply-algorithms,not copied yet
 apply-design-patterns,VelimirMueller/ai-development-skills,skills/craft/apply-design-patterns,not copied yet
 apply-design-principles,VelimirMueller/ai-development-skills,skills/craft/apply-design-principles,not copied yet
-apply-solid,VelimirMueller/ai-development-skills,skills/craft/apply-solid,not copied yet
 choose-data-structure,VelimirMueller/ai-development-skills,skills/craft/choose-data-structure,not copied yet
-debug-systematically,VelimirMueller/ai-development-skills,skills/craft/debug-systematically,not copied yet
 enforce-dependency-rule,VelimirMueller/ai-development-skills,skills/craft/enforce-dependency-rule,not copied yet
-refactor-safely,VelimirMueller/ai-development-skills,skills/craft/refactor-safely,not copied yet
-slice-and-estimate,VelimirMueller/ai-development-skills,skills/craft/slice-and-estimate,not copied yet
 write-clean-tests,VelimirMueller/ai-development-skills,skills/craft/write-clean-tests,not copied yet
-write-readable-code,VelimirMueller/ai-development-skills,skills/craft/write-readable-code,not copied yet
 clean-frontend-scaffolding,VelimirMueller/ai-development-skills,skills/frontend/clean-frontend-scaffolding,not copied yet
 configure-accessibility,VelimirMueller/ai-development-skills,skills/frontend/configure-accessibility,not copied yet
 configure-analytics,VelimirMueller/ai-development-skills,skills/frontend/configure-analytics,not copied yet
-configure-ci,VelimirMueller/ai-development-skills,skills/frontend/configure-ci,not copied yet
 configure-error-tracking,VelimirMueller/ai-development-skills,skills/frontend/configure-error-tracking,not copied yet
-configure-linting,VelimirMueller/ai-development-skills,skills/frontend/configure-linting,not copied yet
 configure-test-stack,VelimirMueller/ai-development-skills,skills/frontend/configure-test-stack,not copied yet
 configure-typescript,VelimirMueller/ai-development-skills,skills/frontend/configure-typescript,not copied yet
-create-module,VelimirMueller/ai-development-skills,skills/frontend/create-module,not copied yet
 optimize-performance,VelimirMueller/ai-development-skills,skills/frontend/optimize-performance,not copied yet
 scaffold-frontend-project,VelimirMueller/ai-development-skills,skills/frontend/scaffold-frontend-project,not copied yet
-set-up-auth,VelimirMueller/ai-development-skills,skills/frontend/set-up-auth,not copied yet
 set-up-design-system,VelimirMueller/ai-development-skills,skills/frontend/set-up-design-system,not copied yet
 set-up-document-head,VelimirMueller/ai-development-skills,skills/frontend/set-up-document-head,not copied yet
 set-up-error-boundaries,VelimirMueller/ai-development-skills,skills/frontend/set-up-error-boundaries,not copied yet
 set-up-feature-flags,VelimirMueller/ai-development-skills,skills/frontend/set-up-feature-flags,not copied yet
-set-up-forms,VelimirMueller/ai-development-skills,skills/frontend/set-up-forms,not copied yet
 set-up-frontend-structure,VelimirMueller/ai-development-skills,skills/frontend/set-up-frontend-structure,not copied yet
-set-up-i18n,VelimirMueller/ai-development-skills,skills/frontend/set-up-i18n,not copied yet
-set-up-motion,VelimirMueller/ai-development-skills,skills/frontend/set-up-motion,not copied yet
-set-up-pwa,VelimirMueller/ai-development-skills,skills/frontend/set-up-pwa,not copied yet
-set-up-realtime,VelimirMueller/ai-development-skills,skills/frontend/set-up-realtime,not copied yet
-set-up-routing,VelimirMueller/ai-development-skills,skills/frontend/set-up-routing,not copied yet
 set-up-security-headers,VelimirMueller/ai-development-skills,skills/frontend/set-up-security-headers,not copied yet
 set-up-state-management,VelimirMueller/ai-development-skills,skills/frontend/set-up-state-management,not copied yet
-validate-env,VelimirMueller/ai-development-skills,skills/frontend/validate-env,not copied yet
-manage-bevy-assets,VelimirMueller/ai-development-skills,skills/game/manage-bevy-assets,not copied yet
-optimize-bevy-game,VelimirMueller/ai-development-skills,skills/game/optimize-bevy-game,not copied yet
-scaffold-bevy-game,VelimirMueller/ai-development-skills,skills/game/scaffold-bevy-game,not copied yet
-structure-bevy-app,VelimirMueller/ai-development-skills,skills/game/structure-bevy-app,not copied yet
 test-bevy-systems,VelimirMueller/ai-development-skills,skills/game/test-bevy-systems,not copied yet
-containerize-service,VelimirMueller/ai-development-skills,skills/infra/containerize-service,not copied yet
-deploy-otel-collector,VelimirMueller/ai-development-skills,skills/infra/deploy-otel-collector,not copied yet
-deploy-to-hetzner,VelimirMueller/ai-development-skills,skills/infra/deploy-to-hetzner,not copied yet
-deploy-to-ionos,VelimirMueller/ai-development-skills,skills/infra/deploy-to-ionos,not copied yet
-deploy-to-vercel,VelimirMueller/ai-development-skills,skills/infra/deploy-to-vercel,not copied yet
 manage-secrets,VelimirMueller/ai-development-skills,skills/infra/manage-secrets,not copied yet
 set-up-delivery-pipeline,VelimirMueller/ai-development-skills,skills/infra/set-up-delivery-pipeline,not copied yet
-set-up-ionos-vps,VelimirMueller/ai-development-skills,skills/infra/set-up-ionos-vps,not copied yet
-set-up-opentofu,VelimirMueller/ai-development-skills,skills/infra/set-up-opentofu,not copied yet
 set-up-terraform-pipeline,VelimirMueller/ai-development-skills,skills/infra/set-up-terraform-pipeline,not copied yet
 audit-content-quality,VelimirMueller/ai-development-skills,skills/landing/audit-content-quality,not copied yet
 audit-copy-compliance,VelimirMueller/ai-development-skills,skills/landing/audit-copy-compliance,not copied yet
-build-landing-page,VelimirMueller/ai-development-skills,skills/landing/build-landing-page,not copied yet
-set-up-lead-capture,VelimirMueller/ai-development-skills,skills/landing/set-up-lead-capture,not copied yet
-set-up-seo,VelimirMueller/ai-development-skills,skills/landing/set-up-seo,not copied yet
-operate-airtable,VelimirMueller/ai-development-skills,skills/ops/operate-airtable,not copied yet
-operate-aws,VelimirMueller/ai-development-skills,skills/ops/operate-aws,not copied yet
-operate-azure,VelimirMueller/ai-development-skills,skills/ops/operate-azure,not copied yet
 operate-entra-and-exchange,VelimirMueller/ai-development-skills,skills/ops/operate-entra-and-exchange,not copied yet
-set-up-alerting,VelimirMueller/ai-development-skills,skills/ops/set-up-alerting,not copied yet
-app-intents,VelimirMueller/ai-development-skills,skills/swift/app-intents,not copied yet
-app-store-aso,VelimirMueller/ai-development-skills,skills/swift/app-store-aso,not copied yet
-app-store-changelog,VelimirMueller/ai-development-skills,skills/swift/app-store-changelog,not copied yet
 appkit-accessibility-auditor,VelimirMueller/ai-development-skills,skills/swift/appkit-accessibility-auditor,not copied yet
-appstore-review,VelimirMueller/ai-development-skills,skills/swift/appstore-review,not copied yet
 asc-ad-hoc-distribution,VelimirMueller/ai-development-skills,skills/swift/asc-ad-hoc-distribution,not copied yet
 asc-analytics-reports,VelimirMueller/ai-development-skills,skills/swift/asc-analytics-reports,not copied yet
-asc-app-create-ui,VelimirMueller/ai-development-skills,skills/swift/asc-app-create-ui,not copied yet
-asc-apple-ads,VelimirMueller/ai-development-skills,skills/swift/asc-apple-ads,not copied yet
-asc-aso-audit,VelimirMueller/ai-development-skills,skills/swift/asc-aso-audit,not copied yet
-asc-build-lifecycle,VelimirMueller/ai-development-skills,skills/swift/asc-build-lifecycle,not copied yet
-asc-cli-usage,VelimirMueller/ai-development-skills,skills/swift/asc-cli-usage,not copied yet
-asc-crash-triage,VelimirMueller/ai-development-skills,skills/swift/asc-crash-triage,not copied yet
-asc-id-resolver,VelimirMueller/ai-development-skills,skills/swift/asc-id-resolver,not copied yet
-asc-in-app-events,VelimirMueller/ai-development-skills,skills/swift/asc-in-app-events,not copied yet
-asc-localize-metadata,VelimirMueller/ai-development-skills,skills/swift/asc-localize-metadata,not copied yet
-asc-metadata-sync,VelimirMueller/ai-development-skills,skills/swift/asc-metadata-sync,not copied yet
-asc-notarization,VelimirMueller/ai-development-skills,skills/swift/asc-notarization,not copied yet
-asc-ppp-pricing,VelimirMueller/ai-development-skills,skills/swift/asc-ppp-pricing,not copied yet
-asc-release-flow,VelimirMueller/ai-development-skills,skills/swift/asc-release-flow,not copied yet
 asc-revenuecat-catalog-sync,VelimirMueller/ai-development-skills,skills/swift/asc-revenuecat-catalog-sync,not copied yet
 asc-screenshot-resize,VelimirMueller/ai-development-skills,skills/swift/asc-screenshot-resize,not copied yet
-asc-shots-pipeline,VelimirMueller/ai-development-skills,skills/swift/asc-shots-pipeline,not copied yet
-asc-signing-setup,VelimirMueller/ai-development-skills,skills/swift/asc-signing-setup,not copied yet
-asc-submission-health,VelimirMueller/ai-development-skills,skills/swift/asc-submission-health,not copied yet
 asc-subscription-localization,VelimirMueller/ai-development-skills,skills/swift/asc-subscription-localization,not copied yet
 asc-testflight-orchestration,VelimirMueller/ai-development-skills,skills/swift/asc-testflight-orchestration,not copied yet
-asc-wall-submit,VelimirMueller/ai-development-skills,skills/swift/asc-wall-submit,not copied yet
-asc-whats-new-writer,VelimirMueller/ai-development-skills,skills/swift/asc-whats-new-writer,not copied yet
-asc-workflow,VelimirMueller/ai-development-skills,skills/swift/asc-workflow,not copied yet
-asc-xcode-build,VelimirMueller/ai-development-skills,skills/swift/asc-xcode-build,not copied yet
-background-execution,VelimirMueller/ai-development-skills,skills/swift/background-execution,not copied yet
-core-data-expert,VelimirMueller/ai-development-skills,skills/swift/core-data-expert,not copied yet
-ios-accessibility,VelimirMueller/ai-development-skills,skills/swift/ios-accessibility,not copied yet
-ios-code-audit,VelimirMueller/ai-development-skills,skills/swift/ios-code-audit,not copied yet
-ios-simulator-skill,VelimirMueller/ai-development-skills,skills/swift/ios-simulator-skill,not copied yet
-observability,VelimirMueller/ai-development-skills,skills/swift/observability,not copied yet
 swift-accessibility-skill,VelimirMueller/ai-development-skills,skills/swift/swift-accessibility-skill,not copied yet
 swift-api-design-guidelines-skill,VelimirMueller/ai-development-skills,skills/swift/swift-api-design-guidelines-skill,not copied yet
 swift-architecture-skill,VelimirMueller/ai-development-skills,skills/swift/swift-architecture-skill,not copied yet
-swift-concurrency,VelimirMueller/ai-development-skills,skills/swift/swift-concurrency,not copied yet
 swift-concurrency-expert,VelimirMueller/ai-development-skills,skills/swift/swift-concurrency-expert,not copied yet
 swift-concurrency-pro,VelimirMueller/ai-development-skills,skills/swift/swift-concurrency-pro,not copied yet
-swift-focusengine-pro,VelimirMueller/ai-development-skills,skills/swift/swift-focusengine-pro,not copied yet
-swift-format-style,VelimirMueller/ai-development-skills,skills/swift/swift-format-style,not copied yet
 swift-security-expert,VelimirMueller/ai-development-skills,skills/swift/swift-security-expert,not copied yet
-swift-testing,VelimirMueller/ai-development-skills,skills/swift/swift-testing,not copied yet
-swift-testing-expert,VelimirMueller/ai-development-skills,skills/swift/swift-testing-expert,not copied yet
-swift-testing-pro,VelimirMueller/ai-development-skills,skills/swift/swift-testing-pro,not copied yet
 swiftdata-expert-skill,VelimirMueller/ai-development-skills,skills/swift/swiftdata-expert-skill,not copied yet
-swiftdata-pro,VelimirMueller/ai-development-skills,skills/swift/swiftdata-pro,not copied yet
-swiftdata-testing,VelimirMueller/ai-development-skills,skills/swift/swiftdata-testing,not copied yet
 swiftui-accessibility-auditor,VelimirMueller/ai-development-skills,skills/swift/swiftui-accessibility-auditor,not copied yet
 swiftui-design-principles,VelimirMueller/ai-development-skills,skills/swift/swiftui-design-principles,not copied yet
 swiftui-performance-audit,VelimirMueller/ai-development-skills,skills/swift/swiftui-performance-audit,not copied yet
-swiftui-pro,VelimirMueller/ai-development-skills,skills/swift/swiftui-pro,not copied yet
-swiftui-ui-patterns,VelimirMueller/ai-development-skills,skills/swift/swiftui-ui-patterns,not copied yet
-swiftui-view-refactor,VelimirMueller/ai-development-skills,skills/swift/swiftui-view-refactor,not copied yet
 uikit-accessibility-auditor,VelimirMueller/ai-development-skills,skills/swift/uikit-accessibility-auditor,not copied yet
-widgets,VelimirMueller/ai-development-skills,skills/swift/widgets,not copied yet
 writing-for-interfaces,VelimirMueller/ai-development-skills,skills/swift/writing-for-interfaces,not copied yet
 unstuck,velmlabs/unstuck,plugins/unstuck/skills/unstuck,not copied yet
 venice-api-keys,veniceai/skills,skills/venice-api-keys,not copied yet
@@ -1455,6 +1216,9 @@ agent-security-review,verosecurity/agent-security-plugins,plugins/vero-agent-sec
 allow-commands,verosecurity/agent-security-plugins,plugins/vero-agent-security/skills/allow-commands,not copied yet
 install-skill,verosecurity/agent-security-plugins,plugins/vero-agent-security/skills/install-skill,not copied yet
 ai-search-readiness,verpeak/ai-search-json-ld-templates,skills/ai-search-readiness,not copied yet
+quick-tasks-agent,Verridian-ai/life-os-Pulse-banner-generator,.claude/skills/quick-tasks-agent,SKILL.md has no name or description
+refactoring-agent,Verridian-ai/life-os-Pulse-banner-generator,.claude/skills/refactoring-agent,SKILL.md has no name or description
+research-agent,Verridian-ai/life-os-Pulse-banner-generator,.claude/skills/research-agent,SKILL.md has no name or description
 big-if-true,Verso-Lab/big-if-true-plugin,skills/big-if-true,not copied yet
 image-prompt,veryCoolTimo/imagegen-skills,skills/image-prompt,not copied yet
 ffca-architecture,VeryGoodOpenSource/vgv-ffca-plugin,skills/ffca-architecture,not copied yet
@@ -1479,7 +1243,6 @@ unslop,vforge/claude-marketplace,plugins/v/skills/unslop,not copied yet
 unslop-prose,vforge/claude-marketplace,plugins/v/skills/unslop-prose,not copied yet
 wtf,vforge/claude-marketplace,plugins/v/skills/wtf,not copied yet
 screenwriter-skill,Vi7QY/screenwriter-skill,.,not copied yet
-cgpilot,viamindev/cgPilot,skills/cgpilot,not copied yet
 handoff,vib795/agent-memory,skills/handoff,not copied yet
 recall,vib795/agent-memory,skills/recall,not copied yet
 remember,vib795/agent-memory,skills/remember,not copied yet
@@ -2025,6 +1788,7 @@ video-dataset,vidnavigator/skills,skills/video-dataset,not copied yet
 vidnavigator-api,vidnavigator/skills,skills/vidnavigator-api,not copied yet
 watch,vidnavigator/skills,skills/watch,not copied yet
 youtube-live,vidnavigator/skills,skills/youtube-live,not copied yet
+pptx-creating,VidyFoo/antigravity-skill-engine,.agent/skills/4-tools/pptx-creating,license does not clearly allow copying: Unrecognised
 enterprise-admin-ui,vietIT2002/enterprise-admin-ui,skills/enterprise-admin-ui,not copied yet
 in-this-town-story,viewgum/in-this-town-story-skill,skills/in-this-town-story,not copied yet
 skillshilp-create,ViGi-P/skillshilp,skills/skillshilp-create,not copied yet
@@ -2567,13 +2331,10 @@ blockreel,ViniciusNoetzold/mine-blockreel-skill,plugin/skills/blockreel,not copi
 blockreel-builds,ViniciusNoetzold/mine-blockreel-skill,plugin/skills/blockreel-builds,not copied yet
 blockreel-skins,ViniciusNoetzold/mine-blockreel-skill,plugin/skills/blockreel-skins,not copied yet
 blockreel-textures,ViniciusNoetzold/mine-blockreel-skill,plugin/skills/blockreel-textures,not copied yet
-publish-plugins,vinta/hal-9000,.agents/skills/publish-plugins,not copied yet
-upgrade-playbooks,vinta/hal-9000,.agents/skills/upgrade-playbooks,not copied yet
 audit-agent-settings,vinta/hal-9000,skills/audit-agent-settings,not copied yet
 best-practices,vinta/hal-9000,skills/best-practices,not copied yet
 commit,vinta/hal-9000,skills/commit,not copied yet
 difference,vinta/hal-9000,skills/difference,not copied yet
-enforce-agent-rules,vinta/hal-9000,skills/enforce-agent-rules,not copied yet
 fuck-over-engineering,vinta/hal-9000,skills/fuck-over-engineering,not copied yet
 pr,vinta/hal-9000,skills/pr,not copied yet
 prove-it,vinta/hal-9000,skills/prove-it,not copied yet
@@ -2581,7 +2342,6 @@ refactor-agents-md,vinta/hal-9000,skills/refactor-agents-md,not copied yet
 refactor-memory,vinta/hal-9000,skills/refactor-memory,not copied yet
 refactor-skill,vinta/hal-9000,skills/refactor-skill,not copied yet
 rethink,vinta/hal-9000,skills/rethink,not copied yet
-same-page,vinta/hal-9000,skills/same-page,not copied yet
 write-like-me,vinta/hal-9000,skills/write-like-me,not copied yet
 cc-tackle,VioletScar-Hui/cc-tackle,.,not copied yet
 graybeard,Virag-Koradiya/graybeard,skills/graybeard,not copied yet
@@ -2832,6 +2592,10 @@ resume-review,Viy1204/recruiting-copilot,skills/resume-review,not copied yet
 run,VizzleTF/claude-skills,plugins/critique/skills/run,not copied yet
 write,VizzleTF/claude-skills,plugins/technical-writing/skills/write,not copied yet
 obsidian,VizzleTF/claude-skills,plugins/vi-work/skills/obsidian,not copied yet
+auth-security,vjrivmon/Setup-Software-IA,.claude/skills/auth-security,SKILL.md has no name or description
+billing-saas,vjrivmon/Setup-Software-IA,.claude/skills/billing-saas,SKILL.md has no name or description
+parallel-integration,vjrivmon/Setup-Software-IA,.claude/skills/parallel-integration,SKILL.md has no name or description
+shape-up,vjrivmon/Setup-Software-IA,.claude/skills/shape-up,SKILL.md has no name or description
 code-comment,vkroz/taskman,plugins/tm/skills/code-comment,not copied yet
 code-commit,vkroz/taskman,plugins/tm/skills/code-commit,not copied yet
 code-review,vkroz/taskman,plugins/tm/skills/code-review,not copied yet
@@ -3131,5 +2895,40 @@ dashboard-upgrade,vvhybe/skills,skills/dashboard-upgrade,not copied yet
 dev-guide,vvhybe/skills,skills/dev-guide,not copied yet
 site-of-the-day,vvhybe/skills,skills/site-of-the-day,not copied yet
 user-manual,vvhybe/skills,skills/user-manual,not copied yet
+audit-github-backlog,vzakharov/muthur,.claude/skills/audit-github-backlog,SKILL.md has no name or description
+bootstrap-workflow-dispatch,vzakharov/muthur,.claude/skills/bootstrap-workflow-dispatch,SKILL.md has no name or description
+branch-rename,vzakharov/muthur,.claude/skills/branch-rename,SKILL.md has no name or description
+check-merge,vzakharov/muthur,.claude/skills/check-merge,SKILL.md has no name or description
+detemplate,vzakharov/muthur,.claude/skills/detemplate,SKILL.md has no name or description
+dry,vzakharov/muthur,.claude/skills/dry,SKILL.md has no name or description
+from-branch,vzakharov/muthur,.claude/skills/from-branch,SKILL.md has no name or description
+go,vzakharov/muthur,.claude/skills/go,SKILL.md has no name or description
+hotfix,vzakharov/muthur,.claude/skills/hotfix,SKILL.md has no name or description
+implement,vzakharov/muthur,.claude/skills/implement,SKILL.md has no name or description
+issue,vzakharov/muthur,.claude/skills/issue,SKILL.md has no name or description
+log-review,vzakharov/muthur,.claude/skills/log-review,SKILL.md has no name or description
+merge,vzakharov/muthur,.claude/skills/merge,SKILL.md has no name or description
+override-gh,vzakharov/muthur,.claude/skills/override-gh,SKILL.md has no name or description
+plainly,vzakharov/muthur,.claude/skills/plainly,SKILL.md has no name or description
+plan,vzakharov/muthur,.claude/skills/plan,SKILL.md has no name or description
+polish,vzakharov/muthur,.claude/skills/polish,SKILL.md has no name or description
+pr,vzakharov/muthur,.claude/skills/pr,SKILL.md has no name or description
+preview,vzakharov/muthur,.claude/skills/preview,SKILL.md has no name or description
+propose-issue,vzakharov/muthur,.claude/skills/propose-issue,SKILL.md has no name or description
+qa-checklist,vzakharov/muthur,.claude/skills/qa-checklist,SKILL.md has no name or description
+readonly-probe,vzakharov/muthur,.claude/skills/readonly-probe,SKILL.md has no name or description
+relay,vzakharov/muthur,.claude/skills/relay,SKILL.md has no name or description
+release,vzakharov/muthur,.claude/skills/release,SKILL.md has no name or description
+renumber-migration,vzakharov/muthur,.claude/skills/renumber-migration,SKILL.md has no name or description
+review-board,vzakharov/muthur,.claude/skills/review-board,SKILL.md has no name or description
+spinoff,vzakharov/muthur,.claude/skills/spinoff,SKILL.md has no name or description
+squash-message,vzakharov/muthur,.claude/skills/squash-message,SKILL.md has no name or description
+sync-branch,vzakharov/muthur,.claude/skills/sync-branch,SKILL.md has no name or description
+take-issue,vzakharov/muthur,.claude/skills/take-issue,SKILL.md has no name or description
+task,vzakharov/muthur,.claude/skills/task,SKILL.md has no name or description
+tend-prose,vzakharov/muthur,.claude/skills/tend-prose,SKILL.md has no name or description
+test-on-gh,vzakharov/muthur,.claude/skills/test-on-gh,SKILL.md has no name or description
+update-muthur,vzakharov/muthur,.claude/skills/update-muthur,SKILL.md has no name or description
+watch-ci,vzakharov/muthur,.claude/skills/watch-ci,SKILL.md has no name or description
 dejiny-domu,vzoha/dejiny-domu-skill,skills/dejiny-domu,not copied yet
 dotnet-48-master-architect,vzubcu/dotnet-48-master-architect-skill,.claude/skills/dotnet-48-master-architect,not copied yet

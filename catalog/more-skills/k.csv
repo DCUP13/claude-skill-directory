@@ -11,43 +11,11 @@ context,k1p1l0/claude-telegram-supercharged,skills/context,not copied yet
 daemon,k1p1l0/claude-telegram-supercharged,skills/daemon,not copied yet
 monitor,k1p1l0/claude-telegram-supercharged,skills/monitor,not copied yet
 update,k1p1l0/claude-telegram-supercharged,skills/update,not copied yet
-writing-handoffs,k45sle/Claude-auto-pause,skills/writing-handoffs,not copied yet
 orchestrate,k8adev/aiwkf,plugins/agents/skills/orchestrate,"not copied yet, repo has no license file"
 issue-close,k8adev/aiwkf,plugins/linear/skills/issue-close,"not copied yet, repo has no license file"
 issue-create,k8adev/aiwkf,plugins/linear/skills/issue-create,"not copied yet, repo has no license file"
 issue-update,k8adev/aiwkf,plugins/linear/skills/issue-update,"not copied yet, repo has no license file"
 project-update,k8adev/aiwkf,plugins/linear/skills/project-update,"not copied yet, repo has no license file"
-k8s-aks-troubleshooting,k8s-servant/k8s-skills,skills/k8s-aks-troubleshooting,not copied yet
-k8s-api-troubleshooting,k8s-servant/k8s-skills,skills/k8s-api-troubleshooting,not copied yet
-k8s-argocd-troubleshooting,k8s-servant/k8s-skills,skills/k8s-argocd-troubleshooting,not copied yet
-k8s-autoscaling-troubleshooting,k8s-servant/k8s-skills,skills/k8s-autoscaling-troubleshooting,not copied yet
-k8s-cert-manager-troubleshooting,k8s-servant/k8s-skills,skills/k8s-cert-manager-troubleshooting,not copied yet
-k8s-cilium-troubleshooting,k8s-servant/k8s-skills,skills/k8s-cilium-troubleshooting,not copied yet
-k8s-cloudnative-pg-troubleshooting,k8s-servant/k8s-skills,skills/k8s-cloudnative-pg-troubleshooting,not copied yet
-k8s-cluster-review,k8s-servant/k8s-skills,skills/k8s-cluster-review,not copied yet
-k8s-coredns-troubleshooting,k8s-servant/k8s-skills,skills/k8s-coredns-troubleshooting,not copied yet
-k8s-envoy-gateway-troubleshooting,k8s-servant/k8s-skills,skills/k8s-envoy-gateway-troubleshooting,not copied yet
-k8s-envoy-troubleshooting,k8s-servant/k8s-skills,skills/k8s-envoy-troubleshooting,not copied yet
-k8s-external-secrets-troubleshooting,k8s-servant/k8s-skills,skills/k8s-external-secrets-troubleshooting,not copied yet
-k8s-fluent-bit-troubleshooting,k8s-servant/k8s-skills,skills/k8s-fluent-bit-troubleshooting,not copied yet
-k8s-flux-troubleshooting,k8s-servant/k8s-skills,skills/k8s-flux-troubleshooting,not copied yet
-k8s-gatekeeper-troubleshooting,k8s-servant/k8s-skills,skills/k8s-gatekeeper-troubleshooting,not copied yet
-k8s-gateway-api-troubleshooting,k8s-servant/k8s-skills,skills/k8s-gateway-api-troubleshooting,not copied yet
-k8s-grafana-troubleshooting,k8s-servant/k8s-skills,skills/k8s-grafana-troubleshooting,not copied yet
-k8s-helm-troubleshooting,k8s-servant/k8s-skills,skills/k8s-helm-troubleshooting,not copied yet
-k8s-istio-troubleshooting,k8s-servant/k8s-skills,skills/k8s-istio-troubleshooting,not copied yet
-k8s-kyverno-troubleshooting,k8s-servant/k8s-skills,skills/k8s-kyverno-troubleshooting,not copied yet
-k8s-loki-troubleshooting,k8s-servant/k8s-skills,skills/k8s-loki-troubleshooting,not copied yet
-k8s-network-troubleshooting,k8s-servant/k8s-skills,skills/k8s-network-troubleshooting,not copied yet
-k8s-node-troubleshooting,k8s-servant/k8s-skills,skills/k8s-node-troubleshooting,not copied yet
-k8s-opentelemetry-collector-troubleshooting,k8s-servant/k8s-skills,skills/k8s-opentelemetry-collector-troubleshooting,not copied yet
-k8s-prometheus-troubleshooting,k8s-servant/k8s-skills,skills/k8s-prometheus-troubleshooting,not copied yet
-k8s-rbac-troubleshooting,k8s-servant/k8s-skills,skills/k8s-rbac-troubleshooting,not copied yet
-k8s-storage-troubleshooting,k8s-servant/k8s-skills,skills/k8s-storage-troubleshooting,not copied yet
-k8s-triage,k8s-servant/k8s-skills,skills/k8s-triage,not copied yet
-k8s-upgrade-readiness,k8s-servant/k8s-skills,skills/k8s-upgrade-readiness,not copied yet
-k8s-velero-troubleshooting,k8s-servant/k8s-skills,skills/k8s-velero-troubleshooting,not copied yet
-k8s-workload-troubleshooting,k8s-servant/k8s-skills,skills/k8s-workload-troubleshooting,not copied yet
 broken-skill,kabirnarang39/skillci,editors/vscode/test-fixtures/broken-skill,not copied yet
 clean-skill,kabirnarang39/skillci,editors/vscode/test-fixtures/clean-skill,not copied yet
 skill-with-referenced-issue,kabirnarang39/skillci,editors/vscode/test-fixtures/skill-with-referenced-issue,not copied yet
@@ -655,7 +623,6 @@ mod-builder,karanb192/claude-code-mods,plugins/mod-builder/skills/mod-builder,no
 itr-wala,karanb192/itr-wala,skills/itr-wala,not copied yet
 pvr-inox-radar,karanb192/pvr-inox-radar,skills/pvr-inox-radar,not copied yet
 remotion-best-practices,Karanjot786/agent-skills-cli,.agent/skills/remotion-best-practices,not copied yet
-deep-researcher,Karanjot786/agent-skills-cli,skills/deep-researcher,not copied yet
 test-skill,Karanjot786/agent-skills-cli,skills/test-skill,not copied yet
 skill-triage,karankumar24/skill-triage,skills/skill-triage,not copied yet
 one-take-skill,KaranO-Dev/one-take-skill,.,not copied yet
@@ -695,10 +662,7 @@ website-brand-kit,karero/croftweaver,skills/website-brand-kit,not copied yet
 website-contact-form,karero/croftweaver,skills/website-contact-form,not copied yet
 website-content-guide,karero/croftweaver,skills/website-content-guide,not copied yet
 website-design-system,karero/croftweaver,skills/website-design-system,not copied yet
-website-hero-carousel,karero/croftweaver,skills/website-hero-carousel,not copied yet
-website-launch-check,karero/croftweaver,skills/website-launch-check,not copied yet
 website-motion,karero/croftweaver,skills/website-motion,not copied yet
-website-new-page,karero/croftweaver,skills/website-new-page,not copied yet
 website-permissions,karero/croftweaver,skills/website-permissions,not copied yet
 website-positioning,karero/croftweaver,skills/website-positioning,not copied yet
 website-positioning-check,karero/croftweaver,skills/website-positioning-check,not copied yet
@@ -857,7 +821,6 @@ spec,KashZod/devloop,plugins/devloop/skills/spec,"not copied yet, repo has no li
 earworm,kasiablaszczyk114-afk/earworm,earworm,not copied yet
 research-ideation,kasoob/research-ideation,research-ideation,not copied yet
 apply-to-jobs,kasovy/neverapply-mcp,skills/apply-to-jobs,not copied yet
-find-jobs,kasovy/neverapply-mcp,skills/find-jobs,not copied yet
 track-applications,kasovy/neverapply-mcp,skills/track-applications,not copied yet
 claude-audit-20,kasparovabi/claude-audit-20,.,not copied yet
 guard-20,kasparovabi/claude-audit-20,guard-20,not copied yet
@@ -943,6 +906,8 @@ wt-merge,kawase1295/wt,skills/wt-merge,not copied yet
 wt-pm,kawase1295/wt,skills/wt-pm,not copied yet
 wt-review,kawase1295/wt,skills/wt-review,not copied yet
 wt-split,kawase1295/wt,skills/wt-split,not copied yet
+seo,KAYANSTOR/kayan-skill,07-SEO-Marketing/claude-seo/skills/seo,license does not clearly allow copying: Unrecognised
+claude-seo--seo,KAYANSTOR/kayan-skill,upstream-addons/claude-seo/skills/seo,license does not clearly allow copying: Unrecognised
 reimagine-it,Kayforkind/reimagine-it,skills/reimagine-it,not copied yet
 audit,Kayforkind/reimagine-it,skills/reimagine-it/audit,not copied yet
 extract,Kayforkind/reimagine-it,skills/reimagine-it/extract,not copied yet
@@ -1005,32 +970,6 @@ lead,kchojn/claude-code-tradecraft,skills/lead,not copied yet
 pr-review,kchojn/claude-code-tradecraft,skills/pr-review,not copied yet
 pr-review-watch,kchojn/claude-code-tradecraft,skills/pr-review-watch,not copied yet
 claude-code-1password-skill,kcmadden/claude-code-1password-skill,.,not copied yet
-investment-decision,KCNyu/clawock,examples/dsh/packages/clawock-dsh/skills/investment-decision,not copied yet
-openclaw,KCNyu/clawock,examples/openclaw,not copied yet
-clawock,KCNyu/clawock,examples/openclaw-skills/clawock,not copied yet
-clawock-agent-workbench,KCNyu/clawock,examples/openclaw-skills/clawock-agent-workbench,not copied yet
-clawock-daily-brief,KCNyu/clawock,examples/openclaw-skills/clawock-daily-brief,not copied yet
-clawock-earnings-review,KCNyu/clawock,examples/openclaw-skills/clawock-earnings-review,not copied yet
-clawock-entry-gate,KCNyu/clawock,examples/openclaw-skills/clawock-entry-gate,not copied yet
-clawock-hk-stock-analysis,KCNyu/clawock,examples/openclaw-skills/clawock-hk-stock-analysis,not copied yet
-clawock-portfolio-risk-review,KCNyu/clawock,examples/openclaw-skills/clawock-portfolio-risk-review,not copied yet
-clawock-portfolio-swarm-review,KCNyu/clawock,examples/openclaw-skills/clawock-portfolio-swarm-review,not copied yet
-clawock-strategy-lab,KCNyu/clawock,examples/openclaw-skills/clawock-strategy-lab,not copied yet
-clawock-us-stock-analysis,KCNyu/clawock,examples/openclaw-skills/clawock-us-stock-analysis,not copied yet
-shared-memory,KCNyu/clawock,ops/host/shared-memory,not copied yet
-daily-deep-brief,KCNyu/clawock,skills/daily-deep-brief,not copied yet
-earnings-review,KCNyu/clawock,skills/earnings-review,not copied yet
-entry-gate,KCNyu/clawock,skills/entry-gate,not copied yet
-hk-stock-analysis,KCNyu/clawock,skills/hk-stock-analysis,not copied yet
-openclaw-tune,KCNyu/clawock,skills/openclaw-tune,not copied yet
-openclaw-upgrade,KCNyu/clawock,skills/openclaw-upgrade,not copied yet
-portfolio-risk-review,KCNyu/clawock,skills/portfolio-risk-review,not copied yet
-portfolio-swarm-review,KCNyu/clawock,skills/portfolio-swarm-review,not copied yet
-scrapling,KCNyu/clawock,skills/scrapling,not copied yet
-serenity-skill,KCNyu/clawock,skills/serenity-skill,not copied yet
-tavily-search,KCNyu/clawock,skills/tavily-search,not copied yet
-us-stock-analysis,KCNyu/clawock,skills/us-stock-analysis,not copied yet
-investment-decision,KCNyu/clawock,src/clawock/workflows/packs/investment-decision,not copied yet
 clean-up,kcsujeet/kc-claude-kit,plugins/kc-dev/skills/clean-up,"not copied yet, repo has no license file"
 comment-on-pr,kcsujeet/kc-claude-kit,plugins/kc-dev/skills/comment-on-pr,"not copied yet, repo has no license file"
 debug,kcsujeet/kc-claude-kit,plugins/kc-dev/skills/debug,"not copied yet, repo has no license file"
@@ -1158,12 +1097,6 @@ rules,keepplain/keepplain-plugin,skills/rules,not copied yet
 share,keepplain/keepplain-plugin,skills/share,not copied yet
 use,keepplain/keepplain-plugin,skills/use,not copied yet
 web-skill,keepplain/keepplain-plugin,web-skill,not copied yet
-app-session-bridge,keicodex/rea-bridge,skills/app-session-bridge,not copied yet
-bridge-verification,keicodex/rea-bridge,skills/bridge-verification,not copied yet
-cli-ide-to-openai,keicodex/rea-bridge,skills/cli-ide-to-openai,not copied yet
-rea-bridge-triage,keicodex/rea-bridge,skills/rea-bridge-triage,not copied yet
-signature-and-captcha,keicodex/rea-bridge,skills/signature-and-captcha,not copied yet
-webchat-to-openai,keicodex/rea-bridge,skills/webchat-to-openai,not copied yet
 gtm-company-enrichment,keinsaasforever/gtm-pipeline-skills,skills/gtm-company-enrichment,not copied yet
 gtm-company-search,keinsaasforever/gtm-pipeline-skills,skills/gtm-company-search,not copied yet
 gtm-contact-filter,keinsaasforever/gtm-pipeline-skills,skills/gtm-contact-filter,not copied yet
@@ -1228,14 +1161,7 @@ lead,keli-wen/agy-staff,skills/lead,not copied yet
 researcher,keli-wen/agy-staff,skills/researcher,not copied yet
 reviewer,keli-wen/agy-staff,skills/reviewer,not copied yet
 staffer,keli-wen/agy-staff,skills/staffer,not copied yet
-agy,keli-wen/cospan,skills/agy,not copied yet
-claude,keli-wen/cospan,skills/claude,not copied yet
-codex,keli-wen/cospan,skills/codex,not copied yet
 delegate,keli-wen/cospan,skills/delegate,not copied yet
-dsh,keli-wen/cospan,skills/dsh,not copied yet
-flow,keli-wen/cospan,skills/flow,not copied yet
-grok,keli-wen/cospan,skills/grok,not copied yet
-jobs,keli-wen/cospan,skills/jobs,not copied yet
 noesis-tutorial,Kelinop/noesis-tutorial,.,not copied yet
 choosing-agent-models,Kelonwai/claude-skills,skills/choosing-agent-models,not copied yet
 testing-with-synthetic-users,Kelonwai/claude-skills,skills/testing-with-synthetic-users,not copied yet
@@ -1582,7 +1508,6 @@ chronology,kevanwee/chronology,.,not copied yet
 citecheck,kevanwee/citecheck,.,not copied yet
 oblig-register,kevanwee/oblig-register,.,not copied yet
 playbook-as-code,kevanwee/playbook-as-code,.,not copied yet
-singapore-legal-research,kevanwee/sg-legalresearch-skill,skills/singapore-legal-research,not copied yet
 alternatives,kevanwee/somnoire,skills/alternatives,not copied yet
 challenge,kevanwee/somnoire,skills/challenge,not copied yet
 document-set,kevanwee/somnoire,skills/document-set,not copied yet
@@ -1595,32 +1520,6 @@ plain-language,kevanwee/somnoire,skills/plain-language,not copied yet
 stack-guide,kevanwee/somnoire,skills/stack-guide,not copied yet
 trace-position,kevanwee/somnoire,skills/trace-position,not copied yet
 visual-brief,kevanwee/somnoire,skills/visual-brief,not copied yet
-upstream-port,kevin-2023-code/job-agent,.claude/skills/upstream-port,not copied yet
-job-agent,kevin-2023-code/job-agent,plugins/claude/skills/job-agent,not copied yet
-job-apply,kevin-2023-code/job-agent,plugins/claude/skills/job-apply,not copied yet
-job-scan,kevin-2023-code/job-agent,plugins/claude/skills/job-scan,not copied yet
-job-setup,kevin-2023-code/job-agent,plugins/claude/skills/job-setup,not copied yet
-job-agent,kevin-2023-code/job-agent,skills/job-agent,not copied yet
-job-apply,kevin-2023-code/job-agent,skills/job-apply,not copied yet
-job-compare,kevin-2023-code/job-agent,skills/job-compare,not copied yet
-job-evaluate,kevin-2023-code/job-agent,skills/job-evaluate,not copied yet
-job-followup,kevin-2023-code/job-agent,skills/job-followup,not copied yet
-job-insights,kevin-2023-code/job-agent,skills/job-insights,not copied yet
-job-learn,kevin-2023-code/job-agent,skills/job-learn,not copied yet
-job-offer,kevin-2023-code/job-agent,skills/job-offer,not copied yet
-job-outreach,kevin-2023-code/job-agent,skills/job-outreach,not copied yet
-job-pitch,kevin-2023-code/job-agent,skills/job-pitch,not copied yet
-job-practice,kevin-2023-code/job-agent,skills/job-practice,not copied yet
-job-prep,kevin-2023-code/job-agent,skills/job-prep,not copied yet
-job-profile,kevin-2023-code/job-agent,skills/job-profile,not copied yet
-job-research,kevin-2023-code/job-agent,skills/job-research,not copied yet
-job-retro,kevin-2023-code/job-agent,skills/job-retro,not copied yet
-job-run,kevin-2023-code/job-agent,skills/job-run,not copied yet
-job-scan,kevin-2023-code/job-agent,skills/job-scan,not copied yet
-job-setup,kevin-2023-code/job-agent,skills/job-setup,not copied yet
-job-sync,kevin-2023-code/job-agent,skills/job-sync,not copied yet
-job-tailor,kevin-2023-code/job-agent,skills/job-tailor,not copied yet
-job-track,kevin-2023-code/job-agent,skills/job-track,not copied yet
 codex-collab,Kevin7Qi/codex-collab,.,not copied yet
 codex-skill,Kevin7Qi/codex-collab,codex-skill,not copied yet
 storyboard-scene-pipeline-skill,kevinchin12/storyboard-director,storyboard-scene-pipeline-skill,not copied yet
@@ -2928,7 +2827,6 @@ postmortem,kiemtn-98/cc-ai-stack,plugins/cc/skills/postmortem,not copied yet
 scaffold,kiemtn-98/cc-ai-stack,plugins/cc/skills/scaffold,not copied yet
 ui,kiemtn-98/cc-ai-stack,plugins/cc/skills/ui,not copied yet
 general-readme-skill,KieranGao/general-readme-skill,.,not copied yet
-readme-update-skill,KieranGao/general-readme-skill,side-skills/readme-update-skill,not copied yet
 anti-ai-writing,kierstenicy452/anti-ai-writing,skills/anti-ai-writing,not copied yet
 kijito-catch-up,KijitoAI/kijito-tools,plugins/kijito/skills/kijito-catch-up,not copied yet
 kijito-qa-gate,KijitoAI/kijito-tools,plugins/kijito/skills/kijito-qa-gate,not copied yet
@@ -2960,42 +2858,6 @@ visual-qa,KILN-skills/kiln,skills/visual-qa,not copied yet
 web-3d,KILN-skills/kiln,skills/web-3d,not copied yet
 web-performance,KILN-skills/kiln,skills/web-performance,not copied yet
 website-visual-inspector,KILN-skills/kiln,skills/website-visual-inspector,not copied yet
-duo-accessibility,Kimeur/duology,plugins/duology-design/skills/duo-accessibility,not copied yet
-duo-design-review,Kimeur/duology,plugins/duology-design/skills/duo-design-review,not copied yet
-duo-design-system,Kimeur/duology,plugins/duology-design/skills/duo-design-system,not copied yet
-duo-ergonomics,Kimeur/duology,plugins/duology-design/skills/duo-ergonomics,not copied yet
-duo-patterns,Kimeur/duology,plugins/duology-design/skills/duo-patterns,not copied yet
-duo-postures,Kimeur/duology,plugins/duology-design/skills/duo-postures,not copied yet
-duo-shared-screen,Kimeur/duology,plugins/duology-design/skills/duo-shared-screen,not copied yet
-duo-transitions,Kimeur/duology,plugins/duology-design/skills/duo-transitions,not copied yet
-duo-app-intents,Kimeur/duology,plugins/duology-features/skills/duo-app-intents,not copied yet
-duo-camera,Kimeur/duology,plugins/duology-features/skills/duo-camera,not copied yet
-duo-games,Kimeur/duology,plugins/duology-features/skills/duo-games,not copied yet
-duo-intelligence,Kimeur/duology,plugins/duology-features/skills/duo-intelligence,not copied yet
-duo-media,Kimeur/duology,plugins/duology-features/skills/duo-media,not copied yet
-duo-reading,Kimeur/duology,plugins/duology-features/skills/duo-reading,not copied yet
-duo-swiftui-27,Kimeur/duology,plugins/duology-features/skills/duo-swiftui-27,not copied yet
-duo-system-surfaces,Kimeur/duology,plugins/duology-features/skills/duo-system-surfaces,not copied yet
-recipe-camera-studio,Kimeur/duology,plugins/duology-recipes/skills/recipe-camera-studio,not copied yet
-recipe-finance-dashboard,Kimeur/duology,plugins/duology-recipes/skills/recipe-finance-dashboard,not copied yet
-recipe-kids-learning,Kimeur/duology,plugins/duology-recipes/skills/recipe-kids-learning,not copied yet
-recipe-media-player,Kimeur/duology,plugins/duology-recipes/skills/recipe-media-player,not copied yet
-recipe-notes-ai,Kimeur/duology,plugins/duology-recipes/skills/recipe-notes-ai,not copied yet
-recipe-reader,Kimeur/duology,plugins/duology-recipes/skills/recipe-reader,not copied yet
-recipe-shop,Kimeur/duology,plugins/duology-recipes/skills/recipe-shop,not copied yet
-recipe-two-player-game,Kimeur/duology,plugins/duology-recipes/skills/recipe-two-player-game,not copied yet
-duo-app-store,Kimeur/duology,plugins/duology-ship/skills/duo-app-store,not copied yet
-duo-lint,Kimeur/duology,plugins/duology-ship/skills/duo-lint,not copied yet
-duo-migrate,Kimeur/duology,plugins/duology-ship/skills/duo-migrate,not copied yet
-duo-performance,Kimeur/duology,plugins/duology-ship/skills/duo-performance,not copied yet
-duo-pose-matrix,Kimeur/duology,plugins/duology-ship/skills/duo-pose-matrix,not copied yet
-duo-testing,Kimeur/duology,plugins/duology-ship/skills/duo-testing,not copied yet
-duo-continuity,Kimeur/duology,plugins/duology/skills/duo-continuity,not copied yet
-duo-layout,Kimeur/duology,plugins/duology/skills/duo-layout,not copied yet
-duo-navigation,Kimeur/duology,plugins/duology/skills/duo-navigation,not copied yet
-duo-scenes,Kimeur/duology,plugins/duology/skills/duo-scenes,not copied yet
-duo-setup,Kimeur/duology,plugins/duology/skills/duo-setup,not copied yet
-duo-start,Kimeur/duology,plugins/duology/skills/duo-start,not copied yet
 pixel-explainer,Kimeur/motion-launch-videos,experimental/pixel-explainer,not copied yet
 motion-3d,Kimeur/motion-launch-videos,plugins/motion-launch-videos/skills/motion-3d,not copied yet
 motion-captions,Kimeur/motion-launch-videos,plugins/motion-launch-videos/skills/motion-captions,not copied yet
@@ -3067,6 +2929,7 @@ portfolio,kimsanguine/hplan,operate/skills/portfolio,not copied yet
 reliability,kimsanguine/hplan,operate/skills/reliability,not copied yet
 news-from-discussions,kimsb2429/deep-dive-skill,news-from-discussions,not copied yet
 secret-guard,kimsb2429/deep-dive-skill,secret-guard,not copied yet
+kim-decision,KimYx0207/Kim_Service,skills/kim-decision,license does not clearly allow copying: Apache-2.0/Unrecognised/MIT-0
 kinetic-video,kineticvideo/kinetic-skill,skills/kinetic-video,not copied yet
 agent-arena,kingkingburger/plugin-mh,skills/agent-arena,"not copied yet, repo has no license file"
 ai-slop-cleaner,kingkingburger/plugin-mh,skills/ai-slop-cleaner,"not copied yet, repo has no license file"
@@ -3085,24 +2948,11 @@ go,kingkongqn4444/agent-crew,skills/go,not copied yet
 video-shotcraft-dsh,kingselyjoe/video-shotcraft-dsh,.,not copied yet
 kin,kinlab-ai/kin-plugin,skills/kin,not copied yet
 kin-accounts,kinlab-ai/kin-plugin,skills/kin-accounts,not copied yet
-ask-matt,kinlace/parent-recap,.agents/skills/ask-matt,not copied yet
 code-review,kinlace/parent-recap,.agents/skills/code-review,not copied yet
-diagnosing-bugs,kinlace/parent-recap,.agents/skills/diagnosing-bugs,not copied yet
 domain-modeling,kinlace/parent-recap,.agents/skills/domain-modeling,not copied yet
 grilling,kinlace/parent-recap,.agents/skills/grilling,not copied yet
-handoff,kinlace/parent-recap,.agents/skills/handoff,not copied yet
-implement,kinlace/parent-recap,.agents/skills/implement,not copied yet
 improve-codebase-architecture,kinlace/parent-recap,.agents/skills/improve-codebase-architecture,not copied yet
-resolving-merge-conflicts,kinlace/parent-recap,.agents/skills/resolving-merge-conflicts,not copied yet
-setup-matt-pocock-skills,kinlace/parent-recap,.agents/skills/setup-matt-pocock-skills,not copied yet
-tdd,kinlace/parent-recap,.agents/skills/tdd,not copied yet
-teach,kinlace/parent-recap,.agents/skills/teach,not copied yet
-to-tickets,kinlace/parent-recap,.agents/skills/to-tickets,not copied yet
-triage,kinlace/parent-recap,.agents/skills/triage,not copied yet
-wait-what,kinlace/parent-recap,.agents/skills/wait-what,not copied yet
-wayfinder,kinlace/parent-recap,.agents/skills/wayfinder,not copied yet
 verify,kinlace/parent-recap,.claude/skills/verify,not copied yet
-parent-recap,kinlace/parent-recap,agent-skills/parent-recap,not copied yet
 manage,kinlace/parent-recap,skills/manage,not copied yet
 setup,kinlace/parent-recap,skills/setup,not copied yet
 acceptance,kinleyrabgay/cox-factory,ba/skills/acceptance,not copied yet
@@ -3383,33 +3233,8 @@ schreibe-in-meinem-stil,kiwissenorg-skills/claude-skills,skills/schreibe-in-mein
 skill-center,kiwissenorg-skills/claude-skills,skills/skill-center,not copied yet
 verblenden-skill,kiwissenorg-skills/claude-skills,skills/verblenden-skill,not copied yet
 jev-bookkeeper,kjagsadvisors/jev-bookkeeper,skills/jev-bookkeeper,not copied yet
-account-appeal,kjagsadvisors/keeran.ai,account-appeal,not copied yet
-astra-lip-reader,kjagsadvisors/keeran.ai,astra-lip-reader,not copied yet
-cartoon-ad,kjagsadvisors/keeran.ai,cartoon-ad,not copied yet
-control-center,kjagsadvisors/keeran.ai,control-center,not copied yet
-cut-notes,kjagsadvisors/keeran.ai,cut-notes,not copied yet
-family-video-game,kjagsadvisors/keeran.ai,family-video-game,not copied yet
-flight-year,kjagsadvisors/keeran.ai,flight-year,not copied yet
-football-film-study,kjagsadvisors/keeran.ai,football-film-study,not copied yet
-golf-swing,kjagsadvisors/keeran.ai,golf-swing,not copied yet
-hand-to-foot,kjagsadvisors/keeran.ai,hand-to-foot,not copied yet
-hormozi-lead-magnet,kjagsadvisors/keeran.ai,hormozi-lead-magnet,not copied yet
 hormozi-vsl,kjagsadvisors/keeran.ai,hormozi-vsl,not copied yet
-house-edit,kjagsadvisors/keeran.ai,house-edit,not copied yet
-in-this-town,kjagsadvisors/keeran.ai,in-this-town,not copied yet
-launch-film,kjagsadvisors/keeran.ai,launch-film,not copied yet
 launch-video,kjagsadvisors/keeran.ai,launch-video,not copied yet
-link-edit,kjagsadvisors/keeran.ai,link-edit,not copied yet
-manychat-reel,kjagsadvisors/keeran.ai,manychat-reel,not copied yet
-match-frame,kjagsadvisors/keeran.ai,match-frame,not copied yet
-media-kit,kjagsadvisors/keeran.ai,media-kit,not copied yet
-rank-your-name,kjagsadvisors/keeran.ai,rank-your-name,not copied yet
-reconstruct-document,kjagsadvisors/keeran.ai,reconstruct-document,not copied yet
-reverse-growth,kjagsadvisors/keeran.ai,reverse-growth,not copied yet
-reverse-video,kjagsadvisors/keeran.ai,reverse-video,not copied yet
-screen-hop,kjagsadvisors/keeran.ai,screen-hop,not copied yet
-voice-studio,kjagsadvisors/keeran.ai,voice-studio,not copied yet
-window-visualizer,kjagsadvisors/keeran.ai,window-visualizer,not copied yet
 verify,kjgarza/marketplace-claude,.claude/skills/verify,not copied yet
 event-sources,kjgarza/marketplace-claude,plugins/berlin-events/skills/event-sources,not copied yet
 find-events,kjgarza/marketplace-claude,plugins/berlin-events/skills/find-events,not copied yet
@@ -3537,26 +3362,20 @@ haftung-maengel-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,agb-recht-prue
 handel-dienstleistung-verein-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,agb-recht-pruefer/skills/handel-dienstleistung-verein-bearbeiten,not copied yet
 inhaltskontrolle-rechtsfolgen-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,agb-recht-pruefer/skills/inhaltskontrolle-rechtsfolgen-bearbeiten,not copied yet
 juristischer-argumentationskern,Klotzkette/claude-fuer-deutsches-recht,agb-recht-pruefer/skills/juristischer-argumentationskern,not copied yet
-kaltstart-triage,Klotzkette/claude-fuer-deutsches-recht,agb-recht-pruefer/skills/kaltstart-triage,not copied yet
 laufzeit-vertragsende-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,agb-recht-pruefer/skills/laufzeit-vertragsende-bearbeiten,not copied yet
 leistung-mitwirkung-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,agb-recht-pruefer/skills/leistung-mitwirkung-bearbeiten,not copied yet
 preis-zahlung-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,agb-recht-pruefer/skills/preis-zahlung-bearbeiten,not copied yet
 rechtswahl-international-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,agb-recht-pruefer/skills/rechtswahl-international-bearbeiten,not copied yet
 rolle-anwendungsbereich-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,agb-recht-pruefer/skills/rolle-anwendungsbereich-bearbeiten,not copied yet
 sicherheit-abtretung-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,agb-recht-pruefer/skills/sicherheit-abtretung-bearbeiten,not copied yet
-agb-auftrag-klaeren,Klotzkette/claude-fuer-deutsches-recht,agb-werkstatt/skills/agb-auftrag-klaeren,not copied yet
 agb-bank-zahlungsverkehr,Klotzkette/claude-fuer-deutsches-recht,agb-werkstatt/skills/agb-bank-zahlungsverkehr,not copied yet
 agb-darlehen-finanzierung,Klotzkette/claude-fuer-deutsches-recht,agb-werkstatt/skills/agb-darlehen-finanzierung,not copied yet
 agb-endfassung-einfuehren,Klotzkette/claude-fuer-deutsches-recht,agb-werkstatt/skills/agb-endfassung-einfuehren,not copied yet
-agb-haftung-maengel,Klotzkette/claude-fuer-deutsches-recht,agb-werkstatt/skills/agb-haftung-maengel,not copied yet
 agb-handel-eigentumsvorbehalt,Klotzkette/claude-fuer-deutsches-recht,agb-werkstatt/skills/agb-handel-eigentumsvorbehalt,not copied yet
 agb-hauptproblem-loesen,Klotzkette/claude-fuer-deutsches-recht,agb-werkstatt/skills/agb-hauptproblem-loesen,not copied yet
 agb-preise-laufzeit-aenderung,Klotzkette/claude-fuer-deutsches-recht,agb-werkstatt/skills/agb-preise-laufzeit-aenderung,not copied yet
 agb-rechtsprechung-abgleichen,Klotzkette/claude-fuer-deutsches-recht,agb-werkstatt/skills/agb-rechtsprechung-abgleichen,not copied yet
 agb-reparatur-werkstatt,Klotzkette/claude-fuer-deutsches-recht,agb-werkstatt/skills/agb-reparatur-werkstatt,not copied yet
-agb-webshop-checkout,Klotzkette/claude-fuer-deutsches-recht,agb-werkstatt/skills/agb-webshop-checkout,not copied yet
-akte-anlegen,Klotzkette/claude-fuer-deutsches-recht,aktenanleger/skills/akte-anlegen,not copied yet
-amt-oder-mandat-klaeren,Klotzkette/claude-fuer-deutsches-recht,aktenanleger/skills/amt-oder-mandat-klaeren,not copied yet
 beteiligte-und-vertretung-erfassen,Klotzkette/claude-fuer-deutsches-recht,aktenanleger/skills/beteiligte-und-vertretung-erfassen,not copied yet
 eingang-und-fristen-sichern,Klotzkette/claude-fuer-deutsches-recht,aktenanleger/skills/eingang-und-fristen-sichern,not copied yet
 forderungsvorgang-anlegen,Klotzkette/claude-fuer-deutsches-recht,aktenanleger/skills/forderungsvorgang-anlegen,not copied yet
@@ -3636,7 +3455,6 @@ arbeitsprodukt-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,apothekenrecht/
 betrieb-und-rolle-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,apothekenrecht/skills/betrieb-und-rolle-bearbeiten,not copied yet
 betriebsablauf-und-nachweis-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,apothekenrecht/skills/betriebsablauf-und-nachweis-bearbeiten,not copied yet
 juristischer-argumentationskern,Klotzkette/claude-fuer-deutsches-recht,apothekenrecht/skills/juristischer-argumentationskern,not copied yet
-kaltstart-triage,Klotzkette/claude-fuer-deutsches-recht,apothekenrecht/skills/kaltstart-triage,not copied yet
 leistungs-und-aufsichtsweg-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,apothekenrecht/skills/leistungs-und-aufsichtsweg-bearbeiten,not copied yet
 produkt-und-vorgang-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,apothekenrecht/skills/produkt-und-vorgang-bearbeiten,not copied yet
 arbeitgeber-schutzbereich-form,Klotzkette/claude-fuer-deutsches-recht,arbeitsrecht-kuendigungsschutzklagewerkstatt/skills/arbeitgeber-schutzbereich-form,not copied yet
@@ -3838,7 +3656,6 @@ juristischer-argumentationskern,Klotzkette/claude-fuer-deutsches-recht,bav-strat
 transaktion-und-konzern-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,bav-strategie-konzern/skills/transaktion-und-konzern-bearbeiten,not copied yet
 unterlagen-und-quellen-auswerten-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,bav-strategie-konzern/skills/unterlagen-und-quellen-auswerten-bearbeiten,not copied yet
 workflow-kaltstart-und-routing,Klotzkette/claude-fuer-deutsches-recht,bav-strategie-konzern/skills/workflow-kaltstart-und-routing,not copied yet
-bea-anlagen-versand,Klotzkette/claude-fuer-deutsches-recht,bea-versand/skills/bea-anlagen-versand,not copied yet
 arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,beamtenrecht/skills/arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,not copied yet
 arbeitsprodukt-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,beamtenrecht/skills/arbeitsprodukt-bearbeiten,not copied yet
 dienst-und-gesundheit-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,beamtenrecht/skills/dienst-und-gesundheit-bearbeiten,not copied yet
@@ -4018,7 +3835,6 @@ therapie-jugend-nebenfolgen-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,be
 zwangsmassnahmen-haft-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,betaeubungsmittelrecht/skills/zwangsmassnahmen-haft-bearbeiten,not copied yet
 arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,betreuungsrecht/skills/arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,not copied yet
 arbeitsprodukt-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,betreuungsrecht/skills/arbeitsprodukt-bearbeiten,not copied yet
-einstieg-routing,Klotzkette/claude-fuer-deutsches-recht,betreuungsrecht/skills/einstieg-routing,not copied yet
 entscheidung-und-genehmigung-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,betreuungsrecht/skills/entscheidung-und-genehmigung-bearbeiten,not copied yet
 erforderlichkeit-und-aufgabenbereich-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,betreuungsrecht/skills/erforderlichkeit-und-aufgabenbereich-bearbeiten,not copied yet
 juristischer-argumentationskern,Klotzkette/claude-fuer-deutsches-recht,betreuungsrecht/skills/juristischer-argumentationskern,not copied yet
@@ -4051,7 +3867,6 @@ bereicherung-und-rueckabwicklung-bearbeiten,Klotzkette/claude-fuer-deutsches-rec
 delikt-und-gesetzliche-ansprueche-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,bgb-at-pruefer/skills/delikt-und-gesetzliche-ansprueche-bearbeiten,not copied yet
 einwendungen-fristen-und-durchsetzung-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,bgb-at-pruefer/skills/einwendungen-fristen-und-durchsetzung-bearbeiten,not copied yet
 juristischer-argumentationskern,Klotzkette/claude-fuer-deutsches-recht,bgb-at-pruefer/skills/juristischer-argumentationskern,not copied yet
-kaltstart-triage,Klotzkette/claude-fuer-deutsches-recht,bgb-at-pruefer/skills/kaltstart-triage,not copied yet
 rechtsgeschaeft-und-wirksamkeit-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,bgb-at-pruefer/skills/rechtsgeschaeft-und-wirksamkeit-bearbeiten,not copied yet
 sachen-sicherung-und-forderungswechsel-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,bgb-at-pruefer/skills/sachen-sicherung-und-forderungswechsel-bearbeiten,not copied yet
 vertrag-und-leistungsstoerung-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,bgb-at-pruefer/skills/vertrag-und-leistungsstoerung-bearbeiten,not copied yet
@@ -4060,7 +3875,6 @@ bereicherung-und-rueckabwicklung-bearbeiten,Klotzkette/claude-fuer-deutsches-rec
 delikt-und-gesetzliche-ansprueche-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,bgb-bt-pruefer/skills/delikt-und-gesetzliche-ansprueche-bearbeiten,not copied yet
 einwendungen-fristen-und-durchsetzung-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,bgb-bt-pruefer/skills/einwendungen-fristen-und-durchsetzung-bearbeiten,not copied yet
 juristischer-argumentationskern,Klotzkette/claude-fuer-deutsches-recht,bgb-bt-pruefer/skills/juristischer-argumentationskern,not copied yet
-kaltstart-triage,Klotzkette/claude-fuer-deutsches-recht,bgb-bt-pruefer/skills/kaltstart-triage,not copied yet
 rechtsgeschaeft-und-wirksamkeit-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,bgb-bt-pruefer/skills/rechtsgeschaeft-und-wirksamkeit-bearbeiten,not copied yet
 sachen-sicherung-und-forderungswechsel-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,bgb-bt-pruefer/skills/sachen-sicherung-und-forderungswechsel-bearbeiten,not copied yet
 unterlagen-und-quellen-auswerten-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,bgb-bt-pruefer/skills/unterlagen-und-quellen-auswerten-bearbeiten,not copied yet
@@ -4108,7 +3922,6 @@ arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,Klotzkette/claude-fuer-d
 arbeitsprodukt-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,common-law-kompass/skills/arbeitsprodukt-bearbeiten,not copied yet
 begriff-und-funktion-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,common-law-kompass/skills/begriff-und-funktion-bearbeiten,not copied yet
 juristischer-argumentationskern,Klotzkette/claude-fuer-deutsches-recht,common-law-kompass/skills/juristischer-argumentationskern,not copied yet
-kommandocenter,Klotzkette/claude-fuer-deutsches-recht,common-law-kompass/skills/kommandocenter,not copied yet
 prozess-und-beweis-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,common-law-kompass/skills/prozess-und-beweis-bearbeiten,not copied yet
 rechtsraum-und-quelle-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,common-law-kompass/skills/rechtsraum-und-quelle-bearbeiten,not copied yet
 unterlagen-und-quellen-auswerten-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,common-law-kompass/skills/unterlagen-und-quellen-auswerten-bearbeiten,not copied yet
@@ -4148,7 +3961,6 @@ finanzierung-und-beteiligung-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,c
 governance-und-gesellschafter-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,corporate-kanzlei/skills/governance-und-gesellschafter-bearbeiten,not copied yet
 juristischer-argumentationskern,Klotzkette/claude-fuer-deutsches-recht,corporate-kanzlei/skills/juristischer-argumentationskern,not copied yet
 kaufvertrag-und-preis-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,corporate-kanzlei/skills/kaufvertrag-und-preis-bearbeiten,not copied yet
-kommandocenter,Klotzkette/claude-fuer-deutsches-recht,corporate-kanzlei/skills/kommandocenter,not copied yet
 krise-und-streit-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,corporate-kanzlei/skills/krise-und-streit-bearbeiten,not copied yet
 signing-und-vollzug-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,corporate-kanzlei/skills/signing-und-vollzug-bearbeiten,not copied yet
 transaktion-und-struktur-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,corporate-kanzlei/skills/transaktion-und-struktur-bearbeiten,not copied yet
@@ -4159,8 +3971,6 @@ branchendaten-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,datenbankrecht/s
 datenschutz-zugang-schutz-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,datenbankrecht/skills/datenschutz-zugang-schutz-bearbeiten,not copied yet
 entnahme-scraping-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,datenbankrecht/skills/entnahme-scraping-bearbeiten,not copied yet
 juristischer-argumentationskern,Klotzkette/claude-fuer-deutsches-recht,datenbankrecht/skills/juristischer-argumentationskern,not copied yet
-kaltstart-triage,Klotzkette/claude-fuer-deutsches-recht,datenbankrecht/skills/kaltstart-triage,not copied yet
-ki-tdm-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,datenbankrecht/skills/ki-tdm-bearbeiten,not copied yet
 lizenz-rechtekette-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,datenbankrecht/skills/lizenz-rechtekette-bearbeiten,not copied yet
 register-forschung-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,datenbankrecht/skills/register-forschung-bearbeiten,not copied yet
 schutz-investition-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,datenbankrecht/skills/schutz-investition-bearbeiten,not copied yet
@@ -4183,16 +3993,13 @@ datenschutz-akte-qualitaet-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,dat
 datenschutz-aufnahme-grundlagen-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,datenschutzrecht/skills/datenschutz-aufnahme-grundlagen-bearbeiten,not copied yet
 drittlandtransfer-scc-tia-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,datenschutzrecht/skills/drittlandtransfer-scc-tia-bearbeiten,not copied yet
 dsfa-vvt-technische-organisation-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,datenschutzrecht/skills/dsfa-vvt-technische-organisation-bearbeiten,not copied yet
-einstieg-routing,Klotzkette/claude-fuer-deutsches-recht,datenschutzrecht/skills/einstieg-routing,not copied yet
 juristischer-argumentationskern,Klotzkette/claude-fuer-deutsches-recht,datenschutzrecht/skills/juristischer-argumentationskern,not copied yet
 meldung-deutsche-aufsichtsbehoerde,Klotzkette/claude-fuer-deutsches-recht,datenschutzrecht/skills/meldung-deutsche-aufsichtsbehoerde,not copied yet
 schadensersatz-zivilverfahren-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,datenschutzrecht/skills/schadensersatz-zivilverfahren-bearbeiten,not copied yet
 workflow-kaltstart-und-routing,Klotzkette/claude-fuer-deutsches-recht,datenschutzrecht/skills/workflow-kaltstart-und-routing,not copied yet
 arbeitsprodukt-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,denkmalschutzrecht/skills/arbeitsprodukt-bearbeiten,not copied yet
-einstieg-routing,Klotzkette/claude-fuer-deutsches-recht,denkmalschutzrecht/skills/einstieg-routing,not copied yet
 erlaubnis-und-abwaegung-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,denkmalschutzrecht/skills/erlaubnis-und-abwaegung-bearbeiten,not copied yet
 juristischer-argumentationskern,Klotzkette/claude-fuer-deutsches-recht,denkmalschutzrecht/skills/juristischer-argumentationskern,not copied yet
-kaltstart-triage,Klotzkette/claude-fuer-deutsches-recht,denkmalschutzrecht/skills/kaltstart-triage,not copied yet
 objekt-und-landesrecht-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,denkmalschutzrecht/skills/objekt-und-landesrecht-bearbeiten,not copied yet
 unterlagen-und-quellen-auswerten-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,denkmalschutzrecht/skills/unterlagen-und-quellen-auswerten-bearbeiten,not copied yet
 verfahren-und-beweis-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,denkmalschutzrecht/skills/verfahren-und-beweis-bearbeiten,not copied yet
@@ -4218,7 +4025,6 @@ verwaltung-justiz-berufe-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,deuts
 arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,dfg-foerderantrag/skills/arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,not copied yet
 arbeitsprodukt-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,dfg-foerderantrag/skills/arbeitsprodukt-bearbeiten,not copied yet
 arbeitsprogramm-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,dfg-foerderantrag/skills/arbeitsprogramm-bearbeiten,not copied yet
-einstieg-routing,Klotzkette/claude-fuer-deutsches-recht,dfg-foerderantrag/skills/einstieg-routing,not copied yet
 erkenntnislogik-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,dfg-foerderantrag/skills/erkenntnislogik-bearbeiten,not copied yet
 juristischer-argumentationskern,Klotzkette/claude-fuer-deutsches-recht,dfg-foerderantrag/skills/juristischer-argumentationskern,not copied yet
 programmfit-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,dfg-foerderantrag/skills/programmfit-bearbeiten,not copied yet
@@ -4244,10 +4050,8 @@ unterlagen-und-quellen-auswerten-bearbeiten,Klotzkette/claude-fuer-deutsches-rec
 vorgang-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,dsa-dma-digitalregulierung/skills/vorgang-bearbeiten,not copied yet
 workflow-kaltstart-und-routing,Klotzkette/claude-fuer-deutsches-recht,dsa-dma-digitalregulierung/skills/workflow-kaltstart-und-routing,not copied yet
 auftrag-transaktion-abgrenzen,Klotzkette/claude-fuer-deutsches-recht,due-diligence/skills/auftrag-transaktion-abgrenzen,not copied yet
-befunde-qa-verfolgen,Klotzkette/claude-fuer-deutsches-recht,due-diligence/skills/befunde-qa-verfolgen,not copied yet
 bilanz-finanzierung-pruefen,Klotzkette/claude-fuer-deutsches-recht,due-diligence/skills/bilanz-finanzierung-pruefen,not copied yet
 datenraum-belege-ordnen,Klotzkette/claude-fuer-deutsches-recht,due-diligence/skills/datenraum-belege-ordnen,not copied yet
-due-diligence-steuern,Klotzkette/claude-fuer-deutsches-recht,due-diligence/skills/due-diligence-steuern,not copied yet
 gesellschaft-beteiligungen-pruefen,Klotzkette/claude-fuer-deutsches-recht,due-diligence/skills/gesellschaft-beteiligungen-pruefen,not copied yet
 kaufentscheidung-absichern,Klotzkette/claude-fuer-deutsches-recht,due-diligence/skills/kaufentscheidung-absichern,not copied yet
 kreditportfolio-uebertragen,Klotzkette/claude-fuer-deutsches-recht,due-diligence/skills/kreditportfolio-uebertragen,not copied yet
@@ -4265,7 +4069,6 @@ arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,Klotzkette/claude-fuer-d
 arbeitsprodukt-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,ecommerce-recht/skills/arbeitsprodukt-bearbeiten,not copied yet
 durchsetzung-und-beweis-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,ecommerce-recht/skills/durchsetzung-und-beweis-bearbeiten,not copied yet
 juristischer-argumentationskern,Klotzkette/claude-fuer-deutsches-recht,ecommerce-recht/skills/juristischer-argumentationskern,not copied yet
-kaltstart-triage,Klotzkette/claude-fuer-deutsches-recht,ecommerce-recht/skills/kaltstart-triage,not copied yet
 leistungsregime-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,ecommerce-recht/skills/leistungsregime-bearbeiten,not copied yet
 nutzerstrecke-aufnehmen-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,ecommerce-recht/skills/nutzerstrecke-aufnehmen-bearbeiten,not copied yet
 unterlagen-und-quellen-auswerten-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,ecommerce-recht/skills/unterlagen-und-quellen-auswerten-bearbeiten,not copied yet
@@ -4350,7 +4153,6 @@ verfahrensroute-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,europaeisches-
 zustaendigkeit-und-rolle-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,europaeisches-prozessrecht/skills/zustaendigkeit-und-rolle-bearbeiten,not copied yet
 arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,europarecht-kompass/skills/arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,not copied yet
 arbeitsprodukt-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,europarecht-kompass/skills/arbeitsprodukt-bearbeiten,not copied yet
-einstieg-routing,Klotzkette/claude-fuer-deutsches-recht,europarecht-kompass/skills/einstieg-routing,not copied yet
 juristischer-argumentationskern,Klotzkette/claude-fuer-deutsches-recht,europarecht-kompass/skills/juristischer-argumentationskern,not copied yet
 materielle-pruefung-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,europarecht-kompass/skills/materielle-pruefung-bearbeiten,not copied yet
 normwirkung-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,europarecht-kompass/skills/normwirkung-bearbeiten,not copied yet
@@ -4471,7 +4273,6 @@ unterlagen-und-quellen-auswerten-bearbeiten,Klotzkette/claude-fuer-deutsches-rec
 workflow-kaltstart-und-routing,Klotzkette/claude-fuer-deutsches-recht,fachanwalt-internationales-wirtschaftsrecht/skills/workflow-kaltstart-und-routing,not copied yet
 arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,fachanwalt-it-recht/skills/arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,not copied yet
 arbeitsprodukt-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,fachanwalt-it-recht/skills/arbeitsprodukt-bearbeiten,not copied yet
-einstieg-routing,Klotzkette/claude-fuer-deutsches-recht,fachanwalt-it-recht/skills/einstieg-routing,not copied yet
 erp-abnahme-nachtraege-belegabgleich,Klotzkette/claude-fuer-deutsches-recht,fachanwalt-it-recht/skills/erp-abnahme-nachtraege-belegabgleich,not copied yet
 juristischer-argumentationskern,Klotzkette/claude-fuer-deutsches-recht,fachanwalt-it-recht/skills/juristischer-argumentationskern,not copied yet
 leistungsmodell-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,fachanwalt-it-recht/skills/leistungsmodell-bearbeiten,not copied yet
@@ -4622,13 +4423,10 @@ unterlagen-und-quellen-auswerten-bearbeiten,Klotzkette/claude-fuer-deutsches-rec
 verwaltungshandeln-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,fachanwalt-verwaltungsrecht/skills/verwaltungshandeln-bearbeiten,not copied yet
 workflow-kaltstart-und-routing,Klotzkette/claude-fuer-deutsches-recht,fachanwalt-verwaltungsrecht/skills/workflow-kaltstart-und-routing,not copied yet
 zulaessigkeit-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,fachanwalt-verwaltungsrecht/skills/zulaessigkeit-bearbeiten,not copied yet
-aktenkern-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,factoring-recht/skills/aktenkern-bearbeiten,not copied yet
-anspruch-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,factoring-recht/skills/anspruch-bearbeiten,not copied yet
 arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,factoring-recht/skills/arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,not copied yet
 arbeitsprodukt-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,factoring-recht/skills/arbeitsprodukt-bearbeiten,not copied yet
 einwendungen-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,factoring-recht/skills/einwendungen-bearbeiten,not copied yet
 juristischer-argumentationskern,Klotzkette/claude-fuer-deutsches-recht,factoring-recht/skills/juristischer-argumentationskern,not copied yet
-kaltstart-triage,Klotzkette/claude-fuer-deutsches-recht,factoring-recht/skills/kaltstart-triage,not copied yet
 unterlagen-und-quellen-auswerten-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,factoring-recht/skills/unterlagen-und-quellen-auswerten-bearbeiten,not copied yet
 anlagen-bauen,Klotzkette/claude-fuer-deutsches-recht,fahrgastrechte/skills/anlagen-bauen,not copied yet
 db-ablehnungsgruende-pruefen,Klotzkette/claude-fuer-deutsches-recht,fahrgastrechte/skills/db-ablehnungsgruende-pruefen,not copied yet
@@ -4637,12 +4435,10 @@ einfuehrung-vo-2021-782,Klotzkette/claude-fuer-deutsches-recht,fahrgastrechte/sk
 entschaedigung-berechnen,Klotzkette/claude-fuer-deutsches-recht,fahrgastrechte/skills/entschaedigung-berechnen,not copied yet
 forderung-an-db-erste-stufe,Klotzkette/claude-fuer-deutsches-recht,fahrgastrechte/skills/forderung-an-db-erste-stufe,not copied yet
 juristischer-argumentationskern,Klotzkette/claude-fuer-deutsches-recht,fahrgastrechte/skills/juristischer-argumentationskern,not copied yet
-kaltstart-triage,Klotzkette/claude-fuer-deutsches-recht,fahrgastrechte/skills/kaltstart-triage,not copied yet
 klage-amtsgericht-fahrgast,Klotzkette/claude-fuer-deutsches-recht,fahrgastrechte/skills/klage-amtsgericht-fahrgast,not copied yet
 schlichtung-reise-verkehr-anrufen,Klotzkette/claude-fuer-deutsches-recht,fahrgastrechte/skills/schlichtung-reise-verkehr-anrufen,not copied yet
 ticket-und-reisedaten-erfassen,Klotzkette/claude-fuer-deutsches-recht,fahrgastrechte/skills/ticket-und-reisedaten-erfassen,not copied yet
 verspaetung-und-anschlussverlust-einordnen,Klotzkette/claude-fuer-deutsches-recht,fahrgastrechte/skills/verspaetung-und-anschlussverlust-einordnen,not copied yet
-vollmacht-mitreisende,Klotzkette/claude-fuer-deutsches-recht,fahrgastrechte/skills/vollmacht-mitreisende,not copied yet
 widerspruch,Klotzkette/claude-fuer-deutsches-recht,fahrgastrechte/skills/widerspruch,not copied yet
 arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,fashion-law-moderecht/skills/arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,not copied yet
 arbeitsprodukt-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,fashion-law-moderecht/skills/arbeitsprodukt-bearbeiten,not copied yet
@@ -4663,16 +4459,13 @@ vertraege-und-schutzrechte-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,fes
 zahlung-und-finanzierung-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,festlandchina-wirtschaftsverkehr/skills/zahlung-und-finanzierung-bearbeiten,not copied yet
 zoll-sanktionen-und-export-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,festlandchina-wirtschaftsverkehr/skills/zoll-sanktionen-und-export-bearbeiten,not copied yet
 anlagen-bauen,Klotzkette/claude-fuer-deutsches-recht,fluggastrechte/skills/anlagen-bauen,not copied yet
-anspruch-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,fluggastrechte/skills/anspruch-bearbeiten,not copied yet
 arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,fluggastrechte/skills/arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,not copied yet
 arbeitsprodukt-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,fluggastrechte/skills/arbeitsprodukt-bearbeiten,not copied yet
 buchung-und-reichweite-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,fluggastrechte/skills/buchung-und-reichweite-bearbeiten,not copied yet
-einstieg-routing,Klotzkette/claude-fuer-deutsches-recht,fluggastrechte/skills/einstieg-routing,not copied yet
 ereignis-und-zeit-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,fluggastrechte/skills/ereignis-und-zeit-bearbeiten,not copied yet
 fluggastrechte-anlagen-bauen,Klotzkette/claude-fuer-deutsches-recht,fluggastrechte/skills/fluggastrechte-anlagen-bauen,not copied yet
 juristischer-argumentationskern,Klotzkette/claude-fuer-deutsches-recht,fluggastrechte/skills/juristischer-argumentationskern,not copied yet
 unterlagen-und-quellen-auswerten-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,fluggastrechte/skills/unterlagen-und-quellen-auswerten-bearbeiten,not copied yet
-verfahren-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,fluggastrechte/skills/verfahren-bearbeiten,not copied yet
 workflow-kaltstart-und-routing,Klotzkette/claude-fuer-deutsches-recht,fluggastrechte/skills/workflow-kaltstart-und-routing,not copied yet
 aktenkern-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,forderungsmanagement-klagewerkstatt/skills/aktenkern-bearbeiten,not copied yet
 anspruch-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,forderungsmanagement-klagewerkstatt/skills/anspruch-bearbeiten,not copied yet
@@ -4993,7 +4786,6 @@ juristischer-argumentationskern,Klotzkette/claude-fuer-deutsches-recht,gesellsch
 kaufpreis-haftung-exit-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,gesellschaftsrecht-legal-english/skills/kaufpreis-haftung-exit-bearbeiten,not copied yet
 workflow-kaltstart-und-routing,Klotzkette/claude-fuer-deutsches-recht,gesellschaftsrecht-legal-english/skills/workflow-kaltstart-und-routing,not copied yet
 arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,gesellschaftsrecht/skills/arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,not copied yet
-einstieg-routing,Klotzkette/claude-fuer-deutsches-recht,gesellschaftsrecht/skills/einstieg-routing,not copied yet
 gesellschafter-und-beschlussfassung-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,gesellschaftsrecht/skills/gesellschafter-und-beschlussfassung-bearbeiten,not copied yet
 gruendung-und-gesellschaftsvertrag-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,gesellschaftsrecht/skills/gruendung-und-gesellschaftsvertrag-bearbeiten,not copied yet
 haftung-und-gesellschaftsstreit-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,gesellschaftsrecht/skills/haftung-und-gesellschaftsstreit-bearbeiten,not copied yet
@@ -5093,7 +4885,6 @@ arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,Klotzkette/claude-fuer-d
 arbeitsprodukt-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,handelsrecht-hgb/skills/arbeitsprodukt-bearbeiten,not copied yet
 geschaeft-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,handelsrecht-hgb/skills/geschaeft-bearbeiten,not copied yet
 juristischer-argumentationskern,Klotzkette/claude-fuer-deutsches-recht,handelsrecht-hgb/skills/juristischer-argumentationskern,not copied yet
-kaltstart-triage,Klotzkette/claude-fuer-deutsches-recht,handelsrecht-hgb/skills/kaltstart-triage,not copied yet
 leistungsstoerung-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,handelsrecht-hgb/skills/leistungsstoerung-bearbeiten,not copied yet
 status-und-register-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,handelsrecht-hgb/skills/status-und-register-bearbeiten,not copied yet
 unterlagen-und-quellen-auswerten-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,handelsrecht-hgb/skills/unterlagen-und-quellen-auswerten-bearbeiten,not copied yet
@@ -5128,8 +4919,6 @@ unterlagen-und-quellen-auswerten-bearbeiten,Klotzkette/claude-fuer-deutsches-rec
 vertretung-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,handelsvertreterrecht/skills/vertretung-bearbeiten,not copied yet
 arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,hausarbeitenmacher/skills/arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,not copied yet
 arbeitsprodukt-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,hausarbeitenmacher/skills/arbeitsprodukt-bearbeiten,not copied yet
-aufbau-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,hausarbeitenmacher/skills/aufbau-bearbeiten,not copied yet
-einstieg-routing,Klotzkette/claude-fuer-deutsches-recht,hausarbeitenmacher/skills/einstieg-routing,not copied yet
 fallfrage-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,hausarbeitenmacher/skills/fallfrage-bearbeiten,not copied yet
 juristischer-argumentationskern,Klotzkette/claude-fuer-deutsches-recht,hausarbeitenmacher/skills/juristischer-argumentationskern,not copied yet
 streitstand-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,hausarbeitenmacher/skills/streitstand-bearbeiten,not copied yet
@@ -5195,7 +4984,6 @@ auftrag-freigabe-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,influencer-re
 behoerden-streit-krise-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,influencer-recht/skills/behoerden-streit-krise-bearbeiten,not copied yet
 daten-plattform-community-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,influencer-recht/skills/daten-plattform-community-bearbeiten,not copied yet
 juristischer-argumentationskern,Klotzkette/claude-fuer-deutsches-recht,influencer-recht/skills/juristischer-argumentationskern,not copied yet
-kaltstart-triage,Klotzkette/claude-fuer-deutsches-recht,influencer-recht/skills/kaltstart-triage,not copied yet
 kooperation-agentur-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,influencer-recht/skills/kooperation-agentur-bearbeiten,not copied yet
 rechte-content-ki-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,influencer-recht/skills/rechte-content-ki-bearbeiten,not copied yet
 shop-verbraucherschutz-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,influencer-recht/skills/shop-verbraucherschutz-bearbeiten,not copied yet
@@ -5221,7 +5009,6 @@ person-und-handlung-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,insiderrec
 unterlagen-und-quellen-auswerten-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,insiderrecht-compliance/skills/unterlagen-und-quellen-auswerten-bearbeiten,not copied yet
 anfechtung-steuern,Klotzkette/claude-fuer-deutsches-recht,insolvenzanfechtung/skills/anfechtung-steuern,not copied yet
 bargeschaeft-pruefen,Klotzkette/claude-fuer-deutsches-recht,insolvenzanfechtung/skills/bargeschaeft-pruefen,not copied yet
-deckung-pruefen,Klotzkette/claude-fuer-deutsches-recht,insolvenzanfechtung/skills/deckung-pruefen,not copied yet
 gesellschafterfinanzierung,Klotzkette/claude-fuer-deutsches-recht,insolvenzanfechtung/skills/gesellschafterfinanzierung,not copied yet
 prozess-und-vergleich,Klotzkette/claude-fuer-deutsches-recht,insolvenzanfechtung/skills/prozess-und-vergleich,not copied yet
 rechtsfolgen-verjaehrung,Klotzkette/claude-fuer-deutsches-recht,insolvenzanfechtung/skills/rechtsfolgen-verjaehrung,not copied yet
@@ -5259,7 +5046,6 @@ planinhalt-gruppen-sicherheiten-bearbeiten,Klotzkette/claude-fuer-deutsches-rech
 sanierung-planung-vergleichsrechnung-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,insolvenzplan-starug-planwerkstatt/skills/sanierung-planung-vergleichsrechnung-bearbeiten,not copied yet
 stabilisierung-gericht-vollzug-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,insolvenzplan-starug-planwerkstatt/skills/stabilisierung-gericht-vollzug-bearbeiten,not copied yet
 anfechtung-organhaftung-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,insolvenzrecht/skills/anfechtung-organhaftung-bearbeiten,not copied yet
-einstieg-routing,Klotzkette/claude-fuer-deutsches-recht,insolvenzrecht/skills/einstieg-routing,not copied yet
 forderungen-tabelle-sicherheiten-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,insolvenzrecht/skills/forderungen-tabelle-sicherheiten-bearbeiten,not copied yet
 international-konzern-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,insolvenzrecht/skills/international-konzern-bearbeiten,not copied yet
 juristischer-argumentationskern,Klotzkette/claude-fuer-deutsches-recht,insolvenzrecht/skills/juristischer-argumentationskern,not copied yet
@@ -5297,7 +5083,6 @@ anfechtung-zahlungsklagen-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,inso
 eigenverwaltung-schutzschirm-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,insolvenzverwaltung/skills/eigenverwaltung-schutzschirm-bearbeiten,not copied yet
 eroeffnung-vorlaeufige-verwaltung-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,insolvenzverwaltung/skills/eroeffnung-vorlaeufige-verwaltung-bearbeiten,not copied yet
 juristischer-argumentationskern,Klotzkette/claude-fuer-deutsches-recht,insolvenzverwaltung/skills/juristischer-argumentationskern,not copied yet
-kommandocenter,Klotzkette/claude-fuer-deutsches-recht,insolvenzverwaltung/skills/kommandocenter,not copied yet
 masse-verwertung-abwicklung-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,insolvenzverwaltung/skills/masse-verwertung-abwicklung-bearbeiten,not copied yet
 plan-sanierung-umsetzung-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,insolvenzverwaltung/skills/plan-sanierung-umsetzung-bearbeiten,not copied yet
 tabelle-verteilung-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,insolvenzverwaltung/skills/tabelle-verteilung-bearbeiten,not copied yet
@@ -5339,9 +5124,7 @@ schreiben-in-einfacher-sprache-erstellen,Klotzkette/claude-fuer-deutsches-recht,
 arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,jurastudium/skills/arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,not copied yet
 arbeitsprodukt-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,jurastudium/skills/arbeitsprodukt-bearbeiten,not copied yet
 einstieg-routing,Klotzkette/claude-fuer-deutsches-recht,jurastudium/skills/einstieg-routing,not copied yet
-fallfrage-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,jurastudium/skills/fallfrage-bearbeiten,not copied yet
 juristischer-argumentationskern,Klotzkette/claude-fuer-deutsches-recht,jurastudium/skills/juristischer-argumentationskern,not copied yet
-subsumtion-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,jurastudium/skills/subsumtion-bearbeiten,not copied yet
 unterlagen-und-quellen-auswerten-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,jurastudium/skills/unterlagen-und-quellen-auswerten-bearbeiten,not copied yet
 workflow-kaltstart-und-routing,Klotzkette/claude-fuer-deutsches-recht,jurastudium/skills/workflow-kaltstart-und-routing,not copied yet
 fachvortrag-fuer-juristen,Klotzkette/claude-fuer-deutsches-recht,juristische-praesentationen/skills/fachvortrag-fuer-juristen,not copied yet
@@ -5377,7 +5160,6 @@ arbeitsprodukt-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,jveg-kostenprue
 frist-und-vorschuss-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,jveg-kostenpruefer/skills/frist-und-vorschuss-bearbeiten,not copied yet
 heranziehung-und-rolle-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,jveg-kostenpruefer/skills/heranziehung-und-rolle-bearbeiten,not copied yet
 juristischer-argumentationskern,Klotzkette/claude-fuer-deutsches-recht,jveg-kostenpruefer/skills/juristischer-argumentationskern,not copied yet
-kommandocenter,Klotzkette/claude-fuer-deutsches-recht,jveg-kostenpruefer/skills/kommandocenter,not copied yet
 kuerzung-und-rechtsbehelf-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,jveg-kostenpruefer/skills/kuerzung-und-rechtsbehelf-bearbeiten,not copied yet
 rechenblatt-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,jveg-kostenpruefer/skills/rechenblatt-bearbeiten,not copied yet
 unterlagen-und-quellen-auswerten-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,jveg-kostenpruefer/skills/unterlagen-und-quellen-auswerten-bearbeiten,not copied yet
@@ -5385,14 +5167,12 @@ arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,Klotzkette/claude-fuer-d
 bearbeitung-steuern-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,kanzlei-allgemein/skills/bearbeitung-steuern-bearbeiten,not copied yet
 fristen-und-zustaendigkeit-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,kanzlei-allgemein/skills/fristen-und-zustaendigkeit-bearbeiten,not copied yet
 juristischer-argumentationskern,Klotzkette/claude-fuer-deutsches-recht,kanzlei-allgemein/skills/juristischer-argumentationskern,not copied yet
-kommandocenter,Klotzkette/claude-fuer-deutsches-recht,kanzlei-allgemein/skills/kommandocenter,not copied yet
 mandat-abschliessen-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,kanzlei-allgemein/skills/mandat-abschliessen-bearbeiten,not copied yet
 mandat-eroeffnen-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,kanzlei-allgemein/skills/mandat-eroeffnen-bearbeiten,not copied yet
 rechnungserstellung-rvg,Klotzkette/claude-fuer-deutsches-recht,kanzlei-allgemein/skills/rechnungserstellung-rvg,not copied yet
 unterlagen-und-quellen-auswerten-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,kanzlei-allgemein/skills/unterlagen-und-quellen-auswerten-bearbeiten,not copied yet
 versand-und-nachweis-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,kanzlei-allgemein/skills/versand-und-nachweis-bearbeiten,not copied yet
 bedarf-prozesse-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,kanzlei-builder-hub/skills/bedarf-prozesse-bearbeiten,not copied yet
-einstieg-routing,Klotzkette/claude-fuer-deutsches-recht,kanzlei-builder-hub/skills/einstieg-routing,not copied yet
 installation-sicherheit-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,kanzlei-builder-hub/skills/installation-sicherheit-bearbeiten,not copied yet
 juristischer-argumentationskern,Klotzkette/claude-fuer-deutsches-recht,kanzlei-builder-hub/skills/juristischer-argumentationskern,not copied yet
 navigation-uebergabe-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,kanzlei-builder-hub/skills/navigation-uebergabe-bearbeiten,not copied yet
@@ -5405,7 +5185,6 @@ berufsrisiken-kontrollen-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,kanzl
 finanzen-liquiditaet-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,kanzlei-management/skills/finanzen-liquiditaet-bearbeiten,not copied yet
 honorar-pricing-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,kanzlei-management/skills/honorar-pricing-bearbeiten,not copied yet
 juristischer-argumentationskern,Klotzkette/claude-fuer-deutsches-recht,kanzlei-management/skills/juristischer-argumentationskern,not copied yet
-kaltstart-triage,Klotzkette/claude-fuer-deutsches-recht,kanzlei-management/skills/kaltstart-triage,not copied yet
 managementbericht-entscheidung-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,kanzlei-management/skills/managementbericht-entscheidung-bearbeiten,not copied yet
 mandanten-entwicklung-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,kanzlei-management/skills/mandanten-entwicklung-bearbeiten,not copied yet
 partner-governance-nachfolge-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,kanzlei-management/skills/partner-governance-nachfolge-bearbeiten,not copied yet
@@ -5446,12 +5225,10 @@ zusammenschlusskontrolle-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,karte
 arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,ki-governance/skills/arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,not copied yet
 arbeitsprodukt-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,ki-governance/skills/arbeitsprodukt-bearbeiten,not copied yet
 behoerden-und-sanktionslage-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,ki-governance/skills/behoerden-und-sanktionslage-bearbeiten,not copied yet
-einstieg-routing,Klotzkette/claude-fuer-deutsches-recht,ki-governance/skills/einstieg-routing,not copied yet
 juristischer-argumentationskern,Klotzkette/claude-fuer-deutsches-recht,ki-governance/skills/juristischer-argumentationskern,not copied yet
 nachweisakte-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,ki-governance/skills/nachweisakte-bearbeiten,not copied yet
 risikoklasse-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,ki-governance/skills/risikoklasse-bearbeiten,not copied yet
 rolle-und-lieferkette-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,ki-governance/skills/rolle-und-lieferkette-bearbeiten,not copied yet
-stichtag-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,ki-governance/skills/stichtag-bearbeiten,not copied yet
 unterlagen-und-quellen-auswerten-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,ki-governance/skills/unterlagen-und-quellen-auswerten-bearbeiten,not copied yet
 workflow-kaltstart-und-routing,Klotzkette/claude-fuer-deutsches-recht,ki-governance/skills/workflow-kaltstart-und-routing,not copied yet
 amtliche-quellen-erschliessen,Klotzkette/claude-fuer-deutsches-recht,ki-halluzinationsreduzierer/skills/amtliche-quellen-erschliessen,not copied yet
@@ -5470,7 +5247,6 @@ akten-recherche-beweise-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,ki-nat
 dokument-versand-abschluss-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,ki-native-kanzlei/skills/dokument-versand-abschluss-bearbeiten,not copied yet
 honorar-buchhaltung-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,ki-native-kanzlei/skills/honorar-buchhaltung-bearbeiten,not copied yet
 kanzlei-wissen-organisation-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,ki-native-kanzlei/skills/kanzlei-wissen-organisation-bearbeiten,not copied yet
-ki-kanzlei-steuern,Klotzkette/claude-fuer-deutsches-recht,ki-native-kanzlei/skills/ki-kanzlei-steuern,not copied yet
 mandatsannahme-posteingang-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,ki-native-kanzlei/skills/mandatsannahme-posteingang-bearbeiten,not copied yet
 schriftsatz-prozess-vollstreckung-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,ki-native-kanzlei/skills/schriftsatz-prozess-vollstreckung-bearbeiten,not copied yet
 vertrag-beratung-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,ki-native-kanzlei/skills/vertrag-beratung-bearbeiten,not copied yet
@@ -5580,7 +5356,6 @@ arbeitsprodukt-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,krankenhausrech
 betrieb-und-aufsicht-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,krankenhausrecht/skills/betrieb-und-aufsicht-bearbeiten,not copied yet
 finanzierung-und-entgelt-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,krankenhausrecht/skills/finanzierung-und-entgelt-bearbeiten,not copied yet
 juristischer-argumentationskern,Klotzkette/claude-fuer-deutsches-recht,krankenhausrecht/skills/juristischer-argumentationskern,not copied yet
-kaltstart-triage,Klotzkette/claude-fuer-deutsches-recht,krankenhausrecht/skills/kaltstart-triage,not copied yet
 krankenhaus-und-versorgungsauftrag-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,krankenhausrecht/skills/krankenhaus-und-versorgungsauftrag-bearbeiten,not copied yet
 planung-und-qualitaet-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,krankenhausrecht/skills/planung-und-qualitaet-bearbeiten,not copied yet
 unterlagen-und-quellen-auswerten-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,krankenhausrecht/skills/unterlagen-und-quellen-auswerten-bearbeiten,not copied yet
@@ -5633,7 +5408,6 @@ arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,Klotzkette/claude-fuer-d
 fahrzeug-immobilie-und-spezialobjekt-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,leasingrecht-praxis/skills/fahrzeug-immobilie-und-spezialobjekt-bearbeiten,not copied yet
 finanzierung-insolvenz-und-durchsetzung-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,leasingrecht-praxis/skills/finanzierung-insolvenz-und-durchsetzung-bearbeiten,not copied yet
 juristischer-argumentationskern,Klotzkette/claude-fuer-deutsches-recht,leasingrecht-praxis/skills/juristischer-argumentationskern,not copied yet
-kaltstart-triage,Klotzkette/claude-fuer-deutsches-recht,leasingrecht-praxis/skills/kaltstart-triage,not copied yet
 leasingmodell-und-vertragsparteien-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,leasingrecht-praxis/skills/leasingmodell-und-vertragsparteien-bearbeiten,not copied yet
 objekt-abnahme-und-maengel-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,leasingrecht-praxis/skills/objekt-abnahme-und-maengel-bearbeiten,not copied yet
 steuer-bilanz-und-daten-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,leasingrecht-praxis/skills/steuer-bilanz-und-daten-bearbeiten,not copied yet
@@ -5642,7 +5416,6 @@ unterlagen-und-quellen-auswerten-bearbeiten,Klotzkette/claude-fuer-deutsches-rec
 vertrag-rate-und-restwert-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,leasingrecht-praxis/skills/vertrag-rate-und-restwert-bearbeiten,not copied yet
 arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,legistik-werkstatt/skills/arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,not copied yet
 dokumente-rendern-docx-pdf,Klotzkette/claude-fuer-deutsches-recht,legistik-werkstatt/skills/dokumente-rendern-docx-pdf,not copied yet
-einstieg-routing,Klotzkette/claude-fuer-deutsches-recht,legistik-werkstatt/skills/einstieg-routing,not copied yet
 folgen-kosten-und-evaluation-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,legistik-werkstatt/skills/folgen-kosten-und-evaluation-bearbeiten,not copied yet
 juristischer-argumentationskern,Klotzkette/claude-fuer-deutsches-recht,legistik-werkstatt/skills/juristischer-argumentationskern,not copied yet
 normtext-und-rechtsfoermlichkeit-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,legistik-werkstatt/skills/normtext-und-rechtsfoermlichkeit-bearbeiten,not copied yet
@@ -5655,7 +5428,6 @@ verfahren-und-abstimmung-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,legis
 wirtschaft-finanzen-und-infrastruktur-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,legistik-werkstatt/skills/wirtschaft-finanzen-und-infrastruktur-bearbeiten,not copied yet
 workflow-kaltstart-und-routing,Klotzkette/claude-fuer-deutsches-recht,legistik-werkstatt/skills/workflow-kaltstart-und-routing,not copied yet
 bankbericht-kommunikation-export-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,liquiditaetsplanung/skills/bankbericht-kommunikation-export-bearbeiten,not copied yet
-einstieg-routing,Klotzkette/claude-fuer-deutsches-recht,liquiditaetsplanung/skills/einstieg-routing,not copied yet
 finanzierung-cashpool-stundung-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,liquiditaetsplanung/skills/finanzierung-cashpool-stundung-bearbeiten,not copied yet
 insolvenzreife-fortbestehen-sanierung-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,liquiditaetsplanung/skills/insolvenzreife-fortbestehen-sanierung-bearbeiten,not copied yet
 juristischer-argumentationskern,Klotzkette/claude-fuer-deutsches-recht,liquiditaetsplanung/skills/juristischer-argumentationskern,not copied yet
@@ -5728,7 +5500,6 @@ zeichen-und-schutzweg-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,markenre
 arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,meinungspruefer/skills/arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,not copied yet
 arbeitsprodukt-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,meinungspruefer/skills/arbeitsprodukt-bearbeiten,not copied yet
 beschwerdegegenstand-hoheitsakt-beschwerdefuehrer-un-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,meinungspruefer/skills/beschwerdegegenstand-hoheitsakt-beschwerdefuehrer-un-bearbeiten,not copied yet
-einstieg-routing,Klotzkette/claude-fuer-deutsches-recht,meinungspruefer/skills/einstieg-routing,not copied yet
 juristischer-argumentationskern,Klotzkette/claude-fuer-deutsches-recht,meinungspruefer/skills/juristischer-argumentationskern,not copied yet
 unterlagen-und-quellen-auswerten-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,meinungspruefer/skills/unterlagen-und-quellen-auswerten-bearbeiten,not copied yet
 workflow-kaltstart-und-routing,Klotzkette/claude-fuer-deutsches-recht,meinungspruefer/skills/workflow-kaltstart-und-routing,not copied yet
@@ -5856,7 +5627,6 @@ gmbh-anteile-uebertragen-verpfaenden,Klotzkette/claude-fuer-deutsches-recht,nota
 gmbh-gruendung-gesellschafterliste,Klotzkette/claude-fuer-deutsches-recht,notariat-alltag/skills/gmbh-gruendung-gesellschafterliste,not copied yet
 grundbuchantrag-rangstelle-notarielle,Klotzkette/claude-fuer-deutsches-recht,notariat-alltag/skills/grundbuchantrag-rangstelle-notarielle,not copied yet
 grundschuld-buchgrundschuld-treuhand,Klotzkette/claude-fuer-deutsches-recht,notariat-alltag/skills/grundschuld-buchgrundschuld-treuhand,not copied yet
-kaltstart-triage,Klotzkette/claude-fuer-deutsches-recht,notariat-alltag/skills/kaltstart-triage,not copied yet
 kapitalerhoehung-beschluss-register,Klotzkette/claude-fuer-deutsches-recht,notariat-alltag/skills/kapitalerhoehung-beschluss-register,not copied yet
 kostenrechnung-gnotkg,Klotzkette/claude-fuer-deutsches-recht,notariat-alltag/skills/kostenrechnung-gnotkg,not copied yet
 nachlassauseinandersetzung-grundbuch,Klotzkette/claude-fuer-deutsches-recht,notariat-alltag/skills/nachlassauseinandersetzung-grundbuch,not copied yet
@@ -5864,7 +5634,6 @@ umwandlung-verschmelzung-kapitalerhoehung,Klotzkette/claude-fuer-deutsches-recht
 urkundenentwurf-aendern-abgleichen,Klotzkette/claude-fuer-deutsches-recht,notariat-alltag/skills/urkundenentwurf-aendern-abgleichen,not copied yet
 urkundenmappe-zur-freigabe,Klotzkette/claude-fuer-deutsches-recht,notariat-alltag/skills/urkundenmappe-zur-freigabe,not copied yet
 vollzug-fristen-wiedervorlage,Klotzkette/claude-fuer-deutsches-recht,notariat-alltag/skills/vollzug-fristen-wiedervorlage,not copied yet
-vorsorgevollmacht,Klotzkette/claude-fuer-deutsches-recht,notariat-alltag/skills/vorsorgevollmacht,not copied yet
 arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,oeffentliches-wirtschaftsrecht/skills/arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,not copied yet
 beschaffung-konzession-und-vertrag-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,oeffentliches-wirtschaftsrecht/skills/beschaffung-konzession-und-vertrag-bearbeiten,not copied yet
 finanzierung-haushalt-und-beihilfe-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,oeffentliches-wirtschaftsrecht/skills/finanzierung-haushalt-und-beihilfe-bearbeiten,not copied yet
@@ -5891,23 +5660,19 @@ regelwerk-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,parteienrecht-partei
 unterlagen-und-quellen-auswerten-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,parteienrecht-parteiorganisation/skills/unterlagen-und-quellen-auswerten-bearbeiten,not copied yet
 zustaendigkeit-und-verfahren-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,parteienrecht-parteiorganisation/skills/zustaendigkeit-und-verfahren-bearbeiten,not copied yet
 arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,patentrecherche/skills/arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,not copied yet
-einstieg-routing,Klotzkette/claude-fuer-deutsches-recht,patentrecherche/skills/einstieg-routing,not copied yet
 juristischer-argumentationskern,Klotzkette/claude-fuer-deutsches-recht,patentrecherche/skills/juristischer-argumentationskern,not copied yet
 rechtsbestand-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,patentrecherche/skills/rechtsbestand-bearbeiten,not copied yet
 schutzbereich-und-fto-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,patentrecherche/skills/schutzbereich-und-fto-bearbeiten,not copied yet
 technische-lehre-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,patentrecherche/skills/technische-lehre-bearbeiten,not copied yet
 unterlagen-und-quellen-auswerten-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,patentrecherche/skills/unterlagen-und-quellen-auswerten-bearbeiten,not copied yet
-verfahren-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,patentrecherche/skills/verfahren-bearbeiten,not copied yet
 workflow-kaltstart-und-routing,Klotzkette/claude-fuer-deutsches-recht,patentrecherche/skills/workflow-kaltstart-und-routing,not copied yet
 arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,patentrecht/skills/arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,not copied yet
 arbeitsprodukt-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,patentrecht/skills/arbeitsprodukt-bearbeiten,not copied yet
 einstieg-routing,Klotzkette/claude-fuer-deutsches-recht,patentrecht/skills/einstieg-routing,not copied yet
 juristischer-argumentationskern,Klotzkette/claude-fuer-deutsches-recht,patentrecht/skills/juristischer-argumentationskern,not copied yet
-rechtsbestand-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,patentrecht/skills/rechtsbestand-bearbeiten,not copied yet
 schutzbereich-und-fto-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,patentrecht/skills/schutzbereich-und-fto-bearbeiten,not copied yet
 technische-lehre-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,patentrecht/skills/technische-lehre-bearbeiten,not copied yet
 unterlagen-und-quellen-auswerten-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,patentrecht/skills/unterlagen-und-quellen-auswerten-bearbeiten,not copied yet
-verfahren-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,patentrecht/skills/verfahren-bearbeiten,not copied yet
 workflow-kaltstart-und-routing,Klotzkette/claude-fuer-deutsches-recht,patentrecht/skills/workflow-kaltstart-und-routing,not copied yet
 haeusliche-pflegeleistungen-planen,Klotzkette/claude-fuer-deutsches-recht,pflegerecht-sgb-xi/skills/haeusliche-pflegeleistungen-planen,not copied yet
 pflegebescheid-rechtsbehelf-erstellen,Klotzkette/claude-fuer-deutsches-recht,pflegerecht-sgb-xi/skills/pflegebescheid-rechtsbehelf-erstellen,not copied yet
@@ -5931,11 +5696,9 @@ zahlungskette-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,phishing-vorfall
 arbeitsvertrag-am-playbook-pruefen,Klotzkette/claude-fuer-deutsches-recht,playbook-pruefer/skills/arbeitsvertrag-am-playbook-pruefen,not copied yet
 klauseln-und-rueckfall-verhandeln,Klotzkette/claude-fuer-deutsches-recht,playbook-pruefer/skills/klauseln-und-rueckfall-verhandeln,not copied yet
 nda-am-playbook-pruefen,Klotzkette/claude-fuer-deutsches-recht,playbook-pruefer/skills/nda-am-playbook-pruefen,not copied yet
-playbook-auswaehlen,Klotzkette/claude-fuer-deutsches-recht,playbook-pruefer/skills/playbook-auswaehlen,not copied yet
 playbook-pruefung-durchfuehren,Klotzkette/claude-fuer-deutsches-recht,playbook-pruefer/skills/playbook-pruefung-durchfuehren,not copied yet
 playbook-regeln-schaerfen,Klotzkette/claude-fuer-deutsches-recht,playbook-pruefer/skills/playbook-regeln-schaerfen,not copied yet
 pruefbericht-erstellen,Klotzkette/claude-fuer-deutsches-recht,playbook-pruefer/skills/pruefbericht-erstellen,not copied yet
-regeln-beurteilen,Klotzkette/claude-fuer-deutsches-recht,playbook-pruefer/skills/regeln-beurteilen,not copied yet
 themenrisiken-entscheiden,Klotzkette/claude-fuer-deutsches-recht,playbook-pruefer/skills/themenrisiken-entscheiden,not copied yet
 vertragsbelege-erfassen,Klotzkette/claude-fuer-deutsches-recht,playbook-pruefer/skills/vertragsbelege-erfassen,not copied yet
 vertragsstand-bestimmen,Klotzkette/claude-fuer-deutsches-recht,playbook-pruefer/skills/vertragsstand-bestimmen,not copied yet
@@ -5964,7 +5727,6 @@ fehler-und-risiko-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,produktrecht
 juristischer-argumentationskern,Klotzkette/claude-fuer-deutsches-recht,produktrecht/skills/juristischer-argumentationskern,not copied yet
 pflichten-und-belege-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,produktrecht/skills/pflichten-und-belege-bearbeiten,not copied yet
 produkt-und-rolle-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,produktrecht/skills/produkt-und-rolle-bearbeiten,not copied yet
-reaktion-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,produktrecht/skills/reaktion-bearbeiten,not copied yet
 unterlagen-und-quellen-auswerten-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,produktrecht/skills/unterlagen-und-quellen-auswerten-bearbeiten,not copied yet
 workflow-kaltstart-und-routing,Klotzkette/claude-fuer-deutsches-recht,produktrecht/skills/workflow-kaltstart-und-routing,not copied yet
 angebote-vergleichen,Klotzkette/claude-fuer-deutsches-recht,projekteinkauf-baubranche/skills/angebote-vergleichen,not copied yet
@@ -5978,10 +5740,8 @@ vertraege-und-klauseln-pruefen,Klotzkette/claude-fuer-deutsches-recht,projektein
 antrag-und-streitgegenstand-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,prozessrecht/skills/antrag-und-streitgegenstand-bearbeiten,not copied yet
 arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,prozessrecht/skills/arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,not copied yet
 arbeitsprodukt-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,prozessrecht/skills/arbeitsprodukt-bearbeiten,not copied yet
-beweis-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,prozessrecht/skills/beweis-bearbeiten,not copied yet
 einstieg-routing,Klotzkette/claude-fuer-deutsches-recht,prozessrecht/skills/einstieg-routing,not copied yet
 juristischer-argumentationskern,Klotzkette/claude-fuer-deutsches-recht,prozessrecht/skills/juristischer-argumentationskern,not copied yet
-prozessroute-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,prozessrecht/skills/prozessroute-bearbeiten,not copied yet
 unterlagen-und-quellen-auswerten-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,prozessrecht/skills/unterlagen-und-quellen-auswerten-bearbeiten,not copied yet
 workflow-kaltstart-und-routing,Klotzkette/claude-fuer-deutsches-recht,prozessrecht/skills/workflow-kaltstart-und-routing,not copied yet
 arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,pruefungsrecht-hochschule/skills/arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,not copied yet
@@ -6032,15 +5792,12 @@ anspruch-und-hoehe-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,rentenpruef
 arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,rentenpruefer/skills/arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,not copied yet
 hinterbliebene-und-familie-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,rentenpruefer/skills/hinterbliebene-und-familie-bearbeiten,not copied yet
 juristischer-argumentationskern,Klotzkette/claude-fuer-deutsches-recht,rentenpruefer/skills/juristischer-argumentationskern,not copied yet
-kaltstart-triage,Klotzkette/claude-fuer-deutsches-recht,rentenpruefer/skills/kaltstart-triage,not copied yet
 private-und-betriebliche-ebene-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,rentenpruefer/skills/private-und-betriebliche-ebene-bearbeiten,not copied yet
-rechtsweg-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,rentenpruefer/skills/rechtsweg-bearbeiten,not copied yet
 rentenauftrag-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,rentenpruefer/skills/rentenauftrag-bearbeiten,not copied yet
 unterlagen-und-quellen-auswerten-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,rentenpruefer/skills/unterlagen-und-quellen-auswerten-bearbeiten,not copied yet
 versicherungsverlauf-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,rentenpruefer/skills/versicherungsverlauf-bearbeiten,not copied yet
 arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,robotik-recht/skills/arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,not copied yet
 einsatz-und-arbeitsorganisation-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,robotik-recht/skills/einsatz-und-arbeitsorganisation-bearbeiten,not copied yet
-einstieg-routing,Klotzkette/claude-fuer-deutsches-recht,robotik-recht/skills/einstieg-routing,not copied yet
 juristischer-argumentationskern,Klotzkette/claude-fuer-deutsches-recht,robotik-recht/skills/juristischer-argumentationskern,not copied yet
 ki-und-daten-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,robotik-recht/skills/ki-und-daten-bearbeiten,not copied yet
 konformitaet-und-sicherheit-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,robotik-recht/skills/konformitaet-und-sicherheit-bearbeiten,not copied yet
@@ -6058,11 +5815,9 @@ rechtsquelle-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,roemisch-katholis
 schnittstelle-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,roemisch-katholisches-kirchenrecht/skills/schnittstelle-bearbeiten,not copied yet
 unterlagen-und-quellen-auswerten-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,roemisch-katholisches-kirchenrecht/skills/unterlagen-und-quellen-auswerten-bearbeiten,not copied yet
 verfahren-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,roemisch-katholisches-kirchenrecht/skills/verfahren-bearbeiten,not copied yet
-byzanz-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,roemisches-recht/skills/byzanz-bearbeiten,not copied yet
 fruehitalien-zwoelftafeln-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,roemisches-recht/skills/fruehitalien-zwoelftafeln-bearbeiten,not copied yet
 handel-seefahrt-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,roemisches-recht/skills/handel-seefahrt-bearbeiten,not copied yet
 juristischer-argumentationskern,Klotzkette/claude-fuer-deutsches-recht,roemisches-recht/skills/juristischer-argumentationskern,not copied yet
-kaltstart-triage,Klotzkette/claude-fuer-deutsches-recht,roemisches-recht/skills/kaltstart-triage,not copied yet
 obligationen-delikt-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,roemisches-recht/skills/obligationen-delikt-bearbeiten,not copied yet
 personen-familie-erbe-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,roemisches-recht/skills/personen-familie-erbe-bearbeiten,not copied yet
 prozess-vollstreckung-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,roemisches-recht/skills/prozess-vollstreckung-bearbeiten,not copied yet
@@ -6117,7 +5872,6 @@ versandmappe-endfertigen,Klotzkette/claude-fuer-deutsches-recht,schriftsatz-vers
 09-eingang-versandakte-sichern,Klotzkette/claude-fuer-deutsches-recht,schriftsatzwerkstatt-bea/skills/09-eingang-versandakte-sichern,not copied yet
 arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,schulrecht-laender/skills/arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,not copied yet
 juristischer-argumentationskern,Klotzkette/claude-fuer-deutsches-recht,schulrecht-laender/skills/juristischer-argumentationskern,not copied yet
-kaltstart-triage,Klotzkette/claude-fuer-deutsches-recht,schulrecht-laender/skills/kaltstart-triage,not copied yet
 konflikt-massnahme-und-rechtsschutz-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,schulrecht-laender/skills/konflikt-massnahme-und-rechtsschutz-bearbeiten,not copied yet
 lehre-alltag-und-foerderung-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,schulrecht-laender/skills/lehre-alltag-und-foerderung-bearbeiten,not copied yet
 pruefung-bewertung-und-abschluss-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,schulrecht-laender/skills/pruefung-bewertung-und-abschluss-bearbeiten,not copied yet
@@ -6218,22 +5972,17 @@ lehrkraefte-kuenstler-publizisten-bearbeiten,Klotzkette/claude-fuer-deutsches-re
 status-compliance-qualitaet-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,sozialversicherungsstatus-pruefer/skills/status-compliance-qualitaet-bearbeiten,not copied yet
 statusauftrag-vertrag-realitaet-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,sozialversicherungsstatus-pruefer/skills/statusauftrag-vertrag-realitaet-bearbeiten,not copied yet
 bankkonto-und-geldwaesche-vorbereiten,Klotzkette/claude-fuer-deutsches-recht,startup-gruender/skills/bankkonto-und-geldwaesche-vorbereiten,not copied yet
-beirat-einrichten,Klotzkette/claude-fuer-deutsches-recht,startup-gruender/skills/beirat-einrichten,not copied yet
-cap-table-planen,Klotzkette/claude-fuer-deutsches-recht,startup-gruender/skills/cap-table-planen,not copied yet
 finanzierungsrunde-vorbereiten,Klotzkette/claude-fuer-deutsches-recht,startup-gruender/skills/finanzierungsrunde-vorbereiten,not copied yet
 geschaeftsfuehrer-status-pruefen,Klotzkette/claude-fuer-deutsches-recht,startup-gruender/skills/geschaeftsfuehrer-status-pruefen,not copied yet
 geschaeftsfuehrung-regeln,Klotzkette/claude-fuer-deutsches-recht,startup-gruender/skills/geschaeftsfuehrung-regeln,not copied yet
 gesellschaftervereinbarung-entwerfen,Klotzkette/claude-fuer-deutsches-recht,startup-gruender/skills/gesellschaftervereinbarung-entwerfen,not copied yet
-gruender-ip-sichern,Klotzkette/claude-fuer-deutsches-recht,startup-gruender/skills/gruender-ip-sichern,not copied yet
 gruender-und-rollen-klaeren,Klotzkette/claude-fuer-deutsches-recht,startup-gruender/skills/gruender-und-rollen-klaeren,not copied yet
-gruendung-begleiten,Klotzkette/claude-fuer-deutsches-recht,startup-gruender/skills/gruendung-begleiten,not copied yet
 gruendung-und-register-vollziehen,Klotzkette/claude-fuer-deutsches-recht,startup-gruender/skills/gruendung-und-register-vollziehen,not copied yet
 gruendungsunterlagen-abgleichen,Klotzkette/claude-fuer-deutsches-recht,startup-gruender/skills/gruendungsunterlagen-abgleichen,not copied yet
 kapitalerhoehung-und-bezugsrechte-pruefen,Klotzkette/claude-fuer-deutsches-recht,startup-gruender/skills/kapitalerhoehung-und-bezugsrechte-pruefen,not copied yet
 mehrheiten-und-minderheiten-sichern,Klotzkette/claude-fuer-deutsches-recht,startup-gruender/skills/mehrheiten-und-minderheiten-sichern,not copied yet
 produktstart-und-anmeldungen-planen,Klotzkette/claude-fuer-deutsches-recht,startup-gruender/skills/produktstart-und-anmeldungen-planen,not copied yet
 rechtsform-und-kapital-waehlen,Klotzkette/claude-fuer-deutsches-recht,startup-gruender/skills/rechtsform-und-kapital-waehlen,not copied yet
-satzung-entwerfen,Klotzkette/claude-fuer-deutsches-recht,startup-gruender/skills/satzung-entwerfen,not copied yet
 vesting-und-ausstieg-regeln,Klotzkette/claude-fuer-deutsches-recht,startup-gruender/skills/vesting-und-ausstieg-regeln,not copied yet
 arbeitszeit-urlaub-remote-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,startup-hr-personalabteilung-berlin/skills/arbeitszeit-urlaub-remote-bearbeiten,not copied yet
 betriebsrat-beteiligung-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,startup-hr-personalabteilung-berlin/skills/betriebsrat-beteiligung-bearbeiten,not copied yet
@@ -6301,7 +6050,6 @@ vollzugsplan-lockerungen-pruefen,Klotzkette/claude-fuer-deutsches-recht,strafvol
 anklage-und-hauptverhandlung-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,strafzumessung/skills/anklage-und-hauptverhandlung-bearbeiten,not copied yet
 arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,strafzumessung/skills/arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,not copied yet
 beweis-und-aktenanalyse-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,strafzumessung/skills/beweis-und-aktenanalyse-bearbeiten,not copied yet
-einstieg-routing,Klotzkette/claude-fuer-deutsches-recht,strafzumessung/skills/einstieg-routing,not copied yet
 entscheidung-und-rechtsmittel-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,strafzumessung/skills/entscheidung-und-rechtsmittel-bearbeiten,not copied yet
 geschaedigte-und-besondere-rollen-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,strafzumessung/skills/geschaedigte-und-besondere-rollen-bearbeiten,not copied yet
 juristischer-argumentationskern,Klotzkette/claude-fuer-deutsches-recht,strafzumessung/skills/juristischer-argumentationskern,not copied yet
@@ -6338,7 +6086,6 @@ rad-bus-und-schulweg-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,strassenv
 arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,subsumtions-pruefer/skills/arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,not copied yet
 arbeitsprodukt-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,subsumtions-pruefer/skills/arbeitsprodukt-bearbeiten,not copied yet
 aufbau-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,subsumtions-pruefer/skills/aufbau-bearbeiten,not copied yet
-einstieg-routing,Klotzkette/claude-fuer-deutsches-recht,subsumtions-pruefer/skills/einstieg-routing,not copied yet
 fallfrage-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,subsumtions-pruefer/skills/fallfrage-bearbeiten,not copied yet
 juristischer-argumentationskern,Klotzkette/claude-fuer-deutsches-recht,subsumtions-pruefer/skills/juristischer-argumentationskern,not copied yet
 subsumtion-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,subsumtions-pruefer/skills/subsumtion-bearbeiten,not copied yet
@@ -6348,7 +6095,6 @@ beleg-extraktion-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,tabellenrevie
 berechnung-konsistenz-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,tabellenreview-3d/skills/berechnung-konsistenz-bearbeiten,not copied yet
 bericht-export-uebergabe-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,tabellenreview-3d/skills/bericht-export-uebergabe-bearbeiten,not copied yet
 dimensionen-pruefkategorien-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,tabellenreview-3d/skills/dimensionen-pruefkategorien-bearbeiten,not copied yet
-einstieg-routing,Klotzkette/claude-fuer-deutsches-recht,tabellenreview-3d/skills/einstieg-routing,not copied yet
 fachportfolio-review-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,tabellenreview-3d/skills/fachportfolio-review-bearbeiten,not copied yet
 juristischer-argumentationskern,Klotzkette/claude-fuer-deutsches-recht,tabellenreview-3d/skills/juristischer-argumentationskern,not copied yet
 review-auftrag-dokumente-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,tabellenreview-3d/skills/review-auftrag-dokumente-bearbeiten,not copied yet
@@ -6366,7 +6112,6 @@ arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,Klotzkette/claude-fuer-d
 arbeitsprodukt-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,tierschutzrecht/skills/arbeitsprodukt-bearbeiten,not copied yet
 behoerdenmassnahme-und-rechtsschutz-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,tierschutzrecht/skills/behoerdenmassnahme-und-rechtsschutz-bearbeiten,not copied yet
 juristischer-argumentationskern,Klotzkette/claude-fuer-deutsches-recht,tierschutzrecht/skills/juristischer-argumentationskern,not copied yet
-kaltstart-triage,Klotzkette/claude-fuer-deutsches-recht,tierschutzrecht/skills/kaltstart-triage,not copied yet
 pflicht-und-verantwortlicher-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,tierschutzrecht/skills/pflicht-und-verantwortlicher-bearbeiten,not copied yet
 tatsachen-und-beweis-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,tierschutzrecht/skills/tatsachen-und-beweis-bearbeiten,not copied yet
 tier-haltung-und-zeitpunkt-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,tierschutzrecht/skills/tier-haltung-und-zeitpunkt-bearbeiten,not copied yet
@@ -6393,7 +6138,6 @@ arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,Klotzkette/claude-fuer-d
 juristischer-argumentationskern,Klotzkette/claude-fuer-deutsches-recht,umweltrecht/skills/juristischer-argumentationskern,not copied yet
 kommandocenter,Klotzkette/claude-fuer-deutsches-recht,umweltrecht/skills/kommandocenter,not copied yet
 materielle-pruefung-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,umweltrecht/skills/materielle-pruefung-bearbeiten,not copied yet
-rechtsschutz-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,umweltrecht/skills/rechtsschutz-bearbeiten,not copied yet
 unterlagen-und-quellen-auswerten-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,umweltrecht/skills/unterlagen-und-quellen-auswerten-bearbeiten,not copied yet
 vorhaben-und-verfahrensart-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,umweltrecht/skills/vorhaben-und-verfahrensart-bearbeiten,not copied yet
 arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,umweltschutzverband-verbandsklage/skills/arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,not copied yet
@@ -6429,7 +6173,6 @@ vorfuehrung-verteidigung-sichern,Klotzkette/claude-fuer-deutsches-recht,untersuc
 arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,urheberrecht-de-eu/skills/arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,not copied yet
 arbeitsprodukt-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,urheberrecht-de-eu/skills/arbeitsprodukt-bearbeiten,not copied yet
 juristischer-argumentationskern,Klotzkette/claude-fuer-deutsches-recht,urheberrecht-de-eu/skills/juristischer-argumentationskern,not copied yet
-kaltstart-triage,Klotzkette/claude-fuer-deutsches-recht,urheberrecht-de-eu/skills/kaltstart-triage,not copied yet
 nutzung-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,urheberrecht-de-eu/skills/nutzung-bearbeiten,not copied yet
 rechtekette-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,urheberrecht-de-eu/skills/rechtekette-bearbeiten,not copied yet
 schranken-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,urheberrecht-de-eu/skills/schranken-bearbeiten,not copied yet
@@ -6448,7 +6191,6 @@ workflow-kaltstart-und-routing,Klotzkette/claude-fuer-deutsches-recht,urteilsbau
 arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,us-bankruptcy-code/skills/arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,not copied yet
 arbeitsprodukt-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,us-bankruptcy-code/skills/arbeitsprodukt-bearbeiten,not copied yet
 juristischer-argumentationskern,Klotzkette/claude-fuer-deutsches-recht,us-bankruptcy-code/skills/juristischer-argumentationskern,not copied yet
-kaltstart-triage,Klotzkette/claude-fuer-deutsches-recht,us-bankruptcy-code/skills/kaltstart-triage,not copied yet
 rolle-und-vermoegen-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,us-bankruptcy-code/skills/rolle-und-vermoegen-bearbeiten,not copied yet
 sofortwirkung-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,us-bankruptcy-code/skills/sofortwirkung-bearbeiten,not copied yet
 streit-oder-planweg-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,us-bankruptcy-code/skills/streit-oder-planweg-bearbeiten,not copied yet
@@ -6537,7 +6279,6 @@ vorstand-und-haftung-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,vereinsre
 arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,verfassungsrecht/skills/arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,not copied yet
 arbeitsprodukt-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,verfassungsrecht/skills/arbeitsprodukt-bearbeiten,not copied yet
 beschwerdegegenstand-hoheitsakt-beschwerdefuehrer-un-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,verfassungsrecht/skills/beschwerdegegenstand-hoheitsakt-beschwerdefuehrer-un-bearbeiten,not copied yet
-einstieg-routing,Klotzkette/claude-fuer-deutsches-recht,verfassungsrecht/skills/einstieg-routing,not copied yet
 juristischer-argumentationskern,Klotzkette/claude-fuer-deutsches-recht,verfassungsrecht/skills/juristischer-argumentationskern,not copied yet
 unterlagen-und-quellen-auswerten-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,verfassungsrecht/skills/unterlagen-und-quellen-auswerten-bearbeiten,not copied yet
 verhaeltnismaessigkeit-mit-milderen-mitteln-gewichtu-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,verfassungsrecht/skills/verhaeltnismaessigkeit-mit-milderen-mitteln-gewichtu-bearbeiten,not copied yet
@@ -6624,7 +6365,6 @@ vertrieb-und-preis-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,verlagsrech
 werk-und-beteiligte-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,verlagsrecht-buchpreisbindung/skills/werk-und-beteiligte-bearbeiten,not copied yet
 auftrag-uebergabe-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,verlagsredaktion/skills/auftrag-uebergabe-bearbeiten,not copied yet
 autorenrechte-honorar-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,verlagsredaktion/skills/autorenrechte-honorar-bearbeiten,not copied yet
-einstieg-routing,Klotzkette/claude-fuer-deutsches-recht,verlagsredaktion/skills/einstieg-routing,not copied yet
 fortsetzungswerke-update-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,verlagsredaktion/skills/fortsetzungswerke-update-bearbeiten,not copied yet
 juristischer-argumentationskern,Klotzkette/claude-fuer-deutsches-recht,verlagsredaktion/skills/juristischer-argumentationskern,not copied yet
 lektorat-sprache-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,verlagsredaktion/skills/lektorat-sprache-bearbeiten,not copied yet
@@ -6640,7 +6380,6 @@ arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,Klotzkette/claude-fuer-d
 arbeitsprodukt-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,versammlungsrecht/skills/arbeitsprodukt-bearbeiten,not copied yet
 gefahrenprognose-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,versammlungsrecht/skills/gefahrenprognose-bearbeiten,not copied yet
 juristischer-argumentationskern,Klotzkette/claude-fuer-deutsches-recht,versammlungsrecht/skills/juristischer-argumentationskern,not copied yet
-kaltstart-triage,Klotzkette/claude-fuer-deutsches-recht,versammlungsrecht/skills/kaltstart-triage,not copied yet
 massnahme-und-rechtsschutz-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,versammlungsrecht/skills/massnahme-und-rechtsschutz-bearbeiten,not copied yet
 unterlagen-und-quellen-auswerten-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,versammlungsrecht/skills/unterlagen-und-quellen-auswerten-bearbeiten,not copied yet
 versammlung-und-zeit-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,versammlungsrecht/skills/versammlung-und-zeit-bearbeiten,not copied yet
@@ -6673,7 +6412,6 @@ vertrag-vom-auftrag-bis-zur-endfassung-erstellen,Klotzkette/claude-fuer-deutsche
 vertragsrangfolge-und-agb-bereinigen,Klotzkette/claude-fuer-deutsches-recht,vertragserstellung/skills/vertragsrangfolge-und-agb-bereinigen,not copied yet
 abschluss-parteien-und-auslegung-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,vertragsrecht/skills/abschluss-parteien-und-auslegung-bearbeiten,not copied yet
 arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,vertragsrecht/skills/arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,not copied yet
-einstieg-routing,Klotzkette/claude-fuer-deutsches-recht,vertragsrecht/skills/einstieg-routing,not copied yet
 geheimnis-daten-und-rechte-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,vertragsrecht/skills/geheimnis-daten-und-rechte-bearbeiten,not copied yet
 haftung-sicherheiten-und-stoerung-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,vertragsrecht/skills/haftung-sicherheiten-und-stoerung-bearbeiten,not copied yet
 juristischer-argumentationskern,Klotzkette/claude-fuer-deutsches-recht,vertragsrecht/skills/juristischer-argumentationskern,not copied yet
@@ -6707,7 +6445,6 @@ arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,Klotzkette/claude-fuer-d
 beleg-und-bank-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,weg-hausverwaltung/skills/beleg-und-bank-bearbeiten,not copied yet
 beschlussarbeit-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,weg-hausverwaltung/skills/beschlussarbeit-bearbeiten,not copied yet
 diebstahl-und-befall-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,weg-hausverwaltung/skills/diebstahl-und-befall-bearbeiten,not copied yet
-einstieg-routing,Klotzkette/claude-fuer-deutsches-recht,weg-hausverwaltung/skills/einstieg-routing,not copied yet
 fassung-und-antwort-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,weg-hausverwaltung/skills/fassung-und-antwort-bearbeiten,not copied yet
 gemeinschaft-und-gegenstand-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,weg-hausverwaltung/skills/gemeinschaft-und-gegenstand-bearbeiten,not copied yet
 juristischer-argumentationskern,Klotzkette/claude-fuer-deutsches-recht,weg-hausverwaltung/skills/juristischer-argumentationskern,not copied yet
@@ -6722,7 +6459,6 @@ arbeitsprodukt-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,weltraumrecht/s
 genehmigung-und-aufsicht-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,weltraumrecht/skills/genehmigung-und-aufsicht-bearbeiten,not copied yet
 haftung-und-stoerung-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,weltraumrecht/skills/haftung-und-stoerung-bearbeiten,not copied yet
 juristischer-argumentationskern,Klotzkette/claude-fuer-deutsches-recht,weltraumrecht/skills/juristischer-argumentationskern,not copied yet
-kaltstart-triage,Klotzkette/claude-fuer-deutsches-recht,weltraumrecht/skills/kaltstart-triage,not copied yet
 mission-und-rollen-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,weltraumrecht/skills/mission-und-rollen-bearbeiten,not copied yet
 registrierung-und-kontrolle-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,weltraumrecht/skills/registrierung-und-kontrolle-bearbeiten,not copied yet
 unterlagen-und-quellen-auswerten-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,weltraumrecht/skills/unterlagen-und-quellen-auswerten-bearbeiten,not copied yet
@@ -6782,13 +6518,11 @@ bestellung-und-objekt-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,zwangsve
 bewirtschaftung-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,zwangsverwaltung-zvg/skills/bewirtschaftung-bearbeiten,not copied yet
 juristischer-argumentationskern,Klotzkette/claude-fuer-deutsches-recht,zwangsverwaltung-zvg/skills/juristischer-argumentationskern,not copied yet
 kasse-und-verteilung-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,zwangsverwaltung-zvg/skills/kasse-und-verteilung-bearbeiten,not copied yet
-kommandocenter,Klotzkette/claude-fuer-deutsches-recht,zwangsverwaltung-zvg/skills/kommandocenter,not copied yet
 unterlagen-und-quellen-auswerten-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,zwangsverwaltung-zvg/skills/unterlagen-und-quellen-auswerten-bearbeiten,not copied yet
 antrag-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,zwangsvollstreckung/skills/antrag-bearbeiten,not copied yet
 arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,zwangsvollstreckung/skills/arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten,not copied yet
 arbeitsprodukt-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,zwangsvollstreckung/skills/arbeitsprodukt-bearbeiten,not copied yet
 juristischer-argumentationskern,Klotzkette/claude-fuer-deutsches-recht,zwangsvollstreckung/skills/juristischer-argumentationskern,not copied yet
-kommandocenter,Klotzkette/claude-fuer-deutsches-recht,zwangsvollstreckung/skills/kommandocenter,not copied yet
 schuldnerschutz-und-rang-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,zwangsvollstreckung/skills/schuldnerschutz-und-rang-bearbeiten,not copied yet
 titelcheck-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,zwangsvollstreckung/skills/titelcheck-bearbeiten,not copied yet
 unterlagen-und-quellen-auswerten-bearbeiten,Klotzkette/claude-fuer-deutsches-recht,zwangsvollstreckung/skills/unterlagen-und-quellen-auswerten-bearbeiten,not copied yet
@@ -6891,7 +6625,6 @@ brewpage-publish,kochetkov-ma/brewpage-publish-plugins,mistral/brewpage/skills/b
 upstream,kochetkov-ma/brewpage-publish-plugins,mistral/brewpage/skills/brewpage-publish/upstream,not copied yet
 brewpage-publish,kochetkov-ma/brewpage-publish-plugins,qwen/skills/brewpage-publish,not copied yet
 upstream,kochetkov-ma/brewpage-publish-plugins,qwen/skills/brewpage-publish/upstream,not copied yet
-brewpage-publish,kochetkov-ma/brewpage-publish-plugins,skills/brewpage-publish,not copied yet
 brewpage-publish,kochetkov-ma/brewpage-publish-plugins,yandex/brewpage-publish,not copied yet
 agent-bridge,kodaas/agent-bridge,plugins/agent-bridge/skills/agent-bridge,not copied yet
 fable5-mode,kodaforge/fable5-mode,.,not copied yet
@@ -6984,11 +6717,9 @@ skills,konglong87/superPM,skills,not copied yet
 pm-evidence-audit,konglong87/superPM,skills/00-tools/pm-evidence-audit,not copied yet
 pm-selfcheck,konglong87/superPM,skills/00-tools/pm-selfcheck,not copied yet
 prompt-pe,konglong87/superPM,skills/00-tools/prompt-pe,not copied yet
-pm-assumption,konglong87/superPM,skills/01-demand-insight/pm-assumption,not copied yet
 pm-brainstorm,konglong87/superPM,skills/01-demand-insight/pm-brainstorm,not copied yet
 pm-clarify,konglong87/superPM,skills/01-demand-insight/pm-clarify,not copied yet
 pm-competitor,konglong87/superPM,skills/01-demand-insight/pm-competitor,not copied yet
-pm-deep-talk,konglong87/superPM,skills/01-demand-insight/pm-deep-talk,not copied yet
 pm-demand,konglong87/superPM,skills/01-demand-insight/pm-demand,not copied yet
 pm-interview,konglong87/superPM,skills/01-demand-insight/pm-interview,not copied yet
 pm-journey,konglong87/superPM,skills/01-demand-insight/pm-journey,not copied yet
@@ -6997,8 +6728,6 @@ pm-mvp,konglong87/superPM,skills/01-demand-insight/pm-mvp,not copied yet
 pm-pool,konglong87/superPM,skills/01-demand-insight/pm-pool,not copied yet
 pm-priority,konglong87/superPM,skills/01-demand-insight/pm-priority,not copied yet
 pm-search,konglong87/superPM,skills/01-demand-insight/pm-search,not copied yet
-pm-acceptance,konglong87/superPM,skills/02-solution-design/pm-acceptance,not copied yet
-pm-ai-prd,konglong87/superPM,skills/02-solution-design/pm-ai-prd,not copied yet
 pm-brand-motion,konglong87/superPM,skills/02-solution-design/pm-brand-motion,not copied yet
 pm-data,konglong87/superPM,skills/02-solution-design/pm-data,not copied yet
 pm-docs,konglong87/superPM,skills/02-solution-design/pm-docs,not copied yet
@@ -7013,7 +6742,6 @@ pm-abtest,konglong87/superPM,skills/03-growth-iteration/pm-abtest,not copied yet
 pm-feedback,konglong87/superPM,skills/03-growth-iteration/pm-feedback,not copied yet
 pm-geo,konglong87/superPM,skills/03-growth-iteration/pm-geo,not copied yet
 pm-growth,konglong87/superPM,skills/03-growth-iteration/pm-growth,not copied yet
-pm-gtm,konglong87/superPM,skills/03-growth-iteration/pm-gtm,not copied yet
 pm-iteration,konglong87/superPM,skills/03-growth-iteration/pm-iteration,not copied yet
 pm-okr,konglong87/superPM,skills/03-growth-iteration/pm-okr,not copied yet
 pm-report,konglong87/superPM,skills/03-growth-iteration/pm-report,not copied yet
@@ -7021,13 +6749,9 @@ pm-retro,konglong87/superPM,skills/03-growth-iteration/pm-retro,not copied yet
 pm-roadmap,konglong87/superPM,skills/03-growth-iteration/pm-roadmap,not copied yet
 pm-agile,konglong87/superPM,skills/04-risk-management/pm-agile,not copied yet
 pm-change,konglong87/superPM,skills/04-risk-management/pm-change,not copied yet
-pm-compliance,konglong87/superPM,skills/04-risk-management/pm-compliance,not copied yet
 pm-cross,konglong87/superPM,skills/04-risk-management/pm-cross,not copied yet
-pm-meeting,konglong87/superPM,skills/04-risk-management/pm-meeting,not copied yet
 pm-release,konglong87/superPM,skills/04-risk-management/pm-release,not copied yet
 pm-risk,konglong87/superPM,skills/04-risk-management/pm-risk,not copied yet
-pm-stakeholder,konglong87/superPM,skills/04-risk-management/pm-stakeholder,not copied yet
-pm-sunset,konglong87/superPM,skills/04-risk-management/pm-sunset,not copied yet
 pm-business-model,konglong87/superPM,skills/05-product-strategy/pm-business-model,not copied yet
 pm-decision,konglong87/superPM,skills/05-product-strategy/pm-decision,not copied yet
 pm-funnel,konglong87/superPM,skills/05-product-strategy/pm-funnel,not copied yet
@@ -7072,14 +6796,6 @@ studio-rules,konradkjems/bonesmith,skills/studio-rules,not copied yet
 studio-sound,konradkjems/bonesmith,skills/studio-sound,not copied yet
 annotaitr,konradmichalik/annotaitr,apps/codex/skills/annotaitr,not copied yet
 annotate,konradmichalik/annotaitr,apps/vibe/skills/annotate,not copied yet
-client-fact,KonstantinStarovoytov/kitden,.claude/skills/client-fact,not copied yet
-code-review,KonstantinStarovoytov/kitden,examples/skills/code-review,not copied yet
-audit,KonstantinStarovoytov/kitden,plugins/kitden/skills/audit,not copied yet
-before-install,KonstantinStarovoytov/kitden,plugins/kitden/skills/before-install,not copied yet
-context,KonstantinStarovoytov/kitden,plugins/kitden/skills/context,not copied yet
-install,KonstantinStarovoytov/kitden,plugins/kitden/skills/install,not copied yet
-open,KonstantinStarovoytov/kitden,plugins/kitden/skills/open,not copied yet
-show-setup,KonstantinStarovoytov/kitden,plugins/kitden/skills/show-setup,not copied yet
 skillers-share,Koo-bon/skillers-share,.,not copied yet
 spec-guard,Koo-bon/skillers-share,bundled/spec-guard,not copied yet
 크리틱디렉터,Koo-bon/skillers-share,bundled/크리틱디렉터,not copied yet
@@ -7595,11 +7311,7 @@ tiktok,kostja94/marketing-skills,skills/platforms/tiktok,not copied yet
 x,kostja94/marketing-skills,skills/platforms/x,not copied yet
 youtube,kostja94/marketing-skills,skills/platforms/youtube,not copied yet
 competitor-research,kostja94/marketing-skills,skills/research/competitor-research,not copied yet
-keyword-clustering,kostja94/marketing-skills,skills/research/keyword-clustering,not copied yet
-keyword-discovery,kostja94/marketing-skills,skills/research/keyword-discovery,not copied yet
-keyword-mapping,kostja94/marketing-skills,skills/research/keyword-mapping,not copied yet
 keyword-opportunity,kostja94/marketing-skills,skills/research/keyword-opportunity,not copied yet
-keyword-research,kostja94/marketing-skills,skills/research/keyword-research,not copied yet
 content-optimization,kostja94/marketing-skills,skills/seo/content/content-optimization,not copied yet
 content-strategy,kostja94/marketing-skills,skills/seo/content/content-strategy,not copied yet
 eeat-signals,kostja94/marketing-skills,skills/seo/content/eeat-signals,not copied yet
@@ -7614,7 +7326,6 @@ image-optimization,kostja94/marketing-skills,skills/seo/on-page/image-optimizati
 internal-links,kostja94/marketing-skills,skills/seo/on-page/internal-links,not copied yet
 metadata,kostja94/marketing-skills,skills/seo/on-page/metadata,not copied yet
 open-graph,kostja94/marketing-skills,skills/seo/on-page/open-graph,not copied yet
-outbound-links,kostja94/marketing-skills,skills/seo/on-page/outbound-links,not copied yet
 schema,kostja94/marketing-skills,skills/seo/on-page/schema,not copied yet
 serp-features,kostja94/marketing-skills,skills/seo/on-page/serp-features,not copied yet
 title,kostja94/marketing-skills,skills/seo/on-page/title,not copied yet
@@ -7674,6 +7385,37 @@ review,kostya-epifanov/claude-gantry,skills/review,not copied yet
 ship,kostya-epifanov/claude-gantry,skills/ship,not copied yet
 sync,kostya-epifanov/claude-gantry,skills/sync,not copied yet
 worktree,kostya-epifanov/claude-gantry,skills/worktree,not copied yet
+adopt-dotfile,kotahashihama/dotfiles,.claude/skills/adopt-dotfile,SKILL.md has no name or description
+audit-secrets,kotahashihama/dotfiles,.claude/skills/audit-secrets,SKILL.md has no name or description
+verify-restore,kotahashihama/dotfiles,.claude/skills/verify-restore,SKILL.md has no name or description
+approve-pr,kotahashihama/dotfiles,home/.claude/skills/approve-pr,SKILL.md has no name or description
+audit-issue-scope,kotahashihama/dotfiles,home/.claude/skills/audit-issue-scope,SKILL.md has no name or description
+commit-push,kotahashihama/dotfiles,home/.claude/skills/commit-push,SKILL.md has no name or description
+explain-code,kotahashihama/dotfiles,home/.claude/skills/explain-code,SKILL.md has no name or description
+explain-review-comments,kotahashihama/dotfiles,home/.claude/skills/explain-review-comments,SKILL.md has no name or description
+finalize-prs,kotahashihama/dotfiles,home/.claude/skills/finalize-prs,SKILL.md has no name or description
+format-post,kotahashihama/dotfiles,home/.claude/skills/format-post,SKILL.md has no name or description
+learn-rules,kotahashihama/dotfiles,home/.claude/skills/learn-rules,SKILL.md has no name or description
+list-prs,kotahashihama/dotfiles,home/.claude/skills/list-prs,SKILL.md has no name or description
+loop-ai-reviews,kotahashihama/dotfiles,home/.claude/skills/loop-ai-reviews,SKILL.md has no name or description
+organize-rules,kotahashihama/dotfiles,home/.claude/skills/organize-rules,SKILL.md has no name or description
+plan-issue,kotahashihama/dotfiles,home/.claude/skills/plan-issue,SKILL.md has no name or description
+propose-tech-updates,kotahashihama/dotfiles,home/.claude/skills/propose-tech-updates,SKILL.md has no name or description
+rebase-stack,kotahashihama/dotfiles,home/.claude/skills/rebase-stack,SKILL.md has no name or description
+resolve-ai-reviews,kotahashihama/dotfiles,home/.claude/skills/resolve-ai-reviews,SKILL.md has no name or description
+resolve-conflicts,kotahashihama/dotfiles,home/.claude/skills/resolve-conflicts,SKILL.md has no name or description
+resolve-human-reviews,kotahashihama/dotfiles,home/.claude/skills/resolve-human-reviews,SKILL.md has no name or description
+resolve-renovate-pr,kotahashihama/dotfiles,home/.claude/skills/resolve-renovate-pr,SKILL.md has no name or description
+review-code,kotahashihama/dotfiles,home/.claude/skills/review-code,SKILL.md has no name or description
+review-tests,kotahashihama/dotfiles,home/.claude/skills/review-tests,SKILL.md has no name or description
+ship-pr,kotahashihama/dotfiles,home/.claude/skills/ship-pr,SKILL.md has no name or description
+summarize-prs,kotahashihama/dotfiles,home/.claude/skills/summarize-prs,SKILL.md has no name or description
+triage-why-comments,kotahashihama/dotfiles,home/.claude/skills/triage-why-comments,SKILL.md has no name or description
+update-backlog-comments,kotahashihama/dotfiles,home/.claude/skills/update-backlog-comments,SKILL.md has no name or description
+update-pr-description,kotahashihama/dotfiles,home/.claude/skills/update-pr-description,SKILL.md has no name or description
+verify-on-local,kotahashihama/dotfiles,home/.claude/skills/verify-on-local,SKILL.md has no name or description
+wait-for-ci,kotahashihama/dotfiles,home/.claude/skills/wait-for-ci,SKILL.md has no name or description
+walk-code,kotahashihama/dotfiles,home/.claude/skills/walk-code,SKILL.md has no name or description
 bootstrap-oidc,KotaHusky/cicd-toolkit,plugins/cicd-toolkit/skills/bootstrap-oidc,not copied yet
 integrate-cicd-toolkit,KotaHusky/cicd-toolkit,plugins/cicd-toolkit/skills/integrate-cicd-toolkit,not copied yet
 nock,kothari-nikunj/nock,nock,not copied yet
@@ -7692,8 +7434,6 @@ instructree,kotobuki09/instructree,skills/instructree,not copied yet
 stripe-best-practices,Kotty2998/claude-plugins-official,external_plugins/stripe/skills/stripe-best-practices,"not copied yet, repo has no license file"
 command-development,Kotty2998/claude-plugins-official,plugins/plugin-dev/skills/command-development,"not copied yet, repo has no license file"
 sync-todo,koven2049/agent-todo,skill/sync-todo,not copied yet
-add-skill,kpab/awesome-fun-claude-skills,.claude/skills/add-skill,not copied yet
-collect,kpab/awesome-fun-claude-skills,.claude/skills/collect,not copied yet
 gas-best-practices,kpcrmv4/gas-best-practices,.,not copied yet
 chinese-epub-typo-fixer,kqw8/chinese-epub-typo-fixer,skills/chinese-epub-typo-fixer,not copied yet
 kranz-services,kranz-org/kranz,skills/kranz-services,not copied yet
@@ -7753,34 +7493,8 @@ tdd,Kripu77/software-factory,skills/tdd,not copied yet
 to-tickets,Kripu77/software-factory,skills/to-tickets,not copied yet
 unslop,Kripu77/software-factory,skills/unslop,not copied yet
 stickman,krishnagoswami52/stickman-skill,skills/stickman,not copied yet
-find-me-a-skill,KrishP147/skills,find-me-a-skill,not copied yet
-gap-scan,KrishP147/skills,gap-scan,not copied yet
-grill-docs,KrishP147/skills,grill-docs,not copied yet
-handoff,KrishP147/skills,handoff,not copied yet
-handoff-auto,KrishP147/skills,handoff-auto,not copied yet
-consult-plan,KrishP147/skills,kanban/consult-plan,not copied yet
-divide,KrishP147/skills,kanban/divide,not copied yet
-kanban-setup,KrishP147/skills,kanban/kanban-setup,not copied yet
-next,KrishP147/skills,kanban/next,not copied yet
-session-handoff,KrishP147/skills,kanban/session-handoff,not copied yet
-update-progress,KrishP147/skills,kanban/update-progress,not copied yet
-lanes,KrishP147/skills,lanes,not copied yet
-meta-orchestrator,KrishP147/skills,meta-orchestrator,not copied yet
-pair,KrishP147/skills,pair,not copied yet
-ponytail,KrishP147/skills,ponytail,not copied yet
-pr-watch,KrishP147/skills,pr-watch,not copied yet
 progress-report,KrishP147/skills,progress-report,not copied yet
-remind,KrishP147/skills,remind,not copied yet
-repo-scrub,KrishP147/skills,repo-scrub,not copied yet
-repo-showcase,KrishP147/skills,repo-showcase,not copied yet
-score-loop,KrishP147/skills,score-loop,not copied yet
-session-bridge,KrishP147/skills,session-bridge,not copied yet
-sitrep,KrishP147/skills,sitrep,not copied yet
-spend-gate,KrishP147/skills,spend-gate,not copied yet
-switch,KrishP147/skills,switch,not copied yet
-teammate-brief,KrishP147/skills,teammate-brief,not copied yet
 skill,KrishP147/skills,templates/skill,not copied yet
-wayfinder,KrishP147/skills,wayfinder,not copied yet
 deslop,krismakesstuff/deslop,.,not copied yet
 account-play,kristian-presso/claude-gtm-skills,skills/account-play,not copied yet
 gtm-motion,kristian-presso/claude-gtm-skills,skills/gtm-motion,not copied yet
@@ -8152,8 +7866,6 @@ writing-workflow-tutorials,Krosebrook/loxihart-skills,portable/plugins/loxihart-
 gym-plan-artifact-skill,Krtvy/gym-plan-artifact-skill,.,not copied yet
 plan-posts,krug-mikhail/warmr-mcp,skills/plan-posts,"not copied yet, repo has no license file"
 review-results,krug-mikhail/warmr-mcp,skills/review-results,"not copied yet, repo has no license file"
-classical-collage-web-design,krutikkkkkkkkk/creative-ui,registry/skills/classical-collage-web-design,not copied yet
-lasting-logo-design,krutikkkkkkkkk/creative-ui,registry/skills/lasting-logo-design,not copied yet
 skill-side,krwhynot/deepgrade,docs/plans/2026-07-20-plugin-hardening-v5/snapshots/skill-side,not copied yet
 documentation,krwhynot/deepgrade,plugins/toque/skills/documentation,not copied yet
 mcp-research,krwhynot/deepgrade,plugins/toque/skills/mcp-research,not copied yet
@@ -8389,11 +8101,6 @@ amda-decision-router,kubersharmax/amda-skill,skills/amda-decision-router,not cop
 belief-bridge-builder,kubersharmax/amda-skill,skills/belief-bridge-builder,not copied yet
 pilot-trap-auditor,kubersharmax/amda-skill,skills/pilot-trap-auditor,not copied yet
 trust-architecture-diagnostic,kubersharmax/amda-skill,skills/trust-architecture-diagnostic,not copied yet
-exam,kubilaiswf/claude-tutor,.claude/skills/exam,not copied yet
-progress,kubilaiswf/claude-tutor,.claude/skills/progress,not copied yet
-quiz,kubilaiswf/claude-tutor,.claude/skills/quiz,not copied yet
-review,kubilaiswf/claude-tutor,.claude/skills/review,not copied yet
-teach,kubilaiswf/claude-tutor,.claude/skills/teach,not copied yet
 code-migration,kucherenko/jscpd,skills/code-migration,not copied yet
 codebase-refactoring,kucherenko/jscpd,skills/codebase-refactoring,not copied yet
 compare-codebases,kucherenko/jscpd,skills/compare-codebases,not copied yet
@@ -8489,7 +8196,6 @@ color-cycling,kundan121/color-cycling,skills/color-cycling,not copied yet
 reanimate,kunguma-vishnu/reanimate,skills/reanimate,not copied yet
 Roblox-shorts-kit,kuorwel/Roblox-shorts-kit,.,not copied yet
 ghost-editor,kurbaitaev/ghost-editor,.,not copied yet
-zernio,kurbaitaev/ghost-editor,skills/zernio,not copied yet
 idd-spec-audit,kurone-kito/idd-skill,skills/idd-spec-audit,not copied yet
 issue-authoring,kurone-kito/idd-skill,skills/issue-authoring,not copied yet
 agent-evaluation,Kushal9889/claude-plugins,ai-agents/skills/agent-evaluation,not copied yet
@@ -8816,5 +8522,3 @@ setup,kyroco/masthead,skills/setup,not copied yet
 work-on,kyroco/masthead,skills/work-on,not copied yet
 kubegap,KyungHwanKim-devs/kubegap,.,not copied yet
 pdf,Kyure-A/agent-skills-nix,examples/agent-plugin/skills/pdf,not copied yet
-code-review-gate,kyy-logs/code-review-gate-skill,skills/code-review-gate,not copied yet
-code-review-gate-zh,kyy-logs/code-review-gate-skill,skills/code-review-gate-zh,not copied yet

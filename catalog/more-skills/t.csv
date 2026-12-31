@@ -712,8 +712,6 @@ systematic-debugging,tammai/sdlc,skills/systematic-debugging,not copied yet
 test-driven-development,tammai/sdlc,skills/test-driven-development,not copied yet
 todo,tammai/sdlc,skills/todo,not copied yet
 verification-before-completion,tammai/sdlc,skills/verification-before-completion,not copied yet
-alyn-setup,tammo1007/alyn,skills/alyn-setup,not copied yet
-find-skill,tammo1007/alyn,skills/find-skill,not copied yet
 crew-episode,tamtree-ai/stick-stage,skills/crew-episode,not copied yet
 drama-series,tamtree-ai/stick-stage,skills/drama-series,not copied yet
 explainer,tamtree-ai/stick-stage,skills/explainer,not copied yet
@@ -869,27 +867,13 @@ stats-and-transfer-news,target1m/golviva-mcp,skills/stats-and-transfer-news,not 
 value-and-compare-players,target1m/golviva-mcp,skills/value-and-compare-players,not copied yet
 ollama-model,tarioch/llm-finetune-skills,skills/ollama-model,not copied yet
 unsloth-lora,tarioch/llm-finetune-skills,skills/unsloth-lora,not copied yet
-portless,tartinerlabs/skills,.agents/skills/portless,not copied yet
-business-report,tartinerlabs/skills,plugins/business/skills/business-report,not copied yet
-fact-check,tartinerlabs/skills,plugins/business/skills/fact-check,not copied yet
-idea-validation,tartinerlabs/skills,plugins/business/skills/idea-validation,not copied yet
-monetisation,tartinerlabs/skills,plugins/business/skills/monetisation,not copied yet
-pricing,tartinerlabs/skills,plugins/business/skills/pricing,not copied yet
-proposal,tartinerlabs/skills,plugins/business/skills/proposal,not copied yet
 accessibility,tartinerlabs/skills,plugins/design/skills/accessibility,not copied yet
 apple-featuring,tartinerlabs/skills,plugins/design/skills/apple-featuring,not copied yet
-link-previews,tartinerlabs/skills,plugins/design/skills/link-previews,not copied yet
-logo-design,tartinerlabs/skills,plugins/design/skills/logo-design,not copied yet
-regional-pricing,tartinerlabs/skills,plugins/design/skills/regional-pricing,not copied yet
 ux-psychology,tartinerlabs/skills,plugins/design/skills/ux-psychology,not copied yet
-video,tartinerlabs/skills,plugins/design/skills/video,not copied yet
-visual-design,tartinerlabs/skills,plugins/design/skills/visual-design,not copied yet
-ai-integration,tartinerlabs/skills,plugins/quality/skills/ai-integration,not copied yet
 i18n,tartinerlabs/skills,plugins/quality/skills/i18n,not copied yet
 naming-format,tartinerlabs/skills,plugins/quality/skills/naming-format,not copied yet
 project-structure,tartinerlabs/skills,plugins/quality/skills/project-structure,not copied yet
 refactor,tartinerlabs/skills,plugins/quality/skills/refactor,not copied yet
-sdk-config,tartinerlabs/skills,plugins/quality/skills/sdk-config,not copied yet
 deps,tartinerlabs/skills,plugins/security/skills/deps,not copied yet
 security,tartinerlabs/skills,plugins/security/skills/security,not copied yet
 setup,tartinerlabs/skills,plugins/tooling/skills/setup,not copied yet
@@ -901,8 +885,6 @@ create-branch,tartinerlabs/skills,plugins/workflow/skills/create-branch,not copi
 create-pr,tartinerlabs/skills,plugins/workflow/skills/create-pr,not copied yet
 github-actions,tartinerlabs/skills,plugins/workflow/skills/github-actions,not copied yet
 github-issues,tartinerlabs/skills,plugins/workflow/skills/github-issues,not copied yet
-release,tartinerlabs/skills,plugins/workflow/skills/release,not copied yet
-xcode-cloud,tartinerlabs/skills,plugins/workflow/skills/xcode-cloud,not copied yet
 azure-support-ticket,tarujg/azure-support-ticket,skills/azure-support-ticket,not copied yet
 gitflow,Tash000/git-workflow-skill,skills/gitflow,"not copied yet, repo has no license file"
 agentdomains,tashfeenahmed/AgentDomains-skill,plugins/agentdomains/skills/agentdomains,not copied yet
@@ -912,15 +894,26 @@ taskade,taskade/skills,plugins/taskade/skills/taskade,not copied yet
 taskade-publish-app,taskade/skills,plugins/taskade/skills/taskade-publish-app,not copied yet
 relance-devis,taskawayfr/hermes-agent-fr,exemples/skills/relance-devis,not copied yet
 tasqr,tasqrai/tasqr-claude-code-plugin,skills/tasqr,not copied yet
+add-api-endpoint,Tassadar2499/NovaTune,.claude/skills/add-api-endpoint,SKILL.md has no name or description
+add-aspire-worker-project,Tassadar2499/NovaTune,.claude/skills/add-aspire-worker-project,SKILL.md has no name or description
+add-auth-endpoint,Tassadar2499/NovaTune,.claude/skills/add-auth-endpoint,SKILL.md has no name or description
+add-background-service,Tassadar2499/NovaTune,.claude/skills/add-background-service,SKILL.md has no name or description
+add-cursor-pagination,Tassadar2499/NovaTune,.claude/skills/add-cursor-pagination,SKILL.md has no name or description
+add-entity-field,Tassadar2499/NovaTune,.claude/skills/add-entity-field,SKILL.md has no name or description
+add-kafka-consumer,Tassadar2499/NovaTune,.claude/skills/add-kafka-consumer,SKILL.md has no name or description
+add-observability,Tassadar2499/NovaTune,.claude/skills/add-observability,SKILL.md has no name or description
+add-outbox-pattern,Tassadar2499/NovaTune,.claude/skills/add-outbox-pattern,SKILL.md has no name or description
+add-playlist-reordering,Tassadar2499/NovaTune,.claude/skills/add-playlist-reordering,SKILL.md has no name or description
+add-playlist-tracks,Tassadar2499/NovaTune,.claude/skills/add-playlist-tracks,SKILL.md has no name or description
+add-rate-limiting,Tassadar2499/NovaTune,.claude/skills/add-rate-limiting,SKILL.md has no name or description
+add-ravendb-identity-store,Tassadar2499/NovaTune,.claude/skills/add-ravendb-identity-store,SKILL.md has no name or description
+add-ravendb-index,Tassadar2499/NovaTune,.claude/skills/add-ravendb-index,SKILL.md has no name or description
+add-soft-delete,Tassadar2499/NovaTune,.claude/skills/add-soft-delete,SKILL.md has no name or description
+build-and-run,Tassadar2499/NovaTune,.claude/skills/build-and-run,SKILL.md has no name or description
+configure-jwt,Tassadar2499/NovaTune,.claude/skills/configure-jwt,SKILL.md has no name or description
+implement-playlists,Tassadar2499/NovaTune,.claude/skills/implement-playlists,SKILL.md has no name or description
+implement-track-management,Tassadar2499/NovaTune,.claude/skills/implement-track-management,SKILL.md has no name or description
 yapui,Tatendaz/yapui,.,not copied yet
-cold-start-resume,tatsoft-llc/Claude-Code-Skills,skills/cold-start-resume,not copied yet
-decision-packet,tatsoft-llc/Claude-Code-Skills,skills/decision-packet,not copied yet
-dream,tatsoft-llc/Claude-Code-Skills,skills/dream,not copied yet
-kill-zombies,tatsoft-llc/Claude-Code-Skills,skills/kill-zombies,not copied yet
-mirror-look,tatsoft-llc/Claude-Code-Skills,skills/mirror-look,not copied yet
-move-and-repoint,tatsoft-llc/Claude-Code-Skills,skills/move-and-repoint,not copied yet
-session-summary,tatsoft-llc/Claude-Code-Skills,skills/session-summary,not copied yet
-transfer-prompt,tatsoft-llc/Claude-Code-Skills,skills/transfer-prompt,not copied yet
 tavily-search,tavily-ai/skills,skills/core/tavily-search,not copied yet
 tavily-sdk,tavily-ai/skills,skills/developers/tavily-sdk,not copied yet
 tavily-entity,tavily-ai/skills,skills/tasks/tavily-entity,not copied yet
@@ -928,8 +921,6 @@ tavily-list,tavily-ai/skills,skills/tasks/tavily-list,not copied yet
 tavily-monitor,tavily-ai/skills,skills/tasks/tavily-monitor,not copied yet
 tavily-research,tavily-ai/skills,skills/tasks/tavily-research,not copied yet
 argo,taxueseek/argo,.,not copied yet
-argo-wide-research,taxueseek/argo,sub-skills/argo-wide-research,not copied yet
-local-seek,taxueseek/argo,sub-skills/local-seek,not copied yet
 fund-investment-guide,taxueseek/fund-investment-guide,.,not copied yet
 invest,taxueseek/fund-investment-guide,skills/invest,not copied yet
 invest-allocation,taxueseek/fund-investment-guide,skills/invest-allocation,not copied yet
@@ -948,10 +939,6 @@ mx-data,taxueseek/fund-investment-guide,skills/mx-data,not copied yet
 mx-mcp-install,taxueseek/fund-investment-guide,skills/mx-mcp-install,not copied yet
 mx-templates,taxueseek/fund-investment-guide,skills/mx-templates,not copied yet
 plugin-fast-adapt,taxueseek/plugin-fast-adapt,.,not copied yet
-adapt,taxueseek/plugin-fast-adapt,sub-skills/adapt,not copied yet
-build,taxueseek/plugin-fast-adapt,sub-skills/build,not copied yet
-diagnose,taxueseek/plugin-fast-adapt,sub-skills/diagnose,not copied yet
-review,taxueseek/plugin-fast-adapt,sub-skills/review,not copied yet
 page-foundry,taylorbanks/page-foundry,skills/page-foundry,not copied yet
 adr,TaylorHuston/local-life-manager,.claude/skills/adr,"not copied yet, repo has no license file"
 advise,TaylorHuston/local-life-manager,.claude/skills/advise,"not copied yet, repo has no license file"
@@ -1037,7 +1024,6 @@ tamarru,tdimino/claude-code-minoan,skills/core-development/tamarru,not copied ye
 test-harness-auditor,tdimino/claude-code-minoan,skills/core-development/test-harness-auditor,not copied yet
 user-model-builder,tdimino/claude-code-minoan,skills/core-development/user-model-builder,not copied yet
 atmosphere-shader,tdimino/claude-code-minoan,skills/design-media/atmosphere-shader,not copied yet
-blender-forge,tdimino/claude-code-minoan,skills/design-media/blender-forge,not copied yet
 component-gallery,tdimino/claude-code-minoan,skills/design-media/component-gallery,not copied yet
 conductor-motion,tdimino/claude-code-minoan,skills/design-media/conductor-motion,not copied yet
 design-audit,tdimino/claude-code-minoan,skills/design-media/design-audit,not copied yet
@@ -1081,7 +1067,6 @@ codex-cto,tdimino/claude-code-minoan,skills/integration-automation/codex-cto,not
 codex-orchestrator,tdimino/claude-code-minoan,skills/integration-automation/codex-orchestrator,not copied yet
 disc-forge,tdimino/claude-code-minoan,skills/integration-automation/disc-forge,not copied yet
 figma-mcp,tdimino/claude-code-minoan,skills/integration-automation/figma-mcp,not copied yet
-gemini-orchestrator,tdimino/claude-code-minoan,skills/integration-automation/gemini-orchestrator,not copied yet
 linkedin-export,tdimino/claude-code-minoan,skills/integration-automation/linkedin-export,not copied yet
 llama-cpp,tdimino/claude-code-minoan,skills/integration-automation/llama-cpp,not copied yet
 mcp-server-manager,tdimino/claude-code-minoan,skills/integration-automation/mcp-server-manager,not copied yet
@@ -1125,7 +1110,6 @@ reverse-trace,tdimino/claude-code-minoan,skills/research/reverse-trace,not copie
 scrapling,tdimino/claude-code-minoan,skills/research/scrapling,not copied yet
 teable-app-builder,teableio/agent-skills,plugins/teable/skills/teable-app-builder,not copied yet
 teable-assistant-ops,teableio/agent-skills,plugins/teable/skills/teable-assistant-ops,not copied yet
-agent-council,team-attention/plugins-for-claude-natives,plugins/agent-council,not copied yet
 metamedium,team-attention/plugins-for-claude-natives,plugins/clarify/skills/metamedium,not copied yet
 unknown,team-attention/plugins-for-claude-natives,plugins/clarify/skills/unknown,not copied yet
 vague,team-attention/plugins-for-claude-natives,plugins/clarify/skills/vague,not copied yet
@@ -1138,7 +1122,6 @@ review,team-attention/plugins-for-claude-natives,plugins/interactive-review/skil
 kakaotalk,team-attention/plugins-for-claude-natives,plugins/kakaotalk/skills/kakaotalk,not copied yet
 podcast,team-attention/plugins-for-claude-natives,plugins/podcast/skills/podcast,not copied yet
 history-insight,team-attention/plugins-for-claude-natives,plugins/session-wrap/skills/history-insight,not copied yet
-session-analyzer,team-attention/plugins-for-claude-natives,plugins/session-wrap/skills/session-analyzer,not copied yet
 session-wrap,team-attention/plugins-for-claude-natives,plugins/session-wrap/skills/session-wrap,not copied yet
 team-assemble,team-attention/plugins-for-claude-natives,plugins/team-assemble/skills/team-assemble,not copied yet
 youtube-digest,team-attention/plugins-for-claude-natives,plugins/youtube-digest/skills/youtube-digest,not copied yet
@@ -1283,9 +1266,6 @@ verify,technicalpickles/pickled-claude-plugins,.claude/skills/verify,not copied 
 actually-lsp-doctor,technicalpickles/pickled-claude-plugins,plugins/actually-lsp/skills/actually-lsp-doctor,not copied yet
 actually-lsp-ignore,technicalpickles/pickled-claude-plugins,plugins/actually-lsp/skills/actually-lsp-ignore,not copied yet
 harness-binary-spelunking,technicalpickles/pickled-claude-plugins,plugins/agent-meta/skills/harness-binary-spelunking,not copied yet
-park,technicalpickles/pickled-claude-plugins,plugins/agent-meta/skills/park,not copied yet
-snapshot,technicalpickles/pickled-claude-plugins,plugins/agent-meta/skills/snapshot,not copied yet
-unpark,technicalpickles/pickled-claude-plugins,plugins/agent-meta/skills/unpark,not copied yet
 automic-vault-credentials,technicalpickles/pickled-claude-plugins,plugins/automic-vault/skills/automic-vault-credentials,not copied yet
 automic-vault-upstream,technicalpickles/pickled-claude-plugins,plugins/automic-vault/skills/automic-vault-upstream,not copied yet
 developing-pipelines,technicalpickles/pickled-claude-plugins,plugins/buildkite/skills/developing-pipelines,not copied yet
@@ -1293,21 +1273,12 @@ investigating-builds,technicalpickles/pickled-claude-plugins,plugins/buildkite/s
 fixing-ci,technicalpickles/pickled-claude-plugins,plugins/ci-cd-tools/skills/fixing-ci,not copied yet
 come-on,technicalpickles/pickled-claude-plugins,plugins/come-on/skills/come-on,not copied yet
 adopting-renovate,technicalpickles/pickled-claude-plugins,plugins/dev-tools/skills/adopting-renovate,not copied yet
-colima,technicalpickles/pickled-claude-plugins,plugins/dev-tools/skills/colima,not copied yet
-designing-clis,technicalpickles/pickled-claude-plugins,plugins/dev-tools/skills/designing-clis,not copied yet
-finding-api-docs,technicalpickles/pickled-claude-plugins,plugins/dev-tools/skills/finding-api-docs,not copied yet
-hk,technicalpickles/pickled-claude-plugins,plugins/dev-tools/skills/hk,not copied yet
-working-in-scratch-areas,technicalpickles/pickled-claude-plugins,plugins/dev-tools/skills/working-in-scratch-areas,not copied yet
-working-with-mise,technicalpickles/pickled-claude-plugins,plugins/dev-tools/skills/working-with-mise,not copied yet
-working-with-scope,technicalpickles/pickled-claude-plugins,plugins/dev-tools/skills/working-with-scope,not copied yet
 discord-read-and-draft,technicalpickles/pickled-claude-plugins,plugins/discord/skills/discord-read-and-draft,not copied yet
 discord-setup,technicalpickles/pickled-claude-plugins,plugins/discord/skills/discord-setup,not copied yet
 checkout,technicalpickles/pickled-claude-plugins,plugins/git/skills/checkout,not copied yet
 commit,technicalpickles/pickled-claude-plugins,plugins/git/skills/commit,not copied yet
 git-worktrees,technicalpickles/pickled-claude-plugins,plugins/git/skills/git-worktrees,not copied yet
-inbox,technicalpickles/pickled-claude-plugins,plugins/git/skills/inbox,not copied yet
 pull-feedback,technicalpickles/pickled-claude-plugins,plugins/git/skills/pull-feedback,not copied yet
-pull-request,technicalpickles/pickled-claude-plugins,plugins/git/skills/pull-request,not copied yet
 push,technicalpickles/pickled-claude-plugins,plugins/git/skills/push,not copied yet
 triage,technicalpickles/pickled-claude-plugins,plugins/git/skills/triage,not copied yet
 update,technicalpickles/pickled-claude-plugins,plugins/git/skills/update,not copied yet
@@ -1316,7 +1287,6 @@ herdr-side,technicalpickles/pickled-claude-plugins,plugins/herdr/skills/herdr-si
 hk-creating-checks,technicalpickles/pickled-claude-plugins,plugins/hk/skills/hk-creating-checks,not copied yet
 inflight-artifact-design,technicalpickles/pickled-claude-plugins,plugins/inflight-artifact/skills/inflight-artifact-design,not copied yet
 inflight-artifact-refresh,technicalpickles/pickled-claude-plugins,plugins/inflight-artifact/skills/inflight-artifact-refresh,not copied yet
-working-with-mcp,technicalpickles/pickled-claude-plugins,plugins/mcpproxy/skills/working-with-mcp,not copied yet
 pickle-mode,technicalpickles/pickled-claude-plugins,plugins/pickle-mode/skills/pickle-mode,not copied yet
 principle-build-or-adopt,technicalpickles/pickled-claude-plugins,plugins/picklestack/skills/principle-build-or-adopt,not copied yet
 principle-close-before-reporting,technicalpickles/pickled-claude-plugins,plugins/picklestack/skills/principle-close-before-reporting,not copied yet
@@ -1342,24 +1312,13 @@ taskwarrior,technicalpickles/pickled-claude-plugins,plugins/taskwarrior/skills/t
 wait-for-it,technicalpickles/pickled-claude-plugins,plugins/wait-for-it/skills/wait-for-it,not copied yet
 woodpecker-authoring-pipelines,technicalpickles/pickled-claude-plugins,plugins/woodpecker/skills/woodpecker-authoring-pipelines,not copied yet
 woodpecker-investigating-pipelines,technicalpickles/pickled-claude-plugins,plugins/woodpecker/skills/woodpecker-investigating-pipelines,not copied yet
-working-in-monorepos,technicalpickles/pickled-claude-plugins,plugins/working-in-monorepos/skills/working-in-monorepos,not copied yet
 checking-for-undisclosed-context,technicalpickles/pickled-claude-plugins,plugins/writing-tools/skills/checking-for-undisclosed-context,not copied yet
 writing-for-scannability,technicalpickles/pickled-claude-plugins,plugins/writing-tools/skills/writing-for-scannability,not copied yet
-brainstorm-synthesis,TechNickAI/ai-coding-config,plugins/core/skills/brainstorm-synthesis,not copied yet
-brainstorming,TechNickAI/ai-coding-config,plugins/core/skills/brainstorming,not copied yet
-fireflies,TechNickAI/ai-coding-config,plugins/core/skills/fireflies,not copied yet
-kungfu,TechNickAI/ai-coding-config,plugins/core/skills/kungfu,not copied yet
 learn,TechNickAI/ai-coding-config,plugins/core/skills/learn,not copied yet
-limitless,TechNickAI/ai-coding-config,plugins/core/skills/limitless,not copied yet
-mcp-debug,TechNickAI/ai-coding-config,plugins/core/skills/mcp-debug,not copied yet
-playwright-browser,TechNickAI/ai-coding-config,plugins/core/skills/playwright-browser,not copied yet
-research,TechNickAI/ai-coding-config,plugins/core/skills/research,not copied yet
 ship,TechNickAI/ai-coding-config,plugins/core/skills/ship,not copied yet
 skill-creator,TechNickAI/ai-coding-config,plugins/core/skills/skill-creator,not copied yet
 systematic-debugging,TechNickAI/ai-coding-config,plugins/core/skills/systematic-debugging,not copied yet
 vercel-react-best-practices,TechNickAI/ai-coding-config,plugins/core/skills/vercel-react-best-practices,not copied yet
-writing-for-llms,TechNickAI/ai-coding-config,plugins/core/skills/writing-for-llms,not copied yet
-youtube-transcript-analyzer,TechNickAI/ai-coding-config,plugins/core/skills/youtube-transcript-analyzer,not copied yet
 check-upstream-first,TechNickAI/hermes-skills,skills/core/check-upstream-first,not copied yet
 data-verification,TechNickAI/hermes-skills,skills/core/data-verification,not copied yet
 deep-dive,TechNickAI/hermes-skills,skills/core/deep-dive,not copied yet
@@ -1863,7 +1822,6 @@ ghostwriter,tenequm/skills,skills/ghostwriter,not copied yet
 go-dev,tenequm/skills,skills/go-dev,not copied yet
 grill-me,tenequm/skills,skills/grill-me,not copied yet
 i-have-adhd,tenequm/skills,skills/i-have-adhd,not copied yet
-journal-update,tenequm/skills,skills/journal-update,not copied yet
 lance-format,tenequm/skills,skills/lance-format,not copied yet
 mcp-best-practices,tenequm/skills,skills/mcp-best-practices,not copied yet
 okf-project-knowledge-base,tenequm/skills,skills/okf-project-knowledge-base,not copied yet
@@ -1907,6 +1865,15 @@ srs-generation,tercel/spec-forge,skills/srs-generation,not copied yet
 tech-design-generation,tercel/spec-forge,skills/tech-design-generation,not copied yet
 test-cases-generation,tercel/spec-forge,skills/test-cases-generation,not copied yet
 test-plan-generation,tercel/spec-forge,skills/test-plan-generation,not copied yet
+backend,tereo-io/tereo,.claude/skills/backend,license does not clearly allow copying: Apache-2.0+Unrecognised
+comments,tereo-io/tereo,.claude/skills/comments,license does not clearly allow copying: Apache-2.0+Unrecognised
+dev,tereo-io/tereo,.claude/skills/dev,license does not clearly allow copying: Apache-2.0+Unrecognised
+docs,tereo-io/tereo,.claude/skills/docs,license does not clearly allow copying: Apache-2.0+Unrecognised
+new-feature,tereo-io/tereo,.claude/skills/new-feature,license does not clearly allow copying: Apache-2.0+Unrecognised
+openapi,tereo-io/tereo,.claude/skills/openapi,license does not clearly allow copying: Apache-2.0+Unrecognised
+outbox,tereo-io/tereo,.claude/skills/outbox,license does not clearly allow copying: Apache-2.0+Unrecognised
+pr-description,tereo-io/tereo,.claude/skills/pr-description,license does not clearly allow copying: Apache-2.0+Unrecognised
+routes,tereo-io/tereo,.claude/skills/routes,license does not clearly allow copying: Apache-2.0+Unrecognised
 tree-ring-memory-skill,TerminallyLazy/tree-ring-memory-skill,.,not copied yet
 3dsmax-rendering,TerminalSkills/skills,skills/3dsmax-rendering,not copied yet
 3dsmax-scripting,TerminalSkills/skills,skills/3dsmax-scripting,not copied yet
@@ -3263,7 +3230,6 @@ a11y-violation-gate,testland/qa,plugins/qa-accessibility/skills/a11y-violation-g
 aria-authoring-patterns,testland/qa,plugins/qa-accessibility/skills/aria-authoring-patterns,not copied yet
 axe-a11y,testland/qa,plugins/qa-accessibility/skills/axe-a11y,not copied yet
 screen-reader-test-author,testland/qa,plugins/qa-accessibility/skills/screen-reader-test-author,not copied yet
-wcag-color-contrast,testland/qa,plugins/qa-accessibility/skills/wcag-color-contrast,not copied yet
 wcag-compliance-reporter,testland/qa,plugins/qa-accessibility/skills/wcag-compliance-reporter,not copied yet
 wcag-keyboard-navigation,testland/qa,plugins/qa-accessibility/skills/wcag-keyboard-navigation,not copied yet
 ai-spec-coverage-mapper,testland/qa,plugins/qa-ai-assisted/skills/ai-spec-coverage-mapper,not copied yet
@@ -3398,7 +3364,6 @@ llm-regression-suite-author,testland/qa,plugins/qa-llm-evaluation/skills/llm-reg
 promptfoo-evaluation,testland/qa,plugins/qa-llm-evaluation/skills/promptfoo-evaluation,not copied yet
 ragas-evaluation,testland/qa,plugins/qa-llm-evaluation/skills/ragas-evaluation,not copied yet
 db-query-plan-analyzer,testland/qa,plugins/qa-load-testing/skills/db-query-plan-analyzer,not copied yet
-flame-graph-analyzer,testland/qa,plugins/qa-load-testing/skills/flame-graph-analyzer,not copied yet
 jmeter-load-testing,testland/qa,plugins/qa-load-testing/skills/jmeter-load-testing,not copied yet
 k6-load-testing,testland/qa,plugins/qa-load-testing/skills/k6-load-testing,not copied yet
 lighthouse-perf,testland/qa,plugins/qa-load-testing/skills/lighthouse-perf,not copied yet
@@ -3406,10 +3371,8 @@ load-testing-overview,testland/qa,plugins/qa-load-testing/skills/load-testing-ov
 perf-budget-gate,testland/qa,plugins/qa-load-testing/skills/perf-budget-gate,not copied yet
 slo-load-test-plan,testland/qa,plugins/qa-load-testing/skills/slo-load-test-plan,not copied yet
 web-vitals-inp-deep,testland/qa,plugins/qa-load-testing/skills/web-vitals-inp-deep,not copied yet
-i18n-string-coverage,testland/qa,plugins/qa-localization/skills/i18n-string-coverage,not copied yet
 locale-format-validator,testland/qa,plugins/qa-localization/skills/locale-format-validator,not copied yet
 pseudo-localization-runner,testland/qa,plugins/qa-localization/skills/pseudo-localization-runner,not copied yet
-rtl-rendering-tester,testland/qa,plugins/qa-localization/skills/rtl-rendering-tester,not copied yet
 bug-bash-facilitator,testland/qa,plugins/qa-manual-testing/skills/bug-bash-facilitator,not copied yet
 decision-table-test-design,testland/qa,plugins/qa-manual-testing/skills/decision-table-test-design,not copied yet
 exploratory-charter-author,testland/qa,plugins/qa-manual-testing/skills/exploratory-charter-author,not copied yet
@@ -3427,7 +3390,6 @@ appium-testing,testland/qa,plugins/qa-mobile/skills/appium-testing,not copied ye
 detox-testing,testland/qa,plugins/qa-mobile/skills/detox-testing,not copied yet
 espresso-suite,testland/qa,plugins/qa-mobile/skills/espresso-suite,not copied yet
 flutter-testing,testland/qa,plugins/qa-mobile/skills/flutter-testing,not copied yet
-maestro-flows,testland/qa,plugins/qa-mobile/skills/maestro-flows,not copied yet
 mobile-a11y-test-author,testland/qa,plugins/qa-mobile/skills/mobile-a11y-test-author,not copied yet
 mobile-device-matrix-toolkit,testland/qa,plugins/qa-mobile/skills/mobile-device-matrix-toolkit,not copied yet
 xcuitest-suite,testland/qa,plugins/qa-mobile/skills/xcuitest-suite,not copied yet
@@ -3463,7 +3425,6 @@ test-effort-estimation,testland/qa,plugins/qa-process/skills/test-effort-estimat
 test-pyramid-balancer,testland/qa,plugins/qa-process/skills/test-pyramid-balancer,not copied yet
 test-strategy-author,testland/qa,plugins/qa-process/skills/test-strategy-author,not copied yet
 fast-check-testing,testland/qa,plugins/qa-property-based/skills/fast-check-testing,not copied yet
-hypothesis-testing,testland/qa,plugins/qa-property-based/skills/hypothesis-testing,not copied yet
 jqwik-testing,testland/qa,plugins/qa-property-based/skills/jqwik-testing,not copied yet
 proptest-testing,testland/qa,plugins/qa-property-based/skills/proptest-testing,not copied yet
 add-to-homescreen-flow-tests,testland/qa,plugins/qa-pwa/skills/add-to-homescreen-flow-tests,not copied yet
@@ -3515,7 +3476,6 @@ stride-threat-modeling,testland/qa,plugins/qa-shift-left/skills/stride-threat-mo
 prod-canary-validator,testland/qa,plugins/qa-shift-right/skills/prod-canary-validator,not copied yet
 release-runbook-author,testland/qa,plugins/qa-shift-right/skills/release-runbook-author,not copied yet
 synthetic-monitor-author,testland/qa,plugins/qa-shift-right/skills/synthetic-monitor-author,not copied yet
-red-green-refactor,testland/qa,plugins/qa-tdd/skills/red-green-refactor,not copied yet
 exec-quality-narrative,testland/qa,plugins/qa-team-management/skills/exec-quality-narrative,not copied yet
 qa-hiring-kit,testland/qa,plugins/qa-team-management/skills/qa-hiring-kit,not copied yet
 quality-status-digest,testland/qa,plugins/qa-team-management/skills/quality-status-digest,not copied yet
@@ -3582,14 +3542,12 @@ visual-baseline-gate,testland/qa,plugins/qa-visual-regression/skills/visual-base
 browser-matrix-strategy-reference,testland/qa,plugins/qa-web-e2e/skills/browser-matrix-strategy-reference,not copied yet
 cloud-grid-e2e,testland/qa,plugins/qa-web-e2e/skills/cloud-grid-e2e,not copied yet
 cypress-testing,testland/qa,plugins/qa-web-e2e/skills/cypress-testing,not copied yet
-playwright-agents,testland/qa,plugins/qa-web-e2e/skills/playwright-agents,not copied yet
 playwright-testing,testland/qa,plugins/qa-web-e2e/skills/playwright-testing,not copied yet
 selenium-grid-4-runner,testland/qa,plugins/qa-web-e2e/skills/selenium-grid-4-runner,not copied yet
 selenium-testing,testland/qa,plugins/qa-web-e2e/skills/selenium-testing,not copied yet
 web-e2e-overview,testland/qa,plugins/qa-web-e2e/skills/web-e2e-overview,not copied yet
 webdriverio-testing,testland/qa,plugins/qa-web-e2e/skills/webdriverio-testing,not copied yet
 add-to-homescreen-flow-tests,testland/qa-skills,testland-accessibility/skills/add-to-homescreen-flow-tests,not copied yet
-axe-a11y,testland/qa-skills,testland-accessibility/skills/axe-a11y,not copied yet
 i18n-string-coverage,testland/qa-skills,testland-accessibility/skills/i18n-string-coverage,not copied yet
 locale-format-validator,testland/qa-skills,testland-accessibility/skills/locale-format-validator,not copied yet
 offline-fallback-tests,testland/qa-skills,testland-accessibility/skills/offline-fallback-tests,not copied yet
@@ -3601,40 +3559,22 @@ wcag-compliance-reporter,testland/qa-skills,testland-accessibility/skills/wcag-c
 web-push-tests,testland/qa-skills,testland-accessibility/skills/web-push-tests,not copied yet
 workbox-tests,testland/qa-skills,testland-accessibility/skills/workbox-tests,not copied yet
 deepchecks-tests,testland/qa-skills,testland-ai/skills/deepchecks-tests,not copied yet
-deepeval-evaluation,testland/qa-skills,testland-ai/skills/deepeval-evaluation,not copied yet
 elasticsearch-relevance-tests,testland/qa-skills,testland-ai/skills/elasticsearch-relevance-tests,not copied yet
-evidently-monitoring,testland/qa-skills,testland-ai/skills/evidently-monitoring,not copied yet
-fairlearn-fairness,testland/qa-skills,testland-ai/skills/fairlearn-fairness,not copied yet
 giskard-tests,testland/qa-skills,testland-ai/skills/giskard-tests,not copied yet
-hybrid-search-eval-author,testland/qa-skills,testland-ai/skills/hybrid-search-eval-author,not copied yet
-judgment-list-author,testland/qa-skills,testland-ai/skills/judgment-list-author,not copied yet
 llm-regression-suite-author,testland/qa-skills,testland-ai/skills/llm-regression-suite-author,not copied yet
 model-performance-regression-gate,testland/qa-skills,testland-ai/skills/model-performance-regression-gate,not copied yet
-notebook-ci-pipeline-author,testland/qa-skills,testland-ai/skills/notebook-ci-pipeline-author,not copied yet
 promptfoo-evaluation,testland/qa-skills,testland-ai/skills/promptfoo-evaluation,not copied yet
 ragas-evaluation,testland/qa-skills,testland-ai/skills/ragas-evaluation,not copied yet
-soda-checks,testland/qa-skills,testland-ai/skills/soda-checks,not copied yet
 vector-search-recall-tests,testland/qa-skills,testland-ai/skills/vector-search-recall-tests,not copied yet
 api-chaos-runner,testland/qa-skills,testland-api/skills/api-chaos-runner,not copied yet
-buf-cli-lint-breaking-build,testland/qa-skills,testland-api/skills/buf-cli-lint-breaking-build,not copied yet
 contract-compatibility-gate,testland/qa-skills,testland-api/skills/contract-compatibility-gate,not copied yet
-ghz-load,testland/qa-skills,testland-api/skills/ghz-load,not copied yet
 graphql-complexity-limit-tester,testland/qa-skills,testland-api/skills/graphql-complexity-limit-tester,not copied yet
 graphql-n-plus-one-remediation,testland/qa-skills,testland-api/skills/graphql-n-plus-one-remediation,not copied yet
-graphql-schema-regression,testland/qa-skills,testland-api/skills/graphql-schema-regression,not copied yet
 graphql-subscription-test-author,testland/qa-skills,testland-api/skills/graphql-subscription-test-author,not copied yet
 graphql-yoga-tests,testland/qa-skills,testland-api/skills/graphql-yoga-tests,not copied yet
-grpc-mock,testland/qa-skills,testland-api/skills/grpc-mock,not copied yet
 grpc-streaming-test-author,testland/qa-skills,testland-api/skills/grpc-streaming-test-author,not copied yet
-grpcurl-cli,testland/qa-skills,testland-api/skills/grpcurl-cli,not copied yet
 hasura-tests,testland/qa-skills,testland-api/skills/hasura-tests,not copied yet
-karate-testing,testland/qa-skills,testland-api/skills/karate-testing,not copied yet
 mqtt-tests,testland/qa-skills,testland-api/skills/mqtt-tests,not copied yet
-openapi-contract-diff,testland/qa-skills,testland-api/skills/openapi-contract-diff,not copied yet
-pact-contract-testing,testland/qa-skills,testland-api/skills/pact-contract-testing,not copied yet
-protobuf-compat-checking,testland/qa-skills,testland-api/skills/protobuf-compat-checking,not copied yet
-restler-fuzzing,testland/qa-skills,testland-api/skills/restler-fuzzing,not copied yet
-schemathesis-fuzzing,testland/qa-skills,testland-api/skills/schemathesis-fuzzing,not copied yet
 server-sent-events-tests,testland/qa-skills,testland-api/skills/server-sent-events-tests,not copied yet
 websocket-tests,testland/qa-skills,testland-api/skills/websocket-tests,not copied yet
 keycloak-tests,testland/qa-skills,testland-auth-payments/skills/keycloak-tests,not copied yet
@@ -3644,12 +3584,9 @@ payment-flow-test-author,testland/qa-skills,testland-auth-payments/skills/paymen
 push-notification-test-author,testland/qa-skills,testland-auth-payments/skills/push-notification-test-author,not copied yet
 session-management-test-author,testland/qa-skills,testland-auth-payments/skills/session-management-test-author,not copied yet
 webhook-delivery-tester,testland/qa-skills,testland-auth-payments/skills/webhook-delivery-tester,not copied yet
-atlas-migrations,testland/qa-skills,testland-backend/skills/atlas-migrations,not copied yet
 bullmq-tests,testland/qa-skills,testland-backend/skills/bullmq-tests,not copied yet
 experiment-results-interpreter,testland/qa-skills,testland-backend/skills/experiment-results-interpreter,not copied yet
-flyway-migrations,testland/qa-skills,testland-backend/skills/flyway-migrations,not copied yet
 kafka-consumer-tests,testland/qa-skills,testland-backend/skills/kafka-consumer-tests,not copied yet
-liquibase-migrations,testland/qa-skills,testland-backend/skills/liquibase-migrations,not copied yet
 migration-operation-taxonomy,testland/qa-skills,testland-backend/skills/migration-operation-taxonomy,not copied yet
 openfeature-sdk-testing,testland/qa-skills,testland-backend/skills/openfeature-sdk-testing,not copied yet
 rabbitmq-tests,testland/qa-skills,testland-backend/skills/rabbitmq-tests,not copied yet
@@ -3658,14 +3595,12 @@ sidekiq-tests,testland/qa-skills,testland-backend/skills/sidekiq-tests,not copie
 sqs-tests,testland/qa-skills,testland-backend/skills/sqs-tests,not copied yet
 varnish-test-vtc-syntax,testland/qa-skills,testland-backend/skills/varnish-test-vtc-syntax,not copied yet
 gdpr-test-patterns,testland/qa-skills,testland-compliance/skills/gdpr-test-patterns,not copied yet
-helm-chart-tester,testland/qa-skills,testland-compliance/skills/helm-chart-tester,not copied yet
 hipaa-test-patterns,testland/qa-skills,testland-compliance/skills/hipaa-test-patterns,not copied yet
 k-anonymity-verifier,testland/qa-skills,testland-compliance/skills/k-anonymity-verifier,not copied yet
 policy-as-code-runner,testland/qa-skills,testland-compliance/skills/policy-as-code-runner,not copied yet
 presidio-pii-detection,testland/qa-skills,testland-compliance/skills/presidio-pii-detection,not copied yet
 synthea-healthcare-data,testland/qa-skills,testland-compliance/skills/synthea-healthcare-data,not copied yet
 tenant-onboarding-test-author,testland/qa-skills,testland-compliance/skills/tenant-onboarding-test-author,not copied yet
-trivy-config,testland/qa-skills,testland-compliance/skills/trivy-config,not copied yet
 async-ordering-tests,testland/qa-skills,testland-distributed/skills/async-ordering-tests,not copied yet
 aws-sam-local-testing,testland/qa-skills,testland-distributed/skills/aws-sam-local-testing,not copied yet
 azure-functions-tests,testland/qa-skills,testland-distributed/skills/azure-functions-tests,not copied yet
@@ -3680,20 +3615,14 @@ outbox-pattern-test-author,testland/qa-skills,testland-distributed/skills/outbox
 race-condition-test-author,testland/qa-skills,testland-distributed/skills/race-condition-test-author,not copied yet
 saga-transaction-tests,testland/qa-skills,testland-distributed/skills/saga-transaction-tests,not copied yet
 serverless-integration-test-builder,testland/qa-skills,testland-distributed/skills/serverless-integration-test-builder,not copied yet
-trace-spec-author,testland/qa-skills,testland-distributed/skills/trace-spec-author,not copied yet
 flake-dashboard-author,testland/qa-skills,testland-essentials/skills/flake-dashboard-author,not copied yet
 test-case-ideation-from-story,testland/qa-skills,testland-essentials/skills/test-case-ideation-from-story,not copied yet
-game-perf-profiling,testland/qa-skills,testland-games/skills/game-perf-profiling,not copied yet
 gameplay-recording-replay,testland/qa-skills,testland-games/skills/gameplay-recording-replay,not copied yet
 godot-gut-tests,testland/qa-skills,testland-games/skills/godot-gut-tests,not copied yet
 multiplayer-state-machine-coverage,testland/qa-skills,testland-games/skills/multiplayer-state-machine-coverage,not copied yet
 platform-cert-overview-reference,testland/qa-skills,testland-games/skills/platform-cert-overview-reference,not copied yet
 unity-test-framework,testland/qa-skills,testland-games/skills/unity-test-framework,not copied yet
-unreal-automation-system,testland/qa-skills,testland-games/skills/unreal-automation-system,not copied yet
 exec-quality-narrative,testland/qa-skills,testland-leadership/skills/exec-quality-narrative,not copied yet
-knip-dead-code,testland/qa-skills,testland-leadership/skills/knip-dead-code,not copied yet
-lizard-complexity,testland/qa-skills,testland-leadership/skills/lizard-complexity,not copied yet
-madge-deps,testland/qa-skills,testland-leadership/skills/madge-deps,not copied yet
 bug-bash-facilitator,testland/qa-skills,testland-manual-testing/skills/bug-bash-facilitator,not copied yet
 bug-report-template,testland/qa-skills,testland-manual-testing/skills/bug-report-template,not copied yet
 decision-table-test-design,testland/qa-skills,testland-manual-testing/skills/decision-table-test-design,not copied yet
@@ -3706,41 +3635,23 @@ desktop-test-strategy-reference,testland/qa-skills,testland-mobile-desktop/skill
 electron-playwright,testland/qa-skills,testland-mobile-desktop/skills/electron-playwright,not copied yet
 embedded-coverage-strategy-reference,testland/qa-skills,testland-mobile-desktop/skills/embedded-coverage-strategy-reference,not copied yet
 flaui-tests,testland/qa-skills,testland-mobile-desktop/skills/flaui-tests,not copied yet
-flutter-testing,testland/qa-skills,testland-mobile-desktop/skills/flutter-testing,not copied yet
 googletest-embedded-arm,testland/qa-skills,testland-mobile-desktop/skills/googletest-embedded-arm,not copied yet
 hardware-in-loop-reference,testland/qa-skills,testland-mobile-desktop/skills/hardware-in-loop-reference,not copied yet
-maestro-flows,testland/qa-skills,testland-mobile-desktop/skills/maestro-flows,not copied yet
 mobile-a11y-test-author,testland/qa-skills,testland-mobile-desktop/skills/mobile-a11y-test-author,not copied yet
 mobile-device-matrix-toolkit,testland/qa-skills,testland-mobile-desktop/skills/mobile-device-matrix-toolkit,not copied yet
 qemu-system-test-runner,testland/qa-skills,testland-mobile-desktop/skills/qemu-system-test-runner,not copied yet
 qt-test-framework,testland/qa-skills,testland-mobile-desktop/skills/qt-test-framework,not copied yet
 unity-test-framework-c,testland/qa-skills,testland-mobile-desktop/skills/unity-test-framework-c,not copied yet
-winappdriver,testland/qa-skills,testland-mobile-desktop/skills/winappdriver,not copied yet
-xcuitest-suite,testland/qa-skills,testland-mobile-desktop/skills/xcuitest-suite,not copied yet
 chaos-drill-protocol,testland/qa-skills,testland-performance/skills/chaos-drill-protocol,not copied yet
 chaos-experiment-author,testland/qa-skills,testland-performance/skills/chaos-experiment-author,not copied yet
-chaos-mesh,testland/qa-skills,testland-performance/skills/chaos-mesh,not copied yet
-dr-drill-runner,testland/qa-skills,testland-performance/skills/dr-drill-runner,not copied yet
 error-budget-tests,testland/qa-skills,testland-performance/skills/error-budget-tests,not copied yet
 failure-injection-test-author,testland/qa-skills,testland-performance/skills/failure-injection-test-author,not copied yet
 jmeter-load-testing,testland/qa-skills,testland-performance/skills/jmeter-load-testing,not copied yet
-lighthouse-perf,testland/qa-skills,testland-performance/skills/lighthouse-perf,not copied yet
 prod-canary-validator,testland/qa-skills,testland-performance/skills/prod-canary-validator,not copied yet
-toxiproxy-chaos,testland/qa-skills,testland-performance/skills/toxiproxy-chaos,not copied yet
-web-vitals-inp-deep,testland/qa-skills,testland-performance/skills/web-vitals-inp-deep,not copied yet
-codeql-queries,testland/qa-skills,testland-security/skills/codeql-queries,not copied yet
 cve-exploitability-triage,testland/qa-skills,testland-security/skills/cve-exploitability-triage,not copied yet
 dependency-vulnerability-scanning,testland/qa-skills,testland-security/skills/dependency-vulnerability-scanning,not copied yet
-gitleaks-scanning,testland/qa-skills,testland-security/skills/gitleaks-scanning,not copied yet
 language-native-sast,testland/qa-skills,testland-security/skills/language-native-sast,not copied yet
 multi-tool-finding-triage,testland/qa-skills,testland-security/skills/multi-tool-finding-triage,not copied yet
-reachability-analyzer,testland/qa-skills,testland-security/skills/reachability-analyzer,not copied yet
-renovate-config,testland/qa-skills,testland-security/skills/renovate-config,not copied yet
-semgrep-rules,testland/qa-skills,testland-security/skills/semgrep-rules,not copied yet
-syft-generation,testland/qa-skills,testland-security/skills/syft-generation,not copied yet
-trivy-image,testland/qa-skills,testland-security/skills/trivy-image,not copied yet
-vex-author,testland/qa-skills,testland-security/skills/vex-author,not copied yet
-zap-baseline,testland/qa-skills,testland-security/skills/zap-baseline,not copied yet
 docker-compose-tests,testland/qa-skills,testland-test-data/skills/docker-compose-tests,not copied yet
 faker-data,testland/qa-skills,testland-test-data/skills/faker-data,not copied yet
 github-actions-test-jobs,testland/qa-skills,testland-test-data/skills/github-actions-test-jobs,not copied yet
@@ -3756,7 +3667,6 @@ test-design-scorecard,testland/qa-skills,testland-test-review/skills/test-design
 test-framework-blueprint,testland/qa-skills,testland-test-review/skills/test-framework-blueprint,not copied yet
 test-run-summary-author,testland/qa-skills,testland-test-review/skills/test-run-summary-author,not copied yet
 bdd-step-library-curator,testland/qa-skills,testland-unit-testing/skills/bdd-step-library-curator,not copied yet
-behave-testing,testland/qa-skills,testland-unit-testing/skills/behave-testing,not copied yet
 dotnet-unit-tests,testland/qa-skills,testland-unit-testing/skills/dotnet-unit-tests,not copied yet
 go-unit-tests,testland/qa-skills,testland-unit-testing/skills/go-unit-tests,not copied yet
 js-unit-tests,testland/qa-skills,testland-unit-testing/skills/js-unit-tests,not copied yet
@@ -3764,23 +3674,16 @@ jvm-unit-tests,testland/qa-skills,testland-unit-testing/skills/jvm-unit-tests,no
 living-documentation-publisher,testland/qa-skills,testland-unit-testing/skills/living-documentation-publisher,not copied yet
 pytest-asyncio-patterns,testland/qa-skills,testland-unit-testing/skills/pytest-asyncio-patterns,not copied yet
 python-unit-tests,testland/qa-skills,testland-unit-testing/skills/python-unit-tests,not copied yet
-reqnroll-testing,testland/qa-skills,testland-unit-testing/skills/reqnroll-testing,not copied yet
 rust-unit-tests,testland/qa-skills,testland-unit-testing/skills/rust-unit-tests,not copied yet
 browser-matrix-strategy-reference,testland/qa-skills,testland-web/skills/browser-matrix-strategy-reference,not copied yet
 chart-render-tests,testland/qa-skills,testland-web/skills/chart-render-tests,not copied yet
 chrome-extension-messaging-tests,testland/qa-skills,testland-web/skills/chrome-extension-messaging-tests,not copied yet
 cypress-testing,testland/qa-skills,testland-web/skills/cypress-testing,not copied yet
-pdf-accessibility-checker,testland/qa-skills,testland-web/skills/pdf-accessibility-checker,not copied yet
-pdf-snapshot-tester,testland/qa-skills,testland-web/skills/pdf-snapshot-tester,not copied yet
 playwright-extension-fixtures,testland/qa-skills,testland-web/skills/playwright-extension-fixtures,not copied yet
 playwright-snapshots,testland/qa-skills,testland-web/skills/playwright-snapshots,not copied yet
 print-stylesheet-tests,testland/qa-skills,testland-web/skills/print-stylesheet-tests,not copied yet
-selenium-grid-4-runner,testland/qa-skills,testland-web/skills/selenium-grid-4-runner,not copied yet
 storybook-visual-regression-testing,testland/qa-skills,testland-web/skills/storybook-visual-regression-testing,not copied yet
 visual-baseline-conventions,testland/qa-skills,testland-web/skills/visual-baseline-conventions,not copied yet
-visual-baseline-gate,testland/qa-skills,testland-web/skills/visual-baseline-gate,not copied yet
-web-e2e-overview,testland/qa-skills,testland-web/skills/web-e2e-overview,not copied yet
-webdriverio-testing,testland/qa-skills,testland-web/skills/webdriverio-testing,not copied yet
 testoptim-qa,TestOptim-AI/testoptim-mcp,skills/testoptim-qa,not copied yet
 draw-portrait,testy-cool/claude-agent-portraits,skills/draw-portrait,not copied yet
 deep-structural-analysis,tetckx/deep-structural-analysis-skill,skills/deep-structural-analysis,not copied yet
@@ -4303,6 +4206,7 @@ tool-design,thefilesareinthecomputer/dotagents,skills/tool-design,not copied yet
 update,thefilesareinthecomputer/dotagents,skills/update,not copied yet
 wrap-up,thefilesareinthecomputer/dotagents,skills/wrap-up,not copied yet
 linkpeek,thegruber/linkpeek,skills/linkpeek,not copied yet
+ponytail,TheHalfmoon/commandMed,.agents/skills/ponytail,SKILL.md has no name or description
 answers,thehumanintelligence/human-intelligence-memory,plugin/skills/answers,not copied yet
 ask,thehumanintelligence/human-intelligence-memory,plugin/skills/ask,not copied yet
 human,thehumanintelligence/human-intelligence-memory,plugin/skills/human,not copied yet
@@ -4424,6 +4328,10 @@ technical-writing,TheOnlyFusionCube/potetos-for-everyone,skills/technical-writin
 typescript-best-practices,TheOnlyFusionCube/potetos-for-everyone,skills/typescript-best-practices,not copied yet
 unslop,TheOnlyFusionCube/potetos-for-everyone,skills/unslop,not copied yet
 why,TheOnlyFusionCube/potetos-for-everyone,skills/why,not copied yet
+ci,theophile-wallez/LichessNeo,.claude/skills/ci,license does not clearly allow copying: NonCommercial
+ci-publish,theophile-wallez/LichessNeo,.claude/skills/ci-publish,license does not clearly allow copying: NonCommercial
+issue,theophile-wallez/LichessNeo,.claude/skills/issue,license does not clearly allow copying: NonCommercial
+lichess-drift,theophile-wallez/LichessNeo,.claude/skills/lichess-drift,license does not clearly allow copying: NonCommercial
 credits-rules,theoutlines/subscription-skills,plugins/subscription-skills/skills/credits-rules,not copied yet
 paywall-ab-test-assistant,theoutlines/subscription-skills,plugins/subscription-skills/skills/paywall-ab-test-assistant,not copied yet
 paywall-rules,theoutlines/subscription-skills,plugins/subscription-skills/skills/paywall-rules,not copied yet
@@ -4649,13 +4557,9 @@ social-amplification,Thibaultbm/claude-seo-geo,skills/social-amplification,not c
 youtube-description,Thibaultbm/claude-seo-geo,skills/youtube-description,not copied yet
 youtube-thumbnail,Thibaultbm/claude-seo-geo,skills/youtube-thumbnail,not copied yet
 youtube-title,Thibaultbm/claude-seo-geo,skills/youtube-title,not copied yet
-agents-md-generator,thienanblog/awesome-ai-agent-skills,skills/agents-md-generator,not copied yet
 brainstorm-first,thienanblog/awesome-ai-agent-skills,skills/brainstorm-first,not copied yet
 debugging-workflow,thienanblog/awesome-ai-agent-skills,skills/debugging-workflow,not copied yet
 design-system-generator,thienanblog/awesome-ai-agent-skills,skills/design-system-generator,not copied yet
-docker-local-dev,thienanblog/awesome-ai-agent-skills,skills/docker-local-dev,not copied yet
-documentation-guidelines,thienanblog/awesome-ai-agent-skills,skills/documentation-guidelines,not copied yet
-laravel-11-12-app-guidelines,thienanblog/awesome-ai-agent-skills,skills/laravel-11-12-app-guidelines,not copied yet
 laravel-13-app-guidelines,thienanblog/awesome-ai-agent-skills,skills/laravel-13-app-guidelines,not copied yet
 office-web-ui-system,thienanblog/awesome-ai-agent-skills,skills/office-web-ui-system,not copied yet
 performance-optimization,thienanblog/awesome-ai-agent-skills,skills/performance-optimization,not copied yet
@@ -5052,21 +4956,10 @@ handover-to-server,ThomirEL/claude-server-handover,plugins/server-handover/skill
 setup-server,ThomirEL/claude-server-handover,plugins/server-handover/skills/setup-server,not copied yet
 umless,thoufeekx/umless,skills/umless,not copied yet
 architecture,thoughtbot/rails-consultant,skills/architecture,not copied yet
-ask-claude,thoughtbot/rails-consultant,skills/ask-claude,not copied yet
 build-slice,thoughtbot/rails-consultant,skills/build-slice,not copied yet
-commit,thoughtbot/rails-consultant,skills/commit,not copied yet
-diff-explainer,thoughtbot/rails-consultant,skills/diff-explainer,not copied yet
-domain-model,thoughtbot/rails-consultant,skills/domain-model,not copied yet
-implement-with-tdd,thoughtbot/rails-consultant,skills/implement-with-tdd,not copied yet
-multi-lens-review,thoughtbot/rails-consultant,skills/multi-lens-review,not copied yet
 plain-english,thoughtbot/rails-consultant,skills/plain-english,not copied yet
-pr,thoughtbot/rails-consultant,skills/pr,not copied yet
-preparatory-refactor,thoughtbot/rails-consultant,skills/preparatory-refactor,not copied yet
-risk-score,thoughtbot/rails-consultant,skills/risk-score,not copied yet
 rubber-duck,thoughtbot/rails-consultant,skills/rubber-duck,not copied yet
 slice,thoughtbot/rails-consultant,skills/slice,not copied yet
-trace,thoughtbot/rails-consultant,skills/trace,not copied yet
-understand,thoughtbot/rails-consultant,skills/understand,not copied yet
 visualize,thoughtbot/rails-consultant,skills/visualize,not copied yet
 gap,thousandflowers/skillreaper,plugins/skillreaper/skills/gap,SKILL.md has no name or description
 reap,thousandflowers/skillreaper,plugins/skillreaper/skills/reap,SKILL.md has no name or description
@@ -5573,21 +5466,14 @@ routeros-container,tikoci/routeros-skills,routeros-container,not copied yet
 routeros-firewall,tikoci/routeros-skills,routeros-firewall,not copied yet
 routeros-fundamentals,tikoci/routeros-skills,routeros-fundamentals,not copied yet
 routeros-hotspot,tikoci/routeros-skills,routeros-hotspot,not copied yet
-routeros-legacy-wireless,tikoci/routeros-skills,routeros-legacy-wireless,not copied yet
-routeros-linux-tools,tikoci/routeros-skills,routeros-linux-tools,not copied yet
 routeros-mac-telnet,tikoci/routeros-skills,routeros-mac-telnet,not copied yet
 routeros-mndp,tikoci/routeros-skills,routeros-mndp,not copied yet
 routeros-netinstall,tikoci/routeros-skills,routeros-netinstall,not copied yet
-routeros-proprietary-protocols,tikoci/routeros-skills,routeros-proprietary-protocols,not copied yet
 routeros-qemu-chr,tikoci/routeros-skills,routeros-qemu-chr,not copied yet
 routeros-sniffer,tikoci/routeros-skills,routeros-sniffer,not copied yet
 routeros-syntax-inspection,tikoci/routeros-skills,routeros-syntax-inspection,not copied yet
-routeros-tikoci-centrs,tikoci/routeros-skills,routeros-tikoci-centrs,not copied yet
-routeros-tikoci-house,tikoci/routeros-skills,routeros-tikoci-house,not copied yet
 routeros-tikoci-quickchr,tikoci/routeros-skills,routeros-tikoci-quickchr,not copied yet
-routeros-tikoci-quickchr-cli,tikoci/routeros-skills,routeros-tikoci-quickchr-cli,not copied yet
 routeros-webfig,tikoci/routeros-skills,routeros-webfig,not copied yet
-routeros-zerotier,tikoci/routeros-skills,routeros-zerotier,not copied yet
 brief-interview,time2map/claude-brief-interview,skills/brief-interview,not copied yet
 asset-scout,TimeCraker/vibe-studio,skills/asset-scout,not copied yet
 audio-post,TimeCraker/vibe-studio,skills/audio-post,not copied yet
@@ -5605,13 +5491,10 @@ r16-voltagent-awesome-agent-skills-security,timenavigatorrage/r16-voltagent-awes
 design-postgis-tables,timescale/pg-aiguide,skills/design-postgis-tables,not copied yet
 design-postgres-tables,timescale/pg-aiguide,skills/design-postgres-tables,not copied yet
 find-hypertable-candidates,timescale/pg-aiguide,skills/find-hypertable-candidates,not copied yet
-migrate-postgres-tables-to-hypertables,timescale/pg-aiguide,skills/migrate-postgres-tables-to-hypertables,not copied yet
-pgvector-semantic-search,timescale/pg-aiguide,skills/pgvector-semantic-search,not copied yet
 postgres,timescale/pg-aiguide,skills/postgres,not copied yet
 postgres-database-migration,timescale/pg-aiguide,skills/postgres-database-migration,not copied yet
 postgres-hybrid-text-search,timescale/pg-aiguide,skills/postgres-hybrid-text-search,not copied yet
 schema-exploration,timescale/pg-aiguide,skills/schema-exploration,not copied yet
-setup-timescaledb-hypertables,timescale/pg-aiguide,skills/setup-timescaledb-hypertables,not copied yet
 timescaledb-hyperfunctions,timescale/pg-aiguide,skills/timescaledb-hyperfunctions,not copied yet
 huh,timharris707/skills,plugins/clickai-codex/skills/author/huh,not copied yet
 plainspoken,timharris707/skills,plugins/clickai-codex/skills/author/plainspoken,not copied yet
@@ -6522,7 +6405,6 @@ lacuna-paper-context,tiptreesystems/lacuna-research-mcp,skills/lacuna-paper-cont
 lacuna-prior-work,tiptreesystems/lacuna-research-mcp,skills/lacuna-prior-work,not copied yet
 lacuna-research-map,tiptreesystems/lacuna-research-mcp,skills/lacuna-research-map,not copied yet
 lacuna-sota-table,tiptreesystems/lacuna-research-mcp,skills/lacuna-sota-table,not copied yet
-paper-review,tirandagan/agentic-paper-reviewer,skills/paper-review,not copied yet
 code-review-graph,tirth8205/code-review-graph,code_review_graph/assets/code-review-graph,not copied yet
 build-graph,tirth8205/code-review-graph,skills/build-graph,not copied yet
 debug-issue,tirth8205/code-review-graph,skills/debug-issue,not copied yet
@@ -6824,9 +6706,6 @@ scaffold,TNT-Likely/honeycomb,plugins/fastapi-vite-saas/skills/scaffold,not copi
 scaffold,TNT-Likely/honeycomb,plugins/flutter-riverpod-drift/skills/scaffold,not copied yet
 analyze-issue,TNT-Likely/honeycomb,plugins/github-issue-triage/skills/analyze-issue,not copied yet
 triage,TNT-Likely/honeycomb,plugins/github-issue-triage/skills/triage,not copied yet
-kio-backend-cloud,toanpham2111/kio-agent-system,skills/kio-backend-cloud,not copied yet
-kio-cognitive,toanpham2111/kio-agent-system,skills/kio-cognitive,not copied yet
-kio-core-delivery,toanpham2111/kio-agent-system,skills/kio-core-delivery,not copied yet
 kio-frontend-craft,toanpham2111/kio-agent-system,skills/kio-frontend-craft,not copied yet
 kio-growth-marketing,toanpham2111/kio-agent-system,skills/kio-growth-marketing,not copied yet
 ab-testing,toanpham2111/kio-agent-system,skills/kio-growth-marketing/references/modules/ab-testing,not copied yet
@@ -6909,9 +6788,6 @@ seo-schema,toanpham2111/kio-agent-system,skills/kio-growth-marketing/references/
 seo-sitemap,toanpham2111/kio-agent-system,skills/kio-growth-marketing/references/seo/subskills/seo-sitemap,not copied yet
 seo-sxo,toanpham2111/kio-agent-system,skills/kio-growth-marketing/references/seo/subskills/seo-sxo,not copied yet
 seo-technical,toanpham2111/kio-agent-system,skills/kio-growth-marketing/references/seo/subskills/seo-technical,not copied yet
-kio-qa-security,toanpham2111/kio-agent-system,skills/kio-qa-security,not copied yet
-codeql,toanpham2111/kio-agent-system,skills/kio-qa-security/references/codeql,not copied yet
-kio-wordpress-fse,toanpham2111/kio-agent-system,skills/kio-wordpress-fse,not copied yet
 academic-paper-workflow,TobeMagic/aimagician-skills,skills/owned/academic-paper-workflow,not copied yet
 aimagician-superpower,TobeMagic/aimagician-skills,skills/owned/aimagician-superpower,not copied yet
 deep-research-system,TobeMagic/aimagician-skills,skills/owned/deep-research-system,not copied yet
@@ -6929,7 +6805,6 @@ review-turbo-factory,tobihagemann/turbo,.claude/skills/review-turbo-factory,not 
 apply-findings,tobihagemann/turbo,claude/skills/apply-findings,not copied yet
 assess-development-speed,tobihagemann/turbo,claude/skills/assess-development-speed,not copied yet
 assess-technical-debt,tobihagemann/turbo,claude/skills/assess-technical-debt,not copied yet
-backlog,tobihagemann/turbo,claude/skills/backlog,not copied yet
 changelog-rules,tobihagemann/turbo,claude/skills/changelog-rules,not copied yet
 code-style,tobihagemann/turbo,claude/skills/code-style,not copied yet
 codex-exec,tobihagemann/turbo,claude/skills/codex-exec,not copied yet
@@ -6939,7 +6814,6 @@ commit-staged-push,tobihagemann/turbo,claude/skills/commit-staged-push,not copie
 consult-codex,tobihagemann/turbo,claude/skills/consult-codex,not copied yet
 consult-oracle,tobihagemann/turbo,claude/skills/consult-oracle,not copied yet
 context-level,tobihagemann/turbo,claude/skills/context-level,not copied yet
-contribute,tobihagemann/turbo,claude/skills/contribute,not copied yet
 create-changelog,tobihagemann/turbo,claude/skills/create-changelog,not copied yet
 create-issue,tobihagemann/turbo,claude/skills/create-issue,not copied yet
 create-project-skills,tobihagemann/turbo,claude/skills/create-project-skills,not copied yet
@@ -6947,30 +6821,24 @@ create-test-plan,tobihagemann/turbo,claude/skills/create-test-plan,not copied ye
 create-threat-model,tobihagemann/turbo,claude/skills/create-threat-model,not copied yet
 discuss-change,tobihagemann/turbo,claude/skills/discuss-change,not copied yet
 draft-plan,tobihagemann/turbo,claude/skills/draft-plan,not copied yet
-dream,tobihagemann/turbo,claude/skills/dream,not copied yet
 evaluate-findings,tobihagemann/turbo,claude/skills/evaluate-findings,not copied yet
 explain-this,tobihagemann/turbo,claude/skills/explain-this,not copied yet
 exploratory-test,tobihagemann/turbo,claude/skills/exploratory-test,not copied yet
 fetch-pr-comments,tobihagemann/turbo,claude/skills/fetch-pr-comments,not copied yet
 finalize,tobihagemann/turbo,claude/skills/finalize,not copied yet
 github-voice,tobihagemann/turbo,claude/skills/github-voice,not copied yet
-handoff,tobihagemann/turbo,claude/skills/handoff,not copied yet
 implement,tobihagemann/turbo,claude/skills/implement,not copied yet
 implement-backlog,tobihagemann/turbo,claude/skills/implement-backlog,not copied yet
 implement-findings,tobihagemann/turbo,claude/skills/implement-findings,not copied yet
 implement-plan,tobihagemann/turbo,claude/skills/implement-plan,not copied yet
 interpret-feedback,tobihagemann/turbo,claude/skills/interpret-feedback,not copied yet
 investigate,tobihagemann/turbo,claude/skills/investigate,not copied yet
-land-pr,tobihagemann/turbo,claude/skills/land-pr,not copied yet
 peer-review,tobihagemann/turbo,claude/skills/peer-review,not copied yet
 pick-next-issue,tobihagemann/turbo,claude/skills/pick-next-issue,not copied yet
-plan,tobihagemann/turbo,claude/skills/plan,not copied yet
 polish-code,tobihagemann/turbo,claude/skills/polish-code,not copied yet
-pr,tobihagemann/turbo,claude/skills/pr,not copied yet
 preview,tobihagemann/turbo,claude/skills/preview,not copied yet
 prototype,tobihagemann/turbo,claude/skills/prototype,not copied yet
 quick-finalize,tobihagemann/turbo,claude/skills/quick-finalize,not copied yet
-recall-session,tobihagemann/turbo,claude/skills/recall-session,not copied yet
 refine-plan,tobihagemann/turbo,claude/skills/refine-plan,not copied yet
 reply-to-pr-conversation,tobihagemann/turbo,claude/skills/reply-to-pr-conversation,not copied yet
 reply-to-pr-threads,tobihagemann/turbo,claude/skills/reply-to-pr-threads,not copied yet
@@ -6980,11 +6848,9 @@ review-code,tobihagemann/turbo,claude/skills/review-code,not copied yet
 review-dependencies,tobihagemann/turbo,claude/skills/review-dependencies,not copied yet
 review-plan,tobihagemann/turbo,claude/skills/review-plan,not copied yet
 review-pr,tobihagemann/turbo,claude/skills/review-pr,not copied yet
-route-lessons,tobihagemann/turbo,claude/skills/route-lessons,not copied yet
 run-checks,tobihagemann/turbo,claude/skills/run-checks,not copied yet
 self-improve,tobihagemann/turbo,claude/skills/self-improve,not copied yet
 ship,tobihagemann/turbo,claude/skills/ship,not copied yet
-ship-together,tobihagemann/turbo,claude/skills/ship-together,not copied yet
 simplify-all,tobihagemann/turbo,claude/skills/simplify-all,not copied yet
 simplify-code,tobihagemann/turbo,claude/skills/simplify-code,not copied yet
 simplify-docs,tobihagemann/turbo,claude/skills/simplify-docs,not copied yet
@@ -6994,13 +6860,10 @@ stage,tobihagemann/turbo,claude/skills/stage,not copied yet
 stage-commit,tobihagemann/turbo,claude/skills/stage-commit,not copied yet
 stage-commit-push,tobihagemann/turbo,claude/skills/stage-commit-push,not copied yet
 survey-patterns,tobihagemann/turbo,claude/skills/survey-patterns,not copied yet
-teach-change,tobihagemann/turbo,claude/skills/teach-change,not copied yet
 test-run-rules,tobihagemann/turbo,claude/skills/test-run-rules,not copied yet
-triage-backlog,tobihagemann/turbo,claude/skills/triage-backlog,not copied yet
 update-changelog,tobihagemann/turbo,claude/skills/update-changelog,not copied yet
 update-dependencies,tobihagemann/turbo,claude/skills/update-dependencies,not copied yet
 user-experience,tobihagemann/turbo,claude/skills/user-experience,not copied yet
-write-skill,tobihagemann/turbo,claude/skills/write-skill,not copied yet
 claude-print,tobihagemann/turbo,codex/skills/claude-print,not copied yet
 consult-claude,tobihagemann/turbo,codex/skills/consult-claude,not copied yet
 bootstrap-working-agreements,toBzh30/Claude-Project-Bootstrap,plugins/claude-project-bootstrap/skills/bootstrap-working-agreements,not copied yet
@@ -7431,7 +7294,6 @@ apex-review,tonone-ai/tonone,skills/apex-review,not copied yet
 apex-route,tonone-ai/tonone,skills/apex-route,not copied yet
 apex-second-opinion,tonone-ai/tonone,skills/apex-second-opinion,not copied yet
 apex-skillify,tonone-ai/tonone,skills/apex-skillify,not copied yet
-apex-stats,tonone-ai/tonone,skills/apex-stats,not copied yet
 apex-status,tonone-ai/tonone,skills/apex-status,not copied yet
 apex-takeover,tonone-ai/tonone,skills/apex-takeover,not copied yet
 atlas,tonone-ai/tonone,skills/atlas,not copied yet
@@ -7465,10 +7327,7 @@ bind-policy,tonone-ai/tonone,skills/bind-policy,not copied yet
 bind-recon,tonone-ai/tonone,skills/bind-recon,not copied yet
 blue-detect,tonone-ai/tonone,skills/blue-detect,not copied yet
 blue-harden,tonone-ai/tonone,skills/blue-harden,not copied yet
-blue-recon,tonone-ai/tonone,skills/blue-recon,not copied yet
 bond-investigate,tonone-ai/tonone,skills/bond-investigate,not copied yet
-bond-pip,tonone-ai/tonone,skills/bond-pip,not copied yet
-bond-recon,tonone-ai/tonone,skills/bond-recon,not copied yet
 brace-escalate,tonone-ai/tonone,skills/brace-escalate,not copied yet
 brace-kb,tonone-ai/tonone,skills/brace-kb,not copied yet
 brace-metrics,tonone-ai/tonone,skills/brace-metrics,not copied yet
@@ -7499,7 +7358,6 @@ cache-design,tonone-ai/tonone,skills/cache-design,not copied yet
 cache-evict,tonone-ai/tonone,skills/cache-evict,not copied yet
 cache-recon,tonone-ai/tonone,skills/cache-recon,not copied yet
 cast-forecast,tonone-ai/tonone,skills/cast-forecast,not copied yet
-cast-recon,tonone-ai/tonone,skills/cast-recon,not copied yet
 cast-validate,tonone-ai/tonone,skills/cast-validate,not copied yet
 chain-recon,tonone-ai/tonone,skills/chain-recon,not copied yet
 chain-sbom,tonone-ai/tonone,skills/chain-sbom,not copied yet
@@ -7508,7 +7366,6 @@ change-policy,tonone-ai/tonone,skills/change-policy,not copied yet
 change-recon,tonone-ai/tonone,skills/change-recon,not copied yet
 change-write,tonone-ai/tonone,skills/change-write,not copied yet
 chaos-design,tonone-ai/tonone,skills/chaos-design,not copied yet
-chaos-game,tonone-ai/tonone,skills/chaos-game,not copied yet
 chaos-recon,tonone-ai/tonone,skills/chaos-recon,not copied yet
 cite-compare,tonone-ai/tonone,skills/cite-compare,not copied yet
 cite-recon,tonone-ai/tonone,skills/cite-recon,not copied yet
@@ -7520,14 +7377,12 @@ clean-recon,tonone-ai/tonone,skills/clean-recon,not copied yet
 clean-transform,tonone-ai/tonone,skills/clean-transform,not copied yet
 clean-validate,tonone-ai/tonone,skills/clean-validate,not copied yet
 coach-battlecard,tonone-ai/tonone,skills/coach-battlecard,not copied yet
-coach-ramp,tonone-ai/tonone,skills/coach-ramp,not copied yet
 coach-recon,tonone-ai/tonone,skills/coach-recon,not copied yet
 compat-audit,tonone-ai/tonone,skills/compat-audit,not copied yet
 compat-policy,tonone-ai/tonone,skills/compat-policy,not copied yet
 compat-recon,tonone-ai/tonone,skills/compat-recon,not copied yet
 copy-audit,tonone-ai/tonone,skills/copy-audit,not copied yet
 copy-recon,tonone-ai/tonone,skills/copy-recon,not copied yet
-copy-slop,tonone-ai/tonone,skills/copy-slop,not copied yet
 copy-write,tonone-ai/tonone,skills/copy-write,not copied yet
 cortex,tonone-ai/tonone,skills/cortex,not copied yet
 cortex-eval,tonone-ai/tonone,skills/cortex-eval,not copied yet
@@ -7541,7 +7396,6 @@ crest-narrative,tonone-ai/tonone,skills/crest-narrative,not copied yet
 crest-okr,tonone-ai/tonone,skills/crest-okr,not copied yet
 crest-recon,tonone-ai/tonone,skills/crest-recon,not copied yet
 crest-roadmap,tonone-ai/tonone,skills/crest-roadmap,not copied yet
-cut-fetch,tonone-ai/tonone,skills/cut-fetch,not copied yet
 cut-icon,tonone-ai/tonone,skills/cut-icon,not copied yet
 cut-illustrate,tonone-ai/tonone,skills/cut-illustrate,not copied yet
 cut-recon,tonone-ai/tonone,skills/cut-recon,not copied yet
@@ -7555,7 +7409,6 @@ deal-proposal,tonone-ai/tonone,skills/deal-proposal,not copied yet
 deal-qualify,tonone-ai/tonone,skills/deal-qualify,not copied yet
 deal-recon,tonone-ai/tonone,skills/deal-recon,not copied yet
 deal-signals,tonone-ai/tonone,skills/deal-signals,not copied yet
-demo-poc,tonone-ai/tonone,skills/demo-poc,not copied yet
 demo-recon,tonone-ai/tonone,skills/demo-recon,not copied yet
 demo-script,tonone-ai/tonone,skills/demo-script,not copied yet
 deploy-canary,tonone-ai/tonone,skills/deploy-canary,not copied yet
@@ -7576,9 +7429,7 @@ draft-wireframe,tonone-ai/tonone,skills/draft-wireframe,not copied yet
 drift-alert,tonone-ai/tonone,skills/drift-alert,not copied yet
 drift-monitor,tonone-ai/tonone,skills/drift-monitor,not copied yet
 drift-recon,tonone-ai/tonone,skills/drift-recon,not copied yet
-drip-flow,tonone-ai/tonone,skills/drip-flow,not copied yet
 drip-inbox,tonone-ai/tonone,skills/drip-inbox,not copied yet
-drip-recon,tonone-ai/tonone,skills/drip-recon,not copied yet
 echo,tonone-ai/tonone,skills/echo,not copied yet
 echo-feedback,tonone-ai/tonone,skills/echo-feedback,not copied yet
 echo-interview,tonone-ai/tonone,skills/echo-interview,not copied yet
@@ -7602,14 +7453,12 @@ evals-recon,tonone-ai/tonone,skills/evals-recon,not copied yet
 evals-regress,tonone-ai/tonone,skills/evals-regress,not copied yet
 feat-engineer,tonone-ai/tonone,skills/feat-engineer,not copied yet
 feat-recon,tonone-ai/tonone,skills/feat-recon,not copied yet
-feat-store,tonone-ai/tonone,skills/feat-store,not copied yet
 finop-audit,tonone-ai/tonone,skills/finop-audit,not copied yet
 finop-recon,tonone-ai/tonone,skills/finop-recon,not copied yet
 finop-reserve,tonone-ai/tonone,skills/finop-reserve,not copied yet
 fit-recon,tonone-ai/tonone,skills/fit-recon,not copied yet
 fit-train,tonone-ai/tonone,skills/fit-train,not copied yet
 fit-tune,tonone-ai/tonone,skills/fit-tune,not copied yet
-flow-build,tonone-ai/tonone,skills/flow-build,not copied yet
 flow-recon,tonone-ai/tonone,skills/flow-recon,not copied yet
 flow-runbook,tonone-ai/tonone,skills/flow-runbook,not copied yet
 flux,tonone-ai/tonone,skills/flux,not copied yet
@@ -7636,20 +7485,16 @@ forge-network,tonone-ai/tonone,skills/forge-network,not copied yet
 forge-recon,tonone-ai/tonone,skills/forge-recon,not copied yet
 form,tonone-ai/tonone,skills/form,not copied yet
 form-animate,tonone-ai/tonone,skills/form-animate,not copied yet
-form-audit,tonone-ai/tonone,skills/form-audit,not copied yet
 form-bolder,tonone-ai/tonone,skills/form-bolder,not copied yet
 form-brand,tonone-ai/tonone,skills/form-brand,not copied yet
 form-brief,tonone-ai/tonone,skills/form-brief,not copied yet
 form-component,tonone-ai/tonone,skills/form-component,not copied yet
 form-critique,tonone-ai/tonone,skills/form-critique,not copied yet
-form-deal,tonone-ai/tonone,skills/form-deal,not copied yet
 form-deck,tonone-ai/tonone,skills/form-deck,not copied yet
 form-direction,tonone-ai/tonone,skills/form-direction,not copied yet
 form-distill,tonone-ai/tonone,skills/form-distill,not copied yet
 form-document,tonone-ai/tonone,skills/form-document,not copied yet
-form-email,tonone-ai/tonone,skills/form-email,not copied yet
 form-exam,tonone-ai/tonone,skills/form-exam,not copied yet
-form-lint,tonone-ai/tonone,skills/form-lint,not copied yet
 form-logo,tonone-ai/tonone,skills/form-logo,not copied yet
 form-mobile,tonone-ai/tonone,skills/form-mobile,not copied yet
 form-palette,tonone-ai/tonone,skills/form-palette,not copied yet
@@ -7691,12 +7536,9 @@ helm-arbiter,tonone-ai/tonone,skills/helm-arbiter,not copied yet
 helm-autoplan,tonone-ai/tonone,skills/helm-autoplan,not copied yet
 helm-brief,tonone-ai/tonone,skills/helm-brief,not copied yet
 helm-handoff,tonone-ai/tonone,skills/helm-handoff,not copied yet
-helm-init,tonone-ai/tonone,skills/helm-init,not copied yet
 helm-office-hours,tonone-ai/tonone,skills/helm-office-hours,not copied yet
 helm-plan,tonone-ai/tonone,skills/helm-plan,not copied yet
-helm-recon,tonone-ai/tonone,skills/helm-recon,not copied yet
 hire-close,tonone-ai/tonone,skills/hire-close,not copied yet
-hire-recon,tonone-ai/tonone,skills/hire-recon,not copied yet
 hire-scorecard,tonone-ai/tonone,skills/hire-scorecard,not copied yet
 hue-palette,tonone-ai/tonone,skills/hue-palette,not copied yet
 hue-recon,tonone-ai/tonone,skills/hue-recon,not copied yet
@@ -7734,10 +7576,8 @@ keep-recon,tonone-ai/tonone,skills/keep-recon,not copied yet
 keep-segment,tonone-ai/tonone,skills/keep-segment,not copied yet
 kit-access,tonone-ai/tonone,skills/kit-access,not copied yet
 kit-lifecycle,tonone-ai/tonone,skills/kit-lifecycle,not copied yet
-kit-recon,tonone-ai/tonone,skills/kit-recon,not copied yet
 kube-design,tonone-ai/tonone,skills/kube-design,not copied yet
 kube-rbac,tonone-ai/tonone,skills/kube-rbac,not copied yet
-kube-recon,tonone-ai/tonone,skills/kube-recon,not copied yet
 ledger-close,tonone-ai/tonone,skills/ledger-close,not copied yet
 ledger-recon,tonone-ai/tonone,skills/ledger-recon,not copied yet
 ledger-revrec,tonone-ai/tonone,skills/ledger-revrec,not copied yet
@@ -7746,11 +7586,9 @@ lens-audit,tonone-ai/tonone,skills/lens-audit,not copied yet
 lens-chart,tonone-ai/tonone,skills/lens-chart,not copied yet
 lens-dashboard,tonone-ai/tonone,skills/lens-dashboard,not copied yet
 lens-metrics,tonone-ai/tonone,skills/lens-metrics,not copied yet
-lens-recon,tonone-ai/tonone,skills/lens-recon,not copied yet
 lens-report,tonone-ai/tonone,skills/lens-report,not copied yet
 levy-credits,tonone-ai/tonone,skills/levy-credits,not copied yet
 levy-nexus,tonone-ai/tonone,skills/levy-nexus,not copied yet
-levy-recon,tonone-ai/tonone,skills/levy-recon,not copied yet
 lodge-dmca,tonone-ai/tonone,skills/lodge-dmca,not copied yet
 lodge-filing,tonone-ai/tonone,skills/lodge-filing,not copied yet
 lodge-recon,tonone-ai/tonone,skills/lodge-recon,not copied yet
@@ -7767,7 +7605,6 @@ mark-recon,tonone-ai/tonone,skills/mark-recon,not copied yet
 mesh-design,tonone-ai/tonone,skills/mesh-design,not copied yet
 mesh-observe,tonone-ai/tonone,skills/mesh-observe,not copied yet
 mesh-recon,tonone-ai/tonone,skills/mesh-recon,not copied yet
-mint-board,tonone-ai/tonone,skills/mint-board,not copied yet
 mint-budget,tonone-ai/tonone,skills/mint-budget,not copied yet
 mint-model,tonone-ai/tonone,skills/mint-model,not copied yet
 mint-raise,tonone-ai/tonone,skills/mint-raise,not copied yet
@@ -7783,10 +7620,8 @@ mock-design,tonone-ai/tonone,skills/mock-design,not copied yet
 mock-recon,tonone-ai/tonone,skills/mock-recon,not copied yet
 move-animate,tonone-ai/tonone,skills/move-animate,not copied yet
 move-moments,tonone-ai/tonone,skills/move-moments,not copied yet
-move-recon,tonone-ai/tonone,skills/move-recon,not copied yet
 move-system,tonone-ai/tonone,skills/move-system,not copied yet
 multi-design,tonone-ai/tonone,skills/multi-design,not copied yet
-multi-port,tonone-ai/tonone,skills/multi-port,not copied yet
 multi-recon,tonone-ai/tonone,skills/multi-recon,not copied yet
 onboard-audit,tonone-ai/tonone,skills/onboard-audit,not copied yet
 onboard-quickstart,tonone-ai/tonone,skills/onboard-quickstart,not copied yet
@@ -7881,9 +7716,7 @@ reply-recon,tonone-ai/tonone,skills/reply-recon,not copied yet
 resp-contain,tonone-ai/tonone,skills/resp-contain,not copied yet
 resp-playbook,tonone-ai/tonone,skills/resp-playbook,not copied yet
 resp-recon,tonone-ai/tonone,skills/resp-recon,not copied yet
-rev-board,tonone-ai/tonone,skills/rev-board,not copied yet
 rev-capacity,tonone-ai/tonone,skills/rev-capacity,not copied yet
-rev-recon,tonone-ai/tonone,skills/rev-recon,not copied yet
 sample-recon,tonone-ai/tonone,skills/sample-recon,not copied yet
 sample-review,tonone-ai/tonone,skills/sample-review,not copied yet
 sample-write,tonone-ai/tonone,skills/sample-write,not copied yet
@@ -7912,7 +7745,6 @@ shift-forecast,tonone-ai/tonone,skills/shift-forecast,not copied yet
 shift-recon,tonone-ai/tonone,skills/shift-recon,not copied yet
 shift-staff,tonone-ai/tonone,skills/shift-staff,not copied yet
 siem-alert,tonone-ai/tonone,skills/siem-alert,not copied yet
-siem-recon,tonone-ai/tonone,skills/siem-recon,not copied yet
 siem-rule,tonone-ai/tonone,skills/siem-rule,not copied yet
 spend-policy,tonone-ai/tonone,skills/spend-policy,not copied yet
 spend-recon,tonone-ai/tonone,skills/spend-recon,not copied yet
@@ -7935,7 +7767,6 @@ staff-decide,tonone-ai/tonone,skills/staff-decide,not copied yet
 staff-recon,tonone-ai/tonone,skills/staff-recon,not copied yet
 stage-pick,tonone-ai/tonone,skills/stage-pick,not copied yet
 stage-recon,tonone-ai/tonone,skills/stage-recon,not copied yet
-stage-run,tonone-ai/tonone,skills/stage-run,not copied yet
 surge,tonone-ai/tonone,skills/surge,not copied yet
 surge-activation,tonone-ai/tonone,skills/surge-activation,not copied yet
 surge-experiment,tonone-ai/tonone,skills/surge-experiment,not copied yet
@@ -7945,7 +7776,6 @@ surge-recon,tonone-ai/tonone,skills/surge-recon,not copied yet
 surge-retention,tonone-ai/tonone,skills/surge-retention,not copied yet
 swat-packet,tonone-ai/tonone,skills/swat-packet,not copied yet
 swat-recon,tonone-ai/tonone,skills/swat-recon,not copied yet
-swat-repro,tonone-ai/tonone,skills/swat-repro,not copied yet
 tally-plan,tonone-ai/tonone,skills/tally-plan,not copied yet
 tally-recon,tonone-ai/tonone,skills/tally-recon,not copied yet
 tally-variance,tonone-ai/tonone,skills/tally-variance,not copied yet
@@ -7980,7 +7810,6 @@ tune-recon,tonone-ai/tonone,skills/tune-recon,not copied yet
 vault-forecast,tonone-ai/tonone,skills/vault-forecast,not copied yet
 vault-policy,tonone-ai/tonone,skills/vault-policy,not copied yet
 vault-recon,tonone-ai/tonone,skills/vault-recon,not copied yet
-vect-embed,tonone-ai/tonone,skills/vect-embed,not copied yet
 vect-recon,tonone-ai/tonone,skills/vect-recon,not copied yet
 vect-search,tonone-ai/tonone,skills/vect-search,not copied yet
 vigil,tonone-ai/tonone,skills/vigil,not copied yet
@@ -7999,11 +7828,8 @@ volt,tonone-ai/tonone,skills/volt,not copied yet
 volt-driver,tonone-ai/tonone,skills/volt-driver,not copied yet
 volt-firmware,tonone-ai/tonone,skills/volt-firmware,not copied yet
 volt-ota,tonone-ai/tonone,skills/volt-ota,not copied yet
-volt-power,tonone-ai/tonone,skills/volt-power,not copied yet
 volt-recon,tonone-ai/tonone,skills/volt-recon,not copied yet
 vox-allocate,tonone-ai/tonone,skills/vox-allocate,not copied yet
-vox-org,tonone-ai/tonone,skills/vox-org,not copied yet
-vox-recon,tonone-ai/tonone,skills/vox-recon,not copied yet
 wage-bands,tonone-ai/tonone,skills/wage-bands,not copied yet
 wage-equity,tonone-ai/tonone,skills/wage-equity,not copied yet
 wage-recon,tonone-ai/tonone,skills/wage-recon,not copied yet
@@ -8015,7 +7841,6 @@ warden-recon,tonone-ai/tonone,skills/warden-recon,not copied yet
 warden-scan,tonone-ai/tonone,skills/warden-scan,not copied yet
 warden-threat,tonone-ai/tonone,skills/warden-threat,not copied yet
 wiki-audit,tonone-ai/tonone,skills/wiki-audit,not copied yet
-wiki-gaps,tonone-ai/tonone,skills/wiki-gaps,not copied yet
 wiki-recon,tonone-ai/tonone,skills/wiki-recon,not copied yet
 wire-prototype,tonone-ai/tonone,skills/wire-prototype,not copied yet
 wire-recon,tonone-ai/tonone,skills/wire-recon,not copied yet
@@ -8251,7 +8076,6 @@ beta-reader,Tony224x/skills-for-all,book/beta-reader,not copied yet
 book-review,Tony224x/skills-for-all,book/book-review,not copied yet
 factcheck,tony8stark/thinktank,skills/factcheck,not copied yet
 thinktank,tony8stark/thinktank,skills/thinktank,not copied yet
-rules-as-files,tonydzi/claude-bible,plugin/skills/rules-as-files,not copied yet
 claude-mac-patrol,tonydzi/claude-mac-patrol,.,not copied yet
 memory-tidy,tonydzi/claude-memory-tidy,skills/memory-tidy,not copied yet
 duet,tonydzi/claude-skills,duet/skills/duet,"not copied yet, repo has no license file"
@@ -8269,7 +8093,6 @@ lite-recall,tonydzi/second-brain-starter-kit,lite/.claude/skills/lite-recall,not
 adversarial-verify,tonydzi/second-brain-starter-kit,skills/adversarial-verify,not copied yet
 agenda,tonydzi/second-brain-starter-kit,skills/agenda,not copied yet
 ai-slop,tonydzi/second-brain-starter-kit,skills/ai-slop,not copied yet
-ak47,tonydzi/second-brain-starter-kit,skills/ak47,not copied yet
 alfa-search-recall-deepresearch,tonydzi/second-brain-starter-kit,skills/alfa-search-recall-deepresearch,not copied yet
 alpha-credit,tonydzi/second-brain-starter-kit,skills/alpha-credit,not copied yet
 alpha-judge,tonydzi/second-brain-starter-kit,skills/alpha-judge,not copied yet
@@ -8474,7 +8297,6 @@ spawn-bridge,tonydzi/second-brain-starter-kit,skills/spawn-bridge,not copied yet
 speak-as,tonydzi/second-brain-starter-kit,skills/speak-as,not copied yet
 sync-check,tonydzi/second-brain-starter-kit,skills/sync-check,not copied yet
 sync-sessions,tonydzi/second-brain-starter-kit,skills/sync-sessions,not copied yet
-tab-sweep,tonydzi/second-brain-starter-kit,skills/tab-sweep,not copied yet
 takeout-pull,tonydzi/second-brain-starter-kit,skills/takeout-pull,not copied yet
 task,tonydzi/second-brain-starter-kit,skills/task,not copied yet
 taste-check,tonydzi/second-brain-starter-kit,skills/taste-check,not copied yet
@@ -8515,7 +8337,6 @@ x-inbox-watch,tonydzi/second-brain-starter-kit,skills/x-inbox-watch,not copied y
 x-post,tonydzi/second-brain-starter-kit,skills/x-post,not copied yet
 x-ray-a-company,tonydzi/second-brain-starter-kit,skills/x-ray-a-company,not copied yet
 youtube-publish,tonydzi/second-brain-starter-kit,skills/youtube-publish,not copied yet
-telegram-connect,tonydzi/telegram-mcp-kit,skills/telegram-connect,not copied yet
 telegram-mcp-kit,tonydzi/telegram-mcp-kit,skills/telegram-mcp-kit,not copied yet
 whatsapp-connect,tonydzi/whatsapp-mcp-kit,skills/whatsapp-connect,not copied yet
 ship-plugin,tonykipkemboi/skill-foundry,.claude/skills/ship-plugin,not copied yet
@@ -8621,7 +8442,6 @@ sentry-instrumentation,tortastudios/plugins,plugins/sentry-instrumentation/skill
 branch-workflow,ToruAI/toru-claude-agents,skills/branch-workflow,not copied yet
 cc-docs,ToruAI/toru-claude-agents,skills/cc-docs,not copied yet
 claude-code-mastery,ToruAI/toru-claude-agents,skills/claude-code-mastery,not copied yet
-define-n-solve,ToruAI/toru-claude-agents,skills/define-n-solve,not copied yet
 dev-cycle,ToruAI/toru-claude-agents,skills/dev-cycle,not copied yet
 dev-finish,ToruAI/toru-claude-agents,skills/dev-finish,not copied yet
 dev-full-auto,ToruAI/toru-claude-agents,skills/dev-full-auto,not copied yet
@@ -9076,7 +8896,6 @@ agent-audio-engineer,travisjneuman/.claude,skills/agent-audio-engineer,not copie
 agent-auth-specialist,travisjneuman/.claude,skills/agent-auth-specialist,not copied yet
 agent-blockchain-developer,travisjneuman/.claude,skills/agent-blockchain-developer,not copied yet
 agent-brand-strategist,travisjneuman/.claude,skills/agent-brand-strategist,not copied yet
-agent-browser,travisjneuman/.claude,skills/agent-browser,not copied yet
 agent-browser-extension-developer,travisjneuman/.claude,skills/agent-browser-extension-developer,not copied yet
 agent-cli-developer,travisjneuman/.claude,skills/agent-cli-developer,not copied yet
 agent-cloud-architect,travisjneuman/.claude,skills/agent-cloud-architect,not copied yet
@@ -9085,7 +8904,6 @@ agent-compliance-engineer,travisjneuman/.claude,skills/agent-compliance-engineer
 agent-cpp-expert,travisjneuman/.claude,skills/agent-cpp-expert,not copied yet
 agent-data-engineer,travisjneuman/.claude,skills/agent-data-engineer,not copied yet
 agent-database-expert,travisjneuman/.claude,skills/agent-database-expert,not copied yet
-agent-desktop,travisjneuman/.claude,skills/agent-desktop,not copied yet
 agent-desktop-developer,travisjneuman/.claude,skills/agent-desktop-developer,not copied yet
 agent-devsecops-engineer,travisjneuman/.claude,skills/agent-devsecops-engineer,not copied yet
 agent-django-fastapi-expert,travisjneuman/.claude,skills/agent-django-fastapi-expert,not copied yet
@@ -9131,126 +8949,64 @@ agent-vue-nuxt-expert,travisjneuman/.claude,skills/agent-vue-nuxt-expert,not cop
 agent-wasm-specialist,travisjneuman/.claude,skills/agent-wasm-specialist,not copied yet
 ai-ml-development,travisjneuman/.claude,skills/ai-ml-development,not copied yet
 ai-policy-generator,travisjneuman/.claude,skills/ai-policy-generator,not copied yet
-android-development,travisjneuman/.claude,skills/android-development,not copied yet
 api-design,travisjneuman/.claude,skills/api-design,not copied yet
 application-security,travisjneuman/.claude,skills/application-security,not copied yet
 ar-vr-xr,travisjneuman/.claude,skills/ar-vr-xr,not copied yet
-audio-production,travisjneuman/.claude,skills/audio-production,not copied yet
 authentication-patterns,travisjneuman/.claude,skills/authentication-patterns,not copied yet
 battle-card-builder,travisjneuman/.claude,skills/battle-card-builder,not copied yet
 blockchain-web3,travisjneuman/.claude,skills/blockchain-web3,not copied yet
-brand-identity,travisjneuman/.claude,skills/brand-identity,not copied yet
-business-strategy,travisjneuman/.claude,skills/business-strategy,not copied yet
 career-path-planner,travisjneuman/.claude,skills/career-path-planner,not copied yet
 case-interview-practice,travisjneuman/.claude,skills/case-interview-practice,not copied yet
-codebase-documenter,travisjneuman/.claude,skills/codebase-documenter,not copied yet
 compliance-engineering,travisjneuman/.claude,skills/compliance-engineering,not copied yet
 content-repurposer,travisjneuman/.claude,skills/content-repurposer,not copied yet
 contract-redliner,travisjneuman/.claude,skills/contract-redliner,not copied yet
-core-workflow,travisjneuman/.claude,skills/core-workflow,not copied yet
 course-material-creator,travisjneuman/.claude,skills/course-material-creator,not copied yet
 customer-persona-builder,travisjneuman/.claude,skills/customer-persona-builder,not copied yet
 customer-success,travisjneuman/.claude,skills/customer-success,not copied yet
 data-engineering,travisjneuman/.claude,skills/data-engineering,not copied yet
-data-science,travisjneuman/.claude,skills/data-science,not copied yet
-database-expert,travisjneuman/.claude,skills/database-expert,not copied yet
 debate-practice-coach,travisjneuman/.claude,skills/debate-practice-coach,not copied yet
-debug-systematic,travisjneuman/.claude,skills/debug-systematic,not copied yet
 devex-sdk-design,travisjneuman/.claude,skills/devex-sdk-design,not copied yet
 devops-cloud,travisjneuman/.claude,skills/devops-cloud,not copied yet
 edge-computing,travisjneuman/.claude,skills/edge-computing,not copied yet
-electron-desktop,travisjneuman/.claude,skills/electron-desktop,not copied yet
 email-systems,travisjneuman/.claude,skills/email-systems,not copied yet
 embedded-iot,travisjneuman/.claude,skills/embedded-iot,not copied yet
 event-driven-architecture,travisjneuman/.claude,skills/event-driven-architecture,not copied yet
 event-planner,travisjneuman/.claude,skills/event-planner,not copied yet
-finance,travisjneuman/.claude,skills/finance,not copied yet
 financial-scenario-planner,travisjneuman/.claude,skills/financial-scenario-planner,not copied yet
-flutter-development,travisjneuman/.claude,skills/flutter-development,not copied yet
-frontend-enhancer,travisjneuman/.claude,skills/frontend-enhancer,not copied yet
 fundraising-analyzer,travisjneuman/.claude,skills/fundraising-analyzer,not copied yet
 game-development,travisjneuman/.claude,skills/game-development,not copied yet
-generic-code-reviewer,travisjneuman/.claude,skills/generic-code-reviewer,not copied yet
-generic-design-system,travisjneuman/.claude,skills/generic-design-system,not copied yet
-generic-feature-developer,travisjneuman/.claude,skills/generic-feature-developer,not copied yet
-generic-fullstack-code-reviewer,travisjneuman/.claude,skills/generic-fullstack-code-reviewer,not copied yet
-generic-fullstack-design-system,travisjneuman/.claude,skills/generic-fullstack-design-system,not copied yet
-generic-fullstack-feature-developer,travisjneuman/.claude,skills/generic-fullstack-feature-developer,not copied yet
-generic-fullstack-ux-designer,travisjneuman/.claude,skills/generic-fullstack-ux-designer,not copied yet
-generic-react-code-reviewer,travisjneuman/.claude,skills/generic-react-code-reviewer,not copied yet
-generic-react-design-system,travisjneuman/.claude,skills/generic-react-design-system,not copied yet
-generic-react-feature-developer,travisjneuman/.claude,skills/generic-react-feature-developer,not copied yet
-generic-react-ux-designer,travisjneuman/.claude,skills/generic-react-ux-designer,not copied yet
-generic-static-code-reviewer,travisjneuman/.claude,skills/generic-static-code-reviewer,not copied yet
-generic-static-design-system,travisjneuman/.claude,skills/generic-static-design-system,not copied yet
-generic-static-feature-developer,travisjneuman/.claude,skills/generic-static-feature-developer,not copied yet
-generic-static-ux-designer,travisjneuman/.claude,skills/generic-static-ux-designer,not copied yet
-generic-ux-designer,travisjneuman/.claude,skills/generic-ux-designer,not copied yet
 grant-proposal-builder,travisjneuman/.claude,skills/grant-proposal-builder,not copied yet
-graphic-design,travisjneuman/.claude,skills/graphic-design,not copied yet
 graphql-expert,travisjneuman/.claude,skills/graphql-expert,not copied yet
 growth-engineering,travisjneuman/.claude,skills/growth-engineering,not copied yet
-health-wellness,travisjneuman/.claude,skills/health-wellness,not copied yet
-hr-talent,travisjneuman/.claude,skills/hr-talent,not copied yet
-i18n-localization,travisjneuman/.claude,skills/i18n-localization,not copied yet
-image-studio,travisjneuman/.claude,skills/image-studio,not copied yet
 impact-report-writer,travisjneuman/.claude,skills/impact-report-writer,not copied yet
-innovation,travisjneuman/.claude,skills/innovation,not copied yet
 investment-memo-generator,travisjneuman/.claude,skills/investment-memo-generator,not copied yet
-ios-development,travisjneuman/.claude,skills/ios-development,not copied yet
 kotlin-multiplatform,travisjneuman/.claude,skills/kotlin-multiplatform,not copied yet
-leadership,travisjneuman/.claude,skills/leadership,not copied yet
 learning-gap-analyzer,travisjneuman/.claude,skills/learning-gap-analyzer,not copied yet
-legal-compliance,travisjneuman/.claude,skills/legal-compliance,not copied yet
 literature-review-planner,travisjneuman/.claude,skills/literature-review-planner,not copied yet
 llm-app-development,travisjneuman/.claude,skills/llm-app-development,not copied yet
 low-code-platforms,travisjneuman/.claude,skills/low-code-platforms,not copied yet
-macos-native,travisjneuman/.claude,skills/macos-native,not copied yet
-marketing,travisjneuman/.claude,skills/marketing,not copied yet
-microservices-architecture,travisjneuman/.claude,skills/microservices-architecture,not copied yet
 mobile-cicd,travisjneuman/.claude,skills/mobile-cicd,not copied yet
-monetization-strategy,travisjneuman/.claude,skills/monetization-strategy,not copied yet
 monitoring-observability,travisjneuman/.claude,skills/monitoring-observability,not copied yet
 newsletter-creator,travisjneuman/.claude,skills/newsletter-creator,not copied yet
 onboarding-guide-creator,travisjneuman/.claude,skills/onboarding-guide-creator,not copied yet
-operations,travisjneuman/.claude,skills/operations,not copied yet
 options-comparator,travisjneuman/.claude,skills/options-comparator,not copied yet
 payment-integration,travisjneuman/.claude,skills/payment-integration,not copied yet
 performance-engineering,travisjneuman/.claude,skills/performance-engineering,not copied yet
 podcast-producer,travisjneuman/.claude,skills/podcast-producer,not copied yet
 process-flowchart-designer,travisjneuman/.claude,skills/process-flowchart-designer,not copied yet
 product-analytics,travisjneuman/.claude,skills/product-analytics,not copied yet
-product-management,travisjneuman/.claude,skills/product-management,not copied yet
-pwa-development,travisjneuman/.claude,skills/pwa-development,not copied yet
-rd-management,travisjneuman/.claude,skills/rd-management,not copied yet
-react-native,travisjneuman/.claude,skills/react-native,not copied yet
 real-estate-analyzer,travisjneuman/.claude,skills/real-estate-analyzer,not copied yet
 recipe-card-creator,travisjneuman/.claude,skills/recipe-card-creator,not copied yet
 research-presenter,travisjneuman/.claude,skills/research-presenter,not copied yet
-risk-management,travisjneuman/.claude,skills/risk-management,not copied yet
-sales,travisjneuman/.claude,skills/sales,not copied yet
 security,travisjneuman/.claude,skills/security,not copied yet
-seo-analytics-auditor,travisjneuman/.claude,skills/seo-analytics-auditor,not copied yet
 serverless-development,travisjneuman/.claude,skills/serverless-development,not copied yet
-startup-launch,travisjneuman/.claude,skills/startup-launch,not copied yet
 statistics-verifier,travisjneuman/.claude,skills/statistics-verifier,not copied yet
 status-report-generator,travisjneuman/.claude,skills/status-report-generator,not copied yet
 supply-chain-optimizer,travisjneuman/.claude,skills/supply-chain-optimizer,not copied yet
-sustainability-esg,travisjneuman/.claude,skills/sustainability-esg,not copied yet
-svelte-development,travisjneuman/.claude,skills/svelte-development,not copied yet
 tauri-desktop,travisjneuman/.claude,skills/tauri-desktop,not copied yet
-tdd-workflow,travisjneuman/.claude,skills/tdd-workflow,not copied yet
-tech-debt-analyzer,travisjneuman/.claude,skills/tech-debt-analyzer,not copied yet
-test-specialist,travisjneuman/.claude,skills/test-specialist,not copied yet
 toolkit-router,travisjneuman/.claude,skills/toolkit-router,not copied yet
 travel-planner,travisjneuman/.claude,skills/travel-planner,not copied yet
-ui-animation,travisjneuman/.claude,skills/ui-animation,not copied yet
-ui-research,travisjneuman/.claude,skills/ui-research,not copied yet
-video-production,travisjneuman/.claude,skills/video-production,not copied yet
 volunteer-coordinator,travisjneuman/.claude,skills/volunteer-coordinator,not copied yet
-vue-development,travisjneuman/.claude,skills/vue-development,not copied yet
-websockets-realtime,travisjneuman/.claude,skills/websockets-realtime,not copied yet
-example-skill,travisjneuman/.claude,templates/plugin-template/skills/example-skill,not copied yet
 dev-backfill-claims,travist6983/agent-kit,.claude/skills/dev-backfill-claims,"not copied yet, repo has no license file"
 dev-backfill-foundation,travist6983/agent-kit,.claude/skills/dev-backfill-foundation,"not copied yet, repo has no license file"
 dev-backfill-seam-map,travist6983/agent-kit,.claude/skills/dev-backfill-seam-map,"not copied yet, repo has no license file"
@@ -9313,7 +9069,6 @@ traxy-client-report,traxy-ai/traxy-plugin,skills/traxy-client-report,not copied 
 traxy-creators,traxy-ai/traxy-plugin,skills/traxy-creators,not copied yet
 traxy-lead-flow,traxy-ai/traxy-plugin,skills/traxy-lead-flow,not copied yet
 traxy-leads,traxy-ai/traxy-plugin,skills/traxy-leads,not copied yet
-traxy-outbound,traxy-ai/traxy-plugin,skills/traxy-outbound,not copied yet
 traxy-workspace,traxy-ai/traxy-plugin,skills/traxy-workspace,not copied yet
 pixelcanvas,treeleaves30760/pixelcanvas,skills/pixelcanvas,not copied yet
 trelio-diagnostics,trelio-ru/agent-workspaces,plugins/trelio-agent-workspaces/skills/trelio-diagnostics,"not copied yet, repo has no license file"
@@ -9352,7 +9107,6 @@ compile,trevhud/rote,plugin/skills/compile,not copied yet
 implement,trevhud/rote,plugin/skills/implement,not copied yet
 serve,trevhud/rote,plugin/skills/serve,not copied yet
 setup,trevhud/rote,plugin/skills/setup,not copied yet
-rote-compile,trevhud/rote,skills/rote-compile,not copied yet
 bmo,trevor-ryan-burkholder/adventure-claude,plugins/adventure-time/skills/bmo,"not copied yet, repo has no license file"
 cinnamon-bun,trevor-ryan-burkholder/adventure-claude,plugins/adventure-time/skills/cinnamon-bun,"not copied yet, repo has no license file"
 death,trevor-ryan-burkholder/adventure-claude,plugins/adventure-time/skills/death,"not copied yet, repo has no license file"
@@ -9493,6 +9247,8 @@ transferring-files,trilwu/secskills,secskills-offense/skills/transferring-files,
 vibe-gaming,TripoGrowthLab/vibe-gaming-interactive-playbook,plugin/skills/vibe-gaming,not copied yet
 ppt-translator,tristan-mcinnis/PPT-Translator-Formatting-Intact-with-LLMs,.claude/skills/ppt-translator,"not copied yet, repo has no license file"
 ARSENAL,triwahyu45/ARSENAL,.,"not copied yet, repo has no license file"
+custom-node,trkbt10/react-wireflow,skills/custom-node,license does not clearly allow copying: NonCommercial
+inspector,trkbt10/react-wireflow,skills/inspector,license does not clearly allow copying: NonCommercial
 master-agent,trmquang93/master-agent,.,not copied yet
 gpt-ui-assets,tronmanx/gpt-ui-assets,skills/gpt-ui-assets,not copied yet
 agent-coordinator,Trooper-code/Trooper-s-Coordinator-Skills,skills/agent-coordinator,not copied yet
@@ -9555,6 +9311,7 @@ record-outcome-after-acting,TruVerifAI/claude-plugins,plugins/panel-review/skill
 skip-gate-when-not-needed,TruVerifAI/claude-plugins,plugins/panel-review/skills/skip-gate-when-not-needed,"not copied yet, repo has no license file"
 synthesize-financial,TruVerifAI/claude-plugins,plugins/panel-review/skills/synthesize-financial,"not copied yet, repo has no license file"
 synthesize-quick-check,TruVerifAI/claude-plugins,plugins/panel-review/skills/synthesize-quick-check,"not copied yet, repo has no license file"
+carlos,trycarlos/carlos,skills/carlos,safety scan: decodes hidden code and runs it
 openchart,tryopendata/skills,plugins/openchart/skills/openchart,not copied yet
 opendata-api,tryopendata/skills,plugins/opendata/skills/opendata-api,not copied yet
 svg-design,tryopendata/skills,plugins/opendesign/skills/svg-design,not copied yet
@@ -9563,7 +9320,6 @@ produck-feedback,tryproduck/produck-skills,skills/produck-feedback,not copied ye
 taste,tryproduck/produck-skills,skills/taste,not copied yet
 user-alignment,tryproduck/produck-skills,skills/user-alignment,not copied yet
 tailor-resume,tryswitchr/tailor-resume,skills/tailor-resume,not copied yet
-tryworld-kaiyan,TryWorld2026/paper-algorithm,skills/tryworld-kaiyan,not copied yet
 tryworld-koubo,TryWorld2026/paper-algorithm,skills/tryworld-koubo,not copied yet
 tryworld-paper,TryWorld2026/paper-algorithm,skills/tryworld-paper,not copied yet
 tryworld-topics,TryWorld2026/paper-algorithm,skills/tryworld-topics,not copied yet
@@ -9815,7 +9571,6 @@ odoo-agency-fleet-review,tuanle96/mcp-odoo,skills/odoo-agency-fleet-review,not c
 odoo-data-quality-gate,tuanle96/mcp-odoo,skills/odoo-data-quality-gate,not copied yet
 odoo-migration-copilot,tuanle96/mcp-odoo,skills/odoo-migration-copilot,not copied yet
 odoo-month-end-close,tuanle96/mcp-odoo,skills/odoo-month-end-close,not copied yet
-approval-check,tuantqse90/chordsi,skills/approval-check,not copied yet
 arbitrum-big-trades,tuantqse90/chordsi,skills/arbitrum-big-trades,not copied yet
 arbitrum-early-buyers,tuantqse90/chordsi,skills/arbitrum-early-buyers,not copied yet
 arbitrum-movers,tuantqse90/chordsi,skills/arbitrum-movers,not copied yet
@@ -9825,34 +9580,6 @@ arbitrum-token-pnl,tuantqse90/chordsi,skills/arbitrum-token-pnl,not copied yet
 arbitrum-top-traders,tuantqse90/chordsi,skills/arbitrum-top-traders,not copied yet
 arbitrum-trader-score,tuantqse90/chordsi,skills/arbitrum-trader-score,not copied yet
 arbitrum-winning-tokens,tuantqse90/chordsi,skills/arbitrum-winning-tokens,not copied yet
-ask,tuantqse90/chordsi,skills/ask,not copied yet
-backtest,tuantqse90/chordsi,skills/backtest,not copied yet
-bsc-big-trades,tuantqse90/chordsi,skills/bsc-big-trades,not copied yet
-bsc-early-buyers,tuantqse90/chordsi,skills/bsc-early-buyers,not copied yet
-bsc-movers,tuantqse90/chordsi,skills/bsc-movers,not copied yet
-bsc-pulse,tuantqse90/chordsi,skills/bsc-pulse,not copied yet
-bsc-smart-buys,tuantqse90/chordsi,skills/bsc-smart-buys,not copied yet
-bsc-token-pnl,tuantqse90/chordsi,skills/bsc-token-pnl,not copied yet
-bsc-top-traders,tuantqse90/chordsi,skills/bsc-top-traders,not copied yet
-bsc-trader-score,tuantqse90/chordsi,skills/bsc-trader-score,not copied yet
-bsc-winning-tokens,tuantqse90/chordsi,skills/bsc-winning-tokens,not copied yet
-calendar,tuantqse90/chordsi,skills/calendar,not copied yet
-chain-overview,tuantqse90/chordsi,skills/chain-overview,not copied yet
-chain-status,tuantqse90/chordsi,skills/chain-status,not copied yet
-charts,tuantqse90/chordsi,skills/charts,not copied yet
-cross-chain,tuantqse90/chordsi,skills/cross-chain,not copied yet
-daily-brief,tuantqse90/chordsi,skills/daily-brief,not copied yet
-holders,tuantqse90/chordsi,skills/holders,not copied yet
-liquidations,tuantqse90/chordsi,skills/liquidations,not copied yet
-liquidity-watch,tuantqse90/chordsi,skills/liquidity-watch,not copied yet
-live-trades,tuantqse90/chordsi,skills/live-trades,not copied yet
-market-map,tuantqse90/chordsi,skills/market-map,not copied yet
-meme-screen,tuantqse90/chordsi,skills/meme-screen,not copied yet
-moltnode,tuantqse90/chordsi,skills/moltnode,not copied yet
-monad-memes,tuantqse90/chordsi,skills/monad-memes,not copied yet
-odds,tuantqse90/chordsi,skills/odds,not copied yet
-picks,tuantqse90/chordsi,skills/picks,not copied yet
-price-watch,tuantqse90/chordsi,skills/price-watch,not copied yet
 robinhood-big-trades,tuantqse90/chordsi,skills/robinhood-big-trades,not copied yet
 robinhood-early-buyers,tuantqse90/chordsi,skills/robinhood-early-buyers,not copied yet
 robinhood-movers,tuantqse90/chordsi,skills/robinhood-movers,not copied yet
@@ -9862,27 +9589,8 @@ robinhood-token-pnl,tuantqse90/chordsi,skills/robinhood-token-pnl,not copied yet
 robinhood-top-traders,tuantqse90/chordsi,skills/robinhood-top-traders,not copied yet
 robinhood-trader-score,tuantqse90/chordsi,skills/robinhood-trader-score,not copied yet
 robinhood-winning-tokens,tuantqse90/chordsi,skills/robinhood-winning-tokens,not copied yet
-scam-check,tuantqse90/chordsi,skills/scam-check,not copied yet
-send-tokens,tuantqse90/chordsi,skills/send-tokens,not copied yet
-sign-check,tuantqse90/chordsi,skills/sign-check,not copied yet
-smart-followers,tuantqse90/chordsi,skills/smart-followers,not copied yet
-smart-money,tuantqse90/chordsi,skills/smart-money,not copied yet
-solana-swap,tuantqse90/chordsi,skills/solana-swap,not copied yet
-stablecoin-fx,tuantqse90/chordsi,skills/stablecoin-fx,not copied yet
-stock-tokens,tuantqse90/chordsi,skills/stock-tokens,not copied yet
-swap,tuantqse90/chordsi,skills/swap,not copied yet
-token-check,tuantqse90/chordsi,skills/token-check,not copied yet
-token-stats,tuantqse90/chordsi,skills/token-stats,not copied yet
-trending,tuantqse90/chordsi,skills/trending,not copied yet
-wallet-pnl,tuantqse90/chordsi,skills/wallet-pnl,not copied yet
-wallet-xray,tuantqse90/chordsi,skills/wallet-xray,not copied yet
-whale-trades,tuantqse90/chordsi,skills/whale-trades,not copied yet
-x-calls,tuantqse90/chordsi,skills/x-calls,not copied yet
-yield-finder,tuantqse90/chordsi,skills/yield-finder,not copied yet
 chord,tuantqse90/moltnode-mcp,skills/chord,not copied yet
-chord-charts,tuantqse90/moltnode-mcp,skills/chord-charts,not copied yet
 chord-swap,tuantqse90/moltnode-mcp,skills/chord-swap,not copied yet
-moltnode,tuantqse90/moltnode-mcp,skills/moltnode,not copied yet
 obsidian-knowledge-brain,Tubo2333/obsidian-knowledge-brain,.,not copied yet
 assimilate,TuckerBrady/ai-overmind,skills/assimilate,not copied yet
 caveman,TuckerBrady/ai-overmind,skills/caveman,not copied yet
@@ -9968,11 +9676,7 @@ ftask-board,turbokast/ftask-plugin,directory/skills/ftask-board,not copied yet
 ftask-board,turbokast/ftask-plugin,skills/ftask-board,not copied yet
 ftask-handoff,turbokast/ftask-plugin,skills/ftask-handoff,not copied yet
 ftask-queue,turbokast/ftask-plugin,skills/ftask-queue,not copied yet
-board,Turki-Sh/Foreman,plugins/foreman/skills/board,not copied yet
 foreman,Turki-Sh/Foreman,plugins/foreman/skills/foreman,not copied yet
-launch,Turki-Sh/Foreman,plugins/foreman/skills/launch,not copied yet
-palette,Turki-Sh/Foreman,plugins/foreman/skills/palette,not copied yet
-punch-list,Turki-Sh/Foreman,plugins/foreman/skills/punch-list,not copied yet
 arabic-launch-video,TurkiHassan/arabic-launch-video,skills/arabic-launch-video,not copied yet
 arabic-voiceover,TurkiHassan/arabic-launch-video,skills/arabic-voiceover,not copied yet
 turning-teams,turningdev/turning-teams,skills/turning-teams,not copied yet
@@ -10005,24 +9709,6 @@ ui-desmell,turntuptechnologies-ai/skills,skills/ui-desmell,not copied yet
 write-readme,turntuptechnologies-ai/skills,skills/write-readme,not copied yet
 templates,turntuptechnologies-ai/skills,templates,not copied yet
 depvet,TusharB-07/depvet,skills/depvet,not copied yet
-code-authoring,tusharsrivastava/shark-skills,skills/code-authoring,not copied yet
-code-health,tusharsrivastava/shark-skills,skills/code-health,not copied yet
-commit-blocks,tusharsrivastava/shark-skills,skills/commit-blocks,not copied yet
-cookbook-writing,tusharsrivastava/shark-skills,skills/cookbook-writing,not copied yet
-debug-rca,tusharsrivastava/shark-skills,skills/debug-rca,not copied yet
-doctor,tusharsrivastava/shark-skills,skills/doctor,not copied yet
-gitignore,tusharsrivastava/shark-skills,skills/gitignore,not copied yet
-goal-loop,tusharsrivastava/shark-skills,skills/goal-loop,not copied yet
-handoff,tusharsrivastava/shark-skills,skills/handoff,not copied yet
-init,tusharsrivastava/shark-skills,skills/init,not copied yet
-lead-merge,tusharsrivastava/shark-skills,skills/lead-merge,not copied yet
-merge-audit,tusharsrivastava/shark-skills,skills/merge-audit,not copied yet
-operator,tusharsrivastava/shark-skills,skills/operator,not copied yet
-patch-fanout,tusharsrivastava/shark-skills,skills/patch-fanout,not copied yet
-port-audit,tusharsrivastava/shark-skills,skills/port-audit,not copied yet
-review,tusharsrivastava/shark-skills,skills/review,not copied yet
-solution-spec,tusharsrivastava/shark-skills,skills/solution-spec,not copied yet
-system-design,tusharsrivastava/shark-skills,skills/system-design,not copied yet
 blogger-publishing,tutul/blogger-mcp,skills/blogger-publishing,not copied yet
 adr,tutum-pro/archirules,plugins/archirules/skills/adr,not copied yet
 audit,tutum-pro/archirules,plugins/archirules/skills/audit,not copied yet

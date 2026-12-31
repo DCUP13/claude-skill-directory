@@ -89,14 +89,12 @@ compact-skill-creator,eai-org/agent-toolkit,skills/compact-skill-creator,not cop
 context-checkup,eai-org/agent-toolkit,skills/context-checkup,not copied yet
 create-implementation-plan,eai-org/agent-toolkit,skills/create-implementation-plan,not copied yet
 create-manual-test-instructions,eai-org/agent-toolkit,skills/create-manual-test-instructions,not copied yet
-ensure-self-contained-doc,eai-org/agent-toolkit,skills/ensure-self-contained-doc,not copied yet
 execute-plan-tasks,eai-org/agent-toolkit,skills/execute-plan-tasks,not copied yet
 explain-in-simple-language,eai-org/agent-toolkit,skills/explain-in-simple-language,not copied yet
 extract-pr-review-rules,eai-org/agent-toolkit,skills/extract-pr-review-rules,not copied yet
 fetch-pr-review,eai-org/agent-toolkit,skills/fetch-pr-review,not copied yet
 fetch-ticket,eai-org/agent-toolkit,skills/fetch-ticket,not copied yet
 fresh-eyes-review,eai-org/agent-toolkit,skills/fresh-eyes-review,not copied yet
-generate-lessons,eai-org/agent-toolkit,skills/generate-lessons,not copied yet
 grill-me,eai-org/agent-toolkit,skills/grill-me,not copied yet
 handover,eai-org/agent-toolkit,skills/handover,not copied yet
 harden-artifact,eai-org/agent-toolkit,skills/harden-artifact,not copied yet
@@ -471,26 +469,26 @@ sell-repo-access,EdgeKits/skills,plugins/repoaccess/skills/sell-repo-access,not 
 telegram-bot-security-audit,EdgeKits/skills,plugins/telegram-bot-security-audit/skills/telegram-bot-security-audit,not copied yet
 trade-check,edgeverdict/edgeverdict-make-me-money-trading,skills/trade-check,"not copied yet, repo has no license file"
 seo,edheltzel/Do-Skills,.claude/skills/seo,not copied yet
-seo-agentic,edheltzel/Do-Skills,.claude/skills/seo-agentic,not copied yet
-seo-audit,edheltzel/Do-Skills,.claude/skills/seo-audit,not copied yet
-seo-backlinks,edheltzel/Do-Skills,.claude/skills/seo-backlinks,not copied yet
-seo-cluster,edheltzel/Do-Skills,.claude/skills/seo-cluster,not copied yet
-seo-competitor-pages,edheltzel/Do-Skills,.claude/skills/seo-competitor-pages,not copied yet
-seo-content,edheltzel/Do-Skills,.claude/skills/seo-content,not copied yet
-seo-ecommerce,edheltzel/Do-Skills,.claude/skills/seo-ecommerce,not copied yet
-seo-flow,edheltzel/Do-Skills,.claude/skills/seo-flow,not copied yet
-seo-geo,edheltzel/Do-Skills,.claude/skills/seo-geo,not copied yet
-seo-image-gen,edheltzel/Do-Skills,.claude/skills/seo-image-gen,not copied yet
-seo-images,edheltzel/Do-Skills,.claude/skills/seo-images,not copied yet
-seo-local,edheltzel/Do-Skills,.claude/skills/seo-local,not copied yet
-seo-maps,edheltzel/Do-Skills,.claude/skills/seo-maps,not copied yet
-seo-page,edheltzel/Do-Skills,.claude/skills/seo-page,not copied yet
-seo-plan,edheltzel/Do-Skills,.claude/skills/seo-plan,not copied yet
-seo-programmatic,edheltzel/Do-Skills,.claude/skills/seo-programmatic,not copied yet
-seo-schema,edheltzel/Do-Skills,.claude/skills/seo-schema,not copied yet
-seo-technical,edheltzel/Do-Skills,.claude/skills/seo-technical,not copied yet
+seo-agentic,edheltzel/Do-Skills,.claude/skills/seo-agentic,license does not clearly allow copying: Unrecognised
+seo-audit,edheltzel/Do-Skills,.claude/skills/seo-audit,license does not clearly allow copying: Unrecognised
+seo-backlinks,edheltzel/Do-Skills,.claude/skills/seo-backlinks,license does not clearly allow copying: Unrecognised
+seo-competitor-pages,edheltzel/Do-Skills,.claude/skills/seo-competitor-pages,license does not clearly allow copying: Unrecognised
+seo-content,edheltzel/Do-Skills,.claude/skills/seo-content,license does not clearly allow copying: Unrecognised
+seo-dataforseo,edheltzel/Do-Skills,.claude/skills/seo-dataforseo,license does not clearly allow copying: Unrecognised
+seo-geo,edheltzel/Do-Skills,.claude/skills/seo-geo,license does not clearly allow copying: Unrecognised
+seo-google,edheltzel/Do-Skills,.claude/skills/seo-google,license does not clearly allow copying: Unrecognised
+seo-hreflang,edheltzel/Do-Skills,.claude/skills/seo-hreflang,license does not clearly allow copying: Unrecognised
+seo-image-gen,edheltzel/Do-Skills,.claude/skills/seo-image-gen,license does not clearly allow copying: Unrecognised
+seo-images,edheltzel/Do-Skills,.claude/skills/seo-images,license does not clearly allow copying: Unrecognised
+seo-local,edheltzel/Do-Skills,.claude/skills/seo-local,license does not clearly allow copying: Unrecognised
+seo-maps,edheltzel/Do-Skills,.claude/skills/seo-maps,license does not clearly allow copying: Unrecognised
+seo-page,edheltzel/Do-Skills,.claude/skills/seo-page,license does not clearly allow copying: Unrecognised
+seo-plan,edheltzel/Do-Skills,.claude/skills/seo-plan,license does not clearly allow copying: Unrecognised
+seo-programmatic,edheltzel/Do-Skills,.claude/skills/seo-programmatic,license does not clearly allow copying: Unrecognised
+seo-schema,edheltzel/Do-Skills,.claude/skills/seo-schema,license does not clearly allow copying: Unrecognised
+seo-sitemap,edheltzel/Do-Skills,.claude/skills/seo-sitemap,license does not clearly allow copying: Unrecognised
+seo-technical,edheltzel/Do-Skills,.claude/skills/seo-technical,license does not clearly allow copying: Unrecognised
 do-art,edheltzel/Do-Skills,skills/global/content/do-art,not copied yet
-do-illo,edheltzel/Do-Skills,skills/global/content/do-illo,not copied yet
 do-recipe-diagrams,edheltzel/Do-Skills,skills/global/content/do-recipe-diagrams,not copied yet
 do-show-me,edheltzel/Do-Skills,skills/global/content/do-show-me,not copied yet
 do-adversarial-review,edheltzel/Do-Skills,skills/global/core/do-adversarial-review,not copied yet
@@ -503,7 +501,6 @@ do-design-patterns-gof,edheltzel/Do-Skills,skills/global/core/do-design-patterns
 do-ducky,edheltzel/Do-Skills,skills/global/core/do-ducky,not copied yet
 do-first-principles,edheltzel/Do-Skills,skills/global/core/do-first-principles,not copied yet
 do-humanize,edheltzel/Do-Skills,skills/global/core/do-humanize,not copied yet
-do-no-comments,edheltzel/Do-Skills,skills/global/core/do-no-comments,not copied yet
 do-redteam,edheltzel/Do-Skills,skills/global/core/do-redteam,not copied yet
 do-simplify,edheltzel/Do-Skills,skills/global/core/do-simplify,not copied yet
 do-skill-craft,edheltzel/Do-Skills,skills/global/core/do-skill-craft,not copied yet
@@ -568,7 +565,6 @@ do-diagram-design,edheltzel/Do-Skills,skills/project/design/do-diagram-design,no
 do-make-font,edheltzel/Do-Skills,skills/project/design/do-make-font,not copied yet
 do-make-logo,edheltzel/Do-Skills,skills/project/design/do-make-logo,not copied yet
 do-make-motion,edheltzel/Do-Skills,skills/project/design/do-make-motion,not copied yet
-do-astro,edheltzel/Do-Skills,skills/project/frontend/do-astro,not copied yet
 do-build-design-system,edheltzel/Do-Skills,skills/project/frontend/do-build-design-system,not copied yet
 do-cleanup-web,edheltzel/Do-Skills,skills/project/frontend/do-cleanup-web,not copied yet
 do-component-docs,edheltzel/Do-Skills,skills/project/frontend/do-component-docs,not copied yet
@@ -637,7 +633,6 @@ watchos-code-review,edheltzel/Do-Skills,skills/project/swift/do-review-ios/refer
 widgetkit-code-review,edheltzel/Do-Skills,skills/project/swift/do-review-ios/references/widgetkit-code-review,not copied yet
 do-create-cli,edheltzel/Do-Skills,skills/project/tooling/do-create-cli,not copied yet
 do-lean-ts-patterns,edheltzel/Do-Skills,skills/project/tooling/do-lean-ts-patterns,not copied yet
-do-perf,edheltzel/Do-Skills,skills/project/tooling/do-perf,not copied yet
 do-parse-dont-validate,edheltzel/Do-Skills,skills/project/typescript/do-parse-dont-validate,not copied yet
 do-ts-standards,edheltzel/Do-Skills,skills/project/typescript/do-ts-standards,not copied yet
 do-typescript-refactoring,edheltzel/Do-Skills,skills/project/typescript/do-typescript-refactoring,not copied yet
@@ -904,6 +899,7 @@ project-context,egorfedorov/claude-context-optimizer,skills/project-context,not 
 sharpen-prompt,egorfedorov/claude-context-optimizer,skills/sharpen-prompt,not copied yet
 token-check,egorfedorov/claude-context-optimizer,skills/token-check,not copied yet
 ask-a-senior,egorus1/ask-a-senior,skills/ask-a-senior,not copied yet
+preview-design,egregore-labs/egregore,skills/preview-design,SKILL.md has no name or description
 vocaloid-style-mv,EGSECDA/vocaloid-style-mv-pipeline,skills/vocaloid-style-mv,not copied yet
 true-story-video,EH-bitcoin/true-story-video,skills/true-story-video,not copied yet
 android,ehmo/platform-design-skills,skills/android,not copied yet
@@ -1028,9 +1024,7 @@ conversion-review,Ekos-Labs/skills,skills/conversion-review,not copied yet
 customer-map,Ekos-Labs/skills,skills/customer-map,not copied yet
 deliverability-check,Ekos-Labs/skills,skills/deliverability-check,not copied yet
 distribution-report,Ekos-Labs/skills,skills/distribution-report,not copied yet
-ekos-leads,Ekos-Labs/skills,skills/ekos-leads,not copied yet
 founder-content-engine,Ekos-Labs/skills,skills/founder-content-engine,not copied yet
-fully-booked-calendar,Ekos-Labs/skills,skills/fully-booked-calendar,not copied yet
 icp-lead-list-apollo,Ekos-Labs/skills,skills/icp-lead-list-apollo,not copied yet
 idea-gate,Ekos-Labs/skills,skills/idea-gate,not copied yet
 landing-page-builder,Ekos-Labs/skills,skills/landing-page-builder,not copied yet
@@ -1120,8 +1114,6 @@ text-to-speech,elevenlabs/skills,text-to-speech,not copied yet
 voice-changer,elevenlabs/skills,voice-changer,not copied yet
 voice-isolator,elevenlabs/skills,voice-isolator,not copied yet
 jarbird-cost-guard,elevenyellow/openrouter-vs-jarbird-live,skills/jarbird-cost-guard,not copied yet
-skill,elfovo/agent-chain-doctor,skill,not copied yet
-run-ledger,elfovo/agent-chain-doctor,skills/run-ledger,not copied yet
 business-name-fit,Elham-Farajnejad/business-name-fit,business-name-fit,not copied yet
 price-alerts,eli-alvarado/us-watchlist-alerts,skills/price-alerts,not copied yet
 watchlist-brief,eli-alvarado/us-watchlist-alerts,skills/watchlist-brief,not copied yet
@@ -1208,7 +1200,6 @@ start,eliorpom-cmd/antipode,plugins/antipode/skills/start,not copied yet
 paper-radar-today,Eliot5566/JEV-Paper-Radar,plugins/paper-radar/skills/paper-radar-today,not copied yet
 reading-list,Eliot5566/JEV-Paper-Radar,plugins/paper-radar/skills/reading-list,not copied yet
 related-work,Eliot5566/JEV-Paper-Radar,plugins/paper-radar/skills/related-work,not copied yet
-paper-radar,Eliot5566/JEV-Paper-Radar,skills/paper-radar,not copied yet
 plan-feature,elirankotzero/ai-coding-rules-sampler,claude/.claude/skills/plan-feature,not copied yet
 record-decisions,elirankotzero/ai-coding-rules-sampler,claude/.claude/skills/record-decisions,not copied yet
 review-changes,elirankotzero/ai-coding-rules-sampler,claude/.claude/skills/review-changes,not copied yet
@@ -1296,7 +1287,6 @@ claude-memory-loop,Elliotoh-jin/claude-memory-loop,.,not copied yet
 buero,ellmos-ai/skills,skills/assist/buero,not copied yet
 dev,ellmos-ai/skills,skills/assist/dev,not copied yet
 dossier-briefing,ellmos-ai/skills,skills/assist/dossier-briefing,not copied yet
-finanz-versicherung,ellmos-ai/skills,skills/assist/finanz-versicherung,not copied yet
 formbuilder-reader,ellmos-ai/skills,skills/assist/formbuilder-reader,not copied yet
 gesundheit,ellmos-ai/skills,skills/assist/gesundheit,not copied yet
 haushalt-manager,ellmos-ai/skills,skills/assist/haushalt-manager,not copied yet
@@ -1400,7 +1390,6 @@ skill-finder,ellmos-ai/skills,skills/infrastructure/skill-finder,not copied yet
 skill-register-care,ellmos-ai/skills,skills/infrastructure/skill-register-care,not copied yet
 staircase-routing,ellmos-ai/skills,skills/infrastructure/staircase-routing,not copied yet
 system-onboarding,ellmos-ai/skills,skills/infrastructure/system-onboarding,not copied yet
-tech-detect,ellmos-ai/skills,skills/infrastructure/tech-detect,not copied yet
 wayfinding-routing,ellmos-ai/skills,skills/infrastructure/wayfinding-routing,not copied yet
 work-autonomous,ellmos-ai/skills,skills/infrastructure/work-autonomous,not copied yet
 workflow-extract,ellmos-ai/skills,skills/infrastructure/workflow-extract,not copied yet
@@ -1447,7 +1436,6 @@ decision-draw,ellmos-ai/skills,skills/utilities/decision-draw,not copied yet
 decision-path,ellmos-ai/skills,skills/utilities/decision-path,not copied yet
 decision-permission,ellmos-ai/skills,skills/utilities/decision-permission,not copied yet
 decision-shot,ellmos-ai/skills,skills/utilities/decision-shot,not copied yet
-document-chunker,ellmos-ai/skills,skills/utilities/document-chunker,not copied yet
 encoding-fix,ellmos-ai/skills,skills/utilities/encoding-fix,not copied yet
 file-collect-sort-action,ellmos-ai/skills,skills/utilities/file-collect-sort-action,not copied yet
 folder-flattening,ellmos-ai/skills,skills/utilities/folder-flattening,not copied yet
@@ -1910,9 +1898,6 @@ roadmap-convergence,enalbenerraw/blanewarrene,plugins/product-in-acquisitions-os
 week-0-readiness,enalbenerraw/blanewarrene,plugins/product-in-acquisitions-os/skills/week-0-readiness,"not copied yet, repo has no license file"
 verify-chrome-cdp-ex,EndeavorYen/chrome-cdp-ex,.cursor/skills/verify-chrome-cdp-ex,not copied yet
 chrome-cdp-ex,EndeavorYen/chrome-cdp-ex,skills/chrome-cdp-ex,not copied yet
-endform-playwright-maintain-suite,endformdev/skills,skills/endform-playwright-maintain-suite,not copied yet
-endform-playwright-setup,endformdev/skills,skills/endform-playwright-setup,not copied yet
-endform-playwright-verify-changes,endformdev/skills,skills/endform-playwright-verify-changes,not copied yet
 arch-bar,Endika/eskills,skills/arch-bar,not copied yet
 comms,Endika/eskills,skills/comms,not copied yet
 context-budget,Endika/eskills,skills/context-budget,not copied yet
@@ -2016,7 +2001,6 @@ doc-to-word-rtl,EngDawood/awesome-arabic-claude-skills,skills/doc-to-word-rtl,no
 presentation,EngDawood/awesome-arabic-claude-skills,skills/presentation,not copied yet
 video-caption-mcp,EngDawood/awesome-arabic-claude-skills,skills/video-caption-mcp,not copied yet
 get-brolls,engenheirodevideo/get-brolls,.,not copied yet
-get-brolls,engenheirodevideo/get-brolls,skills/get-brolls,not copied yet
 add-dff-to-upload,Enginatics/ai-skills,plugins/blitz-report-ai-skills/skills/add-dff-to-upload,not copied yet
 blitz-environment-setup,Enginatics/ai-skills,plugins/blitz-report-ai-skills/skills/blitz-environment-setup,not copied yet
 blitz-report-developer,Enginatics/ai-skills,plugins/blitz-report-ai-skills/skills/blitz-report-developer,not copied yet
@@ -2103,6 +2087,7 @@ cartoon-3d-short,enraidev/antigravity-animation-skills,skills/cartoon-3d-short,n
 minecraft-shorts,enraidev/antigravity-animation-skills,skills/minecraft-shorts,not copied yet
 minecraft-story,enraidev/antigravity-animation-skills,skills/minecraft-story,not copied yet
 lyricsenrai,enraidev/lyricsenrai,skills/lyricsenrai,not copied yet
+drive-motivation,ensinho/pokemonTeamBuilder,.claude/skills/drive-motivation,license does not clearly allow copying: Unrecognised
 audit-delegations,entelekheia-ai/skills,delegation/skills/audit-delegations,not copied yet
 hand-off,entelekheia-ai/skills,delegation/skills/hand-off,not copied yet
 route-work,entelekheia-ai/skills,delegation/skills/route-work,not copied yet
@@ -2179,14 +2164,7 @@ portfolio-risk,EodHistoricalData/eodhd-claude-skills,skills/portfolio-risk,not c
 stock-screener,EodHistoricalData/eodhd-claude-skills,skills/stock-screener,not copied yet
 drafting-changelog-entries,EONRaider/SkillArtisan,.claude/skills/drafting-changelog-entries,not copied yet
 creating-skills,EONRaider/SkillArtisan,skill-artisan/creating-skills,not copied yet
-surf-skill,eph5xx/surfskills.surf,.agents/skills/surf-skill,not copied yet
-surf-skill-card,eph5xx/surfskills.surf,.agents/skills/surf-skill-card,not copied yet
-surf-skill-pick,eph5xx/surfskills.surf,.agents/skills/surf-skill-pick,not copied yet
-surf-skill-plan,eph5xx/surfskills.surf,.agents/skills/surf-skill-plan,not copied yet
-surf-skill-publish,eph5xx/surfskills.surf,.agents/skills/surf-skill-publish,not copied yet
-surf-skill-run,eph5xx/surfskills.surf,.agents/skills/surf-skill-run,not copied yet
-surf-skill-video,eph5xx/surfskills.surf,.agents/skills/surf-skill-video,not copied yet
-tweakidea,eph5xx/tweakidea,skills/tweakidea,not copied yet
+surf-skill-pick,eph5xx/surfskills.surf,.agents/skills/surf-skill-pick,safety scan: decodes hidden code and runs it
 paper-referee,Ephemeral6/OpenSciLang,plugins/openscilang/skills/paper-referee,not copied yet
 science-challenge,Ephemeral6/OpenSciLang,plugins/openscilang/skills/science-challenge,not copied yet
 openscilang,Ephemeral6/OpenSciLang,skills/openscilang,not copied yet
@@ -2222,7 +2200,6 @@ humanize,epoko77-ai/im-not-ai,skills/humanize,not copied yet
 humanize-korean,epoko77-ai/im-not-ai,skills/humanize-korean,not copied yet
 humanize-redo,epoko77-ai/im-not-ai,skills/humanize-redo,not copied yet
 humanize-scan,epoko77-ai/im-not-ai,skills/humanize-scan,not copied yet
-humanize-korean,epoko77-ai/im-not-ai,webapp/skills/humanize-korean,not copied yet
 skill,epoko77-ai/tokenhabit,skill,not copied yet
 nextjs-production,EponymousBearer/shipwright,plugins/shipwright/skills/nextjs-production,not copied yet
 equalang-skill,equalang/equalang-skill,.,not copied yet
@@ -2526,7 +2503,6 @@ move-testing,eric861129/SKILLS_All-in-one,public/SKILLS/Web3 & Blockchain/move-t
 object-model,eric861129/SKILLS_All-in-one,public/SKILLS/Web3 & Blockchain/object-model,not copied yet
 shelby,eric861129/SKILLS_All-in-one,public/SKILLS/Web3 & Blockchain/shelby,not copied yet
 token-standards,eric861129/SKILLS_All-in-one,public/SKILLS/Web3 & Blockchain/token-standards,not copied yet
-workflow-skill-router,eric861129/Workflow-skill-router,plugins/claude-code/workflow-skill-router/skills/workflow-skill-router,not copied yet
 workflow-skill-router,eric861129/Workflow-skill-router,starter/v2/workflow-skill-router,not copied yet
 account-rotation,EricAndrechek/Pacer,.claude/skills/account-rotation,not copied yet
 pacer-owner,EricAndrechek/Pacer,.claude/skills/pacer-owner,not copied yet
@@ -2587,7 +2563,6 @@ ui-ux-pro-max,ericgandrade/claude-superskills,skills/ui-ux-pro-max,not copied ye
 us-program-research,ericgandrade/claude-superskills,skills/us-program-research,not copied yet
 webpage-reader,ericgandrade/claude-superskills,skills/webpage-reader,not copied yet
 youtube-summarizer,ericgandrade/claude-superskills,skills/youtube-summarizer,not copied yet
-rederive,EricJujianZou/rederive,skills/rederive,not copied yet
 remote-control,erickb336/sage,packages/sage-claude/skills/remote-control,not copied yet
 report,erickb336/sage,packages/sage-claude/skills/report,not copied yet
 review-report,erickb336/sage,packages/sage-claude/skills/review-report,not copied yet
@@ -2774,7 +2749,6 @@ scoop,EricTechPro/startup-claude-skills,skills/scoop,not copied yet
 set-kpi,EricTechPro/startup-claude-skills,skills/set-kpi,not copied yet
 telegram-formatting,EricTechPro/startup-claude-skills,skills/telegram-formatting,not copied yet
 git-sync,EricTechPro/super-board,skills/git-sync,not copied yet
-pr-security-review,EricTechPro/super-board,skills/pr-security-review,not copied yet
 super-board,EricTechPro/super-board,skills/super-board,not copied yet
 super-build,EricTechPro/super-board,skills/super-build,not copied yet
 super-collect,EricTechPro/super-board,skills/super-collect,not copied yet
@@ -2784,7 +2758,7 @@ super-review,EricTechPro/super-board,skills/super-review,not copied yet
 ui-refine-loop,EricTechPro/super-board,skills/ui-refine-loop,not copied yet
 visual,EricTechPro/super-board,skills/visual,not copied yet
 safe-anything,erkamyaman/safe-anything,skills/safe-anything,not copied yet
-sk,erkamyaman/unslop-anything,rust/app-cases/install-skill-folder.in/sk,not copied yet
+sk,erkamyaman/unslop-anything,rust/app-cases/install-skill-folder.in/sk,SKILL.md has no name or description
 unslop-anything,erkamyaman/unslop-anything,skills/unslop-anything,not copied yet
 groceries,ErkoRisthein/prisma-market-claude-skill,ee-groceries/skills/groceries,not copied yet
 using-mcp-warden,ermoluk/mcp-warden,plugins/mcp-warden/skills/using-mcp-warden,not copied yet
@@ -2825,6 +2799,8 @@ year-end,erp-mafia/accounted-skills,plugin/skills/year-end,not copied yet
 send-to-nigeria,Erriccc/jappa-labs,plugins/send-to-nigeria/skills/send-to-nigeria,not copied yet
 ship-quote,Erriccc/jappa-labs,plugins/send-to-nigeria/skills/ship-quote,not copied yet
 latchmoth,error9098x/latchmoth,skills/latchmoth,not copied yet
+seo,errorproofdev/skills,plugins/marketing/skills/seo,license does not clearly allow copying: Unrecognised
+seo-schema,errorproofdev/skills,plugins/marketing/skills/seo-schema,license does not clearly allow copying: Unrecognised
 decision-card-first,ERunnn/decision-card-first,.,not copied yet
 marp,eruto-skills/marp,skills/marp,not copied yet
 research-note,eruto-skills/research-note,skills/research-note,not copied yet
@@ -2853,57 +2829,21 @@ image-optimize,escapeboy/claude-code-kit,03-custom-skills/examples/image-optimiz
 module-assistant,escapeboy/claude-code-kit,03-custom-skills/examples/module-assistant,not copied yet
 module-mcp,escapeboy/claude-code-kit,03-custom-skills/examples/module-mcp,not copied yet
 onepassword-integrate,escapeboy/claude-code-kit,03-custom-skills/examples/onepassword-integrate,not copied yet
-brigade-work,escoffier-labs/brigade,plugins/brigade/skills/brigade-work,not copied yet
-enforce,escoffier-labs/brigade,plugins/brigade/skills/enforce,not copied yet
-bug-hunt,escoffier-labs/brigade,registry/skills/bug-hunt,not copied yet
 latent-premises,escoffier-labs/brigade,registry/skills/latent-premises,not copied yet
-reduce,escoffier-labs/brigade,registry/skills/reduce,not copied yet
-retry-safety,escoffier-labs/brigade,registry/skills/retry-safety,not copied yet
-verify-brigade,escoffier-labs/brigade,registry/skills/verify-brigade,not copied yet
-card-refresh,escoffier-labs/brigade,src/brigade/templates/skills/card-refresh,not copied yet
-fleet-hub-upgrade,escoffier-labs/brigade,src/brigade/templates/skills/fleet-hub-upgrade,not copied yet
-forward-plan,escoffier-labs/brigade,src/brigade/templates/skills/forward-plan,not copied yet
-handoff-inbox-drain,escoffier-labs/brigade,src/brigade/templates/skills/handoff-inbox-drain,not copied yet
-note,escoffier-labs/brigade,src/brigade/templates/skills/note,not copied yet
-orca-governed-delegation,escoffier-labs/brigade,src/brigade/templates/skills/orca-governed-delegation,not copied yet
 proof-engineer,escoffier-labs/brigade,src/brigade/templates/skills/proof-engineer,not copied yet
-t3-governed-delegation,escoffier-labs/brigade,src/brigade/templates/skills/t3-governed-delegation,not copied yet
-ultra-work-scout,escoffier-labs/brigade,src/brigade/templates/skills/ultra-work-scout,not copied yet
 brief,escoffier-labs/skillet,skillet/skills/brief,not copied yet
 brigade-handoffs,escoffier-labs/skillet,skillet/skills/brigade-handoffs,not copied yet
-create-formal-verification-skill,escoffier-labs/skillet,skillet/skills/create-formal-verification-skill,not copied yet
-cross-vendor-worker,escoffier-labs/skillet,skillet/skills/cross-vendor-worker,not copied yet
-dependency-audit,escoffier-labs/skillet,skillet/skills/dependency-audit,not copied yet
-diagnose-session,escoffier-labs/skillet,skillet/skills/diagnose-session,not copied yet
-feature-ideas,escoffier-labs/skillet,skillet/skills/feature-ideas,not copied yet
-fix-findings,escoffier-labs/skillet,skillet/skills/fix-findings,not copied yet
 fleet-conductor,escoffier-labs/skillet,skillet/skills/fleet-conductor,not copied yet
 grill,escoffier-labs/skillet,skillet/skills/grill,not copied yet
-hone,escoffier-labs/skillet,skillet/skills/hone,not copied yet
-issue-triage,escoffier-labs/skillet,skillet/skills/issue-triage,not copied yet
-lineage,escoffier-labs/skillet,skillet/skills/lineage,not copied yet
-maintain-formal-verification-skill,escoffier-labs/skillet,skillet/skills/maintain-formal-verification-skill,not copied yet
 mcp-server-review,escoffier-labs/skillet,skillet/skills/mcp-server-review,not copied yet
 memory-handoff,escoffier-labs/skillet,skillet/skills/memory-handoff,not copied yet
-merge-ready,escoffier-labs/skillet,skillet/skills/merge-ready,not copied yet
-mistake-proof,escoffier-labs/skillet,skillet/skills/mistake-proof,not copied yet
-orca,escoffier-labs/skillet,skillet/skills/orca,not copied yet
-perf-measure,escoffier-labs/skillet,skillet/skills/perf-measure,not copied yet
-pr-security-review,escoffier-labs/skillet,skillet/skills/pr-security-review,not copied yet
 pressure-test,escoffier-labs/skillet,skillet/skills/pressure-test,not copied yet
 publish-readiness,escoffier-labs/skillet,skillet/skills/publish-readiness,not copied yet
-publish-scrub,escoffier-labs/skillet,skillet/skills/publish-scrub,not copied yet
 reel-check,escoffier-labs/skillet,skillet/skills/reel-check,not copied yet
 release-cut,escoffier-labs/skillet,skillet/skills/release-cut,not copied yet
-repo-audit,escoffier-labs/skillet,skillet/skills/repo-audit,not copied yet
 research-brief,escoffier-labs/skillet,skillet/skills/research-brief,not copied yet
 security-sweep,escoffier-labs/skillet,skillet/skills/security-sweep,not copied yet
-seo-metadata,escoffier-labs/skillet,skillet/skills/seo-metadata,not copied yet
-statechart,escoffier-labs/skillet,skillet/skills/statechart,not copied yet
-supply-chain-harden,escoffier-labs/skillet,skillet/skills/supply-chain-harden,not copied yet
 t3-code,escoffier-labs/skillet,skillet/skills/t3-code,not copied yet
-verify-skill-builder,escoffier-labs/skillet,skillet/skills/verify-skill-builder,not copied yet
-work-handover,escoffier-labs/skillet,skillet/skills/work-handover,not copied yet
 drift-report,eshwarvijay/secondmate,skills/drift-report,not copied yet
 secondmate,eshwarvijay/secondmate,skills/secondmate,not copied yet
 secondmate-dispatch,eshwarvijay/secondmate,skills/secondmate-dispatch,not copied yet
@@ -3112,14 +3052,12 @@ yq-build-foundation,EthanYoQ/Skill-hub,archives/user-installed-skills/yq-build-f
 yq-toolchain-update,EthanYoQ/Skill-hub,archives/user-installed-skills/yq-toolchain-update/be724849bc62045f/yq-toolchain-update,not copied yet
 yq-translate-docs,EthanYoQ/Skill-hub,archives/user-installed-skills/yq-translate-docs/b3db5d20c0e56e98/yq-translate-docs,not copied yet
 yq-windows-trash-cleaner,EthanYoQ/Skill-hub,archives/user-installed-skills/yq-windows-trash-cleaner/84e4d76aed387ae0/yq-windows-trash-cleaner,not copied yet
-browser-session-handoff,EthanYoQ/Skill-hub,skills/01-agent-engineering/browser-session-handoff,not copied yet
 find-skills,EthanYoQ/Skill-hub,skills/01-agent-engineering/find-skills,not copied yet
 github-desktop-release,EthanYoQ/Skill-hub,skills/01-agent-engineering/github-desktop-release,not copied yet
 gpt6-pro-consult,EthanYoQ/Skill-hub,skills/01-agent-engineering/gpt6-pro-consult,not copied yet
 skill-lifecycle-manager,EthanYoQ/Skill-hub,skills/01-agent-engineering/skill-lifecycle-manager,not copied yet
 yq-clear-context,EthanYoQ/Skill-hub,skills/01-agent-engineering/yq-clear-context,not copied yet
 yq-pre-push-checks,EthanYoQ/Skill-hub,skills/01-agent-engineering/yq-pre-push-checks,not copied yet
-yq-public-content-check,EthanYoQ/Skill-hub,skills/01-agent-engineering/yq-public-content-check,not copied yet
 yq-simplify-code,EthanYoQ/Skill-hub,skills/01-agent-engineering/yq-simplify-code,not copied yet
 yq-stable-tests,EthanYoQ/Skill-hub,skills/01-agent-engineering/yq-stable-tests,not copied yet
 yq-windows-trash-cleaner,EthanYoQ/Skill-hub,skills/01-agent-engineering/yq-windows-trash-cleaner,not copied yet
@@ -3139,8 +3077,6 @@ jianying-editor,EthanYoQ/Skill-hub,skills/07-media-content/jianying-editor,not c
 ppt-nano,EthanYoQ/Skill-hub,skills/07-media-content/ppt-nano,not copied yet
 remotion-video-creation,EthanYoQ/Skill-hub,skills/07-media-content/remotion-video-creation,not copied yet
 wechat-article,EthanYoQ/Skill-hub,skills/07-media-content/wechat-article,not copied yet
-yq-org-chart-html,EthanYoQ/Skill-hub,skills/07-media-content/yq-org-chart-html,not copied yet
-yq-software-promo-video,EthanYoQ/Skill-hub,skills/07-media-content/yq-software-promo-video,not copied yet
 yq-ui-checks,EthanYoQ/Skill-hub,skills/07-media-content/yq-ui-checks,not copied yet
 yq-article-style-imitation,EthanYoQ/Skill-hub,skills/08-writing-marketing/yq-article-style-imitation,not copied yet
 yq-doc-maintenance,EthanYoQ/Skill-hub,skills/08-writing-marketing/yq-doc-maintenance,not copied yet
@@ -3384,7 +3320,6 @@ flutter-app-architecture,evanca/flutter-ai-rules,skills/flutter-app-architecture
 flutter-best-practices,evanca/flutter-ai-rules,skills/flutter-best-practices,not copied yet
 flutter-change-notifier,evanca/flutter-ai-rules,skills/flutter-change-notifier,not copied yet
 flutter-errors,evanca/flutter-ai-rules,skills/flutter-errors,not copied yet
-flutter-for-iphone-duo,evanca/flutter-ai-rules,skills/flutter-for-iphone-duo,not copied yet
 flutter-pre-caching,evanca/flutter-ai-rules,skills/flutter-pre-caching,not copied yet
 flutter-use-column-row-first,evanca/flutter-ai-rules,skills/flutter-use-column-row-first,not copied yet
 flutterfire-configure,evanca/flutter-ai-rules,skills/flutterfire-configure,not copied yet
@@ -3420,8 +3355,6 @@ github-morestar-skill,everest-an/github-morestar-skill,.,not copied yet
 k-humanizer,evergreentree97/K-Humanizer,skills/k-humanizer,not copied yet
 k-humanizer-resume,evergreentree97/K-Humanizer,skills/k-humanizer-resume,not copied yet
 content-director,Everlky-yyj/content-director,.,not copied yet
-narrated-video,every-app/video-skills,skills/narrated-video,not copied yet
-teaser-video,every-app/video-skills,skills/teaser-video,not copied yet
 charlie-cfo-skill,EveryInc/charlie-cfo-skill,.,not copied yet
 analysis-foundation,everyinfra/analysis-skills,skills/analysis-foundation,not copied yet
 content-analysis-tagging,everyinfra/analysis-skills,skills/content-analysis-tagging,not copied yet
@@ -3633,7 +3566,6 @@ exasol-itde,exasol-labs/exasol-agent-skills,plugins/exasol/skills/exasol-itde,no
 exasol-jdbc-virtual-schemas,exasol-labs/exasol-agent-skills,plugins/exasol/skills/exasol-jdbc-virtual-schemas,not copied yet
 exasol-notebook-connections,exasol-labs/exasol-agent-skills,plugins/exasol/skills/exasol-notebook-connections,not copied yet
 exasol-notebook-connector-config,exasol-labs/exasol-agent-skills,plugins/exasol/skills/exasol-notebook-connector-config,not copied yet
-exasol-pyexasol,exasol-labs/exasol-agent-skills,plugins/exasol/skills/exasol-pyexasol,not copied yet
 exasol-setup-personal,exasol-labs/exasol-agent-skills,plugins/exasol/skills/exasol-setup-personal,not copied yet
 exasol-text-ai,exasol-labs/exasol-agent-skills,plugins/exasol/skills/exasol-text-ai,not copied yet
 exasol-transformers,exasol-labs/exasol-agent-skills,plugins/exasol/skills/exasol-transformers,not copied yet
@@ -3645,92 +3577,6 @@ book-exhibitview-call,exhibitview-net/legaltech-intelligence,legaltech-mcp/site-
 choose-exhibitview-product,exhibitview-net/legaltech-intelligence,legaltech-mcp/site-extra/.well-known/agent-skills/choose-exhibitview-product,not copied yet
 exhibitview-pricing,exhibitview-net/legaltech-intelligence,legaltech-mcp/site-extra/.well-known/agent-skills/exhibitview-pricing,not copied yet
 exhibitview-legaltech,exhibitview-net/legaltech-intelligence,skills/exhibitview-legaltech,not copied yet
-agent-architecture-analysis,existential-birds/beagle,skills/agent-architecture-analysis,not copied yet
-app-intents-code-review,existential-birds/beagle,skills/app-intents-code-review,not copied yet
-artifact-analysis,existential-birds/beagle,skills/artifact-analysis,not copied yet
-axum-code-review,existential-birds/beagle,skills/axum-code-review,not copied yet
-brainstorm-beagle,existential-birds/beagle,skills/brainstorm-beagle,not copied yet
-bubbletea-code-review,existential-birds/beagle,skills/bubbletea-code-review,not copied yet
-cloudkit-code-review,existential-birds/beagle,skills/cloudkit-code-review,not copied yet
-elixir-performance-review,existential-birds/beagle,skills/elixir-performance-review,not copied yet
-elixir-security-review,existential-birds/beagle,skills/elixir-security-review,not copied yet
-elixir-writing-docs,existential-birds/beagle,skills/elixir-writing-docs,not copied yet
-exdoc-config,existential-birds/beagle,skills/exdoc-config,not copied yet
-exunit-code-review,existential-birds/beagle,skills/exunit-code-review,not copied yet
-fastapi-code-review,existential-birds/beagle,skills/fastapi-code-review,not copied yet
-fetch-pr-feedback,existential-birds/beagle,skills/fetch-pr-feedback,not copied yet
-ffi-code-review,existential-birds/beagle,skills/ffi-code-review,not copied yet
-fix-llm-artifacts,existential-birds/beagle,skills/fix-llm-artifacts,not copied yet
-fowler-refactoring,existential-birds/beagle,skills/fowler-refactoring,not copied yet
-gen-test-plan,existential-birds/beagle,skills/gen-test-plan,not copied yet
-go-architect,existential-birds/beagle,skills/go-architect,not copied yet
-go-code-review,existential-birds/beagle,skills/go-code-review,not copied yet
-go-data-persistence,existential-birds/beagle,skills/go-data-persistence,not copied yet
-go-testing-code-review,existential-birds/beagle,skills/go-testing-code-review,not copied yet
-harden-architecture,existential-birds/beagle,skills/harden-architecture,not copied yet
-healthkit-code-review,existential-birds/beagle,skills/healthkit-code-review,not copied yet
-humanize-beagle,existential-birds/beagle,skills/humanize-beagle,not copied yet
-improve-doc,existential-birds/beagle,skills/improve-doc,not copied yet
-ios-animation-code-review,existential-birds/beagle,skills/ios-animation-code-review,not copied yet
-liveview-code-review,existential-birds/beagle,skills/liveview-code-review,not copied yet
-llm-artifacts-detection,existential-birds/beagle,skills/llm-artifacts-detection,not copied yet
-llm-judge,existential-birds/beagle,skills/llm-judge,not copied yet
-macros-code-review,existential-birds/beagle,skills/macros-code-review,not copied yet
-phoenix-code-review,existential-birds/beagle,skills/phoenix-code-review,not copied yet
-postgres-code-review,existential-birds/beagle,skills/postgres-code-review,not copied yet
-prfaq-beagle,existential-birds/beagle,skills/prfaq-beagle,not copied yet
-prometheus-go-code-review,existential-birds/beagle,skills/prometheus-go-code-review,not copied yet
-pytest-code-review,existential-birds/beagle,skills/pytest-code-review,not copied yet
-quick-plan,existential-birds/beagle,skills/quick-plan,not copied yet
-react-flow,existential-birds/beagle,skills/react-flow,not copied yet
-react-flow-code-review,existential-birds/beagle,skills/react-flow-code-review,not copied yet
-react-router-code-review,existential-birds/beagle,skills/react-router-code-review,not copied yet
-react-router-v7,existential-birds/beagle,skills/react-router-v7,not copied yet
-receive-feedback,existential-birds/beagle,skills/receive-feedback,not copied yet
-refactor-repo,existential-birds/beagle,skills/refactor-repo,not copied yet
-resolve-beagle,existential-birds/beagle,skills/resolve-beagle,not copied yet
-respond-pr-feedback,existential-birds/beagle,skills/respond-pr-feedback,not copied yet
-review-ai-writing,existential-birds/beagle,skills/review-ai-writing,not copied yet
-review-elixir,existential-birds/beagle,skills/review-elixir,not copied yet
-review-evals,existential-birds/beagle,skills/review-evals,not copied yet
-review-frontend,existential-birds/beagle,skills/review-frontend,not copied yet
-review-go,existential-birds/beagle,skills/review-go,not copied yet
-review-ios,existential-birds/beagle,skills/review-ios,not copied yet
-review-llm-artifacts,existential-birds/beagle,skills/review-llm-artifacts,not copied yet
-review-plan,existential-birds/beagle,skills/review-plan,not copied yet
-review-python,existential-birds/beagle,skills/review-python,not copied yet
-review-remix-v2,existential-birds/beagle,skills/review-remix-v2,not copied yet
-review-rust,existential-birds/beagle,skills/review-rust,not copied yet
-review-skill,existential-birds/beagle,skills/review-skill,not copied yet
-review-structure,existential-birds/beagle,skills/review-structure,not copied yet
-review-tui,existential-birds/beagle,skills/review-tui,not copied yet
-review-verification-protocol,existential-birds/beagle,skills/review-verification-protocol,not copied yet
-run-test-plan,existential-birds/beagle,skills/run-test-plan,not copied yet
-rust-best-practices,existential-birds/beagle,skills/rust-best-practices,not copied yet
-rust-code-review,existential-birds/beagle,skills/rust-code-review,not copied yet
-rust-testing-code-review,existential-birds/beagle,skills/rust-testing-code-review,not copied yet
-serde-code-review,existential-birds/beagle,skills/serde-code-review,not copied yet
-shadcn-code-review,existential-birds/beagle,skills/shadcn-code-review,not copied yet
-skill-builder,existential-birds/beagle,skills/skill-builder,not copied yet
-sqlalchemy-code-review,existential-birds/beagle,skills/sqlalchemy-code-review,not copied yet
-sqlx-code-review,existential-birds/beagle,skills/sqlx-code-review,not copied yet
-strategy-interview,existential-birds/beagle,skills/strategy-interview,not copied yet
-strategy-review,existential-birds/beagle,skills/strategy-review,not copied yet
-swift-code-review,existential-birds/beagle,skills/swift-code-review,not copied yet
-swift-testing-code-review,existential-birds/beagle,skills/swift-testing-code-review,not copied yet
-swiftdata-code-review,existential-birds/beagle,skills/swiftdata-code-review,not copied yet
-swiftui-code-review,existential-birds/beagle,skills/swiftui-code-review,not copied yet
-tailwind-v4,existential-birds/beagle,skills/tailwind-v4,not copied yet
-tokio-async-code-review,existential-birds/beagle,skills/tokio-async-code-review,not copied yet
-verify-llm-artifacts,existential-birds/beagle,skills/verify-llm-artifacts,not copied yet
-vitest-testing,existential-birds/beagle,skills/vitest-testing,not copied yet
-watchos-code-review,existential-birds/beagle,skills/watchos-code-review,not copied yet
-web-research,existential-birds/beagle,skills/web-research,not copied yet
-widgetkit-code-review,existential-birds/beagle,skills/widgetkit-code-review,not copied yet
-wish-ssh-code-review,existential-birds/beagle,skills/wish-ssh-code-review,not copied yet
-write-adr,existential-birds/beagle,skills/write-adr,not copied yet
-write-plan,existential-birds/beagle,skills/write-plan,not copied yet
-zustand-state,existential-birds/beagle,skills/zustand-state,not copied yet
 transform,exmergo/dex,claude/skills/transform,not copied yet
 explore,exmergo/dex,skills/explore,not copied yet
 maintain,exmergo/dex,skills/maintain,not copied yet

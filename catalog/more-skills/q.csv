@@ -74,7 +74,6 @@ ab-copy-writer,qa-aman/claude-skills,skills/by-role/marketing/ab-copy-writer,not
 activation-flow,qa-aman/claude-skills,skills/by-role/marketing/activation-flow,not copied yet
 ad-campaign-writer,qa-aman/claude-skills,skills/by-role/marketing/ad-campaign-writer,not copied yet
 ai-search-visibility,qa-aman/claude-skills,skills/by-role/marketing/ai-search-visibility,not copied yet
-battlecard,qa-aman/claude-skills,skills/by-role/marketing/battlecard,not copied yet
 brand-context,qa-aman/claude-skills,skills/by-role/marketing/brand-context,not copied yet
 brand-namer,qa-aman/claude-skills,skills/by-role/marketing/brand-namer,not copied yet
 campaign-brief,qa-aman/claude-skills,skills/by-role/marketing/campaign-brief,not copied yet
@@ -92,8 +91,6 @@ growth-experiment,qa-aman/claude-skills,skills/by-role/marketing/growth-experime
 icp-research,qa-aman/claude-skills,skills/by-role/marketing/icp-research,not copied yet
 kpi-review,qa-aman/claude-skills,skills/by-role/marketing/kpi-review,not copied yet
 landing-page-writer,qa-aman/claude-skills,skills/by-role/marketing/landing-page-writer,not copied yet
-launch-plan,qa-aman/claude-skills,skills/by-role/marketing/launch-plan,not copied yet
-lead-magnet,qa-aman/claude-skills,skills/by-role/marketing/lead-magnet,not copied yet
 linkedin-post,qa-aman/claude-skills,skills/by-role/marketing/linkedin-post,not copied yet
 messaging-framework,qa-aman/claude-skills,skills/by-role/marketing/messaging-framework,not copied yet
 newsletter-writer,qa-aman/claude-skills,skills/by-role/marketing/newsletter-writer,not copied yet
@@ -107,11 +104,8 @@ pricing-strategy,qa-aman/claude-skills,skills/by-role/marketing/pricing-strategy
 referral-program,qa-aman/claude-skills,skills/by-role/marketing/referral-program,not copied yet
 retro,qa-aman/claude-skills,skills/by-role/marketing/retro,not copied yet
 seo-article-writer,qa-aman/claude-skills,skills/by-role/marketing/seo-article-writer,not copied yet
-seo-audit,qa-aman/claude-skills,skills/by-role/marketing/seo-audit,not copied yet
 social-calendar,qa-aman/claude-skills,skills/by-role/marketing/social-calendar,not copied yet
 thought-leadership-writer,qa-aman/claude-skills,skills/by-role/marketing/thought-leadership-writer,not copied yet
-tracking-plan,qa-aman/claude-skills,skills/by-role/marketing/tracking-plan,not copied yet
-video-script,qa-aman/claude-skills,skills/by-role/marketing/video-script,not copied yet
 webinar-planner,qa-aman/claude-skills,skills/by-role/marketing/webinar-planner,not copied yet
 11-star-framework,qa-aman/claude-skills,skills/by-role/pm/11-star-framework,not copied yet
 competitive-analysis,qa-aman/claude-skills,skills/by-role/pm/competitive-analysis,not copied yet
@@ -166,16 +160,10 @@ literature-review,qa-aman/claude-skills,skills/by-role/researcher/literature-rev
 study-design,qa-aman/claude-skills,skills/by-role/researcher/study-design,not copied yet
 account-plan,qa-aman/claude-skills,skills/by-role/sales/account-plan,not copied yet
 buying-committee-map,qa-aman/claude-skills,skills/by-role/sales/buying-committee-map,not copied yet
-call-summary,qa-aman/claude-skills,skills/by-role/sales/call-summary,not copied yet
-cold-outreach,qa-aman/claude-skills,skills/by-role/sales/cold-outreach,not copied yet
 deal-qualification,qa-aman/claude-skills,skills/by-role/sales/deal-qualification,not copied yet
 discovery-call,qa-aman/claude-skills,skills/by-role/sales/discovery-call,not copied yet
-mutual-action-plan,qa-aman/claude-skills,skills/by-role/sales/mutual-action-plan,not copied yet
-negotiation-plan,qa-aman/claude-skills,skills/by-role/sales/negotiation-plan,not copied yet
 objection-handling,qa-aman/claude-skills,skills/by-role/sales/objection-handling,not copied yet
-pipeline-review,qa-aman/claude-skills,skills/by-role/sales/pipeline-review,not copied yet
 sales-proposal,qa-aman/claude-skills,skills/by-role/sales/sales-proposal,not copied yet
-win-loss-review,qa-aman/claude-skills,skills/by-role/sales/win-loss-review,not copied yet
 pentest-scope,qa-aman/claude-skills,skills/by-role/security/pentest-scope,not copied yet
 threat-model,qa-aman/claude-skills,skills/by-role/security/threat-model,not copied yet
 vuln-report,qa-aman/claude-skills,skills/by-role/security/vuln-report,not copied yet
@@ -186,7 +174,6 @@ draft-email,qa-aman/claude-skills,skills/shared/draft-email,not copied yet
 jira-ticket-creator,qa-aman/claude-skills,skills/shared/jira-ticket-creator,not copied yet
 md-to-confluence,qa-aman/claude-skills,skills/shared/md-to-confluence,not copied yet
 presentation-builder,qa-aman/claude-skills,skills/shared/presentation-builder,not copied yet
-quality-lenses,qa-aman/claude-skills,skills/shared/quality-lenses,not copied yet
 teach-me,qa-aman/claude-skills,skills/shared/teach-me,not copied yet
 youtube-transcript,qa-aman/claude-skills,skills/shared/youtube-transcript,not copied yet
 paradigma,qaemu/paradigma-skill,skills/paradigma,not copied yet
@@ -323,14 +310,6 @@ story-short-write,qin1473692580-ux/oh-story-claudecode,skills/story-short-write,
 asr-lexicon,qingmingyiyang/Incremind,config/application-skills/asr-lexicon,not copied yet
 asr-lexicon-maintenance,qingmingyiyang/Incremind,config/application-skills/asr-lexicon-maintenance,not copied yet
 contextcore,qingsongcui/ContextCore,plugins/senrelay/skills/contextcore,not copied yet
-error-code-catalog,qingtiandamowang/alibaba-java-guidelines-skills,skills/error-code-catalog,not copied yet
-java-coding-standards,qingtiandamowang/alibaba-java-guidelines-skills,skills/java-coding-standards,not copied yet
-java-design-standards,qingtiandamowang/alibaba-java-guidelines-skills,skills/java-design-standards,not copied yet
-java-exception-logging,qingtiandamowang/alibaba-java-guidelines-skills,skills/java-exception-logging,not copied yet
-java-mysql-database,qingtiandamowang/alibaba-java-guidelines-skills,skills/java-mysql-database,not copied yet
-java-project-structure,qingtiandamowang/alibaba-java-guidelines-skills,skills/java-project-structure,not copied yet
-java-security-standards,qingtiandamowang/alibaba-java-guidelines-skills,skills/java-security-standards,not copied yet
-java-unit-testing,qingtiandamowang/alibaba-java-guidelines-skills,skills/java-unit-testing,not copied yet
 echo,qingxuantang/tar-engine,packs/hello-world/skills/echo,not copied yet
 url-summarize,qingxuantang/tar-engine,packs/hello-world/skills/url-summarize,not copied yet
 generate-content,qingxuantang/tar-engine,packs/postall-content/skills/generate-content,not copied yet
@@ -557,7 +536,6 @@ ai-qr-art,qrdxinc/qrdx,skills/ai-qr-art,not copied yet
 barcodes,qrdxinc/qrdx,skills/barcodes,not copied yet
 bulk-qr,qrdxinc/qrdx,skills/bulk-qr,not copied yet
 dynamic-qr,qrdxinc/qrdx,skills/dynamic-qr,not copied yet
-generate-qr,qrdxinc/qrdx,skills/generate-qr,not copied yet
 qr-3d,qrdxinc/qrdx,skills/qr-3d,not copied yet
 qr-brand-kit,qrdxinc/qrdx,skills/qr-brand-kit,not copied yet
 qr-for-print,qrdxinc/qrdx,skills/qr-for-print,not copied yet
@@ -566,15 +544,11 @@ designing-backend,qte77/claude-code-plugins,plugins/backend-design/skills/design
 compacting-context,qte77/claude-code-plugins,plugins/cc-meta/skills/compacting-context,not copied yet
 cross-checking-research,qte77/claude-code-plugins,plugins/cc-meta/skills/cross-checking-research,not copied yet
 distilling-plan-learnings,qte77/claude-code-plugins,plugins/cc-meta/skills/distilling-plan-learnings,not copied yet
-done,qte77/claude-code-plugins,plugins/cc-meta/skills/done,not copied yet
-go,qte77/claude-code-plugins,plugins/cc-meta/skills/go,not copied yet
 handing-off-session,qte77/claude-code-plugins,plugins/cc-meta/skills/handing-off-session,not copied yet
 mining-session-patterns,qte77/claude-code-plugins,plugins/cc-meta/skills/mining-session-patterns,not copied yet
 persisting-bigpicture-learnings,qte77/claude-code-plugins,plugins/cc-meta/skills/persisting-bigpicture-learnings,not copied yet
-salvage,qte77/claude-code-plugins,plugins/cc-meta/skills/salvage,not copied yet
 summarizing-session-end,qte77/claude-code-plugins,plugins/cc-meta/skills/summarizing-session-end,not copied yet
 synthesizing-cc-bigpicture,qte77/claude-code-plugins,plugins/cc-meta/skills/synthesizing-cc-bigpicture,not copied yet
-wrap,qte77/claude-code-plugins,plugins/cc-meta/skills/wrap,not copied yet
 hardening-codebase,qte77/claude-code-plugins,plugins/codebase-tools/skills/hardening-codebase,not copied yet
 researching-codebase,qte77/claude-code-plugins,plugins/codebase-tools/skills/researching-codebase,not copied yet
 committing-staged-with-message,qte77/claude-code-plugins,plugins/commit-helper/skills/committing-staged-with-message,not copied yet
@@ -582,7 +556,6 @@ creating-pr-from-branch,qte77/claude-code-plugins,plugins/commit-helper/skills/c
 analyzing-cpp-codebase,qte77/claude-code-plugins,plugins/cpp-desktop/skills/analyzing-cpp-codebase,not copied yet
 implementing-cpp,qte77/claude-code-plugins,plugins/cpp-desktop/skills/implementing-cpp,not copied yet
 reviewing-cpp,qte77/claude-code-plugins,plugins/cpp-desktop/skills/reviewing-cpp,not copied yet
-syncing-design-snapshot,qte77/claude-code-plugins,plugins/design-to-pages/skills/syncing-design-snapshot,not copied yet
 generating-report,qte77/claude-code-plugins,plugins/docs-generator/skills/generating-report,not copied yet
 generating-tech-spec,qte77/claude-code-plugins,plugins/docs-generator/skills/generating-tech-spec,not copied yet
 generating-writeup,qte77/claude-code-plugins,plugins/docs-generator/skills/generating-writeup,not copied yet
@@ -607,7 +580,6 @@ synthesizing-research,qte77/claude-code-plugins,plugins/market-research/skills/s
 validating-product-market-fit,qte77/claude-code-plugins,plugins/market-research/skills/validating-product-market-fit,not copied yet
 designing-mas-plugins,qte77/claude-code-plugins,plugins/mas-design/skills/designing-mas-plugins,not copied yet
 securing-mas,qte77/claude-code-plugins,plugins/mas-design/skills/securing-mas,not copied yet
-consolidating-memory,qte77/claude-code-plugins,plugins/memory-hygiene/skills/consolidating-memory,not copied yet
 triaging-issues,qte77/claude-code-plugins,plugins/planning/skills/triaging-issues,not copied yet
 implementing-python,qte77/claude-code-plugins,plugins/python-dev/skills/implementing-python,not copied yet
 reviewing-code,qte77/claude-code-plugins,plugins/python-dev/skills/reviewing-code,not copied yet
@@ -625,8 +597,6 @@ auditing-code-security,qte77/claude-code-plugins,plugins/security-audit/skills/a
 detecting-secrets,qte77/claude-code-plugins,plugins/security-audit/skills/detecting-secrets,not copied yet
 scanning-dependencies,qte77/claude-code-plugins,plugins/security-audit/skills/scanning-dependencies,not copied yet
 triaging-security-report,qte77/claude-code-plugins,plugins/security-audit/skills/triaging-security-report,not copied yet
-implementing-shell,qte77/claude-code-plugins,plugins/sh-dev/skills/implementing-shell,not copied yet
-testing-shell,qte77/claude-code-plugins,plugins/sh-dev/skills/testing-shell,not copied yet
 testing-tdd,qte77/claude-code-plugins,plugins/tdd-core/skills/testing-tdd,not copied yet
 implementing-typescript,qte77/claude-code-plugins,plugins/typescript-dev/skills/implementing-typescript,not copied yet
 reviewing-typescript,qte77/claude-code-plugins,plugins/typescript-dev/skills/reviewing-typescript,not copied yet
@@ -764,23 +734,14 @@ slm-session,qualixar/superlocalmemory,muse-plugin/skills/slm-session,not copied 
 slm-status,qualixar/superlocalmemory,muse-plugin/skills/slm-status,not copied yet
 slm-web-access,qualixar/superlocalmemory,muse-plugin/skills/slm-web-access,not copied yet
 fight-video-create-skill,qualsenWeb/fight-video-create-skill,.,not copied yet
-dbusvn,quangapit/dbusvn-memory,skills/dbusvn,not copied yet
 dbusvn-backup,quangapit/dbusvn-memory,skills/dbusvn-backup,not copied yet
-dbusvn-cleanr,quangapit/dbusvn-memory,skills/dbusvn-cleanr,not copied yet
-dbusvn-clearmemory,quangapit/dbusvn-memory,skills/dbusvn-clearmemory,not copied yet
-dbusvn-compact,quangapit/dbusvn-memory,skills/dbusvn-compact,not copied yet
 dbusvn-distill,quangapit/dbusvn-memory,skills/dbusvn-distill,not copied yet
 dbusvn-integrity,quangapit/dbusvn-memory,skills/dbusvn-integrity,not copied yet
-dbusvn-learn,quangapit/dbusvn-memory,skills/dbusvn-learn,not copied yet
-dbusvn-memory,quangapit/dbusvn-memory,skills/dbusvn-memory,not copied yet
 dbusvn-pack,quangapit/dbusvn-memory,skills/dbusvn-pack,not copied yet
 dbusvn-redact,quangapit/dbusvn-memory,skills/dbusvn-redact,not copied yet
-dbusvn-restore,quangapit/dbusvn-memory,skills/dbusvn-restore,not copied yet
 dbusvn-review,quangapit/dbusvn-memory,skills/dbusvn-review,not copied yet
 dbusvn-scan,quangapit/dbusvn-memory,skills/dbusvn-scan,not copied yet
-dbusvn-search,quangapit/dbusvn-memory,skills/dbusvn-search,not copied yet
 dbusvn-sync,quangapit/dbusvn-memory,skills/dbusvn-sync,not copied yet
-dbusvn-train,quangapit/dbusvn-memory,skills/dbusvn-train,not copied yet
 architecture-diagrams,quangdangle/architecture-diagrams-skill,architecture-diagrams,not copied yet
 pulse-learn,quanpersie2001/pulse,templates/skills/pulse-learn,"not copied yet, repo has no license file"
 pulse-plan,quanpersie2001/pulse,templates/skills/pulse-plan,"not copied yet, repo has no license file"
@@ -936,7 +897,6 @@ open-ended-coding,questionpunk/research-skills,skills/open-ended-coding,not copi
 pmf-survey,questionpunk/research-skills,skills/pmf-survey,not copied yet
 qsf-convert,questionpunk/research-skills,skills/qsf-convert,not copied yet
 screener-writer,questionpunk/research-skills,skills/screener-writer,not copied yet
-survey-bias-check,questionpunk/research-skills,skills/survey-bias-check,not copied yet
 survey-crosstabs,questionpunk/research-skills,skills/survey-crosstabs,not copied yet
 survey-data-cleaning,questionpunk/research-skills,skills/survey-data-cleaning,not copied yet
 survey-from-decision,questionpunk/research-skills,skills/survey-from-decision,not copied yet

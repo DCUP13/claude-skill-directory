@@ -79,7 +79,6 @@ to-spec,gabriel-tutor/seams,plugin/skills/to-spec,not copied yet
 to-tickets,gabriel-tutor/seams,plugin/skills/to-tickets,not copied yet
 trivial,gabriel-tutor/seams,plugin/skills/trivial,not copied yet
 using-matt-pocock-skills,gabriel-tutor/seams,plugin/skills/using-matt-pocock-skills,not copied yet
-task,gabrielbsandim/task-funnel,skills/task,not copied yet
 axiomatic-induction,gabrieldabbah/genesis,skills/axiomatic-induction,not copied yet
 generate-pr,gabrieldabbah/genesis,skills/generate-pr,not copied yet
 genesis,gabrieldabbah/genesis,skills/genesis,not copied yet
@@ -467,7 +466,6 @@ doc,gagoar/html-effectiveness,skills/doc,not copied yet
 pr-description,gagoar/pr-brief,.claude/skills/pr-description,not copied yet
 pr-brief,gagoar/pr-brief,plugin/skills/pr-brief,not copied yet
 distribution-vet,gaia-harness/gaia,.claude/skills/distribution-vet,not copied yet
-file-tech-debt,gaia-harness/gaia,.claude/skills/file-tech-debt,not copied yet
 gaia-cleanse,gaia-harness/gaia,.claude/skills/gaia-cleanse,not copied yet
 gaia-codify,gaia-harness/gaia,.claude/skills/gaia-codify,not copied yet
 gaia-debt,gaia-harness/gaia,.claude/skills/gaia-debt,not copied yet
@@ -478,25 +476,13 @@ gaia-next,gaia-harness/gaia,.claude/skills/gaia-next,not copied yet
 gaia-release,gaia-harness/gaia,.claude/skills/gaia-release,not copied yet
 gaia-residue,gaia-harness/gaia,.claude/skills/gaia-residue,not copied yet
 gaia-truth,gaia-harness/gaia,.claude/skills/gaia-truth,not copied yet
-gaia-wiki,gaia-harness/gaia,.claude/skills/gaia-wiki,not copied yet
-release-notes,gaia-harness/gaia,.claude/skills/release-notes,not copied yet
 setup-gaia,gaia-harness/gaia,.claude/skills/setup-gaia,not copied yet
-update-deps,gaia-harness/gaia,.claude/skills/update-deps,not copied yet
-update-gaia,gaia-harness/gaia,.claude/skills/update-gaia,not copied yet
 react-doctor,gaia-harness/gaia,.gaia/templates/react-doctor,not copied yet
-gaia-react-perf,gaia-harness/gaia,apps/web/.claude/skills/gaia-react-perf,not copied yet
-new-component,gaia-harness/gaia,apps/web/.claude/skills/new-component,not copied yet
-new-hook,gaia-harness/gaia,apps/web/.claude/skills/new-hook,not copied yet
-new-route,gaia-harness/gaia,apps/web/.claude/skills/new-route,not copied yet
-new-service,gaia-harness/gaia,apps/web/.claude/skills/new-service,not copied yet
-react-code,gaia-harness/gaia,apps/web/.claude/skills/react-code,not copied yet
-skeleton-loaders,gaia-harness/gaia,apps/web/.claude/skills/skeleton-loaders,not copied yet
 lucy-image-production,gaia-research/gaia-skill-heaven,.agents/skills/lucy-image-production,not copied yet
 lucy-tuner,gaia-research/gaia-skill-heaven,.agents/skills/lucy-tuner,not copied yet
 gaia-issue-resolver,gaia-research/gaia-skill-heaven,.claude/skills/gaia-issue-resolver,not copied yet
 gaia-triage,gaia-research/gaia-skill-heaven,.claude/skills/gaia-triage,not copied yet
 impeccable,gaia-research/gaia-skill-heaven,.claude/skills/impeccable,not copied yet
-lucy-rive,gaia-research/gaia-skill-heaven,.claude/skills/lucy-rive,not copied yet
 wayfinder,gaia-research/gaia-skill-heaven,.claude/skills/wayfinder,not copied yet
 codex-playbook,gaia-research/gaia-skill-heaven,packages/core/skills/codex-playbook,not copied yet
 cost-measurement,gaia-research/gaia-skill-heaven,packages/core/skills/cost-measurement,not copied yet
@@ -1228,11 +1214,7 @@ iso-24495-5,GaZmagik/iso-24495,skills/iso-24495-5,not copied yet
 iso-24495-code,GaZmagik/iso-24495,skills/iso-24495-code,not copied yet
 iso-24495-text-audit,GaZmagik/iso-24495,skills/iso-24495-text-audit,not copied yet
 sprich-skill,gbechtold/sprich-skill,.,not copied yet
-auditoria-adversarial,gbertelliti-collab/claude-skills,plugins/orquestrador/skills/auditoria-adversarial,not copied yet
-bater-valores,gbertelliti-collab/claude-skills,plugins/orquestrador/skills/bater-valores,not copied yet
 orquestrador,gbertelliti-collab/claude-skills,plugins/orquestrador/skills/orquestrador,not copied yet
-placar,gbertelliti-collab/claude-skills,plugins/orquestrador/skills/placar,not copied yet
-provar-na-tela,gbertelliti-collab/claude-skills,plugins/orquestrador/skills/provar-na-tela,not copied yet
 seobuild-onpage,gbessoni/seobuild-onpage,.,not copied yet
 apex-export,gbi-solutions-ltd/keel,skills/apex-export,not copied yet
 apex-port-plan,gbi-solutions-ltd/keel,skills/apex-port-plan,not copied yet
@@ -1645,7 +1627,6 @@ youtube-thumbnail,genfeedai/skills,youtube/youtube-thumbnail,not copied yet
 youtube-title,genfeedai/skills,youtube/youtube-title,not copied yet
 youtube-video-analyst,genfeedai/skills,youtube/youtube-video-analyst,not copied yet
 youtube-warmup,genfeedai/skills,youtube/youtube-warmup,not copied yet
-capshelf-perf-harness,genged/capshelf,.claude/skills/capshelf-perf-harness,not copied yet
 capshelf,genged/capshelf,src/bundled/skills/capshelf,not copied yet
 api,genkovich/sdd,skills/api,not copied yet
 clarify,genkovich/sdd,skills/clarify,not copied yet
@@ -1791,14 +1772,12 @@ code-quality,georgekhananaev/claude-skills-vault,.claude/skills/code-quality,not
 codex-cli,georgekhananaev/claude-skills-vault,.claude/skills/codex-cli,not copied yet
 color-accessibility-audit,georgekhananaev/claude-skills-vault,.claude/skills/color-accessibility-audit,not copied yet
 data-wrangler,georgekhananaev/claude-skills-vault,.claude/skills/data-wrangler,not copied yet
-doc-navigator,georgekhananaev/claude-skills-vault,.claude/skills/doc-navigator,not copied yet
 domain-checker,georgekhananaev/claude-skills-vault,.claude/skills/domain-checker,not copied yet
 file-converter,georgekhananaev/claude-skills-vault,.claude/skills/file-converter,not copied yet
 firebase-cli,georgekhananaev/claude-skills-vault,.claude/skills/firebase-cli,not copied yet
 firecrawl-cli,georgekhananaev/claude-skills-vault,.claude/skills/firecrawl-cli,not copied yet
 gemini-cli,georgekhananaev/claude-skills-vault,.claude/skills/gemini-cli,not copied yet
 github-cli,georgekhananaev/claude-skills-vault,.claude/skills/github-cli,not copied yet
-materialreacttable-mastery,georgekhananaev/claude-skills-vault,.claude/skills/materialreacttable-mastery,not copied yet
 mcp-builder,georgekhananaev/claude-skills-vault,.claude/skills/mcp-builder,not copied yet
 mermaid-diagram,georgekhananaev/claude-skills-vault,.claude/skills/mermaid-diagram,not copied yet
 monday-com,georgekhananaev/claude-skills-vault,.claude/skills/monday-com,not copied yet
@@ -1809,12 +1788,10 @@ natural-language,georgekhananaev/claude-skills-vault,.claude/skills/natural-lang
 neon-postgres-agent-platforms,georgekhananaev/claude-skills-vault,.claude/skills/neon-postgres-agent-platforms,not copied yet
 next-cache-components,georgekhananaev/claude-skills-vault,.claude/skills/next-cache-components,not copied yet
 next-upgrade,georgekhananaev/claude-skills-vault,.claude/skills/next-upgrade,not copied yet
-nextjs-senior-dev,georgekhananaev/claude-skills-vault,.claude/skills/nextjs-senior-dev,not copied yet
 obsidian-skills,georgekhananaev/claude-skills-vault,.claude/skills/obsidian-skills,not copied yet
 defuddle,georgekhananaev/claude-skills-vault,.claude/skills/obsidian-skills/skills/defuddle,not copied yet
 owasp-security,georgekhananaev/claude-skills-vault,.claude/skills/owasp-security,not copied yet
 parallel-agents,georgekhananaev/claude-skills-vault,.claude/skills/parallel-agents,not copied yet
-plan-to-tdd,georgekhananaev/claude-skills-vault,.claude/skills/plan-to-tdd,not copied yet
 planning-with-files,georgekhananaev/claude-skills-vault,.claude/skills/planning-with-files,not copied yet
 project-change-log,georgekhananaev/claude-skills-vault,.claude/skills/project-change-log,not copied yet
 react-best-practices,georgekhananaev/claude-skills-vault,.claude/skills/react-best-practices,not copied yet
@@ -1826,11 +1803,8 @@ supabase-cli,georgekhananaev/claude-skills-vault,.claude/skills/supabase-cli,not
 swift-concurrency6.2,georgekhananaev/claude-skills-vault,.claude/skills/swift-concurrency6.2,not copied yet
 swiftui-patterns,georgekhananaev/claude-skills-vault,.claude/skills/swiftui-patterns,not copied yet
 terraform,georgekhananaev/claude-skills-vault,.claude/skills/terraform,not copied yet
-test-levels,georgekhananaev/claude-skills-vault,.claude/skills/test-levels,not copied yet
 token-optimizer,georgekhananaev/claude-skills-vault,.claude/skills/token-optimizer,not copied yet
 trailofbits-security,georgekhananaev/claude-skills-vault,.claude/skills/trailofbits-security,not copied yet
-uiux-toolkit,georgekhananaev/claude-skills-vault,.claude/skills/uiux-toolkit,not copied yet
-upgrade-packages-js,georgekhananaev/claude-skills-vault,.claude/skills/upgrade-packages-js,not copied yet
 vercel-cli,georgekhananaev/claude-skills-vault,.claude/skills/vercel-cli,not copied yet
 vercel-react-native-skills,georgekhananaev/claude-skills-vault,.claude/skills/vercel-react-native-skills,not copied yet
 web-quality,georgekhananaev/claude-skills-vault,.claude/skills/web-quality,not copied yet
@@ -2701,11 +2675,8 @@ luma-event-campaign,getaero-io/gtm-eng-skills,drafts/luma-event-campaign,not cop
 luma-inbound-webhook-enrich,getaero-io/gtm-eng-skills,drafts/luma-inbound-webhook-enrich,not copied yet
 warm-intro-scoring,getaero-io/gtm-eng-skills,engineering/warm-intro-scoring,not copied yet
 build-tam,getaero-io/gtm-eng-skills,skills/build-tam,not copied yet
-build-view,getaero-io/gtm-eng-skills,skills/build-view,not copied yet
 clay-to-deepline,getaero-io/gtm-eng-skills,skills/clay-to-deepline,not copied yet
-deepline,getaero-io/gtm-eng-skills,skills/deepline,not copied yet
 deepline-ads-audiences,getaero-io/gtm-eng-skills,skills/deepline-ads-audiences,not copied yet
-deepline-agents,getaero-io/gtm-eng-skills,skills/deepline-agents,not copied yet
 deepline-analytics,getaero-io/gtm-eng-skills,skills/deepline-analytics,not copied yet
 deepline-crm-cleaning,getaero-io/gtm-eng-skills,skills/deepline-crm-cleaning,not copied yet
 deepline-engine,getaero-io/gtm-eng-skills,skills/deepline-engine,not copied yet
@@ -2718,16 +2689,11 @@ deepline-plays-review,getaero-io/gtm-eng-skills,skills/deepline-plays-review,not
 deepline-pre-research,getaero-io/gtm-eng-skills,skills/deepline-pre-research,not copied yet
 deepline-quickstart,getaero-io/gtm-eng-skills,skills/deepline-quickstart,not copied yet
 deepline-research,getaero-io/gtm-eng-skills,skills/deepline-research,not copied yet
-deepline-revenue-factory,getaero-io/gtm-eng-skills,skills/deepline-revenue-factory,not copied yet
 deepline-scoring,getaero-io/gtm-eng-skills,skills/deepline-scoring,not copied yet
 deepline-start,getaero-io/gtm-eng-skills,skills/deepline-start,not copied yet
-deepline-triage,getaero-io/gtm-eng-skills,skills/deepline-triage,not copied yet
-estimate-costs,getaero-io/gtm-eng-skills,skills/estimate-costs,not copied yet
 find-qualified-titles,getaero-io/gtm-eng-skills,skills/find-qualified-titles,not copied yet
-icp-spotcheck,getaero-io/gtm-eng-skills,skills/icp-spotcheck,not copied yet
 linkedin-url-lookup,getaero-io/gtm-eng-skills,skills/linkedin-url-lookup,not copied yet
 niche-signal-discovery,getaero-io/gtm-eng-skills,skills/niche-signal-discovery,not copied yet
-play-diagram-quality,getaero-io/gtm-eng-skills,skills/play-diagram-quality,not copied yet
 portfolio-prospecting,getaero-io/gtm-eng-skills,skills/portfolio-prospecting,not copied yet
 100m-leads,getagentseal/founder-playbook,skills/100m-leads,not copied yet
 100m-offers,getagentseal/founder-playbook,skills/100m-offers,not copied yet
@@ -2773,130 +2739,59 @@ cargo-quickstart,getcargohq/cargo-skills,cargo-quickstart,not copied yet
 cargo-segmentation,getcargohq/cargo-skills,cargo-segmentation,not copied yet
 cargo-storage,getcargohq/cargo-skills,cargo-storage,not copied yet
 cargo-workspace-management,getcargohq/cargo-skills,cargo-workspace-management,not copied yet
-chord,getchordlabs/chord,skills/chord,not copied yet
 devintern-delegate,getdevintern/devintern,plugins/devintern/skills/devintern-delegate,not copied yet
 devintern-report,getdevintern/devintern,plugins/devintern/skills/devintern-report,not copied yet
 devintern-setup,getdevintern/devintern,plugins/devintern/skills/devintern-setup,not copied yet
 devintern-workspace,getdevintern/devintern,plugins/devintern/skills/devintern-workspace,not copied yet
-abel-sell-the-alpha,getedgehq/skills,abel-sell-the-alpha,not copied yet
 agent-governance-gap-analysis,getedgehq/skills,agent-governance-gap-analysis,not copied yet
-agent-infra-fixer,getedgehq/skills,agent-infra-fixer,not copied yet
-agent-receipt,getedgehq/skills,agent-receipt,not copied yet
-agent-skills-gap,getedgehq/skills,agent-skills-gap,not copied yet
-ai-dna,getedgehq/skills,ai-dna,not copied yet
-ai-festival-poster,getedgehq/skills,ai-festival-poster,not copied yet
-ai-team,getedgehq/skills,ai-team,not copied yet
-albro-founder-brand,getedgehq/skills,albro-founder-brand,not copied yet
-anatomy,getedgehq/skills,anatomy,not copied yet
 andy-raskin-strategic-narrative,getedgehq/skills,andy-raskin-strategic-narrative,not copied yet
 ar-aging-and-cash-application,getedgehq/skills,ar-aging-and-cash-application,not copied yet
 asshauer-performance-content,getedgehq/skills,asshauer-performance-content,not copied yet
-awwwards-sites,getedgehq/skills,awwwards-sites,not copied yet
-better-typography,getedgehq/skills,better-typography,not copied yet
 bourgoin-why-we-buy,getedgehq/skills,bourgoin-why-we-buy,not copied yet
-brain-scan,getedgehq/skills,brain-scan,not copied yet
 brath-b2b-demand-framework,getedgehq/skills,brath-b2b-demand-framework,not copied yet
-braun-poke-the-bear,getedgehq/skills,braun-poke-the-bear,not copied yet
-broll-picker,getedgehq/skills,broll-picker,not copied yet
-clarity,getedgehq/skills,clarity,not copied yet
-cli-ux-review,getedgehq/skills,cli-ux-review,not copied yet
-client-comms,getedgehq/skills,client-comms,not copied yet
-clone-my-voice,getedgehq/skills,clone-my-voice,not copied yet
-clone-yourself,getedgehq/skills,clone-yourself,not copied yet
 costa-negotiation-dynamics,getedgehq/skills,costa-negotiation-dynamics,not copied yet
 crawler-access-audit,getedgehq/skills,crawler-access-audit,not copied yet
-cv-job-match,getedgehq/skills,cv-job-match,not copied yet
-data-globe,getedgehq/skills,data-globe,not copied yet
-decision-ledger,getedgehq/skills,decision-ledger,not copied yet
 denney-persona-angle-format,getedgehq/skills,denney-persona-angle-format,not copied yet
 dicks-homework-five-second,getedgehq/skills,dicks-homework-five-second,not copied yet
 domain-uptime-monitor,getedgehq/skills,domain-uptime-monitor,not copied yet
 dreyer-funnel-diagnosis,getedgehq/skills,dreyer-funnel-diagnosis,not copied yet
 dry-three-copy-tests,getedgehq/skills,dry-three-copy-tests,not copied yet
 dunford-obviously-awesome,getedgehq/skills,dunford-obviously-awesome,not copied yet
-edge-find-skills,getedgehq/skills,edge-find-skills,not copied yet
-fede-clone,getedgehq/skills,fede-clone,not copied yet
-fede-voice,getedgehq/skills,fede-voice,not copied yet
 fehr-clarity-taste-strategy,getedgehq/skills,fehr-clarity-taste-strategy,not copied yet
 fitzpatrick-mom-test,getedgehq/skills,fitzpatrick-mom-test,not copied yet
 flores-founder-content-machine,getedgehq/skills,flores-founder-content-machine,not copied yet
-founders-handbook,getedgehq/skills,founders-handbook,not copied yet
 foxwell-meta-creative,getedgehq/skills,foxwell-meta-creative,not copied yet
-frankus-geo-audits,getedgehq/skills,frankus-geo-audits,not copied yet
 gahan-b2b-creator-blueprint,getedgehq/skills,gahan-b2b-creator-blueprint,not copied yet
 galloway-youtube-outlier-packaging,getedgehq/skills,galloway-youtube-outlier-packaging,not copied yet
-generate-image,getedgehq/skills,generate-image,not copied yet
-geo-domination,getedgehq/skills,geo-domination,not copied yet
 gerhardt-founder-brand,getedgehq/skills,gerhardt-founder-brand,not copied yet
-german-taxes-elster,getedgehq/skills,german-taxes-elster,not copied yet
 goetz-challenger-marketing,getedgehq/skills,goetz-challenger-marketing,not copied yet
 greger-creator-squad,getedgehq/skills,greger-creator-squad,not copied yet
 handley-everybody-writes,getedgehq/skills,handley-everybody-writes,not copied yet
-harness-first,getedgehq/skills,harness-first,not copied yet
 hire-founding-engineer,getedgehq/skills,hire-founding-engineer,not copied yet
-hott-ugly-ads,getedgehq/skills,hott-ugly-ads,not copied yet
-http-error-triage,getedgehq/skills,http-error-triage,not copied yet
-hubspot-crm-cleanup,getedgehq/skills,hubspot-crm-cleanup,not copied yet
-humanizer,getedgehq/skills,humanizer,not copied yet
 icloud-photos-bridge,getedgehq/skills,icloud-photos-bridge,not copied yet
-impeccable,getedgehq/skills,impeccable,not copied yet
-inbound-triage,getedgehq/skills,inbound-triage,not copied yet
 interview-reel-motion,getedgehq/skills,interview-reel-motion,not copied yet
-invocation-doctor,getedgehq/skills,invocation-doctor,not copied yet
-job-board-scout,getedgehq/skills,job-board-scout,not copied yet
-jobs-lens,getedgehq/skills,jobs-lens,not copied yet
 kaiser-brand-as-youtube-creator,getedgehq/skills,kaiser-brand-as-youtube-creator,not copied yet
 kallaway-layered-hook,getedgehq/skills,kallaway-layered-hook,not copied yet
-kane-hook-point,getedgehq/skills,kane-hook-point,not copied yet
 kazanjy-founding-sales,getedgehq/skills,kazanjy-founding-sales,not copied yet
 kennedy-practical-ui,getedgehq/skills,kennedy-practical-ui,not copied yet
 koval-linkedin-authority,getedgehq/skills,koval-linkedin-authority,not copied yet
 kramer-mkt1-field-guide,getedgehq/skills,kramer-mkt1-field-guide,not copied yet
 laja-wynter-message-testing,getedgehq/skills,laja-wynter-message-testing,not copied yet
 lambrecht-creator-roi,getedgehq/skills,lambrecht-creator-roi,not copied yet
-landing-page-loop,getedgehq/skills,landing-page-loop,not copied yet
-launch-film,getedgehq/skills,launch-film,not copied yet
 leeuwis-persona-demand-gen,getedgehq/skills,leeuwis-persona-demand-gen,not copied yet
-levitan-brand-ugc,getedgehq/skills,levitan-brand-ugc,not copied yet
-libraries-dev,getedgehq/skills,libraries-dev,not copied yet
 lichtenstein-creative-testing,getedgehq/skills,lichtenstein-creative-testing,not copied yet
-linkedin-media-prep,getedgehq/skills,linkedin-media-prep,not copied yet
-linkedin-year-audit,getedgehq/skills,linkedin-year-audit,not copied yet
-loomer-master-brief,getedgehq/skills,loomer-master-brief,not copied yet
-mac-mini-agent-box,getedgehq/skills,mac-mini-agent-box,not copied yet
 matz-psychological-targeting,getedgehq/skills,matz-psychological-targeting,not copied yet
 meier-gen-z-participation,getedgehq/skills,meier-gen-z-participation,not copied yet
-monid,getedgehq/skills,monid,not copied yet
-moore-doctor-method,getedgehq/skills,moore-doctor-method,not copied yet
-muse-gadget-setup,getedgehq/skills,muse-gadget-setup,not copied yet
-musk-lens,getedgehq/skills,musk-lens,not copied yet
 natividad-zero-click,getedgehq/skills,natividad-zero-click,not copied yet
-naval-thinking,getedgehq/skills,naval-thinking,not copied yet
-negotiation-prep,getedgehq/skills,negotiation-prep,not copied yet
 neuhaus-thought-leadership,getedgehq/skills,neuhaus-thought-leadership,not copied yet
 oezkisaoglu-linkedin-tipps,getedgehq/skills,oezkisaoglu-linkedin-tipps,not copied yet
 office-hours,getedgehq/skills,office-hours,not copied yet
 openai-gpt6-production-lessons,getedgehq/skills,openai-gpt6-production-lessons,not copied yet
-opendraft,getedgehq/skills,opendraft,not copied yet
-pay-per-call-apis,getedgehq/skills,pay-per-call-apis,not copied yet
-people-search,getedgehq/skills,people-search,not copied yet
 pierri-homepage-positioning,getedgehq/skills,pierri-homepage-positioning,not copied yet
-pitch-deck,getedgehq/skills,pitch-deck,not copied yet
-pitch-lensing,getedgehq/skills,pitch-lensing,not copied yet
-plan-board,getedgehq/skills,plan-board,not copied yet
-post-draft-gate,getedgehq/skills,post-draft-gate,not copied yet
-post-signals,getedgehq/skills,post-signals,not copied yet
 poyar-growth-unhinged,getedgehq/skills,poyar-growth-unhinged,not copied yet
-procedural-painter,getedgehq/skills,procedural-painter,not copied yet
 product-launch-video,getedgehq/skills,product-launch-video,not copied yet
 radarkit-prompt-discovery,getedgehq/skills,radarkit-prompt-discovery,not copied yet
 rath-revenue-marketing,getedgehq/skills,rath-revenue-marketing,not copied yet
-realistic-water,getedgehq/skills,realistic-water,not copied yet
-record-mac-demo,getedgehq/skills,record-mac-demo,not copied yet
-reel-machine,getedgehq/skills,reel-machine,not copied yet
-reply-debt,getedgehq/skills,reply-debt,not copied yet
-repo-to-launch,getedgehq/skills,repo-to-launch,not copied yet
-rocketlist,getedgehq/skills,rocketlist,not copied yet
 rocketlist-job-search,getedgehq/skills,rocketlist-job-search,not copied yet
 rocketlist-linkedin-outreach,getedgehq/skills,rocketlist-linkedin-outreach,not copied yet
 rocketlist-reply-handling,getedgehq/skills,rocketlist-reply-handling,not copied yet
@@ -2904,46 +2799,18 @@ sanchez-three-role-ugc,getedgehq/skills,sanchez-three-role-ugc,not copied yet
 sangines-storytelling-case-study,getedgehq/skills,sangines-storytelling-case-study,not copied yet
 schedule-social-posts,getedgehq/skills,schedule-social-posts,not copied yet
 security-audit-checklist,getedgehq/skills,security-audit-checklist,not copied yet
-selfie-picker,getedgehq/skills,selfie-picker,not copied yet
-shadcn-first,getedgehq/skills,shadcn-first,not copied yet
 shapiro-writing-well,getedgehq/skills,shapiro-writing-well,not copied yet
 sherwin-day-1-buyability,getedgehq/skills,sherwin-day-1-buyability,not copied yet
-sissoko-ugc-farming,getedgehq/skills,sissoko-ugc-farming,not copied yet
-skill-battle,getedgehq/skills,skill-battle,not copied yet
-skill-cockpit,getedgehq/skills,skill-cockpit,not copied yet
-skill-eval-loop,getedgehq/skills,skill-eval-loop,not copied yet
-skill-evals,getedgehq/skills,skill-evals,not copied yet
-skill-miner,getedgehq/skills,skill-miner,not copied yet
 skill-release-pipeline,getedgehq/skills,skill-release-pipeline,not copied yet
-skillneed,getedgehq/skills,skillneed,not copied yet
 startup-content-machine,getedgehq/skills,startup-content-machine,not copied yet
 strip-image-ai-metadata,getedgehq/skills,strip-image-ai-metadata,not copied yet
 subagent-model-picker,getedgehq/skills,subagent-model-picker,not copied yet
 subscription-billing-reconciliation,getedgehq/skills,subscription-billing-reconciliation,not copied yet
-sutherland-alchemy,getedgehq/skills,sutherland-alchemy,not copied yet
 swinx-influencer-webinars,getedgehq/skills,swinx-influencer-webinars,not copied yet
 system-prompt-doctor,getedgehq/skills,system-prompt-doctor,not copied yet
 tahara-edmonds-viral-app-factory,getedgehq/skills,tahara-edmonds-viral-app-factory,not copied yet
-thiel-lens,getedgehq/skills,thiel-lens,not copied yet
-threejs,getedgehq/skills,threejs,not copied yet
 threejs-scroll-worlds,getedgehq/skills,threejs-scroll-worlds,not copied yet
-top-down-comms,getedgehq/skills,top-down-comms,not copied yet
-tracked-deck-links,getedgehq/skills,tracked-deck-links,not copied yet
 van-quaquebeke-respectful-inquiry,getedgehq/skills,van-quaquebeke-respectful-inquiry,not copied yet
-verna-growth-loops,getedgehq/skills,verna-growth-loops,not copied yet
-vlog-edit,getedgehq/skills,vlog-edit,not copied yet
-voice-prompting,getedgehq/skills,voice-prompting,not copied yet
-website-inspiration,getedgehq/skills,website-inspiration,not copied yet
-website-launch-gate,getedgehq/skills,website-launch-gate,not copied yet
-welsh-content-os,getedgehq/skills,welsh-content-os,not copied yet
-wes-kao-spiky-pov,getedgehq/skills,wes-kao-spiky-pov,not copied yet
-whatsapp-wrapped,getedgehq/skills,whatsapp-wrapped,not copied yet
-wind-full-funnel,getedgehq/skills,wind-full-funnel,not copied yet
-workplan,getedgehq/skills,workplan,not copied yet
-x-growth-playbook,getedgehq/skills,x-growth-playbook,not copied yet
-yc-app-review,getedgehq/skills,yc-app-review,not copied yet
-yc-app-roast,getedgehq/skills,yc-app-roast,not copied yet
-zayats-ceo-branding,getedgehq/skills,zayats-ceo-branding,not copied yet
 zero-downtime-cloud-move,getedgehq/skills,zero-downtime-cloud-move,not copied yet
 formo-analytics,getformo/cli,skills/formo-analytics,not copied yet
 godmode-lite,Getgodmode/godmode-lite,.,not copied yet
@@ -3342,73 +3209,6 @@ handoff,giladbarnea/interaction,plugins/soft-skills/skills/handoff,not copied ye
 peer-review,giladbarnea/interaction,plugins/soft-skills/skills/peer-review,not copied yet
 theory-of-mind,giladbarnea/interaction,plugins/soft-skills/skills/theory-of-mind,not copied yet
 review,gilles-g/localpr,skills/review,not copied yet
-agent-workflow-playbook,Gingiris-1031/gingiris-skills,skills/agent-workflow-playbook,not copied yet
-ai-launch-playbook,Gingiris-1031/gingiris-skills,skills/ai-launch-playbook,not copied yet
-ai-product-launch,Gingiris-1031/gingiris-skills,skills/ai-product-launch,not copied yet
-aso-playbook,Gingiris-1031/gingiris-skills,skills/aso-playbook,not copied yet
-b2b-marketing-playbook,Gingiris-1031/gingiris-skills,skills/b2b-marketing-playbook,not copied yet
-community-ambassador-playbook,Gingiris-1031/gingiris-skills,skills/community-ambassador-playbook,not copied yet
-community-building-playbook,Gingiris-1031/gingiris-skills,skills/community-building-playbook,not copied yet
-competitor-research-playbook,Gingiris-1031/gingiris-skills,skills/competitor-research-playbook,not copied yet
-developer-marketing-playbook,Gingiris-1031/gingiris-skills,skills/developer-marketing-playbook,not copied yet
-devrel-playbook,Gingiris-1031/gingiris-skills,skills/devrel-playbook,not copied yet
-gingiris-aso-growth,Gingiris-1031/gingiris-skills,skills/gingiris-aso-growth,not copied yet
-gingiris-b2b-growth,Gingiris-1031/gingiris-skills,skills/gingiris-b2b-growth,not copied yet
-gingiris-github-star-growth,Gingiris-1031/gingiris-skills,skills/gingiris-github-star-growth,not copied yet
-gingiris-go-global,Gingiris-1031/gingiris-skills,skills/gingiris-go-global,not copied yet
-gingiris-growth-finder,Gingiris-1031/gingiris-skills,skills/gingiris-growth-finder,not copied yet
-gingiris-kol-outreach,Gingiris-1031/gingiris-skills,skills/gingiris-kol-outreach,not copied yet
-gingiris-launch,Gingiris-1031/gingiris-skills,skills/gingiris-launch,not copied yet
-gingiris-opensource,Gingiris-1031/gingiris-skills,skills/gingiris-opensource,not copied yet
-gingiris-seo-geo,Gingiris-1031/gingiris-skills,skills/gingiris-seo-geo,not copied yet
-gingiris-seo-geo-agent,Gingiris-1031/gingiris-skills,skills/gingiris-seo-geo-agent,not copied yet
-gingiris-twitter-agent-ops,Gingiris-1031/gingiris-skills,skills/gingiris-twitter-agent-ops,not copied yet
-gingiris-ugc-matrix,Gingiris-1031/gingiris-skills,skills/gingiris-ugc-matrix,not copied yet
-gingiris-user-interview,Gingiris-1031/gingiris-skills,skills/gingiris-user-interview,not copied yet
-github-stars-playbook,Gingiris-1031/gingiris-skills,skills/github-stars-playbook,not copied yet
-go-to-market-playbook,Gingiris-1031/gingiris-skills,skills/go-to-market-playbook,not copied yet
-gr,Gingiris-1031/gingiris-skills,skills/gr,not copied yet
-gr-ai-content-ops,Gingiris-1031/gingiris-skills,skills/gr-ai-content-ops,not copied yet
-gr-aso,Gingiris-1031/gingiris-skills,skills/gr-aso,not copied yet
-gr-b2b-growth,Gingiris-1031/gingiris-skills,skills/gr-b2b-growth,not copied yet
-gr-backlinks,Gingiris-1031/gingiris-skills,skills/gr-backlinks,not copied yet
-gr-blog-post,Gingiris-1031/gingiris-skills,skills/gr-blog-post,not copied yet
-gr-brand-voice-calibration,Gingiris-1031/gingiris-skills,skills/gr-brand-voice-calibration,not copied yet
-gr-community-ambassador,Gingiris-1031/gingiris-skills,skills/gr-community-ambassador,not copied yet
-gr-competitor,Gingiris-1031/gingiris-skills,skills/gr-competitor,not copied yet
-gr-competitor-research,Gingiris-1031/gingiris-skills,skills/gr-competitor-research,not copied yet
-gr-core,Gingiris-1031/gingiris-skills,skills/gr-core,not copied yet
-gr,Gingiris-1031/gingiris-skills,skills/gr-core/gr,not copied yet
-gr-geo-cite,Gingiris-1031/gingiris-skills,skills/gr-geo-cite,not copied yet
-gr-opc-service-validation,Gingiris-1031/gingiris-skills,skills/gr-opc-service-validation,not copied yet
-gr-oss-marketing,Gingiris-1031/gingiris-skills,skills/gr-oss-marketing,not copied yet
-gr-ph-launch,Gingiris-1031/gingiris-skills,skills/gr-ph-launch,not copied yet
-gr-product-dev-ops,Gingiris-1031/gingiris-skills,skills/gr-product-dev-ops,not copied yet
-gr-readme,Gingiris-1031/gingiris-skills,skills/gr-readme,not copied yet
-gr-seo-geo-agent,Gingiris-1031/gingiris-skills,skills/gr-seo-geo-agent,not copied yet
-gr-seo-patrol,Gingiris-1031/gingiris-skills,skills/gr-seo-patrol,not copied yet
-gr-social-distill,Gingiris-1031/gingiris-skills,skills/gr-social-distill,not copied yet
-gr-user-interview,Gingiris-1031/gingiris-skills,skills/gr-user-interview,not copied yet
-gr-wechat-editorial,Gingiris-1031/gingiris-skills,skills/gr-wechat-editorial,not copied yet
-growth-hacking-playbook,Gingiris-1031/gingiris-skills,skills/growth-hacking-playbook,not copied yet
-hardware-saas-gtm,Gingiris-1031/gingiris-skills,skills/hardware-saas-gtm,not copied yet
-kol-outreach,Gingiris-1031/gingiris-skills,skills/kol-outreach,not copied yet
-open-source-marketing-playbook,Gingiris-1031/gingiris-skills,skills/open-source-marketing-playbook,not copied yet
-oss-growth-attribution,Gingiris-1031/gingiris-skills,skills/oss-growth-attribution,not copied yet
-plg-playbook,Gingiris-1031/gingiris-skills,skills/plg-playbook,not copied yet
-product-hunt-launch-guide,Gingiris-1031/gingiris-skills,skills/product-hunt-launch-guide,not copied yet
-product-hunt-launch-playbook-win-1-daily,Gingiris-1031/gingiris-skills,skills/product-hunt-launch-playbook-win-1-daily,not copied yet
-product-hunt-playbook,Gingiris-1031/gingiris-skills,skills/product-hunt-playbook,not copied yet
-saas-growth-playbook,Gingiris-1031/gingiris-skills,skills/saas-growth-playbook,not copied yet
-saas-marketing-playbook,Gingiris-1031/gingiris-skills,skills/saas-marketing-playbook,not copied yet
-startup-consultant,Gingiris-1031/gingiris-skills,skills/startup-consultant,not copied yet
-startup-growth-playbook,Gingiris-1031/gingiris-skills,skills/startup-growth-playbook,not copied yet
-startup-launch,Gingiris-1031/gingiris-skills,skills/startup-launch,not copied yet
-startup-launch-playbook,Gingiris-1031/gingiris-skills,skills/startup-launch-playbook,not copied yet
-startup-marketing-playbook,Gingiris-1031/gingiris-skills,skills/startup-marketing-playbook,not copied yet
-team-motivation-ops,Gingiris-1031/gingiris-skills,skills/team-motivation-ops,not copied yet
-viral-marketing-playbook,Gingiris-1031/gingiris-skills,skills/viral-marketing-playbook,not copied yet
-xiaohongshu-founder-ip,Gingiris-1031/gingiris-skills,skills/xiaohongshu-founder-ip,not copied yet
 skill-base,ginuim/skill-base,skills/skill-base,"not copied yet, repo has no license file"
 skill-base-cli,ginuim/skill-base,skills/skill-base-cli,"not copied yet, repo has no license file"
 skill-base-web-deploy,ginuim/skill-base,skills/skill-base-web-deploy,"not copied yet, repo has no license file"
@@ -3466,13 +3266,7 @@ video-edit,github774/claude-video-studio,plugins/video-studio/skills/video-edit,
 video-qa,github774/claude-video-studio,plugins/video-studio/skills/video-qa,not copied yet
 doc2screen,Gitputout/doc2screen,.,not copied yet
 metis,gitRasheed/metis-skill,skills/metis,"not copied yet, repo has no license file"
-content-setup,gitroomhq/postiz-content-skills,skills/content-setup,not copied yet
-gpt-image,gitroomhq/postiz-content-skills,skills/gpt-image,not copied yet
-heygen-avatar-video,gitroomhq/postiz-content-skills,skills/heygen-avatar-video,not copied yet
-remotion-shorts,gitroomhq/postiz-content-skills,skills/remotion-shorts,not copied yet
 seedance-video,gitroomhq/postiz-content-skills,skills/seedance-video,not copied yet
-seo-builder-skill,gitroomhq/postiz-content-skills,skills/seo-builder-skill,not copied yet
-video-shorts,gitroomhq/postiz-content-skills,skills/video-shorts,not copied yet
 purrmit-check,gitua-dev/purrmit,internal/agentskill/purrmit-check,not copied yet
 linear,GitVoytenko/anti-ai-slop-writing,.agents/skills/linear,not copied yet
 spec,GitVoytenko/anti-ai-slop-writing,.agents/skills/spec,not copied yet
@@ -3666,13 +3460,9 @@ refresh-catalog,glitchwerks/claude-wayfinder,skills/refresh-catalog,not copied y
 router-health,glitchwerks/claude-wayfinder,skills/router-health,not copied yet
 setup-wayfinder,glitchwerks/claude-wayfinder,skills/setup-wayfinder,not copied yet
 create-agent-skills,glittercowboy/taches-cc-resources,skills/create-agent-skills,not copied yet
-create-hooks,glittercowboy/taches-cc-resources,skills/create-hooks,not copied yet
-create-mcp-servers,glittercowboy/taches-cc-resources,skills/create-mcp-servers,not copied yet
 create-meta-prompts,glittercowboy/taches-cc-resources,skills/create-meta-prompts,not copied yet
 create-plans,glittercowboy/taches-cc-resources,skills/create-plans,not copied yet
-create-slash-commands,glittercowboy/taches-cc-resources,skills/create-slash-commands,not copied yet
 create-subagents,glittercowboy/taches-cc-resources,skills/create-subagents,not copied yet
-debug-like-expert,glittercowboy/taches-cc-resources,skills/debug-like-expert,not copied yet
 iphone-apps,glittercowboy/taches-cc-resources,skills/expertise/iphone-apps,not copied yet
 macos-apps,glittercowboy/taches-cc-resources,skills/expertise/macos-apps,not copied yet
 setup-ralph,glittercowboy/taches-cc-resources,skills/setup-ralph,not copied yet
@@ -3765,50 +3555,13 @@ overview,gmh5225/awesome-game-security,.claude/skills/overview,not copied yet
 research-rigor,gmh5225/awesome-game-security,.claude/skills/research-rigor,not copied yet
 reverse-engineering,gmh5225/awesome-game-security,.claude/skills/reverse-engineering,not copied yet
 windows-kernel,gmh5225/awesome-game-security,.claude/skills/windows-kernel,not copied yet
-ai-llm-skills,gmh5225/awesome-skills,.claude/skills/ai-llm-skills,not copied yet
 claude-code,gmh5225/awesome-skills,.claude/skills/claude-code,not copied yet
-dev-tools-skills,gmh5225/awesome-skills,.claude/skills/dev-tools-skills,not copied yet
-marketing-skills,gmh5225/awesome-skills,.claude/skills/marketing-skills,not copied yet
-overview,gmh5225/awesome-skills,.claude/skills/overview,not copied yet
-platforms,gmh5225/awesome-skills,.claude/skills/platforms,not copied yet
-security-skills,gmh5225/awesome-skills,.claude/skills/security-skills,not copied yet
-skill-creation,gmh5225/awesome-skills,.claude/skills/skill-creation,not copied yet
 mev,gmh5225/awesome-web3-security,.claude/skills/mev,not copied yet
 overview,gmh5225/awesome-web3-security,.claude/skills/overview,not copied yet
 smart-contract,gmh5225/awesome-web3-security,.claude/skills/smart-contract,not copied yet
 solana,gmh5225/awesome-web3-security,.claude/skills/solana,not copied yet
 tooling,gmh5225/awesome-web3-security,.claude/skills/tooling,not copied yet
 wallet,gmh5225/awesome-web3-security,.claude/skills/wallet,not copied yet
-flow-next,gmickel/flow-next,plugins/flow-next/skills/flow-next,not copied yet
-flow-next-audit,gmickel/flow-next,plugins/flow-next/skills/flow-next-audit,not copied yet
-flow-next-capture,gmickel/flow-next,plugins/flow-next/skills/flow-next-capture,not copied yet
-flow-next-chart,gmickel/flow-next,plugins/flow-next/skills/flow-next-chart,not copied yet
-flow-next-deps,gmickel/flow-next,plugins/flow-next/skills/flow-next-deps,not copied yet
-flow-next-drive,gmickel/flow-next,plugins/flow-next/skills/flow-next-drive,not copied yet
-flow-next-features,gmickel/flow-next,plugins/flow-next/skills/flow-next-features,not copied yet
-flow-next-flow,gmickel/flow-next,plugins/flow-next/skills/flow-next-flow,not copied yet
-flow-next-impl-review,gmickel/flow-next,plugins/flow-next/skills/flow-next-impl-review,not copied yet
-flow-next-land,gmickel/flow-next,plugins/flow-next/skills/flow-next-land,not copied yet
-flow-next-make-pr,gmickel/flow-next,plugins/flow-next/skills/flow-next-make-pr,not copied yet
-flow-next-map,gmickel/flow-next,plugins/flow-next/skills/flow-next-map,not copied yet
-flow-next-memory-migrate,gmickel/flow-next,plugins/flow-next/skills/flow-next-memory-migrate,not copied yet
-flow-next-plan,gmickel/flow-next,plugins/flow-next/skills/flow-next-plan,not copied yet
-flow-next-plan-review,gmickel/flow-next,plugins/flow-next/skills/flow-next-plan-review,not copied yet
-flow-next-prime,gmickel/flow-next,plugins/flow-next/skills/flow-next-prime,not copied yet
-flow-next-prose,gmickel/flow-next,plugins/flow-next/skills/flow-next-prose,not copied yet
-flow-next-prospect,gmickel/flow-next,plugins/flow-next/skills/flow-next-prospect,not copied yet
-flow-next-qa,gmickel/flow-next,plugins/flow-next/skills/flow-next-qa,not copied yet
-flow-next-refine,gmickel/flow-next,plugins/flow-next/skills/flow-next-refine,not copied yet
-flow-next-resolve-pr,gmickel/flow-next,plugins/flow-next/skills/flow-next-resolve-pr,not copied yet
-flow-next-setup,gmickel/flow-next,plugins/flow-next/skills/flow-next-setup,not copied yet
-flow-next-spec-completion-review,gmickel/flow-next,plugins/flow-next/skills/flow-next-spec-completion-review,not copied yet
-flow-next-strategy,gmickel/flow-next,plugins/flow-next/skills/flow-next-strategy,not copied yet
-flow-next-sync,gmickel/flow-next,plugins/flow-next/skills/flow-next-sync,not copied yet
-flow-next-tracker-sync,gmickel/flow-next,plugins/flow-next/skills/flow-next-tracker-sync,not copied yet
-flow-next-visual,gmickel/flow-next,plugins/flow-next/skills/flow-next-visual,not copied yet
-flow-next-work,gmickel/flow-next,plugins/flow-next/skills/flow-next-work,not copied yet
-flow-next-worktree-kit,gmickel/flow-next,plugins/flow-next/skills/flow-next-worktree-kit,not copied yet
-flow,gmickel/flow-next,plugins/flow/skills/flow,not copied yet
 sheets-cli,gmickel/sheets-cli,.,license does not clearly allow copying: none
 screenplay,gmpetrov/agent-screenplay,skills/screenplay,not copied yet
 minimax-h3-video-reverse-skill,gnipbao/minimax-h3-video-reverse-skill,.,not copied yet
@@ -4575,35 +4328,26 @@ tracking,goshippo/ai,skills/tracking,not copied yet
 upgrade-shippo,goshippo/ai,skills/upgrade-shippo,not copied yet
 council,goshtasb/OpenCouncil,skills/council,not copied yet
 potly,gosuda/potly,plugins/potly/skills/potly,not copied yet
-ast-grep,gosuda/The-Dalcom-Skills,plugins/dstack-code/skills/ast-grep,not copied yet
 cli-for-agents,gosuda/The-Dalcom-Skills,plugins/dstack-code/skills/cli-for-agents,not copied yet
 dimensional-analysis,gosuda/The-Dalcom-Skills,plugins/dstack-code/skills/dimensional-analysis,not copied yet
 practice-axum,gosuda/The-Dalcom-Skills,plugins/dstack-code/skills/practice-axum,not copied yet
-practice-bash,gosuda/The-Dalcom-Skills,plugins/dstack-code/skills/practice-bash,not copied yet
-practice-c,gosuda/The-Dalcom-Skills,plugins/dstack-code/skills/practice-c,not copied yet
-practice-cpp,gosuda/The-Dalcom-Skills,plugins/dstack-code/skills/practice-cpp,not copied yet
 practice-csharp,gosuda/The-Dalcom-Skills,plugins/dstack-code/skills/practice-csharp,not copied yet
-practice-dart,gosuda/The-Dalcom-Skills,plugins/dstack-code/skills/practice-dart,not copied yet
 practice-django,gosuda/The-Dalcom-Skills,plugins/dstack-code/skills/practice-django,not copied yet
 practice-elixir,gosuda/The-Dalcom-Skills,plugins/dstack-code/skills/practice-elixir,not copied yet
 practice-express,gosuda/The-Dalcom-Skills,plugins/dstack-code/skills/practice-express,not copied yet
 practice-fastapi,gosuda/The-Dalcom-Skills,plugins/dstack-code/skills/practice-fastapi,not copied yet
 practice-gleam,gosuda/The-Dalcom-Skills,plugins/dstack-code/skills/practice-gleam,not copied yet
-practice-go,gosuda/The-Dalcom-Skills,plugins/dstack-code/skills/practice-go,not copied yet
 practice-haskell,gosuda/The-Dalcom-Skills,plugins/dstack-code/skills/practice-haskell,not copied yet
 practice-hono,gosuda/The-Dalcom-Skills,plugins/dstack-code/skills/practice-hono,not copied yet
 practice-java,gosuda/The-Dalcom-Skills,plugins/dstack-code/skills/practice-java,not copied yet
 practice-kotlin,gosuda/The-Dalcom-Skills,plugins/dstack-code/skills/practice-kotlin,not copied yet
 practice-lean,gosuda/The-Dalcom-Skills,plugins/dstack-code/skills/practice-lean,not copied yet
 practice-logos,gosuda/The-Dalcom-Skills,plugins/dstack-code/skills/practice-logos,not copied yet
-practice-lua,gosuda/The-Dalcom-Skills,plugins/dstack-code/skills/practice-lua,not copied yet
 practice-mojo,gosuda/The-Dalcom-Skills,plugins/dstack-code/skills/practice-mojo,not copied yet
 practice-nestjs,gosuda/The-Dalcom-Skills,plugins/dstack-code/skills/practice-nestjs,not copied yet
 practice-nextjs,gosuda/The-Dalcom-Skills,plugins/dstack-code/skills/practice-nextjs,not copied yet
-practice-nim,gosuda/The-Dalcom-Skills,plugins/dstack-code/skills/practice-nim,not copied yet
 practice-ocaml,gosuda/The-Dalcom-Skills,plugins/dstack-code/skills/practice-ocaml,not copied yet
 practice-odin,gosuda/The-Dalcom-Skills,plugins/dstack-code/skills/practice-odin,not copied yet
-practice-php,gosuda/The-Dalcom-Skills,plugins/dstack-code/skills/practice-php,not copied yet
 practice-powershell,gosuda/The-Dalcom-Skills,plugins/dstack-code/skills/practice-powershell,not copied yet
 practice-python,gosuda/The-Dalcom-Skills,plugins/dstack-code/skills/practice-python,not copied yet
 practice-react,gosuda/The-Dalcom-Skills,plugins/dstack-code/skills/practice-react,not copied yet
@@ -4611,146 +4355,81 @@ practice-ruby,gosuda/The-Dalcom-Skills,plugins/dstack-code/skills/practice-ruby,
 practice-rust,gosuda/The-Dalcom-Skills,plugins/dstack-code/skills/practice-rust,not copied yet
 practice-scala,gosuda/The-Dalcom-Skills,plugins/dstack-code/skills/practice-scala,not copied yet
 practice-spring-boot,gosuda/The-Dalcom-Skills,plugins/dstack-code/skills/practice-spring-boot,not copied yet
-practice-sql,gosuda/The-Dalcom-Skills,plugins/dstack-code/skills/practice-sql,not copied yet
 practice-svelte,gosuda/The-Dalcom-Skills,plugins/dstack-code/skills/practice-svelte,not copied yet
 practice-swift,gosuda/The-Dalcom-Skills,plugins/dstack-code/skills/practice-swift,not copied yet
 practice-tauri,gosuda/The-Dalcom-Skills,plugins/dstack-code/skills/practice-tauri,not copied yet
 practice-typescript,gosuda/The-Dalcom-Skills,plugins/dstack-code/skills/practice-typescript,not copied yet
-practice-vue,gosuda/The-Dalcom-Skills,plugins/dstack-code/skills/practice-vue,not copied yet
-practice-zig,gosuda/The-Dalcom-Skills,plugins/dstack-code/skills/practice-zig,not copied yet
 slicing-code-context,gosuda/The-Dalcom-Skills,plugins/dstack-code/skills/slicing-code-context,not copied yet
-architect,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/architect,not copied yet
 architecture-simplification,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/architecture-simplification,not copied yet
-askme,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/askme,not copied yet
 audit-project,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/audit-project,not copied yet
-autodecide,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/autodecide,not copied yet
-autopilot,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/autopilot,not copied yet
-autoplan,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/autoplan,not copied yet
-autowatch,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/autowatch,not copied yet
-brainstorm,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/brainstorm,not copied yet
 breaking-driven,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/breaking-driven,not copied yet
-catchup,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/catchup,not copied yet
-ci-fix,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/ci-fix,not copied yet
-clarify,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/clarify,not copied yet
 codebase-design,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/codebase-design,not copied yet
-commit,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/commit,not copied yet
 commit-push-pr,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/commit-push-pr,not copied yet
 complexity-grill,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/complexity-grill,not copied yet
-compound,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/compound,not copied yet
 constraint-driven,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/constraint-driven,not copied yet
 contract-driven,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/contract-driven,not copied yet
-decide,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/decide,not copied yet
-deps-upgrade,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/deps-upgrade,not copied yet
-do-it-now,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/do-it-now,not copied yet
 docs-practices,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/docs-practices,not copied yet
-doubt-driven,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/doubt-driven,not copied yet
-dstack-guide,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/dstack-guide,not copied yet
 exhaustive-coverage,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/exhaustive-coverage,not copied yet
-explore,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/explore,not copied yet
-fan-out,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/fan-out,not copied yet
 from-first-principles,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/from-first-principles,not copied yet
-fromzero,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/fromzero,not copied yet
-generalize,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/generalize,not copied yet
-grill-core,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/grill-core,not copied yet
 ground-latest,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/ground-latest,not copied yet
-guillotine,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/guillotine,not copied yet
-handoff,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/handoff,not copied yet
 ideate-multiple-agents,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/ideate-multiple-agents,not copied yet
-inits,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/inits,not copied yet
 minimalism-driven,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/minimalism-driven,not copied yet
 necessary-work,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/necessary-work,not copied yet
 no-check,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/no-check,not copied yet
-no-comments,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/no-comments,not copied yet
-no-excuses,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/no-excuses,not copied yet
 no-micromanage,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/no-micromanage,not copied yet
 no-naive-test,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/no-naive-test,not copied yet
 offensive-driven,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/offensive-driven,not copied yet
 organize-directories,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/organize-directories,not copied yet
 parallel-reviews,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/parallel-reviews,not copied yet
-plans,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/plans,not copied yet
 plans-complete,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/plans-complete,not copied yet
-plans-review,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/plans-review,not copied yet
 plans-thorough,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/plans-thorough,not copied yet
-proof-driven,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/proof-driven,not copied yet
 purge-slop-docs,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/purge-slop-docs,not copied yet
 recap-chat-changes,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/recap-chat-changes,not copied yet
 reduce-ci-time,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/reduce-ci-time,not copied yet
 reduce-compile-time,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/reduce-compile-time,not copied yet
 reduce-testing-time,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/reduce-testing-time,not copied yet
 refactor-break-compat,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/refactor-break-compat,not copied yet
-research,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/research,not copied yet
-resolve,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/resolve,not copied yet
 resolve-merge-conflicts,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/resolve-merge-conflicts,not copied yet
 resolve-pr-comments,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/resolve-pr-comments,not copied yet
-retro,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/retro,not copied yet
 review-fix-loop,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/review-fix-loop,not copied yet
-reviews,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/reviews,not copied yet
 security-review,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/security-review,not copied yet
-setup-repo,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/setup-repo,not copied yet
-show-me,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/show-me,not copied yet
-simplify,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/simplify,not copied yet
 skill-scanner,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/skill-scanner,not copied yet
-sloplint,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/sloplint,not copied yet
 source-driven,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/source-driven,not copied yet
-spec-driven,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/spec-driven,not copied yet
 strict-validation-setup,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/strict-validation-setup,not copied yet
 subagent-driven,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/subagent-driven,not copied yet
-sync-docs,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/sync-docs,not copied yet
 tasty-abstraction,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/tasty-abstraction,not copied yet
 tests-adversarial,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/tests-adversarial,not copied yet
 tests-practices,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/tests-practices,not copied yet
 tests-purge-unneeded,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/tests-purge-unneeded,not copied yet
 to-greenfield,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/to-greenfield,not copied yet
-todos-update,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/todos-update,not copied yet
-type-driven,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/type-driven,not copied yet
-unblock,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/unblock,not copied yet
-unslop,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/unslop,not copied yet
 validation-first-driven,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/validation-first-driven,not copied yet
 verification-before-completion,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/verification-before-completion,not copied yet
-wayfinder,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/wayfinder,not copied yet
 writing-for-agents,gosuda/The-Dalcom-Skills,plugins/dstack-core/skills/writing-for-agents,not copied yet
 accessibility-engineering,gosuda/The-Dalcom-Skills,plugins/dstack-design/skills/accessibility-engineering,not copied yet
-final-grain,gosuda/The-Dalcom-Skills,plugins/dstack-design/skills/final-grain,not copied yet
 fixed-view-visual-benchmark,gosuda/The-Dalcom-Skills,plugins/dstack-design/skills/fixed-view-visual-benchmark,not copied yet
 frontend-fidelity-rebuild,gosuda/The-Dalcom-Skills,plugins/dstack-design/skills/frontend-fidelity-rebuild,not copied yet
 frontend-ui-engineering,gosuda/The-Dalcom-Skills,plugins/dstack-design/skills/frontend-ui-engineering,not copied yet
-prototype,gosuda/The-Dalcom-Skills,plugins/dstack-design/skills/prototype,not copied yet
 thumbnail-accuracy-scorecard,gosuda/The-Dalcom-Skills,plugins/dstack-design/skills/thumbnail-accuracy-scorecard,not copied yet
 ui-animation,gosuda/The-Dalcom-Skills,plugins/dstack-design/skills/ui-animation,not copied yet
-ui-design,gosuda/The-Dalcom-Skills,plugins/dstack-design/skills/ui-design,not copied yet
 atomic-issues-and-prs,gosuda/The-Dalcom-Skills,plugins/dstack-git/skills/atomic-issues-and-prs,not copied yet
-automaintain,gosuda/The-Dalcom-Skills,plugins/dstack-git/skills/automaintain,not copied yet
 commit-push-current-branch,gosuda/The-Dalcom-Skills,plugins/dstack-git/skills/commit-push-current-branch,not copied yet
 gate-and-merge,gosuda/The-Dalcom-Skills,plugins/dstack-git/skills/gate-and-merge,not copied yet
 git-branchless,gosuda/The-Dalcom-Skills,plugins/dstack-git/skills/git-branchless,not copied yet
-git-cleanup,gosuda/The-Dalcom-Skills,plugins/dstack-git/skills/git-cleanup,not copied yet
-modernize,gosuda/The-Dalcom-Skills,plugins/dstack-git/skills/modernize,not copied yet
 post-merge-cleanup,gosuda/The-Dalcom-Skills,plugins/dstack-git/skills/post-merge-cleanup,not copied yet
-propose-issue,gosuda/The-Dalcom-Skills,plugins/dstack-git/skills/propose-issue,not copied yet
-triage,gosuda/The-Dalcom-Skills,plugins/dstack-git/skills/triage,not copied yet
 watch-and-repair-pr,gosuda/The-Dalcom-Skills,plugins/dstack-git/skills/watch-and-repair-pr,not copied yet
-worktree,gosuda/The-Dalcom-Skills,plugins/dstack-git/skills/worktree,not copied yet
-ci-cd,gosuda/The-Dalcom-Skills,plugins/dstack-infra/skills/ci-cd,not copied yet
 environment-contract-audit,gosuda/The-Dalcom-Skills,plugins/dstack-infra/skills/environment-contract-audit,not copied yet
 observability,gosuda/The-Dalcom-Skills,plugins/dstack-infra/skills/observability,not copied yet
 release-and-deploy,gosuda/The-Dalcom-Skills,plugins/dstack-infra/skills/release-and-deploy,not copied yet
 shell-gate-authoring,gosuda/The-Dalcom-Skills,plugins/dstack-infra/skills/shell-gate-authoring,not copied yet
 terraform-style-check,gosuda/The-Dalcom-Skills,plugins/dstack-infra/skills/terraform-style-check,not copied yet
 trace-forensics,gosuda/The-Dalcom-Skills,plugins/dstack-infra/skills/trace-forensics,not copied yet
-memories,gosuda/The-Dalcom-Skills,plugins/dstack-knowledge/skills/memories,not copied yet
 mutual-sync,gosuda/The-Dalcom-Skills,plugins/dstack-knowledge/skills/mutual-sync,not copied yet
 riffrec-feedback-analysis,gosuda/The-Dalcom-Skills,plugins/dstack-knowledge/skills/riffrec-feedback-analysis,not copied yet
 weekly-review,gosuda/The-Dalcom-Skills,plugins/dstack-knowledge/skills/weekly-review,not copied yet
 work-records-summary,gosuda/The-Dalcom-Skills,plugins/dstack-knowledge/skills/work-records-summary,not copied yet
-capstone,gosuda/The-Dalcom-Skills,plugins/dstack-learn/skills/capstone,not copied yet
 explain-concept,gosuda/The-Dalcom-Skills,plugins/dstack-learn/skills/explain-concept,not copied yet
 explainer-artifact,gosuda/The-Dalcom-Skills,plugins/dstack-learn/skills/explainer-artifact,not copied yet
 learn-foundational,gosuda/The-Dalcom-Skills,plugins/dstack-learn/skills/learn-foundational,not copied yet
-map-corpus,gosuda/The-Dalcom-Skills,plugins/dstack-learn/skills/map-corpus,not copied yet
-onboard,gosuda/The-Dalcom-Skills,plugins/dstack-learn/skills/onboard,not copied yet
-reframe,gosuda/The-Dalcom-Skills,plugins/dstack-learn/skills/reframe,not copied yet
-teach,gosuda/The-Dalcom-Skills,plugins/dstack-learn/skills/teach,not copied yet
-wait-what,gosuda/The-Dalcom-Skills,plugins/dstack-learn/skills/wait-what,not copied yet
 buzzword-hijack,gosuda/The-Dalcom-Skills,plugins/dstack-marketing/skills/buzzword-hijack,not copied yet
 competitive-intelligence,gosuda/The-Dalcom-Skills,plugins/dstack-marketing/skills/competitive-intelligence,not copied yet
 content-evidence-brief,gosuda/The-Dalcom-Skills,plugins/dstack-marketing/skills/content-evidence-brief,not copied yet
@@ -4786,14 +4465,10 @@ compiler-frontend,gosuda/The-Dalcom-Skills,plugins/dstack-native/skills/compiler
 concurrency-debugging,gosuda/The-Dalcom-Skills,plugins/dstack-native/skills/concurrency-debugging,not copied yet
 dynamic-linking,gosuda/The-Dalcom-Skills,plugins/dstack-native/skills/dynamic-linking,not copied yet
 elf-inspection,gosuda/The-Dalcom-Skills,plugins/dstack-native/skills/elf-inspection,not copied yet
-gdb,gosuda/The-Dalcom-Skills,plugins/dstack-native/skills/gdb,not copied yet
 kernel-internals,gosuda/The-Dalcom-Skills,plugins/dstack-native/skills/kernel-internals,not copied yet
-make,gosuda/The-Dalcom-Skills,plugins/dstack-native/skills/make,not copied yet
 memory-model,gosuda/The-Dalcom-Skills,plugins/dstack-native/skills/memory-model,not copied yet
 reverse-engineering,gosuda/The-Dalcom-Skills,plugins/dstack-native/skills/reverse-engineering,not copied yet
 runtime-forensics,gosuda/The-Dalcom-Skills,plugins/dstack-native/skills/runtime-forensics,not copied yet
-sanitizers,gosuda/The-Dalcom-Skills,plugins/dstack-native/skills/sanitizers,not copied yet
-zig-cross,gosuda/The-Dalcom-Skills,plugins/dstack-native/skills/zig-cross,not copied yet
 benchmark-checklist,gosuda/The-Dalcom-Skills,plugins/dstack-performance/skills/benchmark-checklist,not copied yet
 cpu-kernel-authoring,gosuda/The-Dalcom-Skills,plugins/dstack-performance/skills/cpu-kernel-authoring,not copied yet
 fastopt,gosuda/The-Dalcom-Skills,plugins/dstack-performance/skills/fastopt,not copied yet
@@ -4801,9 +4476,7 @@ first-load-byte-reduction,gosuda/The-Dalcom-Skills,plugins/dstack-performance/sk
 heaptrack,gosuda/The-Dalcom-Skills,plugins/dstack-performance/skills/heaptrack,not copied yet
 optimize,gosuda/The-Dalcom-Skills,plugins/dstack-performance/skills/optimize,not copied yet
 optimize-extremely,gosuda/The-Dalcom-Skills,plugins/dstack-performance/skills/optimize-extremely,not copied yet
-bakeoff,gosuda/The-Dalcom-Skills,plugins/dstack-planning/skills/bakeoff,not copied yet
 compile-3d-workflow,gosuda/The-Dalcom-Skills,plugins/dstack-planning/skills/compile-3d-workflow,not copied yet
-council,gosuda/The-Dalcom-Skills,plugins/dstack-planning/skills/council,not copied yet
 cross-critique,gosuda/The-Dalcom-Skills,plugins/dstack-planning/skills/cross-critique,not copied yet
 decision-rationale-gaps,gosuda/The-Dalcom-Skills,plugins/dstack-planning/skills/decision-rationale-gaps,not copied yet
 define-goalstate,gosuda/The-Dalcom-Skills,plugins/dstack-planning/skills/define-goalstate,not copied yet
@@ -4812,57 +4485,38 @@ frame-product-idea,gosuda/The-Dalcom-Skills,plugins/dstack-planning/skills/frame
 freeform-graph-design,gosuda/The-Dalcom-Skills,plugins/dstack-planning/skills/freeform-graph-design,not copied yet
 from-perspective,gosuda/The-Dalcom-Skills,plugins/dstack-planning/skills/from-perspective,not copied yet
 graph-backbone,gosuda/The-Dalcom-Skills,plugins/dstack-planning/skills/graph-backbone,not copied yet
-gut-check,gosuda/The-Dalcom-Skills,plugins/dstack-planning/skills/gut-check,not copied yet
 influence-and-negotiation,gosuda/The-Dalcom-Skills,plugins/dstack-planning/skills/influence-and-negotiation,not copied yet
 let-fate-decide,gosuda/The-Dalcom-Skills,plugins/dstack-planning/skills/let-fate-decide,not copied yet
-minimap,gosuda/The-Dalcom-Skills,plugins/dstack-planning/skills/minimap,not copied yet
 possible-worlds,gosuda/The-Dalcom-Skills,plugins/dstack-planning/skills/possible-worlds,not copied yet
-prism,gosuda/The-Dalcom-Skills,plugins/dstack-planning/skills/prism,not copied yet
 punishing-practices,gosuda/The-Dalcom-Skills,plugins/dstack-planning/skills/punishing-practices,not copied yet
-sharpen,gosuda/The-Dalcom-Skills,plugins/dstack-planning/skills/sharpen,not copied yet
 state-machine-workflow,gosuda/The-Dalcom-Skills,plugins/dstack-planning/skills/state-machine-workflow,not copied yet
 taste-audit,gosuda/The-Dalcom-Skills,plugins/dstack-planning/skills/taste-audit,not copied yet
 deep-research,gosuda/The-Dalcom-Skills,plugins/dstack-research/skills/deep-research,not copied yet
 drift-detect,gosuda/The-Dalcom-Skills,plugins/dstack-research/skills/drift-detect,not copied yet
 github-solution-research,gosuda/The-Dalcom-Skills,plugins/dstack-research/skills/github-solution-research,not copied yet
-how,gosuda/The-Dalcom-Skills,plugins/dstack-research/skills/how,not copied yet
-interrogate,gosuda/The-Dalcom-Skills,plugins/dstack-review/skills/interrogate,not copied yet
-no-hide,gosuda/The-Dalcom-Skills,plugins/dstack-review/skills/no-hide,not copied yet
 perspective-complete-review,gosuda/The-Dalcom-Skills,plugins/dstack-review/skills/perspective-complete-review,not copied yet
 pr-impact-quiz,gosuda/The-Dalcom-Skills,plugins/dstack-review/skills/pr-impact-quiz,not copied yet
 show-review,gosuda/The-Dalcom-Skills,plugins/dstack-review/skills/show-review,not copied yet
 visual-diff-review,gosuda/The-Dalcom-Skills,plugins/dstack-review/skills/visual-diff-review,not copied yet
-append-run-log,gosuda/The-Dalcom-Skills,plugins/dstack-run/skills/append-run-log,not copied yet
 cybernetic-loop,gosuda/The-Dalcom-Skills,plugins/dstack-run/skills/cybernetic-loop,not copied yet
 diagnose-loop-health,gosuda/The-Dalcom-Skills,plugins/dstack-run/skills/diagnose-loop-health,not copied yet
-diamond-task,gosuda/The-Dalcom-Skills,plugins/dstack-run/skills/diamond-task,not copied yet
 enforce-workflow-constraints,gosuda/The-Dalcom-Skills,plugins/dstack-run/skills/enforce-workflow-constraints,not copied yet
 feedback-sweep,gosuda/The-Dalcom-Skills,plugins/dstack-run/skills/feedback-sweep,not copied yet
-figure-it-out,gosuda/The-Dalcom-Skills,plugins/dstack-run/skills/figure-it-out,not copied yet
 goal-prompt-drafting,gosuda/The-Dalcom-Skills,plugins/dstack-run/skills/goal-prompt-drafting,not copied yet
 guardrail-carve-run,gosuda/The-Dalcom-Skills,plugins/dstack-run/skills/guardrail-carve-run,not copied yet
 implement-spec,gosuda/The-Dalcom-Skills,plugins/dstack-run/skills/implement-spec,not copied yet
 partition-scopes-to-subagents,gosuda/The-Dalcom-Skills,plugins/dstack-run/skills/partition-scopes-to-subagents,not copied yet
 schedule-dependency-waves,gosuda/The-Dalcom-Skills,plugins/dstack-run/skills/schedule-dependency-waves,not copied yet
-scheduler,gosuda/The-Dalcom-Skills,plugins/dstack-run/skills/scheduler,not copied yet
 show-me-your-work,gosuda/The-Dalcom-Skills,plugins/dstack-run/skills/show-me-your-work,not copied yet
-size-the-run,gosuda/The-Dalcom-Skills,plugins/dstack-run/skills/size-the-run,not copied yet
-watch-for,gosuda/The-Dalcom-Skills,plugins/dstack-run/skills/watch-for,not copied yet
 watch-for-structured,gosuda/The-Dalcom-Skills,plugins/dstack-run/skills/watch-for-structured,not copied yet
-wizard,gosuda/The-Dalcom-Skills,plugins/dstack-run/skills/wizard,not copied yet
 cargo-workflows,gosuda/The-Dalcom-Skills,plugins/dstack-rust/skills/cargo-workflows,not copied yet
 rust-async-internals,gosuda/The-Dalcom-Skills,plugins/dstack-rust/skills/rust-async-internals,not copied yet
-rust-cross,gosuda/The-Dalcom-Skills,plugins/dstack-rust/skills/rust-cross,not copied yet
 rust-debugging,gosuda/The-Dalcom-Skills,plugins/dstack-rust/skills/rust-debugging,not copied yet
-rust-ffi,gosuda/The-Dalcom-Skills,plugins/dstack-rust/skills/rust-ffi,not copied yet
 rust-security,gosuda/The-Dalcom-Skills,plugins/dstack-rust/skills/rust-security,not copied yet
-rust-unsafe,gosuda/The-Dalcom-Skills,plugins/dstack-rust/skills/rust-unsafe,not copied yet
-rustc-basics,gosuda/The-Dalcom-Skills,plugins/dstack-rust/skills/rustc-basics,not copied yet
 blockchain-vulnerability-scanner,gosuda/The-Dalcom-Skills,plugins/dstack-security/skills/blockchain-vulnerability-scanner,not copied yet
 c-security-review,gosuda/The-Dalcom-Skills,plugins/dstack-security/skills/c-security-review,not copied yet
 codeql-security-analysis,gosuda/The-Dalcom-Skills,plugins/dstack-security/skills/codeql-security-analysis,not copied yet
 function-audit-context-analyzer,gosuda/The-Dalcom-Skills,plugins/dstack-security/skills/function-audit-context-analyzer,not copied yet
-fuzzing,gosuda/The-Dalcom-Skills,plugins/dstack-security/skills/fuzzing,not copied yet
 mermaid-to-proverif,gosuda/The-Dalcom-Skills,plugins/dstack-security/skills/mermaid-to-proverif,not copied yet
 project-findings-onto-graph,gosuda/The-Dalcom-Skills,plugins/dstack-security/skills/project-findings-onto-graph,not copied yet
 security-finding-verification,gosuda/The-Dalcom-Skills,plugins/dstack-security/skills/security-finding-verification,not copied yet
@@ -4882,7 +4536,6 @@ model-challenge,gosuda/The-Dalcom-Skills,plugins/dstack-skills/skills/model-chal
 model-retuning,gosuda/The-Dalcom-Skills,plugins/dstack-skills/skills/model-retuning,not copied yet
 review-plugin-submission,gosuda/The-Dalcom-Skills,plugins/dstack-skills/skills/review-plugin-submission,not copied yet
 browser-testing,gosuda/The-Dalcom-Skills,plugins/dstack-testing/skills/browser-testing,not copied yet
-e2e,gosuda/The-Dalcom-Skills,plugins/dstack-testing/skills/e2e,not copied yet
 gui-testing,gosuda/The-Dalcom-Skills,plugins/dstack-testing/skills/gui-testing,not copied yet
 run-smoke-tests,gosuda/The-Dalcom-Skills,plugins/dstack-testing/skills/run-smoke-tests,not copied yet
 tests-advanced,gosuda/The-Dalcom-Skills,plugins/dstack-testing/skills/tests-advanced,not copied yet
@@ -4896,8 +4549,6 @@ docs-writing,gosuda/The-Dalcom-Skills,plugins/dstack-writing/skills/docs-writing
 good-readme,gosuda/The-Dalcom-Skills,plugins/dstack-writing/skills/good-readme,not copied yet
 humanizer-plain,gosuda/The-Dalcom-Skills,plugins/dstack-writing/skills/humanizer-plain,not copied yet
 humanizer-ste,gosuda/The-Dalcom-Skills,plugins/dstack-writing/skills/humanizer-ste,not copied yet
-proof,gosuda/The-Dalcom-Skills,plugins/dstack-writing/skills/proof,not copied yet
-reorder,gosuda/The-Dalcom-Skills,plugins/dstack-writing/skills/reorder,not copied yet
 rewrite-clean-v0,gosuda/The-Dalcom-Skills,plugins/dstack-writing/skills/rewrite-clean-v0,not copied yet
 rhythmic-taste,gosuda/The-Dalcom-Skills,plugins/dstack-writing/skills/rhythmic-taste,not copied yet
 cc-sdd-new-agent,gotalab/cc-sdd,.agents/skills/cc-sdd-new-agent,not copied yet
@@ -5001,6 +4652,102 @@ artha-scout,gpavan1992/artha-skill,skills/artha-scout,not copied yet
 artha-tax,gpavan1992/artha-skill,skills/artha-tax,not copied yet
 artha-ticker,gpavan1992/artha-skill,skills/artha-ticker,not copied yet
 artha-xray,gpavan1992/artha-skill,skills/artha-xray,not copied yet
+blog.add_links,gpsaggese/helpers,.claude/skills/blog.add_links,SKILL.md has no name or description
+blog.add_visuals,gpsaggese/helpers,.claude/skills/blog.add_visuals,SKILL.md has no name or description
+blog.check_format,gpsaggese/helpers,.claude/skills/blog.check_format,SKILL.md has no name or description
+blog.create_from_notes,gpsaggese/helpers,.claude/skills/blog.create_from_notes,SKILL.md has no name or description
+blog.create_til,gpsaggese/helpers,.claude/skills/blog.create_til,SKILL.md has no name or description
+blog.humanize,gpsaggese/helpers,.claude/skills/blog.humanize,SKILL.md has no name or description
+blog.write_ml_tutorial,gpsaggese/helpers,.claude/skills/blog.write_ml_tutorial,SKILL.md has no name or description
+book.criticize_toc,gpsaggese/helpers,.claude/skills/book.criticize_toc,SKILL.md has no name or description
+book_file.rename,gpsaggese/helpers,.claude/skills/book_file.rename,SKILL.md has no name or description
+book_list.gather_info,gpsaggese/helpers,.claude/skills/book_list.gather_info,SKILL.md has no name or description
+book_map.update,gpsaggese/helpers,.claude/skills/book_map.update,SKILL.md has no name or description
+bookmark.add,gpsaggese/helpers,.claude/skills/bookmark.add,SKILL.md has no name or description
+coding.find_doc,gpsaggese/helpers,.claude/skills/coding.find_doc,SKILL.md has no name or description
+coding.fix_comments,gpsaggese/helpers,.claude/skills/coding.fix_comments,SKILL.md has no name or description
+coding.fix_constants,gpsaggese/helpers,.claude/skills/coding.fix_constants,SKILL.md has no name or description
+coding.fix_dasserts,gpsaggese/helpers,.claude/skills/coding.fix_dasserts,SKILL.md has no name or description
+coding.fix_docstring,gpsaggese/helpers,.claude/skills/coding.fix_docstring,SKILL.md has no name or description
+coding.fix_empty_lines,gpsaggese/helpers,.claude/skills/coding.fix_empty_lines,SKILL.md has no name or description
+coding.fix_from_imports,gpsaggese/helpers,.claude/skills/coding.fix_from_imports,SKILL.md has no name or description
+coding.fix_inline,gpsaggese/helpers,.claude/skills/coding.fix_inline,SKILL.md has no name or description
+coding.fix_param_use,gpsaggese/helpers,.claude/skills/coding.fix_param_use,SKILL.md has no name or description
+coding.fix_pyright,gpsaggese/helpers,.claude/skills/coding.fix_pyright,SKILL.md has no name or description
+coding.fix_type_hints,gpsaggese/helpers,.claude/skills/coding.fix_type_hints,SKILL.md has no name or description
+coding.fix_use_helpers,gpsaggese/helpers,.claude/skills/coding.fix_use_helpers,SKILL.md has no name or description
+coding.rename,gpsaggese/helpers,.claude/skills/coding.rename,SKILL.md has no name or description
+coding.reorg_functions,gpsaggese/helpers,.claude/skills/coding.reorg_functions,SKILL.md has no name or description
+coding_qa.review,gpsaggese/helpers,.claude/skills/coding_qa.review,SKILL.md has no name or description
+demo.create_pictures,gpsaggese/helpers,.claude/skills/demo.create_pictures,SKILL.md has no name or description
+demo.create_script,gpsaggese/helpers,.claude/skills/demo.create_script,SKILL.md has no name or description
+docker.shrink_container,gpsaggese/helpers,.claude/skills/docker.shrink_container,SKILL.md has no name or description
+docs.add_content,gpsaggese/helpers,.claude/skills/docs.add_content,SKILL.md has no name or description
+figure.create_svg,gpsaggese/helpers,.claude/skills/figure.create_svg,SKILL.md has no name or description
+figure.create_tikz,gpsaggese/helpers,.claude/skills/figure.create_tikz,SKILL.md has no name or description
+git.delete,gpsaggese/helpers,.claude/skills/git.delete,SKILL.md has no name or description
+git.merge_conflicts,gpsaggese/helpers,.claude/skills/git.merge_conflicts,SKILL.md has no name or description
+git.move,gpsaggese/helpers,.claude/skills/git.move,SKILL.md has no name or description
+git.rebase,gpsaggese/helpers,.claude/skills/git.rebase,SKILL.md has no name or description
+git.update_references,gpsaggese/helpers,.claude/skills/git.update_references,SKILL.md has no name or description
+github_pr.create_child,gpsaggese/helpers,.claude/skills/github_pr.create_child,SKILL.md has no name or description
+github_pr.describe,gpsaggese/helpers,.claude/skills/github_pr.describe,SKILL.md has no name or description
+github_pr.split_branch,gpsaggese/helpers,.claude/skills/github_pr.split_branch,SKILL.md has no name or description
+graphviz.convert_image,gpsaggese/helpers,.claude/skills/graphviz.convert_image,SKILL.md has no name or description
+gws.use,gpsaggese/helpers,.claude/skills/gws.use,SKILL.md has no name or description
+latex.convert,gpsaggese/helpers,.claude/skills/latex.convert,SKILL.md has no name or description
+markdown.add_summary,gpsaggese/helpers,.claude/skills/markdown.add_summary,SKILL.md has no name or description
+markdown.reduce,gpsaggese/helpers,.claude/skills/markdown.reduce,SKILL.md has no name or description
+markdown.simplify,gpsaggese/helpers,.claude/skills/markdown.simplify,SKILL.md has no name or description
+markdown.summarize,gpsaggese/helpers,.claude/skills/markdown.summarize,SKILL.md has no name or description
+notebook.create_outline,gpsaggese/helpers,.claude/skills/notebook.create_outline,SKILL.md has no name or description
+notebook.fix_logging,gpsaggese/helpers,.claude/skills/notebook.fix_logging,SKILL.md has no name or description
+notebook.fix_packages,gpsaggese/helpers,.claude/skills/notebook.fix_packages,SKILL.md has no name or description
+notebook.split_cells,gpsaggese/helpers,.claude/skills/notebook.split_cells,SKILL.md has no name or description
+paper.fix_figures,gpsaggese/helpers,.claude/skills/paper.fix_figures,SKILL.md has no name or description
+paper.use_style,gpsaggese/helpers,.claude/skills/paper.use_style,SKILL.md has no name or description
+paper.write_draft,gpsaggese/helpers,.claude/skills/paper.write_draft,SKILL.md has no name or description
+paper_rating.rate,gpsaggese/helpers,.claude/skills/paper_rating.rate,SKILL.md has no name or description
+readme_dir.create,gpsaggese/helpers,.claude/skills/readme_dir.create,SKILL.md has no name or description
+readme_file.create,gpsaggese/helpers,.claude/skills/readme_file.create,SKILL.md has no name or description
+related_books.create,gpsaggese/helpers,.claude/skills/related_books.create,SKILL.md has no name or description
+research_idea.format,gpsaggese/helpers,.claude/skills/research_idea.format,SKILL.md has no name or description
+review.create_code_tour,gpsaggese/helpers,.claude/skills/review.create_code_tour,SKILL.md has no name or description
+review.create_demo,gpsaggese/helpers,.claude/skills/review.create_demo,SKILL.md has no name or description
+rules.add,gpsaggese/helpers,.claude/skills/rules.add,SKILL.md has no name or description
+skill.add_architecture,gpsaggese/helpers,.claude/skills/skill.add_architecture,SKILL.md has no name or description
+skill.auto_add,gpsaggese/helpers,.claude/skills/skill.auto_add,SKILL.md has no name or description
+skill.check_refs,gpsaggese/helpers,.claude/skills/skill.check_refs,SKILL.md has no name or description
+skill.improve_text,gpsaggese/helpers,.claude/skills/skill.improve_text,SKILL.md has no name or description
+skill.move_to_rules,gpsaggese/helpers,.claude/skills/skill.move_to_rules,SKILL.md has no name or description
+skill.reorganize_rules,gpsaggese/helpers,.claude/skills/skill.reorganize_rules,SKILL.md has no name or description
+slides.add_references,gpsaggese/helpers,.claude/skills/slides.add_references,SKILL.md has no name or description
+slides.add_visuals,gpsaggese/helpers,.claude/skills/slides.add_visuals,SKILL.md has no name or description
+slides.convert_to_typst,gpsaggese/helpers,.claude/skills/slides.convert_to_typst,SKILL.md has no name or description
+slides.criticize,gpsaggese/helpers,.claude/skills/slides.criticize,SKILL.md has no name or description
+slides.explain,gpsaggese/helpers,.claude/skills/slides.explain,SKILL.md has no name or description
+slides.fix_errors,gpsaggese/helpers,.claude/skills/slides.fix_errors,SKILL.md has no name or description
+slides.fix_formatting,gpsaggese/helpers,.claude/skills/slides.fix_formatting,SKILL.md has no name or description
+slides.fix_rendered_pdf,gpsaggese/helpers,.claude/skills/slides.fix_rendered_pdf,SKILL.md has no name or description
+slides.lint,gpsaggese/helpers,.claude/skills/slides.lint,SKILL.md has no name or description
+slides.reduce_text,gpsaggese/helpers,.claude/skills/slides.reduce_text,SKILL.md has no name or description
+slides.reorganize,gpsaggese/helpers,.claude/skills/slides.reorganize,SKILL.md has no name or description
+slides.review,gpsaggese/helpers,.claude/skills/slides.review,SKILL.md has no name or description
+slides.write,gpsaggese/helpers,.claude/skills/slides.write,SKILL.md has no name or description
+testing.reach_coverage,gpsaggese/helpers,.claude/skills/testing.reach_coverage,SKILL.md has no name or description
+testing.reorder,gpsaggese/helpers,.claude/skills/testing.reorder,SKILL.md has no name or description
+text.convert_to_latex,gpsaggese/helpers,.claude/skills/text.convert_to_latex,SKILL.md has no name or description
+text.criticize,gpsaggese/helpers,.claude/skills/text.criticize,SKILL.md has no name or description
+text.explain,gpsaggese/helpers,.claude/skills/text.explain,SKILL.md has no name or description
+text.extract_ideas,gpsaggese/helpers,.claude/skills/text.extract_ideas,SKILL.md has no name or description
+text.humanize,gpsaggese/helpers,.claude/skills/text.humanize,SKILL.md has no name or description
+text.merge_content_into,gpsaggese/helpers,.claude/skills/text.merge_content_into,SKILL.md has no name or description
+text.merge_files,gpsaggese/helpers,.claude/skills/text.merge_files,SKILL.md has no name or description
+todo.move_done,gpsaggese/helpers,.claude/skills/todo.move_done,SKILL.md has no name or description
+todo.move_to_reorg,gpsaggese/helpers,.claude/skills/todo.move_to_reorg,SKILL.md has no name or description
+todo.reorg_headers,gpsaggese/helpers,.claude/skills/todo.reorg_headers,SKILL.md has no name or description
+todo.reorg_in_progress,gpsaggese/helpers,.claude/skills/todo.reorg_in_progress,SKILL.md has no name or description
+vc_pitch.write_slides,gpsaggese/helpers,.claude/skills/vc_pitch.write_slides,SKILL.md has no name or description
 context,gptme/gptme-cc-plugin,skills/context,not copied yet
 review,gptme/gptme-cc-plugin,skills/review,not copied yet
 run,gptme/gptme-cc-plugin,skills/run,not copied yet
@@ -5490,11 +5237,8 @@ login,greenpolo/cc-multi-cli-plugin,plugins/multi-core/skills/login,not copied y
 setup,greenpolo/cc-multi-cli-plugin,plugins/multi-core/skills/setup,not copied yet
 uninstall,greenpolo/cc-multi-cli-plugin,plugins/multi-core/skills/uninstall,not copied yet
 archlens-postgres,greenstevester/archlens-postgres,skills/archlens-postgres,not copied yet
-beta,greenstevester/fastlane-skill,skills/beta,not copied yet
 match,greenstevester/fastlane-skill,skills/match,not copied yet
 release,greenstevester/fastlane-skill,skills/release,not copied yet
-setup-fastlane,greenstevester/fastlane-skill,skills/setup-fastlane,not copied yet
-snapshot,greenstevester/fastlane-skill,skills/snapshot,not copied yet
 review,gregkozakiewicz/roast-my-design-system,skills/review,not copied yet
 roast-my-design-system,gregkozakiewicz/roast-my-design-system,skills/roast-my-design-system,not copied yet
 a11y-audit,greglas75/zuvo,skills/a11y-audit,not copied yet
@@ -5665,8 +5409,6 @@ gt-list-builder,Growth-Today/claude-skills,gt-list-builder,not copied yet
 gt-meta-ads,Growth-Today/claude-skills,gt-meta-ads,not copied yet
 gt-n8n-builder,Growth-Today/claude-skills,gt-n8n-builder,not copied yet
 gt-salesforce-admin,Growth-Today/claude-skills,gt-salesforce-admin,not copied yet
-ads,growthack88/growth-marketing-os,skills/ads,not copied yet
-analytics-measurement,growthack88/growth-marketing-os,skills/analytics-measurement,not copied yet
 arabic-copy-localizer,growthack88/growth-marketing-os,skills/arabic-copy-localizer,not copied yet
 benchmark-analyst,growthack88/growth-marketing-os,skills/benchmark-analyst,not copied yet
 cod-operations-analyst,growthack88/growth-marketing-os,skills/cod-operations-analyst,not copied yet
@@ -5681,19 +5423,10 @@ positioning-messaging-framework,growthack88/growth-marketing-os,skills/community
 programmatic-seo,growthack88/growth-marketing-os,skills/community/programmatic-seo,not copied yet
 voice-of-customer-synthesis,growthack88/growth-marketing-os,skills/community/voice-of-customer-synthesis,not copied yet
 win-loss,growthack88/growth-marketing-os,skills/community/win-loss,not copied yet
-content-studio,growthack88/growth-marketing-os,skills/content-studio,not copied yet
 conversion-copywriter,growthack88/growth-marketing-os,skills/conversion-copywriter,not copied yet
-cro-audit,growthack88/growth-marketing-os,skills/cro-audit,not copied yet
-customer-research,growthack88/growth-marketing-os,skills/customer-research,not copied yet
 experiment-coach,growthack88/growth-marketing-os,skills/experiment-coach,not copied yet
 funnel-decomposition,growthack88/growth-marketing-os,skills/funnel-decomposition,not copied yet
-growth-context,growthack88/growth-marketing-os,skills/growth-context,not copied yet
-growth-strategist,growthack88/growth-marketing-os,skills/growth-strategist,not copied yet
-growth-strategy,growthack88/growth-marketing-os,skills/growth-strategy,not copied yet
-lifecycle-retention,growthack88/growth-marketing-os,skills/lifecycle-retention,not copied yet
 mena-ads,growthack88/growth-marketing-os,skills/mena-ads,not copied yet
-offer-lab,growthack88/growth-marketing-os,skills/offer-lab,not copied yet
-partner-map,growthack88/growth-marketing-os,skills/partner-map,not copied yet
 performance-media-buyer,growthack88/growth-marketing-os,skills/performance-media-buyer,not copied yet
 analytics,growthbook/skills,skills/analytics,not copied yet
 experiments,growthbook/skills,skills/experiments,not copied yet
@@ -5975,268 +5708,22 @@ remotion-motion,GTKottman/mortiflix-oss,pipelines/_shared/skills/remotion-motion
 transition-board,GTKottman/mortiflix-oss,pipelines/_shared/skills/transition-board,not copied yet
 voiceover,GTKottman/mortiflix-oss,pipelines/_shared/skills/voiceover,not copied yet
 mortiflix,GTKottman/mortiflix-oss,plugin/skills/mortiflix,not copied yet
-account-tiering,gtmagents/gtm-agents,plugins/abm-orchestration/skills/account-tiering,not copied yet
-personalization,gtmagents/gtm-agents,plugins/abm-orchestration/skills/personalization,not copied yet
-signal-intel,gtmagents/gtm-agents,plugins/abm-orchestration/skills/signal-intel,not copied yet
-account-health-framework,gtmagents/gtm-agents,plugins/account-management/skills/account-health-framework,not copied yet
-exec-briefing,gtmagents/gtm-agents,plugins/account-management/skills/exec-briefing,not copied yet
-expansion-playbook,gtmagents/gtm-agents,plugins/account-management/skills/expansion-playbook,not copied yet
-success-planning-framework,gtmagents/gtm-agents,plugins/account-management/skills/success-planning-framework,not copied yet
-instrumentation,gtmagents/gtm-agents,plugins/analytics-pipeline-orchestration/skills/instrumentation,not copied yet
 quality-gates,gtmagents/gtm-agents,plugins/analytics-pipeline-orchestration/skills/quality-gates,not copied yet
-visualization-patterns,gtmagents/gtm-agents,plugins/analytics-pipeline-orchestration/skills/visualization-patterns,not copied yet
-board-readiness-kit,gtmagents/gtm-agents,plugins/b2b-saas/skills/board-readiness-kit,not copied yet
-land-adopt-expand-blueprint,gtmagents/gtm-agents,plugins/b2b-saas/skills/land-adopt-expand-blueprint,not copied yet
-usage-to-value-map,gtmagents/gtm-agents,plugins/b2b-saas/skills/usage-to-value-map,not copied yet
-vertical-solution-templates,gtmagents/gtm-agents,plugins/b2b-saas/skills/vertical-solution-templates,not copied yet
-brand-governance-os,gtmagents/gtm-agents,plugins/brand-strategy/skills/brand-governance-os,not copied yet
-brand-measurement-dashboard,gtmagents/gtm-agents,plugins/brand-strategy/skills/brand-measurement-dashboard,not copied yet
-brand-narrative-playbook,gtmagents/gtm-agents,plugins/brand-strategy/skills/brand-narrative-playbook,not copied yet
-brand-voice-glossary,gtmagents/gtm-agents,plugins/brand-strategy/skills/brand-voice-glossary,not copied yet
-experience-system-blueprint,gtmagents/gtm-agents,plugins/brand-strategy/skills/experience-system-blueprint,not copied yet
-dashboard-playbook,gtmagents/gtm-agents,plugins/business-intelligence/skills/dashboard-playbook,not copied yet
-data-contract-framework,gtmagents/gtm-agents,plugins/business-intelligence/skills/data-contract-framework,not copied yet
-executive-kpi-briefings,gtmagents/gtm-agents,plugins/business-intelligence/skills/executive-kpi-briefings,not copied yet
-metric-governance-kit,gtmagents/gtm-agents,plugins/business-intelligence/skills/metric-governance-kit,not copied yet
-campaign-planning,gtmagents/gtm-agents,plugins/campaign-orchestration/skills/campaign-planning,not copied yet
-channel-integration,gtmagents/gtm-agents,plugins/campaign-orchestration/skills/channel-integration,not copied yet
-performance-tracking,gtmagents/gtm-agents,plugins/campaign-orchestration/skills/performance-tracking,not copied yet
-champion-engagement-system,gtmagents/gtm-agents,plugins/community-building/skills/champion-engagement-system,not copied yet
-closed-loop-community-playbook,gtmagents/gtm-agents,plugins/community-building/skills/closed-loop-community-playbook,not copied yet
-community-insight-taxonomy,gtmagents/gtm-agents,plugins/community-building/skills/community-insight-taxonomy,not copied yet
-community-kpi-dashboard,gtmagents/gtm-agents,plugins/community-building/skills/community-kpi-dashboard,not copied yet
-community-program-matrix,gtmagents/gtm-agents,plugins/community-building/skills/community-program-matrix,not copied yet
-moderation-safety-playbook,gtmagents/gtm-agents,plugins/community-building/skills/moderation-safety-playbook,not copied yet
-community-ops,gtmagents/gtm-agents,plugins/community-orchestration/skills/community-ops,not copied yet
-escalation,gtmagents/gtm-agents,plugins/community-orchestration/skills/escalation,not copied yet
 sentiment-analysis,gtmagents/gtm-agents,plugins/community-orchestration/skills/sentiment-analysis,not copied yet
-battlecard-library,gtmagents/gtm-agents,plugins/competitive-intelligence/skills/battlecard-library,not copied yet
-executive-briefing-kit,gtmagents/gtm-agents,plugins/competitive-intelligence/skills/executive-briefing-kit,not copied yet
-market-signal-tracker,gtmagents/gtm-agents,plugins/competitive-intelligence/skills/market-signal-tracker,not copied yet
-win-loss-dataset,gtmagents/gtm-agents,plugins/competitive-intelligence/skills/win-loss-dataset,not copied yet
-case-studies,gtmagents/gtm-agents,plugins/content-marketing/skills/case-studies,not copied yet
-editorial-ops,gtmagents/gtm-agents,plugins/content-marketing/skills/editorial-ops,not copied yet
-seo-writing,gtmagents/gtm-agents,plugins/content-marketing/skills/seo-writing,not copied yet
-storytelling,gtmagents/gtm-agents,plugins/content-marketing/skills/storytelling,not copied yet
-thought-leadership,gtmagents/gtm-agents,plugins/content-marketing/skills/thought-leadership,not copied yet
-webinars,gtmagents/gtm-agents,plugins/content-marketing/skills/webinars,not copied yet
-whitepapers,gtmagents/gtm-agents,plugins/content-marketing/skills/whitepapers,not copied yet
-asset-tracking,gtmagents/gtm-agents,plugins/content-pipeline-orchestration/skills/asset-tracking,not copied yet
-distribution-checklist,gtmagents/gtm-agents,plugins/content-pipeline-orchestration/skills/distribution-checklist,not copied yet
-editorial-calendar,gtmagents/gtm-agents,plugins/content-pipeline-orchestration/skills/editorial-calendar,not copied yet
-cold-email-personalization,gtmagents/gtm-agents,plugins/copywriting/skills/cold-email-personalization,not copied yet
-message-architecture,gtmagents/gtm-agents,plugins/copywriting/skills/message-architecture,not copied yet
-offer-testing,gtmagents/gtm-agents,plugins/copywriting/skills/offer-testing,not copied yet
-voice-guidelines,gtmagents/gtm-agents,plugins/copywriting/skills/voice-guidelines,not copied yet
-advocate-sourcing,gtmagents/gtm-agents,plugins/customer-advocacy-orchestration/skills/advocate-sourcing,not copied yet
 reference-ops,gtmagents/gtm-agents,plugins/customer-advocacy-orchestration/skills/reference-ops,not copied yet
 storytelling,gtmagents/gtm-agents,plugins/customer-advocacy-orchestration/skills/storytelling,not copied yet
-activation-map,gtmagents/gtm-agents,plugins/customer-analytics/skills/activation-map,not copied yet
-retention-dashboard,gtmagents/gtm-agents,plugins/customer-analytics/skills/retention-dashboard,not copied yet
-save-play-library,gtmagents/gtm-agents,plugins/customer-analytics/skills/save-play-library,not copied yet
-segmentation-framework,gtmagents/gtm-agents,plugins/customer-analytics/skills/segmentation-framework,not copied yet
-insight-synthesis,gtmagents/gtm-agents,plugins/customer-feedback-orchestration/skills/insight-synthesis,not copied yet
-stakeholder-ops,gtmagents/gtm-agents,plugins/customer-feedback-orchestration/skills/stakeholder-ops,not copied yet
-survey-design,gtmagents/gtm-agents,plugins/customer-feedback-orchestration/skills/survey-design,not copied yet
 governance,gtmagents/gtm-agents,plugins/customer-journey-orchestration/skills/governance,not copied yet
-journey-mapping,gtmagents/gtm-agents,plugins/customer-journey-orchestration/skills/journey-mapping,not copied yet
 voice-of-customer,gtmagents/gtm-agents,plugins/customer-journey-orchestration/skills/voice-of-customer,not copied yet
-advocacy-programs,gtmagents/gtm-agents,plugins/customer-marketing/skills/advocacy-programs,not copied yet
-customer-insights,gtmagents/gtm-agents,plugins/customer-marketing/skills/customer-insights,not copied yet
-expansion-plays,gtmagents/gtm-agents,plugins/customer-marketing/skills/expansion-plays,not copied yet
-adoption-playbook,gtmagents/gtm-agents,plugins/customer-success/skills/adoption-playbook,not copied yet
-executive-ebr-kit,gtmagents/gtm-agents,plugins/customer-success/skills/executive-ebr-kit,not copied yet
-risk-scoring-framework,gtmagents/gtm-agents,plugins/customer-success/skills/risk-scoring-framework,not copied yet
-sentiment-feedback-loop,gtmagents/gtm-agents,plugins/customer-success/skills/sentiment-feedback-loop,not copied yet
-data-sourcing,gtmagents/gtm-agents,plugins/data-enrichment-master/skills/data-sourcing,not copied yet
-firmographic-analysis,gtmagents/gtm-agents,plugins/data-enrichment-master/skills/firmographic-analysis,not copied yet
-identity-resolution,gtmagents/gtm-agents,plugins/data-signal-enrichment/skills/identity-resolution,not copied yet
-provider-scorecard,gtmagents/gtm-agents,plugins/data-signal-enrichment/skills/provider-scorecard,not copied yet
-signal-taxonomy,gtmagents/gtm-agents,plugins/data-signal-enrichment/skills/signal-taxonomy,not copied yet
-validation-rulebook,gtmagents/gtm-agents,plugins/data-signal-enrichment/skills/validation-rulebook,not copied yet
-waterfall-blueprint,gtmagents/gtm-agents,plugins/data-signal-enrichment/skills/waterfall-blueprint,not copied yet
-brand-governance,gtmagents/gtm-agents,plugins/design-creative/skills/brand-governance,not copied yet
-creative-brief-framework,gtmagents/gtm-agents,plugins/design-creative/skills/creative-brief-framework,not copied yet
-creative-qa-checklist,gtmagents/gtm-agents,plugins/design-creative/skills/creative-qa-checklist,not copied yet
-enablement-kit,gtmagents/gtm-agents,plugins/design-creative/skills/enablement-kit,not copied yet
-mood-board-builder,gtmagents/gtm-agents,plugins/design-creative/skills/mood-board-builder,not copied yet
-production-playbook,gtmagents/gtm-agents,plugins/design-creative/skills/production-playbook,not copied yet
-conversion-diagnostic-kit,gtmagents/gtm-agents,plugins/e-commerce/skills/conversion-diagnostic-kit,not copied yet
-merchandising-blueprint,gtmagents/gtm-agents,plugins/e-commerce/skills/merchandising-blueprint,not copied yet
-retention-ltv-playbook,gtmagents/gtm-agents,plugins/e-commerce/skills/retention-ltv-playbook,not copied yet
-site-performance-watch,gtmagents/gtm-agents,plugins/e-commerce/skills/site-performance-watch,not copied yet
-community-advocacy-toolkit,gtmagents/gtm-agents,plugins/edtech-growth/skills/community-advocacy-toolkit,not copied yet
-curriculum-alignment-kit,gtmagents/gtm-agents,plugins/edtech-growth/skills/curriculum-alignment-kit,not copied yet
-enrollment-persona-playbook,gtmagents/gtm-agents,plugins/edtech-growth/skills/enrollment-persona-playbook,not copied yet
-student-success-scorecard,gtmagents/gtm-agents,plugins/edtech-growth/skills/student-success-scorecard,not copied yet
-ab-testing,gtmagents/gtm-agents,plugins/email-marketing/skills/ab-testing,not copied yet
-deliverability-ops,gtmagents/gtm-agents,plugins/email-marketing/skills/deliverability-ops,not copied yet
-drip-campaigns,gtmagents/gtm-agents,plugins/email-marketing/skills/drip-campaigns,not copied yet
-segmentation,gtmagents/gtm-agents,plugins/email-marketing/skills/segmentation,not copied yet
-cadence-design,gtmagents/gtm-agents,plugins/email-sequence-orchestration/skills/cadence-design,not copied yet
-qa-gates,gtmagents/gtm-agents,plugins/email-sequence-orchestration/skills/qa-gates,not copied yet
-cxo-briefing-kit,gtmagents/gtm-agents,plugins/enterprise-sales/skills/cxo-briefing-kit,not copied yet
-procurement-playbook,gtmagents/gtm-agents,plugins/enterprise-sales/skills/procurement-playbook,not copied yet
-pursuit-governance,gtmagents/gtm-agents,plugins/enterprise-sales/skills/pursuit-governance,not copied yet
-risk-register,gtmagents/gtm-agents,plugins/enterprise-sales/skills/risk-register,not copied yet
-value-story-framework,gtmagents/gtm-agents,plugins/enterprise-sales/skills/value-story-framework,not copied yet
-event-briefs,gtmagents/gtm-agents,plugins/event-marketing/skills/event-briefs,not copied yet
-field-playbooks,gtmagents/gtm-agents,plugins/event-marketing/skills/field-playbooks,not copied yet
-program-ops,gtmagents/gtm-agents,plugins/event-marketing/skills/program-ops,not copied yet
-compliance-statement-library,gtmagents/gtm-agents,plugins/financial-services/skills/compliance-statement-library,not copied yet
-customer-trust-dashboard,gtmagents/gtm-agents,plugins/financial-services/skills/customer-trust-dashboard,not copied yet
-financial-product-blueprint,gtmagents/gtm-agents,plugins/financial-services/skills/financial-product-blueprint,not copied yet
-regulator-briefing-playbook,gtmagents/gtm-agents,plugins/financial-services/skills/regulator-briefing-playbook,not copied yet
-experiment-design-kit,gtmagents/gtm-agents,plugins/growth-experiments/skills/experiment-design-kit,not copied yet
-guardrail-scorecard,gtmagents/gtm-agents,plugins/growth-experiments/skills/guardrail-scorecard,not copied yet
-hypothesis-library,gtmagents/gtm-agents,plugins/growth-experiments/skills/hypothesis-library,not copied yet
-clinical-proof-library,gtmagents/gtm-agents,plugins/healthcare-marketing/skills/clinical-proof-library,not copied yet
-compliance-briefing-kit,gtmagents/gtm-agents,plugins/healthcare-marketing/skills/compliance-briefing-kit,not copied yet
-patient-journey-mapping,gtmagents/gtm-agents,plugins/healthcare-marketing/skills/patient-journey-mapping,not copied yet
-regulatory-review-checklist,gtmagents/gtm-agents,plugins/healthcare-marketing/skills/regulatory-review-checklist,not copied yet
-outbound-plays,gtmagents/gtm-agents,plugins/intent-signal-orchestration/skills/outbound-plays,not copied yet
-signal-scoring,gtmagents/gtm-agents,plugins/intent-signal-orchestration/skills/signal-scoring,not copied yet
-suppression-logic,gtmagents/gtm-agents,plugins/intent-signal-orchestration/skills/suppression-logic,not copied yet
-lifecycle-cadence,gtmagents/gtm-agents,plugins/lead-nurture-orchestration/skills/lifecycle-cadence,not copied yet
-nurture-testing,gtmagents/gtm-agents,plugins/lead-nurture-orchestration/skills/nurture-testing,not copied yet
-personalization-logic,gtmagents/gtm-agents,plugins/lead-nurture-orchestration/skills/personalization-logic,not copied yet
-loyalty-modeling,gtmagents/gtm-agents,plugins/loyalty-lifecycle-orchestration/skills/loyalty-modeling,not copied yet
-member-insights,gtmagents/gtm-agents,plugins/loyalty-lifecycle-orchestration/skills/member-insights,not copied yet
-reward-ops,gtmagents/gtm-agents,plugins/loyalty-lifecycle-orchestration/skills/reward-ops,not copied yet
-account-based-blueprint,gtmagents/gtm-agents,plugins/manufacturing-sales/skills/account-based-blueprint,not copied yet
-deal-health-dashboard,gtmagents/gtm-agents,plugins/manufacturing-sales/skills/deal-health-dashboard,not copied yet
-partner-integration-kit,gtmagents/gtm-agents,plugins/manufacturing-sales/skills/partner-integration-kit,not copied yet
-technical-bid-library,gtmagents/gtm-agents,plugins/manufacturing-sales/skills/technical-bid-library,not copied yet
-insights-repository-kit,gtmagents/gtm-agents,plugins/market-research/skills/insights-repository-kit,not copied yet
-market-scenario-modeler,gtmagents/gtm-agents,plugins/market-research/skills/market-scenario-modeler,not copied yet
-participant-operations-hub,gtmagents/gtm-agents,plugins/market-research/skills/participant-operations-hub,not copied yet
-research-brief-blueprint,gtmagents/gtm-agents,plugins/market-research/skills/research-brief-blueprint,not copied yet
-attribution-playbook,gtmagents/gtm-agents,plugins/marketing-analytics/skills/attribution-playbook,not copied yet
-channel-pacing-guardrails,gtmagents/gtm-agents,plugins/marketing-analytics/skills/channel-pacing-guardrails,not copied yet
-exec-dashboard-blueprint,gtmagents/gtm-agents,plugins/marketing-analytics/skills/exec-dashboard-blueprint,not copied yet
-roi-benchmark-library,gtmagents/gtm-agents,plugins/marketing-analytics/skills/roi-benchmark-library,not copied yet
-data-governance,gtmagents/gtm-agents,plugins/marketing-automation/skills/data-governance,not copied yet
-lifecycle-mapping,gtmagents/gtm-agents,plugins/marketing-automation/skills/lifecycle-mapping,not copied yet
-workflow-testing,gtmagents/gtm-agents,plugins/marketing-automation/skills/workflow-testing,not copied yet
-budget-optimization,gtmagents/gtm-agents,plugins/paid-media/skills/budget-optimization,not copied yet
-campaign-architecture,gtmagents/gtm-agents,plugins/paid-media/skills/campaign-architecture,not copied yet
-creative-variants,gtmagents/gtm-agents,plugins/paid-media/skills/creative-variants,not copied yet
-asset-approval,gtmagents/gtm-agents,plugins/partner-co-marketing-orchestration/skills/asset-approval,not copied yet
-attribution,gtmagents/gtm-agents,plugins/partner-co-marketing-orchestration/skills/attribution,not copied yet
-co-branding,gtmagents/gtm-agents,plugins/partner-co-marketing-orchestration/skills/co-branding,not copied yet
-co-marketing-governance,gtmagents/gtm-agents,plugins/partnership-development/skills/co-marketing-governance,not copied yet
-joint-solution-blueprint,gtmagents/gtm-agents,plugins/partnership-development/skills/joint-solution-blueprint,not copied yet
-partner-ecosystem-map,gtmagents/gtm-agents,plugins/partnership-development/skills/partner-ecosystem-map,not copied yet
-partner-revenue-desk,gtmagents/gtm-agents,plugins/partnership-development/skills/partner-revenue-desk,not copied yet
-content-variants,gtmagents/gtm-agents,plugins/personalization-engine/skills/content-variants,not copied yet
-decision-trees,gtmagents/gtm-agents,plugins/personalization-engine/skills/decision-trees,not copied yet
-governance,gtmagents/gtm-agents,plugins/personalization-engine/skills/governance,not copied yet
-crisis-playbooks,gtmagents/gtm-agents,plugins/pr-communications/skills/crisis-playbooks,not copied yet
-media-database,gtmagents/gtm-agents,plugins/pr-communications/skills/media-database,not copied yet
-messaging-frameworks,gtmagents/gtm-agents,plugins/pr-communications/skills/messaging-frameworks,not copied yet
-elasticity-lab,gtmagents/gtm-agents,plugins/pricing-strategy/skills/elasticity-lab,not copied yet
-enablement-kit,gtmagents/gtm-agents,plugins/pricing-strategy/skills/enablement-kit,not copied yet
-packaging-framework,gtmagents/gtm-agents,plugins/pricing-strategy/skills/packaging-framework,not copied yet
-pricing-governance,gtmagents/gtm-agents,plugins/pricing-strategy/skills/pricing-governance,not copied yet
-value-messaging,gtmagents/gtm-agents,plugins/pricing-strategy/skills/value-messaging,not copied yet
-launch-tiering,gtmagents/gtm-agents,plugins/product-launch-orchestration/skills/launch-tiering,not copied yet
-risk-playbooks,gtmagents/gtm-agents,plugins/product-launch-orchestration/skills/risk-playbooks,not copied yet
-war-room-ops,gtmagents/gtm-agents,plugins/product-launch-orchestration/skills/war-room-ops,not copied yet
-in-app-messaging-kit,gtmagents/gtm-agents,plugins/product-led-growth/skills/in-app-messaging-kit,not copied yet
-onboarding-blueprint,gtmagents/gtm-agents,plugins/product-led-growth/skills/onboarding-blueprint,not copied yet
-pql-framework,gtmagents/gtm-agents,plugins/product-led-growth/skills/pql-framework,not copied yet
-usage-health-scorecard,gtmagents/gtm-agents,plugins/product-led-growth/skills/usage-health-scorecard,not copied yet
-competitive-intel,gtmagents/gtm-agents,plugins/product-marketing/skills/competitive-intel,not copied yet
-launch-plays,gtmagents/gtm-agents,plugins/product-marketing/skills/launch-plays,not copied yet
-positioning,gtmagents/gtm-agents,plugins/product-marketing/skills/positioning,not copied yet
-fraud-detection,gtmagents/gtm-agents,plugins/referral-program-orchestration/skills/fraud-detection,not copied yet
-incentive-design,gtmagents/gtm-agents,plugins/referral-program-orchestration/skills/incentive-design,not copied yet
-partner-ops,gtmagents/gtm-agents,plugins/referral-program-orchestration/skills/partner-ops,not copied yet
-deal-desk,gtmagents/gtm-agents,plugins/renewal-orchestration/skills/deal-desk,not copied yet
-escalation-framework,gtmagents/gtm-agents,plugins/renewal-orchestration/skills/escalation-framework,not copied yet
-renewal-playbooks,gtmagents/gtm-agents,plugins/renewal-orchestration/skills/renewal-playbooks,not copied yet
-cohort-analysis,gtmagents/gtm-agents,plugins/revenue-analytics/skills/cohort-analysis,not copied yet
-deal-quality-model,gtmagents/gtm-agents,plugins/revenue-analytics/skills/deal-quality-model,not copied yet
-exec-briefing-kit,gtmagents/gtm-agents,plugins/revenue-analytics/skills/exec-briefing-kit,not copied yet
-revenue-health-dashboard,gtmagents/gtm-agents,plugins/revenue-analytics/skills/revenue-health-dashboard,not copied yet
-executive-briefs,gtmagents/gtm-agents,plugins/revenue-forecasting-pipeline/skills/executive-briefs,not copied yet
-forecast-modeling,gtmagents/gtm-agents,plugins/revenue-forecasting-pipeline/skills/forecast-modeling,not copied yet
-variance-analysis,gtmagents/gtm-agents,plugins/revenue-forecasting-pipeline/skills/variance-analysis,not copied yet
-call-analysis-framework,gtmagents/gtm-agents,plugins/sales-calls/skills/call-analysis-framework,not copied yet
-call-brief-framework,gtmagents/gtm-agents,plugins/sales-calls/skills/call-brief-framework,not copied yet
-call-review-kit,gtmagents/gtm-agents,plugins/sales-calls/skills/call-review-kit,not copied yet
-meddic-checklist,gtmagents/gtm-agents,plugins/sales-calls/skills/meddic-checklist,not copied yet
-persona-intel,gtmagents/gtm-agents,plugins/sales-calls/skills/persona-intel,not copied yet
-call-highlights,gtmagents/gtm-agents,plugins/sales-coaching/skills/call-highlights,not copied yet
-coaching-framework,gtmagents/gtm-agents,plugins/sales-coaching/skills/coaching-framework,not copied yet
-reinforcement-drills,gtmagents/gtm-agents,plugins/sales-coaching/skills/reinforcement-drills,not copied yet
-battlecard-system,gtmagents/gtm-agents,plugins/sales-enablement/skills/battlecard-system,not copied yet
 messaging-framework,gtmagents/gtm-agents,plugins/sales-enablement/skills/messaging-framework,not copied yet
-reinforcement-loop,gtmagents/gtm-agents,plugins/sales-enablement/skills/reinforcement-loop,not copied yet
-enablement-kit,gtmagents/gtm-agents,plugins/sales-handoff-orchestration/skills/enablement-kit,not copied yet
-routing-logic,gtmagents/gtm-agents,plugins/sales-handoff-orchestration/skills/routing-logic,not copied yet
-sla-tracking,gtmagents/gtm-agents,plugins/sales-handoff-orchestration/skills/sla-tracking,not copied yet
-capacity-modeling,gtmagents/gtm-agents,plugins/sales-operations/skills/capacity-modeling,not copied yet
-comp-mechanics,gtmagents/gtm-agents,plugins/sales-operations/skills/comp-mechanics,not copied yet
-quota-health,gtmagents/gtm-agents,plugins/sales-operations/skills/quota-health,not copied yet
-roe-governance,gtmagents/gtm-agents,plugins/sales-operations/skills/roe-governance,not copied yet
-territory-optimization,gtmagents/gtm-agents,plugins/sales-operations/skills/territory-optimization,not copied yet
-crm-hygiene,gtmagents/gtm-agents,plugins/sales-pipeline/skills/crm-hygiene,not copied yet
-deal-review,gtmagents/gtm-agents,plugins/sales-pipeline/skills/deal-review,not copied yet
-forecast-discipline,gtmagents/gtm-agents,plugins/sales-pipeline/skills/forecast-discipline,not copied yet
-cold-outreach,gtmagents/gtm-agents,plugins/sales-prospecting/skills/cold-outreach,not copied yet
-discovery-calls,gtmagents/gtm-agents,plugins/sales-prospecting/skills/discovery-calls,not copied yet
-lead-qualification,gtmagents/gtm-agents,plugins/sales-prospecting/skills/lead-qualification,not copied yet
-objection-handling,gtmagents/gtm-agents,plugins/sales-prospecting/skills/objection-handling,not copied yet
-social-selling,gtmagents/gtm-agents,plugins/sales-prospecting/skills/social-selling,not copied yet
-diagnostics,gtmagents/gtm-agents,plugins/seo-workflow-orchestration/skills/diagnostics,not copied yet
-keyword-strategy,gtmagents/gtm-agents,plugins/seo-workflow-orchestration/skills/keyword-strategy,not copied yet
-publishing-process,gtmagents/gtm-agents,plugins/seo-workflow-orchestration/skills/publishing-process,not copied yet
-keyword-research,gtmagents/gtm-agents,plugins/seo/skills/keyword-research,not copied yet
-on-page,gtmagents/gtm-agents,plugins/seo/skills/on-page,not copied yet
-technical-seo,gtmagents/gtm-agents,plugins/seo/skills/technical-seo,not copied yet
-channel-roadmap-kit,gtmagents/gtm-agents,plugins/social-media-marketing/skills/channel-roadmap-kit,not copied yet
-community-sentiment-dashboard,gtmagents/gtm-agents,plugins/social-media-marketing/skills/community-sentiment-dashboard,not copied yet
-creative-iteration-playbook,gtmagents/gtm-agents,plugins/social-media-marketing/skills/creative-iteration-playbook,not copied yet
-social-calendar-system,gtmagents/gtm-agents,plugins/social-media-marketing/skills/social-calendar-system,not copied yet
-community-engagement,gtmagents/gtm-agents,plugins/social-media/skills/community-engagement,not copied yet
-platform-frameworks,gtmagents/gtm-agents,plugins/social-media/skills/platform-frameworks,not copied yet
-trend-research,gtmagents/gtm-agents,plugins/social-media/skills/trend-research,not copied yet
-brand-guardrails,gtmagents/gtm-agents,plugins/social-scheduler-orchestration/skills/brand-guardrails,not copied yet
-calendar-governance,gtmagents/gtm-agents,plugins/social-scheduler-orchestration/skills/calendar-governance,not copied yet
-performance-metrics,gtmagents/gtm-agents,plugins/social-scheduler-orchestration/skills/performance-metrics,not copied yet
-api-style-guide,gtmagents/gtm-agents,plugins/technical-writing/skills/api-style-guide,not copied yet
-doc-requirements-matrix,gtmagents/gtm-agents,plugins/technical-writing/skills/doc-requirements-matrix,not copied yet
-quality-review-checklist,gtmagents/gtm-agents,plugins/technical-writing/skills/quality-review-checklist,not copied yet
-versioning-dashboard,gtmagents/gtm-agents,plugins/technical-writing/skills/versioning-dashboard,not copied yet
-distribution-analytics,gtmagents/gtm-agents,plugins/video-marketing/skills/distribution-analytics,not copied yet
-production-ops,gtmagents/gtm-agents,plugins/video-marketing/skills/production-ops,not copied yet
-scriptwriting,gtmagents/gtm-agents,plugins/video-marketing/skills/scriptwriting,not copied yet
-advocacy-roster-system,gtmagents/gtm-agents,plugins/voice-of-customer/skills/advocacy-roster-system,not copied yet
-closed-loop-playbook,gtmagents/gtm-agents,plugins/voice-of-customer/skills/closed-loop-playbook,not copied yet
-customer-feedback-taxonomy,gtmagents/gtm-agents,plugins/voice-of-customer/skills/customer-feedback-taxonomy,not copied yet
-signal-correlation-workbench,gtmagents/gtm-agents,plugins/voice-of-customer/skills/signal-correlation-workbench,not copied yet
-engagement-analytics,gtmagents/gtm-agents,plugins/webinar-automation/skills/engagement-analytics,not copied yet
-registration-ops,gtmagents/gtm-agents,plugins/webinar-automation/skills/registration-ops,not copied yet
-webinar-design,gtmagents/gtm-agents,plugins/webinar-automation/skills/webinar-design,not copied yet
-agentic-workflow-doctor,gtrabanco/agentic-workflow,skills/agentic-workflow-doctor,not copied yet
 audit-docs,gtrabanco/agentic-workflow,skills/audit-docs,not copied yet
 audit-pr,gtrabanco/agentic-workflow,skills/audit-pr,not copied yet
-author-issues,gtrabanco/agentic-workflow,skills/author-issues,not copied yet
-aw-apply,gtrabanco/agentic-workflow,skills/aw-apply,not copied yet
-aw-doctor,gtrabanco/agentic-workflow,skills/aw-doctor,not copied yet
-aw-review,gtrabanco/agentic-workflow,skills/aw-review,not copied yet
-batch-scheduler,gtrabanco/agentic-workflow,skills/batch-scheduler,not copied yet
 discover-repository-state,gtrabanco/agentic-workflow,skills/discover-repository-state,not copied yet
 execute-phase,gtrabanco/agentic-workflow,skills/execute-phase,not copied yet
 fold-findings,gtrabanco/agentic-workflow,skills/fold-findings,not copied yet
 init-workspace,gtrabanco/agentic-workflow,skills/init-workspace,not copied yet
-issue-fold,gtrabanco/agentic-workflow,skills/issue-fold,not copied yet
 log-session,gtrabanco/agentic-workflow,skills/log-session,not copied yet
 orchestration-envelope,gtrabanco/agentic-workflow,skills/orchestration-envelope,not copied yet
-performance-patterns,gtrabanco/agentic-workflow,skills/performance-patterns,not copied yet
 phase-contract,gtrabanco/agentic-workflow,skills/phase-contract,not copied yet
-pi-host-delta,gtrabanco/agentic-workflow,skills/pi-host-delta,not copied yet
 pre-execution-review,gtrabanco/agentic-workflow,skills/pre-execution-review,not copied yet
 product-audit,gtrabanco/agentic-workflow,skills/product-audit,not copied yet
 resolve-repository-state,gtrabanco/agentic-workflow,skills/resolve-repository-state,not copied yet
@@ -6251,11 +5738,7 @@ review-perf,gtrabanco/agentic-workflow,skills/review-perf,not copied yet
 review-security,gtrabanco/agentic-workflow,skills/review-security,not copied yet
 review-seo,gtrabanco/agentic-workflow,skills/review-seo,not copied yet
 review-verify,gtrabanco/agentic-workflow,skills/review-verify,not copied yet
-runner-contract,gtrabanco/agentic-workflow,skills/runner-contract,not copied yet
-self-documenting-cli,gtrabanco/agentic-workflow,skills/self-documenting-cli,not copied yet
-skill-lint,gtrabanco/agentic-workflow,skills/skill-lint,not copied yet
 triage-issue,gtrabanco/agentic-workflow,skills/triage-issue,not copied yet
-typescript-patterns,gtrabanco/agentic-workflow,skills/typescript-patterns,not copied yet
 unit-lane,gtrabanco/agentic-workflow,skills/unit-lane,not copied yet
 unslop-ui,gtrabanco/agentic-workflow,skills/unslop-ui,not copied yet
 verification-contract,gtrabanco/agentic-workflow,skills/verification-contract,not copied yet
@@ -6334,48 +5817,7 @@ skill-authoring,guerrilla2799/ops-and-scale-os,skills/skill-authoring,not copied
 tam-and-sourcing,guerrilla2799/ops-and-scale-os,skills/tam-and-sourcing,not copied yet
 warehouse-and-pipes,guerrilla2799/ops-and-scale-os,skills/warehouse-and-pipes,not copied yet
 writing-quality,guerrilla2799/ops-and-scale-os,skills/writing-quality,not copied yet
-aside,gufranco/claude-engineering-rules,skills/aside,not copied yet
-assessment,gufranco/claude-engineering-rules,skills/assessment,not copied yet
-audit,gufranco/claude-engineering-rules,skills/audit,not copied yet
-bench,gufranco/claude-engineering-rules,skills/bench,not copied yet
-benchmark,gufranco/claude-engineering-rules,skills/benchmark,not copied yet
-brain,gufranco/claude-engineering-rules,skills/brain,not copied yet
-checkpoint,gufranco/claude-engineering-rules,skills/checkpoint,not copied yet
-cleanup,gufranco/claude-engineering-rules,skills/cleanup,not copied yet
-concise-mode,gufranco/claude-engineering-rules,skills/concise-mode,not copied yet
-cross-model,gufranco/claude-engineering-rules,skills/cross-model,not copied yet
-deliver,gufranco/claude-engineering-rules,skills/deliver,not copied yet
-deploy,gufranco/claude-engineering-rules,skills/deploy,not copied yet
-design,gufranco/claude-engineering-rules,skills/design,not copied yet
-explain,gufranco/claude-engineering-rules,skills/explain,not copied yet
-fix-issue,gufranco/claude-engineering-rules,skills/fix-issue,not copied yet
-gan,gufranco/claude-engineering-rules,skills/gan,not copied yet
-guard,gufranco/claude-engineering-rules,skills/guard,not copied yet
-hotfix,gufranco/claude-engineering-rules,skills/hotfix,not copied yet
-incident,gufranco/claude-engineering-rules,skills/incident,not copied yet
 infra,gufranco/claude-engineering-rules,skills/infra,not copied yet
-interview-me,gufranco/claude-engineering-rules,skills/interview-me,not copied yet
-investigate,gufranco/claude-engineering-rules,skills/investigate,not copied yet
-migrate,gufranco/claude-engineering-rules,skills/migrate,not copied yet
-module-audit,gufranco/claude-engineering-rules,skills/module-audit,not copied yet
-morning,gufranco/claude-engineering-rules,skills/morning,not copied yet
-onboard,gufranco/claude-engineering-rules,skills/onboard,not copied yet
-plan,gufranco/claude-engineering-rules,skills/plan,not copied yet
-pr-summary,gufranco/claude-engineering-rules,skills/pr-summary,not copied yet
-profile,gufranco/claude-engineering-rules,skills/profile,not copied yet
-readme,gufranco/claude-engineering-rules,skills/readme,not copied yet
-refactor,gufranco/claude-engineering-rules,skills/refactor,not copied yet
-research,gufranco/claude-engineering-rules,skills/research,not copied yet
-resolve,gufranco/claude-engineering-rules,skills/resolve,not copied yet
-respond,gufranco/claude-engineering-rules,skills/respond,not copied yet
-retro,gufranco/claude-engineering-rules,skills/retro,not copied yet
-review,gufranco/claude-engineering-rules,skills/review,not copied yet
-session-log,gufranco/claude-engineering-rules,skills/session-log,not copied yet
-setup,gufranco/claude-engineering-rules,skills/setup,not copied yet
-skill-new,gufranco/claude-engineering-rules,skills/skill-new,not copied yet
-spike,gufranco/claude-engineering-rules,skills/spike,not copied yet
-tdd,gufranco/claude-engineering-rules,skills/tdd,not copied yet
-zoom-out,gufranco/claude-engineering-rules,skills/zoom-out,not copied yet
 claude-mega-brain,guhcostan/claude-mega-brain,skills/claude-mega-brain,not copied yet
 ingest,guhcostan/claude-mega-brain,skills/ingest,not copied yet
 init,guhcostan/claude-mega-brain,skills/init,not copied yet
@@ -6666,7 +6108,6 @@ relatorio-visita-campo,guilherme-iaparaagronomos/skills-agro,relatorio-visita-ca
 triagem-socioambiental-lote,guilherme-iaparaagronomos/skills-agro,triagem-socioambiental-lote,not copied yet
 zonas-de-manejo,guilherme-iaparaagronomos/skills-agro,zonas-de-manejo,not copied yet
 audit-harness,guilhermebkel/harness-ledger,skills/audit-harness,not copied yet
-draw-scene,guilhermebkel/scenec,skills/draw-scene,not copied yet
 design-en,guilhermedworakowski/design-skill,design-en,not copied yet
 design-pt,guilhermedworakowski/design-skill,design-pt,not copied yet
 character-reference-sheets,guinacio/claude-image-gen,optional-workflows/character-reference-sheets,not copied yet
