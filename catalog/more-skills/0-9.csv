@@ -1,0 +1,1584 @@
+folder,source_repo,source_path,why_not_copied
+rhythm-dancer-video,022512db-netizen/rhythm-dancer-video,.,not copied yet
+skill,0design/ai-native-design-framework,packages/aindf-kit/skill,not copied yet
+daiver-prompt-view,0exp/daiver-prompt-view,skills/daiver-prompt-view,not copied yet
+automate,0mlkrizzz655335v/claude-skills-zh,skills/automation/automate,not copied yet
+autopilot,0mlkrizzz655335v/claude-skills-zh,skills/automation/autopilot,not copied yet
+create-hook,0mlkrizzz655335v/claude-skills-zh,skills/automation/create-hook,not copied yet
+create-subagent,0mlkrizzz655335v/claude-skills-zh,skills/automation/create-subagent,not copied yet
+goal,0mlkrizzz655335v/claude-skills-zh,skills/automation/goal,not copied yet
+loop,0mlkrizzz655335v/claude-skills-zh,skills/automation/loop,not copied yet
+onboard,0mlkrizzz655335v/claude-skills-zh,skills/automation/onboard,not copied yet
+subscribe,0mlkrizzz655335v/claude-skills-zh,skills/automation/subscribe,not copied yet
+review,0mlkrizzz655335v/claude-skills-zh,skills/code-review/review,not copied yet
+review-agent,0mlkrizzz655335v/claude-skills-zh,skills/code-review/review-agent,not copied yet
+review-bugbot,0mlkrizzz655335v/claude-skills-zh,skills/code-review/review-bugbot,not copied yet
+review-security,0mlkrizzz655335v/claude-skills-zh,skills/code-review/review-security,not copied yet
+split-to-prs,0mlkrizzz655335v/claude-skills-zh,skills/code-review/split-to-prs,not copied yet
+canvas,0mlkrizzz655335v/claude-skills-zh,skills/dev-env/canvas,not copied yet
+migrate-to-builds,0mlkrizzz655335v/claude-skills-zh,skills/dev-env/migrate-to-builds,not copied yet
+migrate-to-skills,0mlkrizzz655335v/claude-skills-zh,skills/dev-env/migrate-to-skills,not copied yet
+new-repo,0mlkrizzz655335v/claude-skills-zh,skills/dev-env/new-repo,not copied yet
+origin,0mlkrizzz655335v/claude-skills-zh,skills/dev-env/origin,not copied yet
+rename-chat,0mlkrizzz655335v/claude-skills-zh,skills/dev-env/rename-chat,not copied yet
+sdk,0mlkrizzz655335v/claude-skills-zh,skills/dev-env/sdk,not copied yet
+share,0mlkrizzz655335v/claude-skills-zh,skills/dev-env/share,not copied yet
+shell,0mlkrizzz655335v/claude-skills-zh,skills/dev-env/shell,not copied yet
+statusline,0mlkrizzz655335v/claude-skills-zh,skills/dev-env/statusline,not copied yet
+update-cli-config,0mlkrizzz655335v/claude-skills-zh,skills/dev-env/update-cli-config,not copied yet
+update-cursor-settings,0mlkrizzz655335v/claude-skills-zh,skills/dev-env/update-cursor-settings,not copied yet
+computer-use,0mlkrizzz655335v/claude-skills-zh,skills/docs-office/computer-use,not copied yet
+documents,0mlkrizzz655335v/claude-skills-zh,skills/docs-office/documents,not copied yet
+excel-live-control,0mlkrizzz655335v/claude-skills-zh,skills/docs-office/excel-live-control,not copied yet
+google-docs,0mlkrizzz655335v/claude-skills-zh,skills/docs-office/google-docs,not copied yet
+google-drive,0mlkrizzz655335v/claude-skills-zh,skills/docs-office/google-drive,not copied yet
+google-drive-comments,0mlkrizzz655335v/claude-skills-zh,skills/docs-office/google-drive-comments,not copied yet
+google-sheets,0mlkrizzz655335v/claude-skills-zh,skills/docs-office/google-sheets,not copied yet
+google-slides,0mlkrizzz655335v/claude-skills-zh,skills/docs-office/google-slides,not copied yet
+pdf,0mlkrizzz655335v/claude-skills-zh,skills/docs-office/pdf,not copied yet
+presentations,0mlkrizzz655335v/claude-skills-zh,skills/docs-office/presentations,not copied yet
+sites-building,0mlkrizzz655335v/claude-skills-zh,skills/docs-office/sites-building,not copied yet
+sites-hosting,0mlkrizzz655335v/claude-skills-zh,skills/docs-office/sites-hosting,not copied yet
+sites-preview-troubleshooting,0mlkrizzz655335v/claude-skills-zh,skills/docs-office/sites-preview-troubleshooting,not copied yet
+spreadsheets,0mlkrizzz655335v/claude-skills-zh,skills/docs-office/spreadsheets,not copied yet
+template-creator,0mlkrizzz655335v/claude-skills-zh,skills/docs-office/template-creator,not copied yet
+create-rule,0mlkrizzz655335v/claude-skills-zh,skills/ecosystem/create-rule,not copied yet
+create-skill,0mlkrizzz655335v/claude-skills-zh,skills/ecosystem/create-skill,not copied yet
+imagegen,0mlkrizzz655335v/claude-skills-zh,skills/ecosystem/imagegen,not copied yet
+openai-docs,0mlkrizzz655335v/claude-skills-zh,skills/ecosystem/openai-docs,not copied yet
+plugin-creator,0mlkrizzz655335v/claude-skills-zh,skills/ecosystem/plugin-creator,not copied yet
+plugin-management,0mlkrizzz655335v/claude-skills-zh,skills/ecosystem/plugin-management,not copied yet
+skill-creator,0mlkrizzz655335v/claude-skills-zh,skills/ecosystem/skill-creator,not copied yet
+skill-installer,0mlkrizzz655335v/claude-skills-zh,skills/ecosystem/skill-installer,not copied yet
+humanizer-zh-academic,0mlkrizzz655335v/claude-skills-zh,skills/writing/humanizer-zh-academic,not copied yet
+natural-fiction,0mlkrizzz655335v/claude-skills-zh,skills/writing/natural-fiction,not copied yet
+natural-writing,0mlkrizzz655335v/claude-skills-zh,skills/writing/natural-writing,not copied yet
+precise-prose,0mlkrizzz655335v/claude-skills-zh,skills/writing/precise-prose,not copied yet
+prose-audit,0mlkrizzz655335v/claude-skills-zh,skills/writing/prose-audit,not copied yet
+qu-ai-wei,0mlkrizzz655335v/claude-skills-zh,skills/writing/qu-ai-wei,not copied yet
+research-paper-writing,0mlkrizzz655335v/claude-skills-zh,skills/writing/research-paper-writing,not copied yet
+voice-profile,0mlkrizzz655335v/claude-skills-zh,skills/writing/voice-profile,not copied yet
+ship,0ss/ship,skills/ship,not copied yet
+make-theme,0toshigami/claude-desktop-themes,skills/make-theme,not copied yet
+verify,0trm/gallop,.claude/skills/verify,not copied yet
+building-models,0trm/gallop,skills/building-models,not copied yet
+checking-results,0trm/gallop,skills/checking-results,not copied yet
+choosing-causal-designs,0trm/gallop,skills/choosing-causal-designs,not copied yet
+defining-metrics,0trm/gallop,skills/defining-metrics,not copied yet
+designing-experiments,0trm/gallop,skills/designing-experiments,not copied yet
+forming-hypotheses,0trm/gallop,skills/forming-hypotheses,not copied yet
+routing-questions,0trm/gallop,skills/routing-questions,not copied yet
+accessibility-wcag22,0x57-1/start-vibing-stacks,stacks/_shared/skills/accessibility-wcag22,not copied yet
+ai-llm-security,0x57-1/start-vibing-stacks,stacks/_shared/skills/ai-llm-security,not copied yet
+axios-http-client,0x57-1/start-vibing-stacks,stacks/_shared/skills/axios-http-client,not copied yet
+ci-pipelines,0x57-1/start-vibing-stacks,stacks/_shared/skills/ci-pipelines,not copied yet
+codebase-knowledge,0x57-1/start-vibing-stacks,stacks/_shared/skills/codebase-knowledge,not copied yet
+crypto-post-quantum,0x57-1/start-vibing-stacks,stacks/_shared/skills/crypto-post-quantum,not copied yet
+database-migrations,0x57-1/start-vibing-stacks,stacks/_shared/skills/database-migrations,not copied yet
+dead-code-hygiene,0x57-1/start-vibing-stacks,stacks/_shared/skills/dead-code-hygiene,not copied yet
+debugging-patterns,0x57-1/start-vibing-stacks,stacks/_shared/skills/debugging-patterns,not copied yet
+decision-records,0x57-1/start-vibing-stacks,stacks/_shared/skills/decision-records,not copied yet
+docker-patterns,0x57-1/start-vibing-stacks,stacks/_shared/skills/docker-patterns,not copied yet
+docs-tracker,0x57-1/start-vibing-stacks,stacks/_shared/skills/docs-tracker,not copied yet
+error-handling,0x57-1/start-vibing-stacks,stacks/_shared/skills/error-handling,not copied yet
+final-check,0x57-1/start-vibing-stacks,stacks/_shared/skills/final-check,not copied yet
+git-workflow,0x57-1/start-vibing-stacks,stacks/_shared/skills/git-workflow,not copied yet
+hook-development,0x57-1/start-vibing-stacks,stacks/_shared/skills/hook-development,not copied yet
+kimi-grok-session-lookup,0x57-1/start-vibing-stacks,stacks/_shared/skills/kimi-grok-session-lookup,not copied yet
+kubernetes-patterns,0x57-1/start-vibing-stacks,stacks/_shared/skills/kubernetes-patterns,not copied yet
+laravel-octane-inertia,0x57-1/start-vibing-stacks,stacks/_shared/skills/laravel-octane-inertia,not copied yet
+mcp-server-builder,0x57-1/start-vibing-stacks,stacks/_shared/skills/mcp-server-builder,not copied yet
+multi-instance-coordination,0x57-1/start-vibing-stacks,stacks/_shared/skills/multi-instance-coordination,not copied yet
+observability,0x57-1/start-vibing-stacks,stacks/_shared/skills/observability,not copied yet
+openapi-design,0x57-1/start-vibing-stacks,stacks/_shared/skills/openapi-design,not copied yet
+performance-patterns,0x57-1/start-vibing-stacks,stacks/_shared/skills/performance-patterns,not copied yet
+playwright-automation,0x57-1/start-vibing-stacks,stacks/_shared/skills/playwright-automation,not copied yet
+podman-patterns,0x57-1/start-vibing-stacks,stacks/_shared/skills/podman-patterns,not copied yet
+postgres-patterns,0x57-1/start-vibing-stacks,stacks/_shared/skills/postgres-patterns,not copied yet
+project-ui-standard,0x57-1/start-vibing-stacks,stacks/_shared/skills/project-ui-standard,not copied yet
+quality-gate,0x57-1/start-vibing-stacks,stacks/_shared/skills/quality-gate,not copied yet
+react-server-components,0x57-1/start-vibing-stacks,stacks/_shared/skills/react-server-components,not copied yet
+research-cache,0x57-1/start-vibing-stacks,stacks/_shared/skills/research-cache,not copied yet
+secrets-management,0x57-1/start-vibing-stacks,stacks/_shared/skills/secrets-management,not copied yet
+security-assessment-ops,0x57-1/start-vibing-stacks,stacks/_shared/skills/security-assessment-ops,not copied yet
+security-baseline,0x57-1/start-vibing-stacks,stacks/_shared/skills/security-baseline,not copied yet
+session-history,0x57-1/start-vibing-stacks,stacks/_shared/skills/session-history,not copied yet
+spec-driven-flow,0x57-1/start-vibing-stacks,stacks/_shared/skills/spec-driven-flow,not copied yet
+svs-finalize,0x57-1/start-vibing-stacks,stacks/_shared/skills/svs-finalize,not copied yet
+test-coverage,0x57-1/start-vibing-stacks,stacks/_shared/skills/test-coverage,not copied yet
+tool-resilience,0x57-1/start-vibing-stacks,stacks/_shared/skills/tool-resilience,not copied yet
+ui-ux-audit,0x57-1/start-vibing-stacks,stacks/_shared/skills/ui-ux-audit,not copied yet
+android-app,0x57-1/start-vibing-stacks,stacks/android/skills/android-app,not copied yet
+android-performance,0x57-1/start-vibing-stacks,stacks/android/skills/android-performance,not copied yet
+android-persistence,0x57-1/start-vibing-stacks,stacks/android/skills/android-persistence,not copied yet
+android-security-integrity,0x57-1/start-vibing-stacks,stacks/android/skills/android-security-integrity,not copied yet
+android-testing,0x57-1/start-vibing-stacks,stacks/android/skills/android-testing,not copied yet
+android-ui-compose,0x57-1/start-vibing-stacks,stacks/android/skills/android-ui-compose,not copied yet
+kotlin-android,0x57-1/start-vibing-stacks,stacks/android/skills/kotlin-android,not copied yet
+kotlin-coroutines-flow,0x57-1/start-vibing-stacks,stacks/android/skills/kotlin-coroutines-flow,not copied yet
+frontend-design-craft,0x57-1/start-vibing-stacks,stacks/frontend/_shared/skills/frontend-design-craft,not copied yet
+angular-standards,0x57-1/start-vibing-stacks,stacks/frontend/angular/skills/angular-standards,not copied yet
+angular-testing,0x57-1/start-vibing-stacks,stacks/frontend/angular/skills/angular-testing,not copied yet
+angular-ui-patterns,0x57-1/start-vibing-stacks,stacks/frontend/angular/skills/angular-ui-patterns,not copied yet
+axios-laravel-api,0x57-1/start-vibing-stacks,stacks/frontend/react-api/skills/axios-laravel-api,not copied yet
+react-api-standards,0x57-1/start-vibing-stacks,stacks/frontend/react-api/skills/react-api-standards,not copied yet
+inertia-react,0x57-1/start-vibing-stacks,stacks/frontend/react-inertia/skills/inertia-react,not copied yet
+react-standards,0x57-1/start-vibing-stacks,stacks/frontend/react-inertia/skills/react-standards,not copied yet
+preline-moon,0x57-1/start-vibing-stacks,stacks/frontend/react/skills/preline-moon,not copied yet
+preline-ui,0x57-1/start-vibing-stacks,stacks/frontend/react/skills/preline-ui,not copied yet
+react-patterns,0x57-1/start-vibing-stacks,stacks/frontend/react/skills/react-patterns,not copied yet
+react-standards,0x57-1/start-vibing-stacks,stacks/frontend/react/skills/react-standards,not copied yet
+react-theme-apply,0x57-1/start-vibing-stacks,stacks/frontend/react/skills/react-theme-apply,not copied yet
+react-ui-patterns,0x57-1/start-vibing-stacks,stacks/frontend/react/skills/react-ui-patterns,not copied yet
+shadcn-ui,0x57-1/start-vibing-stacks,stacks/frontend/react/skills/shadcn-ui,not copied yet
+tailwind-patterns,0x57-1/start-vibing-stacks,stacks/frontend/react/skills/tailwind-patterns,not copied yet
+zod-validation,0x57-1/start-vibing-stacks,stacks/frontend/react/skills/zod-validation,not copied yet
+svelte-kit-standards,0x57-1/start-vibing-stacks,stacks/frontend/svelte/skills/svelte-kit-standards,not copied yet
+vue-nuxt-standards,0x57-1/start-vibing-stacks,stacks/frontend/vue/skills/vue-nuxt-standards,not copied yet
+ios-app,0x57-1/start-vibing-stacks,stacks/ios/skills/ios-app,not copied yet
+ios-security-attest,0x57-1/start-vibing-stacks,stacks/ios/skills/ios-security-attest,not copied yet
+ios-ui-hig,0x57-1/start-vibing-stacks,stacks/ios/skills/ios-ui-hig,not copied yet
+swift-ios,0x57-1/start-vibing-stacks,stacks/ios/skills/swift-ios,not copied yet
+app-store-connect-cli,0x57-1/start-vibing-stacks,stacks/macos/skills/app-store-connect-cli,not copied yet
+apple-ai,0x57-1/start-vibing-stacks,stacks/macos/skills/apple-ai,not copied yet
+apple-distribution,0x57-1/start-vibing-stacks,stacks/macos/skills/apple-distribution,not copied yet
+apple-metal,0x57-1/start-vibing-stacks,stacks/macos/skills/apple-metal,not copied yet
+apple-persistence,0x57-1/start-vibing-stacks,stacks/macos/skills/apple-persistence,not copied yet
+apple-profiling,0x57-1/start-vibing-stacks,stacks/macos/skills/apple-profiling,not copied yet
+apple-security,0x57-1/start-vibing-stacks,stacks/macos/skills/apple-security,not copied yet
+apple-testing,0x57-1/start-vibing-stacks,stacks/macos/skills/apple-testing,not copied yet
+grdb-sqlite,0x57-1/start-vibing-stacks,stacks/macos/skills/grdb-sqlite,not copied yet
+macos-app,0x57-1/start-vibing-stacks,stacks/macos/skills/macos-app,not copied yet
+macos-gui-qa,0x57-1/start-vibing-stacks,stacks/macos/skills/macos-gui-qa,not copied yet
+macos-ui-hig,0x57-1/start-vibing-stacks,stacks/macos/skills/macos-ui-hig,not copied yet
+sqlite-vec,0x57-1/start-vibing-stacks,stacks/macos/skills/sqlite-vec,not copied yet
+swift-concurrency,0x57-1/start-vibing-stacks,stacks/macos/skills/swift-concurrency,not copied yet
+swift-macos,0x57-1/start-vibing-stacks,stacks/macos/skills/swift-macos,not copied yet
+api-security-node,0x57-1/start-vibing-stacks,stacks/nodejs/skills/api-security-node,not copied yet
+better-auth,0x57-1/start-vibing-stacks,stacks/nodejs/skills/better-auth,not copied yet
+bun-runtime,0x57-1/start-vibing-stacks,stacks/nodejs/skills/bun-runtime,not copied yet
+cloudflare-workers,0x57-1/start-vibing-stacks,stacks/nodejs/skills/cloudflare-workers,not copied yet
+drizzle-prisma-orm,0x57-1/start-vibing-stacks,stacks/nodejs/skills/drizzle-prisma-orm,not copied yet
+fastify-api,0x57-1/start-vibing-stacks,stacks/nodejs/skills/fastify-api,not copied yet
+hono-api,0x57-1/start-vibing-stacks,stacks/nodejs/skills/hono-api,not copied yet
+mongoose-patterns,0x57-1/start-vibing-stacks,stacks/nodejs/skills/mongoose-patterns,not copied yet
+nextjs-app-router,0x57-1/start-vibing-stacks,stacks/nodejs/skills/nextjs-app-router,not copied yet
+trpc-api,0x57-1/start-vibing-stacks,stacks/nodejs/skills/trpc-api,not copied yet
+typescript-strict,0x57-1/start-vibing-stacks,stacks/nodejs/skills/typescript-strict,not copied yet
+vercel-ai-sdk,0x57-1/start-vibing-stacks,stacks/nodejs/skills/vercel-ai-sdk,not copied yet
+api-design,0x57-1/start-vibing-stacks,stacks/php/skills/api-design,not copied yet
+api-security,0x57-1/start-vibing-stacks,stacks/php/skills/api-security,not copied yet
+composer-workflow,0x57-1/start-vibing-stacks,stacks/php/skills/composer-workflow,not copied yet
+external-api-patterns,0x57-1/start-vibing-stacks,stacks/php/skills/external-api-patterns,not copied yet
+laravel-ai-mcp,0x57-1/start-vibing-stacks,stacks/php/skills/laravel-ai-mcp,not copied yet
+laravel-api-architecture,0x57-1/start-vibing-stacks,stacks/php/skills/laravel-api-architecture,not copied yet
+laravel-boost,0x57-1/start-vibing-stacks,stacks/php/skills/laravel-boost,not copied yet
+laravel-inertia-i18n,0x57-1/start-vibing-stacks,stacks/php/skills/laravel-inertia-i18n,not copied yet
+laravel-octane,0x57-1/start-vibing-stacks,stacks/php/skills/laravel-octane,not copied yet
+laravel-patterns,0x57-1/start-vibing-stacks,stacks/php/skills/laravel-patterns,not copied yet
+mariadb-octane,0x57-1/start-vibing-stacks,stacks/php/skills/mariadb-octane,not copied yet
+php-patterns,0x57-1/start-vibing-stacks,stacks/php/skills/php-patterns,not copied yet
+phpstan-analysis,0x57-1/start-vibing-stacks,stacks/php/skills/phpstan-analysis,not copied yet
+phpunit-testing,0x57-1/start-vibing-stacks,stacks/php/skills/phpunit-testing,not copied yet
+security-scan-php,0x57-1/start-vibing-stacks,stacks/php/skills/security-scan-php,not copied yet
+api-security-python,0x57-1/start-vibing-stacks,stacks/python/skills/api-security-python,not copied yet
+async-patterns,0x57-1/start-vibing-stacks,stacks/python/skills/async-patterns,not copied yet
+django-patterns,0x57-1/start-vibing-stacks,stacks/python/skills/django-patterns,not copied yet
+fastapi-patterns,0x57-1/start-vibing-stacks,stacks/python/skills/fastapi-patterns,not copied yet
+pydantic-ai-agents,0x57-1/start-vibing-stacks,stacks/python/skills/pydantic-ai-agents,not copied yet
+pydantic-validation,0x57-1/start-vibing-stacks,stacks/python/skills/pydantic-validation,not copied yet
+pytest-testing,0x57-1/start-vibing-stacks,stacks/python/skills/pytest-testing,not copied yet
+python-astral-toolchain,0x57-1/start-vibing-stacks,stacks/python/skills/python-astral-toolchain,not copied yet
+python-patterns,0x57-1/start-vibing-stacks,stacks/python/skills/python-patterns,not copied yet
+python-performance,0x57-1/start-vibing-stacks,stacks/python/skills/python-performance,not copied yet
+scripting-automation,0x57-1/start-vibing-stacks,stacks/python/skills/scripting-automation,not copied yet
+sqlalchemy-alembic,0x57-1/start-vibing-stacks,stacks/python/skills/sqlalchemy-alembic,not copied yet
+eas-release,0x57-1/start-vibing-stacks,stacks/react-native/skills/eas-release,not copied yet
+expo-device,0x57-1/start-vibing-stacks,stacks/react-native/skills/expo-device,not copied yet
+expo-modules,0x57-1/start-vibing-stacks,stacks/react-native/skills/expo-modules,not copied yet
+expo-official,0x57-1/start-vibing-stacks,stacks/react-native/skills/expo-official,not copied yet
+expo-router,0x57-1/start-vibing-stacks,stacks/react-native/skills/expo-router,not copied yet
+expo-testing,0x57-1/start-vibing-stacks,stacks/react-native/skills/expo-testing,not copied yet
+mobile-device-loop,0x57-1/start-vibing-stacks,stacks/react-native/skills/mobile-device-loop,not copied yet
+mobile-exploratory-qa,0x57-1/start-vibing-stacks,stacks/react-native/skills/mobile-exploratory-qa,not copied yet
+react-native-a11y,0x57-1/start-vibing-stacks,stacks/react-native/skills/react-native-a11y,not copied yet
+react-native-http,0x57-1/start-vibing-stacks,stacks/react-native/skills/react-native-http,not copied yet
+react-native-patterns,0x57-1/start-vibing-stacks,stacks/react-native/skills/react-native-patterns,not copied yet
+react-native-performance,0x57-1/start-vibing-stacks,stacks/react-native/skills/react-native-performance,not copied yet
+react-native-query,0x57-1/start-vibing-stacks,stacks/react-native/skills/react-native-query,not copied yet
+react-native-secure-coding,0x57-1/start-vibing-stacks,stacks/react-native/skills/react-native-secure-coding,not copied yet
+react-native-security,0x57-1/start-vibing-stacks,stacks/react-native/skills/react-native-security,not copied yet
+react-native-theme,0x57-1/start-vibing-stacks,stacks/react-native/skills/react-native-theme,not copied yet
+react-native-zod,0x57-1/start-vibing-stacks,stacks/react-native/skills/react-native-zod,not copied yet
+typescript-strict,0x57-1/start-vibing-stacks,stacks/react-native/skills/typescript-strict,not copied yet
+rust-async-axum,0x57-1/start-vibing-stacks,stacks/rust/skills/rust-async-axum,not copied yet
+rust-code-organization,0x57-1/start-vibing-stacks,stacks/rust/skills/rust-code-organization,not copied yet
+rust-fuzzing-verification,0x57-1/start-vibing-stacks,stacks/rust/skills/rust-fuzzing-verification,not copied yet
+rust-performance-profiling,0x57-1/start-vibing-stacks,stacks/rust/skills/rust-performance-profiling,not copied yet
+rust-persistence,0x57-1/start-vibing-stacks,stacks/rust/skills/rust-persistence,not copied yet
+rust-security,0x57-1/start-vibing-stacks,stacks/rust/skills/rust-security,not copied yet
+rust-systems-infra,0x57-1/start-vibing-stacks,stacks/rust/skills/rust-systems-infra,not copied yet
+rust-testing,0x57-1/start-vibing-stacks,stacks/rust/skills/rust-testing,not copied yet
+rust-ui-tui-tauri,0x57-1/start-vibing-stacks,stacks/rust/skills/rust-ui-tui-tauri,not copied yet
+rust-workspace,0x57-1/start-vibing-stacks,stacks/rust/skills/rust-workspace,not copied yet
+frontend-dev-skill,0x61A/frontend-dev-skill,.,not copied yet
+fullstack-pro-max,0x61A/fullstack-pro-max,.,not copied yet
+auto-popsci,0x68616F4C/auto-popsci,.,"not copied yet, repo has no license file"
+entire-search,0x7067/claude-jev,.agents/skills/entire-search,not copied yet
+entire,0x7067/claude-jev,.claude/skills/entire,not copied yet
+release,0x7067/claude-jev,.claude/skills/release,not copied yet
+verify-claude-jev,0x7067/claude-jev,.cursor/skills/verify-claude-jev,not copied yet
+skill,0xAaronx0/pingpong,skill,not copied yet
+api-design,0xc000022070/agentic-flake,examples/3-home-manager/skills/api-design,"not copied yet, repo has no license file"
+code-review,0xc000022070/agentic-flake,examples/3-home-manager/skills/code-review,"not copied yet, repo has no license file"
+a11y-ops,0xDarkMatter/claude-mods,skills/a11y-ops,not copied yet
+adr-ops,0xDarkMatter/claude-mods,skills/adr-ops,not copied yet
+api-design-ops,0xDarkMatter/claude-mods,skills/api-design-ops,not copied yet
+astro-ops,0xDarkMatter/claude-mods,skills/astro-ops,not copied yet
+asus-router-ops,0xDarkMatter/claude-mods,skills/asus-router-ops,not copied yet
+atomise,0xDarkMatter/claude-mods,skills/atomise,not copied yet
+auth-ops,0xDarkMatter/claude-mods,skills/auth-ops,not copied yet
+auto-skill,0xDarkMatter/claude-mods,skills/auto-skill,not copied yet
+bash-ops,0xDarkMatter/claude-mods,skills/bash-ops,not copied yet
+ca-trust-ops,0xDarkMatter/claude-mods,skills/ca-trust-ops,not copied yet
+ci-cd-ops,0xDarkMatter/claude-mods,skills/ci-cd-ops,not copied yet
+claude-api-ops,0xDarkMatter/claude-mods,skills/claude-api-ops,not copied yet
+claude-code-ops,0xDarkMatter/claude-mods,skills/claude-code-ops,not copied yet
+cli-ops,0xDarkMatter/claude-mods,skills/cli-ops,not copied yet
+cloudflare-ops,0xDarkMatter/claude-mods,skills/cloudflare-ops,not copied yet
+code-stats,0xDarkMatter/claude-mods,skills/code-stats,not copied yet
+color-ops,0xDarkMatter/claude-mods,skills/color-ops,not copied yet
+craftcms-ops,0xDarkMatter/claude-mods,skills/craftcms-ops,not copied yet
+cypress-ops,0xDarkMatter/claude-mods,skills/cypress-ops,not copied yet
+data-processing,0xDarkMatter/claude-mods,skills/data-processing,not copied yet
+ddev-ops,0xDarkMatter/claude-mods,skills/ddev-ops,not copied yet
+deadweight,0xDarkMatter/claude-mods,skills/deadweight,not copied yet
+debug-ops,0xDarkMatter/claude-mods,skills/debug-ops,not copied yet
+doc-scanner,0xDarkMatter/claude-mods,skills/doc-scanner,not copied yet
+docker-ops,0xDarkMatter/claude-mods,skills/docker-ops,not copied yet
+evals-ops,0xDarkMatter/claude-mods,skills/evals-ops,not copied yet
+explain,0xDarkMatter/claude-mods,skills/explain,not copied yet
+ffmpeg-ops,0xDarkMatter/claude-mods,skills/ffmpeg-ops,not copied yet
+figma-ops,0xDarkMatter/claude-mods,skills/figma-ops,not copied yet
+file-search,0xDarkMatter/claude-mods,skills/file-search,not copied yet
+find-replace,0xDarkMatter/claude-mods,skills/find-replace,not copied yet
+fineprint,0xDarkMatter/claude-mods,skills/fineprint,not copied yet
+fleet-ops,0xDarkMatter/claude-mods,skills/fleet-ops,not copied yet
+fleet-worker,0xDarkMatter/claude-mods,skills/fleet-worker,not copied yet
+frontend-upgrade-ops,0xDarkMatter/claude-mods,skills/frontend-upgrade-ops,not copied yet
+genart-ops,0xDarkMatter/claude-mods,skills/genart-ops,not copied yet
+git-ops,0xDarkMatter/claude-mods,skills/git-ops,not copied yet
+github-ops,0xDarkMatter/claude-mods,skills/github-ops,not copied yet
+go-ops,0xDarkMatter/claude-mods,skills/go-ops,not copied yet
+hindsight,0xDarkMatter/claude-mods,skills/hindsight,not copied yet
+hono-ops,0xDarkMatter/claude-mods,skills/hono-ops,not copied yet
+icon-ops,0xDarkMatter/claude-mods,skills/icon-ops,not copied yet
+introspect,0xDarkMatter/claude-mods,skills/introspect,not copied yet
+isometric-ops,0xDarkMatter/claude-mods,skills/isometric-ops,not copied yet
+iterate,0xDarkMatter/claude-mods,skills/iterate,not copied yet
+javascript-ops,0xDarkMatter/claude-mods,skills/javascript-ops,not copied yet
+kubernetes-ops,0xDarkMatter/claude-mods,skills/kubernetes-ops,not copied yet
+laravel-ops,0xDarkMatter/claude-mods,skills/laravel-ops,not copied yet
+leveldb-ops,0xDarkMatter/claude-mods,skills/leveldb-ops,not copied yet
+linear-ops,0xDarkMatter/claude-mods,skills/linear-ops,not copied yet
+log-ops,0xDarkMatter/claude-mods,skills/log-ops,not copied yet
+loop-ops,0xDarkMatter/claude-mods,skills/loop-ops,not copied yet
+mac-ops,0xDarkMatter/claude-mods,skills/mac-ops,not copied yet
+mapbox-ops,0xDarkMatter/claude-mods,skills/mapbox-ops,not copied yet
+markitdown,0xDarkMatter/claude-mods,skills/markitdown,not copied yet
+mcp-ops,0xDarkMatter/claude-mods,skills/mcp-ops,not copied yet
+migrate-ops,0xDarkMatter/claude-mods,skills/migrate-ops,not copied yet
+monitoring-ops,0xDarkMatter/claude-mods,skills/monitoring-ops,not copied yet
+moonshot,0xDarkMatter/claude-mods,skills/moonshot,not copied yet
+net-ops,0xDarkMatter/claude-mods,skills/net-ops,not copied yet
+nextjs-ops,0xDarkMatter/claude-mods,skills/nextjs-ops,not copied yet
+nginx-ops,0xDarkMatter/claude-mods,skills/nginx-ops,not copied yet
+okf-ops,0xDarkMatter/claude-mods,skills/okf-ops,not copied yet
+package-manager-ops,0xDarkMatter/claude-mods,skills/package-manager-ops,not copied yet
+parallel-ops,0xDarkMatter/claude-mods,skills/parallel-ops,not copied yet
+payloadcms-ops,0xDarkMatter/claude-mods,skills/payloadcms-ops,not copied yet
+perf-ops,0xDarkMatter/claude-mods,skills/perf-ops,not copied yet
+pigeon,0xDarkMatter/claude-mods,skills/pigeon,not copied yet
+playwright-ops,0xDarkMatter/claude-mods,skills/playwright-ops,not copied yet
+portless-ops,0xDarkMatter/claude-mods,skills/portless-ops,not copied yet
+postgres-ops,0xDarkMatter/claude-mods,skills/postgres-ops,not copied yet
+process-compose-ops,0xDarkMatter/claude-mods,skills/process-compose-ops,not copied yet
+project-planner,0xDarkMatter/claude-mods,skills/project-planner,not copied yet
+prompt-injection-defense,0xDarkMatter/claude-mods,skills/prompt-injection-defense,not copied yet
+push-preflight,0xDarkMatter/claude-mods,skills/push-preflight,not copied yet
+pypi-ops,0xDarkMatter/claude-mods,skills/pypi-ops,not copied yet
+python-async-ops,0xDarkMatter/claude-mods,skills/python-async-ops,not copied yet
+python-cli-ops,0xDarkMatter/claude-mods,skills/python-cli-ops,not copied yet
+python-database-ops,0xDarkMatter/claude-mods,skills/python-database-ops,not copied yet
+python-env,0xDarkMatter/claude-mods,skills/python-env,not copied yet
+python-fastapi-ops,0xDarkMatter/claude-mods,skills/python-fastapi-ops,not copied yet
+python-observability-ops,0xDarkMatter/claude-mods,skills/python-observability-ops,not copied yet
+python-pytest-ops,0xDarkMatter/claude-mods,skills/python-pytest-ops,not copied yet
+python-typing-ops,0xDarkMatter/claude-mods,skills/python-typing-ops,not copied yet
+r-ops,0xDarkMatter/claude-mods,skills/r-ops,not copied yet
+react-ops,0xDarkMatter/claude-mods,skills/react-ops,not copied yet
+refactor-ops,0xDarkMatter/claude-mods,skills/refactor-ops,not copied yet
+rembg-ops,0xDarkMatter/claude-mods,skills/rembg-ops,not copied yet
+repo-doctor,0xDarkMatter/claude-mods,skills/repo-doctor,not copied yet
+rest-ops,0xDarkMatter/claude-mods,skills/rest-ops,not copied yet
+review,0xDarkMatter/claude-mods,skills/review,not copied yet
+rust-ops,0xDarkMatter/claude-mods,skills/rust-ops,not copied yet
+sandbox-ops,0xDarkMatter/claude-mods,skills/sandbox-ops,not copied yet
+scaffold,0xDarkMatter/claude-mods,skills/scaffold,not copied yet
+screenshot,0xDarkMatter/claude-mods,skills/screenshot,not copied yet
+security-ops,0xDarkMatter/claude-mods,skills/security-ops,not copied yet
+sentry-ops,0xDarkMatter/claude-mods,skills/sentry-ops,not copied yet
+setperms,0xDarkMatter/claude-mods,skills/setperms,not copied yet
+shadcn-ops,0xDarkMatter/claude-mods,skills/shadcn-ops,not copied yet
+skill-creator,0xDarkMatter/claude-mods,skills/skill-creator,not copied yet
+spawn,0xDarkMatter/claude-mods,skills/spawn,not copied yet
+sql-ops,0xDarkMatter/claude-mods,skills/sql-ops,not copied yet
+sqlite-ops,0xDarkMatter/claude-mods,skills/sqlite-ops,not copied yet
+statecraft,0xDarkMatter/claude-mods,skills/statecraft,not copied yet
+structural-search,0xDarkMatter/claude-mods,skills/structural-search,not copied yet
+summon,0xDarkMatter/claude-mods,skills/summon,not copied yet
+supply-chain-defense,0xDarkMatter/claude-mods,skills/supply-chain-defense,not copied yet
+svg-brand-tint-ops,0xDarkMatter/claude-mods,skills/svg-brand-tint-ops,not copied yet
+tailwind-ops,0xDarkMatter/claude-mods,skills/tailwind-ops,not copied yet
+task-runner,0xDarkMatter/claude-mods,skills/task-runner,not copied yet
+techdebt,0xDarkMatter/claude-mods,skills/techdebt,not copied yet
+terraform-ops,0xDarkMatter/claude-mods,skills/terraform-ops,not copied yet
+test-engineering,0xDarkMatter/claude-mods,skills/test-engineering,not copied yet
+threejs-ops,0xDarkMatter/claude-mods,skills/threejs-ops,not copied yet
+tool-discovery,0xDarkMatter/claude-mods,skills/tool-discovery,not copied yet
+typescript-ops,0xDarkMatter/claude-mods,skills/typescript-ops,not copied yet
+unfold-admin,0xDarkMatter/claude-mods,skills/unfold-admin,not copied yet
+vue-ops,0xDarkMatter/claude-mods,skills/vue-ops,not copied yet
+web-perf-ops,0xDarkMatter/claude-mods,skills/web-perf-ops,not copied yet
+windows-ops,0xDarkMatter/claude-mods,skills/windows-ops,not copied yet
+ytdlp-ops,0xDarkMatter/claude-mods,skills/ytdlp-ops,not copied yet
+thesis-drawio,0xE1337/thesis-figure-skill,skills/thesis-drawio,not copied yet
+thesis-figure-grill,0xE1337/thesis-figure-skill,skills/thesis-figure-grill,not copied yet
+thesis-figure-review,0xE1337/thesis-figure-skill,skills/thesis-figure-review,not copied yet
+thesis-figure-skill,0xE1337/thesis-figure-skill,skills/thesis-figure-skill,not copied yet
+brand-voice,0xelitesystem/claude-skills-templates,skills/brand-voice,not copied yet
+code-reviewer,0xelitesystem/claude-skills-templates,skills/code-reviewer,not copied yet
+csv-cleaner,0xelitesystem/claude-skills-templates,skills/csv-cleaner,not copied yet
+decision-doc,0xelitesystem/claude-skills-templates,skills/decision-doc,not copied yet
+one-pager,0xelitesystem/claude-skills-templates,skills/one-pager,not copied yet
+bitget,0xethanq/crypto-trading-skills,skills/bitget,not copied yet
+bitget-wallet,0xethanq/crypto-trading-skills,skills/bitget-wallet,not copied yet
+bybit-trading,0xethanq/crypto-trading-skills,skills/bybit-trading,not copied yet
+coinbase-cli,0xethanq/crypto-trading-skills,skills/coinbase-cli,not copied yet
+coinbase-mcp,0xethanq/crypto-trading-skills,skills/coinbase-mcp,not copied yet
+coinbase-wallet-mcp,0xethanq/crypto-trading-skills,skills/coinbase-wallet-mcp,not copied yet
+cryptocom-app,0xethanq/crypto-trading-skills,skills/cryptocom-app,not copied yet
+cryptocom-exchange,0xethanq/crypto-trading-skills,skills/cryptocom-exchange,not copied yet
+earn-hunter,0xethanq/crypto-trading-skills,skills/earn-hunter,not copied yet
+htx-funding-rate,0xethanq/crypto-trading-skills,skills/htx-funding-rate,not copied yet
+htx-futures-account,0xethanq/crypto-trading-skills,skills/htx-futures-account,not copied yet
+htx-futures-market,0xethanq/crypto-trading-skills,skills/htx-futures-market,not copied yet
+htx-futures-trading,0xethanq/crypto-trading-skills,skills/htx-futures-trading,not copied yet
+htx-spot-account,0xethanq/crypto-trading-skills,skills/htx-spot-account,not copied yet
+htx-spot-market,0xethanq/crypto-trading-skills,skills/htx-spot-market,not copied yet
+htx-spot-trading,0xethanq/crypto-trading-skills,skills/htx-spot-trading,not copied yet
+htx-ta-master,0xethanq/crypto-trading-skills,skills/htx-ta-master,not copied yet
+htx-technical-analysis,0xethanq/crypto-trading-skills,skills/htx-technical-analysis,not copied yet
+hyperliquid-account,0xethanq/crypto-trading-skills,skills/hyperliquid-account,not copied yet
+hyperliquid-advanced,0xethanq/crypto-trading-skills,skills/hyperliquid-advanced,not copied yet
+hyperliquid-api-reference,0xethanq/crypto-trading-skills,skills/hyperliquid-api-reference,not copied yet
+hyperliquid-market-data,0xethanq/crypto-trading-skills,skills/hyperliquid-market-data,not copied yet
+hyperliquid-orders,0xethanq/crypto-trading-skills,skills/hyperliquid-orders,not copied yet
+hyperliquid-positions,0xethanq/crypto-trading-skills,skills/hyperliquid-positions,not copied yet
+hyperliquid-setup,0xethanq/crypto-trading-skills,skills/hyperliquid-setup,not copied yet
+hyperliquid-websocket,0xethanq/crypto-trading-skills,skills/hyperliquid-websocket,not copied yet
+kraken-paper-strategy,0xethanq/crypto-trading-skills,skills/kraken-paper-strategy,not copied yet
+kucoin-assets,0xethanq/crypto-trading-skills,skills/kucoin-assets,not copied yet
+kucoin-broker,0xethanq/crypto-trading-skills,skills/kucoin-broker,not copied yet
+kucoin-convert,0xethanq/crypto-trading-skills,skills/kucoin-convert,not copied yet
+kucoin-earn,0xethanq/crypto-trading-skills,skills/kucoin-earn,not copied yet
+kucoin-futures-trading,0xethanq/crypto-trading-skills,skills/kucoin-futures-trading,not copied yet
+kucoin-margin-trading,0xethanq/crypto-trading-skills,skills/kucoin-margin-trading,not copied yet
+kucoin-spot,0xethanq/crypto-trading-skills,skills/kucoin-spot,not copied yet
+mexc-spot-trade,0xethanq/crypto-trading-skills,skills/mexc-spot-trade,not copied yet
+okx-agent-payments-protocol,0xethanq/crypto-trading-skills,skills/okx-agent-payments-protocol,not copied yet
+okx-agentic-wallet,0xethanq/crypto-trading-skills,skills/okx-agentic-wallet,not copied yet
+okx-ai,0xethanq/crypto-trading-skills,skills/okx-ai,not copied yet
+okx-cex-auth,0xethanq/crypto-trading-skills,skills/okx-cex-auth,not copied yet
+okx-cex-bot,0xethanq/crypto-trading-skills,skills/okx-cex-bot,not copied yet
+okx-cex-earn,0xethanq/crypto-trading-skills,skills/okx-cex-earn,not copied yet
+okx-cex-market,0xethanq/crypto-trading-skills,skills/okx-cex-market,not copied yet
+okx-cex-portfolio,0xethanq/crypto-trading-skills,skills/okx-cex-portfolio,not copied yet
+okx-cex-skill-mp,0xethanq/crypto-trading-skills,skills/okx-cex-skill-mp,not copied yet
+okx-cex-smartmoney,0xethanq/crypto-trading-skills,skills/okx-cex-smartmoney,not copied yet
+okx-cex-trade,0xethanq/crypto-trading-skills,skills/okx-cex-trade,not copied yet
+okx-dapp-discovery,0xethanq/crypto-trading-skills,skills/okx-dapp-discovery,not copied yet
+okx-defi,0xethanq/crypto-trading-skills,skills/okx-defi,not copied yet
+okx-dex-market,0xethanq/crypto-trading-skills,skills/okx-dex-market,not copied yet
+okx-guide,0xethanq/crypto-trading-skills,skills/okx-guide,not copied yet
+okx-mcp-services,0xethanq/crypto-trading-skills,skills/okx-mcp-services,not copied yet
+okx-sentiment-tracker,0xethanq/crypto-trading-skills,skills/okx-sentiment-tracker,not copied yet
+tradeskill,0xethanq/crypto-trading-skills,skills/tradeskill,not copied yet
+systemap,0xfauzi/systemap,skills/systemap,not copied yet
+animated-sprite-generation,0xheycat/isometric-game-skills,skills/animated-sprite-generation,not copied yet
+asset-pipeline-automation,0xheycat/isometric-game-skills,skills/asset-pipeline-automation,not copied yet
+autotiling-transitions,0xheycat/isometric-game-skills,skills/autotiling-transitions,not copied yet
+camera-pan-zoom-controls,0xheycat/isometric-game-skills,skills/camera-pan-zoom-controls,not copied yet
+canvas-performance-optimization,0xheycat/isometric-game-skills,skills/canvas-performance-optimization,not copied yet
+canvas2d-isometric-renderer,0xheycat/isometric-game-skills,skills/canvas2d-isometric-renderer,not copied yet
+comfyui-lowvram-setup,0xheycat/isometric-game-skills,skills/comfyui-lowvram-setup,not copied yet
+depth-sorting-occlusion,0xheycat/isometric-game-skills,skills/depth-sorting-occlusion,not copied yet
+godot4-isometric-tilemap,0xheycat/isometric-game-skills,skills/godot4-isometric-tilemap,not copied yet
+isometric-art-direction,0xheycat/isometric-game-skills,skills/isometric-art-direction,not copied yet
+isometric-building-sprites,0xheycat/isometric-game-skills,skills/isometric-building-sprites,not copied yet
+isometric-character-sprites,0xheycat/isometric-game-skills,skills/isometric-character-sprites,not copied yet
+isometric-grid-math,0xheycat/isometric-game-skills,skills/isometric-grid-math,not copied yet
+isometric-object-sprites,0xheycat/isometric-game-skills,skills/isometric-object-sprites,not copied yet
+isometric-pathfinding,0xheycat/isometric-game-skills,skills/isometric-pathfinding,not copied yet
+seamless-isometric-terrain,0xheycat/isometric-game-skills,skills/seamless-isometric-terrain,not copied yet
+spritesheet-atlas-packing,0xheycat/isometric-game-skills,skills/spritesheet-atlas-packing,not copied yet
+tile-picking-interaction,0xheycat/isometric-game-skills,skills/tile-picking-interaction,not copied yet
+tilemap-data-format,0xheycat/isometric-game-skills,skills/tilemap-data-format,not copied yet
+transparent-cutout-cleanup,0xheycat/isometric-game-skills,skills/transparent-cutout-cleanup,not copied yet
+using-isometric-skills,0xheycat/isometric-game-skills,skills/using-isometric-skills,not copied yet
+arxiv,0xmariowu/Autosearch,autosearch/skills/channels/arxiv,not copied yet
+bilibili,0xmariowu/Autosearch,autosearch/skills/channels/bilibili,not copied yet
+crossref,0xmariowu/Autosearch,autosearch/skills/channels/crossref,not copied yet
+dblp,0xmariowu/Autosearch,autosearch/skills/channels/dblp,not copied yet
+ddgs,0xmariowu/Autosearch,autosearch/skills/channels/ddgs,not copied yet
+devto,0xmariowu/Autosearch,autosearch/skills/channels/devto,not copied yet
+discourse_forum,0xmariowu/Autosearch,autosearch/skills/channels/discourse_forum,not copied yet
+dockerhub,0xmariowu/Autosearch,autosearch/skills/channels/dockerhub,not copied yet
+douyin,0xmariowu/Autosearch,autosearch/skills/channels/douyin,not copied yet
+github,0xmariowu/Autosearch,autosearch/skills/channels/github,not copied yet
+google_news,0xmariowu/Autosearch,autosearch/skills/channels/google_news,not copied yet
+hackernews,0xmariowu/Autosearch,autosearch/skills/channels/hackernews,not copied yet
+huggingface_hub,0xmariowu/Autosearch,autosearch/skills/channels/huggingface_hub,not copied yet
+infoq_cn,0xmariowu/Autosearch,autosearch/skills/channels/infoq_cn,not copied yet
+instagram,0xmariowu/Autosearch,autosearch/skills/channels/instagram,not copied yet
+kr36,0xmariowu/Autosearch,autosearch/skills/channels/kr36,not copied yet
+kuaishou,0xmariowu/Autosearch,autosearch/skills/channels/kuaishou,not copied yet
+linkedin,0xmariowu/Autosearch,autosearch/skills/channels/linkedin,not copied yet
+openalex,0xmariowu/Autosearch,autosearch/skills/channels/openalex,not copied yet
+package_search,0xmariowu/Autosearch,autosearch/skills/channels/package_search,not copied yet
+papers,0xmariowu/Autosearch,autosearch/skills/channels/papers,not copied yet
+podcast_cn,0xmariowu/Autosearch,autosearch/skills/channels/podcast_cn,not copied yet
+pubmed,0xmariowu/Autosearch,autosearch/skills/channels/pubmed,not copied yet
+reddit,0xmariowu/Autosearch,autosearch/skills/channels/reddit,not copied yet
+searxng,0xmariowu/Autosearch,autosearch/skills/channels/searxng,not copied yet
+sec_edgar,0xmariowu/Autosearch,autosearch/skills/channels/sec_edgar,not copied yet
+sogou_weixin,0xmariowu/Autosearch,autosearch/skills/channels/sogou_weixin,not copied yet
+stackoverflow,0xmariowu/Autosearch,autosearch/skills/channels/stackoverflow,not copied yet
+tieba,0xmariowu/Autosearch,autosearch/skills/channels/tieba,not copied yet
+tiktok,0xmariowu/Autosearch,autosearch/skills/channels/tiktok,not copied yet
+twitter,0xmariowu/Autosearch,autosearch/skills/channels/twitter,not copied yet
+v2ex,0xmariowu/Autosearch,autosearch/skills/channels/v2ex,not copied yet
+wechat_channels,0xmariowu/Autosearch,autosearch/skills/channels/wechat_channels,not copied yet
+weibo,0xmariowu/Autosearch,autosearch/skills/channels/weibo,not copied yet
+wikidata,0xmariowu/Autosearch,autosearch/skills/channels/wikidata,not copied yet
+wikipedia,0xmariowu/Autosearch,autosearch/skills/channels/wikipedia,not copied yet
+xiaohongshu,0xmariowu/Autosearch,autosearch/skills/channels/xiaohongshu,not copied yet
+xueqiu,0xmariowu/Autosearch,autosearch/skills/channels/xueqiu,not copied yet
+youtube,0xmariowu/Autosearch,autosearch/skills/channels/youtube,not copied yet
+zhihu,0xmariowu/Autosearch,autosearch/skills/channels/zhihu,not copied yet
+channel-selection,0xmariowu/Autosearch,autosearch/skills/meta/channel-selection,not copied yet
+citation-index,0xmariowu/Autosearch,autosearch/skills/meta/citation-index,not copied yet
+context-retention-policy,0xmariowu/Autosearch,autosearch/skills/meta/context-retention-policy,not copied yet
+delegate-subtask,0xmariowu/Autosearch,autosearch/skills/meta/delegate-subtask,not copied yet
+experience-capture,0xmariowu/Autosearch,autosearch/skills/meta/experience-capture,not copied yet
+experience-compact,0xmariowu/Autosearch,autosearch/skills/meta/experience-compact,not copied yet
+graph-search-plan,0xmariowu/Autosearch,autosearch/skills/meta/graph-search-plan,not copied yet
+model-routing,0xmariowu/Autosearch,autosearch/skills/meta/model-routing,not copied yet
+perspective-questioning,0xmariowu/Autosearch,autosearch/skills/meta/perspective-questioning,not copied yet
+recent-signal-fusion,0xmariowu/Autosearch,autosearch/skills/meta/recent-signal-fusion,not copied yet
+reflective-search-loop,0xmariowu/Autosearch,autosearch/skills/meta/reflective-search-loop,not copied yet
+tikhub-fallback,0xmariowu/Autosearch,autosearch/skills/meta/tikhub-fallback,not copied yet
+trace-harvest,0xmariowu/Autosearch,autosearch/skills/meta/trace-harvest,not copied yet
+router,0xmariowu/Autosearch,autosearch/skills/router,not copied yet
+fetch-crawl4ai,0xmariowu/Autosearch,autosearch/skills/tools/fetch-crawl4ai,not copied yet
+fetch-firecrawl,0xmariowu/Autosearch,autosearch/skills/tools/fetch-firecrawl,not copied yet
+fetch-jina,0xmariowu/Autosearch,autosearch/skills/tools/fetch-jina,not copied yet
+fetch-playwright,0xmariowu/Autosearch,autosearch/skills/tools/fetch-playwright,not copied yet
+mcporter,0xmariowu/Autosearch,autosearch/skills/tools/mcporter,not copied yet
+video-to-text-bcut,0xmariowu/Autosearch,autosearch/skills/tools/video-to-text-bcut,not copied yet
+video-to-text-groq,0xmariowu/Autosearch,autosearch/skills/tools/video-to-text-groq,not copied yet
+video-to-text-local,0xmariowu/Autosearch,autosearch/skills/tools/video-to-text-local,not copied yet
+video-to-text-openai,0xmariowu/Autosearch,autosearch/skills/tools/video-to-text-openai,not copied yet
+lead-enrichment,0xMassi/webclaw-skill,skills/lead-enrichment,not copied yet
+webclaw,0xMassi/webclaw-skill,skills/webclaw,not copied yet
+ai-digital-human,0xMomo-NGClubs/ai-digital-human,.,not copied yet
+unmachined,0xNyk/unmachined,.,not copied yet
+dissect,0xpratzyy/dissect,plugins/dissect/skills/dissect,not copied yet
+subtle,0xpratzyy/subtle,.,not copied yet
+audit-draft-folder-and-surface-the-most-ready-post,0xrome/agentshandbook,playbooks/audit-draft-folder-and-surface-the-most-ready-post,not copied yet
+brief-yourself-on-external-meeting-guests,0xrome/agentshandbook,playbooks/brief-yourself-on-external-meeting-guests,not copied yet
+build-a-keyword-map-with-one-page-per-query,0xrome/agentshandbook,playbooks/build-a-keyword-map-with-one-page-per-query,not copied yet
+build-a-personal-knowledge-base-wiki-from-your-notes,0xrome/agentshandbook,playbooks/build-a-personal-knowledge-base-wiki-from-your-notes,not copied yet
+build-a-pl-from-an-amazon-transaction-export,0xrome/agentshandbook,playbooks/build-a-pl-from-an-amazon-transaction-export,not copied yet
+build-a-spending-dashboard-from-bank-csv-exports,0xrome/agentshandbook,playbooks/build-a-spending-dashboard-from-bank-csv-exports,not copied yet
+build-a-weekly-kpi-report-for-approval,0xrome/agentshandbook,playbooks/build-a-weekly-kpi-report-for-approval,not copied yet
+build-an-internal-automation-with-n8n-ai,0xrome/agentshandbook,playbooks/build-an-internal-automation-with-n8n-ai,not copied yet
+claim-flight-delay-compensation,0xrome/agentshandbook,playbooks/claim-flight-delay-compensation,not copied yet
+clean-and-deduplicate-a-crm-or-csv-export,0xrome/agentshandbook,playbooks/clean-and-deduplicate-a-crm-or-csv-export,not copied yet
+code-support-tickets-or-survey-answers-into-themes,0xrome/agentshandbook,playbooks/code-support-tickets-or-survey-answers-into-themes,not copied yet
+dispute-a-purchase-with-a-merchant-or-chargeback,0xrome/agentshandbook,playbooks/dispute-a-purchase-with-a-merchant-or-chargeback,not copied yet
+dispute-irs-cp2000-notice,0xrome/agentshandbook,playbooks/dispute-irs-cp2000-notice,not copied yet
+do-a-literature-review-of-papers-on-a-topic,0xrome/agentshandbook,playbooks/do-a-literature-review-of-papers-on-a-topic,not copied yet
+draft-weekly-newsletter-from-reading-list,0xrome/agentshandbook,playbooks/draft-weekly-newsletter-from-reading-list,not copied yet
+enrich-and-qualify-inbound-leads,0xrome/agentshandbook,playbooks/enrich-and-qualify-inbound-leads,not copied yet
+find-a-hard-to-find-product-and-stop-at-checkout,0xrome/agentshandbook,playbooks/find-a-hard-to-find-product-and-stop-at-checkout,not copied yet
+find-and-book-a-restaurant-or-appointment,0xrome/agentshandbook,playbooks/find-and-book-a-restaurant-or-appointment,not copied yet
+find-and-cancel-forgotten-subscriptions,0xrome/agentshandbook,playbooks/find-and-cancel-forgotten-subscriptions,not copied yet
+find-questions-ai-answers-without-citing-you,0xrome/agentshandbook,playbooks/find-questions-ai-answers-without-citing-you,not copied yet
+fix-internal-links-and-orphan-pages,0xrome/agentshandbook,playbooks/fix-internal-links-and-orphan-pages,not copied yet
+fix-robots-txt-for-ai-crawlers,0xrome/agentshandbook,playbooks/fix-robots-txt-for-ai-crawlers,not copied yet
+map-an-unfamiliar-codebase-before-you-change-it,0xrome/agentshandbook,playbooks/map-an-unfamiliar-codebase-before-you-change-it,not copied yet
+match-receipts-to-bank-transactions-for-your-accountant,0xrome/agentshandbook,playbooks/match-receipts-to-bank-transactions-for-your-accountant,not copied yet
+monitor-competitor-pricing-pages-weekly,0xrome/agentshandbook,playbooks/monitor-competitor-pricing-pages-weekly,not copied yet
+move-pages-from-page-two-onto-page-one,0xrome/agentshandbook,playbooks/move-pages-from-page-two-onto-page-one,not copied yet
+negotiate-a-lower-internet-or-phone-bill,0xrome/agentshandbook,playbooks/negotiate-a-lower-internet-or-phone-bill,not copied yet
+plan-a-multi-city-trip-with-bookings-to-approve,0xrome/agentshandbook,playbooks/plan-a-multi-city-trip-with-bookings-to-approve,not copied yet
+plan-weekly-meals-and-fill-a-grocery-cart,0xrome/agentshandbook,playbooks/plan-weekly-meals-and-fill-a-grocery-cart,not copied yet
+prepare-for-a-doctor-appointment-with-an-organized-summary,0xrome/agentshandbook,playbooks/prepare-for-a-doctor-appointment-with-an-organized-summary,not copied yet
+prepare-tax-documents-and-a-summary-for-your-accountant,0xrome/agentshandbook,playbooks/prepare-tax-documents-and-a-summary-for-your-accountant,not copied yet
+refresh-a-blog-post-that-lost-traffic,0xrome/agentshandbook,playbooks/refresh-a-blog-post-that-lost-traffic,not copied yet
+research-a-property-address-and-build-a-dossier,0xrome/agentshandbook,playbooks/research-a-property-address-and-build-a-dossier,not copied yet
+research-accounts-and-draft-first-emails,0xrome/agentshandbook,playbooks/research-accounts-and-draft-first-emails,not copied yet
+rewrite-titles-for-pages-with-low-click-rates,0xrome/agentshandbook,playbooks/rewrite-titles-for-pages-with-low-click-rates,not copied yet
+run-a-deep-research-report-and-verify-its-citations,0xrome/agentshandbook,playbooks/run-a-deep-research-report-and-verify-its-citations,not copied yet
+run-a-technical-seo-audit-of-your-site,0xrome/agentshandbook,playbooks/run-a-technical-seo-audit-of-your-site,not copied yet
+run-a-weekly-seo-agent-that-proposes-fixes,0xrome/agentshandbook,playbooks/run-a-weekly-seo-agent-that-proposes-fixes,not copied yet
+search-unclaimed-property-in-every-state-you-lived-in,0xrome/agentshandbook,playbooks/search-unclaimed-property-in-every-state-you-lived-in,not copied yet
+sort-a-messy-downloads-folder,0xrome/agentshandbook,playbooks/sort-a-messy-downloads-folder,not copied yet
+test-local-web-app-in-browser-and-fix-console-errors,0xrome/agentshandbook,playbooks/test-local-web-app-in-browser-and-fix-console-errors,not copied yet
+track-a-price-and-buy-when-it-drops,0xrome/agentshandbook,playbooks/track-a-price-and-buy-when-it-drops,not copied yet
+track-new-papers-or-releases-in-a-field-daily,0xrome/agentshandbook,playbooks/track-new-papers-or-releases-in-a-field-daily,not copied yet
+triage-production-error-into-a-fix-pr,0xrome/agentshandbook,playbooks/triage-production-error-into-a-fix-pr,not copied yet
+triage-support-inbox-with-approved-replies,0xrome/agentshandbook,playbooks/triage-support-inbox-with-approved-replies,not copied yet
+triage-work-email-overnight-and-prep-tomorrow,0xrome/agentshandbook,playbooks/triage-work-email-overnight-and-prep-tomorrow,not copied yet
+triage-your-personal-inbox-into-a-morning-digest,0xrome/agentshandbook,playbooks/triage-your-personal-inbox-into-a-morning-digest,not copied yet
+turn-booking-emails-into-calendar-events,0xrome/agentshandbook,playbooks/turn-booking-emails-into-calendar-events,not copied yet
+turn-issues-into-pull-requests-with-cloud-agents,0xrome/agentshandbook,playbooks/turn-issues-into-pull-requests-with-cloud-agents,not copied yet
+turn-meeting-transcripts-into-tracker-tasks,0xrome/agentshandbook,playbooks/turn-meeting-transcripts-into-tracker-tasks,not copied yet
+turn-podcast-or-video-into-blog-clips-and-posts,0xrome/agentshandbook,playbooks/turn-podcast-or-video-into-blog-clips-and-posts,not copied yet
+turn-scattered-travel-records-into-a-mapped-diary,0xrome/agentshandbook,playbooks/turn-scattered-travel-records-into-a-mapped-diary,not copied yet
+upgrade-a-framework-across-a-repo-with-tests-as-the-gate,0xrome/agentshandbook,playbooks/upgrade-a-framework-across-a-repo-with-tests-as-the-gate,not copied yet
+write-and-ab-test-landing-page-copy,0xrome/agentshandbook,playbooks/write-and-ab-test-landing-page-copy,not copied yet
+agentshandbook,0xrome/agentshandbook,skills/agentshandbook,not copied yet
+architecture-review,0xsarwagya/ontoly,skills/architecture-review,not copied yet
+codebase-onboarding,0xsarwagya/ontoly,skills/codebase-onboarding,not copied yet
+configuration-analysis,0xsarwagya/ontoly,skills/configuration-analysis,not copied yet
+dead-code-analysis,0xsarwagya/ontoly,skills/dead-code-analysis,not copied yet
+dependency-analysis,0xsarwagya/ontoly,skills/dependency-analysis,not copied yet
+documentation,0xsarwagya/ontoly,skills/documentation,not copied yet
+framework-analysis,0xsarwagya/ontoly,skills/framework-analysis,not copied yet
+impact-analysis,0xsarwagya/ontoly,skills/impact-analysis,not copied yet
+migration-analysis,0xsarwagya/ontoly,skills/migration-analysis,not copied yet
+performance-analysis,0xsarwagya/ontoly,skills/performance-analysis,not copied yet
+refactoring,0xsarwagya/ontoly,skills/refactoring,not copied yet
+request-tracing,0xsarwagya/ontoly,skills/request-tracing,not copied yet
+sdk-generation,0xsarwagya/ontoly,skills/sdk-generation,not copied yet
+security-review,0xsarwagya/ontoly,skills/security-review,not copied yet
+openchatcut,0xsline/OpenChatCut,skills/openchatcut,not copied yet
+ai-cinematic-short-film,0xsline/OpenChatCut,src/agent/skills/ai-cinematic-short-film,not copied yet
+asset-import,0xsline/OpenChatCut,src/agent/skills/asset-import,not copied yet
+batch-montage-variants,0xsline/OpenChatCut,src/agent/skills/batch-montage-variants,not copied yet
+beat-sync-montage,0xsline/OpenChatCut,src/agent/skills/beat-sync-montage,not copied yet
+create-motion-graphics,0xsline/OpenChatCut,src/agent/skills/create-motion-graphics,not copied yet
+cut-review,0xsline/OpenChatCut,src/agent/skills/cut-review,not copied yet
+ecommerce-product-montage,0xsline/OpenChatCut,src/agent/skills/ecommerce-product-montage,not copied yet
+explainer-video,0xsline/OpenChatCut,src/agent/skills/explainer-video,not copied yet
+export,0xsline/OpenChatCut,src/agent/skills/export,not copied yet
+image-gen,0xsline/OpenChatCut,src/agent/skills/image-gen,not copied yet
+known-errors,0xsline/OpenChatCut,src/agent/skills/known-errors,not copied yet
+livestream-to-clips,0xsline/OpenChatCut,src/agent/skills/livestream-to-clips,not copied yet
+long-video-to-shorts,0xsline/OpenChatCut,src/agent/skills/long-video-to-shorts,not copied yet
+motion-graphic-placement,0xsline/OpenChatCut,src/agent/skills/motion-graphic-placement,not copied yet
+multi-clips-to-reels,0xsline/OpenChatCut,src/agent/skills/multi-clips-to-reels,not copied yet
+music,0xsline/OpenChatCut,src/agent/skills/music,not copied yet
+music-intelligence,0xsline/OpenChatCut,src/agent/skills/music-intelligence,not copied yet
+news-rough-cut,0xsline/OpenChatCut,src/agent/skills/news-rough-cut,not copied yet
+openchatcut-plugin-basics,0xsline/OpenChatCut,src/agent/skills/openchatcut-plugin-basics,not copied yet
+product-ad-video-script,0xsline/OpenChatCut,src/agent/skills/product-ad-video-script,not copied yet
+product-help,0xsline/OpenChatCut,src/agent/skills/product-help,not copied yet
+shader-gen,0xsline/OpenChatCut,src/agent/skills/shader-gen,not copied yet
+skill-creator,0xsline/OpenChatCut,src/agent/skills/skill-creator,not copied yet
+storyboard-shot-breakdown,0xsline/OpenChatCut,src/agent/skills/storyboard-shot-breakdown,not copied yet
+talking-head-guide,0xsline/OpenChatCut,src/agent/skills/talking-head-guide,not copied yet
+transcription,0xsline/OpenChatCut,src/agent/skills/transcription,not copied yet
+verification,0xsline/OpenChatCut,src/agent/skills/verification,not copied yet
+video-gen,0xsline/OpenChatCut,src/agent/skills/video-gen,not copied yet
+video-thumbnail-generator,0xsline/OpenChatCut,src/agent/skills/video-thumbnail-generator,not copied yet
+voice,0xsline/OpenChatCut,src/agent/skills/voice,not copied yet
+widget-forms,0xsline/OpenChatCut,src/agent/skills/widget-forms,not copied yet
+short-drama,0xsline/short-drama,.,not copied yet
+agent-browser,0xTaoZ/onebrain-rooms,assets/skills/agent-browser,not copied yet
+brainstorming,0xTaoZ/onebrain-rooms,assets/skills/brainstorming,not copied yet
+code-guidelines,0xTaoZ/onebrain-rooms,assets/skills/code-guidelines,not copied yet
+context-economy,0xTaoZ/onebrain-rooms,assets/skills/context-economy,not copied yet
+github-actions-run-and-fix,0xTaoZ/onebrain-rooms,assets/skills/github-actions-run-and-fix,not copied yet
+github-pr-actions-fix,0xTaoZ/onebrain-rooms,assets/skills/github-pr-actions-fix,not copied yet
+planning-mode,0xTaoZ/onebrain-rooms,assets/skills/planning-mode,not copied yet
+pua,0xTaoZ/onebrain-rooms,assets/skills/pua,not copied yet
+using-git-worktrees,0xTaoZ/onebrain-rooms,assets/skills/using-git-worktrees,not copied yet
+writing-plans,0xTaoZ/onebrain-rooms,assets/skills/writing-plans,not copied yet
+reuse-before-build,1-dcjiang/reuse-before-build,.,not copied yet
+job-daily,100FOUNTS/job-harness,.claude/skills/job-daily,not copied yet
+job-improve,100FOUNTS/job-harness,.claude/skills/job-improve,not copied yet
+job-inbox,100FOUNTS/job-harness,.claude/skills/job-inbox,not copied yet
+job-interview,100FOUNTS/job-harness,.claude/skills/job-interview,not copied yet
+job-learn,100FOUNTS/job-harness,.claude/skills/job-learn,not copied yet
+job-onboard,100FOUNTS/job-harness,.claude/skills/job-onboard,not copied yet
+job-start,100FOUNTS/job-harness,.claude/skills/job-start,not copied yet
+job-tailor,100FOUNTS/job-harness,.claude/skills/job-tailor,not copied yet
+job-visits,100FOUNTS/job-harness,.claude/skills/job-visits,not copied yet
+job-interview-lite,100FOUNTS/job-harness,lite/job-interview-lite,not copied yet
+job-review-lite,100FOUNTS/job-harness,lite/job-review-lite,not copied yet
+job-tailor-lite,100FOUNTS/job-harness,lite/job-tailor-lite,not copied yet
+boardstate-report-problem,100yenadmin/boardstate-hermes-plugin,skills/boardstate-report-problem,not copied yet
+agent-wallet-payments,100yenadmin/hermes-personal-assistant,skills/agent-wallet-payments,not copied yet
+airline-check-in,100yenadmin/hermes-personal-assistant,skills/airline-check-in,not copied yet
+answering-calls,100yenadmin/hermes-personal-assistant,skills/answering-calls,not copied yet
+browserbase-checkout-lane,100yenadmin/hermes-personal-assistant,skills/browserbase-checkout-lane,not copied yet
+content-admin,100yenadmin/hermes-personal-assistant,skills/content-admin,not copied yet
+cos-daily,100yenadmin/hermes-personal-assistant,skills/cos-daily,not copied yet
+cos-kickoff,100yenadmin/hermes-personal-assistant,skills/cos-kickoff,not copied yet
+cos-radar,100yenadmin/hermes-personal-assistant,skills/cos-radar,not copied yet
+cos-scout,100yenadmin/hermes-personal-assistant,skills/cos-scout,not copied yet
+cos-weekly,100yenadmin/hermes-personal-assistant,skills/cos-weekly,not copied yet
+daily-ops,100yenadmin/hermes-personal-assistant,skills/daily-ops,not copied yet
+documents-admin,100yenadmin/hermes-personal-assistant,skills/documents-admin,not copied yet
+family-admin,100yenadmin/hermes-personal-assistant,skills/family-admin,not copied yet
+finance-admin,100yenadmin/hermes-personal-assistant,skills/finance-admin,not copied yet
+follow-through,100yenadmin/hermes-personal-assistant,skills/follow-through,not copied yet
+food-delivery-to-hotel,100yenadmin/hermes-personal-assistant,skills/food-delivery-to-hotel,not copied yet
+hotel-check-in,100yenadmin/hermes-personal-assistant,skills/hotel-check-in,not copied yet
+itinerary-intake,100yenadmin/hermes-personal-assistant,skills/itinerary-intake,not copied yet
+pa-access,100yenadmin/hermes-personal-assistant,skills/pa-access,not copied yet
+pa-setup,100yenadmin/hermes-personal-assistant,skills/pa-setup,not copied yet
+personal-assistant,100yenadmin/hermes-personal-assistant,skills/personal-assistant,not copied yet
+r1-trip,100yenadmin/hermes-personal-assistant,skills/personal-assistant/r1-trip,not copied yet
+r2-travel-transaction,100yenadmin/hermes-personal-assistant,skills/personal-assistant/r2-travel-transaction,not copied yet
+r3-refund-return,100yenadmin/hermes-personal-assistant,skills/personal-assistant/r3-refund-return,not copied yet
+r4-calendar-meeting,100yenadmin/hermes-personal-assistant,skills/personal-assistant/r4-calendar-meeting,not copied yet
+r5-brief-reminders,100yenadmin/hermes-personal-assistant,skills/personal-assistant/r5-brief-reminders,not copied yet
+r6-inbox-replies,100yenadmin/hermes-personal-assistant,skills/personal-assistant/r6-inbox-replies,not copied yet
+r7-renewals-receipts,100yenadmin/hermes-personal-assistant,skills/personal-assistant/r7-renewals-receipts,not copied yet
+r8-shopping-services,100yenadmin/hermes-personal-assistant,skills/personal-assistant/r8-shopping-services,not copied yet
+phone-calls,100yenadmin/hermes-personal-assistant,skills/phone-calls,not copied yet
+provider-message-refund,100yenadmin/hermes-personal-assistant,skills/provider-message-refund,not copied yet
+report-problem,100yenadmin/hermes-personal-assistant,skills/report-problem,not copied yet
+research,100yenadmin/hermes-personal-assistant,skills/research,not copied yet
+restaurant-reservations,100yenadmin/hermes-personal-assistant,skills/restaurant-reservations,not copied yet
+rideshare-booking,100yenadmin/hermes-personal-assistant,skills/rideshare-booking,not copied yet
+travel-action-orchestrator,100yenadmin/hermes-personal-assistant,skills/travel-action-orchestrator,not copied yet
+travel-action-pack-manifest,100yenadmin/hermes-personal-assistant,skills/travel-action-pack-manifest,not copied yet
+travel-action-pack-references,100yenadmin/hermes-personal-assistant,skills/travel-action-pack-references,not copied yet
+travel-approval-packet,100yenadmin/hermes-personal-assistant,skills/travel-approval-packet,not copied yet
+travel-connectivity,100yenadmin/hermes-personal-assistant,skills/travel-connectivity,not copied yet
+travel-email-calendar,100yenadmin/hermes-personal-assistant,skills/travel-email-calendar,not copied yet
+travel-ledger,100yenadmin/hermes-personal-assistant,skills/travel-ledger,not copied yet
+travel-mode,100yenadmin/hermes-personal-assistant,skills/travel-mode,not copied yet
+trip-concierge,100yenadmin/hermes-personal-assistant,skills/trip-concierge,not copied yet
+trip-nudges,100yenadmin/hermes-personal-assistant,skills/trip-nudges,not copied yet
+tripcom-flight-hotel-booking,100yenadmin/hermes-personal-assistant,skills/tripcom-flight-hotel-booking,not copied yet
+weather-trip-briefing,100yenadmin/hermes-personal-assistant,skills/weather-trip-briefing,not copied yet
+plan-mode-report-problem,100yenadmin/hermes-plan-mode,skills/plan-mode-report-problem,not copied yet
+teammates-report-problem,100yenadmin/hermes-teammates,skills/teammates-report-problem,not copied yet
+teammates-workflow,100yenadmin/hermes-teammates,skills/teammates-workflow,not copied yet
+affirmations,101-skills/superpowers,guides/agent/affirmations,license does not clearly allow copying: none
+ai-automation-workflows,101-skills/superpowers,guides/content/ai-automation-workflows,license does not clearly allow copying: none
+ai-content-pipeline,101-skills/superpowers,guides/content/ai-content-pipeline,license does not clearly allow copying: none
+ai-podcast,101-skills/superpowers,guides/content/ai-podcast,license does not clearly allow copying: none
+ai-podcast-creation,101-skills/superpowers,guides/content/ai-podcast-creation,license does not clearly allow copying: none
+content-repurposing,101-skills/superpowers,guides/content/content-repurposing,license does not clearly allow copying: none
+app-store-screenshots,101-skills/superpowers,guides/design/app-store-screenshots,license does not clearly allow copying: none
+book-cover-design,101-skills/superpowers,guides/design/book-cover-design,license does not clearly allow copying: none
+character-design-sheet,101-skills/superpowers,guides/design/character-design-sheet,license does not clearly allow copying: none
+data-visualization,101-skills/superpowers,guides/design/data-visualization,license does not clearly allow copying: none
+email-design,101-skills/superpowers,guides/design/email-design,license does not clearly allow copying: none
+landing-page-design,101-skills/superpowers,guides/design/landing-page-design,license does not clearly allow copying: none
+logo-design-guide,101-skills/superpowers,guides/design/logo-design-guide,license does not clearly allow copying: none
+og-image-design,101-skills/superpowers,guides/design/og-image-design,license does not clearly allow copying: none
+pitch-deck-visuals,101-skills/superpowers,guides/design/pitch-deck-visuals,license does not clearly allow copying: none
+youtube-thumbnail-design,101-skills/superpowers,guides/design/youtube-thumbnail-design,license does not clearly allow copying: none
+ai-product-photography,101-skills/superpowers,guides/photo/ai-product-photography,license does not clearly allow copying: none
+product-photography,101-skills/superpowers,guides/photo/product-photography,license does not clearly allow copying: none
+competitor-teardown,101-skills/superpowers,guides/product/competitor-teardown,license does not clearly allow copying: none
+customer-persona,101-skills/superpowers,guides/product/customer-persona,license does not clearly allow copying: none
+product-changelog,101-skills/superpowers,guides/product/product-changelog,license does not clearly allow copying: none
+product-hunt-launch,101-skills/superpowers,guides/product/product-hunt-launch,license does not clearly allow copying: none
+prompt-engineering,101-skills/superpowers,guides/prompting/prompt-engineering,license does not clearly allow copying: none
+video-prompting-guide,101-skills/superpowers,guides/prompting/video-prompting-guide,license does not clearly allow copying: none
+ai-social-media-content,101-skills/superpowers,guides/social/ai-social-media-content,license does not clearly allow copying: none
+linkedin-content,101-skills/superpowers,guides/social/linkedin-content,license does not clearly allow copying: none
+social-media-carousel,101-skills/superpowers,guides/social/social-media-carousel,license does not clearly allow copying: none
+twitter-thread-creation,101-skills/superpowers,guides/social/twitter-thread-creation,license does not clearly allow copying: none
+ai-marketing-videos,101-skills/superpowers,guides/video/ai-marketing-videos,license does not clearly allow copying: none
+explainer-video-guide,101-skills/superpowers,guides/video/explainer-video-guide,license does not clearly allow copying: none
+storyboard-creation,101-skills/superpowers,guides/video/storyboard-creation,license does not clearly allow copying: none
+talking-head-production,101-skills/superpowers,guides/video/talking-head-production,license does not clearly allow copying: none
+video-ad-specs,101-skills/superpowers,guides/video/video-ad-specs,license does not clearly allow copying: none
+case-study-writing,101-skills/superpowers,guides/writing/case-study-writing,license does not clearly allow copying: none
+newsletter-curation,101-skills/superpowers,guides/writing/newsletter-curation,license does not clearly allow copying: none
+press-release-writing,101-skills/superpowers,guides/writing/press-release-writing,license does not clearly allow copying: none
+seo-content-brief,101-skills/superpowers,guides/writing/seo-content-brief,license does not clearly allow copying: none
+technical-blog-writing,101-skills/superpowers,guides/writing/technical-blog-writing,license does not clearly allow copying: none
+building-apps,101-skills/superpowers,sdk/building-apps,license does not clearly allow copying: none
+javascript-sdk,101-skills/superpowers,sdk/javascript-sdk,license does not clearly allow copying: none
+python-sdk,101-skills/superpowers,sdk/python-sdk,license does not clearly allow copying: none
+ai-3d-generation,101-skills/superpowers,tools/3d/ai-3d-generation,license does not clearly allow copying: none
+agent-tools,101-skills/superpowers,tools/agent-tools,license does not clearly allow copying: none
+ai-music-generation,101-skills/superpowers,tools/audio/ai-music-generation,license does not clearly allow copying: none
+ai-voice-cloning,101-skills/superpowers,tools/audio/ai-voice-cloning,license does not clearly allow copying: none
+dialogue-audio,101-skills/superpowers,tools/audio/dialogue-audio,license does not clearly allow copying: none
+elevenlabs-dialogue,101-skills/superpowers,tools/audio/elevenlabs-dialogue,license does not clearly allow copying: none
+elevenlabs-dubbing,101-skills/superpowers,tools/audio/elevenlabs-dubbing,license does not clearly allow copying: none
+elevenlabs-music,101-skills/superpowers,tools/audio/elevenlabs-music,license does not clearly allow copying: none
+elevenlabs-sound-effects,101-skills/superpowers,tools/audio/elevenlabs-sound-effects,license does not clearly allow copying: none
+elevenlabs-stt,101-skills/superpowers,tools/audio/elevenlabs-stt,license does not clearly allow copying: none
+elevenlabs-tts,101-skills/superpowers,tools/audio/elevenlabs-tts,license does not clearly allow copying: none
+elevenlabs-voice-changer,101-skills/superpowers,tools/audio/elevenlabs-voice-changer,license does not clearly allow copying: none
+elevenlabs-voice-isolator,101-skills/superpowers,tools/audio/elevenlabs-voice-isolator,license does not clearly allow copying: none
+speech-to-text,101-skills/superpowers,tools/audio/speech-to-text,license does not clearly allow copying: none
+text-to-speech,101-skills/superpowers,tools/audio/text-to-speech,license does not clearly allow copying: none
+ai-image-generation,101-skills/superpowers,tools/image/ai-image-generation,license does not clearly allow copying: none
+background-removal,101-skills/superpowers,tools/image/background-removal,license does not clearly allow copying: none
+flux-image,101-skills/superpowers,tools/image/flux-image,license does not clearly allow copying: none
+gpt-image,101-skills/superpowers,tools/image/gpt-image,license does not clearly allow copying: none
+image-editing,101-skills/superpowers,tools/image/image-editing,license does not clearly allow copying: none
+image-upscaling,101-skills/superpowers,tools/image/image-upscaling,license does not clearly allow copying: none
+nano-banana,101-skills/superpowers,tools/image/nano-banana,license does not clearly allow copying: none
+nano-banana-2,101-skills/superpowers,tools/image/nano-banana-2,license does not clearly allow copying: none
+p-image,101-skills/superpowers,tools/image/p-image,license does not clearly allow copying: none
+qwen-image-2,101-skills/superpowers,tools/image/qwen-image-2,license does not clearly allow copying: none
+qwen-image-2-pro,101-skills/superpowers,tools/image/qwen-image-2-pro,license does not clearly allow copying: none
+infsh-cli,101-skills/superpowers,tools/infsh-cli,license does not clearly allow copying: none
+academic-research,101-skills/superpowers,tools/llm/academic-research,license does not clearly allow copying: none
+ai-rag-pipeline,101-skills/superpowers,tools/llm/ai-rag-pipeline,license does not clearly allow copying: none
+claude,101-skills/superpowers,tools/llm/claude,license does not clearly allow copying: none
+gemini,101-skills/superpowers,tools/llm/gemini,license does not clearly allow copying: none
+gpt,101-skills/superpowers,tools/llm/gpt,license does not clearly allow copying: none
+llm-models,101-skills/superpowers,tools/llm/llm-models,license does not clearly allow copying: none
+web-search,101-skills/superpowers,tools/llm/web-search,license does not clearly allow copying: none
+twitter-automation,101-skills/superpowers,tools/social/twitter-automation,license does not clearly allow copying: none
+agent-browser,101-skills/superpowers,tools/utilities/agent-browser,license does not clearly allow copying: none
+cloud-sandbox,101-skills/superpowers,tools/utilities/cloud-sandbox,license does not clearly allow copying: none
+python-executor,101-skills/superpowers,tools/utilities/python-executor,license does not clearly allow copying: none
+related-skill,101-skills/superpowers,tools/utilities/related-skill,license does not clearly allow copying: none
+ai-avatar-video,101-skills/superpowers,tools/video/ai-avatar-video,license does not clearly allow copying: none
+ai-video-generation,101-skills/superpowers,tools/video/ai-video-generation,license does not clearly allow copying: none
+google-veo,101-skills/superpowers,tools/video/google-veo,license does not clearly allow copying: none
+happyhorse,101-skills/superpowers,tools/video/happyhorse,license does not clearly allow copying: none
+heygen,101-skills/superpowers,tools/video/heygen,license does not clearly allow copying: none
+image-to-video,101-skills/superpowers,tools/video/image-to-video,license does not clearly allow copying: none
+kling,101-skills/superpowers,tools/video/kling,license does not clearly allow copying: none
+p-video,101-skills/superpowers,tools/video/p-video,license does not clearly allow copying: none
+p-video-avatar,101-skills/superpowers,tools/video/p-video-avatar,license does not clearly allow copying: none
+pixverse,101-skills/superpowers,tools/video/pixverse,license does not clearly allow copying: none
+remotion-render,101-skills/superpowers,tools/video/remotion-render,license does not clearly allow copying: none
+runway,101-skills/superpowers,tools/video/runway,license does not clearly allow copying: none
+seedance,101-skills/superpowers,tools/video/seedance,license does not clearly allow copying: none
+video-enhancement,101-skills/superpowers,tools/video/video-enhancement,license does not clearly allow copying: none
+agent-ui,101-skills/superpowers,ui/agent-ui,license does not clearly allow copying: none
+chat-ui,101-skills/superpowers,ui/chat-ui,license does not clearly allow copying: none
+tools-ui,101-skills/superpowers,ui/tools-ui,license does not clearly allow copying: none
+widgets-ui,101-skills/superpowers,ui/widgets-ui,license does not clearly allow copying: none
+ai-anime-series,10291124jcjc-dotcom/ai-anime-series,.,not copied yet
+ancient-rap-battle,10291124jcjc-dotcom/ancient-rap-battle,.,not copied yet
+cleopatra-modern-life,10291124jcjc-dotcom/cleopatra-modern-life,.,not copied yet
+guiji-marble-video,10291124jcjc-dotcom/guiji-marble-video,.,"not copied yet, repo has no license file"
+motion-reel,10291124jcjc-dotcom/motion-reel,.,not copied yet
+xp-desktop-mv,10291124jcjc-dotcom/xp-desktop-mv,.,"not copied yet, repo has no license file"
+ht-skills,1044197988/ht-skills,.,not copied yet
+skill-snapshot,10CG/Aria,aria-plugin-benchmarks/ab-results/2026-04-15-state-scanner-submodule-issue-scan/skill-snapshot,not copied yet
+issue-triage,10CG/Aria,aria-plugin-benchmarks/ab-results/2026-05-17-issue-triage-iter2/skill-snapshot-old/skills/issue-triage,not copied yet
+state-scanner,10CG/Aria,aria-plugin-benchmarks/ab-results/2026-07-20-v1.62.0-phase4-rule6/skill-snapshot-v1.61.0/skills/state-scanner,not copied yet
+branch-finisher,10CG/Aria,aria-plugin-benchmarks/ab-results/2026-10-22-branch-risk-build-gate/skill-snapshot/skills/branch-finisher,not copied yet
+branch-manager,10CG/Aria,aria-plugin-benchmarks/ab-results/2026-10-22-branch-risk-build-gate/skill-snapshot/skills/branch-manager,not copied yet
+phase-d-closer,10CG/Aria,aria-plugin-benchmarks/ab-results/2026-10-22-layer-l-sweep-safety/skill-snapshot/phase-d-closer,not copied yet
+state-scanner,10CG/Aria,aria-plugin-benchmarks/ab-results/2026-10-22-layer-l-sweep-safety/skill-snapshot/state-scanner,not copied yet
+skill-snapshot-v2.4.0,10CG/Aria,aria-plugin-benchmarks/state-scanner/iteration-2/skill-snapshot-v2.4.0,not copied yet
+agent-creator,10CG/aria-plugin,skills/agent-creator,"not copied yet, repo has no license file"
+agent-gap-analyzer,10CG/aria-plugin,skills/agent-gap-analyzer,"not copied yet, repo has no license file"
+agent-router,10CG/aria-plugin,skills/agent-router,"not copied yet, repo has no license file"
+agent-team-audit,10CG/aria-plugin,skills/agent-team-audit,"not copied yet, repo has no license file"
+ai-native-estimator,10CG/aria-plugin,skills/ai-native-estimator,"not copied yet, repo has no license file"
+api-doc-generator,10CG/aria-plugin,skills/api-doc-generator,"not copied yet, repo has no license file"
+arch-common,10CG/aria-plugin,skills/arch-common,"not copied yet, repo has no license file"
+arch-scaffolder,10CG/aria-plugin,skills/arch-scaffolder,"not copied yet, repo has no license file"
+arch-search,10CG/aria-plugin,skills/arch-search,"not copied yet, repo has no license file"
+arch-update,10CG/aria-plugin,skills/arch-update,"not copied yet, repo has no license file"
+aria-context-monitor,10CG/aria-plugin,skills/aria-context-monitor,"not copied yet, repo has no license file"
+aria-dashboard,10CG/aria-plugin,skills/aria-dashboard,"not copied yet, repo has no license file"
+aria-doctor,10CG/aria-plugin,skills/aria-doctor,"not copied yet, repo has no license file"
+aria-report,10CG/aria-plugin,skills/aria-report,"not copied yet, repo has no license file"
+aria-token-telemetry,10CG/aria-plugin,skills/aria-token-telemetry,"not copied yet, repo has no license file"
+audit-engine,10CG/aria-plugin,skills/audit-engine,"not copied yet, repo has no license file"
+brainstorm,10CG/aria-plugin,skills/brainstorm,"not copied yet, repo has no license file"
+branch-finisher,10CG/aria-plugin,skills/branch-finisher,"not copied yet, repo has no license file"
+branch-manager,10CG/aria-plugin,skills/branch-manager,"not copied yet, repo has no license file"
+commit-msg-generator,10CG/aria-plugin,skills/commit-msg-generator,"not copied yet, repo has no license file"
+config-loader,10CG/aria-plugin,skills/config-loader,"not copied yet, repo has no license file"
+forgejo-sync,10CG/aria-plugin,skills/forgejo-sync,"not copied yet, repo has no license file"
+git-remote-helper,10CG/aria-plugin,skills/git-remote-helper,"not copied yet, repo has no license file"
+issue-groomer,10CG/aria-plugin,skills/issue-groomer,"not copied yet, repo has no license file"
+issue-triage,10CG/aria-plugin,skills/issue-triage,"not copied yet, repo has no license file"
+openspec-archive,10CG/aria-plugin,skills/openspec-archive,"not copied yet, repo has no license file"
+phase-a-planner,10CG/aria-plugin,skills/phase-a-planner,"not copied yet, repo has no license file"
+phase-b-developer,10CG/aria-plugin,skills/phase-b-developer,"not copied yet, repo has no license file"
+phase-c-integrator,10CG/aria-plugin,skills/phase-c-integrator,"not copied yet, repo has no license file"
+phase-d-closer,10CG/aria-plugin,skills/phase-d-closer,"not copied yet, repo has no license file"
+progress-updater,10CG/aria-plugin,skills/progress-updater,"not copied yet, repo has no license file"
+project-analyzer,10CG/aria-plugin,skills/project-analyzer,"not copied yet, repo has no license file"
+requesting-code-review,10CG/aria-plugin,skills/requesting-code-review,"not copied yet, repo has no license file"
+requirements-sync,10CG/aria-plugin,skills/requirements-sync,"not copied yet, repo has no license file"
+requirements-validator,10CG/aria-plugin,skills/requirements-validator,"not copied yet, repo has no license file"
+session-closer,10CG/aria-plugin,skills/session-closer,"not copied yet, repo has no license file"
+spec-drafter,10CG/aria-plugin,skills/spec-drafter,"not copied yet, repo has no license file"
+state-scanner,10CG/aria-plugin,skills/state-scanner,"not copied yet, repo has no license file"
+strategic-commit-orchestrator,10CG/aria-plugin,skills/strategic-commit-orchestrator,"not copied yet, repo has no license file"
+subagent-driver,10CG/aria-plugin,skills/subagent-driver,"not copied yet, repo has no license file"
+task-planner,10CG/aria-plugin,skills/task-planner,"not copied yet, repo has no license file"
+tdd-enforcer,10CG/aria-plugin,skills/tdd-enforcer,"not copied yet, repo has no license file"
+workflow-runner,10CG/aria-plugin,skills/workflow-runner,"not copied yet, repo has no license file"
+inquisitor,1111111111111111111114oLvT2/inquisitor,skills/inquisitor,not copied yet
+fanbook,123ccw/anime-collection-book,fanbook/skills/fanbook,not copied yet
+template,123ccw/anime-collection-book,template,not copied yet
+xigua-msvideo-skill,124zhe/xigua-msvideo-skill,skills/xigua-msvideo-skill,not copied yet
+youtube-curiosity-stories,124zhe/xigua-msvideo-skill,skills/youtube-curiosity-stories,not copied yet
+youtube-ms-paint-images,124zhe/xigua-msvideo-skill,skills/youtube-ms-paint-images,not copied yet
+bizpeel-ai-prompt-research,17old-org/marketing-skills-with-data,skills/bizpeel-ai-prompt-research,not copied yet
+bizpeel-ai-visibility-audit,17old-org/marketing-skills-with-data,skills/bizpeel-ai-visibility-audit,not copied yet
+bizpeel-competitive-landscape,17old-org/marketing-skills-with-data,skills/bizpeel-competitive-landscape,not copied yet
+bizpeel-competitor-ads,17old-org/marketing-skills-with-data,skills/bizpeel-competitor-ads,not copied yet
+bizpeel-competitor-analysis,17old-org/marketing-skills-with-data,skills/bizpeel-competitor-analysis,not copied yet
+bizpeel-customer-research,17old-org/marketing-skills-with-data,skills/bizpeel-customer-research,not copied yet
+bizpeel-keyword-clustering,17old-org/marketing-skills-with-data,skills/bizpeel-keyword-clustering,not copied yet
+bizpeel-keyword-research,17old-org/marketing-skills-with-data,skills/bizpeel-keyword-research,not copied yet
+bizpeel-market-opportunity-research,17old-org/marketing-skills-with-data,skills/bizpeel-market-opportunity-research,not copied yet
+bizpeel-seo-audit,17old-org/marketing-skills-with-data,skills/bizpeel-seo-audit,not copied yet
+bizpeel-viral-post-ideas,17old-org/marketing-skills-with-data,skills/bizpeel-viral-post-ideas,not copied yet
+answer-gen,1989v/ai,plugins/ai-debugger/skills/answer-gen,"not copied yet, repo has no license file"
+code-explore,1989v/ai,plugins/ai-debugger/skills/code-explore,"not copied yet, repo has no license file"
+curl-gen,1989v/ai,plugins/ai-debugger/skills/curl-gen,"not copied yet, repo has no license file"
+data-analyze,1989v/ai,plugins/ai-debugger/skills/data-analyze,"not copied yet, repo has no license file"
+io-interceptor,1989v/ai,plugins/ai-debugger/skills/io-interceptor,"not copied yet, repo has no license file"
+log-query,1989v/ai,plugins/ai-debugger/skills/log-query,"not copied yet, repo has no license file"
+artifact-catalog,1989v/ai,plugins/artifact-catalog/skills/artifact-catalog,"not copied yet, repo has no license file"
+cache-manager,1989v/ai,plugins/claude-md-analyzer/skills/cache-manager,"not copied yet, repo has no license file"
+extract-rules,1989v/ai,plugins/claude-md-analyzer/skills/extract-rules,"not copied yet, repo has no license file"
+verify-evidence,1989v/ai,plugins/claude-md-analyzer/skills/verify-evidence,"not copied yet, repo has no license file"
+content-analyze,1989v/ai,plugins/content-analyzer/skills/content-analyze,"not copied yet, repo has no license file"
+doc-generate,1989v/ai,plugins/content-analyzer/skills/doc-generate,"not copied yet, repo has no license file"
+link-fetch,1989v/ai,plugins/content-analyzer/skills/link-fetch,"not copied yet, repo has no license file"
+agent-behavior,1989v/ai,plugins/hns/skills/agent-behavior,"not copied yet, repo has no license file"
+audit,1989v/ai,plugins/hns/skills/audit,"not copied yet, repo has no license file"
+code-check,1989v/ai,plugins/hns/skills/code-check,"not copied yet, repo has no license file"
+create-tasks,1989v/ai,plugins/hns/skills/create-tasks,"not copied yet, repo has no license file"
+diet,1989v/ai,plugins/hns/skills/diet,"not copied yet, repo has no license file"
+doc-gen,1989v/ai,plugins/hns/skills/doc-gen,"not copied yet, repo has no license file"
+doctor,1989v/ai,plugins/hns/skills/doctor,"not copied yet, repo has no license file"
+drift-check,1989v/ai,plugins/hns/skills/drift-check,"not copied yet, repo has no license file"
+evolve,1989v/ai,plugins/hns/skills/evolve,"not copied yet, repo has no license file"
+gc,1989v/ai,plugins/hns/skills/gc,"not copied yet, repo has no license file"
+glossary,1989v/ai,plugins/hns/skills/glossary,"not copied yet, repo has no license file"
+health-mode,1989v/ai,plugins/hns/skills/health-mode,"not copied yet, repo has no license file"
+implement-tasks,1989v/ai,plugins/hns/skills/implement-tasks,"not copied yet, repo has no license file"
+init,1989v/ai,plugins/hns/skills/init,"not copied yet, repo has no license file"
+kb,1989v/ai,plugins/hns/skills/kb,"not copied yet, repo has no license file"
+setup-hooks,1989v/ai,plugins/hns/skills/setup-hooks,"not copied yet, repo has no license file"
+shape-spec,1989v/ai,plugins/hns/skills/shape-spec,"not copied yet, repo has no license file"
+spec-evolution,1989v/ai,plugins/hns/skills/spec-evolution,"not copied yet, repo has no license file"
+spec-review,1989v/ai,plugins/hns/skills/spec-review,"not copied yet, repo has no license file"
+start,1989v/ai,plugins/hns/skills/start,"not copied yet, repo has no license file"
+validate,1989v/ai,plugins/hns/skills/validate,"not copied yet, repo has no license file"
+validate-fe-design,1989v/ai,plugins/hns/skills/validate-fe-design,"not copied yet, repo has no license file"
+verify,1989v/ai,plugins/hns/skills/verify,"not copied yet, repo has no license file"
+wrapup,1989v/ai,plugins/hns/skills/wrapup,"not copied yet, repo has no license file"
+write-spec,1989v/ai,plugins/hns/skills/write-spec,"not copied yet, repo has no license file"
+create,1989v/ai,plugins/media-gen/skills/create,"not copied yet, repo has no license file"
+build,1989v/ai,plugins/portfolio/skills/build,"not copied yet, repo has no license file"
+private-repo,1989v/ai,plugins/private-repo/skills/private-repo,"not copied yet, repo has no license file"
+skill-quality-eval,1989v/ai,plugins/skill-quality-eval/skills/skill-quality-eval,"not copied yet, repo has no license file"
+webgame-guardrails,1989v/ai,plugins/webgame-guardrails/skills/webgame-guardrails,"not copied yet, repo has no license file"
+project-handoff,1989v/ai,plugins/work-evidence/skills/project-handoff,"not copied yet, repo has no license file"
+work-timeline,1989v/ai,plugins/work-evidence/skills/work-timeline,"not copied yet, repo has no license file"
+access,1AngelMicka/quality-pack,plugins/core/skills/access,not copied yet
+audit,1AngelMicka/quality-pack,plugins/core/skills/audit,not copied yet
+auth,1AngelMicka/quality-pack,plugins/core/skills/auth,not copied yet
+bank,1AngelMicka/quality-pack,plugins/core/skills/bank,not copied yet
+billing,1AngelMicka/quality-pack,plugins/core/skills/billing,not copied yet
+browser-setup,1AngelMicka/quality-pack,plugins/core/skills/browser-setup,not copied yet
+build-design,1AngelMicka/quality-pack,plugins/core/skills/build-design,not copied yet
+build-desktop,1AngelMicka/quality-pack,plugins/core/skills/build-desktop,not copied yet
+build-ergonomics,1AngelMicka/quality-pack,plugins/core/skills/build-ergonomics,not copied yet
+build-integrations-payments,1AngelMicka/quality-pack,plugins/core/skills/build-integrations-payments,not copied yet
+build-mobile,1AngelMicka/quality-pack,plugins/core/skills/build-mobile,not copied yet
+build-operations,1AngelMicka/quality-pack,plugins/core/skills/build-operations,not copied yet
+build-performance-seo,1AngelMicka/quality-pack,plugins/core/skills/build-performance-seo,not copied yet
+build-product-experience,1AngelMicka/quality-pack,plugins/core/skills/build-product-experience,not copied yet
+build-reliability-quality,1AngelMicka/quality-pack,plugins/core/skills/build-reliability-quality,not copied yet
+build-saas,1AngelMicka/quality-pack,plugins/core/skills/build-saas,not copied yet
+build-security-data,1AngelMicka/quality-pack,plugins/core/skills/build-security-data,not copied yet
+craft,1AngelMicka/quality-pack,plugins/core/skills/craft,not copied yet
+dast,1AngelMicka/quality-pack,plugins/core/skills/dast,not copied yet
+design,1AngelMicka/quality-pack,plugins/core/skills/design,not copied yet
+design-direction,1AngelMicka/quality-pack,plugins/core/skills/design-direction,not copied yet
+design-review,1AngelMicka/quality-pack,plugins/core/skills/design-review,not copied yet
+design-screens,1AngelMicka/quality-pack,plugins/core/skills/design-screens,not copied yet
+design-variants,1AngelMicka/quality-pack,plugins/core/skills/design-variants,not copied yet
+desktop,1AngelMicka/quality-pack,plugins/core/skills/desktop,not copied yet
+desktop-app,1AngelMicka/quality-pack,plugins/core/skills/desktop-app,not copied yet
+deslop,1AngelMicka/quality-pack,plugins/core/skills/deslop,not copied yet
+deslop-ui,1AngelMicka/quality-pack,plugins/core/skills/deslop-ui,not copied yet
+doctor,1AngelMicka/quality-pack,plugins/core/skills/doctor,not copied yet
+facts,1AngelMicka/quality-pack,plugins/core/skills/facts,not copied yet
+fix,1AngelMicka/quality-pack,plugins/core/skills/fix,not copied yet
+flows,1AngelMicka/quality-pack,plugins/core/skills/flows,not copied yet
+from-zero,1AngelMicka/quality-pack,plugins/core/skills/from-zero,not copied yet
+gap,1AngelMicka/quality-pack,plugins/core/skills/gap,not copied yet
+graph,1AngelMicka/quality-pack,plugins/core/skills/graph,not copied yet
+handoff,1AngelMicka/quality-pack,plugins/core/skills/handoff,not copied yet
+help,1AngelMicka/quality-pack,plugins/core/skills/help,not copied yet
+kickoff,1AngelMicka/quality-pack,plugins/core/skills/kickoff,not copied yet
+look,1AngelMicka/quality-pack,plugins/core/skills/look,not copied yet
+mobile,1AngelMicka/quality-pack,plugins/core/skills/mobile,not copied yet
+mobile-app,1AngelMicka/quality-pack,plugins/core/skills/mobile-app,not copied yet
+patterns,1AngelMicka/quality-pack,plugins/core/skills/patterns,not copied yet
+perf,1AngelMicka/quality-pack,plugins/core/skills/perf,not copied yet
+premium-craft,1AngelMicka/quality-pack,plugins/core/skills/premium-craft,not copied yet
+profile,1AngelMicka/quality-pack,plugins/core/skills/profile,not copied yet
+record,1AngelMicka/quality-pack,plugins/core/skills/record,not copied yet
+report,1AngelMicka/quality-pack,plugins/core/skills/report,not copied yet
+saas-foundations,1AngelMicka/quality-pack,plugins/core/skills/saas-foundations,not copied yet
+scan,1AngelMicka/quality-pack,plugins/core/skills/scan,not copied yet
+scroll-animation,1AngelMicka/quality-pack,plugins/core/skills/scroll-animation,not copied yet
+security-testing,1AngelMicka/quality-pack,plugins/core/skills/security-testing,not copied yet
+seo,1AngelMicka/quality-pack,plugins/core/skills/seo,not copied yet
+seo-launch,1AngelMicka/quality-pack,plugins/core/skills/seo-launch,not copied yet
+status,1AngelMicka/quality-pack,plugins/core/skills/status,not copied yet
+stress,1AngelMicka/quality-pack,plugins/core/skills/stress,not copied yet
+supply,1AngelMicka/quality-pack,plugins/core/skills/supply,not copied yet
+threats,1AngelMicka/quality-pack,plugins/core/skills/threats,not copied yet
+tiles,1AngelMicka/quality-pack,plugins/core/skills/tiles,not copied yet
+tokens,1AngelMicka/quality-pack,plugins/core/skills/tokens,not copied yet
+user-testing,1AngelMicka/quality-pack,plugins/core/skills/user-testing,not copied yet
+variants,1AngelMicka/quality-pack,plugins/core/skills/variants,not copied yet
+web,1AngelMicka/quality-pack,plugins/core/skills/web,not copied yet
+webhooks,1AngelMicka/quality-pack,plugins/core/skills/webhooks,not copied yet
+workflow,1AngelMicka/quality-pack,plugins/core/skills/workflow,not copied yet
+infra-vps-rules,1AngelMicka/quality-pack,plugins/infra-vps/skills/infra-vps-rules,not copied yet
+capacitor-rules,1AngelMicka/quality-pack,plugins/stack-capacitor/skills/capacitor-rules,not copied yet
+electron-rules,1AngelMicka/quality-pack,plugins/stack-electron/skills/electron-rules,not copied yet
+expo-rules,1AngelMicka/quality-pack,plugins/stack-expo/skills/expo-rules,not copied yet
+nextjs-rules,1AngelMicka/quality-pack,plugins/stack-nextjs/skills/nextjs-rules,not copied yet
+node-api-rules,1AngelMicka/quality-pack,plugins/stack-node-api/skills/node-api-rules,not copied yet
+tauri-rules,1AngelMicka/quality-pack,plugins/stack-tauri/skills/tauri-rules,not copied yet
+emsk-pr,1AyaNabil1/emsk-pr,skills/emsk-pr,not copied yet
+beebe-policy-framing,1beebe/beebe-qualitative-skills,skills/beebe-policy-framing,not copied yet
+qualigpt,1beebe/beebe-qualitative-skills,skills/qualigpt,not copied yet
+ste-writing,1fc0nfig/ste-writing,.,not copied yet
+party,1gr14/agents-party,skills/party,not copied yet
+handoff,1Popov/handoff,.,not copied yet
+liangxi-trader,1sh1ro/liangxi-skills,liangxi-trader,"not copied yet, repo has no license file"
+compact-ledger,1solomonwakhungu/compact-ledger,skills/compact-ledger,not copied yet
+handoff-verify,1solomonwakhungu/handoff-verify,skills/handoff-verify,not copied yet
+sidefx,1solomonwakhungu/sidefx,skills/sidefx,not copied yet
+high-confidence-mingli-skill,2021291696/high-confidence-mingli-skill,.,not copied yet
+launch,2104178150-ai/megaphone,skills/launch,not copied yet
+launch-audit,2104178150-ai/megaphone,skills/launch-audit,not copied yet
+launch-plan,2104178150-ai/megaphone,skills/launch-plan,not copied yet
+launch-positioning,2104178150-ai/megaphone,skills/launch-positioning,not copied yet
+launch-posts,2104178150-ai/megaphone,skills/launch-posts,not copied yet
+launch-readme,2104178150-ai/megaphone,skills/launch-readme,not copied yet
+launch-review,2104178150-ai/megaphone,skills/launch-review,not copied yet
+mapcast,21prnv/mapcast,skills/mapcast,not copied yet
+charter,224Sand/charter,.,not copied yet
+charter,224Sand/charter,skills/charter,not copied yet
+binary-re,2389-research/binary-re,skills/binary-re,not copied yet
+dynamic-analysis,2389-research/binary-re,skills/dynamic-analysis,not copied yet
+static-analysis,2389-research/binary-re,skills/static-analysis,not copied yet
+synthesis,2389-research/binary-re,skills/synthesis,not copied yet
+tool-setup,2389-research/binary-re,skills/tool-setup,not copied yet
+triage,2389-research/binary-re,skills/triage,not copied yet
+skills,2389-research/building-multiagent-systems,skills,not copied yet
+skills,2389-research/ceo-personal-os,skills,not copied yet
+authoring-motion-diagrams,2389-research/claude-plugins,.claude/skills/authoring-motion-diagrams,not copied yet
+create-component,2389-research/css-development,skills/create-component,not copied yet
+css-development,2389-research/css-development,skills/css-development,not copied yet
+refactor,2389-research/css-development,skills/refactor,not copied yet
+validate,2389-research/css-development,skills/validate,not copied yet
+clearness,2389-research/deliberation,skills/clearness,not copied yet
+deliberation,2389-research/deliberation,skills/deliberation,not copied yet
+discernment,2389-research/deliberation,skills/discernment,not copied yet
+gathered,2389-research/deliberation,skills/gathered,not copied yet
+skills,2389-research/documentation-audit,skills,not copied yet
+add-feature,2389-research/firebase-development,skills/add-feature,not copied yet
+debug,2389-research/firebase-development,skills/debug,not copied yet
+firebase-development,2389-research/firebase-development,skills/firebase-development,not copied yet
+project-setup,2389-research/firebase-development,skills/project-setup,not copied yet
+validate,2389-research/firebase-development,skills/validate,not copied yet
+skills,2389-research/fresh-eyes-review,skills,not copied yet
+git-repo-prep,2389-research/git-repo-prep,skills/git-repo-prep,not copied yet
+prepare,2389-research/git-repo-prep,skills/prepare,not copied yet
+review,2389-research/git-repo-prep,skills/review,not copied yet
+skills,2389-research/landing-page-design,skills,not copied yet
+ci,2389-research/prbuddy,skills/ci,not copied yet
+prbuddy,2389-research/prbuddy,skills/prbuddy,not copied yet
+reviews,2389-research/prbuddy,skills/reviews,not copied yet
+experts,2389-research/review-squad,skills/experts,not copied yet
+normies,2389-research/review-squad,skills/normies,not copied yet
+regulars,2389-research/review-squad,skills/regulars,not copied yet
+well-actually,2389-research/review-squad,skills/well-actually,not copied yet
+skills,2389-research/scenario-testing,skills,not copied yet
+simmer,2389-research/simmer,skills/simmer,not copied yet
+simmer-generator,2389-research/simmer,skills/simmer-generator,not copied yet
+simmer-judge,2389-research/simmer,skills/simmer-judge,not copied yet
+simmer-judge-board,2389-research/simmer,skills/simmer-judge-board,not copied yet
+simmer-reflect,2389-research/simmer,skills/simmer-reflect,not copied yet
+simmer-setup,2389-research/simmer,skills/simmer-setup,not copied yet
+any-percent,2389-research/speed-run,skills/any-percent,not copied yet
+judge,2389-research/speed-run,skills/judge,not copied yet
+showdown,2389-research/speed-run,skills/showdown,not copied yet
+speed-run,2389-research/speed-run,skills/speed-run,not copied yet
+turbo,2389-research/speed-run,skills/turbo,not copied yet
+skills,2389-research/summarize-meetings,skills,not copied yet
+cookoff,2389-research/test-kitchen,skills/cookoff,not copied yet
+judge,2389-research/test-kitchen,skills/judge,not copied yet
+omakase-off,2389-research/test-kitchen,skills/omakase-off,not copied yet
+test-kitchen,2389-research/test-kitchen,skills/test-kitchen,not copied yet
+skills,2389-research/worldview-synthesis,skills,not copied yet
+skills,2389-research/xtool,skills,not copied yet
+lecture-notes,2392496291/lecture-notes-to-obsidian,lecture-notes,not copied yet
+ink-wash-painting-skill,23ag1/ink-wash-painting-skill,.,"not copied yet, repo has no license file"
+agent-actions,23blocks-OS/ai-maestro-plugins,plugins/ai-maestro/skills/agent-actions,not copied yet
+agent-devices,23blocks-OS/ai-maestro-plugins,plugins/ai-maestro/skills/agent-devices,not copied yet
+agent-files,23blocks-OS/ai-maestro-plugins,plugins/ai-maestro/skills/agent-files,not copied yet
+agent-identity,23blocks-OS/ai-maestro-plugins,plugins/ai-maestro/skills/agent-identity,not copied yet
+agent-messaging,23blocks-OS/ai-maestro-plugins,plugins/ai-maestro/skills/agent-messaging,not copied yet
+agentic-local-llm,23blocks-OS/ai-maestro-plugins,plugins/ai-maestro/skills/agentic-local-llm,not copied yet
+agentic-seo,23blocks-OS/ai-maestro-plugins,plugins/ai-maestro/skills/agentic-seo,not copied yet
+agentic-sql,23blocks-OS/ai-maestro-plugins,plugins/ai-maestro/skills/agentic-sql,not copied yet
+agentic-support,23blocks-OS/ai-maestro-plugins,plugins/ai-maestro/skills/agentic-support,not copied yet
+agentic-verify,23blocks-OS/ai-maestro-plugins,plugins/ai-maestro/skills/agentic-verify,not copied yet
+agent-tasks,23blocks-OS/ai-maestro-plugins,src/skills/agent-tasks,not copied yet
+ai-maestro-agents-management,23blocks-OS/ai-maestro-plugins,src/skills/ai-maestro-agents-management,not copied yet
+aim-secret-management,23blocks-OS/ai-maestro-plugins,src/skills/aim-secret-management,not copied yet
+call-a-person,23blocks-OS/ai-maestro-plugins,src/skills/call-a-person,not copied yet
+docs-search,23blocks-OS/ai-maestro-plugins,src/skills/docs-search,not copied yet
+graph-query,23blocks-OS/ai-maestro-plugins,src/skills/graph-query,not copied yet
+memory-search,23blocks-OS/ai-maestro-plugins,src/skills/memory-search,not copied yet
+planning,23blocks-OS/ai-maestro-plugins,src/skills/planning,not copied yet
+slide-studio,24111999/claude-skills,slide-studio,"not copied yet, repo has no license file"
+augustus,24601/Augustus,research/audits/2026-09-26-081-measurements/vibeproxy/release-agents/skills/augustus,not copied yet
+augustus-train,24601/Augustus,research/audits/2026-09-26-081-measurements/vibeproxy/release-agents/skills/augustus-train,not copied yet
+claw,290990-collab/CLAW,CLAW/skills/claw,not copied yet
+delegate,290990-collab/CLAW,CLAW/skills/delegate,not copied yet
+hyperframes-motion,2boysfromtown/hyperframes-motion,skills/hyperframes-motion,not copied yet
+review-loop,2dmurali/review-loop-skill,review-loop,license does not clearly allow copying: none
+access,2naive/claude-telegram-topics,skills/access,not copied yet
+allowlist,2naive/claude-telegram-topics,skills/allowlist,not copied yet
+configure,2naive/claude-telegram-topics,skills/configure,not copied yet
+cinematic-director,304939905/minimaxH3-ai-video-agent,skills/cinematic-director,"not copied yet, repo has no license file"
+grok-video-director,304939905/minimaxH3-ai-video-agent,skills/grok-video-director,"not copied yet, repo has no license file"
+h3-prompt-writing,304939905/minimaxH3-ai-video-agent,skills/h3-prompt-writing,"not copied yet, repo has no license file"
+novel-art,304939905/minimaxH3-ai-video-agent,skills/novel-art,"not copied yet, repo has no license file"
+novel-characters,304939905/minimaxH3-ai-video-agent,skills/novel-characters,"not copied yet, repo has no license file"
+novel-outline,304939905/minimaxH3-ai-video-agent,skills/novel-outline,"not copied yet, repo has no license file"
+novel-script,304939905/minimaxH3-ai-video-agent,skills/novel-script,"not copied yet, repo has no license file"
+novel-storyboard,304939905/minimaxH3-ai-video-agent,skills/novel-storyboard,"not copied yet, repo has no license file"
+en-zh-max,3060226349kk-cmd/en-zh-max,.,not copied yet
+code-walkthrough,312362115/claude,skills/code-walkthrough,not copied yet
+db-review,312362115/claude,skills/db-review,not copied yet
+deep-research,312362115/claude,skills/deep-research,not copied yet
+dependency-map,312362115/claude,skills/dependency-map,not copied yet
+diagram,312362115/claude,skills/diagram,not copied yet
+docs-management,312362115/claude,skills/docs-management,not copied yet
+env-troubleshoot,312362115/claude,skills/env-troubleshoot,not copied yet
+learning-companion,312362115/claude,skills/learning-companion,not copied yet
+log-analysis,312362115/claude,skills/log-analysis,not copied yet
+memory,312362115/claude,skills/memory,not copied yet
+perf-profiling,312362115/claude,skills/perf-profiling,not copied yet
+preview-md,312362115/claude,skills/preview-md,not copied yet
+rapid-prototype,312362115/claude,skills/rapid-prototype,not copied yet
+refactoring,312362115/claude,skills/refactoring,not copied yet
+release,312362115/claude,skills/release,not copied yet
+security-audit,312362115/claude,skills/security-audit,not copied yet
+task-execute,312362115/claude,skills/task-execute,not copied yet
+task-finish,312362115/claude,skills/task-finish,not copied yet
+task-manager,312362115/claude,skills/task-manager,not copied yet
+task-start,312362115/claude,skills/task-start,not copied yet
+tech-evaluation,312362115/claude,skills/tech-evaluation,not copied yet
+writing,312362115/claude,skills/writing,not copied yet
+wechat-key-macos,3351666087/wechat-key-macos,.,not copied yet
+douyin-video-distiller,3378925604-a11y/douyin-video-distiller,skills/douyin-video-distiller,not copied yet
+douyin-video-download,3378925604-a11y/douyin-video-distiller,skills/douyin-video-download,not copied yet
+modelspy,3378925604-a11y/modelspy,skills/modelspy,not copied yet
+hermes-startup,33hodl/hermes-startup,.,not copied yet
+linejig,37degree-studio/linejig,skills/linejig,not copied yet
+krouter,398894496-arch/KRouter,plugin/skills/krouter,not copied yet
+krouter,398894496-arch/KRouter,skill/krouter,not copied yet
+ansible-designer,3A2DEV/ansible-designer,skills/ansible-designer,not copied yet
+new-collection,3A2DEV/ansible-designer,skills/new-collection,not copied yet
+new-conf,3A2DEV/ansible-designer,skills/new-conf,not copied yet
+new-playbook,3A2DEV/ansible-designer,skills/new-playbook,not copied yet
+new-role,3A2DEV/ansible-designer,skills/new-role,not copied yet
+review-collection,3A2DEV/ansible-designer,skills/review-collection,not copied yet
+review-conf,3A2DEV/ansible-designer,skills/review-conf,not copied yet
+review-playbook,3A2DEV/ansible-designer,skills/review-playbook,not copied yet
+review-role,3A2DEV/ansible-designer,skills/review-role,not copied yet
+update-collection,3A2DEV/ansible-designer,skills/update-collection,not copied yet
+update-conf,3A2DEV/ansible-designer,skills/update-conf,not copied yet
+update-playbook,3A2DEV/ansible-designer,skills/update-playbook,not copied yet
+update-role,3A2DEV/ansible-designer,skills/update-role,not copied yet
+model-setup,3dl-dev/opencode-worker,skills/model-setup,not copied yet
+opencode-worker,3dl-dev/opencode-worker,skills/opencode-worker,not copied yet
+foldsmith-duo,3nchiridion/foldsmith,skills/foldsmith-duo,not copied yet
+adversarial,3rd-Eden/visionairy,skills/adversarial,not copied yet
+agent-setup,3rd-Eden/visionairy,skills/agent-setup,not copied yet
+build-or-reuse,3rd-Eden/visionairy,skills/build-or-reuse,not copied yet
+draft-and-judge,3rd-Eden/visionairy,skills/draft-and-judge,not copied yet
+executing-agent-work,3rd-Eden/visionairy,skills/executing-agent-work,not copied yet
+instruction-retro,3rd-Eden/visionairy,skills/instruction-retro,not copied yet
+planning-agent-work,3rd-Eden/visionairy,skills/planning-agent-work,not copied yet
+project-marketing,3rd-Eden/visionairy,skills/project-marketing,not copied yet
+project-naming,3rd-Eden/visionairy,skills/project-naming,not copied yet
+research-isolation,3rd-Eden/visionairy,skills/research-isolation,not copied yet
+skill-authoring,3rd-Eden/visionairy,skills/skill-authoring,not copied yet
+synthetic-developer-testing,3rd-Eden/visionairy,skills/synthetic-developer-testing,not copied yet
+use-subscriptions,3rd-Eden/visionairy,skills/use-subscriptions,not copied yet
+verifying-agent-work,3rd-Eden/visionairy,skills/verifying-agent-work,not copied yet
+vision-and-scope,3rd-Eden/visionairy,skills/vision-and-scope,not copied yet
+walkthrough,3rd-Eden/visionairy,skills/walkthrough,not copied yet
+writing-agent-evals,3rd-Eden/visionairy,skills/writing-agent-evals,not copied yet
+writing-code,3rd-Eden/visionairy,skills/writing-code,not copied yet
+writing-tests,3rd-Eden/visionairy,skills/writing-tests,not copied yet
+shopify-admin-skills,40RTY-ai/shopify-admin-skills,.,not copied yet
+shopify-admin-agentic-crawler-access,40RTY-ai/shopify-admin-skills,skills/agentic/shopify-admin-agentic-crawler-access,not copied yet
+shopify-admin-agentic-description-enrichment,40RTY-ai/shopify-admin-skills,skills/agentic/shopify-admin-agentic-description-enrichment,not copied yet
+shopify-admin-agentic-image-alt-text,40RTY-ai/shopify-admin-skills,skills/agentic/shopify-admin-agentic-image-alt-text,not copied yet
+shopify-admin-agentic-llms-txt,40RTY-ai/shopify-admin-skills,skills/agentic/shopify-admin-agentic-llms-txt,not copied yet
+shopify-admin-agentic-metafields-setup,40RTY-ai/shopify-admin-skills,skills/agentic/shopify-admin-agentic-metafields-setup,not copied yet
+shopify-admin-agentic-organization-schema,40RTY-ai/shopify-admin-skills,skills/agentic/shopify-admin-agentic-organization-schema,not copied yet
+shopify-admin-agentic-policy-readability,40RTY-ai/shopify-admin-skills,skills/agentic/shopify-admin-agentic-policy-readability,not copied yet
+shopify-admin-agentic-product-jsonld-backfill,40RTY-ai/shopify-admin-skills,skills/agentic/shopify-admin-agentic-product-jsonld-backfill,not copied yet
+shopify-admin-agentic-product-taxonomy,40RTY-ai/shopify-admin-skills,skills/agentic/shopify-admin-agentic-product-taxonomy,not copied yet
+shopify-admin-agentic-readiness-audit,40RTY-ai/shopify-admin-skills,skills/agentic/shopify-admin-agentic-readiness-audit,not copied yet
+shopify-admin-checkout-abandonment-report,40RTY-ai/shopify-admin-skills,skills/conversion-optimization/shopify-admin-checkout-abandonment-report,not copied yet
+shopify-admin-cross-sell-opportunity-finder,40RTY-ai/shopify-admin-skills,skills/conversion-optimization/shopify-admin-cross-sell-opportunity-finder,not copied yet
+shopify-admin-discount-ab-analysis,40RTY-ai/shopify-admin-skills,skills/conversion-optimization/shopify-admin-discount-ab-analysis,not copied yet
+shopify-admin-discount-roi-calculator,40RTY-ai/shopify-admin-skills,skills/conversion-optimization/shopify-admin-discount-roi-calculator,not copied yet
+shopify-admin-frequently-bought-together,40RTY-ai/shopify-admin-skills,skills/conversion-optimization/shopify-admin-frequently-bought-together,not copied yet
+shopify-admin-gift-card-issuance,40RTY-ai/shopify-admin-skills,skills/conversion-optimization/shopify-admin-gift-card-issuance,not copied yet
+shopify-admin-gift-message-extraction,40RTY-ai/shopify-admin-skills,skills/conversion-optimization/shopify-admin-gift-message-extraction,not copied yet
+shopify-admin-post-purchase-survey-trigger,40RTY-ai/shopify-admin-skills,skills/conversion-optimization/shopify-admin-post-purchase-survey-trigger,not copied yet
+shopify-admin-top-product-performance,40RTY-ai/shopify-admin-skills,skills/conversion-optimization/shopify-admin-top-product-performance,not copied yet
+shopify-admin-traffic-by-page-report,40RTY-ai/shopify-admin-skills,skills/conversion-optimization/shopify-admin-traffic-by-page-report,not copied yet
+shopify-admin-b2b-company-overview,40RTY-ai/shopify-admin-skills,skills/customer-ops/shopify-admin-b2b-company-overview,not copied yet
+shopify-admin-chargeback-watchlist-tagger,40RTY-ai/shopify-admin-skills,skills/customer-ops/shopify-admin-chargeback-watchlist-tagger,not copied yet
+shopify-admin-churn-risk-scorer,40RTY-ai/shopify-admin-skills,skills/customer-ops/shopify-admin-churn-risk-scorer,not copied yet
+shopify-admin-customer-acquisition-cost-by-source,40RTY-ai/shopify-admin-skills,skills/customer-ops/shopify-admin-customer-acquisition-cost-by-source,not copied yet
+shopify-admin-customer-cohort-analysis,40RTY-ai/shopify-admin-skills,skills/customer-ops/shopify-admin-customer-cohort-analysis,not copied yet
+shopify-admin-customer-note-bulk-annotator,40RTY-ai/shopify-admin-skills,skills/customer-ops/shopify-admin-customer-note-bulk-annotator,not copied yet
+shopify-admin-customer-spend-tier-tagger,40RTY-ai/shopify-admin-skills,skills/customer-ops/shopify-admin-customer-spend-tier-tagger,not copied yet
+shopify-admin-duplicate-customer-finder,40RTY-ai/shopify-admin-skills,skills/customer-ops/shopify-admin-duplicate-customer-finder,not copied yet
+shopify-admin-email-deliverability-audit,40RTY-ai/shopify-admin-skills,skills/customer-ops/shopify-admin-email-deliverability-audit,not copied yet
+shopify-admin-marketing-consent-report,40RTY-ai/shopify-admin-skills,skills/customer-ops/shopify-admin-marketing-consent-report,not copied yet
+shopify-admin-rfm-customer-segmentation,40RTY-ai/shopify-admin-skills,skills/customer-ops/shopify-admin-rfm-customer-segmentation,not copied yet
+shopify-admin-address-correction,40RTY-ai/shopify-admin-skills,skills/customer-support/shopify-admin-address-correction,not copied yet
+shopify-admin-bulk-customer-tag-update,40RTY-ai/shopify-admin-skills,skills/customer-support/shopify-admin-bulk-customer-tag-update,not copied yet
+shopify-admin-customer-merge,40RTY-ai/shopify-admin-skills,skills/customer-support/shopify-admin-customer-merge,not copied yet
+shopify-admin-customer-timeline-export,40RTY-ai/shopify-admin-skills,skills/customer-support/shopify-admin-customer-timeline-export,not copied yet
+shopify-admin-order-lookup-and-summary,40RTY-ai/shopify-admin-skills,skills/customer-support/shopify-admin-order-lookup-and-summary,not copied yet
+shopify-admin-refund-and-reorder,40RTY-ai/shopify-admin-skills,skills/customer-support/shopify-admin-refund-and-reorder,not copied yet
+shopify-admin-return-initiation,40RTY-ai/shopify-admin-skills,skills/customer-support/shopify-admin-return-initiation,not copied yet
+shopify-admin-wismo-bulk-status-report,40RTY-ai/shopify-admin-skills,skills/customer-support/shopify-admin-wismo-bulk-status-report,not copied yet
+shopify-admin-average-order-value-trends,40RTY-ai/shopify-admin-skills,skills/finance/shopify-admin-average-order-value-trends,not copied yet
+shopify-admin-discount-cost-trend,40RTY-ai/shopify-admin-skills,skills/finance/shopify-admin-discount-cost-trend,not copied yet
+shopify-admin-gift-card-balance-report,40RTY-ai/shopify-admin-skills,skills/finance/shopify-admin-gift-card-balance-report,not copied yet
+shopify-admin-gift-card-liability-report,40RTY-ai/shopify-admin-skills,skills/finance/shopify-admin-gift-card-liability-report,not copied yet
+shopify-admin-payout-reconciliation,40RTY-ai/shopify-admin-skills,skills/finance/shopify-admin-payout-reconciliation,not copied yet
+shopify-admin-profit-margin-calculator,40RTY-ai/shopify-admin-skills,skills/finance/shopify-admin-profit-margin-calculator,not copied yet
+shopify-admin-refund-rate-analysis,40RTY-ai/shopify-admin-skills,skills/finance/shopify-admin-refund-rate-analysis,not copied yet
+shopify-admin-revenue-by-location-report,40RTY-ai/shopify-admin-skills,skills/finance/shopify-admin-revenue-by-location-report,not copied yet
+shopify-admin-sales-by-channel-report,40RTY-ai/shopify-admin-skills,skills/finance/shopify-admin-sales-by-channel-report,not copied yet
+shopify-admin-shipping-cost-analysis,40RTY-ai/shopify-admin-skills,skills/finance/shopify-admin-shipping-cost-analysis,not copied yet
+shopify-admin-subscription-mrr-tracker,40RTY-ai/shopify-admin-skills,skills/finance/shopify-admin-subscription-mrr-tracker,not copied yet
+shopify-admin-tax-liability-summary,40RTY-ai/shopify-admin-skills,skills/finance/shopify-admin-tax-liability-summary,not copied yet
+shopify-admin-bulk-fulfillment-creation,40RTY-ai/shopify-admin-skills,skills/fulfillment-ops/shopify-admin-bulk-fulfillment-creation,not copied yet
+shopify-admin-bundle-availability-check,40RTY-ai/shopify-admin-skills,skills/fulfillment-ops/shopify-admin-bundle-availability-check,not copied yet
+shopify-admin-cancel-and-restock,40RTY-ai/shopify-admin-skills,skills/fulfillment-ops/shopify-admin-cancel-and-restock,not copied yet
+shopify-admin-carrier-performance-comparison,40RTY-ai/shopify-admin-skills,skills/fulfillment-ops/shopify-admin-carrier-performance-comparison,not copied yet
+shopify-admin-delivery-time-analysis,40RTY-ai/shopify-admin-skills,skills/fulfillment-ops/shopify-admin-delivery-time-analysis,not copied yet
+shopify-admin-fulfillment-location-routing,40RTY-ai/shopify-admin-skills,skills/fulfillment-ops/shopify-admin-fulfillment-location-routing,not copied yet
+shopify-admin-fulfillment-status-digest,40RTY-ai/shopify-admin-skills,skills/fulfillment-ops/shopify-admin-fulfillment-status-digest,not copied yet
+shopify-admin-order-hold-and-release,40RTY-ai/shopify-admin-skills,skills/fulfillment-ops/shopify-admin-order-hold-and-release,not copied yet
+shopify-admin-shipping-rate-audit,40RTY-ai/shopify-admin-skills,skills/fulfillment-ops/shopify-admin-shipping-rate-audit,not copied yet
+shopify-admin-split-shipment-planner,40RTY-ai/shopify-admin-skills,skills/fulfillment-ops/shopify-admin-split-shipment-planner,not copied yet
+shopify-admin-tracking-update-bulk,40RTY-ai/shopify-admin-skills,skills/fulfillment-ops/shopify-admin-tracking-update-bulk,not copied yet
+shopify-admin-abandoned-cart-recovery,40RTY-ai/shopify-admin-skills,skills/marketing/shopify-admin-abandoned-cart-recovery,not copied yet
+shopify-admin-customer-win-back,40RTY-ai/shopify-admin-skills,skills/marketing/shopify-admin-customer-win-back,not copied yet
+shopify-admin-loyalty-segment-export,40RTY-ai/shopify-admin-skills,skills/marketing/shopify-admin-loyalty-segment-export,not copied yet
+shopify-admin-promo-code-bulk-generator,40RTY-ai/shopify-admin-skills,skills/marketing/shopify-admin-promo-code-bulk-generator,not copied yet
+shopify-admin-referral-source-attribution,40RTY-ai/shopify-admin-skills,skills/marketing/shopify-admin-referral-source-attribution,not copied yet
+shopify-admin-vip-customer-identifier,40RTY-ai/shopify-admin-skills,skills/marketing/shopify-admin-vip-customer-identifier,not copied yet
+shopify-admin-bulk-price-adjustment,40RTY-ai/shopify-admin-skills,skills/merchandising/shopify-admin-bulk-price-adjustment,not copied yet
+shopify-admin-cogs-completeness-audit,40RTY-ai/shopify-admin-skills,skills/merchandising/shopify-admin-cogs-completeness-audit,not copied yet
+shopify-admin-collection-membership-audit,40RTY-ai/shopify-admin-skills,skills/merchandising/shopify-admin-collection-membership-audit,not copied yet
+shopify-admin-collection-reorganization,40RTY-ai/shopify-admin-skills,skills/merchandising/shopify-admin-collection-reorganization,not copied yet
+shopify-admin-compare-at-price-cleanup,40RTY-ai/shopify-admin-skills,skills/merchandising/shopify-admin-compare-at-price-cleanup,not copied yet
+shopify-admin-dead-stock-identifier,40RTY-ai/shopify-admin-skills,skills/merchandising/shopify-admin-dead-stock-identifier,not copied yet
+shopify-admin-demand-forecast-reorder,40RTY-ai/shopify-admin-skills,skills/merchandising/shopify-admin-demand-forecast-reorder,not copied yet
+shopify-admin-duplicate-sku-barcode-detector,40RTY-ai/shopify-admin-skills,skills/merchandising/shopify-admin-duplicate-sku-barcode-detector,not copied yet
+shopify-admin-inventory-adjustment,40RTY-ai/shopify-admin-skills,skills/merchandising/shopify-admin-inventory-adjustment,not copied yet
+shopify-admin-inventory-aging-report,40RTY-ai/shopify-admin-skills,skills/merchandising/shopify-admin-inventory-aging-report,not copied yet
+shopify-admin-inventory-transfer-between-locations,40RTY-ai/shopify-admin-skills,skills/merchandising/shopify-admin-inventory-transfer-between-locations,not copied yet
+shopify-admin-inventory-valuation-report,40RTY-ai/shopify-admin-skills,skills/merchandising/shopify-admin-inventory-valuation-report,not copied yet
+shopify-admin-low-inventory-restock,40RTY-ai/shopify-admin-skills,skills/merchandising/shopify-admin-low-inventory-restock,not copied yet
+shopify-admin-metafield-bulk-update,40RTY-ai/shopify-admin-skills,skills/merchandising/shopify-admin-metafield-bulk-update,not copied yet
+shopify-admin-multi-location-inventory-audit,40RTY-ai/shopify-admin-skills,skills/merchandising/shopify-admin-multi-location-inventory-audit,not copied yet
+shopify-admin-price-elasticity-analyzer,40RTY-ai/shopify-admin-skills,skills/merchandising/shopify-admin-price-elasticity-analyzer,not copied yet
+shopify-admin-product-data-completeness-score,40RTY-ai/shopify-admin-skills,skills/merchandising/shopify-admin-product-data-completeness-score,not copied yet
+shopify-admin-product-image-audit,40RTY-ai/shopify-admin-skills,skills/merchandising/shopify-admin-product-image-audit,not copied yet
+shopify-admin-product-lifecycle-manager,40RTY-ai/shopify-admin-skills,skills/merchandising/shopify-admin-product-lifecycle-manager,not copied yet
+shopify-admin-product-tag-bulk-update,40RTY-ai/shopify-admin-skills,skills/merchandising/shopify-admin-product-tag-bulk-update,not copied yet
+shopify-admin-seo-metadata-audit,40RTY-ai/shopify-admin-skills,skills/merchandising/shopify-admin-seo-metadata-audit,not copied yet
+shopify-admin-stock-velocity-report,40RTY-ai/shopify-admin-skills,skills/merchandising/shopify-admin-stock-velocity-report,not copied yet
+shopify-admin-variant-option-normalizer,40RTY-ai/shopify-admin-skills,skills/merchandising/shopify-admin-variant-option-normalizer,not copied yet
+shopify-admin-variant-performance-report,40RTY-ai/shopify-admin-skills,skills/merchandising/shopify-admin-variant-performance-report,not copied yet
+shopify-admin-vendor-consolidation,40RTY-ai/shopify-admin-skills,skills/merchandising/shopify-admin-vendor-consolidation,not copied yet
+shopify-admin-automated-order-tagger,40RTY-ai/shopify-admin-skills,skills/order-intelligence/shopify-admin-automated-order-tagger,not copied yet
+shopify-admin-high-risk-order-tagger,40RTY-ai/shopify-admin-skills,skills/order-intelligence/shopify-admin-high-risk-order-tagger,not copied yet
+shopify-admin-order-attribution-report,40RTY-ai/shopify-admin-skills,skills/order-intelligence/shopify-admin-order-attribution-report,not copied yet
+shopify-admin-order-cancellation-analysis,40RTY-ai/shopify-admin-skills,skills/order-intelligence/shopify-admin-order-cancellation-analysis,not copied yet
+shopify-admin-order-notes-and-attributes-report,40RTY-ai/shopify-admin-skills,skills/order-intelligence/shopify-admin-order-notes-and-attributes-report,not copied yet
+shopify-admin-order-risk-report,40RTY-ai/shopify-admin-skills,skills/order-intelligence/shopify-admin-order-risk-report,not copied yet
+shopify-admin-partial-refund-pattern-detector,40RTY-ai/shopify-admin-skills,skills/order-intelligence/shopify-admin-partial-refund-pattern-detector,not copied yet
+shopify-admin-product-affinity-cross-sell,40RTY-ai/shopify-admin-skills,skills/order-intelligence/shopify-admin-product-affinity-cross-sell,not copied yet
+shopify-admin-repeat-purchase-rate,40RTY-ai/shopify-admin-skills,skills/order-intelligence/shopify-admin-repeat-purchase-rate,not copied yet
+shopify-admin-exchange-vs-refund-ratio,40RTY-ai/shopify-admin-skills,skills/returns/shopify-admin-exchange-vs-refund-ratio,not copied yet
+shopify-admin-restock-on-return,40RTY-ai/shopify-admin-skills,skills/returns/shopify-admin-restock-on-return,not copied yet
+shopify-admin-return-cost-attribution,40RTY-ai/shopify-admin-skills,skills/returns/shopify-admin-return-cost-attribution,not copied yet
+shopify-admin-return-fraud-detector,40RTY-ai/shopify-admin-skills,skills/returns/shopify-admin-return-fraud-detector,not copied yet
+shopify-admin-return-processing-sla,40RTY-ai/shopify-admin-skills,skills/returns/shopify-admin-return-processing-sla,not copied yet
+shopify-admin-return-reason-analysis,40RTY-ai/shopify-admin-skills,skills/returns/shopify-admin-return-reason-analysis,not copied yet
+shopify-admin-discount-hygiene-cleanup,40RTY-ai/shopify-admin-skills,skills/store-management/shopify-admin-discount-hygiene-cleanup,not copied yet
+shopify-admin-draft-order-cleanup,40RTY-ai/shopify-admin-skills,skills/store-management/shopify-admin-draft-order-cleanup,not copied yet
+shopify-admin-file-storage-audit,40RTY-ai/shopify-admin-skills,skills/store-management/shopify-admin-file-storage-audit,not copied yet
+shopify-admin-metafield-definition-audit,40RTY-ai/shopify-admin-skills,skills/store-management/shopify-admin-metafield-definition-audit,not copied yet
+shopify-admin-page-content-audit,40RTY-ai/shopify-admin-skills,skills/store-management/shopify-admin-page-content-audit,not copied yet
+shopify-admin-publication-channel-audit,40RTY-ai/shopify-admin-skills,skills/store-management/shopify-admin-publication-channel-audit,not copied yet
+shopify-admin-staff-account-audit,40RTY-ai/shopify-admin-skills,skills/store-management/shopify-admin-staff-account-audit,not copied yet
+shopify-admin-url-redirect-audit,40RTY-ai/shopify-admin-skills,skills/store-management/shopify-admin-url-redirect-audit,not copied yet
+evey-loop,42-evey/evey-bridge-plugin,skills/evey-loop,not copied yet
+evey-status,42-evey/evey-bridge-plugin,skills/evey-status,not copied yet
+delegation-brief,42-evey/hermes-plugins,skills/autonomous-ai-agents/delegation-brief,not copied yet
+work-ledger,42-evey/hermes-plugins,skills/autonomous-ai-agents/work-ledger,not copied yet
+safe-cleanup,42-evey/hermes-plugins,skills/devops/safe-cleanup,not copied yet
+plan-before-building,42-evey/hermes-plugins,skills/software-development/plan-before-building,not copied yet
+review-feedback,42-evey/hermes-plugins,skills/software-development/review-feedback,not copied yet
+verify-before-done,42-evey/hermes-plugins,skills/software-development/verify-before-done,not copied yet
+project-planner-skill,428alexander9/claude-skills-marketplace,project-planner-skill,"not copied yet, repo has no license file"
+42crunch-api-security-testing,42Crunch-AI/claude-plugins,plugins/api-security-testing/skills/42crunch-api-security-testing,"not copied yet, repo has no license file"
+42crunch-audit,42Crunch-AI/claude-plugins,plugins/api-security-testing/skills/42crunch-audit,"not copied yet, repo has no license file"
+42crunch-scan,42Crunch-AI/claude-plugins,plugins/api-security-testing/skills/42crunch-scan,"not copied yet, repo has no license file"
+42crunch-setup,42Crunch-AI/claude-plugins,plugins/api-security-testing/skills/42crunch-setup,"not copied yet, repo has no license file"
+generate-oas,42Crunch-AI/claude-plugins,plugins/api-security-testing/skills/generate-oas,"not copied yet, repo has no license file"
+handoff,44-pixels/handover-mcp,skills/handoff,not copied yet
+handover-governance,44-pixels/handover-mcp,skills/handover-governance,not copied yet
+handover-publish,44-pixels/handover-mcp,skills/handover-publish,not copied yet
+handover-record,44-pixels/handover-mcp,skills/handover-record,not copied yet
+handover-resume,44-pixels/handover-mcp,skills/handover-resume,not copied yet
+handover-review,44-pixels/handover-mcp,skills/handover-review,not copied yet
+handover-test-continuity,44-pixels/handover-mcp,skills/handover-test-continuity,not copied yet
+handover-verify,44-pixels/handover-mcp,skills/handover-verify,not copied yet
+novel-scout,485524097/novel-scout,.,not copied yet
+novel-scout-roast,485524097/novel-scout,novel-scout-roast,not copied yet
+linkedin-profile-optimizer,498AS/linkedin-profile-optimizer,.,not copied yet
+docko-adapters,4riel/docko,.agents/skills/docko-adapters,not copied yet
+docko-docs,4riel/docko,.agents/skills/docko-docs,not copied yet
+docko-protocol,4riel/docko,.agents/skills/docko-protocol,not copied yet
+docko-repo,4riel/docko,.agents/skills/docko-repo,not copied yet
+workspace-orchestration,4riel/docko,packages/adapters/claude-code/plugin/skills/workspace-orchestration,not copied yet
+4u-antigravity-setup,4u-jimmy/4u-antigravity-setup,.,not copied yet
+kanban-motion,4waiz/kanban-motion,skills/kanban-motion,not copied yet
+launch-video,51bodila/chatgpt-launch-video,.agents/skills/launch-video,not copied yet
+sec-ai-llm,57blocks/ai-security-audit,src/skills/sec-ai-llm,not copied yet
+sec-audit,57blocks/ai-security-audit,src/skills/sec-audit,not copied yet
+sec-check,57blocks/ai-security-audit,src/skills/sec-check,not copied yet
+sec-code,57blocks/ai-security-audit,src/skills/sec-code,not copied yet
+sec-core,57blocks/ai-security-audit,src/skills/sec-core,not copied yet
+sec-fix,57blocks/ai-security-audit,src/skills/sec-fix,not copied yet
+sec-harden,57blocks/ai-security-audit,src/skills/sec-harden,not copied yet
+sec-init,57blocks/ai-security-audit,src/skills/sec-init,not copied yet
+sec-mobile,57blocks/ai-security-audit,src/skills/sec-mobile,not copied yet
+sec-sync-upstream,57blocks/ai-security-audit,src/skills/sec-sync-upstream,not copied yet
+sec-wallet-dapp,57blocks/ai-security-audit,src/skills/sec-wallet-dapp,not copied yet
+sec-web,57blocks/ai-security-audit,src/skills/sec-web,not copied yet
+sec-web3-common,57blocks/ai-security-audit,src/skills/sec-web3-common,not copied yet
+sec-web3-evm,57blocks/ai-security-audit,src/skills/sec-web3-evm,not copied yet
+sec-web3-move,57blocks/ai-security-audit,src/skills/sec-web3-move,not copied yet
+sec-web3-solana,57blocks/ai-security-audit,src/skills/sec-web3-solana,not copied yet
+sec-web3-soroban,57blocks/ai-security-audit,src/skills/sec-web3-soroban,not copied yet
+sec-web3-ton,57blocks/ai-security-audit,src/skills/sec-web3-ton,not copied yet
+attend-meeting,5dive-ai/5dive-browser,browser/skills/attend-meeting,not copied yet
+connect-site,5dive-ai/5dive-browser,browser/skills/connect-site,not copied yet
+use-browser,5dive-ai/5dive-browser,browser/skills/use-browser,not copied yet
+cloudbeds,5dive-ai/5dive-plugins,plugins/cloudbeds/skills/cloudbeds,not copied yet
+use-desktop,5dive-ai/5dive-plugins,plugins/desktop/skills/use-desktop,not copied yet
+use-phone,5dive-ai/5dive-plugins,plugins/phone/skills/use-phone,not copied yet
+notify-user,5dive-ai/5dive-plugins,plugins/telegram-agy/skills/notify-user,not copied yet
+access,5dive-ai/5dive-plugins,plugins/telegram-codex/skills/access,not copied yet
+configure,5dive-ai/5dive-plugins,plugins/telegram-codex/skills/configure,not copied yet
+notify-user,5dive-ai/5dive-plugins,plugins/telegram-codex/skills/notify-user,not copied yet
+notify-user,5dive-ai/5dive-plugins,plugins/telegram-grok/skills/notify-user,not copied yet
+access,5dive-ai/5dive-plugins,plugins/telegram/skills/access,not copied yet
+configure,5dive-ai/5dive-plugins,plugins/telegram/skills/configure,not copied yet
+notify-user,5dive-ai/5dive-plugins,plugins/telegram/skills/notify-user,not copied yet
+watch-video,5dive-ai/5dive-plugins,plugins/voice/skills/watch-video,not copied yet
+ad-copy-agency-skill,5hyuns/ad-copy-agency-skill,.,not copied yet
+guofeng-visual-director,62656456/ai-film-skills,experimental/guofeng-visual-director,not copied yet
+hard-sci-fi-visual-director,62656456/ai-film-skills,experimental/hard-sci-fi-visual-director,not copied yet
+whitebox-previs-executor,62656456/ai-film-skills,experimental/whitebox-previs-executor,not copied yet
+ai-short-drama-production,62656456/ai-film-skills,skills/ai-short-drama-production,not copied yet
+ai-storyboard-director,62656456/ai-film-skills,skills/ai-storyboard-director,not copied yet
+character-asset,62656456/ai-film-skills,skills/character-asset,not copied yet
+cyberpunk-design,62656456/ai-film-skills,skills/cyberpunk-design,not copied yet
+d-data-analysis-semantic-layer,62656456/ai-film-skills,skills/d-data-analysis-semantic-layer,not copied yet
+d-official-market-analysis,62656456/ai-film-skills,skills/d-official-market-analysis,not copied yet
+director-agent,62656456/ai-film-skills,skills/director-agent,not copied yet
+epic-design,62656456/ai-film-skills,skills/epic-design,not copied yet
+fantasy-design,62656456/ai-film-skills,skills/fantasy-design,not copied yet
+female-image-aesthetics,62656456/ai-film-skills,skills/female-image-aesthetics,not copied yet
+horror-design,62656456/ai-film-skills,skills/horror-design,not copied yet
+noir-design,62656456/ai-film-skills,skills/noir-design,not copied yet
+produce-ai-video,62656456/ai-film-skills,skills/produce-ai-video,not copied yet
+prop-asset,62656456/ai-film-skills,skills/prop-asset,not copied yet
+romance-design,62656456/ai-film-skills,skills/romance-design,not copied yet
+scene-asset,62656456/ai-film-skills,skills/scene-asset,not copied yet
+war-design,62656456/ai-film-skills,skills/war-design,not copied yet
+web-design-director,62656456/ai-film-skills,skills/web-design-director,not copied yet
+wuxia-design,62656456/ai-film-skills,skills/wuxia-design,not copied yet
+cn-stock-fraud-screen,627-hub/cn-stock-fraud-screen,.,not copied yet
+duanxianxia-skill,627-hub/duanxianxia-skill,.,"not copied yet, repo has no license file"
+auction,627-hub/duanxianxia-skill,references/auction,"not copied yet, repo has no license file"
+health,627-hub/duanxianxia-skill,references/health,"not copied yet, repo has no license file"
+pool,627-hub/duanxianxia-skill,references/pool,"not copied yet, repo has no license file"
+review,627-hub/duanxianxia-skill,references/review,"not copied yet, repo has no license file"
+verify,627-hub/duanxianxia-skill,references/verify,"not copied yet, repo has no license file"
+compliance-check,686f6c61/alfred-dev,skills/compliance-check,not copied yet
+evaluate-dependency,686f6c61/alfred-dev,skills/evaluate-dependency,not copied yet
+incident-response,686f6c61/alfred-dev,skills/incident-response,not copied yet
+memory,686f6c61/alfred-dev,skills/memory,not copied yet
+pr-workflow,686f6c61/alfred-dev,skills/pr-workflow,not copied yet
+sbom-generate,686f6c61/alfred-dev,skills/sbom-generate,not copied yet
+sonarqube,686f6c61/alfred-dev,skills/sonarqube,not copied yet
+style-direction,686f6c61/alfred-dev,skills/style-direction,not copied yet
+sync-project-docs,686f6c61/alfred-dev,skills/sync-project-docs,not copied yet
+threat-model,686f6c61/alfred-dev,skills/threat-model,not copied yet
+write-adr,686f6c61/alfred-dev,skills/write-adr,not copied yet
+hanyu-skill,694410194/hanyu-skill,.,not copied yet
+LifelongLazyLearner__qu-ai-wei,694410194/hanyu-skill,benchmark/competitors/LifelongLazyLearner__qu-ai-wei,not copied yet
+MrGeDiao__shuorenhua,694410194/hanyu-skill,benchmark/competitors/MrGeDiao__shuorenhua,not copied yet
+Raymondhou0917__speak-human-tw,694410194/hanyu-skill,benchmark/competitors/Raymondhou0917__speak-human-tw,not copied yet
+larashero3-dotcom__lieflat-less-ai-tone,694410194/hanyu-skill,benchmark/competitors/larashero3-dotcom__lieflat-less-ai-tone,not copied yet
+reflash,6Kmfi6HP/v4-flash-godmode-claude-code,plugins/flash-godmode/skills/reflash,"not copied yet, repo has no license file"
+calder,6xvl/calder,.,not copied yet
+gh-prloop,751836594/gh-prloop,skills/gh-prloop,not copied yet
+send-to,7bata/claude-workflow-kit,plugins/send-to-en/skills/send-to,not copied yet
+send-to,7bata/claude-workflow-kit,plugins/send-to/skills/send-to,not copied yet
+speak-human,7bata/claude-workflow-kit,plugins/speak-human-en/skills/speak-human,not copied yet
+speak-human,7bata/claude-workflow-kit,plugins/speak-human/skills/speak-human,not copied yet
+ui-sweep,7bata/claude-workflow-kit,plugins/ui-sweep-en/skills/ui-sweep,not copied yet
+ui-sweep,7bata/claude-workflow-kit,plugins/ui-sweep/skills/ui-sweep,not copied yet
+parallel-do,7bata/claude-workflow-kit,plugins/workflow-codex/skills/parallel-do,not copied yet
+scaffold,7bata/claude-workflow-kit,plugins/workflow-codex/skills/scaffold,not copied yet
+sop-generate,7bata/claude-workflow-kit,plugins/workflow-codex/skills/sop-generate,not copied yet
+speak-human,7bata/claude-workflow-kit,plugins/workflow-codex/skills/speak-human,not copied yet
+whats-next,7bata/claude-workflow-kit,plugins/workflow-codex/skills/whats-next,not copied yet
+scaffold,7bata/claude-workflow-kit,plugins/workflow-en/skills/scaffold,not copied yet
+sop-generate,7bata/claude-workflow-kit,plugins/workflow-en/skills/sop-generate,not copied yet
+whats-next,7bata/claude-workflow-kit,plugins/workflow-en/skills/whats-next,not copied yet
+scaffold,7bata/claude-workflow-kit,plugins/workflow/skills/scaffold,not copied yet
+sop-generate,7bata/claude-workflow-kit,plugins/workflow/skills/sop-generate,not copied yet
+whats-next,7bata/claude-workflow-kit,plugins/workflow/skills/whats-next,not copied yet
+cybersecurity,7cubit/cybersecurity,.,not copied yet
+code-simplifier,7dieuuoc/ChernyCode,claude_personal_skills/code-simplifier,"not copied yet, repo has no license file"
+commit-push-pr,7dieuuoc/ChernyCode,claude_personal_skills/commit-push-pr,"not copied yet, repo has no license file"
+techdebt,7dieuuoc/ChernyCode,claude_personal_skills/techdebt,"not copied yet, repo has no license file"
+vivo-car-atomic-lyrics,7tattoo/vivo-car-atomic-lyrics,.,not copied yet
+acp,7x24labs/claude-plugins,plugins/acp-tools/skills/acp,not copied yet
+speak,7x24labs/claude-plugins,plugins/speak/skills/speak,not copied yet
+workflows-driven-development,7xuanlu/ultrapowers,skills/workflows-driven-development,not copied yet
+prove,7xuanlu/wenlan,.claude/skills/prove,not copied yet
+run-wenlan,7xuanlu/wenlan,.claude/skills/run-wenlan,not copied yet
+run-wenlan-app,7xuanlu/wenlan,.claude/skills/run-wenlan-app,not copied yet
+verify,7xuanlu/wenlan,.claude/skills/verify,not copied yet
+wenlan-sync,7xuanlu/wenlan,crates/wenlan-mcp/skills/wenlan-sync,not copied yet
+brief,7xuanlu/wenlan,plugin-codex/skills/brief,not copied yet
+capture,7xuanlu/wenlan,plugin-codex/skills/capture,not copied yet
+handoff,7xuanlu/wenlan,plugin-codex/skills/handoff,not copied yet
+how-i-work,7xuanlu/wenlan,plugin-codex/skills/how-i-work,not copied yet
+recall,7xuanlu/wenlan,plugin-codex/skills/recall,not copied yet
+wenlan,7xuanlu/wenlan,plugin-codex/skills/wenlan,not copied yet
+brief,7xuanlu/wenlan,plugin/skills/brief,not copied yet
+capture,7xuanlu/wenlan,plugin/skills/capture,not copied yet
+curate,7xuanlu/wenlan,plugin/skills/curate,not copied yet
+forget,7xuanlu/wenlan,plugin/skills/forget,not copied yet
+handoff,7xuanlu/wenlan,plugin/skills/handoff,not copied yet
+how-i-work,7xuanlu/wenlan,plugin/skills/how-i-work,not copied yet
+lint,7xuanlu/wenlan,plugin/skills/lint,not copied yet
+pages,7xuanlu/wenlan,plugin/skills/pages,not copied yet
+recall,7xuanlu/wenlan,plugin/skills/recall,not copied yet
+setup,7xuanlu/wenlan,plugin/skills/setup,not copied yet
+steep,7xuanlu/wenlan,plugin/skills/steep,not copied yet
+theme,7xuanlu/wenlan,plugin/skills/theme,not copied yet
+wenlan,7xuanlu/wenlan,plugin/skills/wenlan,not copied yet
+wiki,7xuanlu/wenlan,plugin/skills/wiki,not copied yet
+wenlan,7xuanlu/wenlan,tooling/plugin-agents/skills/wenlan,not copied yet
+wenlan-brief,7xuanlu/wenlan,tooling/plugin-agents/skills/wenlan-brief,not copied yet
+wenlan-capture,7xuanlu/wenlan,tooling/plugin-agents/skills/wenlan-capture,not copied yet
+wenlan-handoff,7xuanlu/wenlan,tooling/plugin-agents/skills/wenlan-handoff,not copied yet
+wenlan-how-i-work,7xuanlu/wenlan,tooling/plugin-agents/skills/wenlan-how-i-work,not copied yet
+wenlan-recall,7xuanlu/wenlan,tooling/plugin-agents/skills/wenlan-recall,not copied yet
+brief,7xuanlu/wenlan,tooling/plugin-directory/skills/brief,not copied yet
+capture,7xuanlu/wenlan,tooling/plugin-directory/skills/capture,not copied yet
+handoff,7xuanlu/wenlan,tooling/plugin-directory/skills/handoff,not copied yet
+recall,7xuanlu/wenlan,tooling/plugin-directory/skills/recall,not copied yet
+wenlan,7xuanlu/wenlan,tooling/plugin-directory/skills/wenlan,not copied yet
+b2b-lifecycle,808enzo/chappie,skills/b2b-lifecycle,not copied yet
+b2b-retention,808enzo/chappie,skills/b2b-retention,not copied yet
+chat-and-bots,808enzo/chappie,skills/chat-and-bots,not copied yet
+consent-and-preferences,808enzo/chappie,skills/consent-and-preferences,not copied yet
+contact-orchestration,808enzo/chappie,skills/contact-orchestration,not copied yet
+crm-program-design,808enzo/chappie,skills/crm-program-design,not copied yet
+crm-reporting,808enzo/chappie,skills/crm-reporting,not copied yet
+deliverability,808enzo/chappie,skills/deliverability,not copied yet
+email-copy,808enzo/chappie,skills/email-copy,not copied yet
+email-design,808enzo/chappie,skills/email-design,not copied yet
+email-program,808enzo/chappie,skills/email-program,not copied yet
+experiments-and-holdouts,808enzo/chappie,skills/experiments-and-holdouts,not copied yet
+in-product-messaging,808enzo/chappie,skills/in-product-messaging,not copied yet
+lapse-and-winback,808enzo/chappie,skills/lapse-and-winback,not copied yet
+list-building,808enzo/chappie,skills/list-building,not copied yet
+loyalty-program-design,808enzo/chappie,skills/loyalty-program-design,not copied yet
+loyalty-program-launch,808enzo/chappie,skills/loyalty-program-launch,not copied yet
+martech-stack,808enzo/chappie,skills/martech-stack,not copied yet
+messaging-channels,808enzo/chappie,skills/messaging-channels,not copied yet
+metric-definitions,808enzo/chappie,skills/metric-definitions,not copied yet
+offer-design,808enzo/chappie,skills/offer-design,not copied yet
+onsite-capture,808enzo/chappie,skills/onsite-capture,not copied yet
+personalization,808enzo/chappie,skills/personalization,not copied yet
+program-audit-and-ops,808enzo/chappie,skills/program-audit-and-ops,not copied yet
+promo-calendar,808enzo/chappie,skills/promo-calendar,not copied yet
+push-notifications,808enzo/chappie,skills/push-notifications,not copied yet
+repeat-purchase,808enzo/chappie,skills/repeat-purchase,not copied yet
+rfm-segments,808enzo/chappie,skills/rfm-segments,not copied yet
+scenario-map,808enzo/chappie,skills/scenario-map,not copied yet
+segmentation,808enzo/chappie,skills/segmentation,not copied yet
+subscription-retention,808enzo/chappie,skills/subscription-retention,not copied yet
+transactional-messaging,808enzo/chappie,skills/transactional-messaging,not copied yet
+triggered-messages,808enzo/chappie,skills/triggered-messages,not copied yet
+voice-of-customer,808enzo/chappie,skills/voice-of-customer,not copied yet
+welcome-and-activation,808enzo/chappie,skills/welcome-and-activation,not copied yet
+lightning-architecture-review,8144225309/superscalar-mcp,skills/lightning-architecture-review,not copied yet
+lightning-channel-factories,8144225309/superscalar-mcp,skills/lightning-channel-factories,not copied yet
+lightning-factory-explainer,8144225309/superscalar-mcp,skills/lightning-factory-explainer,not copied yet
+deidara,8323rr4/deidara,.,not copied yet
+motion-design-prompt-generator,8533502-dev/deepseek-opus-motion-skill,motion-design-prompt-generator,not copied yet
+codetape,888wing/codetape,skills/codetape,not copied yet
+gzh-skill-kit,88lin/gzh-skill-kit,.,not copied yet
+addlightness,88plug/addlightness,skills/addlightness,not copied yet
+addlightness-bench,88plug/addlightness,skills/addlightness-bench,not copied yet
+addlightness-review,88plug/addlightness,skills/addlightness-review,not copied yet
+continuity-protocol,88plug/amnesia,skills/continuity-protocol,not copied yet
+dehumanize,88plug/dehumanize,skills/dehumanize,not copied yet
+drift-detector,88plug/drift-detector,skills/drift-detector,not copied yet
+drive-remote-terminal,88plug/drive-remote-terminal,skills/drive-remote-terminal,not copied yet
+control-os,88plug/os-control-mcp,skills/control-os,not copied yet
+cross-layer-verify,88plug/os-control-mcp,skills/cross-layer-verify,not copied yet
+project-prospector,88plug/project-prospector,skills/project-prospector,not copied yet
+recover-from-false-positive,88plug/recover-from-false-positive,skills/recover-from-false-positive,not copied yet
+scientific-method,88plug/scientific-method,skills/scientific-method,not copied yet
+drive-screen,88plug/screen-mcp,skills/drive-screen,not copied yet
+llm-setup,88plug/total-recall,skills/llm-setup,not copied yet
+recall,88plug/total-recall,skills/recall,not copied yet
+speak-like-operator,88plug/total-recall,skills/speak-like-operator,not copied yet
+ground-first,88plug/trigger-my-training,skills/ground-first,not copied yet
+cronalytics,8bit64k/cronalytics,skills/cronalytics,not copied yet
+drip-motion,8bitgfx/drip,hosts/antigravity/skills/drip-motion,not copied yet
+drip-ui,8bitgfx/drip,hosts/antigravity/skills/drip-ui,not copied yet
+animate,8bitgfx/drip,skills/animate,not copied yet
+animate-expo,8bitgfx/drip,skills/animate-expo,not copied yet
+animation-performance,8bitgfx/drip,skills/animation-performance,not copied yet
+animation-vocabulary,8bitgfx/drip,skills/animation-vocabulary,not copied yet
+apple-design,8bitgfx/drip,skills/apple-design,not copied yet
+ask-emil,8bitgfx/drip,skills/ask-emil,not copied yet
+ask-sonner,8bitgfx/drip,skills/ask-sonner,not copied yet
+break-ui,8bitgfx/drip,skills/break-ui,not copied yet
+choreograph,8bitgfx/drip,skills/choreograph,not copied yet
+cinetic-studio,8bitgfx/drip,skills/cinetic-studio,not copied yet
+drip,8bitgfx/drip,skills/drip,not copied yet
+drip-a11y,8bitgfx/drip,skills/drip-a11y,not copied yet
+drip-adapt,8bitgfx/drip,skills/drip-adapt,not copied yet
+drip-app,8bitgfx/drip,skills/drip-app,not copied yet
+drip-art,8bitgfx/drip,skills/drip-art,not copied yet
+drip-brief,8bitgfx/drip,skills/drip-brief,not copied yet
+drip-color,8bitgfx/drip,skills/drip-color,not copied yet
+drip-components,8bitgfx/drip,skills/drip-components,not copied yet
+drip-copy,8bitgfx/drip,skills/drip-copy,not copied yet
+drip-direction,8bitgfx/drip,skills/drip-direction,not copied yet
+drip-fitcheck,8bitgfx/drip,skills/drip-fitcheck,not copied yet
+drip-icons,8bitgfx/drip,skills/drip-icons,not copied yet
+drip-imagery,8bitgfx/drip,skills/drip-imagery,not copied yet
+drip-interaction,8bitgfx/drip,skills/drip-interaction,not copied yet
+drip-landing,8bitgfx/drip,skills/drip-landing,not copied yet
+drip-layout,8bitgfx/drip,skills/drip-layout,not copied yet
+drip-logo,8bitgfx/drip,skills/drip-logo,not copied yet
+drip-mobile,8bitgfx/drip,skills/drip-mobile,not copied yet
+drip-moodboard,8bitgfx/drip,skills/drip-moodboard,not copied yet
+drip-patterns,8bitgfx/drip,skills/drip-patterns,not copied yet
+drip-polish,8bitgfx/drip,skills/drip-polish,not copied yet
+drip-productshots,8bitgfx/drip,skills/drip-productshots,not copied yet
+drip-readme,8bitgfx/drip,skills/drip-readme,not copied yet
+drip-refs,8bitgfx/drip,skills/drip-refs,not copied yet
+drip-studio,8bitgfx/drip,skills/drip-studio,not copied yet
+drip-system,8bitgfx/drip,skills/drip-system,not copied yet
+drip-type,8bitgfx/drip,skills/drip-type,not copied yet
+drip-video,8bitgfx/drip,skills/drip-video,not copied yet
+emil-design-eng,8bitgfx/drip,skills/emil-design-eng,not copied yet
+find-animation-opportunities,8bitgfx/drip,skills/find-animation-opportunities,not copied yet
+fix-layout-shift,8bitgfx/drip,skills/fix-layout-shift,not copied yet
+gestures,8bitgfx/drip,skills/gestures,not copied yet
+improve-animations,8bitgfx/drip,skills/improve-animations,not copied yet
+interrupt-ui,8bitgfx/drip,skills/interrupt-ui,not copied yet
+mobile-native,8bitgfx/drip,skills/mobile-native,not copied yet
+prototype,8bitgfx/drip,skills/prototype,not copied yet
+remove-animations,8bitgfx/drip,skills/remove-animations,not copied yet
+review-animations,8bitgfx/drip,skills/review-animations,not copied yet
+write-swift,8bitgfx/drip,skills/write-swift,not copied yet
+8hats-ai-executive-checkup,8hats/marketplace,plugins/8hats-ai-executive-checkup/skills/8hats-ai-executive-checkup,not copied yet
+8hats-checkup,8hats/marketplace,plugins/8hats-checkup-antigravity/skills/8hats-checkup,not copied yet
+checkup-reports,8hats/marketplace,plugins/8hats-checkup-mcp/skills/checkup-reports,not copied yet
+executive-verify,8hats/marketplace,plugins/8hats-executive-verify/skills/executive-verify,not copied yet
+agent-desk-setup,8hats/marketplace,plugins/agent-desk-setup/skills/agent-desk-setup,not copied yet
+bt,8hats/marketplace,plugins/business-task-telemetry/skills/bt,not copied yet
+done-verify,8hats/marketplace,plugins/done-verify/skills/done-verify,not copied yet
+practice-first-round,8hats/marketplace,plugins/practice-first-round/skills/practice-first-round,not copied yet
+canvas-homework,98ping/chip,.claude/skills/canvas-homework,not copied yet
+canvas-quiz,98ping/chip,.claude/skills/canvas-quiz,not copied yet
+mylab-pearson,98ping/chip,.claude/skills/mylab-pearson,not copied yet
+myopenmath,98ping/chip,.claude/skills/myopenmath,not copied yet
+writing-voice,98ping/chip,examples/skills/writing-voice,not copied yet
+genai-mesh-gradient,9929y/genai-mesh-gradient,.,not copied yet
+real-device-test,99tests/mcp-server,skills/real-device-test,not copied yet
+cam-reconciliation,9mp96ygnbk-alt/factlot,plugins/factlot/skills/cam-reconciliation,not copied yet
+cre-loan-sizing,9mp96ygnbk-alt/factlot,plugins/factlot/skills/cre-loan-sizing,not copied yet
+cre-valuation,9mp96ygnbk-alt/factlot,plugins/factlot/skills/cre-valuation,not copied yet
+exchange-1031,9mp96ygnbk-alt/factlot,plugins/factlot/skills/exchange-1031,not copied yet
+hotel-metrics,9mp96ygnbk-alt/factlot,plugins/factlot/skills/hotel-metrics,not copied yet
+investment-returns,9mp96ygnbk-alt/factlot,plugins/factlot/skills/investment-returns,not copied yet
+lease-accounting-asc842,9mp96ygnbk-alt/factlot,plugins/factlot/skills/lease-accounting-asc842,not copied yet
+lease-economics,9mp96ygnbk-alt/factlot,plugins/factlot/skills/lease-economics,not copied yet
+lease-vs-own-and-renewals,9mp96ygnbk-alt/factlot,plugins/factlot/skills/lease-vs-own-and-renewals,not copied yet
+multifamily-rent-roll,9mp96ygnbk-alt/factlot,plugins/factlot/skills/multifamily-rent-roll,not copied yet
+tx-property-tax-protest,9mp96ygnbk-alt/factlot,plugins/factlot/skills/tx-property-tax-protest,not copied yet
+tx-unequal-appraisal-arithmetic,9mp96ygnbk-alt/factlot,plugins/factlot/skills/tx-unequal-appraisal-arithmetic,not copied yet
+maintainable-code,9uiLe/plugins,plugins/engineering-principles/skills/maintainable-code,not copied yet
+speakerdeck-knowledge,9uiLe/plugins,plugins/speakerdeck-knowledge/skills/speakerdeck-knowledge,not copied yet
