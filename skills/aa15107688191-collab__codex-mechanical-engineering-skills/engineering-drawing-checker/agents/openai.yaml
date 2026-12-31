@@ -1,0 +1,6 @@
+interface:
+  display_name: "Engineering Drawing Checker"
+  short_description: "Review drawing completeness and consistency"
+  default_prompt: "Use $engineering-drawing-checker to review this mechanical drawing and prioritize issues for qualified confirmation."
+policy:
+  allow_implicit_invocation: true

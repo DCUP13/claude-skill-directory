@@ -1,0 +1,4 @@
+interface:
+  display_name: "健身动作可视化复盘"
+  short_description: "用 MoveKit 策划健身教程、核对动作变式，把实拍剪成带肌群图、可选 3D 肩部示意与逐次统计的纠正视频"
+  default_prompt: "用 $fitness-form-video 对照我的训练录像核实动作变式和专业依据，把主练肌群、关节配合、逐次数据与纠正口令剪进 MP4。"

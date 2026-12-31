@@ -1,0 +1,5 @@
+interface:
+  display_name: "Retro"
+  short_description: "Audit sessions and history for guardrails, waste, steering, and habits"
+policy:
+  allow_implicit_invocation: false

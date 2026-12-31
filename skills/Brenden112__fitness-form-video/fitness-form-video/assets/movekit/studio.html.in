@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>健身视频选题台 · Fitness Form Video</title>
+<style>
+*{box-sizing:border-box}
+body{background:#09181b;color:#edf8f6;font:16px/1.6 "Microsoft YaHei",system-ui;margin:0;--a:#69e4bd;--l:#284449;--b:#ffc381;--m:#a2bcc0}
+main{max-width:1340px;margin:auto;padding:32px 4vw}
+nav,.head,.tools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+nav{letter-spacing:2px;font:bold 13px Arial;color:var(--a)}
+nav span{font-weight:400;letter-spacing:0;color:var(--m)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(28px,4vw,44px);letter-spacing:1px;margin:16px 0 2px}
+p,small{color:var(--m)}
+small{font-size:13px}
+a{color:var(--a);text-underline-offset:3px}
+button,select,input,textarea{font:inherit;color:inherit;border:1px solid var(--l);border-radius:8px;background:#10262a;padding:10px 13px;min-width:0}
+button,select{cursor:pointer}
+button:hover,select:hover,button:focus{border-color:var(--a)}
+input:focus,textarea:focus{outline:1px solid var(--a)}
+button{font-size:14px}
+button:disabled{opacity:.45}
+#filters{display:grid;grid-template-columns:minmax(190px,2.2fr) repeat(5,minmax(100px,1fr)) auto;gap:9px;margin:26px 0 12px}
+#quick{display:flex;gap:8px;flex-wrap:wrap}
+#quick button{padding:6px 12px;border-radius:99px;background:none;color:#cfebe5}
+#quick .case{color:var(--a);border-color:#317462}
+.wrap{display:grid;grid-template-columns:minmax(275px,32%) 1fr;gap:24px;margin:25px 0 18px}
+.left,.right{min-width:0}
+.left .head{padding:0 4px 12px}
+#list{height:670px;overflow:auto;scrollbar-color:#386066 transparent}
+#list button{display:block;width:100%;border-radius:0;border:0;border-bottom:1px solid var(--l);text-align:left;padding:13px 16px;background:transparent;font-size:16px}
+#list button:hover{background:#163237}
+#list button[aria-pressed=true]{background:#18383b;box-shadow:inset 4px 0 var(--a);color:var(--a)}
+#list small{display:block;margin-top:3px}
+article{background:#10262a;padding:24px 28px;border:1px solid var(--l);border-radius:16px}
+h2{font-size:27px;line-height:1.35;margin:8px 0}
+.cap{color:var(--a);font-size:13px;letter-spacing:1px}
+#info p{font-size:14px;overflow-wrap:anywhere}
+#info a{font-size:13px}
+#info .head small{color:var(--b)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+.grid div{padding:12px 16px;background:#0a1c20;border-radius:9px}
+.grid b{display:block;margin-top:4px;color:var(--a);font-size:19px}
+.grid div:last-child b{color:var(--b)}
+.note{border-left:3px solid var(--b);padding:3px 14px;color:#ffe1bd;margin:16px 0;font-size:15px}
+.modes{display:flex;gap:8px;margin:20px 0 14px;border-top:1px solid var(--l);padding-top:18px}
+.modes button[aria-pressed=true]{background:#2a5254;color:white}
+textarea{background:#0b1d21;width:100%;font-size:15px;line-height:1.75;font-family:inherit;resize:vertical;height:270px;padding:16px}
+.tools{margin-top:10px}
+.cta{color:#06241c;background:var(--a);font-weight:bold}
+footer{border-top:1px solid var(--l);padding-top:16px;color:var(--m);font-size:13px}
+#status{color:var(--a)}
+#related{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+#related button{font-size:13px;padding:6px 10px;color:#c6e6fa}
+.empty{padding:20px}
+
+@media(max-width:1060px){main{padding:18px}
+#filters{grid-template-columns:1fr 1fr}
+input{grid-column:1/-1}
+.wrap{display:block}
+#list{height:205px;margin-bottom:20px}
+article{padding:18px}
+.grid{gap:7px}
+.grid div{padding:10px}
+.grid b{font-size:16px}
+h2{font-size:22px}
+textarea{height:320px}
+}
+
+.modes{flex-wrap:wrap}
+#vs{display:grid;grid-template-columns:80px 1fr 1fr;margin:12px 0 18px;font-size:15px}
+#vs span{border-bottom:1px solid var(--l);padding:6px;overflow-wrap:anywhere}
+#vs span:nth-child(3n+1){color:var(--m)}
+#vs span:nth-child(2){color:var(--a)}
+#vs span:nth-child(3){color:var(--b)}
+#against{max-width:100%;color:var(--b)}
+.note{background:#14292b;padding:8px 12px}
+#list{height:clamp(510px,72vh,750px)}
+#list button.current{background:#173634}
+.modes button[aria-pressed=true]{background:#a4edd8;color:#092425;font-weight:bold}
+
+@media(max-width:780px){#list{height:205px}
+#vs{grid-template-columns:78px 1fr 1fr;font-size:14px}
+.modes button{font-size:13px;padding:8px}
+.modes{gap:6px}
+}
+
+@media(min-width:781px) and (max-width:1060px){.wrap{display:grid;grid-template-columns:30% 1fr}
+#filters{grid-template-columns:repeat(3,1fr)}
+#list{height:68vh}
+}
+
+@media(max-width:780px){#filters button{grid-column:1/-1}
+}
+
+#list button:focus-visible,.modes button:focus-visible{outline:2px solid var(--b);outline-offset:-3px}
+
+</style>
+</head>
+<body>
+<main>
+<nav>FITNESS FORM VIDEO　 /　 V2.0 <span>离线检索　·　双语动作库</span>
+</nav>
+<h1>健身视频选题台</h1>
+<p>查动作，核对变式，带着镜头清单去健身房。拍完后复制复盘指令，连同录像交给 Skill。</p>
+<div id="filters">
+<input aria-label="搜索" id="q" placeholder="搜动作名、别名、英文或 ID" type="search">
+<select aria-label="主练部位" id="mus">
+<option value="">全部主练部位</option>
+</select>
+<select aria-label="器械" id="eq">
+<option value="">全部器械</option>
+</select>
+<select aria-label="模式" id="pat">
+<option value="">全部动作模式</option>
+</select>
+<select aria-label="难度" id="level">
+<option value="">全部难度</option>
+</select>
+<select aria-label="单侧标签" id="single">
+<option value="">单侧标签不限</option>
+<option value="yes">有单侧标签</option>
+<option value="no">无单侧标签</option>
+</select>
+<button id="reset">清空筛选</button>
+</div>
+<div id="quick">
+<button class="case" data-pick="609">单臂器械划船</button>
+<button class="case" data-pick="114">哑铃侧平举</button>
+<button data-search="坐姿划船">坐姿划船</button>
+<button data-search="划船">划船变式</button>
+<button data-search="侧平举">侧平举变式</button>
+<button data-search="深蹲">深蹲系列</button>
+</div>
+<div class="wrap">
+<section class="left">
+<div class="head">
+<strong id="count" aria-live="polite">
+</strong>
+<small>
+<span id="size">
+</span>
+</small>
+</div>
+<div id="list">
+</div>
+</section>
+<section class="right">
+<article id="detail">
+<div id="info">
+</div>
+<div class="modes">
+<button id="film" aria-pressed="true">45 秒拍摄提纲</button>
+<button id="skill" aria-pressed="false">Skill 复盘指令</button>
+<button id="pair" aria-pressed="false">对比选题</button>
+</div>
+<section id="comparison" hidden>
+<label>另选一个动作 <select id="against" aria-label="对比动作">
+</select>
+</label>
+<div id="vs">
+</div>
+</section>
+<textarea id="brief" readonly aria-label="拍摄提纲或指令">
+</textarea>
+<div class="tools">
+<small id="status" role="status">提纲可复制，需结合实际器械核对。</small>
+<button id="copy" class="cta">复制提纲</button>
+</div>
+</article>
+</section>
+</div>
+<footer>动作数据由 <a href="https://movekit.com" target="_blank" rel="noreferrer">MoveKit</a> 提供，依据 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a> 使用。基于 <a id="source" target="_blank" rel="noreferrer">数据快照</a> 合并中英文名称和标签，补充检索词、原创拍摄提纲与案例。仅使用公开元数据，不含视频、海报或付费教练文案。数据按原样提供，具体动作建议需另核专业来源。<br>此页独立运行，不读取录像，不上传数据。外部资料链接仅在点击时联网。单侧标签也可能指交替动作或分腿站姿。</footer>
+</main>
+<script>
+"use strict";
+const data = __DATA__;
+const db = data.rows, byId = new Map(db.map(d => [d.id, d]));
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const normalize = s => s.normalize("NFKC").toLowerCase().replace(/[\s\-_’']/g, "");
+const entry = x => "https://movekit.com/exercises/" + encodeURIComponent(x.slug);
+const filters = {mus:"primaryMuscles", eq:"equipment", pat:"movementPattern", level:"difficulty"};
+const modes = {film:"复制提纲", skill:"复制指令", pair:"复制对比提纲"};
+let current, mode = "film";
+$("source").href = data.metadata.source;
+$("size").textContent = "共 " + db.length + " 个动作";
+for (const [id, key] of Object.entries(filters)) {
+  const values = [...new Set(db.flatMap(d => d[key]))].sort((a,b) => a.localeCompare(b,"zh-CN"));
+  for (const val of values) $(id).add(new Option(val,val));
+}
+for (const d of db) {
+  d.names = [d.zh,d.name,d.slug].map(normalize);
+  d.synonyms = d.aliases.map(normalize);
+  d.terms = [...d.names,...d.synonyms,...d.keywords.map(normalize)];
+}
+
+function writeBrief(lines, rows) {
+  $("brief").value = [...lines,"","动作标签摘编自 MoveKit https://movekit.com ，已合并中英文名称。",
+    "CC BY 4.0 " + data.metadata.license, data.metadata.source, ...rows.map(entry)].join("\n");
+  $("brief").scrollTop = 0;
+  $("copy").textContent = modes[mode];
+  $("status").textContent = {film:"拍摄前请核实器械和动作变式。",skill:"复制后在 Codex 中附上录像。",
+    pair:"两个候选动作分别拍摄，分别计时。"}[mode];
+}
+
+function compare() {
+  const x = current, y = byId.get($("against").value);
+  const key = [x.id,y.id].sort().join("/");
+  const rows = [["选题",x.zh,y.zh],["器械",x.equipment.join("、"),y.equipment.join("、")],
+    ["主练标签",x.primaryMuscles.join("、"),y.primaryMuscles.join("、")],
+    ["运动模式",x.movementPattern.join("、"),y.movementPattern.join("、")]];
+  $("vs").innerHTML = rows.flat().map(s => "<span>" + esc(s) + "</span>").join("");
+  const lines = data.comparison.map(line => line.replace("{focus}",data.comparisons[key] || data.fallback));
+  const script = [x.zh + " vs " + y.zh + "，一眼看懂差别", ...lines, "",
+    x.zh + "　" + x.camera, y.zh + "　" + y.camera];
+  writeBrief(script,[x,y]);
+}
+
+function show(x) {
+  current = x;
+  $("detail").hidden = !x;
+  if (!x) { $("brief").value = ""; return; }
+  const info = [...x.equipment,...x.movementPattern,x.difficulty,x.single ? "有单侧标签" : "无单侧标签"];
+  $("info").innerHTML = '<div class="head"><strong class="cap">MOVEKIT　/　' + esc(x.id) +
+    '</strong><small>' + esc(info.join(" · ")) + '</small></div><h2>' + esc(x.zh) +
+    '</h2><p>' + esc(x.name) + '　<a target="_blank" rel="noreferrer" href="' + entry(x) +
+    '">核对原条目 ↗</a></p><div class="grid"><div><small>主练标签</small><b>' +
+    esc(x.primaryMuscles.join("、")) + '</b></div><div><small>协同标签</small><b>' +
+    esc(x.secondaryMuscles.join("、") || "未标注") + '</b></div></div><div class="note">' +
+    esc(x.verify) + '</div><p>' + esc(x.note) + '</p><div id="related">' +
+    x.related.map(id => '<button data-pick="' + esc(id) + '">' + esc(byId.get(id).zh) + ' ↗</button>').join("") + '</div>';
+  for (const m in modes) $(m).setAttribute("aria-pressed",String(mode === m));
+  $("comparison").hidden = mode !== "pair";
+  if (mode !== "pair") return writeBrief(x[mode],[x]);
+  const ids = [...new Set([...x.related,...db.map(d => d.id)])].filter(id => id !== x.id);
+  $("against").replaceChildren(...ids.map(id => new Option(byId.get(id).zh,id)));
+  compare();
+}
+
+function render(id) {
+  const query = normalize($("q").value);
+  const words = $("q").value.trim().split(/\s+/).map(normalize);
+  const hits = db.filter(d => {
+    for (const [field,key] of Object.entries(filters)) {
+      if ($(field).value && !d[key].includes($(field).value)) return false;
+    }
+    if ($("single").value && d.single !== ($("single").value === "yes")) return false;
+    if (/^\d+$/.test(query)) return query === d.id;
+    return words.every(w => d.terms.some(t => t.includes(w)));
+  });
+  const rank = d => d.id === id ? -1 : d.names.includes(query) ? 0 : d.synonyms.includes(query) ? 1 :
+    d.terms.includes(query) ? 2 : d.names.some(s => s.includes(query)) ? 3 : 4;
+  hits.sort((a,b) => rank(a)-rank(b) || Number(b.custom)-Number(a.custom) ||
+    a.zh.length-b.zh.length || Number(a.id)-Number(b.id));
+  $("count").textContent = hits.length + " 个候选";
+  $("list").innerHTML = hits.map((d,i) => '<button data-row="' + esc(d.id) +
+    '" aria-pressed="' + (i === 0) + '">' + esc(d.zh) + '<small>' + esc(d.equipment.join("、")) +
+    '　/　' + esc(d.primaryMuscles.join("、")) + '</small></button>').join("") ||
+    '<div class="empty">没有匹配项，试试减少关键词或清空筛选。</div>';
+  $("list").scrollTop = 0;
+  show(hits[0]);
+}
+const fields = [...Object.keys(filters),"q","single"];
+function reset() { for (const field of fields) $(field).value = ""; }
+document.addEventListener("click", e => {
+  const button = e.target.closest("button");
+  if (!button) return;
+  const d = button.dataset;
+  if (d.pick) { reset(); render(d.pick); }
+  if (d.search) { reset(); $("q").value = d.search; render(); }
+  if (d.row) {
+    for (const n of $("list").querySelectorAll("button")) n.setAttribute("aria-pressed",String(n === button));
+    show(byId.get(d.row));
+  }
+});
+for (const id of fields) $(id).oninput = () => render();
+for (const id in modes) $(id).onclick = () => { mode = id; show(current); };
+$("against").onchange = compare;
+$("reset").onclick = () => { reset(); render("609"); };
+$("copy").onclick = async () => {
+  let ok = false;
+  try { await navigator.clipboard.writeText($("brief").value); ok = true; }
+  catch { $("brief").select(); try { ok = document.execCommand("copy"); } catch {} }
+  $("status").textContent = ok ? "已复制到剪贴板。" : "已选中文字，按 Ctrl+C 复制。";
+};
+reset();
+render("609");
+</script>
+</body>
+</html>

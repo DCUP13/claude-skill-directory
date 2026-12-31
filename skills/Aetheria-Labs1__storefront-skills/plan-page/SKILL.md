@@ -1,0 +1,297 @@
+---
+name: plan-page
+description: "Plan one storefront page as an HTML storyboard. Every section is drawn as a component with its final copy, next to the reasoning for it, on phone and desktop. Covers strategy, copy, proof, offers, template direction and asset requirements in the same file, and stops at an approved plan."
+---
+
+# Plan a Storefront Page
+
+Produce the complete plan as one HTML storyboard that the user can look at and
+that `/plan-assets` and `/design-page` read. Finalize the strategy and
+customer-facing copy here, and name the component for every section with the
+reason for it. Do not choose
+islands or their settings, author page source, create drafts, or produce assets.
+
+## Read Only What Applies
+
+Always read:
+
+- `work/storefront/setup.md`;
+- the selected store's `brand.md`, `design.md`, `products.md`, `persona.md`,
+  `rules.md`, and default theme CSS;
+- the selected store's `pages.md` when present (landing-page memory: why each
+  page exists, what may change on it, its segments, tests and proof);
+- `references/plan-page.md`;
+- `references/storyboard.md`;
+- `references/page-type-guide.md`;
+- `references/planning-rules.md`.
+
+Before planning a new page, check `pages.md`. If a live page already answers
+the angle, propose a segment on it instead (`/plan-campaign` when the page is
+for ads), unless the user
+confirms a new page and the reason is recorded.
+
+These four references are the base planning packet. General setup
+context is a map, not live commerce authority.
+
+For selling pages, including full-price products with no promotion, also read
+`references/offers/offer-strategy.md` before choosing the page type or sections.
+For informational or support pages, record applicability without forcing an
+offer.
+
+Use:
+
+- `lexsis_catalog.list` and `lexsis_catalog.get` to refresh selected products;
+- `lexsis_catalog.reviews_status`, `lexsis_catalog.review_collections`,
+  `lexsis_catalog.reviews`, and `lexsis_catalog.reviews_search` for proof;
+- `lexsis_template_library.search_page_kits`,
+  `lexsis_template_library.search_sections`, and
+  `lexsis_template_library.get_kit` after sections are planned.
+
+Product finders, assessments, branching questions, and guided recommendations
+are supported by the live `Quiz` island. For a quiz plan, read
+`references/quiz-authoring.md` and route implementation to `/quiz`. Plan the
+entry, question paths, deterministic results, real products/variants, and exit
+or cart actions. If saving is needed, include purpose, disclosure, question
+classification, visibility, retention, resume window, and separate contact
+choice. Keep response saving independent from analytics consent.
+
+Games, reward issuance, or custom interactions still require a dedicated live island schema; do not invent a runtime or hidden controls. Do not promise automated
+result email, preview capture, or an unshipped quiz funnel dashboard.
+
+Resolve unfamiliar schemas through exact router/action discovery. Use
+authoritative web research for public facts and ask the user about private
+merchant decisions, unclear positioning, intended campaign messaging, or
+conflicting evidence. Record the source and date for researched facts.
+
+## 1. Establish the Brief
+
+Identify:
+
+- workspace, store, and default working theme;
+- requested page and page type;
+- product, collection, or whole-store scope, and whether the layout is one
+  page or a product or collection template that serves many handles
+  (`references/resource-templates.md`; record the sample handles);
+- target market and persona;
+- traffic source and supplied campaign message;
+- funnel stage and awareness;
+- conversion goal and CTA destination;
+- offer, purchase model, dates, and regions;
+- proof, claims, legal constraints, and mandatory sections.
+
+If the request is empty or incomplete, ask every material question needed to
+make these decisions. There is no fixed question limit. Group related
+questions so the user can answer efficiently. Do not ask for facts already
+available in setup, the catalog, or reliable public sources.
+
+Stop with `PLAN_BLOCKED` when a missing choice or evidence would materially
+change the page. Lesser uncertainties remain labelled in `## Open decisions`.
+
+## 2. Refresh Live Context
+
+Find likely products in `products.md`, then refresh every selected product
+with the live catalog. Capture exact ids, variants, options, prices,
+availability, selling plans, descriptions, and product-media jobs.
+
+Read review availability before planning proof. For a PDP or product
+template, ask the user what a product with no reviews shows: store reviews
+(default), one review collection from `lexsis_catalog.review_collections`
+(only active ones render), or none; record it as the plan's review fallback
+(`references/resource-templates.md`, "Reviews on product pages"). Verify public policy,
+occasion, certification, shipping, returns, and claim facts from authoritative
+sources when they are not available through Lexsis. Merchant-controlled
+conflicts return to the user.
+
+Before writing that a product or store has no reviews, call
+`lexsis_catalog.reviews` with `product_counts: true` (`limit: 1` is enough)
+and read `product_counts[]`: `product_id`, `product_handle`, `review_count`,
+`unique_review_count` and `average_rating` per product. Then read
+`lexsis_catalog.reviews` with each selected `product_id` (numeric id or
+GID) and `lexsis_catalog.reviews_search` for the page's themes (fall back
+to `reviews` when `index_status` is `indexing` or `unavailable`).
+`lexsis_catalog.reviews_status` reports `connected: false` for reviews
+imported by CSV even when reviews exist, so it never proves there are none.
+
+A claim the brand makes in its own ad video is accepted proof. Cite the video
+URL or file and the timestamp in the plan's proof ledger, with the wording
+copied exactly.
+
+For a supplied campaign message or creative, extract its promise, nouns, CTA,
+tone, claims, and visual cues from the material the user supplied. Do not
+invent a campaign context.
+
+### Develop the Offer Value Strategy
+
+For selling pages, follow `references/offers/offer-strategy.md` to connect
+customer evidence to the desired outcome, differentiation, mechanism, complete
+solution, value, proof, and one testable uncertainty. Consider value improvements before
+proposing discounts. Complete the seven value-strategy fields in Page strategy
+before finalizing sections and copy; attach section IDs once the narrative is
+chosen.
+
+Respect fixed merchant offers and supplied campaign promises. Keep unconfirmed
+prices, bonuses, or alternative positioning in Open decisions and out of final
+copy. Missing economics limits profitability conclusions without blocking a
+valid existing offer. These decisions do not authorize commercial changes.
+
+## 3. Identify One Page Type
+
+Walk `references/page-type-guide.md` before template search. Select exactly
+one type using traffic, stage, awareness, desired action, product count,
+offer, and campaign trigger.
+
+Use the guide's default anatomy as the starting point. Record every mandatory section
+omitted and every deviation with a reason. Review the checklist before
+presenting the plan.
+
+## 4. Build the Consumer Narrative
+
+Use the Consumer decision model to list the shopper's top decision questions,
+concerns, objections, proof needs, and mobile context. Turn them into an
+ordered section narrative:
+
+1. establish relevance and message match;
+2. explain the product or mechanism;
+3. resolve the largest objections;
+4. place proof beside the claim it supports;
+5. present the offer and risk reversal;
+6. close with one clear action.
+
+Use the Page strategy rationale to place component explanations, mechanism
+evidence, major objections, and value-supporting imagery in that narrative.
+The strategy fields are not additional mandatory sections.
+
+Sections are decided before templates. Each section must have a distinct
+consumer job; merge or remove sections that repeat the same job.
+
+## 5. Finalize Copy, Proof, and Layout
+
+Write the final customer-facing content for every section:
+
+- eyebrow, headline, subhead, body, labels, bullets, CTA, and destination;
+- FAQ questions and complete answers where applicable;
+- exact offer terms and policy language;
+- proof and claim ids;
+- desktop and mobile layout intent;
+- interaction intent described as shopper behaviour, never implementation;
+- the component that suits the section's job, why it does, and the real
+  alternative that was passed on. Name it in plain words. The island behind it
+  is resolved in `/design-page`.
+
+When one moment of motion would carry the section's point (a range that
+pops in, a bundle that builds, ingredients around the product), pick a type
+from `references/motion-types.md` and write the plan's `## Motion brief`
+the way `/product-motion` defines it, with timing from
+`references/motion-choreography.md`. One moment per page (N10). The brief's
+on-screen words pass the same ledgers as the copy. Planning names the
+moment; it does not build or render it.
+
+Commerce moments (add to cart, a cart goal, a quiz step, a capture form, a
+real deadline or low stock, a festive mood) get motion presets, not custom
+motion. Map them with `references/motion-presets.md` and write the plan's
+`## Motion presets` table (section, moment, preset, trigger, key params,
+anchors, ledger rows). Respect its page budget, and route every code, count,
+deadline and point through the Offer or Proof ledger. A game that reveals a
+reward (spin wheel, mystery box, unlock ladder, gift pick and the rest) is an
+island, not a preset: pick it with `references/game-islands.md` and list its
+offer in the Offer ledger.
+
+No placeholders, writing instructions, draft options, or `TBD` values may
+remain. Every number, timeframe, quote, badge, certification, price, or
+guarantee must resolve through the Proof ledger, Offer ledger, or Claim gate.
+
+## 6. Define Production Asset Requirements
+
+Define what each section needs; leave sourcing and production to
+`/plan-assets`.
+
+For every slot specify:
+
+- section and consumer job;
+- product or variant identity;
+- real-only, editable-real, or generation-permitted status;
+- mobile aspect ratio, crop, focal point, and minimum pixel dimensions first;
+- larger-screen aspect ratio, crop, minimum pixel dimensions, and whether it
+  derives from the same master;
+- subject, composition, focal point, quiet zone, palette, and neighbouring
+  section fit;
+- evidence, rights, or provenance requirements;
+- a preview URL when the catalog already has fitting real media, so the frame
+  can show it. A slot with no media is drawn empty.
+
+Requirements may cite real Shopify media already identified through the
+catalog, but they do not select library assets, upload files, import URLs,
+generate images, spend credits, or declare production assets ready.
+
+Official marks, certifications, press logos, customer proof, results imagery,
+packaging identity, and exact product appearance always require genuine
+authorized media.
+
+## 7. Choose Template Direction
+
+Search templates only after the section requirements are complete.
+
+1. Search page kits for the selected type, vertical, mood, and objective.
+2. When selection UI is available, let the user select and wait for the
+   selection response.
+3. Without selection UI, follow the user's delegation:
+   - present the strongest candidates when they want to choose;
+   - choose the best fit and explain why when they delegate the choice.
+4. Resolve a selected kit with `lexsis_template_library.get_kit`.
+5. If no page kit fits, search sections only for the specific planned
+   sections that need a reusable direction.
+6. If the shelf is empty or every candidate conflicts with the plan, record a
+   custom layout direction. `/design-page` will author it.
+
+Template direction never changes the consumer narrative merely to fit an
+available template.
+
+## 8. Produce and Approve the Plan
+
+Write every block in `references/plan-page.md` into the storyboard file, as
+`references/storyboard.md` describes: copy `assets/storyboard-template.html`,
+fill in its plan JSON, and clear every problem it reports. Do not write a
+separate text plan. The storyboard contains:
+
+- complete strategy and consumer decisions;
+- final copy;
+- ordered sections drawn at phone and desktop size, each with its component
+  and reasoning;
+- proof, offer, message-match, and claim decisions;
+- template or custom direction;
+- production asset requirements;
+- open decisions and status.
+
+Show the storyboard, with a compact summary of page type, audience, goal, offer, section
+count, asset-requirement count, proof/claim risks, and template direction.
+Take feedback by frame and
+revise the same file until the user approves. Record the approval in the file.
+
+Status rules:
+
+- `PLAN_BLOCKED`: a material strategy, copy, offer, proof, claim, product, or
+  CTA decision is unresolved;
+- `PLAN_READY_FOR_APPROVAL`: the specification is complete and awaits the
+  user's explicit approval;
+- `PLAN_APPROVED <who> <date>`: the user explicitly approved this exact plan.
+
+Plan approval does not authorize asset spending, draft creation, or
+publication.
+
+## Offer Stack
+
+When the page sells an offer, read `references/offers/offer-stacking.md` and
+record the stack in the plan: blockers, the item answering each, real values,
+guarantee, and limits. Plan headers and footers as shared sections from
+`setup.md`; do not write new copy for them.
+
+## Return
+
+Return the storyboard file, binding, status, and next route:
+
+- `/plan-assets` to resolve production media, including the transparent
+  product cut-outs a motion brief lists;
+- `/product-motion` when the person wants the motion storyboard or a video
+  version (hero loop, ad, reel) before design;
+- back to `/plan-page` whenever a design or asset decision changes strategy,
+  sections, claims, or final copy.

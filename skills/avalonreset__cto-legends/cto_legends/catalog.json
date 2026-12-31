@@ -1,0 +1,2439 @@
+{
+  "schema": 1,
+  "version": "1.0.95",
+  "router_version": "0.2.38",
+  "modules": {
+    "legends-empire": {
+      "version": "0.4.4",
+      "commit": "f7c0d762f90fe4fcf8d439e11592a8bf839d7f2c",
+      "repo": "avalonreset/legends-empire",
+      "sha256": "eff69daee0755376f4deaa13256322e8c1b07e708f8befe51468fa9e743caed3",
+      "purpose": "Markdown knowledge foundation with Ontology Engine, multi-vendor entry-chain auditing (steward entry-audit) and non-ratcheting health digests (steward digest). For vault cleanup and project or session review, invoke the named vault stewardship capability (legends-vault-stewardship), included in the same Empire installation. Agents name the selected workflow before checking readiness and performing work. Optional Home-ready shared-root structure supports standalone Empire projects and an independently authorized AI Marketing Hub Home headless capability layer without duplicate business records.",
+      "keywords": [
+        "empire",
+        "obsidian",
+        "vault",
+        "memory",
+        "knowledge",
+        "notes",
+        "evidence",
+        "wiki",
+        "stewardship",
+        "cleanup",
+        "projects",
+        "handoffs",
+        "adapter",
+        "ontology",
+        "entry-audit",
+        "digest"
+      ],
+      "dependencies": {},
+      "scope": "Python 3.11+ standard-library core with Ontology Engine (cached stat_fingerprint index), multi-vendor entry-harness auditing (steward entry-audit), atomic health digests (steward digest), fast large-vault linting, and stewardship knowledge pack 0.2.2. Reviewed transactions and knowledge attachment support native Windows on local fixed NTFS, plus macOS/Linux/POSIX. Windows fails closed on reparse paths, network shares and non-NTFS volumes. Windows process-crash recovery does not claim POSIX directory-fsync power-loss equivalence. Bash utilities remain POSIX-only; WSL DrvFS needs metadata. No third-party desktop app is required.",
+      "discovery": {
+        "signals": [
+          "remember this",
+          "save research",
+          "bank research",
+          "vault",
+          "obsidian",
+          "empire",
+          "empire memory",
+          "knowledge base",
+          "research history",
+          "source cited notes",
+          "clean and organize",
+          "clean up my vault",
+          "vault stewardship",
+          "vault steward",
+          "steward entry audit",
+          "steward digest",
+          "stale projects",
+          "neglected projects",
+          "unfinished work",
+          "session handoff",
+          "project management",
+          "tighten up",
+          "organize my vault",
+          "organise my vault",
+          "organize these notes",
+          "orphaned notes",
+          "ai marketing hub home",
+          "home adapter",
+          "home integration",
+          "business ontology integration",
+          "slot home into empire",
+          "home ready empire",
+          "shared root home",
+          "home capability layer"
+        ],
+        "examples": [
+          "Save this research in my vault",
+          "Find what we already know about this business",
+          "Clean and organize my vault with vault stewardship",
+          "Invoke legends-vault-stewardship",
+          "Review neglected projects and their next actions",
+          "Help me resume unfinished work from session handoffs",
+          "Attach the stewardship knowledge library to my Empire",
+          "Verify saved research evidence and plan its intake into this client vault",
+          "Slot my authorized AI Marketing Hub Home workspace into Empire",
+          "Check Home adapter compatibility without moving business records",
+          "Prepare a Home-ready Empire without installing Home",
+          "Add my authorized Home capability layer to the shared Empire root"
+        ],
+        "not_for": "Inventing sources, treating orphaned notes as disposable, controlling live agent sessions, or modifying a vault without selecting it. Native Windows transactions do not support network/UNC shares, reparse paths or non-NTFS volumes, and do not promise POSIX-equivalent power-loss durability. Bash utilities require POSIX. Does not grant private Home repository access, redistribute Home, activate third-party plugins, or automatically migrate business records.",
+        "setup": "Select a vault. For vault stewardship, follow the installed recipe and run cto-legends run legends-vault-stewardship -- steward doctor. Research-export readiness applies only to research-export tasks. Native Windows transactions and knowledge attachment require Empire 0.3.1+, Python 3.11+, local fixed NTFS and supported current-user ACL ownership/security state; readiness fails closed for unsupported paths or security conditions. Review and apply in the same environment. macOS/Linux use POSIX filesystem semantics; WSL DrvFS needs metadata. Bash utilities remain POSIX-only. For optional Home-ready shared-root work, read docs/home-adapter.md. Preparation and original scaffolds work without Home. Adding the headless capability layer requires independently authorized pinned local Home source and explicit reviewed install, compose, and shared-root binding plans. Native Home validation has separate interpreter/dependency requirements. Home is not required for ordinary Empire installation, doctor, or vault workflows.",
+        "instructions": [
+          "README.md",
+          "docs/AGENT-RECIPE.md",
+          "docs/install-guide.md",
+          "docs/stewardship.md",
+          "docs/knowledge-packs.md",
+          "docs/RESEARCH-EVIDENCE-HANDOFF.md",
+          "docs/home-adapter.md",
+          "docs/ontology.md"
+        ]
+      },
+      "recipe": {
+        "requires_python": [
+          3,
+          11
+        ],
+        "pip": {
+          "kind": "none"
+        },
+        "probe": [
+          {
+            "do": "script",
+            "path": "scripts/claude-empire.py",
+            "args": [
+              "contracts",
+              "--check-only"
+            ],
+            "cwd": "source"
+          },
+          {
+            "do": "script",
+            "path": "scripts/claude-empire.py",
+            "args": [
+              "package",
+              "validate"
+            ],
+            "cwd": "source"
+          },
+          {
+            "do": "script",
+            "cwd": "source",
+            "args": [
+              "steward",
+              "doctor"
+            ],
+            "path": "scripts/claude-empire.py"
+          }
+        ],
+        "run": {
+          "runtime": "python",
+          "kind": "script",
+          "path": "scripts/claude-empire.py"
+        },
+        "guide_file": "README.md",
+        "source": "release-tgz"
+      },
+      "license": "MIT",
+      "platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "artifact_url": "https://github.com/avalonreset/legends-empire/releases/download/v0.4.4/legends-empire-0.4.4-bundle.tar.gz"
+    },
+    "legends-hetzner": {
+      "version": "0.2.0",
+      "repo": "avalonreset/legends-hetzner",
+      "commit": "8f5f1b0376801863539890f88a406f34d60760a6",
+      "sha256": "620853bba6a840454e248b8038bb9cfa4adf7bdf1762de8e328546451c898ba1",
+      "purpose": "Inspect Hetzner Cloud projects, scan Cost-Optimized CX/CAX stock with Fractional CTO sizing, prepare reviewed server plans, snipe scarce capacity safely, and attach a source-cited operations library to a selected Empire vault.",
+      "keywords": [
+        "hetzner",
+        "hcloud",
+        "cloud",
+        "server",
+        "vps",
+        "ssh",
+        "cx43",
+        "cx33",
+        "cx23",
+        "radar",
+        "snipe"
+      ],
+      "dependencies": {},
+      "platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "scope": "Python 3.11+ standard-library workflows over the official hcloud CLI. Read-only readiness, inventory, catalog, Cost-Optimized CX/CAX stock radar (fsn1/nbg1/hel1), Fractional CTO sizing doctrine, and 10-check preflight (including --allow-unavailable direct placement checks); reviewed server plans, explicit creation, and rate-limit-safe server sniping. A bounded Windows-client live canary validated Ubuntu 24.04 server creation/readback, SSH, cloud-init and cleanup. Optional versioned knowledge attachment uses Empire 0.3.1+ separately, including native Windows local fixed NTFS with Python 3.11+.",
+      "discovery": {
+        "signals": [
+          "hetzner",
+          "hcloud",
+          "hetzner server",
+          "hetzner cloud",
+          "cloud server plan",
+          "hetzner ssh",
+          "hetzner inventory",
+          "hetzner stock",
+          "hetzner radar",
+          "hetzner snipe",
+          "cx43",
+          "cx33",
+          "cx23"
+        ],
+        "examples": [
+          "Help me manage my Hetzner Cloud servers",
+          "Check my Hetzner project and plan a new server",
+          "Scan Hetzner Cost-Optimized CX43, CX33, and CX23 stock in Germany and Finland",
+          "Watch for or snipe an open Hetzner CX43 or CX33 server with a hash-locked plan",
+          "Set up Hetzner with my agent",
+          "Attach the Hetzner operations knowledge library to my Empire"
+        ],
+        "not_for": "Hetzner Robot bare metal, automatic app migration, full infrastructure reconciliation, billing management, or guaranteed SSH/application health. The live canary does not validate every client OS, image or location, application health, or backup restores. Native Windows knowledge attachment excludes reparse paths, network shares and non-NTFS volumes; Windows process-crash recovery is not POSIX directory-fsync power-loss equivalence.",
+        "setup": "Install the official hcloud CLI separately. Run offline doctor, then use an explicitly selected hcloud context or HCLOUD_TOKEN for live reads. Server creation requires the reviewed plan hash and explicit approval; follow docs/LIVE-CANARY.md for bounded lifecycle validation and identity-checked cleanup. Empire is optional. Native Windows knowledge attachment requires Empire 0.3.1+, Python 3.11+, local fixed NTFS and supported current-user ACL state; unsupported paths or security conditions fail closed. macOS/Linux or configured WSL use POSIX permissions. Preview and apply in the same environment. No vault writes or cloud purchases during module installation.",
+        "instructions": [
+          "README.md",
+          "docs/AGENT-RECIPE.md",
+          "docs/CTO-SIZING-AND-SNIPING.md",
+          "knowledge/hetzner/vault/index.md"
+        ]
+      },
+      "recipe": {
+        "requires_python": [
+          3,
+          11
+        ],
+        "pip": {
+          "kind": "path"
+        },
+        "probe": [
+          {
+            "do": "import",
+            "module": "legends_hetzner",
+            "present": [
+              "__version__"
+            ]
+          }
+        ],
+        "run": {
+          "runtime": "python",
+          "kind": "module",
+          "module": "legends_hetzner"
+        },
+        "source": "release-tgz"
+      },
+      "license": "MIT",
+      "readiness": "doctor",
+      "artifact_url": "https://github.com/avalonreset/legends-hetzner/releases/download/v0.2.0/legends-hetzner-0.2.0-bundle.tar.gz"
+    },
+    "legends-coolify": {
+      "purpose": "Read-only Coolify operations and source-cited runbooks, standalone or attached to an Empire vault.",
+      "recipe": {
+        "requires_python": [
+          3,
+          11
+        ],
+        "probe": [
+          {
+            "module": "legends_coolify",
+            "do": "import",
+            "present": [
+              "__version__"
+            ]
+          },
+          {
+            "module": "legends_coolify",
+            "args": [
+              "doctor"
+            ],
+            "do": "module-cli"
+          },
+          {
+            "do": "files-exist",
+            "paths": [
+              "wiki/index.md",
+              "references/sources.md",
+              "docs/AGENT-RECIPE.md",
+              "docs/KNOWLEDGE-PACK.md",
+              "knowledge/coolify/pack.json"
+            ]
+          },
+          {
+            "module": "legends_coolify",
+            "args": [
+              "resources"
+            ],
+            "do": "module-cli"
+          }
+        ],
+        "run": {
+          "kind": "module",
+          "module": "legends_coolify",
+          "runtime": "python"
+        },
+        "pip": {
+          "kind": "path"
+        },
+        "source": "release-tgz"
+      },
+      "commit": "8be59f42139c500b5ac79a4591e9b484bff703d7",
+      "sha256": "b505f0baf492749436886a03e85e0176354285bc33832806e0cae16b94800bd3",
+      "license": "MIT",
+      "version": "0.3.0",
+      "discovery": {
+        "instructions": [
+          "README.md",
+          "docs/AGENT-RECIPE.md",
+          "docs/KNOWLEDGE-PACK.md",
+          "wiki/index.md"
+        ],
+        "setup": "Python 3.11+. Offline doctor/resources need no credentials. Live reads require trusted HTTPS COOLIFY_BASE_URL and COOLIFY_API_TOKEN. Optional vault attachment uses legends-empire 0.3.1+ and Python 3.11+.",
+        "not_for": "Deploying, restarting, restoring, changing DNS, or managing provider servers.",
+        "signals": [
+          "inspect Coolify",
+          "Coolify inventory",
+          "Coolify health",
+          "Coolify backups",
+          "Coolify deployment plan",
+          "Coolify vault",
+          "Coolify knowledge pack",
+          "Coolify Empire library",
+          "self-hosted application inventory",
+          "Coolify deployment history"
+        ],
+        "examples": [
+          "Inspect my Coolify applications",
+          "Review Coolify backup readiness",
+          "Attach Coolify runbooks to my Empire vault"
+        ]
+      },
+      "repo": "avalonreset/legends-coolify",
+      "platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "keywords": [
+        "coolify",
+        "coolify-api",
+        "self-hosted",
+        "knowledge-pack",
+        "backup-readiness"
+      ],
+      "scope": "Portable Python CLI for inventory, deployment history, resource status, environment names, backup schedules and advisory plans. Packaged knowledge library with optional versioned Empire attachment. No deployment or configuration mutation.",
+      "dependencies": {},
+      "readiness": "doctor",
+      "artifact_url": "https://github.com/avalonreset/legends-coolify/releases/download/v0.3.0/legends-coolify-0.3.0-bundle.tar.gz"
+    },
+    "legends-cloudflare": {
+      "purpose": "Cloudflare DNS automation with reviewed change plans, readback checks and a source-cited knowledge vault.",
+      "recipe": {
+        "requires_python": [
+          3,
+          11
+        ],
+        "probe": [
+          {
+            "module": "legends_cloudflare",
+            "do": "import",
+            "present": [
+              "__version__"
+            ]
+          },
+          {
+            "module": "legends_cloudflare",
+            "args": [
+              "doctor"
+            ],
+            "do": "module-cli"
+          },
+          {
+            "do": "files-exist",
+            "paths": [
+              "wiki/index.md",
+              "references/sources.md",
+              "docs/AGENT-RECIPE.md",
+              "knowledge/cloudflare/pack.json"
+            ]
+          }
+        ],
+        "run": {
+          "kind": "module",
+          "module": "legends_cloudflare",
+          "runtime": "python"
+        },
+        "pip": {
+          "kind": "path"
+        },
+        "source": "release-tgz"
+      },
+      "commit": "55f314a436fbdf907263a8510f677685065a766b",
+      "sha256": "fbc675bf1c3cc44399b83f913e9d9271733f83efe75415814445dc8fbb4c4cb3",
+      "license": "MIT",
+      "version": "0.1.6",
+      "discovery": {
+        "instructions": [
+          "README.md",
+          "docs/AGENT-RECIPE.md",
+          "wiki/index.md"
+        ],
+        "setup": "Python 3.11+. Offline doctor needs no credentials. Live operations require CLOUDFLARE_API_TOKEN scoped to the selected zones; writes require explicit zone and preview-hash confirmation.",
+        "not_for": "Registrar transfers, registrar nameserver changes, Workers deployments, tunnels, bulk writes, or an MCP server.",
+        "signals": [
+          "cloudflare",
+          "cloudflare dns",
+          "dns records",
+          "dns automation",
+          "nameservers",
+          "dns change preview",
+          "cloudflare vault"
+        ],
+        "examples": [
+          "Inspect my Cloudflare DNS records",
+          "Preview a DNS change before applying it",
+          "Review assigned nameservers",
+          "Prepare a DNS hosting migration checklist"
+        ]
+      },
+      "repo": "avalonreset/legends-cloudflare",
+      "platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "keywords": [
+        "cloudflare",
+        "dns",
+        "nameservers",
+        "dns-records"
+      ],
+      "scope": "Portable Python CLI for zones, DNS inventory, nameservers, preview-first single-record upsert and exact-ID deletion. Source-cited Markdown knowledge pack, attachable Empire knowledge pack, and private Empire templates.",
+      "dependencies": {},
+      "readiness": "doctor",
+      "artifact_url": "https://github.com/avalonreset/legends-cloudflare/releases/download/v0.1.6/legends-cloudflare-0.1.6-bundle.tar.gz"
+    },
+    "legends-astro": {
+      "purpose": "Complete agency Astro lifecycle: Day-1 greenfield starter, multi-framework repo auditing, live/Firecrawl capture, asset localization, Astro v7 scaffolding, Day-2 article publishing and safe updating, regression manifest gating, Visual Digital Twin parity checks, build verification, and a source-cited knowledge vault.",
+      "recipe": {
+        "requires_python": [
+          3,
+          11
+        ],
+        "probe": [
+          {
+            "module": "legends_astro",
+            "do": "import",
+            "present": [
+              "__version__"
+            ]
+          },
+          {
+            "module": "legends_astro",
+            "args": [
+              "doctor"
+            ],
+            "do": "module-cli"
+          },
+          {
+            "do": "files-exist",
+            "paths": [
+              "wiki/index.md",
+              "references/sources.md",
+              "docs/AGENT-RECIPE.md",
+              "knowledge/astro/pack.json",
+              "vendor/astro-docs/manifest.json"
+            ]
+          }
+        ],
+        "run": {
+          "kind": "module",
+          "module": "legends_astro",
+          "runtime": "python"
+        },
+        "pip": {
+          "kind": "path"
+        },
+        "source": "release-tgz"
+      },
+      "commit": "7ac1afe37a1f93d81d929881cdc9c5e6bce71571",
+      "sha256": "99db0f66ec7b5b950841d3fe0cbb9e156c133c86cdc9221a7f8f6acf9181112b",
+      "license": "MIT",
+      "version": "0.4.2",
+      "discovery": {
+        "instructions": [
+          "README.md",
+          "docs/AGENT-RECIPE.md",
+          "wiki/index.md"
+        ],
+        "setup": "Python 3.11+ and Node.js 22.23.4+ (LTS 24.15.0 recommended). Optional Playwright runtime for `twin`. Offline doctor, source-audit, ingest/scaffold preview, verify-build, twin-diff, and docs-lookup require no credentials.",
+        "not_for": "Provisioning cloud servers, reverse proxies, or DNS records; executing untrusted astro.config.mjs files during read-only inspection.",
+        "signals": [
+          "astro",
+          "astro v7",
+          "astrojs",
+          "wordpress to astro",
+          "nextjs to astro",
+          "nuxt to astro",
+          "gatsby to astro",
+          "hugo to astro",
+          "jekyll to astro",
+          "html to astro",
+          "convert to astro",
+          "astro migration",
+          "astro content collections",
+          "astro build parity",
+          "astro starter",
+          "new astro site",
+          "agency astro website",
+          "astro blog publishing",
+          "publish astro article",
+          "update astro blog post",
+          "astro slug redirect"
+        ],
+        "examples": [
+          "Convert my WordPress export or static HTML pages to an Astro v7 site and verify parity",
+          "Start a new Astro agency, blog, or local business starter site",
+          "Publish this Markdown article to my Astro blog and verify nothing else broke",
+          "Update an Astro post or rename its slug with a 301 redirect",
+          "Check why my Astro v7 build broke client scripts, styles, trailing slashes, or content collections",
+          "Audit an existing site before migrating to Astro and verify the built dist folder afterward",
+          "Attach the Astro v7 knowledge pack to my Empire vault"
+        ]
+      },
+      "repo": "avalonreset/legends-astro",
+      "platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "keywords": [
+        "astro",
+        "astrojs",
+        "nextjs",
+        "nuxt",
+        "gatsby",
+        "hugo",
+        "jekyll",
+        "sveltekit",
+        "wordpress",
+        "webflow",
+        "migration",
+        "visual-digital-twin",
+        "static-site",
+        "content-collections",
+        "agency-starter",
+        "blog-publishing",
+        "site-manifest",
+        "regression-gate"
+      ],
+      "scope": "Portable Python and Node CLI for Astro v7 readiness, Day-1 greenfield agency starter (init, scaffold --mode starter), multi-framework repository auditing (Next.js, Nuxt, Gatsby, Vite/CRA, Docusaurus, Hugo, Jekyll, Eleventy, SvelteKit), live HTTP/Firecrawl capture, two-pass asset localization (vendor-assets), preview-first clone/editorial/starter scaffolding (scaffold/ingest), Day-2 article publishing and safe updating (post), post-build dist/ parity and regression manifest verification (verify-build --baseline/--write-manifest), Playwright Visual Digital Twin diffing (twin/twin-diff), pinned withastro/docs lookup, and attachable Empire knowledge pack.",
+      "dependencies": {},
+      "readiness": "doctor",
+      "artifact_url": "https://github.com/avalonreset/legends-astro/releases/download/v0.4.2/legends-astro-0.4.2-bundle.tar.gz"
+    },
+    "legends-gohighlevel": {
+      "purpose": "Dual-track GoHighLevel CLI for Track A sub-account and multi-location PIT operations (zero-friction profile verification, per-lane audits, full daily CRM/pipeline/appointment/inbox/submission/custom-object/social/commerce CRUD, Workflows v3, Voice/Conversation AI) and Track B agency backend governance (pure-API blank sub-account and Account/Admin user provisioning, Snapshots V2 batch cloning, workflow step X-ray, rebilling hold exclusion guards, 5-layer governance) with preview-first SHA-256 mutations, API readback, and a source-cited knowledge vault.",
+      "recipe": {
+        "requires_python": [
+          3,
+          11
+        ],
+        "probe": [
+          {
+            "module": "legends_gohighlevel",
+            "do": "import",
+            "present": [
+              "__version__"
+            ]
+          },
+          {
+            "module": "legends_gohighlevel",
+            "args": [
+              "doctor"
+            ],
+            "do": "module-cli"
+          },
+          {
+            "do": "files-exist",
+            "paths": [
+              "wiki/index.md",
+              "references/sources.md",
+              "docs/AGENT-RECIPE.md",
+              "knowledge/gohighlevel/pack.json",
+              "routes.json"
+            ]
+          }
+        ],
+        "run": {
+          "kind": "module",
+          "module": "legends_gohighlevel",
+          "runtime": "python"
+        },
+        "pip": {
+          "kind": "path"
+        },
+        "source": "release-tgz"
+      },
+      "commit": "c03af4c5aac62daed5967ef340f957b4a7df8a14",
+      "sha256": "76da2ed0ef6e4eb961d7c378f961f4e5c7eedb40b2fc21e5fb2e77a7806a7c0d",
+      "license": "MIT",
+      "version": "0.4.0",
+      "discovery": {
+        "instructions": [
+          "README.md",
+          "docs/AGENT-RECIPE.md",
+          "wiki/index.md",
+          "routes.json"
+        ],
+        "setup": "Python 3.11+. Offline doctor and governance audits (rebilling-audit, scope-audit, smtp-audit, dashboard-audit) need no credentials. Track A (Sub-Account & Multi-Location Operator): requires GHL_PIT (or GHL_ACCESS_TOKEN) and GHL_LOCATION_ID, or named profiles in ~/.config/legends-gohighlevel/config.json managed via subaccount-profile-set --verify, subaccount-profile-test, subaccount-profile-use, subaccount-profile-delete, and profiles-matrix, with doctor --live --all-lanes, graceful per-lane subaccount-audit, and full CRM/contact/opportunity/appointment/conversation/submission/custom-object/social/product/invoice CRUD plus Workflows v3 and Voice/Conversation AI. Track B (Agency Owner): live 5-layer agency audits, pure-API blank sub-account and Account/Admin user provisioning, Snapshots V2, 1-command batch cloning, PIT creation, workflow step X-ray/rebrand, bulk workflow status, and rebilling hold safety controls use GHL_TOKEN_ID or remote worker_ssh via ~/.config/legends-gohighlevel/agency.json (which also supports excluded_rebilling_location_ids).",
+        "not_for": "Ambient HighLevel/LeadConnector MCP servers, unconfirmed bulk CRM mutations, or storing tokens on command-line arguments.",
+        "signals": [
+          "gohighlevel",
+          "highlevel",
+          "ghl",
+          "leadconnector",
+          "gohighlevel api",
+          "gohighlevel cli",
+          "gohighlevel mcp",
+          "ghl crm",
+          "highlevel pipelines",
+          "highlevel custom values",
+          "ghl rebilling",
+          "highlevel smtp",
+          "ghl scopes",
+          "highlevel dashboard permissions",
+          "ghl sub-account permissions",
+          "highlevel workflows v3",
+          "ghl voice ai",
+          "ghl conversation ai",
+          "highlevel custom objects",
+          "gohighlevel sub account",
+          "gohighlevel snapshot",
+          "ghl snapshot",
+          "gohighlevel clone",
+          "gohighlevel private integration"
+        ],
+        "examples": [
+          "Provision a blank GoHighLevel sub-account with an Account/Admin user, full 5-layer un-nerf, optional Stripe rebilling hold, and Private Integration Token in one command",
+          "Create a full-permission Account/Admin GoHighLevel user via pure API with readback verification and configurable plus-alias fallback",
+          "Release a Stripe SaaS rebilling hold on a GoHighLevel sub-account or exclude protected client locations from agency rebilling sweeps",
+          "Run a live 5-layer permission, dashboard RBAC, SMTP, and rebilling audit across my GoHighLevel agency",
+          "Batch-clone 4 GoHighLevel sub-accounts from a master snapshot, draft all workflows, un-nerf all 5 governance layers, and mint Private Integration Tokens",
+          "X-ray internal GoHighLevel workflow steps for hardcoded sender emails, Meta Pixel IDs, and brand leaks, then rebrand all custom values and workflow steps",
+          "Audit my GoHighLevel sub-account health, business profile, pipelines, and published workflows",
+          "Inspect a HighLevel user's V1 permissions, V2 scopes, Only Assigned Data flags, and plus-alias locations",
+          "Preview and update a GoHighLevel contact, tag, opportunity, custom value, or workflow status with readback verification"
+        ]
+      },
+      "repo": "avalonreset/legends-gohighlevel",
+      "platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "keywords": [
+        "gohighlevel",
+        "highlevel",
+        "crm",
+        "leadconnector",
+        "automation"
+      ],
+      "scope": "Portable Python 3.11+ dual-track CLI covering Track A HighLevel API v2 (2021-07-28 and 2021-04-15) and Workflows v3 sub-account onboarding, per-lane degraded audits, and preview-first CRUD across contacts, notes, tasks, opportunities, calendars/appointments, conversations, form/survey submissions, custom values/fields, Custom Objects v2 and relations, social planner, products, invoices, workflows, Voice/Conversation AI, and funnels, plus Track B pure-API blank sub-account and Account/Admin user provisioning (location-provision, user-create), Snapshots V2 batch cloning, workflow step X-ray, live 5-layer agency governance (location flags, user V1/V2 scopes, Default Dashboard RBAC, Custom SMTP locks, 4-store + 14-product 1.05x rebilling sync, hold exclusion guards, saas-hold-release), machine-readable routes.json catalog, and an attachable legends-empire knowledge pack.",
+      "dependencies": {},
+      "readiness": "doctor",
+      "artifact_url": "https://github.com/avalonreset/legends-gohighlevel/releases/download/v0.4.0/legends-gohighlevel-0.4.0-bundle.tar.gz"
+    },
+    "legends-stripe": {
+      "purpose": "Stripe payment infrastructure governance, .env price-ID auditing, product catalog lint, declarative test/live price ladder sync, B2B Hosted Invoicing (send_invoice) and receivables radar, cent-exact Stripe Drag treasury telemetry, subscription dunning and duplicate-billing radar, raw-body webhook HMAC verification, and Astro/Python server blueprints.",
+      "recipe": {
+        "requires_python": [
+          3,
+          11
+        ],
+        "probe": [
+          {
+            "module": "legends_stripe",
+            "do": "import",
+            "present": [
+              "__version__"
+            ]
+          },
+          {
+            "module": "legends_stripe",
+            "args": [
+              "doctor",
+              "--json"
+            ],
+            "do": "module-cli"
+          },
+          {
+            "do": "files-exist",
+            "paths": [
+              "README.md",
+              "docs/AGENT-RECIPE.md",
+              "wiki/index.md",
+              "references/sources.md",
+              "knowledge/stripe/pack.json"
+            ]
+          }
+        ],
+        "run": {
+          "kind": "module",
+          "module": "legends_stripe",
+          "runtime": "python"
+        },
+        "pip": {
+          "kind": "path"
+        },
+        "source": "release-tgz"
+      },
+      "commit": "a9e91a8b60cfa77cac18ccccab84c38063c4910d",
+      "sha256": "77d28827d03b360ab604deb2d8eb7c4ae89314a2e63db0cb6ecab8cb34903492",
+      "license": "MIT",
+      "version": "0.2.1",
+      "discovery": {
+        "instructions": [
+          "README.md",
+          "docs/AGENT-RECIPE.md",
+          "wiki/index.md"
+        ],
+        "setup": "Python 3.11+. Offline doctor, resources, ladder-plan, verify-webhook, sign-webhook, and blueprint require no credentials. Live read/audit commands require STRIPE_SECRET_KEY in env or --env-file; live mutations require explicit preview plan-hash confirmation.",
+        "not_for": "Raw credit card PAN handling, PCI-DSS cardholder data storage, or unreviewed live-mode catalog, invoice, or webhook mutations.",
+        "signals": [
+          "stripe",
+          "stripe cli",
+          "stripe checkout",
+          "stripe billing",
+          "stripe invoice",
+          "stripe b2b invoice",
+          "stripe scheduled invoice payments",
+          "stripe webhook",
+          "stripe webhook signature verification",
+          "stripe price id",
+          "stripe fee calculator",
+          "stripe drag",
+          "stripe customer portal",
+          "astro stripe",
+          "stripe catalog sync",
+          "stripe subscription dunning"
+        ],
+        "examples": [
+          "Audit my .env file against Stripe and check if any price IDs or keys are mismatched",
+          "Reconcile our Stripe balance, gross revenue, and Stripe fee drag to the cent",
+          "Check our Stripe products and prices for orphaned prices or statement descriptor issues",
+          "Issue a B2B Hosted Invoice or scan open B2B receivables and overdue aging",
+          "Verify our Stripe webhook endpoint and test Stripe-Signature HMAC verification",
+          "Scan Stripe subscriptions for MRR, past-due dunning, and double-billed customers"
+        ]
+      },
+      "repo": "avalonreset/legends-stripe",
+      "platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "keywords": [
+        "stripe",
+        "stripe-cli",
+        "stripe-checkout",
+        "stripe-billing",
+        "stripe-invoicing",
+        "stripe-webhook",
+        "payments",
+        "treasury"
+      ],
+      "scope": "Dependency-free Python 3.11+ CLI for Stripe .env price-ID governance, product catalog lint, preview-first price ladder sync, orphan-free B2B Hosted Invoicing, cent-exact Stripe Drag treasury reconciliation, subscription dunning and double-billing radar, constant-time webhook HMAC verification, Astro/Python server blueprints, and attachable Empire knowledge pack.",
+      "dependencies": {},
+      "readiness": "doctor",
+      "artifact_url": "https://github.com/avalonreset/legends-stripe/releases/download/v0.2.1/legends-stripe-0.2.1-bundle.tar.gz"
+    },
+    "legends-dataforseo": {
+      "version": "0.2.1",
+      "commit": "7137603e6a60a570b6a925bc2ed0322a9c759065",
+      "repo": "avalonreset/legends-dataforseo",
+      "sha256": "37aeb9ff5fc56f7e3e5f2da9e370e03995f182fa9a8d02dee8d84b07f78ff2c5",
+      "purpose": "53-route DataForSEO v3 catalog for search, Google Maps, Google Business Profile, fail-closed decoy SERP defense (resolve_poisoned_results), depth-aware resolve_goto_urls and allowlisted website_name domain mapping, Google 5x search-operator billing guard, Labs/LLM Mentions/Backlinks/Lighthouse/On-Page intelligence, and keyword research with complete saved offline evidence, integrity verification, and explicit reuse checks.",
+      "keywords": [
+        "seo",
+        "keywords",
+        "keyword",
+        "search",
+        "serp",
+        "dataforseo",
+        "backlinks",
+        "research",
+        "maps",
+        "gbp",
+        "business-profile",
+        "llm-mentions",
+        "lighthouse"
+      ],
+      "dependencies": {},
+      "scope": "Python API and CLI across 53 DataForSEO v3 routes (each with section and mode), mandatory resolve_poisoned_results: true and serp_integrity.verified stamping, 5x Google operator cost preflight floor, optional verify_no_swap double-pull, depth-aware resolve_goto_urls with allowlisted website_name domain extraction, certifi-backed docs discovery, offline evidence export, integrity verification, manifest inventory, focused views, and reuse checks. Credentials required only for provider requests; no automatic canonical knowledge promotion.",
+      "discovery": {
+        "signals": [
+          "keyword demand",
+          "search demand",
+          "search volume",
+          "serp",
+          "decoy serp",
+          "backlinks",
+          "keyword research",
+          "search results",
+          "google business profile",
+          "my business info",
+          "gbp lookup",
+          "competitor keywords",
+          "ranked keywords",
+          "relevant pages",
+          "llm mentions",
+          "ai overview",
+          "lighthouse",
+          "content parsing"
+        ],
+        "examples": [
+          "Research keyword demand",
+          "Collect search results and preserve reusable evidence",
+          "Find and inspect saved DataForSEO research without another API call"
+        ],
+        "not_for": "Automatic marketing conclusions or a substitute for GeoGrid study design.",
+        "setup": "Offline inspection needs no credentials; fresh API work requires credentials and explicit execution authorization.",
+        "instructions": [
+          "README.md",
+          "docs/AGENT-RECIPE.md",
+          "docs/RESEARCH-MEMORY.md"
+        ]
+      },
+      "recipe": {
+        "requires_python": [
+          3,
+          11
+        ],
+        "pip": {
+          "kind": "path"
+        },
+        "probe": [
+          {
+            "do": "import",
+            "module": "legends_dataforseo",
+            "present": [
+              "API_ROOT",
+              "ApiError",
+              "CredentialError"
+            ],
+            "callable": [
+              "api_request"
+            ]
+          },
+          {
+            "do": "module-cli",
+            "module": "legends_dataforseo",
+            "args": [
+              "doctor"
+            ]
+          }
+        ],
+        "run": {
+          "runtime": "python",
+          "kind": "module",
+          "module": "legends_dataforseo"
+        },
+        "source": "release-tgz"
+      },
+      "readiness": "task-readiness research",
+      "license": "MIT",
+      "platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "artifact_url": "https://github.com/avalonreset/legends-dataforseo/releases/download/v0.2.1/legends-dataforseo-0.2.1-bundle.tar.gz"
+    },
+    "legends-geogrid": {
+      "version": "0.3.5",
+      "commit": "4842048f016b709abf6118c46f9374e36329480b",
+      "repo": "avalonreset/legends-geogrid",
+      "sha256": "c35936900f895e992baaa715483e94a26ffbc3d2b5ad7fa809f61acfa339c5a7",
+      "purpose": "Google Maps circular honeycomb 30-deep competitive ranking studies, Winnability relief topography, Local Leaders territory audit, Campaigns planner, 3-pane Street View storefront signage studio, Strategy Room, 5-page vector-hex PDF briefings, 7-stage deterministic planner, and embeddable geogrid-viewer/v1 report viewer.",
+      "keywords": [
+        "maps",
+        "grid",
+        "grids",
+        "geogrid",
+        "local",
+        "rank",
+        "ranking",
+        "rankings",
+        "local-seo",
+        "name-review",
+        "keyword-stuffing",
+        "street-view"
+      ],
+      "dependencies": {
+        "legends-dataforseo": "0.1.11"
+      },
+      "scope": "Self-contained static HTML competitive map companion (study.py --open) with 5 studio views (Rankings, Local Leaders, Campaigns, Keyword Stuffing, Strategy Room), 30-layer marching-squares topography and Winnability relief, coastline/river polygon clipping, 7-stage deterministic planner (study.py plan), 3-pane storefront signage audit with optional legends-jev optical checks, embeddable geogrid-viewer/v1 report viewer, and 5-page vector-hex PDF strategy reports. Ships with a zero-credit 6-mile, 513-pin South Philadelphia starter study (Cosmi's Deli across sandwich shop, hoagie, and cheesesteak) out of the box.",
+      "discovery": {
+        "signals": [
+          "local visibility",
+          "google maps",
+          "map rankings",
+          "nearby customers",
+          "local rankings",
+          "rank grid",
+          "rank grids",
+          "keyword stuffing",
+          "business name review",
+          "local falcon alternative",
+          "open the example map"
+        ],
+        "examples": [
+          "Where does my pizza shop appear on Google Maps?",
+          "Study local visibility for my business"
+        ],
+        "not_for": "A complete website audit or proof of why Google ranks a business.",
+        "setup": "Needs report libraries, map browser (launched as a zero-daemon static file via study.py --open) and research credentials for fresh studies.",
+        "instructions": [
+          "README.md",
+          "docs/AGENT-RECIPE.md",
+          "docs/STUDY-RECIPE.md"
+        ]
+      },
+      "recipe": {
+        "requires_python": [
+          3,
+          11
+        ],
+        "pip": {
+          "kind": "requirements",
+          "files": [
+            "requirements-dataforseo.txt",
+            "requirements-report.txt"
+          ]
+        },
+        "probe": [
+          {
+            "do": "files-exist",
+            "paths": [
+              "tests/test_dataforseo_transport.py"
+            ]
+          },
+          {
+            "do": "unittest",
+            "dir": "tests",
+            "pattern": "*transport*"
+          },
+          {
+            "do": "import",
+            "module": "legends_dataforseo",
+            "callable": [
+              "api_request"
+            ]
+          },
+          {
+            "do": "version-floor",
+            "package": "legends-dataforseo",
+            "min": "0.1.6"
+          }
+        ],
+        "run": {
+          "runtime": "python",
+          "kind": "script",
+          "path": "tools/study.py"
+        },
+        "source": "release-tgz"
+      },
+      "readiness": "report-readiness",
+      "setup_revision": 2,
+      "license": "MIT",
+      "platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "artifact_url": "https://github.com/avalonreset/legends-geogrid/releases/download/v0.3.5/legends-geogrid-0.3.5-bundle.tar.gz"
+    },
+    "legends-firecrawl": {
+      "version": "0.4.2",
+      "commit": "e70669b128c619ee0f0b0aff542e5f38fbd27b64",
+      "repo": "avalonreset/legends-firecrawl",
+      "sha256": "b97fbc0a6311ee0627eab3e1ae8b1512a81f22199230b458cd14d63e23dd8063",
+      "purpose": "15-route Firecrawl v2 web operations (scrape, crawl, map, search, developer, research, parse, agent, interact, monitor, search-feedback), allowlisted website_name SERP target resolution, fail-closed scrape-serp verified-SERP guard, and Alexandria queries with complete saved offline evidence, integrity verification, and explicit reuse checks.",
+      "keywords": [
+        "firecrawl",
+        "scrape",
+        "scraping",
+        "crawl",
+        "crawling",
+        "search",
+        "resolve",
+        "parse",
+        "agent",
+        "monitor",
+        "alexandria",
+        "web"
+      ],
+      "dependencies": {},
+      "scope": "Official Firecrawl v2 execution only across 15 routes including multipart document parsing (parse for PDF/DOCX/XLSX/HTML), autonomous agent with --max-credits cap, browser interact, change monitor, developer and research paper search, fail-closed scrape-serp requiring legends-dataforseo >= 0.1.12 serp_integrity.verified: true, and require_candidate=True for --resolve-goto. Full captures live outside installations by default with portable evidence export, verification, inventory, focused views, and reuse checks. No native bypasses or savings claims. Python web client and Node Alexandria launcher; live calls need setup and authorization. Paid Alexandria and scrape-serp requests require --confirm.",
+      "discovery": {
+        "signals": [
+          "web search",
+          "search the web",
+          "scrape a page",
+          "scrape this page",
+          "crawl a site",
+          "discover urls",
+          "resolve url",
+          "firecrawl",
+          "alexandria",
+          "provider catalog",
+          "site map",
+          "parse pdf",
+          "document parsing",
+          "scrape serp",
+          "research papers",
+          "firecrawl agent",
+          "firecrawl monitor"
+        ],
+        "examples": [
+          "Scrape this page to markdown",
+          "Search the web for competitors",
+          "Find and inspect saved Firecrawl evidence without another API call"
+        ],
+        "not_for": "Direct-source bypasses, credit-saving substitutions, proprietary data or intelligence beyond Firecrawl, authentication or access-control bypass.",
+        "setup": "Live calls require FIRECRAWL_API_KEY. Web workflows require firecrawl-cli 1.23.3; Alexandria requires Node.js. Catalog browsing is offline. Paid Alexandria requests require --confirm.",
+        "instructions": [
+          "README.md",
+          "docs/AGENT-RECIPE.md",
+          "docs/RECIPES.md",
+          "docs/RESEARCH-MEMORY.md"
+        ]
+      },
+      "recipe": {
+        "requires_python": [
+          3,
+          11
+        ],
+        "pip": {
+          "kind": "path"
+        },
+        "probe": [
+          {
+            "do": "import",
+            "module": "legends_firecrawl",
+            "present": [
+              "__version__"
+            ]
+          }
+        ],
+        "run": {
+          "runtime": "python",
+          "kind": "callable",
+          "module": "legends_firecrawl.cli",
+          "func": "main"
+        },
+        "source": "release-tgz"
+      },
+      "license": "MIT",
+      "platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "readiness": "doctor",
+      "artifact_url": "https://github.com/avalonreset/legends-firecrawl/releases/download/v0.4.2/legends-firecrawl-0.4.2-bundle.tar.gz"
+    },
+    "legends-grant": {
+      "version": "0.4.1",
+      "commit": "d95e243cdddd5076b152a4f75f45496cdc6f9479",
+      "repo": "avalonreset/legends-grant",
+      "sha256": "2ba5ecdd61dd152f4bca4d61252b417466ddb0fab7090bcf6af45f724efe04ac",
+      "purpose": "Discover US grants, collect evidence, review eligibility and draft evidence-linked grant proposals for businesses, nonprofits, tribes, governments, researchers and individuals.",
+      "keywords": [
+        "grant",
+        "grants",
+        "funding",
+        "microgrant",
+        "microgrants",
+        "sbir",
+        "sttr",
+        "reimbursement",
+        "workforce",
+        "funder",
+        "proposal",
+        "proposals"
+      ],
+      "dependencies": {},
+      "scope": "Nationwide source planning, bounded Grants.gov and four third-party state feeds, local evidence search, public notice collection and integrity verification. Qualification requires manually reviewed rules and separate private facts. Proposal scaffolding, mechanical checks and rendering support agent-written drafts; claim support requires substantive review. Directory routes are not completed searches; no automated submissions.",
+      "discovery": {
+        "signals": [
+          "business grants",
+          "nonprofit grants",
+          "tribal grants",
+          "government grants",
+          "research grants",
+          "individual grants",
+          "state grants",
+          "local grants",
+          "private grants",
+          "grant funding",
+          "small business funding",
+          "find grants",
+          "grant application",
+          "workforce reimbursement",
+          "training subsidies",
+          "grant eligibility",
+          "grant evidence",
+          "grant notice",
+          "funding opportunities",
+          "microgrant",
+          "grant proposal",
+          "grant writing",
+          "write my grant proposal",
+          "draft a grant application",
+          "review a grant proposal"
+        ],
+        "examples": [
+          "Find US grants for a small business or nonprofit",
+          "Find state and local grants for a tribe or government",
+          "Research funding opportunities for researchers and individuals",
+          "Find employer training subsidies and workforce reimbursement",
+          "Collect grant notices and review eligibility evidence",
+          "Write a grant proposal from the funder questions and applicant facts",
+          "Review grant narrative, budget and required attachments"
+        ],
+        "not_for": "Guaranteed eligibility or awards, exhaustive nationwide coverage, automatic rule extraction, automatically complete notice inventories, historical awards presented as open grants, automatic submissions or paid database access. Mechanical checks proving factual support or predicting awards.",
+        "setup": "Python 3.11+. Run offline doctor, then inspect task-specific source and evidence readiness. Core runtime has no third-party dependencies or API keys; PDF text extraction uses the optional pdf extra. Keep applicant facts and assessments outside public evidence and the managed installation. Source planning covers US jurisdictions; live feeds cover only declared sources.",
+        "instructions": [
+          "README.md",
+          "docs/GRANT-RECIPE.md",
+          "docs/RUNTIME.md",
+          "docs/QUALIFICATION.md",
+          "docs/PROPOSAL-WRITING.md"
+        ]
+      },
+      "recipe": {
+        "requires_python": [
+          3,
+          11
+        ],
+        "pip": {
+          "kind": "path"
+        },
+        "probe": [
+          {
+            "do": "module-cli",
+            "module": "grant_engine",
+            "args": [
+              "doctor"
+            ]
+          }
+        ],
+        "run": {
+          "runtime": "python",
+          "kind": "module",
+          "module": "grant_engine"
+        },
+        "source": "release-tgz"
+      },
+      "platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "readiness": "doctor",
+      "license": "MIT",
+      "artifact_url": "https://github.com/avalonreset/legends-grant/releases/download/v0.4.1/legends-grant-0.4.1-bundle.tar.gz"
+    },
+    "legends-youtube": {
+      "version": "0.3.1",
+      "commit": "6a6e971c19b5a27d8fe810d81e21a09d7ddc6a5f",
+      "repo": "avalonreset/legends-youtube",
+      "sha256": "136819d3c8bfbe8f2fea36c8dfb5220911da9669185a096d9c30c4c39f31157c",
+      "purpose": "Operate YouTube channels over Data API v3 and Analytics API v2 with ETag-guarded lossless metadata updates, quota-cost wave planning, 0-quota public readback and outlier scouting, sourced CTR/retention A/B scorecards, Studio quiz and chapter validators, SHA-256 frozen private-draft uploads, repeatable yt-dlp source pulls, transcripts, search, and word-timed clip-building (legends-yt-dlp), and an attachable 18-file Empire knowledge pack.",
+      "keywords": [
+        "youtube",
+        "youtube-api",
+        "youtube-data-api",
+        "youtube-analytics",
+        "youtube-studio",
+        "youtube-channel",
+        "youtube-shorts",
+        "thumbnails",
+        "chapters",
+        "quizzes",
+        "ctr",
+        "retention",
+        "ytdlp",
+        "yt-dlp",
+        "download",
+        "downloads",
+        "video",
+        "videos",
+        "clip",
+        "clips",
+        "archive",
+        "archiving",
+        "rip",
+        "transcript",
+        "playlist",
+        "channel"
+      ],
+      "dependencies": {},
+      "scope": "Unified Python 3.11+ distribution exposing both legends-youtube (zero-dependency YouTube Data API v3, Analytics API v2, 0-quota public readback/outlier radar, Perfect Video Score idea scoring, ETag-guarded lossless snippet merges, Studio chapter/quiz linters, and SHA-256 private-draft uploads) and legends-yt-dlp (preview-first items.jsonl probing, SHA-256 yt-dlp.conf anonymous option allowlist, ffprobe stream verification, and local GPU CrispASR Parakeet word ledgers and FFmpeg clip plans) plus an 18-file Empire knowledge pack.",
+      "discovery": {
+        "signals": [
+          "youtube channel",
+          "youtube data api",
+          "youtube analytics",
+          "youtube studio",
+          "youtube metadata",
+          "youtube description",
+          "youtube tags",
+          "youtube chapters",
+          "youtube quizzes",
+          "youtube thumbnail",
+          "youtube ctr",
+          "youtube retention",
+          "youtube draft upload",
+          "youtube shorts funnel",
+          "youtube quota",
+          "youtube outliers",
+          "legends-youtube",
+          "download this video",
+          "rip this video",
+          "archive this channel",
+          "archive this playlist",
+          "pull this video",
+          "youtube download",
+          "yt-dlp",
+          "clip this video",
+          "transcribe this video"
+        ],
+        "examples": [
+          "Inventory my YouTube channel and generate a lossless metadata plan to migrate legacy description links without wiping video tags",
+          "Calculate the YouTube Data API v3 quota cost and daily waves needed to update 250 video descriptions",
+          "Run a YouTube channel health scorecard and rank below-median-CTR long-form videos for Title and Thumbnail Test & Compare A/B runs",
+          "Validate my YouTube description chapters, Studio video quizzes JSON, and custom thumbnail before freezing a private draft upload",
+          "Compile a transcript into validated YouTube chapters, Shorts gem-cut candidates, and a retention cliff X-ray",
+          "Scout breakout outlier videos on a public YouTube channel for zero API quota units",
+          "Rip this video for my edit",
+          "Archive this channel with pacing"
+        ],
+        "not_for": "Bypassing DRM, paywalls, logins, captchas, or access controls; calling videos.update without merging existing live snippet fields; uploading public/unlisted drafts; or reading browser profile databases/cookie stores.",
+        "setup": "Python 3.11+. Exposes both legends-youtube and legends-yt-dlp entrypoints (plus legends-youtube yt-dlp|archive|pull|transcribe|clips). Offline doctor, resources, quota-plan, metadata-plan, packaging-audit, chapters-lint, quiz-lint, thumbnail-check, draft-freeze, score-idea, and 0-quota public-readback / channel-outliers require no credentials. Live Data API v3 / Analytics API v2 commands use YOUTUBE_API_KEY or OAuth 2.0 env vars; yt-dlp media pulls verify the local yt-dlp binary and ffmpeg on PATH.",
+        "instructions": [
+          "README.md",
+          "docs/AGENT-RECIPE.md",
+          "docs/OPERATOR-ROUTING.md",
+          "wiki/index.md"
+        ]
+      },
+      "recipe": {
+        "requires_python": [
+          3,
+          11
+        ],
+        "pip": {
+          "kind": "path"
+        },
+        "probe": [
+          {
+            "do": "import",
+            "module": "legends_youtube",
+            "present": [
+              "__version__"
+            ]
+          },
+          {
+            "do": "import",
+            "module": "legends_ytdlp",
+            "present": [
+              "__version__"
+            ]
+          },
+          {
+            "do": "module-cli",
+            "module": "legends_youtube",
+            "args": [
+              "doctor",
+              "--json"
+            ]
+          },
+          {
+            "do": "files-exist",
+            "paths": [
+              "README.md",
+              "docs/AGENT-RECIPE.md",
+              "docs/OPERATOR-ROUTING.md",
+              "wiki/index.md",
+              "references/sources.md",
+              "knowledge/youtube/pack.json"
+            ]
+          }
+        ],
+        "run": {
+          "runtime": "python",
+          "kind": "module",
+          "module": "legends_youtube"
+        },
+        "source": "release-tgz"
+      },
+      "license": "MIT",
+      "platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "readiness": "doctor",
+      "artifact_url": "https://github.com/avalonreset/legends-youtube/releases/download/v0.3.1/legends-youtube-0.3.1-bundle.tar.gz"
+    },
+    "legends-obs": {
+      "version": "0.1.8",
+      "repo": "avalonreset/legends-obs",
+      "commit": "ddfcc473c051a411dcb329f7e077e9a0a5f135e1",
+      "purpose": "Inspect, configure, and verify OBS Studio recording workflows, plus an optional cursor overlay extra.",
+      "keywords": [
+        "obs",
+        "recording",
+        "record",
+        "streaming",
+        "scenes",
+        "encoder",
+        "cursor",
+        "overlay",
+        "mouse",
+        "highlight"
+      ],
+      "license": "MIT",
+      "scope": "Managed Node CLI; Node 22+ required. Live OBS operation targets Windows and needs local OBS WebSocket setup.",
+      "dependencies": {},
+      "platforms": [
+        "windows"
+      ],
+      "sha256": "6a59992b45841d4d3678b331a897b23d80c7028411a917a2d2ad565e32abb53b",
+      "discovery": {
+        "signals": [
+          "record my screen",
+          "screen recording",
+          "recording setup",
+          "obs",
+          "record a tutorial",
+          "capture my desktop",
+          "cursor overlay",
+          "highlight my mouse",
+          "mouse highlight"
+        ],
+        "examples": [
+          "Record my screen",
+          "Prepare OBS scenes for a tutorial"
+        ],
+        "not_for": "Music generation, transcription or editing a finished video.",
+        "setup": "Node.js 22+, Windows OBS and authenticated WebSocket setup; follow module doctor.",
+        "instructions": [
+          "README.md",
+          "docs/AGENT-RECIPE.md",
+          "docs/RECIPES.md"
+        ]
+      },
+      "recipe": {
+        "requires_node": 22,
+        "env": false,
+        "source": "release-tgz",
+        "pip": {
+          "kind": "none"
+        },
+        "probe": [
+          {
+            "do": "node",
+            "path": "dist/index.js",
+            "args": [
+              "manifest"
+            ]
+          }
+        ],
+        "run": {
+          "runtime": "node",
+          "kind": "script",
+          "path": "dist/index.js"
+        },
+        "extras": {
+          "cursor": "Optional animated cursor overlay plus click effects (GPL Lua filter, not installed by default). After install, copy extras/cursor/legends_cursor_filter.lua into the OBS scripts folder and enable it under Tools > Scripts."
+        }
+      },
+      "readiness": "doctor",
+      "artifact_url": "https://github.com/avalonreset/legends-obs/releases/download/v0.1.8/legends-obs-0.1.8-bundle.tar.gz"
+    },
+    "legends-seedance": {
+      "version": "0.1.1",
+      "commit": "7968d647f7f576c044ed8f1f7f7e9612b5b4be27",
+      "repo": "avalonreset/legends-seedance",
+      "sha256": "2e0ee0758bdec35cf35888ea64562249f7654d31fd10288b5797445b897c1c64",
+      "purpose": "Local prep, prompt linting, masking, plate compositing and exact frame finishing for ByteDance Seedance 2.0 and 2.5 video edits.",
+      "keywords": [
+        "seedance",
+        "bytedance",
+        "dreamina",
+        "ai-video",
+        "vfx",
+        "inpaint",
+        "mask",
+        "sam2",
+        "rife",
+        "retime",
+        "composite",
+        "plate",
+        "prompt-lint"
+      ],
+      "license": "MIT",
+      "scope": "Pip-installed Python CLI in an isolated env (numpy, Pillow). Needs ffmpeg and ffprobe on PATH; RIFE, OpenCV and SAM 2.1 are optional extras. Fully local: no keys and no generation calls.",
+      "dependencies": {},
+      "platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "discovery": {
+        "signals": [
+          "seedance",
+          "seedance prompt",
+          "lint my seedance prompt",
+          "inpaint mask",
+          "mask this shot",
+          "ai video edit",
+          "composite the patch",
+          "retime to exact frames",
+          "seedance credits",
+          "pass-through"
+        ],
+        "examples": [
+          "Lint my Seedance 2.5 prompt and estimate the credits for this clip",
+          "Build an inpaint mask for frames 34 to 59 and composite the Seedance patch back onto the master plate"
+        ],
+        "not_for": "Generating the video itself (that runs in your own Seedance account), captions (see legends-captions) or timeline editing (see legends-capcut).",
+        "setup": "Python 3.10+ with ffmpeg and ffprobe on PATH. Optional rife-ncnn-vulkan (or LEGENDS_SEEDANCE_RIFE_BIN) for retiming, plus the opencv and sam2 extras; follow module doctor.",
+        "instructions": [
+          "README.md",
+          "docs/AGENT-RECIPE.md",
+          "docs/SEEDANCE-MASTER-PLAYBOOK.md"
+        ]
+      },
+      "recipe": {
+        "requires_python": [
+          3,
+          10
+        ],
+        "pip": {
+          "kind": "path"
+        },
+        "probe": [
+          {
+            "do": "import",
+            "module": "legends_seedance",
+            "present": [
+              "__version__"
+            ]
+          },
+          {
+            "do": "module-cli",
+            "module": "legends_seedance",
+            "args": [
+              "--help"
+            ]
+          },
+          {
+            "do": "module-cli",
+            "module": "legends_seedance",
+            "args": [
+              "doctor"
+            ]
+          }
+        ],
+        "run": {
+          "runtime": "python",
+          "kind": "module",
+          "module": "legends_seedance"
+        },
+        "source": "release-tgz"
+      },
+      "readiness": "doctor",
+      "artifact_url": "https://github.com/avalonreset/legends-seedance/releases/download/v0.1.1/legends-seedance-0.1.1-bundle.tar.gz"
+    },
+    "legends-capcut": {
+      "version": "0.1.2",
+      "commit": "92c982ad3ae191d18457aaa184a79a47c83cbcc8",
+      "repo": "avalonreset/legends-capcut",
+      "sha256": "7570c9d6e479e8f4f6d37faf868749935839189bc0c0c0c9dfd0a90becd27d34",
+      "purpose": "Agent-native CapCut Desktop editing: a bidirectional draft compiler and reader, strict validator, surgical single-scene patcher, perpetual six-frame storyboards, reveal-aware readability and overstay critic, beat sync, local effect and keymap discovery, optional Windows GUI playback watch, and a matching CLI and stdio MCP server.",
+      "keywords": [
+        "capcut",
+        "capcut-desktop",
+        "video-editing",
+        "timeline",
+        "draft-compiler",
+        "scene-patcher",
+        "storyboard",
+        "readability",
+        "beat-sync",
+        "keyframes",
+        "transitions",
+        "mcp"
+      ],
+      "dependencies": {},
+      "scope": "Python 3.11+ standard-library CLI and stdio MCP server (zero mandatory pip dependencies) that compiles a plain JSON timeline spec into a complete CapCut Desktop project (video, overlay, text and audio tracks, transitions, animations, keyframes, fades, ducking, beat markers, review burn-in), decodes any project back into scenes S01, S02, patches one scene at a time with ripple and byte-identical untouched tracks, toggles track mute and hide flags, catalogs locally cached effects, resolves the active shortcut preset, maps music beats and sections, renders storyboard contact sheets, audits on-screen text readability and pacing, and optionally drives the visible CapCut window on Windows when a local desktop bridge is configured.",
+      "discovery": {
+        "signals": [
+          "capcut",
+          "capcut project",
+          "capcut draft",
+          "edit in capcut",
+          "build a capcut timeline",
+          "capcut scene",
+          "extend a scene",
+          "trim a clip in capcut",
+          "replace a clip in capcut",
+          "capcut transitions",
+          "capcut keyframes",
+          "beat sync video",
+          "storyboard contact sheet",
+          "video readability audit",
+          "watch capcut playback",
+          "capcut shortcuts"
+        ],
+        "examples": [
+          "Build a CapCut project from these clips and this song, cut on the downbeats",
+          "Show me the scenes in my CapCut project as S01, S02 and what text is on each",
+          "Make scene S03 a second and a half longer and keep everything after it in sync",
+          "Swap scene S02 for this shorter clip and shorten the scene to fit",
+          "Render a storyboard of every scene so I can review the cut without opening CapCut",
+          "Check whether the on-screen text stays up long enough to read",
+          "Open the project in CapCut, play it, and show me what it actually looks like"
+        ],
+        "not_for": "Exporting or rendering final video files (CapCut renders the export), editing projects this tool did not generate, downloading CapCut effects or templates, or automating CapCut accounts and cloud features.",
+        "setup": "Python 3.11+ standard library for the compiler, reader, validator and patcher. Optional extras: [beats] for beat sync, [vision] for storyboards, readability probes and GUI capture, [audio] for the vocal presence check. ffmpeg and ffprobe on PATH when present. Optional GUI commands need Windows, CapCut Desktop, and a local desktop bridge (LEGENDS_SHELL_PS1).",
+        "instructions": [
+          "README.md",
+          "docs/AGENT-RECIPE.md",
+          "docs/CAPCUT-928-INTERNALS.md",
+          "routes.json"
+        ]
+      },
+      "recipe": {
+        "requires_python": [
+          3,
+          11
+        ],
+        "pip": {
+          "kind": "path"
+        },
+        "probe": [
+          {
+            "do": "import",
+            "module": "legends_capcut",
+            "present": [
+              "__version__"
+            ]
+          },
+          {
+            "do": "module-cli",
+            "module": "legends_capcut",
+            "args": [
+              "doctor"
+            ]
+          },
+          {
+            "do": "files-exist",
+            "paths": [
+              "docs/AGENT-RECIPE.md",
+              "docs/CAPCUT-928-INTERNALS.md",
+              "routes.json"
+            ]
+          }
+        ],
+        "run": {
+          "runtime": "python",
+          "kind": "module",
+          "module": "legends_capcut"
+        },
+        "source": "release-tgz"
+      },
+      "license": "MIT",
+      "platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "readiness": "doctor",
+      "artifact_url": "https://github.com/avalonreset/legends-capcut/releases/download/v0.1.2/legends-capcut-0.1.2-bundle.tar.gz"
+    },
+    "legends-captions": {
+      "version": "0.2.1",
+      "commit": "94656da1fad7a1fc448669153013bb3e44051e04",
+      "repo": "avalonreset/legends-captions",
+      "sha256": "9079160ab04d9c5c237d21167a998953f80e0f1f4f44e2efa7b8148aa906bff3",
+      "purpose": "Agentic video caption QA and rendering with contextual correction, alignment timing, and proof evidence.",
+      "keywords": [
+        "caption",
+        "captions",
+        "subtitle",
+        "subtitles",
+        "ass",
+        "srt",
+        "alignment",
+        "proof",
+        "correction",
+        "karaoke",
+        "word-timing"
+      ],
+      "dependencies": {},
+      "scope": "Pip-installed Python CLI in an isolated env. Pure standard library for policy, manifests, and CLI; Parakeet, NeMo, and renderers are operator-managed externals.",
+      "discovery": {
+        "signals": [
+          "add captions",
+          "caption this video",
+          "fix captions",
+          "caption timing",
+          "active-word captions",
+          "proof frames",
+          "subtitle file",
+          "caption QA",
+          "burn in captions"
+        ],
+        "examples": [
+          "Caption this video with active-word timing",
+          "Fix these captions and prove the render"
+        ],
+        "not_for": "Recording audio or running ASR (see legends-ambient-intelligence); generic video editing.",
+        "setup": "No services or keys. Optional WSL speech env via LEGENDS_CAPTIONS_WSL_PYTHON for full production runs.",
+        "instructions": [
+          "README.md",
+          "docs/AGENT-RECIPE.md",
+          "docs/install/agent-install-guide.md"
+        ]
+      },
+      "recipe": {
+        "requires_python": [
+          3,
+          11
+        ],
+        "pip": {
+          "kind": "path"
+        },
+        "probe": [
+          {
+            "do": "import",
+            "module": "legends_captions",
+            "present": [
+              "__version__"
+            ]
+          },
+          {
+            "do": "module-cli",
+            "module": "legends_captions",
+            "args": [
+              "--help"
+            ]
+          },
+          {
+            "do": "module-cli",
+            "module": "legends_captions",
+            "args": [
+              "doctor"
+            ]
+          }
+        ],
+        "run": {
+          "runtime": "python",
+          "kind": "module",
+          "module": "legends_captions"
+        },
+        "source": "release-tgz"
+      },
+      "license": "MIT",
+      "platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "readiness": "doctor",
+      "artifact_url": "https://github.com/avalonreset/legends-captions/releases/download/v0.2.1/legends-captions-0.2.1-bundle.tar.gz"
+    },
+    "legends-stable-audio-3": {
+      "version": "0.2.1",
+      "repo": "avalonreset/legends-stable-audio-3",
+      "commit": "ec3dbc6acd34e0e467fa3910121f5afa47ed4750",
+      "purpose": "Create instrumental music, sound effects, and continuous mixes.",
+      "keywords": [
+        "music",
+        "audio",
+        "sound",
+        "instrumental",
+        "mix",
+        "mixes",
+        "stable",
+        "sfx"
+      ],
+      "license": "Apache-2.0",
+      "scope": "Managed planning CLI and agent skill. GPU runtime, model access, weights, and hosted credentials are separate setup.",
+      "dependencies": {},
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "sha256": "074266d6bc25326f2db61786a87f86c18c3967792016477b191a40f77874f6c7",
+      "discovery": {
+        "signals": [
+          "make music",
+          "generate music",
+          "ai music",
+          "music beds",
+          "background music",
+          "instrumental tracks",
+          "sound effects",
+          "reggae",
+          "dubstep",
+          "soundtrack"
+        ],
+        "examples": [
+          "Can we generate some AI music?",
+          "Make background music for my video",
+          "Create sound effects"
+        ],
+        "not_for": "Speech transcription, voice cloning, or guaranteed vocal songs.",
+        "setup": "Lightweight planner install does not install models. Read the audio recipe for model access, hardware and hosted options.",
+        "instructions": [
+          "README.md",
+          "docs/AGENT-RECIPE.md"
+        ]
+      },
+      "recipe": {
+        "requires_python": [
+          3,
+          11
+        ],
+        "pip": {
+          "kind": "path"
+        },
+        "probe": [
+          {
+            "do": "module-cli",
+            "module": "legends_sa3",
+            "args": [
+              "skill",
+              "validate"
+            ]
+          },
+          {
+            "do": "module-cli",
+            "module": "legends_sa3",
+            "args": [
+              "plan",
+              "--hours",
+              "1",
+              "--vram-gb",
+              "16"
+            ]
+          }
+        ],
+        "run": {
+          "runtime": "python",
+          "kind": "module",
+          "module": "legends_sa3"
+        },
+        "source": "release-tgz"
+      },
+      "artifact_url": "https://github.com/avalonreset/legends-stable-audio-3/releases/download/v0.2.1/legends-stable-audio-3-0.2.1-bundle.tar.gz"
+    },
+    "legends-hyperyap": {
+      "version": "0.2.1",
+      "repo": "avalonreset/legends-hyperyap",
+      "commit": "9d9826ba28b842c2f7539cee3dd4a00165d782c2",
+      "purpose": "Local voice typing, dictation, and app-focused paste.",
+      "keywords": [
+        "voice",
+        "dictation",
+        "transcription",
+        "speech",
+        "typing",
+        "hyperyap",
+        "legends-hyperyap"
+      ],
+      "license": "AGPL-3.0",
+      "scope": "Guided native desktop installation. v0.1.4 is source-only; platform installer binaries are pending. Speech model download and microphone/shortcut setup are separate; the manager does not install or track the native app.",
+      "dependencies": {},
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "sha256": "8252a4399594fa59877ed3b1e09e20848b918020da2011978c40d08099865d72",
+      "next": "v0.1.4 ships source only; platform installer binaries are pending. Follow the README for the current install path. Model downloads and native permissions need user setup.",
+      "discovery": {
+        "signals": [
+          "voice typing",
+          "dictation",
+          "dictate",
+          "speech to text",
+          "type with my voice"
+        ],
+        "examples": [
+          "Type with my voice",
+          "Dictate into another application"
+        ],
+        "not_for": "Creating music or voice synthesis.",
+        "setup": "Native app, microphone permissions and speech models are configured separately.",
+        "instructions": [
+          "README.md",
+          "docs/AGENT-RECIPE.md"
+        ]
+      },
+      "recipe": {
+        "mode": "guided"
+      }
+    },
+    "legends-ambient-intelligence": {
+      "version": "0.2.0",
+      "commit": "6dd040ddacdc418d423db8238a66ae67bd899b41",
+      "repo": "avalonreset/legends-ambient-intelligence",
+      "sha256": "33717fcd363294de19e9cac2d66b3ee91ea2c8fe6d29a582698cb570b47a2235",
+      "purpose": "Passive ambient audio capture, deduplicated archiving, offline transcription, and vault distillation.",
+      "keywords": [
+        "ambient",
+        "audio",
+        "transcribe",
+        "transcription",
+        "whisper",
+        "voice",
+        "sketchpad",
+        "recorder",
+        "recorders",
+        "recordings",
+        "memos",
+        "ingest",
+        "parakeet",
+        "distill",
+        "kt5000"
+      ],
+      "dependencies": {},
+      "scope": "Pip-installed Python CLI in an isolated env. Needs ffmpeg plus faster-whisper or NeMo for transcription; USB recorder ingest is Windows-first.",
+      "discovery": {
+        "signals": [
+          "voice memos",
+          "transcribe my recordings",
+          "ingest recordings",
+          "kt5000",
+          "ambient recording",
+          "voice sketchpad",
+          "distill transcript",
+          "prompt recovery",
+          "usb recorder",
+          "offline transcription"
+        ],
+        "examples": [
+          "Transcribe my voice memos offline",
+          "Ingest recordings from my KT5000"
+        ],
+        "not_for": "Live keyboard dictation (that is legends-hyperyap); cloud transcription endpoints.",
+        "setup": "ffmpeg on PATH; pip install .[whisper] for local Whisper; NeMo optional for GPU Parakeet.",
+        "instructions": [
+          "README.md",
+          "docs/AGENT-RECIPE.md"
+        ]
+      },
+      "recipe": {
+        "requires_python": [
+          3,
+          11
+        ],
+        "pip": {
+          "kind": "path"
+        },
+        "probe": [
+          {
+            "do": "import",
+            "module": "legends_ambient",
+            "present": [
+              "__version__"
+            ]
+          },
+          {
+            "do": "module-cli",
+            "module": "legends_ambient",
+            "args": [
+              "--help"
+            ]
+          },
+          {
+            "do": "module-cli",
+            "module": "legends_ambient",
+            "args": [
+              "doctor"
+            ]
+          }
+        ],
+        "run": {
+          "runtime": "python",
+          "kind": "module",
+          "module": "legends_ambient"
+        },
+        "source": "release-tgz"
+      },
+      "license": "MIT",
+      "platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "readiness": "doctor",
+      "artifact_url": "https://github.com/avalonreset/legends-ambient-intelligence/releases/download/v0.2.0/legends-ambient-intelligence-0.2.0-bundle.tar.gz"
+    },
+    "legends-temporal": {
+      "version": "0.2.1",
+      "commit": "641fd3150876cf62a0d2e476d568081af402c1c3",
+      "repo": "avalonreset/legends-temporal",
+      "sha256": "028d9fed08a8088e10b0194d867593891172e2c4968b874062f24559fc8139d0",
+      "purpose": "Operate local, self-hosted, or Temporal Cloud clusters with durable cron and interval schedules, one-shot start_delay timers, first-class cto-legends --module scheduling, orphaned-queue and declarative inventory drift auditing (audit), local SQLite/Docker Compose/systemd cluster bootstrap (bootstrap), zero-rewrite 11-field ScriptJob and AgentJob workers across split control and exec task queues, compact event-history failure diagnosis, a 10-tool stdio MCP server, and a 7-note Empire knowledge pack.",
+      "keywords": [
+        "temporal",
+        "temporal-io",
+        "workflow",
+        "workflows",
+        "orchestration",
+        "durable",
+        "schedule",
+        "schedules",
+        "scheduler",
+        "cron",
+        "timer",
+        "timers",
+        "queue",
+        "worker"
+      ],
+      "dependencies": {},
+      "scope": "Python 3.11+ CLI and 10-tool stdio MCP server backed by the official temporalio SDK over gRPC (plain, TLS, mTLS, or Temporal Cloud API key). Supports offline doctor, config, resources, bootstrap compose/systemd previews, offline schedule/inventory audits, and --dry-run schedule/timer previews (including --module <legends-module>) with zero network calls, plus live queue-poller cross-check audits, split control-plane and exec-plane ScriptJob workers, and 7-note Empire knowledge pack attachment.",
+      "discovery": {
+        "signals": [
+          "temporal",
+          "temporal cluster",
+          "temporal schedule",
+          "temporal timer",
+          "temporal workflow",
+          "temporal queue",
+          "temporal worker",
+          "durable timer",
+          "durable schedule",
+          "cron schedule",
+          "workflow history",
+          "diagnose failed workflow",
+          "legends-temporal",
+          "schedule legends module",
+          "audit temporal schedules",
+          "bootstrap temporal"
+        ],
+        "examples": [
+          "Check if our Temporal server, namespace, and control and exec task-queue pollers are healthy",
+          "Preview and create a nightly 02:30 cron schedule or apply a JSON schedule inventory with overlap and catchup policies",
+          "Schedule a one-shot durable timer in 15 minutes to run a Python script, POST an env-held webhook, or wake an agent session",
+          "List failed workflows from last night and run workflow history --diagnose to get the script exit code, worker identity, output tail, and remediation hint",
+          "Start a control-plane or exec-plane ScriptJob worker and resolve the 6-note Temporal knowledge pack paths"
+        ],
+        "not_for": "Embedding raw API keys, webhook URLs, or notification private keys inside Temporal workflow payloads or event history; deleting schedules or terminating workflows without --yes.",
+        "setup": "Python 3.11+ with temporalio>=1.20.0. Offline doctor, resources, config show, and --dry-run schedule/timer previews require no running Temporal server. Live cluster commands use TEMPORAL_ADDRESS / TEMPORAL_NAMESPACE (or ~/.legends-temporal/config.json profiles).",
+        "instructions": [
+          "README.md",
+          "docs/AGENT-RECIPE.md",
+          "knowledge/temporal/pack.json"
+        ]
+      },
+      "recipe": {
+        "requires_python": [
+          3,
+          11
+        ],
+        "pip": {
+          "kind": "path"
+        },
+        "probe": [
+          {
+            "do": "import",
+            "module": "legends_temporal",
+            "present": [
+              "__version__"
+            ]
+          },
+          {
+            "do": "module-cli",
+            "module": "legends_temporal",
+            "args": [
+              "doctor",
+              "--json"
+            ]
+          },
+          {
+            "do": "files-exist",
+            "paths": [
+              "README.md",
+              "docs/AGENT-RECIPE.md",
+              "knowledge/temporal/pack.json"
+            ]
+          }
+        ],
+        "run": {
+          "runtime": "python",
+          "kind": "module",
+          "module": "legends_temporal"
+        },
+        "source": "release-tgz"
+      },
+      "license": "MIT",
+      "platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "readiness": "doctor",
+      "artifact_url": "https://github.com/avalonreset/legends-temporal/releases/download/v0.2.1/legends-temporal-0.2.1-bundle.tar.gz"
+    },
+    "legends-jev": {
+      "version": "0.3.0",
+      "commit": "5a0689a2fd0561e24d73e395e8b472728a86c55c",
+      "repo": "avalonreset/legends-jev",
+      "sha256": "6b3b8416a70585e4f41a1651559603b016d6e060efff5707e52bc91a87f6821c",
+      "purpose": "Typed optical recognition (OCR), storefront signage verification, and decision advice for computer use, application control and browser action selection from supplied text evidence, local images, and candidates.",
+      "keywords": [
+        "jev",
+        "typesafe",
+        "computer",
+        "application",
+        "browser",
+        "decision",
+        "accessibility",
+        "ocr",
+        "optical",
+        "signage",
+        "streetview",
+        "grounding",
+        "vision",
+        "bounding-box"
+      ],
+      "dependencies": {},
+      "platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "scope": "Structured optical text extraction (ocr), storefront signage vs GBP title verification (signage) with normalized 0..1000 and pixel bounding boxes across 1..6 local images, and candidate decision selection (decide). Operator validates; existing shell/chrome tools actuate.",
+      "discovery": {
+        "signals": [
+          "computer use",
+          "application control",
+          "browser action",
+          "action selection",
+          "accessibility evidence",
+          "screen evidence",
+          "typed decision",
+          "jev",
+          "typesafe",
+          "optical character recognition",
+          "ocr",
+          "read text from image",
+          "storefront signage",
+          "signage verification",
+          "verify storefront signage",
+          "optical grounding",
+          "bounding box"
+        ],
+        "examples": [
+          "Choose a browser action from supplied accessibility evidence",
+          "Compare candidate application controls",
+          "Evaluate whether screen-description evidence supports a next action",
+          "Extract visible text and bounding boxes from a screenshot or photo",
+          "Verify whether storefront and Street View photos support a published business name"
+        ],
+        "not_for": "Desktop or browser actuation, live screenshot capture, autonomous permissions, or private data by default.",
+        "setup": "Run offline doctor and input readiness. Explicit API execution needs safely provisioned TYPESAFE_API_KEY and reviewed public/synthetic/nonsecret metadata.",
+        "instructions": [
+          "README.md",
+          "docs/AGENT-RECIPE.md",
+          "legends_jev/docs/recipe.md"
+        ]
+      },
+      "recipe": {
+        "requires_python": [
+          3,
+          11
+        ],
+        "pip": {
+          "kind": "path"
+        },
+        "probe": [
+          {
+            "do": "module-cli",
+            "module": "legends_jev",
+            "args": [
+              "doctor"
+            ]
+          }
+        ],
+        "run": {
+          "runtime": "python",
+          "kind": "module",
+          "module": "legends_jev"
+        },
+        "source": "release-tgz"
+      },
+      "license": "MIT",
+      "readiness": "doctor",
+      "artifact_url": "https://github.com/avalonreset/legends-jev/releases/download/v0.3.0/legends-jev-0.3.0-bundle.tar.gz"
+    },
+    "legends-buzz": {
+      "version": "0.3.0",
+      "commit": "d9b991f09c9557fbc4831f7849af88f6b8d44727",
+      "repo": "avalonreset/legends-buzz",
+      "sha256": "7015e1c8741747e3f0a6085052b71f2a104edfa0b5d185e829637c334986def1",
+      "purpose": "Self-hosted Block Buzz Nostr relay operations, 26-domain MCP-to-CLI agent routing, NIP-29/NIP-OA/NIP-FI membership diagnostics, connected-component reply thread reconstruction, 5-gate attachment inspection, and desktop PE/asset verification.",
+      "keywords": [
+        "buzz",
+        "nostr",
+        "nostr-relay",
+        "nostr-cli",
+        "nip-29",
+        "mcp",
+        "mcp-vs-cli",
+        "acp",
+        "chatops",
+        "relay",
+        "self-hosted"
+      ],
+      "dependencies": {},
+      "scope": "Dependency-free Python 3.11+ CLI for 26-domain / 108-subcommand Block Buzz MCP-to-CLI routing (--format agent), SSRF-guarded 6-surface relay readiness probes (/_readiness, /health, NIP-11, Tauri CORS, /invite/* CSP edge, /pair WebSocket 101), residual HTTP 403 vs NIP-FI membership diagnostics, Bech32 npub/hex channel owner governance audits, connected-component kind:9 reply thread context, 5-gate zero-trust attachment inspection, Windows NTFS Buzz.exe/buzz.exe PE subsystem collision audits, preview-first SHA-256 disposable message canaries, 8-gate zero-downtime relay upgrade planning, 9 server/ACP blueprints, and attachable Empire knowledge pack.",
+      "discovery": {
+        "signals": [
+          "buzz",
+          "block buzz",
+          "buzz relay",
+          "nostr relay",
+          "self hosted nostr relay",
+          "nostr cli",
+          "nip 29",
+          "nip-29",
+          "buzz desktop",
+          "buzz cli",
+          "buzz agent",
+          "acp agent",
+          "buzz channel",
+          "buzz membership",
+          "relay_membership_required"
+        ],
+        "examples": [
+          "Check why my Buzz agent is getting HTTP 403 on channels list even though the relay is healthy",
+          "Probe our self-hosted Buzz relay across readiness, NIP-11, Tauri CORS, invite edge, and /pair WebSocket",
+          "Map the Buzz CLI commands for managing multi-repo NIP-MP projects, channel canvases, and NIP-AE agent memory",
+          "Audit our Windows Buzz Desktop install to make sure Buzz 1.0 did not overwrite the console buzz.exe CLI",
+          "Reconstruct the isolated reply thread for a Buzz channel event and verify a /media/<sha256> attachment",
+          "Generate a production Docker Compose stack and zero-downtime migration rehearsal plan for our Buzz relay"
+        ],
+        "not_for": "Passing Nostr private keys (nsec1... or hex64) on command-line arguments, deploying floating ghcr.io/block/buzz:latest container tags without migration preflight, or running unconfirmed live channel mutations.",
+        "setup": "Python 3.11+. Offline doctor, resources, mcp-map, cli-inventory, desktop-audit, relay-upgrade-plan, and blueprint require no credentials. Live relay probes, membership-check, owner-access-audit, channel-snapshot, thread-context, media-inspect, and message-canary use BUZZ_RELAY_URL and BUZZ_PRIVATE_KEY in env or --env-file; live message-canary mutations require --apply --confirm-plan <sha256>.",
+        "instructions": [
+          "README.md",
+          "docs/AGENT-RECIPE.md",
+          "wiki/index.md"
+        ]
+      },
+      "recipe": {
+        "requires_python": [
+          3,
+          11
+        ],
+        "pip": {
+          "kind": "path"
+        },
+        "probe": [
+          {
+            "do": "import",
+            "module": "legends_buzz",
+            "present": [
+              "__version__"
+            ]
+          },
+          {
+            "do": "module-cli",
+            "module": "legends_buzz",
+            "args": [
+              "doctor",
+              "--json"
+            ]
+          },
+          {
+            "do": "files-exist",
+            "paths": [
+              "README.md",
+              "docs/AGENT-RECIPE.md",
+              "wiki/index.md",
+              "references/sources.md",
+              "knowledge/buzz/pack.json"
+            ]
+          }
+        ],
+        "run": {
+          "runtime": "python",
+          "kind": "module",
+          "module": "legends_buzz"
+        },
+        "source": "release-tgz"
+      },
+      "license": "MIT",
+      "platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "readiness": "doctor",
+      "artifact_url": "https://github.com/avalonreset/legends-buzz/releases/download/v0.3.0/legends-buzz-0.3.0-bundle.tar.gz"
+    },
+    "legends-a2ui": {
+      "purpose": "Offline-first A2UI v1.0, v0.9.1, v0.9, and v0.8 toolkit: strict schema and graph validation, deterministic v0.8/v0.9-to-v1.0 normalization, curated interactive surface composition, zero-coupling JSON-to-A2UI projection (project), zero-daemon static HTML previewing, Precision Noir React/WebCore/Lit renderer scaffolding, pinned a2ui-project/a2ui spec lookup, and an attachable Empire knowledge pack.",
+      "scope": "Python 3.11+ standard-library CLI (zero mandatory pip dependencies) for validating JSON/JSONL/Markdown A2UI payloads against vendored a2ui-project/a2ui (google/A2UI) schemas, upgrading legacy v0.8/v0.9 surfaces to canonical v1.0 (@path, @call, @accessibility, @checks, UAX #31 IDs while keeping ChildList.path and updateDataModel.path unprefixed), composing 8 validated operator surface templates, projecting arbitrary structured JSON into strict A2UI v1.0 surfaces via project (auto, plan-approval, health-deck, data-briefing), generating offline self-contained file:// HTML previews with live dataModel bindings and action inspection, preview-first scaffolding of React/WebCore/Lit Precision Noir integration kits, checking project @a2ui/* drift, offline catalog/docs lookup, and attaching the a2ui Empire knowledge pack.",
+      "recipe": {
+        "probe": [
+          {
+            "module": "legends_a2ui",
+            "do": "import",
+            "present": [
+              "__version__"
+            ]
+          },
+          {
+            "module": "legends_a2ui",
+            "args": [
+              "doctor"
+            ],
+            "do": "module-cli"
+          },
+          {
+            "do": "files-exist",
+            "paths": [
+              "wiki/index.md",
+              "references/sources.md",
+              "docs/AGENT-RECIPE.md",
+              "knowledge/a2ui/pack.json",
+              "vendor/a2ui-spec/manifest.json",
+              "assets/manifest.json"
+            ]
+          }
+        ],
+        "run": {
+          "kind": "module",
+          "module": "legends_a2ui",
+          "runtime": "python"
+        },
+        "pip": {
+          "kind": "path"
+        },
+        "requires_python": [
+          3,
+          11
+        ],
+        "source": "release-tgz"
+      },
+      "commit": "9655c1abf7dc1bbd34c51c0a62fd0c6db852d16e",
+      "sha256": "7952e868a63f44f202a37fe0bb419a20f49255b514d7ff1ee76569f9eb2b8854",
+      "license": "MIT",
+      "version": "0.2.0",
+      "keywords": [
+        "a2ui",
+        "generative-ui",
+        "agent-ui",
+        "a2ui-v1",
+        "json-schema",
+        "basic-catalog",
+        "uax-31",
+        "react",
+        "lit",
+        "web-core",
+        "precision-noir",
+        "interactive-cards",
+        "json-projection",
+        "streaming-jsonl",
+        "validation",
+        "html-preview"
+      ],
+      "discovery": {
+        "instructions": [
+          "README.md",
+          "docs/AGENT-RECIPE.md",
+          "wiki/index.md"
+        ],
+        "setup": "Python 3.11+ standard library only (zero mandatory pip dependencies). Optional Node.js 18+ only when integrating JS/TS renderer packages.",
+        "signals": [
+          "a2ui",
+          "a2ui v1.0",
+          "validate a2ui",
+          "normalize a2ui",
+          "upgrade a2ui v0.8",
+          "upgrade a2ui v0.9",
+          "project json to a2ui",
+          "a2ui project",
+          "a2ui basic catalog",
+          "a2ui surface",
+          "a2ui card",
+          "a2ui form",
+          "a2ui preview",
+          "a2ui react",
+          "a2ui web_core",
+          "a2ui lit",
+          "interactive agent card",
+          "generative ui json"
+        ],
+        "examples": [
+          "Validate all ```a2ui blocks in this Markdown file against A2UI v1.0 strict rules",
+          "Upgrade this legacy A2UI v0.8 or v0.9 payload to canonical v1.0 with @path and UAX #31 IDs",
+          "Compose an A2UI v1.0 ship-call approval card or multi-field intake form",
+          "Project a CLI planSha256 preview JSON or doctor health JSON into an interactive A2UI v1.0 surface with legends-a2ui project",
+          "Render this A2UI JSON into an offline interactive file:// HTML preview",
+          "Scaffold a Precision Noir @a2ui/react and @a2ui/web_core renderer kit into my web app",
+          "Check my project's @a2ui/* packages for version drift against upstream a2ui-project/a2ui",
+          "Attach the A2UI v1.0 knowledge pack to my Empire vault"
+        ],
+        "not_for": "Hosting live multi-tenant A2UI agent backends, provisioning cloud servers, bypassing URL/secret safety gates, or spawning detached background web servers for previews."
+      },
+      "repo": "avalonreset/legends-a2ui",
+      "platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "dependencies": {},
+      "readiness": "doctor",
+      "artifact_url": "https://github.com/avalonreset/legends-a2ui/releases/download/v0.2.0/legends-a2ui-0.2.0-bundle.tar.gz"
+    },
+    "legends-github": {
+      "version": "0.3.1",
+      "commit": "f564825328d9b3b6948578c12fb15c74cc5c607d",
+      "repo": "avalonreset/legends-github",
+      "sha256": "4c9933976afdd048424db3281ac3572b6bff2280301f059dccff730301ab3d82",
+      "purpose": "Research search demand and improve repository copy, metadata, presentation, and releases.",
+      "keywords": [
+        "github",
+        "repository",
+        "repositories",
+        "readme",
+        "release",
+        "packaging",
+        "seo",
+        "optimization",
+        "keywords",
+        "social-preview"
+      ],
+      "dependencies": {
+        "legends-dataforseo": "0.1.13"
+      },
+      "scope": "Portable Python repository workflows, optional research, and social-preview preparation/served-image verification. Actual upload uses the agent host's supported browser/file-upload tools; no legends-chrome-kit or legends-shell-kit dependency.",
+      "setup_revision": 2,
+      "discovery": {
+        "signals": [
+          "github",
+          "readme",
+          "repository discovery",
+          "repository visibility",
+          "repo visibility",
+          "open source project",
+          "github social preview",
+          "repository social image"
+        ],
+        "examples": [
+          "Improve discovery of my GitHub project",
+          "Optimize my repository with search evidence",
+          "Upload and verify my GitHub social preview image"
+        ],
+        "not_for": "General website SEO or merely adding unresearched keywords.",
+        "setup": "Requires target repository and appropriate GitHub access; live research needs provider credentials. Social-preview verification needs gh access; upload needs a supported authenticated browser and file-upload control.",
+        "instructions": [
+          "README.md",
+          "docs/AGENT-RECIPE.md",
+          "docs/GITHUB-RECIPE.md",
+          "github/references/social-preview-sop.md"
+        ]
+      },
+      "recipe": {
+        "requires_python": [
+          3,
+          11
+        ],
+        "pip": {
+          "kind": "requirements",
+          "files": [
+            "requirements-dataforseo.txt",
+            "github/requirements.txt"
+          ]
+        },
+        "probe": [
+          {
+            "do": "script",
+            "path": "legends_github.py",
+            "args": [
+              "capabilities"
+            ]
+          },
+          {
+            "do": "import",
+            "module": "legends_dataforseo",
+            "callable": [
+              "api_request"
+            ]
+          },
+          {
+            "do": "version-floor",
+            "package": "legends-dataforseo",
+            "min": "0.1.0"
+          }
+        ],
+        "run": {
+          "runtime": "python",
+          "kind": "script",
+          "path": "legends_github.py"
+        },
+        "source": "release-tgz"
+      },
+      "readiness": "task-readiness github",
+      "license": "MIT",
+      "platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "artifact_url": "https://github.com/avalonreset/legends-github/releases/download/v0.3.1/legends-github-0.3.1-bundle.tar.gz"
+    }
+  },
+  "aliases": {
+    "hyperyap": "legends-hyperyap",
+    "legends-ultimate-captions": "legends-captions",
+    "legends-vault-stewardship": "legends-empire",
+    "legends-dataforseo-kit": "legends-dataforseo",
+    "legends-hetzner-kit": "legends-hetzner",
+    "legends-coolify-kit": "legends-coolify",
+    "legends-cloudflare-kit": "legends-cloudflare",
+    "legends-obs-kit": "legends-obs",
+    "legends-astro-kit": "legends-astro",
+    "legends-gohighlevel-kit": "legends-gohighlevel",
+    "legends-buzz-kit": "legends-buzz",
+    "legends-youtube-kit": "legends-youtube",
+    "legends-yt-dlp": "legends-youtube",
+    "legends-yt-dlp-kit": "legends-youtube",
+    "legends-temporal-kit": "legends-temporal",
+    "legends-a2ui-kit": "legends-a2ui",
+    "legends-capcut-kit": "legends-capcut"
+  },
+  "retired": {
+    "legends-obsidian": "legends-empire"
+  }
+}

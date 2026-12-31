@@ -1,0 +1,4 @@
+interface:
+  display_name: "UX Designer"
+  short_description: "Design or implement interfaces, layouts, and interactions"
+  default_prompt: "Use $ux-designer to design or implement this interface, layout, or interaction."

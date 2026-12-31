@@ -1,0 +1,189 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "whatsnext/config.schema.json",
+  "title": "whatsnext configuration",
+  "description": "One layer of whatsnext settings. Layers, later wins: built-in defaults, user (~/.config/whatsnext/config.json), project (.whatsnext/config.json, committed), project-local (.whatsnext/config.local.json, git-ignored). Every field is optional; a missing field keeps the value from the layer before. `whatsnext config show` prints each effective value and its layer.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Path or URL of this schema, for editor autocomplete."
+    },
+    "rules": {
+      "type": "string",
+      "enum": [
+        "light",
+        "standard",
+        "strict"
+      ],
+      "default": "standard",
+      "description": "One switch for how strict whatsnext is (ADR-0031). light: no gates (tickGuard off, no drift note, stay on the branch). standard: today's defaults. strict: only plan done --verify can tick, a new branch per item, a worktree when another session is busy, reused runs at most 15m old. A key you set yourself in any layer still wins."
+    },
+    "modules": {
+      "type": "object",
+      "description": "Turn modules on or off. A module that is off adds no hooks and no tokens.",
+      "additionalProperties": false,
+      "properties": {
+        "plan": {
+          "type": "boolean",
+          "default": true,
+          "description": "PLAN.md, stable IDs, checklist, Start, soft checkout."
+        },
+        "progress": {
+          "type": "boolean",
+          "default": true,
+          "description": "Progress files (one per task), resume note, freshness check."
+        }
+      }
+    },
+    "paths": {
+      "type": "object",
+      "description": "Where each record lives, relative to the project root. Absolute paths and `..` are rejected.",
+      "additionalProperties": false,
+      "properties": {
+        "entry": {
+          "type": "string",
+          "x-relativePath": true,
+          "default": "docs/project/README.md",
+          "description": "Entry point: pointers only."
+        },
+        "plan": {
+          "type": "string",
+          "x-relativePath": true,
+          "default": "docs/project/PLAN.md",
+          "description": "Plan file."
+        },
+        "progress": {
+          "type": "string",
+          "x-relativePath": true,
+          "default": "docs/project/progress",
+          "description": "Progress folder: one progress file per task."
+        },
+        "plans": {
+          "type": "string",
+          "x-relativePath": true,
+          "default": "docs/project/plans",
+          "description": "Captured plan-mode plans, one file per plan (ADR-0006)."
+        },
+        "handoff": {
+          "type": "string",
+          "x-relativePath": true,
+          "default": "docs/project/HANDOFF.md",
+          "description": "The handoff note that `wrap up` writes and the compacts read (ADR-0008). A line `Handoff: <path>` in AGENTS.md names another path when this setting is left at its default."
+        }
+      }
+    },
+    "note": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "staleDays": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 7,
+          "description": "The resume note warns that it is stale when the progress file was last updated more than this many days ago."
+        },
+        "staleCommits": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 20,
+          "description": "The resume note warns that it is stale when this many commits or more were made since the progress file's recorded commit."
+        },
+        "carryAfterCompact": {
+          "type": "boolean",
+          "default": true,
+          "description": "Before a compact, save the user's latest request and the open work, and repeat them in the resume note after it (ADR-0015). Set to false to turn it off."
+        }
+      }
+    },
+    "plan": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "branchOnStart": {
+          "enum": [
+            "ask",
+            "branch",
+            "stay",
+            "worktree"
+          ],
+          "default": "ask",
+          "description": "What Start does about the git branch (ADR-0002): ask each time, always create a new branch, always stay on the current branch, or always create a worktree."
+        },
+        "concurrentStart": {
+          "enum": [
+            "ask",
+            "worktree",
+            "stay"
+          ],
+          "default": "ask",
+          "description": "What Start does when another live session already has an item in progress in this checkout (ADR-0020): ask each time, always create a new worktree, or always stay on the current branch (the edits of the two sessions then mix). Separate from branchOnStart, which does not decide this case."
+        },
+        "fanOutCap": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 4,
+          "description": "Most ready items one fan-out starts at once, one separate session per item (ADR-0032). Items past the cap stay in the queue. The Claude desktop app limits session proposals per turn to about 4."
+        },
+        "tickGuard": {
+          "enum": [
+            "warn",
+            "off",
+            "deny"
+          ],
+          "default": "warn",
+          "description": "What happens when an agent ticks `- [ ] P-N` in PLAN.md by hand instead of running `plan done --verify` (ADR-0003): warn it (the default), say nothing, or deny the edit."
+        },
+        "driftNote": {
+          "enum": [
+            "on",
+            "off"
+          ],
+          "default": "on",
+          "description": "At a turn end, one note when files changed outside the folders of the item this session claimed, with the answer to give (ADR-0028). The turn is never blocked. Set to off to turn the note off."
+        },
+        "staleAfter": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*[mh]$",
+          "default": "4h",
+          "description": "Idle time after which a checkout goes stale and the holder is asked 'Done, keep or release?' (ADR-0002). Minutes (30m) or hours (4h)."
+        },
+        "verifyTimeout": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*[smh]$",
+          "default": "30m",
+          "description": "Longest a `plan done <id> --verify \"<cmd>\"` command may run before it is stopped and counted as a failure (ADR-0003). Seconds (90s), minutes (30m) or hours (1h)."
+        },
+        "reuseRunMax": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*[smh]$",
+          "default": "60m",
+          "description": "Oldest saved passing run of the same check, on the same code, that `plan done <id> --verify` reuses instead of running the command again (ADR-0023). Seconds (90s), minutes (60m) or hours (1h)."
+        }
+      }
+    },
+    "wrapup": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "autoIdle": {
+          "type": "boolean",
+          "default": false,
+          "description": "Claude Code only. When a session has been idle 45 minutes, submit `wrap up` once, before Claude Code's own idle compact (ADR-0016). Off by default. It also needs the context to be at or above CLAUDE_CODE_IDLE_COMPACT_MIN_TOKENS (default 200000, floor 100000), and does nothing when Claude Code's `idleCompaction` or `autoCompactEnabled` is false or the session already has a fresh wrap-up."
+        }
+      }
+    },
+    "backend": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "default": "local-files",
+          "description": "Coordination backend that receives events. local-files reads and writes only the repository."
+        }
+      }
+    }
+  }
+}

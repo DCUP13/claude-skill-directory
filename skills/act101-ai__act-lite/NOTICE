@@ -1,0 +1,182 @@
+act-lite
+========
+
+act-lite parses source code with the tree-sitter grammars listed below. Each
+grammar is distributed under its own license, stated here with its source and
+copyright line. "registry" means the crate is fetched from crates.io at build
+time; a path means the grammar is vendored in this repository with its
+LICENSE file beside it. Where the grammar's LICENSE file carries no copyright
+line, the line below is taken from the crate's Cargo.toml `authors` field, or
+names the upstream contributors when that field is empty too.
+
+The full license texts of these grammars and of every other crate in the
+release binaries are in THIRD-PARTY-LICENSES.
+
+Runtime
+-------
+tree-sitter 0.25.10 — registry — MIT
+  https://github.com/tree-sitter/tree-sitter
+  Copyright (c) 2018 Max Brunsfeld (Cargo.toml authors: Max Brunsfeld, Amaan Qureshi)
+
+Grammars (43 languages)
+-----------------------
+Bash — tree-sitter-bash 0.25.1 — registry — MIT
+  https://github.com/tree-sitter/tree-sitter-bash
+  Copyright (c) 2017 Max Brunsfeld
+
+C — tree-sitter-c 0.24.2 — registry — MIT
+  https://github.com/tree-sitter/tree-sitter-c
+  Copyright (c) 2014 Max Brunsfeld
+
+C++ — tree-sitter-cpp 0.23.4 — registry — MIT
+  https://github.com/tree-sitter/tree-sitter-cpp
+  Copyright (c) Max Brunsfeld, Amaan Qureshi (Cargo.toml authors)
+
+C# — tree-sitter-c-sharp 0.23.5 — registry — MIT
+  https://github.com/tree-sitter/tree-sitter-c-sharp
+  Copyright (c) 2014-2023 Max Brunsfeld, Damien Guard, Amaan Qureshi, and contributors.
+
+CMake — tree-sitter-cmake 0.7.6 — registry — MIT
+  https://github.com/uyha/tree-sitter-cmake
+  Copyright (c) 2025 Uy Ha
+
+CSS — tree-sitter-css 0.25.0 — crates/act-lite-parser/vendor/tree-sitter-css — MIT
+  https://github.com/tree-sitter/tree-sitter-css
+  Copyright (c) 2018 Max Brunsfeld
+
+Dart — tree-sitter-dart 0.0.4 — vendor/tree-sitter-dart — MIT
+  https://github.com/ast-grep/tree-sitter-dart
+  Copyright (c) 2020-2022 UserNobody14 and others
+
+Dockerfile — tree-sitter-dockerfile 0.2.1 — crates/act-lite-parser/vendor/tree-sitter-dockerfile — MIT
+  https://github.com/camdencheek/tree-sitter-dockerfile
+  Copyright (c) 2021 Camden Cheek
+
+Elixir — tree-sitter-elixir 0.3.5 — registry — Apache-2.0
+  https://github.com/elixir-lang/tree-sitter-elixir
+  Copyright (c) the tree-sitter-elixir contributors (no copyright line in LICENSE or Cargo.toml authors; no NOTICE file upstream)
+
+Go — tree-sitter-go 0.25.0 — registry — MIT
+  https://github.com/tree-sitter/tree-sitter-go
+  Copyright (c) 2014 Max Brunsfeld
+
+GraphQL — tree-sitter-graphql 0.3.0 — registry — MIT
+  https://github.com/joowani/tree-sitter-graphql
+  Copyright (c) 2025 Joohwan Oh
+
+HCL/Terraform — tree-sitter-hcl 1.1.0 — registry — Apache-2.0
+  https://github.com/tree-sitter-grammars/tree-sitter-hcl
+  Copyright (c) the tree-sitter-hcl contributors (no copyright line in LICENSE or Cargo.toml authors; no NOTICE file upstream)
+
+HTML — tree-sitter-html 0.23.2 — registry — MIT
+  https://github.com/tree-sitter/tree-sitter-html
+  Copyright (c) Max Brunsfeld, Amaan Qureshi (Cargo.toml authors)
+
+Java — tree-sitter-java 0.23.5 — registry — MIT
+  https://github.com/tree-sitter/tree-sitter-java
+  Copyright (c) Ayman Nadeem, Max Brunsfeld, Amaan Qureshi (Cargo.toml authors)
+
+JavaScript, JSX — tree-sitter-javascript 0.25.0 — registry — MIT
+  https://github.com/tree-sitter/tree-sitter-javascript
+  Copyright (c) 2014 Max Brunsfeld
+
+JSON, JSONC — tree-sitter-json 0.24.8 — registry — MIT
+  https://github.com/tree-sitter/tree-sitter-json
+  Copyright (c) Max Brunsfeld, Amaan Qureshi (Cargo.toml authors)
+
+Julia — tree-sitter-julia 0.23.1 — registry — MIT
+  https://github.com/tree-sitter/tree-sitter-julia
+  Copyright (c) Max Brunsfeld (Cargo.toml authors)
+
+Kotlin — tree-sitter-kotlin 0.3.5 — vendor/tree-sitter-kotlin — MIT
+  https://github.com/fwcd/tree-sitter-kotlin
+  Copyright (c) 2019 fwcd
+
+Lua — tree-sitter-lua 0.5.0 — registry — MIT
+  https://github.com/tree-sitter-grammars/tree-sitter-lua
+  Copyright (c) Munif Tanjim (Cargo.toml authors)
+
+Make — tree-sitter-make 1.1.1 — registry — MIT
+  https://github.com/tree-sitter-grammars/tree-sitter-make
+  Copyright (c) Amaan Qureshi (Cargo.toml authors)
+
+Markdown — tree-sitter-markdown 0.7.1 — crates/act-lite-parser/vendor/tree-sitter-markdown — MIT
+  https://github.com/ikatyang/tree-sitter-markdown
+  Copyright (c) Ika <ikatyang@gmail.com> (https://github.com/ikatyang)
+
+Nix — tree-sitter-nix 0.3.0 — registry — MIT
+  https://github.com/nix-community/tree-sitter-nix
+  Copyright (c) 2019 Charles Strahan
+
+PHP — tree-sitter-php 0.24.2 — registry — MIT
+  https://github.com/tree-sitter/tree-sitter-php
+  Copyright (c) 2017 Josh Vera, GitHub
+
+Protocol Buffers — tree-sitter-proto 0.6.0 — registry — MIT
+  https://github.com/coder3101/tree-sitter-proto
+  Copyright (c) 2024-2025 Mohammad Ashar Khan
+
+Python — tree-sitter-python 0.25.0 — registry — MIT
+  https://github.com/tree-sitter/tree-sitter-python
+  Copyright (c) 2016 Max Brunsfeld
+
+R — tree-sitter-r 1.3.0 — registry — MIT
+  https://github.com/r-lib/tree-sitter-r
+  Copyright (c) 2025 tree-sitter-r authors
+
+Ruby — tree-sitter-ruby 0.23.1 — registry — MIT
+  https://github.com/tree-sitter/tree-sitter-ruby
+  Copyright (c) Max Brunsfeld, Amaan Qureshi (Cargo.toml authors)
+
+Rust — tree-sitter-rust 0.24.2 — registry — MIT
+  https://github.com/tree-sitter/tree-sitter-rust
+  Copyright (c) 2017 Maxim Sokolov
+
+Scala — tree-sitter-scala 0.26.3 — registry — MIT
+  https://github.com/tree-sitter/tree-sitter-scala
+  Copyright (c) 2018 Max Brunsfeld and GitHub
+
+SCSS — tree-sitter-scss 1.0.0 — vendor/tree-sitter-scss — MIT
+  https://github.com/tree-sitter-grammars/tree-sitter-scss
+  Copyright (c) 2024 Amaan Qureshi <amaanq12@gmail.com>
+
+SQL — tree-sitter-sequel 0.3.11 — vendor/tree-sitter-sequel — MIT
+  https://github.com/DerekStride/tree-sitter-sql
+  Copyright (c) 2021 Derek Stride
+
+Swift — tree-sitter-swift 0.7.4 — registry — MIT
+  https://github.com/alex-pinkus/tree-sitter-swift
+  Copyright (c) 2021 alex-pinkus
+
+TOML — tree-sitter-toml-ng 0.7.0 — registry — MIT
+  https://github.com/tree-sitter-grammars/tree-sitter-toml
+  Copyright (c) Ika, Amaan Qureshi (Cargo.toml authors)
+
+TypeScript, TSX — tree-sitter-typescript 0.23.2 — registry — MIT
+  https://github.com/tree-sitter/tree-sitter-typescript
+  Copyright (c) Max Brunsfeld, Amaan Qureshi (Cargo.toml authors)
+
+XML — tree-sitter-xml 0.7.0 — registry — MIT
+  https://github.com/tree-sitter-grammars/tree-sitter-xml
+  Copyright (c) ObserverOfTime, Amaan Qureshi (Cargo.toml authors)
+
+YAML — tree-sitter-yaml 0.7.2 — registry — MIT
+  https://github.com/tree-sitter-grammars/tree-sitter-yaml
+  Copyright (c) 2024 tree-sitter-grammars contributors
+
+Zig — tree-sitter-zig 1.1.2 — registry — MIT
+  https://github.com/tree-sitter-grammars/tree-sitter-zig
+  Copyright (c) Amaan Qureshi (Cargo.toml authors)
+
+Astro — tree-sitter-astro-next 0.1.1 — registry — MIT OR Apache-2.0 (Apache-2.0 text); derived from tree-sitter-astro — MIT, and tree-sitter-html (listed above)
+  https://github.com/PRRPCHT/tree-sitter-astro-next
+  https://github.com/virchau13/tree-sitter-astro
+  Copyright (c) 2022 Vir Chaudhury (upstream LICENSE)
+
+Svelte — tree-sitter-svelte-ng 1.0.2 — registry — MIT; derived from tree-sitter-html (listed above)
+  https://github.com/tree-sitter-grammars/tree-sitter-svelte
+  Copyright (c) Amaan Qureshi (Cargo.toml authors)
+
+Vue — tree-sitter-vue-next 0.1.0 — registry — MIT; derived from ikatyang/tree-sitter-vue and tree-sitter-html (listed above); its LICENSE keeps the upstream line
+  https://github.com/jamie8johnson/tree-sitter-vue
+  Copyright (c) 2024 Amaan Qureshi

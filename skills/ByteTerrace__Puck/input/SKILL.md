@@ -1,0 +1,39 @@
+---
+name: input
+description: >-
+  Use when modifying Puck.Input or seat input channels, modes, ingress epochs,
+  inputPatterns, bindings, overlays, pointer capture, controllers, or haptics.
+  Not for .puck syntax.
+---
+
+# Input
+
+## Current terrain
+
+| Area | Primary owners |
+|---|---|
+| Channels & modes | `WorldChannelTable`, `WorldInputCatalog`, `WorldInputOwner.Switch` (defaults in `worlds/standard/inputs.puck` and `worlds/standard/contexts/`). |
+| Simulation ingress & gestures | `WorldInputProducer`, `WorldInputBatch`, `WorldInputRuntime`, `CompiledWorldInputPattern`. |
+| Bindings & always-active plane | `WorldBindingComposer`, `WorldSeatBindings`, `InputRouter`, `IAlwaysActiveInputBindings` (defaults in `worlds/standard/controls.puck`). |
+| Pointer capture & surfaces | `WorldPointerRayCapture`, `WorldPointerSurfaces`, and authored screen routes ([authority](../puck-world/references/authority.md#boundary-handoff-and-control)). |
+| Physical devices & haptics | `GamepadManager`, `InputArbiter`, `IGamepadOutput` in `Puck.Input`; native transport in `Puck.Platform*` ([input reference](../../../docs/reference/input.md)). |
+
+## Determinism & ingress invariants
+
+- **Intra-tick order & epochs:** Preserve sample order and producer input epoch at ingress. A mode switch consumes the switch edge, rejects prior-epoch input, and releases held actions unless the authored transition explicitly preserves them.
+- **Two writers, one ordered history:** `WorldInputOwner.TryAdmit` admits producer profiles while `WorldInputRuntime.TryPress` buffers owner `body.press` inputs (admitted once per tick before body steps via `WorldInputRuntime.AdmitScripts`). Non-owner presses, tapes, and scoped replays admit on the body through `WorldBody.AdmitBodyScripts`. Every entry orders via `WorldInputOwner.Place`, nothing publishes mid-kit-step, and bodies read only admitted images (`WorldInputRuntime.OwnScriptImage` vs. the tick pass).
+- **Authority gestures vs. host bindings:** Put authority-judged taps, holds, chords, and axis sequences in `inputPatterns` (shared consumption group for competing gestures; `inputMatch` reads, `consumeInput` claims only on committed firing). Binding activators stay host-side mappings in `WorldBindingComposer`.
+- **Pointer capture frame-timing trap:** A pointer press retains its landing context until release. Because `WorldPointerRayCapture` turns a presented frame into seat input (ray, contacts, `pointer` context flips), any seat driven by a deterministic program or route must yield from it (`YieldSeat`) so tick-N input depends only on document, program, and tick.
+
+## Verify
+
+Inspect live channels with `world.affordances` and active binding pages with `help bindings`. When modifying mode switches or gestures, script the same action across a mode boundary and test competing tap/hold patterns in one consumption group.
+
+## Route adjacent work
+
+| Skill | Use when the task involves |
+|---|---|
+| [puck-dsl](../puck-dsl/SKILL.md) | Authored channel, binding, and rule grammar. |
+| [puck-world](../puck-world/SKILL.md) | Seats, presentation, and native OS input seams (`references/media-and-platform.md`). |
+| [world-operator](../world-operator/SKILL.md) | Live World runs and scripted input verification. |
+| [state](../state/SKILL.md) | Rule firings and journaled input consumption. |

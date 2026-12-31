@@ -1,0 +1,44 @@
+<!--
+  APPLICATION.md template (filled by `/guider init`).
+  This is "what the product IS" — domain and flows, not code shape. Pair it
+  with ARCHITECTURE.md (the how). Describe behavior a user or operator can see;
+  integrity guarantees, schema and calculation rules live in their owner doc and
+  are only pointed to from here. Budget: 25,000 chars
+  (references/docs-standard.md). Delete sections that don't apply.
+-->
+
+# Application — {{PROJECT_NAME}}
+
+## What it is
+
+{{PRODUCT_SUMMARY}}  <!-- one paragraph: who uses it and what problem it solves -->
+
+## Domains
+
+| Domain | What it does (one sentence) | Owner doc |
+|---|---|---|
+{{DOMAINS}}  <!-- the core domains/areas in the user's own words; owner doc = where its rules live -->
+
+## Key flows
+
+<!-- The handful of flows worth writing down (upload, auth, billing, OCR…).
+     For each: trigger and steps, as the user or operator sees them. Don't
+     restate guarantees (transaction, idempotency, RLS) — point to the owner
+     doc: "→ ARCHITECTURE.md §Data integrity". -->
+
+### {{FLOW_NAME}}
+{{FLOW_STEPS}}
+
+## External integrations
+
+| Service | Used for | Owner doc |
+|---|---|---|
+{{INTEGRATIONS}}  <!-- what each third-party service is used for; retry/cache policy lives in ARCHITECTURE.md -->
+
+## Environments
+
+{{ENVIRONMENTS}}  <!-- local / staging / prod, and how config & secrets are sourced -->
+
+## Glossary
+
+{{GLOSSARY}}  <!-- domain terms whose meaning isn't obvious from the name; esp. where a word means different things in different contexts -->

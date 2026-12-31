@@ -1,0 +1,6 @@
+interface:
+  display_name: "Mechanical Design Review"
+  short_description: "Review mechanical risks and verification needs"
+  default_prompt: "Use $mechanical-design-review to review this concept's load paths, assembly risks, and verification plan."
+policy:
+  allow_implicit_invocation: true

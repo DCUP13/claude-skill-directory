@@ -1,0 +1,3 @@
+interface:
+  display_name: "Investigate"
+  short_description: "Gather sourced facts, verify claims, and diagnose root causes"

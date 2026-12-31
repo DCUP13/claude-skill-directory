@@ -1,0 +1,19 @@
+{
+  "scenario": "wechat",
+  "scenario_name": "公众号长文 · 卡兹克原版",
+  "matched": [
+    "公众号",
+    "卡兹克"
+  ],
+  "score": 49,
+  "platform": "wechat",
+  "pipeline": [
+    "khazix-writer",
+    "human-writing",
+    "Andy-Content-Checker",
+    "MDskill-Web"
+  ],
+  "skill_file": "skills/wechat.md",
+  "method": "local-rules",
+  "requires_remote": false
+}

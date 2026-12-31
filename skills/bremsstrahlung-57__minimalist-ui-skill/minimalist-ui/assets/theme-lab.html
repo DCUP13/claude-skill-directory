@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en" data-theme="gruvbox" data-voice="nerd">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Original terminal kit — component demo</title>
+  <script src="head.js"></script>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="base.css">
+  <style>
+    body { padding-bottom: 5rem; }
+    header { margin-bottom: 2rem; }
+    header .nav { margin-bottom: 1.5rem; }
+    main { display: grid; gap: 2rem; }
+    section { min-width: 0; }
+    .demo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1.5rem; }
+    .demo-form { display: grid; gap: 1rem; max-width: 36rem; }
+    #ambient { z-index: 0; opacity: .1; }
+    .shell { z-index: 1; }
+    @media (max-width: 600px) { body { padding-bottom: 11rem; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <canvas id="ambient" class="ambient" aria-hidden="true"></canvas>
+  <div class="shell">
+    <div class="page-frame">
+      <header>
+        <nav class="nav" aria-label="Example navigation"><a href="#main" aria-current="page">Sample page</a><a href="#form">Form</a><a href="#data">Data</a></nav>
+        <h1 class="display">Terminal components</h1>
+        <p>Preview the original kit with sample data. Use the controls below to compare themes.</p>
+        <p><a class="button button--primary" href="#numbers">Jump to the data</a></p>
+      </header>
+      <main id="main">
+        <section aria-labelledby="texture-heading">
+          <h2 id="texture-heading" class="section-title">Small details, chosen on purpose</h2>
+          <pre class="ascii-divider" aria-hidden="true">* - - - - - - - - - - - - - - - - - - *</pre>
+          <ul class="terminal-list"><li>Visible states, useful labels, no hidden action.</li><li class="meta">Short metadata belongs below the important information.</li></ul>
+          <div class="demo-grid">
+            <div class="panel"><h3>Loading example</h3><progress value="42" max="100" aria-label="Example task progress">42%</progress> <span class="ascii-progress" aria-hidden="true">[####------]</span></div>
+            <div class="callout"><h3>404 example</h3><p>The requested sample item was not found.</p><a class="link" href="#main">Return to the example page</a></div>
+          </div>
+        </section>
+        <section id="numbers" aria-labelledby="numbers-heading">
+          <h2 id="numbers-heading" class="section-title">Numbers that read at a glance</h2>
+          <div class="stats">
+            <div class="stat"><p class="stat__value">76<small>%</small></p><p class="stat__label">Example completion</p><div class="meter" style="--v:76%" aria-hidden="true"></div></div>
+            <div class="stat"><p class="stat__value">93<small>%</small></p><p class="stat__label">Example agreement</p><div class="meter" style="--v:93%" aria-hidden="true"></div></div>
+            <div class="stat"><p class="stat__value">1 in 14</p><p class="stat__label">Placeholder rarity</p></div>
+          </div>
+          <div class="bipolar" style="--l:52%; --r:17%; --cl:var(--cat-1); --cr:var(--cat-4)">
+            <div class="bipolar__head"><b>Plan <span class="meta">52</span></b><span class="kicker">Plan / Play</span><b><span class="meta">17</span> Play</b></div>
+            <div class="bipolar__track" aria-hidden="true"></div>
+            <p class="bipolar__foot">Leans <b>Plan</b> by 35 <span class="delta delta--up">+4 since last time</span></p>
+          </div>
+          <p class="kicker" style="margin-top:1.5rem">Step 5 of 8</p>
+          <div class="strip" style="--n:8" role="img" aria-label="Progress: 4 of 8 steps answered, step 5 current">
+            <i class="is-filled" style="--cat:var(--cat-1)"></i><i class="is-filled" style="--cat:var(--cat-4)"></i><i class="is-neutral"></i><i class="is-filled" style="--cat:var(--cat-2)"></i><i aria-current="step"></i><i></i><i></i><i></i>
+          </div>
+          <div class="chips" role="group" aria-label="Example layers" style="display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:1.5rem">
+            <button class="chip" type="button" aria-pressed="true" style="--cat:var(--cat-2)"><i></i>Layer one</button>
+            <button class="chip" type="button" aria-pressed="false" style="--cat:var(--cat-5)"><i></i>Layer two</button>
+          </div>
+          <div class="demo-grid" role="group" aria-label="Example choices">
+            <button class="choice" type="button" aria-pressed="true" style="--cat:var(--cat-1)"><span class="keycap">1</span><span>First placeholder option, selected</span></button>
+            <button class="choice" type="button" aria-pressed="false" style="--cat:var(--cat-4)"><span class="keycap">2</span><span>Second placeholder option</span></button>
+          </div>
+        </section>
+        <section id="form" aria-labelledby="form-heading">
+          <h2 id="form-heading" class="section-title">A small form</h2>
+          <form class="demo-form" action="#form" method="get">
+            <div class="field"><label for="sample-name">Display name</label><input id="sample-name" name="name" autocomplete="name" aria-describedby="name-help"><span id="name-help" class="meta">Example field; submitted value stays in the URL.</span></div>
+            <div class="field"><label for="sample-choice">Preferred option</label><select id="sample-choice" name="choice"><option>First option</option><option>Second option</option></select></div>
+            <button class="button button--primary" type="submit">Save example</button>
+          </form>
+        </section>
+        <section id="data" aria-labelledby="data-heading">
+          <h2 id="data-heading" class="section-title">A table with local scrolling</h2>
+          <div class="table-scroll" role="region" aria-label="Example records" tabindex="0">
+            <table><caption class="meta">Placeholder records</caption><thead><tr><th scope="col">Item</th><th scope="col">Status</th><th scope="col">Updated</th></tr></thead><tbody><tr><th scope="row">Sample A</th><td><span class="tag">Ready</span></td><td>Today</td></tr><tr><th scope="row">Sample B</th><td><span class="tag">Pending</span></td><td>Yesterday</td></tr></tbody></table>
+          </div>
+        </section>
+        <section aria-labelledby="dialog-heading">
+          <h2 id="dialog-heading" class="section-title">Dialog sample</h2>
+          <button class="button" id="open-dialog" type="button">Open example dialog</button>
+          <dialog id="sample-dialog" class="dialog-surface" aria-labelledby="dialog-title"><h2 id="dialog-title">Example dialog</h2><p>This is placeholder copy. Escape closes the dialog and returns focus.</p><button class="button" id="close-dialog" type="button">Close</button></dialog>
+        </section>
+      </main>
+    </div>
+  </div>
+  <footer class="footer-bar" aria-label="Display settings">
+    <label for="theme-choice">Theme</label>
+    <select id="theme-choice" aria-label="Theme and appearance">
+      <option value="gruvbox|system">Gruvbox · system</option><option value="gruvbox|light">Gruvbox · light</option><option value="gruvbox|dark">Gruvbox · dark</option>
+      <option value="tokyo-night|dark">Tokyo Night</option><option value="tokyo-storm|dark">Tokyo Storm</option><option value="tokyo-day|light">Tokyo Day</option>
+      <option value="catppuccin-latte|light">Catppuccin Latte</option><option value="catppuccin-mocha|dark">Catppuccin Mocha</option>
+      <option value="rose-pine|dark">Rose Pine</option><option value="rose-pine-dawn|light">Rose Pine Dawn</option><option value="nord|dark">Nord</option>
+      <option value="everforest|light">Everforest light</option><option value="everforest|dark">Everforest dark</option>
+    </select>
+    <label for="voice-choice">Voice</label>
+    <select id="voice-choice"><option value="nerd">Nerd</option><option value="neutral">Neutral</option><option value="professional">Professional</option></select>
+    <label for="type-choice">Type</label>
+    <select id="type-choice"><option value="">Voice default</option><option value="mono">Mono</option><option value="readable">Readable</option></select>
+    <label for="ambient-mode">Ambient mode</label>
+    <select id="ambient-mode"><option value="life">Game of Life</option><option value="rule30">Rule 30</option><option value="rule90">Rule 90</option><option value="rule110">Rule 110</option><option value="ant">Langton's ant</option><option value="noise">ASCII noise</option><option value="flow">Flow field</option><option value="halftone">Halftone</option><option value="stars">Character starfield</option><option value="rain">Glyph rain</option><option value="truchet">Truchet tiles</option></select>
+    <button class="button" type="button" id="pause-ambient" aria-pressed="false">Pause background</button>
+  </footer>
+  <script type="module">
+    import { create } from './ambient.js';
+    const root = document.documentElement, themePicker = document.querySelector('#theme-choice');
+    const systemMode = () => matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    const store = (patch) => { try { const saved = JSON.parse(localStorage.getItem('textured-minimal-theme') || '{}') || {}; localStorage.setItem('textured-minimal-theme', JSON.stringify({ ...saved, ...patch })); } catch {} };
+    const saveTheme = (mode = root.dataset.mode) => store({ theme: root.dataset.theme, mode });
+    const voicePicker = document.querySelector('#voice-choice'), typePicker = document.querySelector('#type-choice');
+    voicePicker.value = root.dataset.voice; typePicker.value = root.dataset.type || '';
+    voicePicker.addEventListener('change', () => { root.dataset.voice = voicePicker.value; store({ voice: voicePicker.value }); updatePause(); });
+    typePicker.addEventListener('change', () => { if (typePicker.value) root.dataset.type = typePicker.value; else delete root.dataset.type; store({ type: typePicker.value || undefined }); });
+    const themeValue = root.dataset.theme === 'gruvbox' && root.dataset.mode === systemMode() ? 'gruvbox|system' : `${root.dataset.theme}|${root.dataset.mode}`;
+    themePicker.value = [...themePicker.options].some(option => option.value === themeValue) ? themeValue : `${root.dataset.theme}|${root.dataset.mode}`;
+    themePicker.addEventListener('change', () => { const [theme, requested] = themePicker.value.split('|'); root.dataset.theme = theme; root.dataset.mode = requested === 'system' ? systemMode() : requested; saveTheme(requested); updateColours(); });
+    const canvas = document.querySelector('#ambient'), pause = document.querySelector('#pause-ambient');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const palette = () => { const styles = getComputedStyle(root); return [styles.getPropertyValue('--accent').trim(), styles.getPropertyValue('--muted').trim()]; };
+    const core = create(canvas, { mode: document.querySelector('#ambient-mode').value, colours: palette(), reducedMotion });
+    const updateColours = () => core.setColours(palette());
+    document.querySelector('#ambient-mode').addEventListener('change', event => core.setMode(event.target.value));
+    let manuallyPaused = false;
+    const updatePause = () => { pause.hidden = root.dataset.voice === 'professional'; const value = document.hidden || reducedMotion || manuallyPaused; core.setPaused(value); pause.setAttribute('aria-pressed', String(manuallyPaused)); pause.textContent = manuallyPaused || reducedMotion ? 'Resume background' : 'Pause background'; pause.disabled = reducedMotion; if (reducedMotion) pause.textContent = 'Background paused (reduced motion)'; };
+    pause.addEventListener('click', () => { manuallyPaused = !manuallyPaused; updatePause(); });
+    const visibility = () => updatePause();
+    document.addEventListener('visibilitychange', visibility);
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => { if (themePicker.value.endsWith('|system')) { root.dataset.mode = event.matches ? 'dark' : 'light'; saveTheme('system'); updateColours(); } });
+    updatePause();
+    document.querySelectorAll('.chip').forEach(chip => chip.addEventListener('click', () => chip.setAttribute('aria-pressed', String(chip.getAttribute('aria-pressed') !== 'true'))));
+    document.querySelectorAll('.choice').forEach((choice, _, all) => choice.addEventListener('click', () => all.forEach(other => other.setAttribute('aria-pressed', String(other === choice)))));
+    document.querySelector('#open-dialog').addEventListener('click', () => document.querySelector('#sample-dialog').showModal());
+    document.querySelector('#close-dialog').addEventListener('click', () => document.querySelector('#sample-dialog').close());
+    addEventListener('pagehide', () => { document.removeEventListener('visibilitychange', visibility); core.destroy(); }, { once: true });
+  </script>
+</body>
+</html>
