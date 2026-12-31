@@ -1,0 +1,204 @@
+usage: apply_suggestions_orchestrator.py [-h] [--host ID] [--yes]
+                                         [--interactive] [--detach]
+                                         [--if-not-running] [--max-detached N]
+                                         [--exec-subagents]
+                                         [--dry-run-subagents]
+                                         [--skip-prerequisites]
+                                         --plan-file PLAN_FILE
+                                         [--skip-human-review]
+                                         [--min-priority {low,medium,high}]
+                                         [--dry-run] [--no-batch]
+                                         [--max-batch-size MAX_BATCH_SIZE]
+                                         [--approve-all-low] [--approve-all]
+                                         [--skip-all-human]
+                                         [--approve-importance {LOW,MEDIUM,HIGH} [{LOW,MEDIUM,HIGH} ...]]
+                                         [--agent-decide] [--force]
+                                         [--include-high] [--resume] [--fresh]
+                                         [--human-task BATCH=skip]
+                                         [--batch-review-mode {individual,by-importance,summary-only}]
+                                         [--accept-stale-consolidation]
+                                         [--no-confirm] [--include-low]
+                                         [--verbose]
+                                         [--scope-policy {expand,preserve}]
+                                         [--revalidate]
+                                         [--revalidate-model REVALIDATE_MODEL]
+                                         [--output-format {json,text}]
+                                         [--skip]
+                                         [--approve-validation-failed]
+                                         [--revalidate-all-human]
+                                         [--mark-completed]
+
+Prepare validated suggestions for application to a plan
+
+options:
+  -h, --help            show this help message and exit
+  --plan-file PLAN_FILE
+                        Path to the implementation plan markdown file
+  --skip-human-review   [DEPRECATED] Skip needs-human-decision items (use
+                        --skip-all-human instead)
+  --min-priority {low,medium,high}
+                        Minimum importance level to include (default: low =
+                        all valid suggestions)
+  --dry-run             Show what would be applied without outputting for
+                        execution
+  --no-batch            Disable smart batching (process each suggestion
+                        separately)
+  --max-batch-size MAX_BATCH_SIZE
+                        Items per batch. Only the phase's default is accepted
+                        for now (4; 3 for apply-code-fixes): any other value
+                        is refused, see
+                        cli_common.refuse_unsupported_batch_size
+  --approve-all-low     Auto-approve all LOW importance items with needs-
+                        human-decision status
+  --approve-all         Auto-approve ALL needs-human-decision items (use with
+                        caution, requires --yes or --force)
+  --skip-all-human      Skip all needs-human-decision and validation_failed
+                        items
+  --approve-importance {LOW,MEDIUM,HIGH} [{LOW,MEDIUM,HIGH} ...]
+                        Auto-approve needs-human-decision items at these
+                        importance levels
+  --agent-decide, --claude-decide, --let-claude-decide
+                        Let the judge agent decide each needs-human-decision
+                        item with its own judgment (no interactive prompt),
+                        instead of asking you. Equivalent to choosing 'Let the
+                        agent decide' in the interactive review. The legacy
+                        spellings --claude-decide and --let-claude-decide are
+                        still accepted. Unlike --approve-all / --skip-all-
+                        human, this is a per-item judgment, not a blanket
+                        rule: partially-valid items are salvaged (trimmed to
+                        their worthwhile core and applied) rather than skipped
+                        wholesale. Does not bypass the no-selection
+                        confirmation for valid items — combine with --no-
+                        confirm for fully unattended runs.
+  --force, -f           Force bulk approval operations (alias for --yes)
+  --include-high        Allow --approve-all to include HIGH importance items
+                        (otherwise blocked)
+  --resume              Resume from last checkpoint, skipping already-
+                        processed items
+  --fresh               Discard this phase's recorded progress (decisions,
+                        processed items, prior-changes log) and dispatch every
+                        batch again. Put back what the previous run edited
+                        first, or every batch lands twice: for apply-
+                        suggestions copy the plan back from {phase}/backup.md,
+                        for apply-task-suggestions copy tasks.md back from
+                        {phase}/tasks-backup.md; apply-code-fixes keeps no
+                        backup (undo its batches by hand; `git diff` shows
+                        them). After an --exec-subagents run, `util restore-
+                        batch` can roll the batches back newest-first instead;
+                        it holds nothing of a native run's. Only after an
+                        --exec-subagents run of the two suggestion phases is a
+                        target still carrying that run's edits refused (exit
+                        3); after a native run, or for apply-code-fixes,
+                        nothing checks it for you. Earlier rollback points are
+                        kept aside, never overwritten.
+  --human-task BATCH=skip
+                        With --resume and --exec-subagents, answer a batch
+                        that stopped as a partial application because its
+                        report left items out (the stop names it): --human-
+                        task apply-fix-batch-1=skip keeps what that batch
+                        applied as it stands, records each item it did not
+                        report applied as skipped at your request (never
+                        counted as applied), and goes on with the batches
+                        after it. Refused when the files it changed no longer
+                        hold what it left.
+  --batch-review-mode {individual,by-importance,summary-only}
+                        How to present items for human review (default: by-
+                        importance)
+  --accept-stale-consolidation
+                        Accept consolidated decisions even if grouped.json has
+                        changed since consolidation
+  --no-confirm          Skip confirmation prompt when no user selections are
+                        found (for unattended operation)
+  --include-low         [DEPRECATED] No longer needed, low is now default. Use
+                        --min-priority to filter.
+  --verbose             Enable verbose/debug output
+  --scope-policy {expand,preserve}
+                        expand (the default for a new run) keeps today's
+                        behaviour: warranted scope extensions stay eligible
+                        and scope tags are informational. preserve keeps the
+                        run to the agreed scope: reviewers propose in-scope
+                        corrections only, validation rejects extensions and
+                        the apply defers them. Omitted, a continuation keeps
+                        the policy on record (a --resume or --reaggregate, the
+                        apply after its review, a re-run of a stopped
+                        composite or full workflow). Here it sets which
+                        validated findings may be applied; a value typed here
+                        overrides the review's and is kept for later runs of
+                        this apply. Taken by the review, apply and commit
+                        modes, generate-tasks, implement, the improve-*
+                        composites and full; ask and status take none.
+  --revalidate          Re-run validation only on items with validation_failed
+                        status
+  --revalidate-model REVALIDATE_MODEL
+                        Model to use for revalidation (e.g., cursor-
+                        agent:opus)
+  --output-format {json,text}
+                        Output format (default: text)
+  --skip                Mark the phase as skipped without applying suggestions
+  --approve-validation-failed
+                        Auto-approve items that had recoverable validation
+                        failures (e.g., parsing/timeout)
+  --revalidate-all-human
+                        Re-run validation on ALL needs-human-decision items
+  --mark-completed      Mark the phase as completed (call after all batches
+                        are processed)
+
+cross-cutting options:
+  --host ID             Host harness driving this run (e.g. claude-code,
+                        codex, opencode). Recorded for capability resolution;
+                        does not change orchestration.
+  --yes, -y, --non-interactive
+                        Run unattended: never prompt, resolve every gate from
+                        config and flags. Confirms bulk approval operations.
+  --interactive, -i     Force interactive model selection (ignores YAML
+                        defaults)
+  --detach              Run the phase in a self-daemonized process (fan-out
+                        modes only) and return immediately with its log path
+                        and a status command to poll. Implies --yes. Never
+                        combine with a host's own background primitive.
+  --if-not-running      With --detach: if a run for this phase is already in
+                        flight, print its run_id/log/status command and exit 0
+                        instead of failing.
+  --max-detached N      Ceiling on concurrent detached runs for this project
+                        (default 4, or $MULTI_LLM_MAX_DETACHED).
+  --exec-subagents      Run materialized subagent prompts through the provider
+                        executor instead of a host's native subagent tool, and
+                        continue past each marker in the same process
+                        (read/analyze phases: validation, revalidation,
+                        consolidation, salvage, judging). Runner and limits
+                        come from providers.yaml `driver:`.
+  --dry-run-subagents   Preflight every subagent dispatch and start no child:
+                        resolve the runner, render the exact argv, check
+                        prompt transport and size, apply the invocation
+                        profile, the write-concurrency admission check and
+                        driver.write_paths — then write
+                        {phase}/subagent_dry_run.json and exit 0 having
+                        changed nothing. A review calls no model either: it
+                        stops before its reviewers and prints each slot as it
+                        would be dispatched (provider, model, effort, sandbox,
+                        argv); an improve composite and full preview only the
+                        first step that would run.
+  --skip-prerequisites  Proceed even though a prerequisite phase's output was
+                        never applied. Loud and recorded (the skip lands in
+                        state.json and in every later report); never implied
+                        by --yes.
+
+This orchestrator outputs a JSON list of suggestions to apply.
+The actual application is handled by Claude Code using Task subagents.
+
+Example:
+  uv run --frozen --no-dev --project {SKILL_DIR} -- python {SKILL_DIR}/multi_llm.py apply-suggestions plans/my-plan.md
+
+Bulk Approval Examples:
+  # Auto-approve all LOW importance items
+  uv run --frozen --no-dev --project {SKILL_DIR} -- python {SKILL_DIR}/multi_llm.py apply-suggestions plans/my-plan.md --approve-all-low
+
+  # Auto-approve items with validation failures (parsing errors, timeouts)
+  uv run --frozen --no-dev --project {SKILL_DIR} -- python {SKILL_DIR}/multi_llm.py apply-suggestions plans/my-plan.md --approve-validation-failed
+
+  # Skip all items requiring human review
+  uv run --frozen --no-dev --project {SKILL_DIR} -- python {SKILL_DIR}/multi_llm.py apply-suggestions plans/my-plan.md --skip-all-human
+
+  # Re-run validation on failed items with a different model
+  uv run --frozen --no-dev --project {SKILL_DIR} -- python {SKILL_DIR}/multi_llm.py apply-suggestions plans/my-plan.md --revalidate --revalidate-model cursor-agent:opus
+        

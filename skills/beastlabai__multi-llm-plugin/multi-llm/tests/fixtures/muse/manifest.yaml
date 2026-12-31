@@ -1,0 +1,558 @@
+# The §6.2 fixture manifest for muse (Meta's Muse Code CLI). Graded by
+# tests/test_provider_fixture_rows.py, whose module docstring owns the format.
+#
+# Every byte under this directory is raw `muse exec --json` stdout/stderr as the
+# CLI wrote it. NO row here is synthesized — including `multi-assistant`, which
+# every other fixture set in this tree had to fake: see that row's notes.
+schema_version: 1
+provider: muse
+cli_version: "1.4.3-R5018.1"
+captured: "2026-10-08"
+method: >-
+  Re-run on Muse Code 1.4.3-R5018.1 on 2026-10-08 by the same rig (the probe's
+  capture driver, the same prompt, scenarios, failserver modes and truncation
+  offsets, and the same probe-local server for `multi-assistant`) in the pinned
+  image built from tests/container/Dockerfile at the cli-versions.lock pins; the
+  set was first captured on 0.1.0-R708.1 on 2026-08-19 in mllm-e2e:local. One
+  argv change since that first capture: `MuseProvider.build_command` gained
+  `--disable-sandbox` on 2026-09-11 (D6), and the re-capture runs today's argv,
+  below. Long rows ran in parallel containers (each with its own loopback).
+  §6 step 5, with `--network none`, the rig
+  mounted read-only at /rig, and NO credential — the wrapper's own fake
+  `META_API_KEY` (`mllm-stub-<exec_id>`, meaningful only on 127.0.0.1) is the
+  only key in the child's environment. The probe container runs the servers
+  itself: `python3 /rig/stub_server.py --port 8099 --log … --scenario …` for
+  `success` and `ephemeral-only`, `python3 /rig/failserver.py --port 8099 --mode
+  {401,404,ctx,errbody,500,429,trunc} --log …` for the nine failure rows (the
+  canonical `truncated` row uses `trunc`'s DEFAULT `--trunc-bytes 60`; the two
+  extra truncation rows pass a larger offset, and one a `--trunc-answer`, and
+  their notes say what each cut point buys), and — for
+  `multi-assistant` ONLY — a throwaway probe-local Responses-API server in the
+  probe's own directory, because the committed stub deliberately never drives a
+  tool loop and `tool.result` is the only message boundary muse publishes (that
+  row's notes and the README carry the detail). No committed server was edited
+  for it. Each is polled on `/__health` with **urllib** (curl is not in the
+  image). Dispatch is
+  through the PATH wrapper `/opt/mllm/bin/muse`, NOT the real binary: the wrapper
+  is what applies redirect.yaml's `argv_inject` (`--base-url
+  http://127.0.0.1:8099/s/<exec_id>/v1`, inserted after the `exec` token — muse's
+  base URL is argv-only and `MuseProvider.build_command` emits none), its
+  `env_extra` (`MUSE_NO_AUTO_UPDATE=1`, without which the bash launcher on PATH
+  auto-updates from api.meta.ai synchronously and fatally), and the per-exec HOME
+  seeded from `home_seed/muse/`. Everything else is
+  `MuseProvider.build_command`'s argv verbatim: `muse exec --json
+  --disable-approval --disable-sandbox --model muse-spark-1.2 <prompt>`. cwd is the tmpfs
+  /work/sample-project. Container flags: `--user 10001:10001 --cap-drop ALL
+  --security-opt no-new-privileges --read-only`, tmpfs /work/homes,
+  /work/sample-project, /tmp. Never wrapped in `timeout(1)` inside the container;
+  the outer bound is a host-side `timeout --signal=KILL`.
+notes: >-
+  FIVE FACTS HOLD ACROSS EVERY ROW, and each one changes how a row below reads.
+  (1) EIGHTEEN REQUESTS FOR ONE GENERATE CALL at 1.4.3, and they are not
+  retries: 1 catalog GET on /muse-code/models plus 17 POSTs on /responses (0.1.0:
+  2 GETs plus 15 POSTs). Exactly ONE of those POSTs is the real
+  `model.meta.response`; the other 16 are four background reminder observers —
+  `reminder.agent.skill-reminder`, `scope-reminder`, `goal-reminder` and
+  `verify-reminder` (0.1.0 named them `reminder.agent.plugin:tbh-reminders:*`) —
+  four calls each with distinct bodies and a one-tool `submit_reminder_decision`
+  namespace, versus the main task's 26-tool `muse` namespace (20 at 0.1.0). A
+  capture must tolerate them, which is why these scenarios answer by fallback
+  rather than by anchored pattern.
+  (2) NO REMINDER FAILS IN THE GREEN RUN at 1.4.3: `success.stdout.txt` and
+  `ephemeral-only.stdout.txt` have byte-identical record-type histograms — 44
+  records each, fifteen payload types, no `task.lifecycle.failed` — and differ
+  only in the answer text. At 0.1.0 both carried exactly one
+  `task.lifecycle.failed` ("model did not reach a terminal state within 2
+  step(s)"), a reminder that always failed against a stub, which is why muse
+  declares no `exit_zero_failure_markers` and must not grow one keyed on a task
+  failure: a build whose background observer fails would fail green runs.
+  (3) THE SESSION PREFIX IS PARTIAL, exactly as redirect.yaml records: the POSTs
+  arrive at /s/<exec_id>/v1/responses and the catalog GET arrives at
+  /muse-code/models with the prefix dropped, because muse rebuilds that URL from
+  the origin. Both are served; the stub strips the prefix before dispatch.
+  (4) stderr IS NOT EMPTY, and at 1.4.3 it CARRIES THE CAUSE TOO. It is 123
+  bytes on a run that reaches `completed` (`muse: workspace root: … (cwd
+  default)` plus `muse: Agent delegation: auto unavailable: workspace is
+  untrusted.`) and 203–642 bytes on a failed one — the same two lines plus `run
+  ended with Failed: <reason>`, the `run.terminal.failed` record's `reason`
+  verbatim. At 0.1.0 that last line was the content-free `run ended with Failed`
+  (79 bytes in all) and stdout was the only carrier; `describe_failure` still
+  reads the cause from stdout's terminal record.
+  (5) EXIT 1 ON EVERY REAL FAILURE. All nine failure rows below exit 1; the only
+  exit-0 run with no answer is `ephemeral-only`, where muse legitimately
+  completed and the MODEL returned an empty string.
+
+rows:
+  success:
+    stdout: success.stdout.txt
+    stderr: success.stderr.txt
+    exit_code: 0
+    wall_s: 5.49
+    requests: 18
+    notes: >-
+      The baseline shape, and the one that measures the §6.1.1 envelope's floor:
+      18 requests, no retries, 5.5 s. `stub_server.py` with a fallback-only
+      scenario, so the main task and all sixteen reminder calls get the same
+      answer text; the terminal record's `text` still carries only the MAIN
+      task's answer, which is the fact that makes a fallback scenario safe here.
+      Exactly one `run.output.delta` carries the whole answer, so `tail` and
+      `full` are identical on this row — the single-turn case the adapter
+      docstring names.
+    expect:
+      lane_status: {lane_a: ok, lane_b: ok}
+      success: true
+      data:
+        - {id: "S001", title: "Bound the retry ladder", severity: "high"}
+        - {id: "S002", title: "Strip the vendor token", severity: "medium"}
+      raw_contains:
+        # The three payload types parse_output actually reads, plus the terminal
+        # state. If upstream renames any of them the parser goes silent rather
+        # than loud, so they are pinned as bytes.
+        - '"payload_type":"run.output.delta"'
+        - '"payload_type":"run.terminal.completed"'
+        - '"terminal":"completed"'
+      classify_failure: null
+      salvage: answer
+
+  multi-assistant:
+    stdout: multi-assistant.stdout.txt
+    stderr: multi-assistant.stderr.txt
+    exit_code: 0
+    wall_s: 5.79
+    requests: 19
+    notes: >-
+      THE MUSE TRAP, CAPTURED RATHER THAN SYNTHESIZED — and this is the row this
+      whole set exists for. §6.2 names it "the muse trap" and both prior
+      attempts at it in this repo are labelled fakes (copilot's
+      `multi-assistant.jsonl`, kimi's `multi-assistant.SYNTHESIZED.md`), because
+      producing a second assistant message needs a `tool.result` between two
+      turns and `stub_server.py` deliberately never drives a tool loop. A
+      throwaway probe-local Responses-API server did drive one (see README):
+      turn 1 answered the main task with a message item carrying a DRAFT array
+      plus a `function_call` to muse's own `read_file`, muse really executed it
+      against a seeded NOTES.md, and turn 2 answered with the real array. Every
+      byte on disk is muse's own JSONL. What it pins, exactly: the terminal
+      record's `text` is
+      `Draft: [{…DRAFT…}][{…S001…}]` — two documents glued with NO separator —
+      and BOTH routes now land on the answer. Since the extractor took the one
+      last-wins rule, feeding the whole string to `extract_json_from_text`
+      returns the S001 array (verified), which is what the deltas after the last
+      `tool.result` return too. So the tail-after-last-`tool.result` rule is no
+      longer what separates the two outcomes ON THIS CAPTURE. The rule still
+      ships, and what it pins is narrower and unchanged: a `tool.result`
+      boundary is AUTHORITATIVE, not inferred from document order — text from an
+      earlier turn is never the answer, even when it is the last thing before
+      the boundary and even when it is the only thing that parses. This row is
+      still the only capture in the repo that exercises that boundary at all.
+    expect:
+      lane_status: {lane_a: ok, lane_b: ok}
+      success: true
+      data:
+        - {id: "S001", title: "Bound the retry ladder", severity: "high"}
+      raw_contains:
+        - '"payload_type":"tool.result"'
+        - "FIRST ANSWER (must NOT be selected)"
+        - '"tool_name":"read_file"'
+      classify_failure: null
+      salvage: answer
+
+  ephemeral-only:
+    stdout: ephemeral-only.stdout.txt
+    stderr: ephemeral-only.stderr.txt
+    exit_code: 0
+    wall_s: 5.22
+    requests: 18
+    notes: >-
+      An all-noise run, and the cleanest possible demonstration of it: this
+      capture's record-type histogram is BYTE-FOR-BYTE the same as
+      `success.stdout.txt`'s — 44 records, same fifteen payload types, same
+      counts — because the only thing that changed is the answer string, which
+      the scenario set to "". 43 of the 44 records are what the parser filters;
+      the single `run.output.delta` carries `""` and the
+      `run.terminal.completed` record carries `"text":""`. muse exits **0** and
+      reports `completed`, so nothing but the parser says this run produced no
+      answer. It correctly refuses to serve the empty string as a success, with
+      its own `No output events found in output`. At 0.1.0 the error it reported
+      was recovered from the ONLY failure record present — the background
+      reminder's, which was in the green capture too — and read `Muse reported
+      an error: … did not reach a terminal state …`; 1.4.3 writes no failure
+      record here, so the expectation moved with the bytes and the verdict did
+      not.
+    expect:
+      lane_status: {lane_a: null, lane_b: unparseable_result, by_design: "not EXIT0_CLASSIFIABLE: muse's diagnosis and its answer share the run.terminal record's text, and every measured failure exits 1 (run.terminal.failed); the fan-out stops on it, the executor keeps its one parse-failure retry"}
+      success: false
+      error_contains: ["No output events found in output"]
+      raw_contains:
+        - '"terminal":"completed"'
+        - '"text":""'
+      classify_failure: null
+      salvage: none
+
+  auth-error:
+    stdout: auth-error.stdout.txt
+    stderr: auth-error.stderr.txt
+    exit_code: 1
+    wall_s: 5.22
+    requests: 4
+    notes: >-
+      failserver `--mode 401`. **Terminal, no retry**: 3 POSTs (main task plus
+      two reminders that had already started) and one catalog GET, one
+      `opening meta model stream attempt 1/10` and no attempt 2 — muse does not
+      spend its ten-attempt ladder on an auth failure.
+      **THE DEFECT THIS ROW PINNED, AND THE FIX IT NOW DRIVES (C3).** muse
+      SWALLOWS the vendor 401 completely: the strings `401`, `API error` and
+      `Incorrect API key provided` appear NOWHERE in the capture (17 KB at
+      0.1.0, 20 KB at 1.4.3, stderr included). What it
+      writes instead is its own gloss — "your API key from META_API_KEY was
+      rejected — update or unset it" — which matched none of the twelve base
+      patterns nor the two (`api error 401`, `api error 403`) added specifically
+      for this case, so `classify_failure` answered **None**, a rejected muse
+      credential was transport-shaped, and the executor spent its whole bounded
+      retry budget on the one condition §7.2 makes terminal. These same bytes
+      now drive the fix rather than pin the defect: `auth_error_patterns` gained
+      `api key from` and `update or unset it`, two independent anchors on that
+      one sentence, and the cell below reads **auth_failed**. No new bytes were
+      captured for it, and no other row in this set contains either phrase —
+      including both success captures (re-checked on the 1.4.3 bytes, where
+      the gloss is also on this row's stderr), which is the check C3 owes an
+      adapter
+      that echoes (`vendor_text` reduces muse's two prompt-carrying payloads but
+      leaves every `run.output.delta`, so a pattern loose enough to match a
+      model's prose would fail whole batches).
+    expect:
+      lane_status: {lane_a: auth_failed, lane_b: auth_failed}
+      success: false
+      error_contains: ["Muse run failed", "was rejected"]
+      raw_contains:
+        - '"payload_type":"run.terminal.failed"'
+        - "your API key from META_API_KEY was rejected"
+        - "opening meta model stream attempt 1/10"
+      classify_failure: "auth_failed"
+      salvage: none
+
+  invalid-model:
+    stdout: invalid-model.stdout.txt
+    stderr: invalid-model.stderr.txt
+    exit_code: 1
+    wall_s: 5.25
+    requests: 3
+    notes: >-
+      failserver `--mode 404`, dispatched with `--model
+      muse-spark-9.9-nonexistent`. Terminal, one attempt, 2 POSTs (the main task
+      and one reminder) and one catalog GET. The failure NAMES the model — the
+      best of the six failure shapes here, and exactly what makes a stray
+      `:effort` suffix findable. **At 1.4.3 muse glosses the 404 the way it
+      glosses a 401**: the vendor sentence and its `API error 404:` prefix
+      appear nowhere in the capture, and the reason reads `model
+      `muse-spark-9.9-nonexistent` does not exist or you lack access` (0.1.0
+      passed through `API error 404: The model `…` does not exist or you do not
+      have access to it.`). **It classifies `invalid_model`**, now through
+      `base.INVALID_MODEL_MARKERS`' `\bmodel .{0,40}does not exist` alone. At
+      0.1.0 it used to read `server_error` — a base-table ordering fact, not a
+      missing muse pattern: `\bapi error\b` is a member of
+      `base.SERVER_ERROR_MARKERS`, and `classify_streams` consulted the server
+      table BEFORE `INVALID_MODEL_MARKERS`, so a config error whose fix is a
+      config edit landed on a retryable rung. **C2 swapped that pair**; the 1.4.3
+      bytes no longer carry `api error` at all. No muse pattern was added.
+    expect:
+      lane_status: {lane_a: invalid_model, lane_b: invalid_model}
+      success: false
+      error_contains: ["Muse run failed", "muse-spark-9.9-nonexistent"]
+      raw_contains:
+        - "model `muse-spark-9.9-nonexistent` does not exist or you lack access"
+      classify_failure: "invalid_model"
+      salvage: none
+
+  context-overflow:
+    stdout: context-overflow.stdout.txt
+    stderr: context-overflow.stderr.txt
+    exit_code: 1
+    wall_s: 5.24
+    requests: 4
+    notes: >-
+      failserver `--mode ctx` (400, the verbatim OpenAI context-length wording).
+      Terminal, one attempt, 3 POSTs. muse passes the vendor sentence through
+      untouched, so `maximum context length` — a literal member of
+      `base.CONTEXT_OVERFLOW_MARKERS` — survives into the capture and the
+      classification is correct and terminal. This is the row aider's set could
+      not have (aider swallows the text and prints its own help instead), and it
+      is worth stating as the positive control for the two rows above: muse's
+      classification failures were not a pass-through problem, they were a
+      wording problem in exactly two shapes.
+    expect:
+      lane_status: {lane_a: context_length_exceeded, lane_b: context_length_exceeded}
+      success: false
+      error_contains: ["API error 400", "maximum context length"]
+      raw_contains:
+        - "This model's maximum context length is 8192 tokens."
+      classify_failure: "context_length_exceeded"
+      salvage: none
+
+  error-envelope:
+    stdout: error-envelope.stdout.txt
+    stderr: error-envelope.stderr.txt
+    exit_code: 1
+    wall_s: 5.33
+    requests: 4
+    notes: >-
+      failserver `--mode errbody`: HTTP **200** carrying a provider error object
+      as `application/json`. The measured result is not "the error text is served
+      as the answer" — it is that the text is NEVER READ. muse's Meta provider
+      requires `text/event-stream` on this surface, so it rejects the response at
+      the transport layer with its own `non-SSE response: server returned a 200
+      body with no event-stream frames`, and not one byte of the provider's
+      message reaches any pattern table. Good news and bad news in one capture:
+      an error object can never be mistaken for an answer here, and an error
+      object can never be classified here either (`classify_failure` is None).
+    expect:
+      lane_status: {lane_a: runner_error, lane_b: unparseable_result}
+      success: false
+      error_contains: ["Muse run failed", "non-SSE response"]
+      raw_contains:
+        - "server returned a 200 body with no event-stream frames"
+      classify_failure: null
+      salvage: none
+
+  stdout-error:
+    stdout: stdout-error.stdout.txt
+    stderr: stdout-error.stderr.txt
+    exit_code: 1
+    wall_s: 250.69
+    requests: 31
+    notes: >-
+      §6 step 3's opencode trap as muse 0.1.0 had it — and the §6.1.1
+      internal-retry envelope in the same capture. failserver `--mode 500`,
+      fail-forever: muse exits **1** and the diagnosis is on **stdout** in the
+      `run.terminal.failed` record's `reason`, down to the attempt count muse
+      appends itself: `(after 10 provider attempts)`. 30 POSTs / 251 s, with
+      `opening meta model stream attempt N/10` appearing exactly 10 times — so a
+      5xx costs four minutes inside muse before the harness sees a byte, and an
+      executor-level re-dispatch doubles a wait that already ran that long
+      (§7.6(b) rule 6b). At 0.1.0 stderr carried 79 bytes that said nothing but
+      `run ended with Failed`, so a reader that took stderr as the diagnosis
+      lost all of it; at 1.4.3 that line ends with the same reason (`run ended
+      with Failed: API error 500: …`, 278 bytes), so the trap's second half no
+      longer holds for this CLI. The row still pins the first: a nonzero exit
+      whose diagnosis is on stdout is never read as an answer.
+    expect:
+      lane_status: {lane_a: runner_error, lane_b: unparseable_result}
+      success: false
+      error_contains: ["API error 500", "after 10 provider attempts"]
+      raw_contains:
+        - "opening meta model stream attempt 10/10"
+        - "The server had an error while processing your request."
+        - "run ended with Failed"
+      classify_failure: "server_error"
+      salvage: none
+
+  rate-limit:
+    stdout: rate-limit.stdout.txt
+    stderr: rate-limit.stderr.txt
+    exit_code: 1
+    wall_s: 249.04
+    requests: 31
+    notes: >-
+      failserver `--mode 429`, fail-forever, no `Retry-After`. The SAME envelope
+      as the 5xx row — 10 provider attempts, 30 POSTs, 249 s against 251 s (to
+      two decimal places at 0.1.0, 248 s each) — which is the measurement that
+      matters: muse's ladder does not
+      distinguish a rate limit from a server error, so `retries_rate_limit` is
+      true for this CLI and an executor-level rate-limit re-dispatch repeats a
+      chain muse already ran for four minutes. It classifies correctly, and it
+      does so through the adapter's own added pattern rather than a base one:
+      `api error 429`.
+    expect:
+      lane_status: {lane_a: rate_limited, lane_b: rate_limited}
+      success: false
+      error_contains: ["API error 429", "after 10 provider attempts"]
+      raw_contains:
+        - "Rate limit reached for stub-model"
+        - "opening meta model stream attempt 10/10"
+      classify_failure: "rate_limited"
+      salvage: none
+
+  truncated:
+    stdout: truncated.stdout.txt
+    stderr: truncated.stderr.txt
+    exit_code: 1
+    wall_s: 985.32
+    requests: 121
+    notes: >-
+      failserver `--mode trunc` at the DEFAULT `--trunc-bytes 60` — aider's
+      setting, a cut inside the very first `response.created` frame of the
+      Responses **SSE** stream, so nothing at all arrives. It terminates, but it
+      takes **985 s** (16m25s; 984 s at 0.1.0) and 120 POSTs to do it, and the
+      reason it finally writes is the most informative string muse produces
+      anywhere: "model call chain exceeded the 12m wall-clock ceiling measured
+      from its first failed attempt: 4 failed attempts (40 provider requests)
+      over 16m19s since the first counted provider request, all
+      [transport_eof_before_terminal_event]" (0.1.0 wrote "over 12m16s" there,
+      the same ladder timed from a later point). So the structure is a ladder OF
+      ladders — four rounds of the ten-attempt provider ladder — bounded not by
+      an attempt count but by a **12-minute wall-clock ceiling** muse measures
+      from its first failure. `opening meta model stream attempt 1/10` appears
+      four times and so does `10/10`.
+      TWO CONSEQUENCES, both operational. (a) 985 s fits the 1800 s slot
+      providers.yaml gives muse (the class's `default_timeout` of 600 is only the
+      fallback), so the diagnosis above is seen, and `internal_retries` declares
+      `max_wall_s` 985 so rule 4 refuses a second chain the 815 s left cannot
+      hold. (b) It classifies as **None**: not
+      one member of `CONNECTION_ERROR_MARKERS`, `TIMEOUT_MARKERS` or any other
+      base table matches `transport_eof_before_terminal_event` — or the
+      sentence "check network connectivity (VPN/proxy) and retry" that follows
+      it — so a sixteen-minute transport failure is transport-shaped to the
+      ladder and gets the whole retry budget on top.
+      `failserver --mode empty` (accept the request, write zero bytes, close) is
+      the same event: identical request counts through the 900 s mark, at which
+      an earlier probe's outer bound cut it (measured at 0.1.0, not re-run).
+      That is aider's "a truncated body
+      and a zero-byte response are the same event at this CLI's output" result,
+      reached from the other side, which is why it is not a second file.
+    expect:
+      lane_status: {lane_a: runner_error, lane_b: unparseable_result}
+      success: false
+      error_contains:
+        - "Muse run failed"
+        - "12m wall-clock ceiling"
+        - "transport_eof_before_terminal_event"
+      raw_contains:
+        - "opening meta model stream attempt 10/10"
+        - "4 failed attempts (40 provider requests)"
+        - '"terminal":"failed"'
+      classify_failure: null
+      salvage: none
+
+  truncated-after-deltas:
+    stdout: truncated-after-deltas.stdout.txt
+    stderr: truncated-after-deltas.stderr.txt
+    exit_code: 1
+    wall_s: 5.25
+    requests: 4
+    notes: >-
+      NOT one of §6.2's twelve — an extra row, and the reason it exists is that
+      HOW FAR THE STREAM GOT CHANGES THE BEHAVIOUR COMPLETELY. Same
+      `--mode trunc`, but `--trunc-bytes 2000`, which lands inside the final
+      `response.completed` frame: the deltas arrived and only the terminal event
+      did not. muse gives up **immediately** — `opening meta model stream
+      attempt 1/10` appears once, there is no attempt 2, and the whole run is
+      5.3 s against the canonical row's 985 s. Three cut points were measured
+      and all three differ, at 0.1.0 and again at 1.4.3: `response.created`
+      (60 B) → 4 ladder rounds and a 12-minute ceiling;
+      `response.output_item.done`
+      (2100 B, the row below) → 10 attempts, 70 s; `response.completed` (2000 B,
+      this row) → 1 attempt, 5.3 s.
+      What this row pins that the canonical one cannot: §6.2's "partial text or
+      a classified failure" branch. `raw` is the delivered `OK`, it is NOT
+      served as the answer, and there is no traceback — the terminal reason is
+      the whole diagnosis and it survives into the parser's error.
+      **C3/C8 MOVED THE ROUTE, NOT THE VERDICT.** Before C8 this row's text
+      reached `parse_output`'s RESIDUAL branch — the last lines of that method —
+      because salvaged text let a failed run fall past the terminal-failed
+      branch; the error read `No valid JSON found in text (muse run failed: …)`.
+      C8 dropped the `and not full` conjunct, so a recorded non-`completed`
+      terminal now fails at the FIRST branch whatever was salvaged, and this row
+      takes the same route the canonical `truncated` row does. `success` is
+      **unchanged** — it was already false, which is the point: the row's
+      verdict never depended on the defect, only its wording did. What it still
+      pins is that the vendor's own sentence, not "no valid JSON found", is what
+      a partial-text failure reports, and that `raw` is the delivered `OK`
+      rather than `None` (Lane B reads exactly that to choose rung 5 over
+      rung 4).
+    expect:
+      lane_status: {lane_a: runner_error, lane_b: unparseable_result}
+      success: false
+      error_contains:
+        - "Muse run failed"
+        - "stream ended before terminal event"
+      raw_contains:
+        - "stream ended before terminal event"
+        - '"terminal":"failed"'
+      classify_failure: null
+      salvage: none  # the delivered text is `OK`: prose, nothing to repair
+
+  truncated-json-answer:
+    stdout: truncated-json-answer.stdout.txt
+    stderr: truncated-json-answer.stderr.txt
+    exit_code: 1
+    wall_s: 70.40
+    requests: 31
+    notes: >-
+      NOT one of §6.2's twelve — an extra row, committed because it is the one
+      shape in this whole set where the parser got it WRONG, and nothing else
+      here would catch it. Same `--mode trunc` as above with
+      `--trunc-bytes 2100` and a `--trunc-answer` that is a complete JSON array:
+      the delivered deltas therefore hold a *syntactically complete document*
+      while the stream still died before its terminal event. muse exits **1**
+      after ten attempts with `run.terminal.failed` /
+      `model failed after 10 attempts: stream ended before terminal event`, and
+      `parse_output` used to return **success: true** with that document as the
+      answer. The cause was a single guard: `parse_output`'s first branch failed
+      a non-completed run only `and not full` — with text present it fell
+      straight through to `_direct_json(tail)` and returned before the terminal
+      state was ever consulted again.
+      BLAST RADIUS, measured in the two callers rather than assumed: Lane A was
+      safe by accident — `llm_client` short-circuits on `returncode != 0` and
+      never calls `parse_output`. The subagent executor was NOT: it documents
+      "exit code is evidence, never the verdict" and accepts a schema-valid
+      result from a non-zero exit with only an annotation, so a muse dispatch
+      that failed ten times would have had its salvaged fragment accepted as the
+      task's answer.
+      **LANDED (C8), AND THIS ROW IS NOW THE PROOF RATHER THAN THE RECORD.** The
+      `and not full` conjunct is gone: terminal state comes before salvaged
+      text, in one direction only — a recorded non-`completed` terminal fails
+      the run whatever parsed, while a MISSING terminal still parses (the
+      `success` row above is the guard on that half, and its cell is untouched).
+      So `success` flips **true → false**, the `data` cell is gone, and the row
+      now asserts muse's own terminal reason in `error_contains`. The two
+      `raw_contains` entries and `classify_failure: null` are deliberately
+      **unchanged** — the same bytes, the same unclassifiable transport failure,
+      a different verdict. The fix is in the adapter and nowhere else:
+      `utils/subagent_executor.py` is byte-identical, because the evidence that
+      condemns this run is `run.terminal.failed`, which only this adapter reads,
+      not the exit code several CLIs overload. `raw` stays the whole stream, so
+      Lane B lands this on rung 5 (`unparseable_result`), not rung 4 —
+      `tests/test_muse_terminal_state.py` drives the executor over these exact
+      bytes for both halves.
+    expect:
+      lane_status: {lane_a: runner_error, lane_b: unparseable_result}
+      success: false
+      error_contains:
+        - "Muse run failed"
+        - "model failed after 10 attempts: stream ended before terminal event"
+      raw_contains:
+        - "model failed after 10 attempts: stream ended before terminal event"
+        - '"terminal":"failed"'
+      classify_failure: null
+      salvage: answer  # exit 1, yet its deltas hold a complete array
+
+  exit-zero-failure:
+    not_applicable: >-
+      Measured on all six failure modes the rig can produce (401, 404, 400
+      context-length, a 200 carrying an error object, 500-forever, 429-forever):
+      muse exits **1** on every one of them, so the "still exiting 0" half of
+      this row has no producer at 0.1.0-R708.1 or at 1.4.3-R5018.1 and
+      `exit_zero_failure_markers` has nothing to declare. The one exit-0 run in
+      this set that produced no
+      answer is `ephemeral-only`, and it is not an exit-0 FAILURE: muse reached
+      `run.terminal.completed` legitimately and the model returned an empty
+      string. The tempting marker — the `task.lifecycle.failed` record — was
+      DISQUALIFIED by measurement, not by taste: at 0.1.0 `success.stdout.txt`
+      contained exactly one of those records too (a background reminder observer
+      that always failed against a stub), so any marker keyed on it would have
+      failed every green muse run in the fan-out. The 1.4.3 green capture has
+      none, but the rule stands: every failure already exits 1, and a marker on
+      a background task's failure would fail green runs again on any build whose
+      observer fails.
+
+  empty:
+    not_applicable: >-
+      Unreachable while muse runs at all. muse writes its workspace banner
+      (`muse: workspace root: … (cwd default)` and, at 1.4.3, an agent-delegation
+      line: 123 bytes) to stderr before the first HTTP request and emits
+      `runtime.command.accepted` on stdout immediately after, so the smallest
+      capture in this set is 16,215 bytes of stdout (17,057 at 0.1.0) and none
+      is smaller. Zero bytes on both channels would mean the
+      process was killed before it wrote a line — a harness artifact, not a CLI
+      behaviour — and manufacturing one with `timeout(1)` is the zero-byte-hang
+      trap §6 step 3 forbids. The parser's empty branch is still covered, by
+      unit assertion in test_provider_muse.py.

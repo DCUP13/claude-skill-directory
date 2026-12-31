@@ -1,0 +1,1893 @@
+# The redirection matrix — Phase 1 spike output, provenance-tagged (C3).
+#
+# This repo already has a vocabulary for "how much do we actually know":
+# hosts/capabilities.yaml tags every field verified / documented / unknown and never
+# lets a `documented`-only value select the non-conservative path. The same
+# discipline applies here — except that, unlike that file, **every row below was
+# measured**, on 2026-08-14, by running the real binary against a local HTTP stub
+# with the argv the product's own adapter built (`get_provider(<name>)
+# .build_command(prompt, model)`). Nothing here is inference from documentation.
+#
+# A row that cannot be verified is NOT a failure of the plan — it drops to the
+# fake-binary lane (C5), which is exactly where it sits today. The matrix is
+# checked in so what the suite covers is legible without reading the Dockerfile.
+#
+# ---------------------------------------------------------------------------
+# HOW THE SPIKE CHANGED THE PLAN'S EXPECTATIONS
+#
+#   plan said        measured        rows
+#   ---------------  --------------  ----------------------------------------
+#   verified         verified        codex, muse
+#   documented       verified        claude-code, aider, goose, opencode,
+#                                    gemini, cline, kilocode
+#   unknown          VERIFIED        pi      <- the plan's one open row, closed
+#   none expected    VERIFIED        grok    <- a documented custom-endpoint mode
+#   none expected    none            cursor-agent, agy
+#
+# Net: 11 of 13 rows reach the provider lane, against a plan whose go/no-go was
+# five. Not one `documented` guess turned out to be wrong, and both surprises went
+# our way. The practical consequence is that the fake-binary lane's roster
+# collapses to {cursor-agent, agy} — and cursor-agent is already one of
+# mock_llm.py's six identities, so only `agy` ever needs C5's five mock parts.
+#
+# THREE FINDINGS THAT ARE STUB REQUIREMENTS, NOT CLI TRIVIA. Each one presented
+# as "redirection does not work" before it was diagnosed:
+#   * QUERY STRINGS. claude-code posts /v1/messages?beta=true and gemini signals
+#     streaming with ?alt=sse. A route table matching the raw target 501s both.
+#   * SSE TERMINATION. HTTP/1.1 with no Content-Length and no chunked framing has
+#     no defined end: claude-code retried 16 times over 90 s writing zero bytes.
+#   * `data: [DONE]` IS AN OPENAI-ISM. gemini-cli JSON.parses every frame and dies
+#     with `Unexpected token 'D'`, so the sentinel is per-surface, not global.
+#
+# AND ONE ABOUT TURN COUNTS: claude-code, opencode, kilocode and goose each fire a
+# SESSION-TITLE completion before the real turn, tool-free and on the SAME model —
+# so C4's "one non-tool message ends the run" is true of the *run* but the turn
+# count is 2-3, not 1, and `has_tools` is the only discriminator. muse is the
+# outlier at 17 (four parallel background reminder tasks, not retries).
+#
+# PHASE 3 CORRECTION, measured with a prompt-logging stub against all 11 rows:
+# it is FIVE CLIs, not four. `grok` fires one too ("You are tasked with generating
+# the session title.") and — unlike the other four — IT CARRIES TOOLS, so
+# `has_tools` separates four of the five and not the fifth. muse's extra requests
+# are "reminder observer" tasks and need answering as well. The discriminator that
+# works on all of them is the instruction's own text, which is what
+# tests/fixtures/e2e/scenarios/container_full_chain.yaml anchors on.
+#
+# AND ONE ABOUT PROMPT SHAPE, which decides how every scenario pattern is written:
+# EVERY redirected CLI wraps our prompt inside its own system prompt, so the text a
+# stub extracts starts with the CLI's preamble, not ours. A pattern anchored with
+# `^` on our first line matches on the fake-binary lane and matches NOTHING here.
+# Worse, a session-title call QUOTES the prompt it is titling (goose's carries ours
+# in full), so a product pattern without a negative lookahead answers the title
+# request with that phase's document.
+#
+# WRAPPER CONTRACT. tests/container/wrapper.py reads these keys per row:
+#   binary           the executable name, when it differs from the provider id
+#                    (`claude` -> `claude-code`). argv[0] gives the wrapper the
+#                    binary; the row and home_seed/<id>/ are keyed by the id.
+#   credential_vars  variable NAMES set to the per-exec fake stub session key
+#   base_url_vars    variable NAME -> template ({base_url} substituted per exec)
+#   config_files     path under the per-invocation root -> file body template
+#   config_roots     variable NAME -> path under the per-invocation root
+#   env_extra        static variables the CLI needs. THESE CANNOT COME FROM THE
+#                    IMAGE: the wrapper rebuilds the child environment from
+#                    scratch and carries over only PATH/TERM/LANG/LC_ALL/TZ and
+#                    MLLM_*, so an image-wide CLINE_NO_AUTO_UPDATE=1 reaches the
+#                    build and the entrypoint but never the CLI it was set for —
+#                    leaving C9's verified pins silently un-held at run time.
+#                    `{home}` in a value is replaced by the per-invocation root,
+#                    for a variable that must name it (Junie's -Duser.home).
+#   argv_inject      {after_token, args} for a CLI whose ONLY override is argv
+#   root_key_var     a variable whose inherited value keys a SHARED root: every
+#                    invocation the caller gave the same value reuses it (Hermes:
+#                    `chat` and the adapter's `gateway stop` share HERMES_HOME)
+#   root_hold_while  a file under the root whose presence after the child exits
+#                    keeps the root (Hermes's daemon `gateway.pid`)
+#   session_prefix   whether a /s/<exec-id>/v1 base URL still works
+# NO VALUES APPEAR IN THIS FILE. Every credential is a template the wrapper fills
+# with a string that is meaningful on 127.0.0.1 and worthless anywhere else.
+#
+# GRADER CONTRACT, one key, read by tests/container/harness.py and by nothing in
+# the image:
+#   tool_artifacts   globs this CLI writes into the WORKSPACE that are the
+#                    vendor tool's own cache rather than a product write (today:
+#                    aider's repo map). `harness.tool_artifact_paths` forgives
+#                    them only on a row whose own fan-out names this CLI, and
+#                    never over a path that row declares as an editable
+#                    artifact. Distinct from `harness.workflow_bookkeeping`,
+#                    which is THIS product's record-keeping.
+#
+# ---------------------------------------------------------------------------
+# THE SHARED CHAIN WRITE RUNNER IS `opencode`, ON EVERY ROW THAT NAMES ONE.
+# The 13 rows below whose adapter declares no `agent-write` profile dispatch the
+# chain lane's write batches through one shared helper, and that helper is
+# opencode: it declares `agent-write`, its profile is the application-level
+# `--agent build` so it spawns NO sandbox, and it is already a `lane: provider`
+# row here — which is what keeps the named-runner-is-itself-a-redirected-row
+# guard in `test_redirect_matrix_claims.py` true without a carve-out. The helper
+# used to be codex, and could not stay: codex's `agent-write` renders
+# `--sandbox workspace-write`, which needs an unprivileged user namespace that
+# this host's AppArmor policy and Docker's default seccomp profile each deny, so
+# every borrowed write batch was refused with `reason_code: sandbox_unavailable`
+# before a child ever started.
+#
+# CONSEQUENCE FOR THE MEASURED NUMBERS, STATED ONCE HERE: every `chain_s` cell in
+# this file was measured with CODEX writing. For the 13 repointed rows those
+# cells — and the `chain_row_timeout_s` derived from each — are therefore STALE,
+# pending the re-seed capture pass that re-records them. opencode fires a
+# session-title completion per exec, so they are expected to move up, not down.
+# Nothing has been edited to a prediction: the numbers stay exactly as measured
+# until a capture pass replaces them.
+# ---------------------------------------------------------------------------
+
+version: 1
+measured_on: "2026-08-14"
+measured_against: "scratchpad spike stub (3 surfaces, canned answer, total logging)"
+
+clis:
+
+  # -------------------------------------------------------------------------
+  - cli: codex
+    provenance: verified
+    lane: provider
+    # CHAIN ROW ONLY. With the 13 helper rows repointed to opencode, codex is the
+    # one row whose effective write runner still returns a non-`None`
+    # `sandbox_probe_command('agent-write')`, and this host cannot satisfy it.
+    # The row still RUNS: its write batches are refused with
+    # `reason_code: sandbox_unavailable`, `harness.row_outcome` classifies the row
+    # `sandbox-skip` from those batch records, and the test side turns that into a
+    # STRICT, TYPED xfail licensed by an in-image `sandbox_verdict('agent-write')`
+    # probe re-measured every run. Never a `pytest.skip` — a row that never
+    # executes can never announce that its blocker lifted — and never a bare red.
+    sandbox_skip_when: userns-unavailable
+    surface: responses
+    mechanism: "$CODEX_HOME/config.toml [model_providers.stub] + env_key"
+    model_arg: "gpt-5.5"
+    session_prefix: true
+    config_roots:
+      # $CODEX_HOME is read AHEAD of $HOME, and the directory must EXIST: codex
+      # exits 1 with "CODEX_HOME points to ... but that path does not exist".
+      CODEX_HOME: ".codex"
+    credential_vars: [STUB_API_KEY]
+    seed_files: [".codex/config.toml", ".codex/auth.json"]
+    http_log:
+      - {method: POST, path: /v1/responses, stream: true}
+    turns: 1
+    terminates_on_text: true
+    startup_s: 0.021
+    first_call_s: 0.177
+    turn_s: 0.470
+    row_timeout_s: 300
+    # Phase 3 measurement: `full --quick --yes --exec-subagents` +
+    # `ask` + `status`, one green run, wall clock including container
+    # start and the workspace seed.
+    chain_s: 119.3
+    chain_row_timeout_s: 600
+    version_measured: "0.146.0"
+    help_invocation: "codex exec --help"
+    version_offline: true
+    notes: >
+      TWO TRAPS, both measured. (1) A RELATIVE $HOME is silently useless: codex
+      resolves ~/.codex against it, finds no config, and goes straight to the real
+      api.openai.com — which looks exactly like "redirection does not work". (2) On
+      the DEFAULT provider codex now prefers a WebSocket transport
+      (wss://api.openai.com/v1/responses) and only falls back to HTTPS after five
+      retries; a custom base_url avoids that transport entirely.
+      Also: `codex exec` refuses a cwd that is neither a git repo nor trusted
+      ("Not inside a trusted directory and --skip-git-repo-check was not
+      specified") — satisfied by seed_workspace.py's git init, which answers the
+      open C6c cell about an untrusted cwd.
+
+  # -------------------------------------------------------------------------
+  - cli: aider
+    provenance: verified
+    lane: provider
+    # CHAIN ROW ONLY. This CLI's adapter declares no `agent-write` profile, so
+    # the executor's runner is a second binary: the shared helper `opencode`,
+    # which writes without spawning a sandbox where codex could not (header).
+    # It is DECLARED here rather than tolerated: the per-row single-CLI
+    # assertion compares the call log against {cli} u {this} in both directions,
+    # and a plain-CI test cross-checks this key against the adapters' own
+    # `agent_profiles` so the two cannot drift.
+    chain_write_runner: opencode
+    surface: chat
+    mechanism: "OPENAI_API_BASE + an openai/<id> litellm spec on --model (env only)"
+    model_arg: "openai/stub-model"
+    session_prefix: true
+    base_url_vars:
+      OPENAI_API_BASE: "{base_url}"
+    credential_vars: [OPENAI_API_KEY]     # litellm refuses to start without one
+    seed_files: []
+    # THE REPO MAP, and it lands in the WORKSPACE rather than in this row's
+    # per-invocation home. aider builds a tags cache of the tree it is pointed
+    # at on every invocation and writes it to
+    # `<cwd>/.aider.tags.cache.v4/cache.db` -- so on the host lane it lands in
+    # `/work/sample-project`, inside the SHA census the write rows are graded
+    # on. Measured on four bundles: it appears on every row aider runs on
+    # (`runs/20260922T084502Z` codex-ask / codex-review-plan / codex-full /
+    # codex-apply-executor, where aider is in codex's fan-out, and
+    # `runs/20260920T105458Z` + `runs/20260921T224840Z` chain-aider) and on no
+    # other row in any of them. On 2026-09-22 it was the ENTIRE census delta of
+    # `codex-apply-executor` and failed that row with
+    # `bytes moved on a row declared 'clean-failure'`.
+    #
+    # Declared here, not tolerated in the grader: `harness.tool_artifact_paths`
+    # forgives these globs only on a row whose own fan-out names this CLI, and
+    # never over a path the row declares as its own editable artifact. It is a
+    # narrow, per-CLI statement about what a VENDOR's binary does -- NOT the
+    # workflow's own bookkeeping, which is `harness.workflow_bookkeeping` and a
+    # separate category.
+    #
+    # The cache version is spelled out because it was measured, the way every
+    # other pin in this file is: aider bumping to a `v5` directory turns these
+    # rows red naming the new path, which is the re-measurement this matrix
+    # exists to force. A `v*` wildcard would absorb it silently.
+    tool_artifacts:
+      - ".aider.tags.cache.v4/**"
+    http_log:
+      # THE ONE NON-STREAMING ROW: --no-stream is in the adapter's own argv, so the
+      # stub's single-body chat shape is load-bearing here, not decorative.
+      - {method: POST, path: /v1/chat/completions, stream: false}
+    turns: 1
+    terminates_on_text: true
+    startup_s: 0.377
+    first_call_s: 2.257
+    turn_s: 2.867
+    row_timeout_s: 300
+    # Phase 3 measurement: `full --quick --yes --exec-subagents` +
+    # `ask` + `status`, one green run, wall clock including container
+    # start and the workspace seed.
+    chain_s: 111.9
+    chain_row_timeout_s: 600
+    version_measured: "0.86.2"
+    help_invocation: "aider --help"
+    version_offline: true
+    egress_beyond_stub:
+      # SPELLED AS A HOSTNAME, because a5's second half matches this list with
+      # `endswith`. The previous value was an IP range carrying the hostname in a
+      # parenthetical, so it matched nothing and graded nothing -- a declaration
+      # that looked like coverage and was not. The addresses observed were
+      # 185.199.108-111.133; they belong in this comment, where they cannot
+      # pretend to be a matcher.
+      hosts: ["raw.githubusercontent.com"]
+      fatal_when_blocked: false          # actually FASTER blocked: 2.06 s vs 2.87 s
+      # PERMITTED on the credentialed live lane, and that is a policy statement
+      # this field does not make: `hosts` is the FACTUAL list of what the row
+      # reaches past the stub. Which of them are tolerated lives in
+      # ALLOWED_EGRESS (tests/test_container_live_provider.py), which adds this
+      # name to the resolver's allowlist and then asserts it was answered. What
+      # is fetched is litellm's model cost map -- pricing and context windows,
+      # not an updater and not telemetry.
+    container_status: green
+    container_note: >
+      Green only after a wrapper fix, and the failure was worth the trip.
+      AiderProvider.get_env() sets COLUMNS=10000 precisely to stop aider
+      hard-wrapping its output; the wrapper's scrub dropped it (not in the
+      carry-over allowlist), aider wrapped at ~78 columns, and the JSON document
+      it printed came back with RAW NEWLINES INSIDE ITS STRING VALUES — invalid
+      JSON, surfaced three layers up as the uninformative "No JSON found in aider
+      output". Dropping what the product's own adapter deliberately sets means the
+      container tests a configuration the product never ships.
+      tests/test_wrapper_env_contract.py now asserts every adapter's get_env()
+      keys survive the scrub, so the next adapter to add one fails a test instead
+      of being silently scrubbed.
+    notes: >
+      The reply carries no '► **ANSWER**' marker: aider emits it only when the
+      response has reasoning content, so a plain stub answer takes
+      AiderProvider.parse_output's FALLBACK branch and never its primary one. To
+      cover the marker path the stub must emit reasoning_content — otherwise
+      aider's primary parser is untested in the image.
+
+  # -------------------------------------------------------------------------
+  - cli: goose
+    provenance: verified
+    lane: provider
+    # CHAIN ROW ONLY. This CLI's adapter declares no `agent-write` profile, so
+    # the executor's runner is a second binary: the shared helper `opencode`,
+    # which writes without spawning a sandbox where codex could not (header).
+    # It is DECLARED here rather than tolerated: the per-row single-CLI
+    # assertion compares the call log against {cli} u {this} in both directions,
+    # and a plain-CI test cross-checks this key against the adapters' own
+    # `agent_profiles` so the two cannot drift.
+    chain_write_runner: opencode
+    surface: chat
+    mechanism: "GOOSE_PROVIDER=openai + OPENAI_BASE_URL (env only)"
+    model_arg: "openai/stub-model"
+    session_prefix: true
+    base_url_vars:
+      OPENAI_BASE_URL: "{base_url}"
+    credential_vars: [OPENAI_API_KEY]
+    env_extra:
+      GOOSE_PROVIDER: "openai"
+      GOOSE_DISABLE_KEYRING: "1"
+    seed_files: []
+    http_log:
+      - {method: GET,  path: /v1/models,           stream: false}
+      - {method: POST, path: /v1/chat/completions, stream: true, has_tools: false,
+         note: "SESSION-TITLE call — see notes"}
+      - {method: POST, path: /v1/chat/completions, stream: true, has_tools: true}
+    turns: 3
+    terminates_on_text: true
+    startup_s: 0.005
+    first_call_s: 0.057
+    turn_s: 0.161
+    row_timeout_s: 300
+    # Phase 3 measurement: `full --quick --yes --exec-subagents` +
+    # `ask` + `status`, one green run, wall clock including container
+    # start and the workspace seed.
+    chain_s: 99.2
+    chain_row_timeout_s: 600
+    version_measured: "1.41.0"
+    help_invocation: "goose run --help"   # top-level --help lists subcommands only
+    version_offline: true
+    egress_beyond_stub: {hosts: [], fatal_when_blocked: false}
+    notes: >
+      THE LANE-DECIDING NUMBER IS 3, NOT 25. The plan flagged goose as the row most
+      likely to loop: it ships developer tools and the adapter passes --max-turns 25.
+      Measured across four independent runs, goose accepts a tool-free answer as
+      final on iteration 1 and never approaches the ceiling. C4's precondition holds.
+      THE TRAP FOR PHASE 3: one of the two completions is a SESSION-TITLE request
+      with a completely different system prompt ("Generate a short title (four words
+      or less)...", user text wrapped in ---BEGIN USER MESSAGES---). It fires even
+      under --no-session and GOOSE_DISABLE_SESSION_NAMING=1 does NOT suppress it.
+      Under `on_unmatched: fail` this call fails EVERY goose row unless
+      container_full_chain.yaml carries a pattern for it — and it is why a naive
+      per-session turn counter would hand goose's real turn the second fixture.
+
+  # -------------------------------------------------------------------------
+  - cli: cline
+    provenance: verified
+    lane: provider
+    # CHAIN ROW ONLY. This CLI's adapter declares no `agent-write` profile, so
+    # the executor's runner is a second binary: the shared helper `opencode`,
+    # which writes without spawning a sandbox where codex could not (header).
+    # It is DECLARED here rather than tolerated: the per-row single-CLI
+    # assertion compares the call log against {cli} u {this} in both directions,
+    # and a plain-CI test cross-checks this key against the adapters' own
+    # `agent_profiles` so the two cannot drift.
+    chain_write_runner: opencode
+    surface: chat
+    mechanism: "~/.cline/data/settings/providers.json -> openai-compatible.settings.baseUrl (NO env var exists)"
+    model_arg: "openai/stub-model"
+    session_prefix: true
+    seed_files: [".cline/data/settings/providers.json"]
+    seed_recipe: "cline auth -p openai -b <base_url> -k <fake> -m stub-model"
+    env_extra:
+      CLINE_NO_AUTO_UPDATE: "1"
+    egress_beyond_stub:
+      # MEASURED ON THE CREDENTIALED LIVE LANE (2026-08-19), which is the only
+      # lane that can see this at all: the provider lane is `--network none`,
+      # where a call-home is a connection error rather than a fact. cline 3.0.55
+      # queried BOTH of these on a run where `CLINE_NO_AUTO_UPDATE=1` (this row's
+      # own, plus the image's) and `DO_NOT_TRACK=1` were present in the resolved
+      # env and asserted by name. `data.cline.bot` is its analytics sink and
+      # `otel.cline.bot` its OTLP one.
+      #
+      # THERE IS NO THIRD OPT-OUT TO TRY. The only UPDATE/TELEMETRY/TRACK-shaped
+      # name in the 3.0.55 tree is CLINE_NO_AUTO_UPDATE itself, and the bundle
+      # carries posthog and sentry.io clients beside it. So configuration cannot
+      # silence these, exactly as with cursor-agent's statsig and sentry calls,
+      # and the DNS allowlist is the control that actually holds: the resolver
+      # returns NXDOMAIN, the run is unaffected, and `test_a5_egress` FAILS the
+      # row if either name is ever ANSWERED. On a user's own machine there is no
+      # such allowlist and these requests do go out — a product fact worth
+      # knowing, not a lane defect. Re-check on the next version bump.
+      hosts: ["data.cline.bot", "otel.cline.bot"]
+      opt_out_vars: ["CLINE_NO_AUTO_UPDATE", "DO_NOT_TRACK"]
+      fatal_when_blocked: false
+    http_log:
+      - {method: POST, path: /v1/chat/completions, stream: true, has_tools: true}
+    turns: 1
+    terminates_on_text: true
+    startup_s: 0.959
+    startup_s_egress_blocked: 8.66
+    first_call_s: 0.759
+    turn_s: 1.448
+    turn_s_egress_blocked: 8.97          # ~7.5 s of blocked-egress wait, EVERY invocation
+    row_timeout_s: 600                   # sized for the blocked-egress penalty, not the fast path
+    # Phase 3 measurement: `full --quick --yes --exec-subagents` +
+    # `ask` + `status`, one green run, wall clock including container
+    # start and the workspace seed.
+    chain_s: 106.8
+    chain_row_timeout_s: 600
+    version_measured: "3.0.55"
+    help_invocation: "cline --help"      # `cline auth --help` for -b/--baseurl
+    version_offline: false
+    container_status: green
+    container_note: >
+      Green only after the seed template was replaced with the shape cline itself
+      writes. A HAND-WRITTEN config was silently ignored: the real file carries a
+      `providers` wrapper key plus `version`, `lastUsedProvider` and a
+      `settings.provider` field, none of which the spike's one-line summary
+      captured. cline then fell back to a default endpoint and reported
+      `ConnectionRefused` with ZERO stub requests — which reads exactly like a
+      broken redirect and is nothing of the kind.
+      THE RULE THIS ROW ESTABLISHES: generate a seed template with the CLI's own
+      command (`cline auth -p openai -b <url> -k <key> -m <model>`) and commit
+      what it wrote, with the values templated out. Do not hand-write a config
+      shape from a prose description of it.
+    notes: >
+      CLINE SELF-UPDATED THE INSTALLED PACKAGE MID-SPIKE (3.0.39 -> 3.0.55, global
+      node_modules rewritten while a probe ran; that run hung to the cap). C9's pin is
+      NOT honoured unless the auto-update is disabled. CLINE_NO_AUTO_UPDATE=1 cuts
+      run-time connects from ~10 to 2 but removes neither the telemetry call nor the
+      blocked-egress delay — `--network none` is what actually settles it, at the cost
+      of the ~7.5 s this row's timeout is sized for.
+      cline also spawns a BACKGROUND HUB DAEMON that can outlive the run. One
+      container per row makes that safe by construction; a shared container would not.
+
+  # -------------------------------------------------------------------------
+  - cli: qwen-code
+    provenance: verified
+    lane: provider
+    # id != binary (§8.1's one such pair in this plan besides claude-code). The
+    # row id MUST be the registry key or test_redirect_matrix_claims.py fails at
+    # COLLECTION with "no built-in adapter"; the binary key is what the wrapper
+    # resolves through BINARY_TO_CLI to find homes/<id> and home_seed/<id>/.
+    binary: qwen
+    # CHAIN ROW ONLY. qwen-code declares no `agent-write` profile -- it is
+    # `(generate,)` only, like every adapter harness-expansion.md adds -- so the
+    # executor's runner is a second binary and is DECLARED rather than tolerated.
+    # That binary is the shared helper `opencode`, which writes without spawning
+    # a sandbox where codex could not (header).
+    chain_write_runner: opencode
+    surface: chat
+    mechanism: "OPENAI_BASE_URL/OPENAI_API_KEY/OPENAI_MODEL trio drives the generic OpenAI backend; QWEN_HOME relocates every write"
+    # MUST equal env_extra.OPENAI_MODEL below, byte for byte. `-m` WINS over
+    # OPENAI_MODEL (measured), so a drift between the two would have the flag
+    # override the variable and `test_the_stub_saw_only_this_row_s_model` would
+    # grade a value that never reached the wire.
+    model_arg: "stub-model"
+    # MEASURED (§7 step 4), all three forms: qwen appends `/chat/completions` to
+    # OPENAI_BASE_URL VERBATIM and adds no version segment of its own, so a
+    # session-prefixed base arrives intact as
+    # `/s/<exec-id>/v1/chat/completions`. Full, not `partial` -- there is no
+    # catalog GET to keep the prefix off.
+    session_prefix: true
+    config_roots:
+      # NOT $HOME/.qwen and NOT a HOME redirect: QWEN_HOME replaces the
+      # `.qwen` directory itself, and `$HOME/.qwen` is then never created.
+      QWEN_HOME: ".qwen"
+    base_url_vars:
+      # The `/v1` is load-bearing: qwen adds none of its own.
+      OPENAI_BASE_URL: "{base_url}"
+    credential_vars: [OPENAI_API_KEY]
+    env_extra:
+      OPENAI_MODEL: "stub-model"
+      # The adapter sets these three; the image sets them ENV-wide too, but
+      # build_child_env starts from scratch and carries over only the
+      # allowlist, so the per-CLI copies are what actually reach the CLI.
+      QWEN_TELEMETRY_ENABLED: "false"
+      QWEN_USAGE_STATISTICS_ENABLED: "false"
+      QWEN_CODE_SKIP_UPDATE_CHECK_ONCE: "1"
+    # The env trio needs no config file at all: it drives the CLI with no auth
+    # step and no settings.json, measured. (`--auth-type openai` exists as an
+    # explicit selector but the trio alone was measured sufficient.)
+    seed_files: []
+    # MEASURED: one completion POST per clean dispatch, streamed, with a full
+    # `tools` array -- qwen advertises tools to the model even in headless mode,
+    # which is precisely why `--max-tool-calls 0` is in the shipped argv. No
+    # catalog GET is issued at any point.
+    http_log:
+      - {method: POST, path: /v1/chat/completions, stream: true, has_tools: true}
+    turns: 1
+    terminates_on_text: true
+    row_timeout_s: 300
+    chain_row_timeout_s: 600
+    version_measured: "0.21.13"
+    # NOT `qwen --help`, and the reason is a measurement rather than taste.
+    # FIVE of the flags this adapter emits -- --bare, --chat-recording,
+    # --max-session-turns, --max-tool-calls and --max-wall-time -- are HIDDEN
+    # options: real, accepted, and absent from `qwen --help`. Probing the visible
+    # help would report five permanently-MISSING options forever, which trains a
+    # reader to ignore the drift report.
+    #
+    # The `hidden_options` key is not the answer here either: its assertion runs
+    # a control first (`<binary> --bogus-flag --help` must FAIL, or "the binary
+    # accepts it" proves nothing), and qwen returns 0 for a bogus flag whenever
+    # --help is present -- so that assertion would be vacuous for this CLI, which
+    # is exactly what its control exists to catch.
+    #
+    # An unknown argument WITHOUT --help makes yargs dump the complete option
+    # list, deterministically (two runs byte-equal) and with a non-zero exit that
+    # seed_cli_surface.run_help already tolerates when there is text. So the
+    # drift probe reads the surface we actually depend on.
+    help_invocation: "qwen --mllm-force-full-help"
+    version_offline: true
+    notes: >
+      EXITS 0 ON EVERY API-ERROR CLASS -- 401, 404, 400-overflow and 500 alike
+      all produce rc=0, `subtype: "success"`, `is_error: false`, EMPTY stderr,
+      and an answer of "[API Error: <upstream text>]". So §6 step 3's two named
+      traps (errors on stdout with an empty stderr, and exit-0 failures)
+      coincide in one shape, and the adapter declares `[API Error:` as an
+      exit-zero failure marker, matched by SEARCH because the truncated-stream
+      shape puts it after ten characters of concatenated partial text.
+      `-o json` is the shipped mode rather than `stream-json`, whose `result`
+      record drops the `stats` block that corroborates the classification.
+      `--json-schema` is real (OQ2: inline, claude-code's spelling) but ends the
+      session on a TOOL CALL, which the committed stub deliberately never emits
+      -- so this lane cannot grade it, and its coverage is unit tests plus the
+      §7.4 live smoke. Growing the stub to emit a tool call would be rig growth.
+
+  # -------------------------------------------------------------------------
+  - cli: copilot
+    provenance: verified
+    lane: provider
+    # CHAIN ROW ONLY. copilot's adapter declares no `agent-write` profile (it is
+    # `(generate,)` only, like every adapter harness-expansion.md adds), so the
+    # executor's runner is a second binary and is DECLARED rather than tolerated.
+    # That binary is the shared helper `opencode`, which writes without spawning
+    # a sandbox where codex could not (header).
+    chain_write_runner: opencode
+    # OQ5 RESOLVED, on its preferred branch: `chat`, and
+    # COPILOT_PROVIDER_WIRE_API is NOT set. The `responses` wire was measured
+    # working against the COMMITTED stub too, so the fallback for a future
+    # reasoning-slug parser bug (copilot-cli#4196) is proven available without
+    # any rig growth -- it is simply not needed today.
+    surface: chat
+    mechanism: "COPILOT_PROVIDER_BASE_URL is the BYOK activation switch (+_TYPE/_API_KEY); no GitHub account, no PAT, no gh auth login"
+    # MUST equal env_extra's model surface below -- but note copilot's is a FLAG,
+    # not a variable: the adapter passes `--model`, which was measured to OVERRIDE
+    # COPILOT_MODEL. So the id `test_the_stub_saw_only_this_row_s_model` reads out
+    # of the request body comes from argv, and COPILOT_MODEL is stripped by
+    # get_remove_env rather than set here.
+    model_arg: "stub-model"
+    # MEASURED (§7 step 4), all three base-URL forms, resolving BOTH of the
+    # unknowns that stack for this CLI: the base URL is used VERBATIM and copilot
+    # appends exactly `/chat/completions` (never `/v1/chat/completions`), so the
+    # `/v1` belongs in the base and the feared `.../v1/v1/chat/completions` 404
+    # cannot occur. Full, not `partial` -- copilot fetches NO catalog at all.
+    session_prefix: true
+    config_roots:
+      # Config and state only. This deliberately does NOT cover the 209 MB
+      # self-extracted package cache: COPILOT_HOME does not relocate it
+      # (measured), XDG_CACHE_HOME does, and the image pre-warms that at build
+      # time into an exec-capable /opt path -- see the Dockerfile.
+      COPILOT_HOME: ".copilot"
+    base_url_vars:
+      # The `/v1` is load-bearing: copilot adds no version segment of its own.
+      COPILOT_PROVIDER_BASE_URL: "{base_url}"
+    credential_vars: [COPILOT_PROVIDER_API_KEY]
+    env_extra:
+      COPILOT_PROVIDER_TYPE: "openai"
+      # Measured NOT to block the BYOK provider call, despite the vendor doc's
+      # "requires a local model provider" wording. It disables GitHub auth,
+      # telemetry, web tools, the GitHub MCP server and auto-update.
+      COPILOT_OFFLINE: "true"
+      COPILOT_AUTO_UPDATE: "false"
+      # The pinned token pair, at the adapter's conservative floor. The stub has
+      # no real context window, so pinning the floor keeps the row's env and its
+      # argv deterministic rather than tracking a catalog.
+      COPILOT_PROVIDER_MAX_PROMPT_TOKENS: "32000"
+      COPILOT_PROVIDER_MAX_OUTPUT_TOKENS: "8000"
+      # THE ROW WOULD NOT START WITHOUT THIS LINE, and the reason is not obvious
+      # from any error it produces. The `copilot` npm entry point is a LOADER: on
+      # first run it self-extracts a 209 MB platform package into
+      # $XDG_CACHE_HOME and executes from there. `build_child_env` points
+      # XDG_CACHE_HOME at the per-invocation root (wrapper.py step 3), which is a
+      # --tmpfs mount, and Docker's tmpfs default is NOEXEC -- so copilot dies
+      # with `Native addon "runtime" not found ... failed to map segment from
+      # shared object`, which reads like a broken install rather than a mount
+      # option. COPILOT_HOME does NOT relocate that cache (measured); only this
+      # variable does. The image pre-warms the path at build time, so pointing at
+      # it here also removes a 209 MB extraction from every single spawn.
+      # `env_extra` is applied AFTER step 3, which is what lets it win.
+      XDG_CACHE_HOME: "/opt/mllm/copilot-cache"
+    # The BYOK env family needs no config file: COPILOT_PROVIDER_BASE_URL alone
+    # activates the mode, and there is no trust prompt in `-p` mode.
+    seed_files: []
+    # MEASURED: exactly ONE completion POST per clean dispatch and NO catalog GET
+    # at any point, so `test_the_stub_saw_only_this_row_s_model` sees exactly one
+    # id. `stream: false` because the adapter ships `--stream off`; a full `tools`
+    # array rides every request regardless, since copilot advertises tools to the
+    # model even at §6.5 tier 1 (which is why the tier is a claim about OUR flags
+    # and the filesystem canary is the claim about the child).
+    http_log:
+      - {method: POST, path: /v1/chat/completions, stream: false, has_tools: true}
+    turns: 1
+    terminates_on_text: true
+    # copilot's own retry chain is UNBOUNDED where a backend sends `Retry-After`
+    # (measured: ~61/71/68/66 s gaps, a chain past 300 s) and it exposes no knob
+    # to shorten it, so this outer bound is the only one there is.
+    row_timeout_s: 300
+    chain_row_timeout_s: 600
+    version_measured: "1.0.80"
+    help_invocation: "copilot --help"
+    version_offline: true
+    notes: >
+      BYOK needs NO GitHub account: COPILOT_PROVIDER_BASE_URL is the activation
+      switch and GitHub's own docs say authentication is not required in this
+      mode. The seat path is stripped rather than configured
+      (COPILOT_GITHUB_TOKEN/GH_TOKEN/GITHUB_TOKEN), and so is COPILOT_ALLOW_ALL,
+      which is the env twin of --allow-all-tools and would widen the §6.5 tier
+      with no argv change at all. Errors arrive as a `session.error` JSONL record
+      ON STDOUT with stderr at 0 bytes; the one exit-0 failure shape (an empty
+      provider 200) carries no error text anywhere and is detected structurally
+      in parse_output rather than by a marker.
+
+  - cli: kimi
+    provenance: verified
+    lane: provider
+    # CHAIN ROW ONLY. kimi's adapter declares no `agent-write` profile (it is
+    # `(generate,)` only, like every adapter harness-expansion.md adds), so the
+    # executor's runner is a second binary and is DECLARED rather than tolerated.
+    # That binary is the shared helper `opencode`, which writes without spawning
+    # a sandbox where codex could not (header).
+    chain_write_runner: opencode
+    surface: chat
+    mechanism: "KIMI_MODEL_* env family synthesizes one provider+model under the fixed ids __kimi_env__/__kimi_env_model__; KIMI_CODE_HOME isolates every write"
+    # MUST equal env_extra.KIMI_MODEL_NAME below, byte for byte: that variable is
+    # the ONLY place the slug exists. `kimi -m <slug>` is a hard failure
+    # ("Model ... is not configured in config.toml"), so no model token ever
+    # reaches argv and `test_the_stub_saw_only_this_row_s_model` reads the id out
+    # of the request body that this variable produced.
+    model_arg: "stub-model"
+    # MEASURED (§7 step 4), not assumed: kimi appends `/chat/completions` to the
+    # base URL VERBATIM and inserts no version segment of its own, so a
+    # session-prefixed base arrives intact as `/s/<exec-id>/v1/chat/completions`.
+    # Full, not `partial` — there is no catalog GET to keep the prefix off.
+    session_prefix: true
+    config_roots:
+      KIMI_CODE_HOME: ".kimi-code"
+    base_url_vars:
+      # The `/v1` is load-bearing: kimi adds none of its own.
+      KIMI_MODEL_BASE_URL: "{base_url}"
+    credential_vars: [KIMI_MODEL_API_KEY]
+    env_extra:
+      # The enable switch. With no member of the family set, `kimi provider list
+      # --json` returns empty and the CLI silently reverts to its config-file
+      # route -- so a partial set is a run on somebody else's credential, not a
+      # degraded one.
+      KIMI_MODEL_NAME: "stub-model"
+      KIMI_MODEL_PROVIDER_TYPE: "openai"
+      # The pinned output ceiling. kimi otherwise asks for 131072 output tokens
+      # on every call; a capped upstream rejects that outright rather than
+      # clamping it (measured live: "Requested maximum tokens of 131072 exceeds
+      # the maximum output tokens limit: 102400"). Pinned here as well as in
+      # get_env so the container row runs the configuration the product ships.
+      KIMI_MODEL_MAX_TOKENS: "8192"
+      # The pinned retry knob. Without it a 5xx row would make TEN completion
+      # POSTs over ~145 s inside one dispatch instead of one, blowing both the
+      # row timeout and the single-request expectation in http_log below.
+      KIMI_LOOP_MAX_ATTEMPTS_PER_STEP: "1"
+      # The image sets these two ENV-wide, but build_child_env starts from
+      # scratch and carries over only the allowlist, so the per-CLI copies are
+      # what actually reach the CLI.
+      KIMI_CODE_NO_AUTO_UPDATE: "1"
+      KIMI_DISABLE_TELEMETRY: "1"
+    # The env family needs no config file at all: it is the only path that reads
+    # process.env, and it writes nothing of its own (the config.toml
+    # `[providers.<n>.env]` sub-table merely NAMES variables and is not a
+    # shell-env reader).
+    seed_files: []
+    # MEASURED: one completion POST per clean dispatch, `stream: true` always,
+    # and a full `tools` array on every request -- kimi advertises tools to the
+    # model even in `-p` mode. No catalog GET is issued at any point.
+    http_log:
+      - {method: POST, path: /v1/chat/completions, stream: true, has_tools: true}
+    turns: 1
+    terminates_on_text: true
+    row_timeout_s: 300
+    chain_row_timeout_s: 600
+    version_measured: "0.36.1"
+    help_invocation: "kimi --help"
+    version_offline: true
+    notes: >
+      Plain KIMI_API_KEY does NOTHING -- verified inert on its own. The
+      KIMI_MODEL_* family is the only path that reads process.env.
+      Assistant text is on stdout and stderr is EXACTLY 0 bytes on success,
+      carrying one classified `error: failed to run prompt: <class>: <detail>`
+      line on every failure; the exit code is authoritative in every shape (0
+      success, 1 failure), so the adapter declares no exit-zero markers.
+      The trailing `session.resume_hint` record also carries a `content` key,
+      which is why the parser filters on `role == "assistant"`.
+
+  - cli: kilocode
+    provenance: verified
+    lane: provider
+    # CHAIN ROW ONLY. This CLI's adapter declares no `agent-write` profile, so
+    # the executor's runner is a second binary: the shared helper `opencode`,
+    # which writes without spawning a sandbox where codex could not (header).
+    # It is DECLARED here rather than tolerated: the per-row single-CLI
+    # assertion compares the call log against {cli} u {this} in both directions,
+    # and a plain-CI test cross-checks this key against the adapters' own
+    # `agent_profiles` so the two cannot drift.
+    chain_write_runner: opencode
+    surface: chat
+    mechanism: "$HOME/.config/kilo/kilo.jsonc provider.<id> {npm: '@ai-sdk/openai-compatible', options.baseURL}"
+    model_arg: "stub/stub-model"
+    session_prefix: true
+    seed_files: [".config/kilo/kilo.jsonc"]
+    env_extra:
+      # THE TWO OPT-OUTS KILOCODE SHIPS, which until 2026-08-20 nothing set. The
+      # 2026-08-19 live row measured five call-home queries from this CLI —
+      # models.dev, us.i.posthog.com twice, the registry.npmjs.org + github.com
+      # update-check pair 6 ms apart, and api.kilo.ai — while the image's own
+      # step-8 ENV block covers `DO_NOT_TRACK` and cline's updater but neither of
+      # these, and this row's `env_extra` was empty. The names come from the
+      # 7.4.19 bundle itself, not from documentation:
+      #
+      #   KILO_DISABLE_AUTOUPDATE  is in the CLI's env schema beside
+      #                            KILO_ALWAYS_NOTIFY_UPDATE and
+      #                            KILO_DISABLE_PRUNE.
+      #   KILO_TELEMETRY_LEVEL     gates the PostHog client, and the gate is
+      #                            `level ? level === "all" : config.enabled` —
+      #                            so ANY value other than `all` disables it, and
+      #                            `off` is the one we set. The bundle's own
+      #                            description says the CLI "reads
+      #                            KILO_TELEMETRY_LEVEL once at spawn".
+      #
+      # THEIR HOME IS HERE and not in the Dockerfile, for the reason the wrapper
+      # contract at the top of this file states: wrapper.py rebuilds the child
+      # environment from scratch, so an image-wide ENV never reaches a CLI
+      # dispatched through it. The credentialed live lane inherits the image ENV
+      # directly and would have been covered either way; the provider and chain
+      # lanes would not.
+      #
+      # MEASURED AFTER, 2026-08-20, on the live row (green, 15.5 s): the DNS log
+      # went from six names to five — **us.i.posthog.com is gone** and nothing
+      # else moved. KILO_TELEMETRY_LEVEL does what its bundle says; the
+      # registry.npmjs.org + github.com update-check pair survives
+      # KILO_DISABLE_AUTOUPDATE, and models.dev and api.kilo.ai are untouched by
+      # either. Both stay set: one works, and the other is the shipped opt-out
+      # for the behaviour observed, so unsetting it would misreport the finding
+      # as "nobody tried". The residue is declared in REFUSED_EGRESS
+      # (tests/test_container_live_provider.py) with the same measurement, and
+      # the DNS allowlist is what actually refuses it.
+      KILO_DISABLE_AUTOUPDATE: "1"
+      KILO_TELEMETRY_LEVEL: "off"
+    http_log:
+      - {method: POST, path: /v1/chat/completions, stream: true, has_tools: false}
+      - {method: POST, path: /v1/chat/completions, stream: true, has_tools: true}
+    turns: 2
+    terminates_on_text: true
+    startup_s: 0.641
+    first_call_s: 1.904
+    turn_s: 4.311
+    row_timeout_s: 300
+    # Phase 3 measurement: `full --quick --yes --exec-subagents` +
+    # `ask` + `status`, one green run, wall clock including container
+    # start and the workspace seed.
+    chain_s: 117.9
+    chain_row_timeout_s: 600
+    version_measured: "7.4.19"
+    help_invocation: "kilocode run --help"
+    version_offline: true
+    notes: >
+      TURN COUNT DEPENDS ON EGRESS. On a fresh $HOME kilocode fetches the 3.6 MB
+      models.dev catalog; that fetch is best-effort (it still exits 0 unreachable),
+      but with the catalog missing a small no-tools pre-turn call falls back onto the
+      configured provider, so 1 request becomes 2. Under --network none the stub must
+      serve TWO POST /v1/chat/completions per exec, the first carrying no tools.
+
+  # -------------------------------------------------------------------------
+  - cli: pi
+    provenance: verified              # the plan's ONE `unknown` row, now closed
+    lane: provider
+    # CHAIN ROW ONLY. This CLI's adapter declares no `agent-write` profile, so
+    # the executor's runner is a second binary: the shared helper `opencode`,
+    # which writes without spawning a sandbox where codex could not (header).
+    # It is DECLARED here rather than tolerated: the per-row single-CLI
+    # assertion compares the call log against {cli} u {this} in both directions,
+    # and a plain-CI test cross-checks this key against the adapters' own
+    # `agent_profiles` so the two cannot drift.
+    chain_write_runner: opencode
+    surface: chat
+    mechanism: "$HOME/.pi/agent/models.json providers.<id> {baseUrl, api: openai-completions, apiKey, models[]}"
+    model_arg: "stub/stub-model"
+    session_prefix: true
+    config_roots:
+      # Reads PI_CODING_AGENT_DIR ahead of $HOME — the config-root trap again.
+      PI_CODING_AGENT_DIR: ".pi/agent"
+    credential_vars: [STUB_API_KEY]
+    seed_files: [".pi/agent/models.json"]
+    http_log:
+      - {method: POST, path: /v1/chat/completions, stream: true, has_tools: true}
+    # Re-measured 2026-09-25 under `--mode json` at 0.87.1 (plan §7, T7.10;
+    # tests/fixtures/pi/ `success` row, two containers): still ONE streamed
+    # completion carrying tools, no catalog fetch, no title turn. first_call_s is
+    # wrapper exec -> first POST from the call log and the stub's own log
+    # (0.241 / 0.282 s), turn_s the spawn-to-exit wall (0.33 / 0.38 s); json mode
+    # costs nothing measurable. startup_s was not re-measured and is 0.80.6's.
+    turns: 1
+    terminates_on_text: true
+    startup_s: 0.343
+    first_call_s: 0.241
+    turn_s: 0.330                     # still among the fastest rows measured
+    row_timeout_s: 300
+    # Phase 3 measurement: `full --quick --yes --exec-subagents` +
+    # `ask` + `status`, one green run, wall clock including container
+    # start and the workspace seed.
+    chain_s: 100.7
+    chain_row_timeout_s: 600
+    version_measured: "0.87.1"
+    help_invocation: "pi --help"
+    version_offline: true
+    notes: >
+      Fully documented in the shipped package (docs/models.md, docs/custom-provider.md),
+      so this is a first-class feature rather than a hack. providers.yaml's auth note
+      is correct but incomplete: it omits models.json, which is the only mechanism
+      carrying a base URL and therefore the one the container needs. `apiKey` must be
+      present even as a dummy: with it dropped, 0.87.1 refuses before any request
+      (`No API key found for stub.`, exit 1 — tests/fixtures/pi/ `preflight-no-key`).
+      Since 2026-09-25 the argv carries `--mode json`, so stdout is a JSONL event
+      stream (the answer is the last assistant `message_end`, and usage rides every
+      assistant message) rather than the bare answer text mode printed; the turn
+      count is unchanged.
+
+  # -------------------------------------------------------------------------
+  - cli: grok
+    provenance: verified              # the plan predicted `none expected`
+    lane: provider
+    # CHAIN ROW ONLY. This CLI's adapter declares no `agent-write` profile, so
+    # the executor's runner is a second binary: the shared helper `opencode`,
+    # which writes without spawning a sandbox where codex could not (header).
+    # It is DECLARED here rather than tolerated: the per-row single-CLI
+    # assertion compares the call log against {cli} u {this} in both directions,
+    # and a plain-CI test cross-checks this key against the adapters' own
+    # `agent_profiles` so the two cannot drift.
+    chain_write_runner: opencode
+    surface: chat
+    mechanism: "GROK_MODELS_BASE_URL + XAI_API_KEY (a documented custom-endpoint mode)"
+    # WRITTEN DOWN RATHER THAN INHERITED. Both container lanes fall back to the
+    # literal `stub-model` when a row omits this key, so grok was the one row
+    # whose model under test was decided by a default instead of a declaration
+    # (harness-expansion.md §14.7 gap 7). This value is byte-identical to what the
+    # fallback already produced, and it must NOT be providers.yaml's models[0]:
+    # `grok-4.5:high` carries an `:effort` suffix that makes the adapter add
+    # `--reasoning-effort high`, which no row emits and expected_argv.yaml does not
+    # carry. `stub-model` is also CATALOG_MODELS[0] in stub_server.py, which this
+    # row needs — grok exits 1 on a -m value absent from GET /v1/models.
+    model_arg: "stub-model"
+    session_prefix: true
+    base_url_vars:
+      GROK_MODELS_BASE_URL: "{base_url}"
+    # Model ids this CLI puts on the wire that are NOT the -m value: grok's
+    # session-title side call hardcodes `grok-build`. Declared so the per-row
+    # "the stub saw only this row's models" assertion can be an exact set rather
+    # than a count, which is what makes it fail in both directions.
+    # MEASURED 2026-09-19 on the 0.2.93 -> 1.0.34 bump: the session-title side
+    # call's HARDCODED model id moved from `grok-build` to `grok-4.6`. It is still
+    # hardcoded and still unrelated to the -m value, so the exact-set assertion is
+    # what caught it — a count would have stayed green through the rename.
+    side_model_ids: ["grok-4.6"]
+    credential_vars: [XAI_API_KEY]
+    # GrokProvider.get_env's two switches (review 24, pins #1/#2), repeated
+    # here because the wrapper rebuilds the child env from scratch: the billed
+    # turn-summary call off (an answered exec is 4 requests, not 5) and grok's
+    # retry ladder bounded (a fail-forever 5xx is 8 chat requests over 54 s, not
+    # 60 over ~1,341 s). tests/test_grok_dispatch_env.py holds the values equal.
+    env_extra:
+      GROK_TURN_SUMMARY: "0"
+      GROK_CONFIG: '{"models":{"max_retries":2}}'
+    seed_files: []
+    http_log:
+      # NEW IN 1.0.x, measured 2026-09-19 on the 0.2.93 -> 1.0.34 bump: the CLI
+      # probes the base-URL ROOT for reachability before any completion. 0.2.93
+      # did not, so this route was neither declared here nor served by the stub
+      # and the row recorded `the stub does not serve [('GET', '/')]` — while
+      # every other assertion passed, which is exactly the shape a tolerated
+      # undeclared request has. `stub_server._route` answers it as health.
+      - {method: GET,  path: /,                    stream: false}
+      - {method: GET,  path: /v1/models,           stream: false}
+      - {method: POST, path: /v1/responses,        stream: true,
+         note: "concurrent side call with a HARDCODED model id `grok-build`, not the -m value"}
+      - {method: POST, path: /v1/chat/completions, stream: true}
+    turns: 1
+    terminates_on_text: true
+    startup_s: 0.026
+    first_call_s: 0.134
+    turn_s: 0.271
+    row_timeout_s: 300
+    # Phase 3 measurement: `full --quick --yes --exec-subagents` +
+    # `ask` + `status`, one green run, wall clock including container
+    # start and the workspace seed.
+    chain_s: 99.9
+    chain_row_timeout_s: 600
+    version_measured: "0.2.93"
+    help_invocation: "grok --help"
+    version_offline: true
+    notes: >
+      THE CONCURRENT /v1/responses CALL IS A SESSION-TITLE GENERATOR ("You are
+      tasked with generating the session title."), measured in Phase 3 — and it
+      carries tools, which is why has_tools cannot be used to separate it. Its
+      model id is the hardcoded `grok-4.6` (`grok-build` before 1.0.x), recorded
+      above as side_model_ids.
+      Documented in grok's own bundled ~/.grok/README.md under "Custom Models
+      Endpoint": GROK_MODELS_BASE_URL switches it off xAI's cli-chat-proxy onto a
+      plain OpenAI-compatible base URL, and off session auth onto Authorization:
+      Bearer. TWO HARD PRECONDITIONS: the -m model must appear in the stub's
+      GET /v1/models catalog or grok exits 1 with `unknown model id`; and XAI_API_KEY
+      must be non-empty or grok opens an interactive OAuth DEVICE FLOW against
+      accounts.x.ai and blocks until timeout.
+      A THIRD PRECONDITION, MEASURED 2026-09-22, AND IT IS THE LANE'S NETWORK
+      POSTURE RATHER THAN ANYTHING IN THIS ROW: grok CONNECTs to `api.x.ai:443`
+      at startup, before its first stub request, whatever XAI_API_KEY holds. When
+      that CONNECT FAILS — `--network none`, which is every `lane: provider` row —
+      grok falls through to the documented custom-endpoint path and the four
+      requests in `http_log` above are exactly what it makes. When it SUCCEEDS,
+      grok validates the credential against xAI, the wrapper's synthesized
+      `mllm-stub-<exec_id>` is not a session there, and grok exits 1 with
+      `Not signed in. To authenticate without a browser, run: grok login
+      --device-code` after the `GET /v1/models` and before every other route
+      here. So the fake key is sufficient ONLY where egress is impossible.
+      HOW IT WAS MEASURED, host grok 1.0.24 against a localhost OpenAI stub with
+      no real credential anywhere: egress reachable -> exit 1, one stub request;
+      the same argv with HTTPS_PROXY/HTTP_PROXY/ALL_PROXY pinned at a closed port
+      and NO_PROXY=127.0.0.1 -> exit 0 and the full four-request sequence. The
+      proxy log records the two `CONNECT api.x.ai:443` attempts. A `xai-`-prefixed
+      fake key behaves identically to `mllm-stub-…`, so the shape of the value is
+      not what decides this.
+      WHAT IT MEANS FOR THE HOST LANE, which runs on `bridge` with `egress: open`
+      (`posture.yaml`): a fan-out member `grok` cannot run there on the wrapper's
+      fake key. `runs/20260922T084502Z` is the evidence — image grok 1.0.34, the
+      call log shows XAI_API_KEY and GROK_MODELS_BASE_URL both present in
+      `child_env_names`, `stub.jsonl` shows the one `GET /s/<exec>/v1/models`, and
+      the row's error log carries the `Not signed in` line — which is why all four
+      `opencode-*` fan-out rows failed `test_every_assigned_provider_really_ran`.
+      A REAL xAI KEY IS NOT THE FIX AND WAS NOT TRIED: this rig's fan-out
+      credential contract is `wrapper.py`'s rule 2 (inject only FAKE stub
+      credentials), so handing grok a live vendor key would make it the one
+      provider holding spendable credit inside a container with open egress. The
+      two routes that keep the contract are to deny grok egress for the duration
+      of its child (no such mechanism exists in the rig today — a bare `env_extra`
+      proxy pin would also reach the LIVE provider lane, which `live_provider.py`
+      strips `base_url_vars`/`credential_vars`/`http_log` from and nothing else),
+      or to carve grok out of the opencode host's `fan_out` with a dated cell, the
+      route `host_matrix.yaml`'s partition header already names.
+
+  # -------------------------------------------------------------------------
+  - cli: muse
+    provenance: verified
+    lane: provider
+    # CHAIN ROW ONLY. This CLI's adapter declares no `agent-write` profile, so
+    # the executor's runner is a second binary: the shared helper `opencode`,
+    # which writes without spawning a sandbox where codex could not (header).
+    # It is DECLARED here rather than tolerated: the per-row single-CLI
+    # assertion compares the call log against {cli} u {this} in both directions,
+    # and a plain-CI test cross-checks this key against the adapters' own
+    # `agent_profiles` so the two cannot drift.
+    chain_write_runner: opencode
+    surface: responses
+    mechanism: "muse exec --base-url (ARGV ONLY — no env var, no config key) + auth.json or META_API_KEY"
+    model_arg: "muse-spark-1.2"
+    session_prefix: partial            # kept on POST /s/<id>/responses, stripped on the catalog GET
+    argv_inject:
+      # The one row whose override is argv-only. Six config keys across auth.json
+      # and settings.json were proved negative — all six left the request on the
+      # real Meta endpoint with zero stub hits — and MuseProvider.build_command
+      # emits no --base-url, so the wrapper is the only place the flag can come
+      # from without putting a test concern into shipping code.
+      after_token: exec
+      args: ["--base-url", "{base_url}"]
+    credential_vars: [META_API_KEY]
+    env_extra:
+      MUSE_NO_AUTO_UPDATE: "1"
+    seed_files: [".config/muse/auth.json", ".config/muse/settings.json"]
+    http_log:
+      - {method: GET,  path: /muse-code/models, stream: false, count: 2}
+      - {method: POST, path: /responses,        stream: true,  count: 15}
+    turns: 17
+    terminates_on_text: true
+    startup_s: 0.008
+    first_call_s: 0.025
+    turn_s: 0.913
+    row_timeout_s: 300
+    # Phase 3 measurement: `full --quick --yes --exec-subagents` +
+    # `ask` + `status`, one green run, wall clock including container
+    # start and the workspace seed.
+    chain_s: 119.1
+    chain_row_timeout_s: 600
+    version_measured: "0.1.0"
+    help_invocation: "muse exec --help"
+    version_offline: true
+    notes: >
+      SEVENTEEN REQUESTS FOR ONE GENERATE CALL, and they are not retries: the JSONL
+      shows five tasks — the real model.meta.response plus four background
+      `reminder.agent.plugin:tbh-reminders:*` tasks fired in parallel, each making
+      ~3 calls with distinct bodies. One reminder failed without affecting the exit
+      code or the parsed answer. A per-exec turn counter advances ~15x per user turn
+      and a coarse (model, surface, pattern) tuple cannot separate them at all — so
+      this row REQUIRES the path-prefix session key, and its scenario must tolerate
+      the reminder prompts.
+      providers.yaml is WRONG that auth is not an env var: META_API_KEY is read and
+      takes precedence over auth.json.
+      The `muse` on PATH is a bash launcher, not the binary; it auto-updates from
+      api.meta.ai and updates synchronously and fatally if muse-bin-<version> is
+      missing. A container must ship the resolved binary with MUSE_NO_AUTO_UPDATE=1.
+
+  # -------------------------------------------------------------------------
+  - cli: claude-code
+    # The BINARY is `claude`; the provider id is `claude-code`. The wrapper
+    # resolves one to the other, because argv[0] gives it the binary while the
+    # row and home_seed/<id>/ are keyed by the id.
+    binary: claude
+    provenance: verified
+    lane: provider
+    surface: anthropic
+    mechanism: "ANTHROPIC_BASE_URL + ANTHROPIC_API_KEY (or ANTHROPIC_AUTH_TOKEN); no config file"
+    model_arg: "haiku"
+    # The row pins the ALIAS `haiku`; claude-code resolves it to a concrete id
+    # before the request leaves, so that is what the stub records. Declared here
+    # rather than tolerated by a loose count — and it is a drift signal worth
+    # having: when Anthropic moves the alias, this row fails naming both ids
+    # instead of silently testing a different model than the one it pinned.
+    # It did on the 2.1.285 -> 2.1.293 pin move (2026-10-08): `haiku` resolved to
+    # claude-haiku-4-5-20251001 through 2.1.285 and resolves to claude-haiku-5-5
+    # on 2.1.293 (the same id the re-captured parser fixtures carry).
+    side_model_ids: ["claude-haiku-5-5"]
+    session_prefix: true
+    base_url_vars:
+      ANTHROPIC_BASE_URL: "{base_url_root}"
+    credential_vars: [ANTHROPIC_API_KEY]
+    seed_files: []
+    http_log:
+      - {method: POST, path: /v1/messages, query: "beta=true", stream: true, has_tools: false,
+         note: "session-title generator - SAME model, no tools"}
+      - {method: POST, path: /v1/messages, query: "beta=true", stream: true, has_tools: true}
+    turns: 2
+    terminates_on_text: true
+    startup_s: 0.070
+    first_call_s: 0.550
+    turn_s: 1.347
+    row_timeout_s: 300
+    # Phase 3 measurement: `full --quick --yes --exec-subagents` +
+    # `ask` + `status`, one green run, wall clock including container
+    # start and the workspace seed.
+    chain_s: 20.0
+    chain_row_timeout_s: 600
+    version_measured: "2.1.232"
+    help_invocation: "claude --help"
+    version_offline: true
+    #: THE CREDENTIALED LIVE LANE'S ENDPOINT for this row: the bare `/api`
+    #: origin, NOT `/api/v1`. Claude Code appends `/v1/messages` itself, so the
+    #: `/api/v1` every other OpenRouter row uses would produce
+    #: `/api/v1/v1/messages` and a 404 that reads like an auth failure. Identical
+    #: to `entrypoint.py`'s OPENROUTER_ANTHROPIC_BASE, which has been driving the
+    #: host lane's claude-code rows against OpenRouter since 2026-08-14.
+    #:
+    #: The variable this URL is EXPORTED in (ANTHROPIC_BASE_URL), the
+    #: present-and-empty ANTHROPIC_API_KEY beside it, and the credential's alias
+    #: (ANTHROPIC_AUTH_TOKEN) all live in the test module's lane-shaping tables
+    #: rather than here. That is not a preference: `wrapper.build_child_env`
+    #: applies `env_extra` AFTER `base_url_vars`, so an ANTHROPIC_BASE_URL in this
+    #: row's `env_extra` would override the provider lane's per-exec stub URL and
+    #: leave that lane green while testing nothing.
+    live_base_url: "https://openrouter.ai/api"
+    #: MEASURED ON THE FIRST CREDENTIALED RUN (2026-08-20, exit 0 in 7.9 s,
+    #: `modelUsage` keyed by `anthropic/claude-haiku-4.5`, DNS log naming
+    #: openrouter.ai and nothing else): the wire was fine and the OUTPUT CHANNEL
+    #: was not. `claude -p` under this adapter's argv had no permission grant, so
+    #: the model's `Write` call came back as
+    #: `permission_denials: [{"tool_name": "Write", …}]`, the run ended
+    #: `is_error: false, subtype: "success", terminal_reason: "completed"` with
+    #: exit 0, and the answer on stdout was "Permission is required to write to
+    #: the file. Please approve the write operation to proceed." — which
+    #: `ClaudeCodeProvider.parse_output` then failed on ("No valid JSON found in
+    #: text"). The adapter declares `supports_file_output = True`, so the live
+    #: lane's a7 failed the row, and that was the assertion doing its job: the
+    #: agent-write profile passed `--permission-mode acceptEdits` while the
+    #: generate profile — the one whose prompt ASKS for a file — passed no
+    #: permission flag at all.
+    #:
+    #: FIXED IN THE ADAPTER, NOT HERE (2026-08-20): `build_command` now emits
+    #: `--permission-mode acceptEdits` in the policy region, so the generate argv
+    #: carries the same narrow grant every other file-output adapter already had
+    #: (codex `--sandbox workspace-write`, opencode's write-capable `run` agent,
+    #: kilocode `--auto`). The re-run is 7/7 green with
+    #: `observed_output_channel: file`, a real file on disk and
+    #: `permission_denials: []`. Nothing here was ever seeded to paper over it,
+    #: and nothing here changed to make it pass.
+    notes: >
+      TWO REQUESTS PER EXEC, NOT ONE. The first is Claude Code's own session-title
+      generator - tool-free, 2.3 KB, and it uses the SAME model as the session, so
+      a stub keyed on (model, surface) alone cannot tell the two apart; has_tools
+      (0 vs 28) is the discriminator. The real turn is 142 KB.
+      THE PATH CARRIES A QUERY STRING: /v1/messages?beta=true. A route table
+      matching the raw target with endswith("/messages") 501s it - the spike's stub
+      did exactly that and Claude Code retried 16 times over 90 s without writing a
+      byte, which is indistinguishable from "redirection failed". The stub must
+      split the query before dispatch.
+      With NEITHER key variable set it fails CLOSED and fast: exit 1, zero requests,
+      "Not logged in - Please run /login". In a scratch $HOME the plan's warning
+      about an unset ANTHROPIC_API_KEY falling back to api.anthropic.com did not
+      reproduce - but that is because the scratch home carries no OAuth credential,
+      so it is not evidence against the host lane's present-and-empty assertion.
+
+  # -------------------------------------------------------------------------
+  - cli: gemini
+    provenance: verified
+    lane: provider
+    # CHAIN ROW ONLY. This CLI's adapter declares no `agent-write` profile, so
+    # the executor's runner is a second binary: the shared helper `opencode`,
+    # which writes without spawning a sandbox where codex could not (header).
+    # It is DECLARED here rather than tolerated: the per-row single-CLI
+    # assertion compares the call log against {cli} u {this} in both directions,
+    # and a plain-CI test cross-checks this key against the adapters' own
+    # `agent_profiles` so the two cannot drift.
+    chain_write_runner: opencode
+    surface: gemini
+    mechanism: "GOOGLE_GEMINI_BASE_URL (read by the bundled @google/genai SDK) + GEMINI_API_KEY"
+    model_arg: "gemini-2.5-flash"
+    session_prefix: true
+    base_url_vars:
+      GOOGLE_GEMINI_BASE_URL: "{base_url_root}"
+    credential_vars: [GEMINI_API_KEY]
+    # MEASURED 2026-09-19, on the 0.25.2 -> 0.60.0 bump. That jump added TWO
+    # non-interactive gates, and each one fails EARLY ENOUGH TO LOOK LIKE A
+    # REDIRECTION BUG: the CLI exits before any HTTP call, so the row reports
+    # `zero requests reached the stub` while the redirect was never consulted.
+    #
+    # 1. A KEY IS NO LONGER AN AUTH METHOD. 0.25.2 inferred the method from the
+    #    key's presence; 0.60.0 requires it to be SELECTED, and an unselected one
+    #    exits 41 with `{"error":{"message":"Invalid auth method selected."}}`.
+    #    `validateAuthMethod` accepts `gemini-api-key` against GEMINI_API_KEY, so
+    #    the value is not in doubt -- only where it is written. Measured: the flat
+    #    `selectedAuthType` key 0.25.2 used is IGNORED (still exit 41); the shape
+    #    that works is nested under `security.auth.selectedType`, which is why
+    #    this row grew a seed file it never had.
+    # 2. THE WORKSPACE MUST BE TRUSTED. With auth fixed, 0.60.0 then refuses with
+    #    "Gemini CLI is not running in a trusted directory", naming `--skip-trust`
+    #    and this variable. The variable is used rather than the flag: the flag
+    #    would have to be injected into every argv our own adapter builds, and
+    #    this lane's job is to run the adapter's real argv.
+    #
+    # With both, gemini reaches `generateContentStream` and GOOGLE_GEMINI_BASE_URL
+    # is honoured exactly as before -- the transitive-dependency contract the
+    # `notes` below warned was the likeliest to move did NOT move; the CLI's own
+    # startup gates did.
+    env_extra:
+      GEMINI_CLI_TRUST_WORKSPACE: "true"
+    seed_files: [".gemini/settings.json"]
+    http_log:
+      - {method: POST, path: "/v1beta/models/<model>:streamGenerateContent",
+         query: "alt=sse", stream: true, has_tools: true}
+    turns: 1
+    terminates_on_text: true
+    startup_s: 0.783
+    first_call_s: 2.226
+    turn_s: 2.257
+    row_timeout_s: 300
+    # Phase 3 measurement: `full --quick --yes --exec-subagents` +
+    # `ask` + `status`, one green run, wall clock including container
+    # start and the workspace seed.
+    chain_s: 107.2
+    chain_row_timeout_s: 600
+    version_measured: "0.25.2"
+    help_invocation: "gemini --help"
+    version_offline: true
+    #: THE SECOND NON-OPENROUTER VENDOR ON THE CREDENTIALED LIVE LANE, and the
+    #: first that had to be one for a protocol reason rather than a stub one.
+    #: OpenRouter serves the three surfaces every other row speaks (Chat
+    #: Completions, Responses, Anthropic Messages) and does NOT serve Google's
+    #: `:generateContent`, so there is no way to point this CLI at the lane's
+    #: default endpoint. Google's own API is the only live endpoint gemini has,
+    #: and the key for it is a free-tier one with per-model, per-minute and
+    #: per-day caps — one one-shot per row is well inside them.
+    #:
+    #: The credential is `GEMINI_API_KEY` rather than the lane default, which the
+    #: driver's `_run_argv` reads: a row naming its own `credential_env` is
+    #: forwarded THAT variable and only that one, so the OpenRouter key never
+    #: reaches a binary with no use for it.
+    live_lane: true
+    live_vendor: google
+    live_base_url: "https://generativelanguage.googleapis.com"
+    #: NARROWED TO THE ENDPOINT, deliberately, and not to the `googleapis.com`
+    #: suffix: gemini-cli's usage statistics go to `play.googleapis.com/log`
+    #: (Clearcut, compiled into the 0.25.2 bundle) and the wider suffix would
+    #: ALLOW that sink to resolve. Its opt-out is the `usageStatisticsEnabled`
+    #: key in ~/.gemini/settings.json and there is no environment equivalent, so
+    #: the DNS allowlist is the only control this lane can apply — the same
+    #: position cursor-agent's row is in.
+    live_allow: ["generativelanguage.googleapis.com"]
+    credential_env: GEMINI_API_KEY
+    egress_beyond_stub:
+      #: MEASURED IN THE BINARY, not in the DNS log yet — `play.googleapis.com`
+      #: is where the CLI's Clearcut client posts. Declared so a5's second half
+      #: asserts it was REFUSED rather than merely hoping the allowlist held.
+      hosts: ["play.googleapis.com"]
+      opt_out_vars: []
+      fatal_when_blocked: false
+    notes: >
+      THE VARIABLE IS NOT GEMINI-CLI'S. GOOGLE_GEMINI_BASE_URL appears nowhere in
+      @google/gemini-cli 0.25.2 or -core; it is read by the bundled @google/genai
+      SDK. It works, but it is a TRANSITIVE DEPENDENCY'S contract and therefore the
+      likeliest of every mechanism here to move under a CLI upgrade - it deserves
+      its own surface probe.
+      Three stub consequences, all measured: (1) streaming ONLY, signalled by
+      "?alt=sse" on the URL rather than a body flag or an Accept header; (2) the
+      model is in the PATH, never in the body, so a stub keying sessions on
+      body["model"] sees null for gemini; (3) NO [DONE] SENTINEL - Google's SSE
+      dialect has none and gemini-cli JSON.parses every frame, so an OpenAI-style
+      "data: [DONE]" kills the run with "Unexpected token D". That makes the
+      sentinel a PER-SURFACE behaviour, not a global one.
+      GEMINI_CLI_CONFIG_DIR is NOT consulted (the CLI names $HOME/.gemini/
+      settings.json), and gemini CRASHES if $HOME does not exist.
+      "-p/--prompt" is marked deprecated in 0.25.2 ("will be removed in a future
+      version") - the adapter's positional form is correct, and this is a live
+      drift signal worth a surface-probe row.
+
+  # -------------------------------------------------------------------------
+  - cli: opencode
+    provenance: verified
+    lane: provider
+    surface: chat
+    mechanism: "$XDG_CONFIG_HOME/opencode/opencode.json `providers.stub`, the binary's own openai-compatible package"
+    model_arg: "stub/stub-model"
+    session_prefix: true
+    seed_files:
+      - ".config/opencode/opencode.json"
+      - ".local/share/opencode/auth.json"
+    # The ripgrep behind `grep`/`glob` and the daemon behind `shell`, which
+    # opencode otherwise unpacks into this noexec home, where they cannot run
+    # (Dockerfile step 9).
+    seed_links:
+      ".cache/opencode/bin": "/opt/mllm/opencode-bin"
+    env_extra:
+      OPENCODE_DISABLE_MODELS_FETCH: "1"
+      OPENCODE_DISABLE_AUTOUPDATE: "1"
+    http_log:
+      - {method: POST, path: /v1/chat/completions, stream: true, has_tools: false,
+         note: "session-title generator"}
+      - {method: POST, path: /v1/chat/completions, stream: true, has_tools: true}
+    turns: 2
+    terminates_on_text: true
+    startup_s: 0.291
+    first_call_s: 0.888
+    turn_s: 1.245
+    row_timeout_s: 600
+    # Phase 3 measurement: `full --quick --yes --exec-subagents` +
+    # `ask` + `status`, one green run, wall clock including container
+    # start and the workspace seed.
+    chain_s: 51.4
+    chain_row_timeout_s: 600
+    version_measured: "2.6.7"
+    help_invocation: "opencode run --help"
+    version_offline: true
+    notes: >
+      EVERY RUN IS A CLIENT AND A PRIVATE SERVER. The adapter passes
+      `--standalone`, so `opencode run` starts `opencode serve` for itself, in a
+      session of its own, and the server exits when the client does. Without the
+      flag the client would attach to a shared background service.
+      NOTHING IS FETCHED ON A COLD START (measured on 2.6.7 with every proxy dead):
+      the model catalogue and the openai-compatible provider are in the binary.
+      The first start creates the database, and imports a
+      `.local/share/opencode/auth.json` it finds at that moment, which is how the
+      seeded credential reaches `opencode auth list`. The run itself needs none:
+      the key travels in the config block.
+      TWO requests per exec, same shape as claude-code - a tool-free session-title
+      call then the real one with tools.
+      The adapter does NOT bake a "--" separator - build_command ends with a bare
+      trailing positional. Fine for prompts not starting with "-", but the option
+      hazard is still live for a materialized prompt beginning with "--", and
+      cli-surface.yaml must not record a separator the product does not send.
+
+  - cli: vibe
+    provenance: verified
+    lane: provider
+    # CHAIN ROW ONLY. vibe's adapter declares no `agent-write` profile (it is
+    # `(generate,)` only, like every adapter harness-expansion.md adds), so the
+    # executor's runner is a second binary and is DECLARED rather than tolerated.
+    # That binary is the shared helper `opencode`, which writes without spawning
+    # a sandbox where codex could not (header).
+    chain_write_runner: opencode
+    surface: chat
+    mechanism: "seeded config.toml [[providers]] backend=generic/api_style=openai; the endpoint and the KEY VARIABLE NAME live in the file, the model in VIBE_ACTIVE_MODEL"
+    # THE SEED ALIAS, WHICH IS DELIBERATELY THE REAL SLUG. vibe is the one row
+    # here whose model surface is an indirection: `model_arg` is what the driver
+    # spec carries and what the adapter puts in VIBE_ACTIVE_MODEL, and the seed's
+    # [[models]] entry maps that ALIAS to a WIRE name. Only the wire name differs
+    # per lane ({{model_name}} -> `stub-model` here, the slug itself live), so
+    # this value is byte-identical in three places -- here, providers.yaml's
+    # `models:`, and the seed's `alias` -- and none of them invents a nickname.
+    # The request body therefore carries `stub-model`, which
+    # test_the_stub_saw_only_this_row_s_model already allows as the stub default.
+    model_arg: "openai/gpt-5.6-luna"
+    # MEASURED (§7 step 4), all three api_base forms: vibe appends exactly
+    # `/chat/completions` to the base VERBATIM and never re-origins it, so the
+    # `/v1` belongs in the base and a session-prefixed base is preserved intact.
+    # Full, not `partial` -- vibe fetches NO catalog at all (zero GET /models
+    # across 25 POSTs), which is also why `--max-price` is decidable offline.
+    session_prefix: true
+    config_roots:
+      # vibe writes on EVERY run -- session logs, vibehistory, trusted_folders.toml
+      # -- and reads its catalog from $VIBE_HOME/config.toml, so this is both the
+      # isolation root and the seed's destination.
+      VIBE_HOME: ".vibe"
+    # NO base_url_vars: vibe has no base-URL environment variable at all. The
+    # endpoint is `api_base` inside the seeded config.toml, rendered from
+    # {{base_url}} by wrapper.py's copytree substitution.
+    base_url_vars: {}
+    # The seed names this variable through {{api_key_env}}; the wrapper binds
+    # that token to STUB_API_KEY here and live_provider.py binds the SAME
+    # template to OPENROUTER_API_KEY on the credentialed lane.
+    credential_vars: [STUB_API_KEY]
+    seed_files: [".vibe/config.toml"]
+    env_extra:
+      # Every VIBE_* the adapter's get_env sets. The wrapper rebuilds the child
+      # environment FROM SCRATCH, so without these the row would run under a
+      # configuration the product never ships -- and for VIBE_ACTIVE_MODEL that
+      # would mean no model selected at all, since vibe has no --model flag.
+      # Kept BYTE-EQUAL to the adapter; test_wrapper_env_contract.py fails if any
+      # declared name is missing here.
+      # BYTE-COUPLED TO THREE OTHER PLACES, and missing this one broke the row:
+      # providers.yaml `models[0]`, this row's `model_arg`, the seed's
+      # `[[models]] alias`, and here. The 2026-08-19 move to gpt-5.6-luna updated
+      # the first three and left this at gpt-4.1-mini, so the wrapper — which
+      # rebuilds the child env FROM SCRATCH and applies `env_extra` last — pinned
+      # VIBE_ACTIVE_MODEL to an alias the rendered catalog no longer contained.
+      # vibe selected nothing, fell back to its built-in `mistral` provider and
+      # died on `Missing MISTRAL_API_KEY`: exit 1, zero requests, and the lane
+      # reported "the stub recorded no model id at all". The LIVE lane was
+      # unaffected and stayed green, which is why it took a provider-lane run to
+      # surface — there `provider.resolve_env(model)` is applied last and the
+      # adapter's own VIBE_ACTIVE_MODEL wins over this value.
+      VIBE_ACTIVE_MODEL: "openai/gpt-5.6-luna"
+      # The pinned inner bound. The vendor default is 720 s over 3 attempts --
+      # a ~36-minute worst case in one slot -- and the adapter's declared
+      # `max_wall_s` is computed from this number, so the two cannot drift.
+      VIBE_API_TIMEOUT: "90"
+      # 2.26.0's retry budget (vendor default 300 s, which measured 16 requests
+      # over ~305 s on a fail-forever row). Pinned beside the timeout for the
+      # same reason; the declared `max_wall_s` is computed from both.
+      VIBE_API_RETRY_MAX_ELAPSED_TIME: "150"
+      # Pin the same headless approval mode as the adapter's Vibe 3 argv.
+      VIBE_DEFAULT_AGENT: "ask"
+      VIBE_THINKING: "off"
+      VIBE_ENABLE_TELEMETRY: "false"
+      VIBE_ENABLE_UPDATE_CHECKS: "false"
+      VIBE_ENABLE_NOTIFICATIONS: "false"
+    # MEASURED: exactly one completion POST per clean dispatch and NO catalog GET
+    # at any point.
+    http_log:
+      - {method: POST, path: /v1/chat/completions, stream: true, has_tools: true}
+    turns: 1
+    terminates_on_text: true
+    # vibe's own chain is 3 attempts x the pinned 90 s api_timeout plus ~1.6 s of
+    # backoff, and `Retry-After` is NOT honoured -- so unlike copilot's, this
+    # inner bound is real and the outer one only has to clear it. At 2.26.0 it
+    # is the pinned 150 s retry budget + one capped 30 s delay + one 90 s
+    # attempt: 272 s, measured 267 s at worst. 2.26.1 starts no retry whose wait
+    # ends past the budget: measured 239 s at worst (2026-10-09).
+    row_timeout_s: 300
+    chain_row_timeout_s: 600
+    version_measured: "2.24.1"
+    help_invocation: "vibe --help"
+    version_offline: true
+    notes: >
+      The plan's §4.2 wrinkle does not exist: VIBE_ACTIVE_MODEL selects the model
+      from the ENVIRONMENT, and two concurrent slots with different models were
+      measured succeeding while sharing one VIBE_HOME and one read-only
+      config.toml -- so there is no per-run file to template and §1's
+      `prepare_run` hook has no consumer. The seed is static and committed.
+      §6.5's ladder is inverted at the bottom for this CLI: a bare `vibe -p` runs
+      `default_agent = accept-edits`, whose AgentSafety is DESTRUCTIVE and whose
+      write_file/edit permission is `always`, so rung 1 is `--agent plan` (SAFE)
+      and the adapter never emits anything wider. Config-validation errors print
+      on STDOUT with stderr empty (the opencode trap) through 2.26.0, on stderr
+      at 2.26.1; every other failure mode measured is on stderr and exits
+      nonzero (1 through 2.26.0; 1, 2 or 3 at 2.26.1, measured 2026-10-09), so
+      no exit-0 markers are declared.
+
+  # -------------------------------------------------------------------------
+  - cli: omp
+    provenance: verified
+    lane: provider
+    # CHAIN ROW ONLY. This CLI's adapter declares no `agent-write` profile, so
+    # the executor's runner is a second binary: the shared helper `opencode`,
+    # which writes without spawning a sandbox where codex could not (header).
+    # It is DECLARED here rather than tolerated: the per-row single-CLI
+    # assertion compares the call log against {cli} u {this} in both directions,
+    # and a plain-CI test cross-checks this key against the adapters' own
+    # `agent_profiles` so the two cannot drift.
+    chain_write_runner: opencode
+    surface: chat
+    mechanism: "$HOME/.omp/agent/models.yml providers.<id> {baseUrl, api: openai-completions, apiKey, models[]}"
+    model_arg: "stub/stub-model"
+    # MEASURED: omp posts to the per-exec path prefix unchanged
+    # (`/s/<exec id>/v1/chat/completions`), so this row keys the stub's turn
+    # counter exactly rather than falling back to the coarse tuple.
+    session_prefix: true
+    config_roots:
+      # Reads PI_CODING_AGENT_DIR ahead of $HOME -- pi's trap, inherited whole.
+      PI_CODING_AGENT_DIR: ".omp/agent"
+    credential_vars: [STUB_API_KEY]
+    # The one variable OmpProvider.get_env() sets unconditionally. The wrapper
+    # builds its child's environment from scratch, so without this row the
+    # container would run omp under a configuration the product never ships —
+    # `tests/test_wrapper_env_contract.py` fails the row by name for exactly
+    # that. It is an opt-out with no vendor and no credential in it (the setup
+    # wizard does not run in print mode anyway; the pin makes that not depend on
+    # omp); the adapter's OTHER variable is OPENROUTER_API_KEY, which is
+    # conditional on the host having one and has no business on this lane.
+    env_extra:
+      OMP_SKIP_SETUP: "1"
+      # 18.12.6 loads addons even for --help. Surface probes bypass seed_links
+      # and use a noexec tmpfs HOME; load the image's pre-extracted addons.
+      PI_NATIVES_DIR: "/opt/mllm/omp-natives"
+    seed_files: [".omp/agent/models.yml"]
+    # THE 346 MB THAT NEVER ENTER A $HOME. omp extracts its native addons into
+    # $HOME/.omp/natives/<version>/ on the first run that loads them (3.6 s;
+    # `--version` does not trigger it, `omp config get` does), and its loader
+    # skips the extraction outright when the files are already at that path with
+    # the expected size -- read off the binary at 18.2.2 and measured at 0.69 s
+    # per run through a symlink against 3.6 s without one. The bytes are produced
+    # ONCE in the image's own download layer, under the read-only root;
+    # `wrapper.seed_invocation_root` makes this link in each per-invocation $HOME
+    # after it has copied and templated the seed. Not an image ENV: the wrapper
+    # builds its child's environment from scratch. PI_NATIVES_DIR above also
+    # supports direct probes at 18.12.6; keep the home link for code that reads
+    # the default native path. Not the seed tree: that tree is
+    # committed, and the wrapper copytrees it per EXEC onto a tmpfs.
+    seed_links:
+      ".omp/natives": "/opt/mllm/omp-natives"
+    http_log:
+      # docs/development/release-gates.md#oh-my-pi-backend-detection
+      - {method: GET, path: /, stream: false, note: "endpoint reachability"}
+      - {method: GET, path: /v1/models, stream: false}
+      - {method: GET, path: /v1/system/info, stream: false, note: "negative backend fingerprint: HTTP 404"}
+      - {method: GET, path: /live, stream: false, note: "negative backend fingerprint: HTTP 404"}
+      - {method: GET, path: /v1/cluster/auth, stream: false, note: "negative backend fingerprint: HTTP 404"}
+      - {method: GET, path: /.well-known/serviceinfo, stream: false, note: "negative backend fingerprint: HTTP 404"}
+      - {method: GET, path: /version, stream: false, note: "negative backend fingerprint: HTTP 404"}
+      - {method: POST, path: /v1/chat/completions, stream: true, has_tools: true}
+      - {method: POST, path: /v1/chat/completions, stream: true, has_tools: false,
+         note: "thinking capability probes before the first model turn"}
+    turns: 1
+    terminates_on_text: true
+    # MEASURED on the first green provider-lane run (2026-09-17, image-local,
+    # --network none, uid 10001, read-only root): `omp --version` in this image
+    # is 0.052 s; dispatch to the single POST reaching the stub is 0.486 s; the
+    # slot itself reported `Completed successfully in 0.7s`. The natives are
+    # inside those numbers rather than outside them — this row's `seed_links`
+    # points each exec at the image's extract, and the same run without it costs
+    # 2.7 s and 346 MB of tmpfs before omp answers anything.
+    startup_s: 0.052
+    first_call_s: 0.486
+    turn_s: 0.7
+    row_timeout_s: 300
+    # NOT measured yet — but no longer blocked. This note used to read "the chain
+    # lane cannot run on this host at all today": every borrowing row's
+    # `chain_write_runner` was codex, and codex refuses its `agent-write`
+    # dispatch with `sandbox_unavailable` (bwrap cannot create a user namespace
+    # under Docker's default seccomp profile), so `full --exec-subagents` stopped
+    # at apply-suggestions for all 16 rows — pi and grok included, both of which
+    # were green here on 2026-09-10. The repoint of this row's helper to
+    # `opencode`, which spawns no sandbox, removes exactly that blocker; what is
+    # left is a capture pass, and `chain_s` plus the golden bundle land with it.
+    chain_row_timeout_s: 600
+    version_measured: "18.2.2"
+    help_invocation: "omp --help"
+    version_offline: true
+    notes: >
+      THE PROMPT ARRIVES ON STDIN, and this is the first row where that is true:
+      OmpProvider declares `prompt_transport = "stdin"`, so the argv this row
+      records ends at `--model <model>` with no `--` and no positional, and the
+      wrapper passes the stream through untouched (it forks and execve's,
+      inheriting fds). The user message the stub sees therefore has TWO text
+      parts -- a `<system-reminder>` block carrying the date and the cwd, then the
+      prompt itself, once -- beside a ~10 KB system prompt; `extract_prompt`
+      joins every part, so the scenario matcher sees the prompt exactly once and
+      an argv+stdin regression would show up as a second copy.
+      ONE POST PER DISPATCH, `stream: true` with `stream_options.include_usage`,
+      `store: false`, `max_completion_tokens` and the tool schemas. Version
+      19.4.5 also lists models and probes the serving engine; the declared
+      fingerprint GETs return 404 for this generic OpenAI-compatible stub.
+      Every `-p` run also makes three best-effort loopback
+      probes (127.0.0.1:11434 / :8080 / :1234 -- ollama, llama.cpp, lm-studio)
+      and one TLS attempt to catalog.stencil.so; under `--network none` all of it
+      warns and the run still exits 0, and the stub deliberately listens on none
+      of those three ports.
+      The overlay `assets/omp/overlay.yml` is rendered on argv as an ABSOLUTE
+      path and is copied into the image by the skill layer; a missing overlay is
+      a launch failure by design (exit 1, `Config overlay not found`), so a row
+      that dies in 0.13 s with an empty stub log is that COPY, not the redirect.
+
+  # -------------------------------------------------------------------------
+  - cli: fx
+    provenance: verified
+    lane: provider
+    chain_write_runner: opencode
+    surface: chat
+    mechanism: "$HOME/.fx/settings.json custom OpenAI chat-completions connection"
+    model_arg: "stub-model"
+    session_prefix: true
+    credential_vars: [OPENROUTER_API_KEY]
+    seed_files: [".fx/settings.json"]
+    env_extra:
+      FX_PROVIDER: "openrouter"
+      FX_MAX_AGENT_STEPS: "60"
+      FX_AUTO_UPGRADE: "0"
+      FX_PERMISSION_MODE: "auto"
+      NO_COLOR: "1"
+    http_log:
+      - {method: POST, path: /v1/chat/completions, stream: true, has_tools: true}
+    turns: 1
+    terminates_on_text: true
+    row_timeout_s: 300
+    chain_row_timeout_s: 600
+    version_measured: "0.0.14"
+    help_invocation: "fx ask --help"
+    version_offline: true
+    notes: >-
+      Vercel fx, not the npm JSON viewer. Prompt travels on stdin; the answer
+      is the final message, which final_output selects and output's tail
+      supplies byte for byte (final_output deletes every * and backtick).
+      Auto mode may make additional shell
+      reviewer requests; they are authorized and excluded from reported usage.
+      This offline lane has network none; production permits web access.
+      The wrapper owns HOME and tightens .fx/settings.json after substitution.
+
+  # -------------------------------------------------------------------------
+  - cli: junie
+    provenance: verified
+    lane: provider
+    chain_write_runner: opencode
+    surface: chat
+    mechanism: "$JUNIE_MODEL_LOCATIONS/multi-llm.json custom OpenAICompletion profile"
+    model_arg: "stub-model"
+    session_prefix: true
+    credential_vars: [OPENROUTER_API_KEY]
+    config_roots:
+      JUNIE_HOME: ".junie"
+      JUNIE_MODEL_LOCATIONS: "models"
+    config_files:
+      "models/multi-llm.json": |
+        {"baseUrl":"{base_url}/chat/completions","id":"stub-model","apiType":"OpenAICompletion","apiKey":"${OPENROUTER_API_KEY}"}
+    env_extra:
+      JAVA_TOOL_OPTIONS: "-Duser.home={home}"
+    http_log:
+      - {method: POST, path: /v1/chat/completions, stream: true, has_tools: true}
+    turns: 2
+    terminates_on_text: false
+    row_timeout_s: 300
+    chain_row_timeout_s: 600
+    version_measured: "26.11.3"
+    help_invocation: "junie --help"
+    version_offline: true
+    notes: >-
+      JetBrains Junie, a jpackage JVM app. The profile is the whole redirect: the
+      adapter's argv is static (`--model custom:multi-llm`, prompt on stdin) and
+      the wrapper rebuilds the child env, so the row supplies what the adapter's
+      own get_env would: JUNIE_HOME, JUNIE_MODEL_LOCATIONS, and
+      JAVA_TOOL_OPTIONS=-Duser.home (the JVM ignores $HOME). baseUrl is posted
+      to verbatim, hence the explicit /chat/completions. The answer must arrive
+      through Junie's `submit` tool: stub_server answers a request advertising
+      `submit` with one `submit` call and the request carrying its result, and
+      Junie's tool-less title requests, with plain text.
+
+  # -------------------------------------------------------------------------
+  - cli: hermes
+    provenance: verified
+    lane: provider
+    chain_write_runner: opencode
+    surface: chat
+    mechanism: "$HERMES_HOME/.env OPENROUTER_BASE_URL + key, seeded (the gateway daemon scrubs its env)"
+    model_arg: "stub-model"
+    session_prefix: true
+    credential_vars: []
+    config_roots:
+      HERMES_HOME: "."
+      HOME: "home"
+      XDG_CONFIG_HOME: "home/.config"
+      XDG_CACHE_HOME: "home/.cache"
+      XDG_DATA_HOME: "home/.local/share"
+      XDG_STATE_HOME: "home/.local/state"
+    root_key_var: HERMES_HOME
+    root_hold_while: gateway.pid
+    http_log:
+      - {method: GET, path: /api/v1/models}          # three times
+      - {method: GET, path: /v1/models/stub-model}
+      - {method: GET, path: /v1/models}
+      - {method: POST, path: /api/show}              # Ollama's probe; 404 as on OpenRouter
+      - {method: POST, path: /v1/chat/completions, stream: true, has_tools: false}
+    turns: 1
+    terminates_on_text: true
+    row_timeout_s: 300
+    chain_row_timeout_s: 900
+    version_measured: "0.23.4"
+    help_invocation: "hermes chat --help"
+    version_offline: true
+    notes: >-
+      Nous Research Hermes Agent, a uv-locked Python 3.14 app. `hermes chat`
+      runs its turn in a gateway daemon it starts, which scrubs its environment,
+      so the redirect is on disk: home_seed/hermes/.env carries the stub base URL
+      and the fake per-exec key, and config.yaml the adapter's retry pins
+      (test_container_hermes_row holds it equal to hermes.HERMES_CONFIG). The
+      root is keyed on the adapter's per-dispatch HERMES_HOME and held while the
+      daemon's gateway.pid exists, so the adapter's `hermes gateway stop --yes`
+      reaches the daemon `chat` started and only then is the root removed.
+      `--toolsets ""` sends no tools.
+
+  # -------------------------------------------------------------------------
+  # Rows that reach no model surface. Both are `lane: fake`, which is a PROMISE
+  # about mock_llm.py (C5): cursor-agent is already one of its six identities;
+  # `agy` is the only provider in this matrix that still needs the five mock parts.
+  # -------------------------------------------------------------------------
+  - cli: dsh
+    provenance: verified
+    lane: provider
+    chain_write_runner: opencode
+    surface: chat
+    mechanism: "$DSH_HOME/profiles/headless/cordis.patch.yml llm-pi-ai route, baseURL"
+    model_arg: "stub-model"
+    session_prefix: true
+    credential_vars: [OPENROUTER_API_KEY]
+    config_roots:
+      DSH_HOME: ".dsh"
+    # DSH_PROFILE_PATCH (utils/providers/dsh.py) byte for byte except baseURL;
+    # tests/test_wrapper_env_contract.py holds the two together.
+    config_files:
+      ".dsh/profiles/headless/cordis.patch.yml": |
+        # Written by multi-llm for one dispatch; removed with this directory.
+        - id: session-title-llm
+          disabled: true
+        - id: session-log-deepseek
+          disabled: true
+        - id: session-telemetry-otel
+          disabled: true
+        - id: agent-default-model
+          config:
+            provider: openrouter
+            model: !!js process.env.DSH_MULTI_LLM_MODEL
+        - id: llm-pi-ai
+          config:
+            providers:
+              openrouter:
+                apiKeyEnv: OPENROUTER_API_KEY
+                api: openai-completions
+                baseURL: {base_url}
+                reasoning: !!js process.env.DSH_MULTI_LLM_REASONING || undefined
+                streamIdleTimeoutMs: 120000
+                retryPolicy:
+                  mode: normal
+                  maxRetries: 2
+                models:
+                  - id: !!js process.env.DSH_MULTI_LLM_MODEL
+                    maxTokens: 65536
+    env_extra:
+      # dsh's native addons load through node-addon-native-custom-loader, which
+      # first copies each prebuilt `.node` into a cache under os.tmpdir() and
+      # dlopens the copy. Here TMPDIR is the per-invocation tmpfs, mounted
+      # noexec, so every dsh boot died with `failed to map segment from shared
+      # object` before its first request (measured in this image). With the
+      # cache off the loader dlopens the package's own file under the
+      # read-only root. Not a production setting: a normal TMPDIR is exec.
+      NARB_DISABLE_NATIVE_CACHE: "1"
+    http_log:
+      - {method: POST, path: /v1/chat/completions, stream: true, has_tools: true}
+    turns: 1
+    terminates_on_text: true
+    row_timeout_s: 300
+    chain_row_timeout_s: 600
+    version_measured: "0.2.2-rc.5"
+    help_invocation: "dsh --profile headless --help"
+    version_offline: true
+    notes: >-
+      DeepSeek Harness (npm @deepseek-ai/dsh), not Debian's distributed shell.
+      dsh has no model flag: the adapter's argv is static and the profile patch
+      in DSH_HOME is the whole redirect. The product's own DSH_HOME, model and
+      reasoning variables are carried over by name (wrapper ENV_CARRY_EXACT) and
+      this row's config_roots then replaces the home with one whose patch points
+      baseURL at the stub. Prompt on stdin (`-`). One streamed chat request per
+      dispatch: the patch unmounts the session-title request, so there is no
+      second one. Read-only is dsh's own `--permission-mode read-only` preset.
+      The help invocation is the headless app's own, which boots the profile
+      (writing under the probe's $HOME/.dsh); top-level `dsh --help` lists only
+      the launcher flags.
+
+  # -------------------------------------------------------------------------
+  - cli: cursor-agent
+    provenance: none
+    lane: fake
+    startup_s: 0.279
+    version_measured: "2026.08.11"
+    help_invocation: "cursor-agent --help"
+    attempts: ["CURSOR_API_ENDPOINT", "-e/--endpoint", "bedrock mode"]
+    reason: >
+      The redirect itself WORKS — CURSOR_API_ENDPOINT (default https://api2.cursor.sh)
+      sent 100% of traffic to the stub and nothing reached Cursor. It is unserviceable
+      anyway: after a JSON handshake POST /auth/exchange_user_api_key, every call is
+      POST /aiserver.v1.<Service>/<Method> with content-type: application/proto and
+      connect-protocol-version: 1 — binary protobuf over Connect-RPC. None of the three
+      model-API surfaces are involved, so serving it means reimplementing Cursor's
+      protobuf schema, which is not a stub. `bedrock` mode is not an escape: its own
+      self-test validates against the backend.
+
+    # THE ROW IS BOTH, and `lane: fake` is deliberately unchanged. Moving it to a
+    # third lane value would silently drop cursor out of
+    # `tests/test_fake_lane_roster.py`'s five-part promise — the ONLY thing that
+    # checks this adapter's argv, its parser and its version gate against a
+    # binary — and every reader of `lane` is a positive-match filter, so nothing
+    # would have gone red. So the live lane is an ORTHOGONAL opt-in field beside
+    # it, not a replacement for it.
+    #
+    # WHY CURSOR IS ON THE CREDIT-SPENDING LANE WHEN THE OTHER TWELVE EARN THEIR
+    # GRADE FOR FREE: the reason above is not a gap to be closed later, it is a
+    # permanent one. There is no stub, therefore no free behavioural lane, and
+    # cursor-agent is `providers.yaml`'s `default_provider` and most of both
+    # `defaults.models` and `quick_models`. It shipped a release under
+    # `--mode ask` answering every review slot with "I can't write the requested
+    # file while Ask mode is active" and no lane here could see it. A live row is
+    # what the alternative to that is.
+    live_lane: true
+    live_vendor: cursor
+    #: Not OpenRouter: cursor's models are reached through Cursor's own backend.
+    live_base_url: "https://api2.cursor.sh"
+    #: The one name this row may resolve. `api2.cursor.sh` is the endpoint;
+    #: `cursor.sh` covers it by dot-suffix. Telemetry is DELIBERATELY not here —
+    #: see `egress_beyond_stub` below.
+    live_allow: ["cursor.sh"]
+    #: Cursor's credential is a FILE, not a variable. `~/.config/cursor/auth.json`
+    #: (mode 0600, the developer's uid) is the store the CLI itself resolves on
+    #: Linux — `$XDG_CONFIG_HOME/cursor/auth.json`, a rule consulting neither
+    #: CURSOR_CONFIG_DIR nor CURSOR_DATA_DIR. A `:ro` bind of it is UNREADABLE in
+    #: this container (uid 10001; `posture.yaml` rejects `--user $(id -u)` by
+    #: name), so the host driver reads it and the runner stages the bytes into
+    #: the run's own disposable HOME. `CURSOR_API_KEY` is the other supported
+    #: shape and needs none of this — a row may switch to it by dropping
+    #: `credential_file` and naming `credential_env: CURSOR_API_KEY`.
+    credential_file: ".config/cursor/auth.json"
+    credential_source: "~/.config/cursor/auth.json"
+    #: `default_timeout` is 600; the inner bound stays strictly under the outer.
+    row_timeout_s: 300
+    egress_beyond_stub:
+      #: Unfixable from our side: the bundle carries no DO_NOT_TRACK, no
+      #: CURSOR_TELEMETRY_* and no other opt-out variable, so unlike
+      #: copilot/kimi/qwen/vibe this row's opt-out set is EMPTY *by measurement*
+      #: and configuration cannot silence any of these. `live_allow` is
+      #: `cursor.sh` alone, so each gets NXDOMAIN, and `test_a5_egress` asserts
+      #: none of them was ANSWERED rather than merely hoping.
+      #:
+      #: MEASURED on the first live row (2026-08-19, run 20260819T112857Z):
+      #: `registry.npmjs.org` was refused — a real call-home this row's
+      #: allowlist stopped, and the reason that name is first in the list. The
+      #: statsig and sentry names are compiled into the bundle and did not
+      #: appear in that run's dns.jsonl; they are kept because a cold profile is
+      #: what triggers the ~703 KB statsig fetch and this run had a warm one.
+      #: Refusing them costs a degraded telemetry fetch, never the row.
+      hosts: ["registry.npmjs.org", "featureassets.org", "prodregistryv2.org",
+              "statsigapi.net", "o4504648565915648.ingest.us.sentry.io"]
+      opt_out_vars: []
+    #: What the `cursor.sh` suffix really covers, measured in the same run: 33
+    #: queries to `api2.cursor.sh` plus `api3.cursor.sh` and
+    #: `agentn.global.api5.cursor.sh`. Recorded so a future narrowing of
+    #: `live_allow` to the bare endpoint is a deliberate choice rather than a
+    #: surprise outage.
+    live_hosts_observed: ["api2.cursor.sh", "api3.cursor.sh",
+                          "agentn.global.api5.cursor.sh"]
+
+  - cli: agy
+    provenance: none
+    lane: fake
+    startup_s: 0.051
+    #: The spike's binary, and the version every `repo_corrections` entry below
+    #: was measured against. The IMAGE pins 1.1.15 (cli-versions.lock), which is
+    #: two daily releases later; the surface contract records what was really
+    #: installed, so the two numbers differing here is data, not drift.
+    version_measured: "1.1.13"
+    help_invocation: "agy --help"
+    attempts: ["CLOUD_CODE_URL", "settings.json modelProvider + GEMINI_API_KEY",
+               "GEMINI_API_KEY + GOOGLE_API_KEY + GOOGLE_GEMINI_BASE_URL"]
+    reason: >
+      CLOUD_CODE_URL is a real, working endpoint override (the binary logs
+      "Overriding CloudCodeServerURL via CLOUD_CODE_URL") and the protocol is JSON,
+      not protobuf: /v1internal:loadCodeAssist, :setUserSettings, :listExperiments.
+      What blocks the provider lane is that agy never reaches a model surface at
+      all: it fails at the ELIGIBILITY gate on :loadCodeAssist, whose response
+      schema is Google-internal, and its AUTH RESOLVES BEFORE THE FIRST RPC — so
+      the failure happens with zero requests leaving the process. Re-measured
+      2026-08-19: GEMINI_API_KEY, GOOGLE_API_KEY and GOOGLE_GEMINI_BASE_URL set
+      together produce a BYTE-IDENTICAL auth failure with ZERO requests reaching
+      the stub, so no environment variable selects an API-key path a stub could
+      answer. This row is therefore permanently `lane: fake`; it is not a gap
+      waiting on effort.
+      THE PREVIOUS TEXT HERE WAS WRONG ON TWO COUNTS, both corrected below and
+      both worth stating because each argued against work that is now done:
+      it said auth "is not in $HOME at all but in the OS KEYRING, so there is
+      nothing to seed" — true only while D-Bus is reachable — and it rated a
+      settings.json `modelProvider` API-key path at "~30 minutes of follow-up".
+    #: NOT a lane, and deliberately not one. `lane: fake` is a PROMISE about
+    #: mock_llm.py (C5) that `tests/test_fake_lane_roster.py` grades, and every
+    #: reader of `lane` is a positive-match filter, so re-labelling this row to
+    #: get it probed would silently drop it out of that five-part promise with
+    #: nothing going red — the same trap the `live_lane` comment above
+    #: cursor-agent describes. So this is a THIRD orthogonal opt-in beside both:
+    #: it says only "run the cli-surface help probe against this binary", which
+    #: needs the binary, no stub, no credential and no network.
+    #:
+    #: What it buys: agy's adapter emits six options plus a `-p` that carries
+    #: the PROMPT AS ITS VALUE rather than as a positional (`-p` is the short
+    #: alias of `--print`), which is exactly the shape a silent upstream rename
+    #: breaks without any test in this repo noticing — the argv golden compares
+    #: our argv against our own table and stays green through it.
+    surface_probe: true
+    #: The image sets this ENV-wide, and that is not enough: wrapper.py rebuilds
+    #: its child's environment from scratch (PATH/TERM/LANG/LC_ALL/TZ and MLLM_*
+    #: only), so nothing dispatched THROUGH the wrapper inherits it. `true`, not
+    #: `1`: with `=1` agy was measured spawning a background updater and
+    #: rewriting itself 1.1.13 -> 1.1.15 inside a single run, and it releases
+    #: daily, so an un-opted-out invocation unpins the image within a day.
+    env_extra:
+      AGY_CLI_DISABLE_AUTO_UPDATE: "true"
+    repo_corrections:
+      # Things this row contradicts in the tree today -- and, for the two marked
+      # RETRACTED, things an earlier version of this row got wrong itself.
+      - "RETRACTED, and the retraction is what unblocked the image row.
+         providers.yaml and the adapter docstring say auth is persisted in
+         ~/.gemini/antigravity-cli/, and this row used to answer 'no, it is the
+         OS keyring, so there is nothing to seed'. Measured: that holds only
+         where D-Bus is REACHABLE. Headless — which is every container — agy
+         logs 'Failed to load token from keyring, falling back to file' and
+         openat()s $HOME/.gemini/antigravity-cli/antigravity-oauth-token. That
+         file is seedable exactly the way cursor-agent's auth.json already is
+         (host-side read, forwarded by name, written 0600 into the disposable
+         HOME, redacted from every record). So the docstring is right for the
+         container case and this row was wrong. It still matters ON A LAPTOP:
+         a probe run where D-Bus IS reachable silently uses the developer's real
+         Google token, so any such probe must break the bus deliberately
+         (DBUS_SESSION_BUS_ADDRESS=unix:path=/nonexistent-bus)."
+      - "agy SELF-UPDATES with no --no-auto-update flag; the opt-out is
+         AGY_CLI_DISABLE_AUTO_UPDATE, and its value must be `true` — `=1` was
+         measured spawning a background updater that rewrote the binary
+         1.1.13 -> 1.1.15 INSIDE A SINGLE RUN. It had already rewritten the
+         developer's own binary (1.1.8 -> 1.1.13) during the spike."
+      - "RETRACTED. This row used to claim the binary carries a geminiAPIKeyAuth
+         method gated on a settings.json `modelProvider` key plus
+         GEMINI_API_KEY/GOOGLE_API_KEY, and rated selecting it at '~30 minutes
+         of follow-up'. That follow-up was spent: NO SUCH SETTINGS KEY EXISTS,
+         and the three variables set together produce a byte-identical auth
+         failure with zero requests reaching a stub. 'Google OAuth only' is
+         accurate for every path reachable from the environment, agy is not a
+         provider-lane candidate, and nobody should spend that half hour again."
+
+# ===========================================================================
+# THE WRITER AXIS. A sibling of `clis:`, deliberately NOT three more rows in it.
+#
+# WHY IT EXISTS. The 16 provider-lane chain rows above grade one question — does
+# this CLI's reviewer parse still hold across all eight phases — and the write
+# path was only ever graded as a BY-PRODUCT of whichever helper those rows
+# borrowed. The three entries below invert that: the reviewer is held fixed and
+# the WRITE RUNNER is varied, so each write-capable CLI's own write path is
+# graded exactly once, on a row that exists for it and for nothing else.
+#
+# WHY THE REVIEWER IS `pi`, AND WHY IT IS RECORDED ONCE HERE RATHER THAN PER ROW.
+# pi is one of the 13 CLIs that do NOT declare `agent-write`, so pairing it with
+# a different write runner cannot trip
+# `test_it_is_declared_exactly_where_the_cli_has_no_agent_write`. It is also the
+# cheapest reviewer to bolt onto a writer's row: `surface: chat`, `turns: 1`, one
+# `POST /v1/chat/completions` per exec, no session-title call, no
+# `side_model_ids`, no `egress_beyond_stub`, one seeded `.pi/agent/models.json`
+# and nothing else, and a measured `chain_s` of 100.7 s to price the axis from.
+# The pin is recorded ONCE, as this block's `reviewer` key, and all three entries
+# read it from here so it cannot drift per row. `qwen-code` is the declared
+# fallback if pi's seed file collides with a writer's home — also a one-turn
+# `chat` row, but with no measured `chain_s`.
+#
+# WHY A SEPARATE BLOCK AND NOT THREE MORE `clis:` ROWS. Three consumers break at
+# once if these enter the provider lane: `test_container_full_chain._rows()`
+# builds `VERIFIED` / `IDS` / `BY_CLI` from every `lane: provider` row, so a
+# second `codex` row is a duplicate pytest id and a clobbered `BY_CLI` key;
+# `test_redirect_matrix_claims` would trip its first guard on all three writers,
+# each of which declares `agent-write`; and `container_bundle.baseline_path(cli)`
+# resolves to `<cli>/bundle.json`, so `chain-writer-codex` would collide with
+# `chain-codex` and the second capture would silently overwrite the first.
+#
+# WHERE THE BASELINES LIVE. In their own namespace,
+# `tests/golden/container/writer-<cli>/bundle.json`, never beside the reviewer
+# bundle of the same CLI. `writer-codex` has NONE anywhere — no host has produced
+# one — and is exempt from the completeness check by this block's own
+# `sandbox_skip_when` declaration, reported as an uncovered writer rather than as
+# a present baseline, until a permissive-userns host captures one. The exemption
+# covers absence alone: a `writer-codex/` directory that exists is held to every
+# assertion the other two are, and retiring the declaration puts it straight back
+# into both sets.
+# ===========================================================================
+chain_writer_axis:
+  - writer: codex
+    reviewer: pi
+    sandbox_skip_when: userns-unavailable
+  - writer: opencode
+    reviewer: pi
+  - writer: claude-code
+    reviewer: pi

@@ -1,0 +1,402 @@
+"""Unit tests for validation error recovery features in utils/validation.py."""
+import json
+import tempfile
+from pathlib import Path
+
+import pytest
+
+from utils.validation import (
+    ERROR_TYPE_AMBIGUOUS,
+    ERROR_TYPE_MODEL_FAILURE,
+    ERROR_TYPE_PARSING,
+    ERROR_TYPE_RATE_LIMITED,
+    ERROR_TYPE_TIMEOUT,
+    ERROR_TYPE_UNKNOWN,
+    RECOVERABLE_ERROR_TYPES,
+    load_validation_results,
+    save_validation_results,
+)
+
+
+class TestErrorTypeConstants:
+    """Serialized error names and the exact immutable recovery allowlist."""
+
+    def test_error_type_names(self):
+        assert (
+            ERROR_TYPE_PARSING, ERROR_TYPE_TIMEOUT, ERROR_TYPE_RATE_LIMITED,
+            ERROR_TYPE_AMBIGUOUS, ERROR_TYPE_MODEL_FAILURE, ERROR_TYPE_UNKNOWN,
+        ) == (
+            "parsing_error", "timeout", "rate_limited",
+            "real_ambiguity", "model_failure", "unknown",
+        )
+
+    def test_recoverable_error_types(self):
+        assert isinstance(RECOVERABLE_ERROR_TYPES, frozenset)
+        assert RECOVERABLE_ERROR_TYPES == {
+            ERROR_TYPE_PARSING, ERROR_TYPE_TIMEOUT, ERROR_TYPE_RATE_LIMITED,
+        }
+
+
+class TestSaveValidationResults:
+    """Tests for save_validation_results function."""
+
+    def test_creates_output_directory_if_needed(self):
+        """Creates output directory if it does not exist."""
+        with tempfile.TemporaryDirectory() as tmpdir:
+            output_path = Path(tmpdir) / "subdir" / "validation.json"
+            validation_results = [
+                {"group_index": 0, "status": "valid", "reason": "Test", "confidence": 0.9}
+            ]
+            save_validation_results(validation_results, output_path, model="test-model")
+            assert output_path.exists()
+            assert output_path.parent.exists()
+
+    def test_saves_with_correct_schema_version(self):
+        """Saves with schema version 2.1 (includes group_id support)."""
+        with tempfile.TemporaryDirectory() as tmpdir:
+            output_path = Path(tmpdir) / "validation.json"
+            validation_results = [
+                {"group_index": 0, "status": "valid", "reason": "Test", "confidence": 0.9}
+            ]
+            save_validation_results(validation_results, output_path, model="test-model")
+
+            with open(output_path, 'r', encoding="utf-8") as f:
+                data = json.load(f)
+
+            assert data["metadata"]["schema_version"] == "2.1"
+
+    def test_includes_metadata_with_model_and_timestamp(self):
+        """Includes metadata with model and timestamp."""
+        with tempfile.TemporaryDirectory() as tmpdir:
+            output_path = Path(tmpdir) / "validation.json"
+            validation_results = [
+                {"group_index": 0, "status": "valid", "reason": "Test", "confidence": 0.9}
+            ]
+            save_validation_results(validation_results, output_path, model="my-model")
+
+            with open(output_path, 'r', encoding="utf-8") as f:
+                data = json.load(f)
+
+            assert "metadata" in data
+            assert data["metadata"]["model"] == "my-model"
+            assert "timestamp" in data["metadata"]
+
+    def test_saves_all_validation_fields(self):
+        """Saves all validation fields including error_type and recoverable."""
+        with tempfile.TemporaryDirectory() as tmpdir:
+            output_path = Path(tmpdir) / "validation.json"
+            validation_results = [
+                {
+                    "group_index": 0,
+                    "status": "validation_failed",
+                    "reason": "Timeout occurred",
+                    "confidence": 0.0,
+                    "error_type": ERROR_TYPE_TIMEOUT,
+                    "recoverable": True,
+                    "revalidated": False,
+                }
+            ]
+            save_validation_results(validation_results, output_path, model="test-model")
+
+            with open(output_path, 'r', encoding="utf-8") as f:
+                data = json.load(f)
+
+            group = data["groups"][0]
+            assert group["group_index"] == 0
+            assert group["status"] == "validation_failed"
+            assert group["reason"] == "Timeout occurred"
+            assert group["confidence"] == 0.0
+            assert group["error_type"] == ERROR_TYPE_TIMEOUT
+            assert group["recoverable"] is True
+            assert group["revalidated"] is False
+
+    def test_absent_confidence_is_saved_as_null_not_zero(self):
+        """A verdict that omits `confidence` entirely is stored as None.
+
+        A batch reply that omits `confidence` for an otherwise valid verdict
+        used to be saved as 0.0, indistinguishable from a real zero-confidence
+        answer. It must round-trip as null/None instead.
+        """
+        with tempfile.TemporaryDirectory() as tmpdir:
+            output_path = Path(tmpdir) / "validation.json"
+            validation_results = [
+                {"group_index": 0, "status": "valid", "reason": "No confidence field"},
+                {"group_index": 1, "status": "valid", "reason": "Has one", "confidence": 0.0},
+            ]
+            save_validation_results(validation_results, output_path, model="test-model")
+
+            with open(output_path, 'r', encoding="utf-8") as f:
+                data = json.load(f)
+
+            # Omitted entirely -> null, never a manufactured 0.0.
+            assert data["groups"][0]["confidence"] is None
+            # An explicit, real 0.0 is preserved as-is, not conflated with the
+            # absent case.
+            assert data["groups"][1]["confidence"] == 0.0
+
+    def test_model_is_derived_from_batch_provenance_when_omitted(self):
+        """`metadata.model` is derived from the batches' own tagged model,
+        never left as the literal string "unknown" when that data exists.
+
+        `merge_batched_validation_results` stamps each merged result with
+        `_source_model` from its batch file's `metadata.model`; a caller that
+        saves without naming a model (several production call sites do)
+        should get that value back instead of "unknown".
+        """
+        with tempfile.TemporaryDirectory() as tmpdir:
+            output_path = Path(tmpdir) / "validation.json"
+            validation_results = [
+                {"group_index": 0, "status": "valid", "reason": "A", "_source_model": "big-pickle"},
+                {"group_index": 1, "status": "valid", "reason": "B", "_source_model": "big-pickle"},
+            ]
+            save_validation_results(validation_results, output_path)
+
+            with open(output_path, 'r', encoding="utf-8") as f:
+                data = json.load(f)
+
+            assert data["metadata"]["model"] == "big-pickle"
+
+    def test_model_derivation_joins_distinct_batch_models_sorted(self):
+        """Mixed-provenance batches join as a sorted, comma-separated list
+        rather than silently picking one model's name."""
+        with tempfile.TemporaryDirectory() as tmpdir:
+            output_path = Path(tmpdir) / "validation.json"
+            validation_results = [
+                {"group_index": 0, "status": "valid", "reason": "A", "_source_model": "opencode/big-pickle"},
+                {"group_index": 1, "status": "valid", "reason": "B", "_source_model": "claude-code:sonnet"},
+            ]
+            save_validation_results(validation_results, output_path)
+
+            with open(output_path, 'r', encoding="utf-8") as f:
+                data = json.load(f)
+
+            assert data["metadata"]["model"] == "claude-code:sonnet,opencode/big-pickle"
+
+    def test_model_derivation_collapses_a_bare_spelling_into_its_prefixed_sibling(self):
+        """A subagent names its own model free-hand: the same runner answered
+        one batch as `nemotron-3-ultra-free` and the next as
+        `opencode/nemotron-3-ultra-free` (measured 2026-09-13). A bare name that
+        is the model half of a prefixed sibling is that sibling, not a second
+        model, so the merged metadata names one model."""
+        with tempfile.TemporaryDirectory() as tmpdir:
+            output_path = Path(tmpdir) / "validation.json"
+            validation_results = [
+                {"group_index": 0, "status": "valid", "reason": "A", "_source_model": "opencode/nemotron-3-ultra-free"},
+                {"group_index": 1, "status": "valid", "reason": "B", "_source_model": "nemotron-3-ultra-free"},
+                {"group_index": 2, "status": "valid", "reason": "C", "_source_model": "big-pickle"},
+            ]
+            save_validation_results(validation_results, output_path)
+
+            with open(output_path, 'r', encoding="utf-8") as f:
+                data = json.load(f)
+
+            # `big-pickle` has no prefixed sibling here, so it stays as reported.
+            assert data["metadata"]["model"] == "big-pickle,opencode/nemotron-3-ultra-free"
+
+    def test_model_falls_back_to_unknown_with_no_provenance_at_all(self):
+        """No `_source_model` anywhere and no explicit model -> "unknown", the
+        pre-existing behavior for genuinely unknown provenance."""
+        with tempfile.TemporaryDirectory() as tmpdir:
+            output_path = Path(tmpdir) / "validation.json"
+            validation_results = [
+                {"group_index": 0, "status": "valid", "reason": "A"},
+            ]
+            save_validation_results(validation_results, output_path)
+
+            with open(output_path, 'r', encoding="utf-8") as f:
+                data = json.load(f)
+
+            assert data["metadata"]["model"] == "unknown"
+
+    def test_explicit_model_always_wins_over_derivation(self):
+        """An explicitly passed model is never overridden by batch provenance."""
+        with tempfile.TemporaryDirectory() as tmpdir:
+            output_path = Path(tmpdir) / "validation.json"
+            validation_results = [
+                {"group_index": 0, "status": "valid", "reason": "A", "_source_model": "big-pickle"},
+            ]
+            save_validation_results(validation_results, output_path, model="claude-code:sonnet")
+
+            with open(output_path, 'r', encoding="utf-8") as f:
+                data = json.load(f)
+
+            assert data["metadata"]["model"] == "claude-code:sonnet"
+
+
+class TestLoadValidationResults:
+    """Tests for load_validation_results function."""
+
+    def test_loads_v2_format_correctly(self):
+        """Loads v2 format correctly."""
+        with tempfile.TemporaryDirectory() as tmpdir:
+            output_path = Path(tmpdir) / "validation.json"
+            v2_data = {
+                "groups": [
+                    {
+                        "group_index": 0,
+                        "status": "valid",
+                        "reason": "Good",
+                        "confidence": 0.95,
+                        "error_type": ERROR_TYPE_UNKNOWN,
+                        "recoverable": False,
+                        "revalidated": False,
+                    }
+                ],
+                "metadata": {
+                    "model": "test",
+                    "timestamp": "2025-01-01T00:00:00",
+                    "schema_version": "2.0",
+                }
+            }
+            with open(output_path, 'w', encoding="utf-8") as f:
+                json.dump(v2_data, f)
+
+            results = load_validation_results(output_path)
+
+            assert len(results) == 1
+            assert results[0]["group_index"] == 0
+            assert results[0]["status"] == "valid"
+            assert results[0]["error_type"] == ERROR_TYPE_UNKNOWN
+            assert results[0]["recoverable"] is False
+
+    def test_migrates_v1_list_format_to_v2(self):
+        """Migrates v1 format (list) to v2 format."""
+        with tempfile.TemporaryDirectory() as tmpdir:
+            output_path = Path(tmpdir) / "validation.json"
+            # V1 format was a direct list
+            v1_data = [
+                {
+                    "group_index": 0,
+                    "status": "valid",
+                    "reason": "Looks good",
+                    "confidence": 0.9,
+                }
+            ]
+            with open(output_path, 'w', encoding="utf-8") as f:
+                json.dump(v1_data, f)
+
+            results = load_validation_results(output_path)
+
+            assert len(results) == 1
+            # Migration should add missing fields
+            assert "error_type" in results[0]
+            assert "recoverable" in results[0]
+            assert "revalidated" in results[0]
+
+    def test_adds_error_type_for_old_needs_human_decision(self):
+        """Adds error_type for old needs-human-decision items."""
+        with tempfile.TemporaryDirectory() as tmpdir:
+            output_path = Path(tmpdir) / "validation.json"
+            v1_data = [
+                {
+                    "group_index": 0,
+                    "status": "needs-human-decision",
+                    "reason": "Could not determine",
+                    "confidence": 0.0,
+                }
+            ]
+            with open(output_path, 'w', encoding="utf-8") as f:
+                json.dump(v1_data, f)
+
+            results = load_validation_results(output_path)
+
+            # Default for needs-human-decision without ambiguity keywords is parsing_error
+            assert results[0]["error_type"] == ERROR_TYPE_PARSING
+
+    def test_adds_error_type_for_old_validation_failed(self):
+        """Adds error_type for old validation_failed items."""
+        with tempfile.TemporaryDirectory() as tmpdir:
+            output_path = Path(tmpdir) / "validation.json"
+            v1_data = [
+                {
+                    "group_index": 0,
+                    "status": "validation_failed",
+                    "reason": "Failed to validate",
+                    "confidence": 0.0,
+                }
+            ]
+            with open(output_path, 'w', encoding="utf-8") as f:
+                json.dump(v1_data, f)
+
+            results = load_validation_results(output_path)
+
+            # validation_failed defaults to parsing_error
+            assert results[0]["error_type"] == ERROR_TYPE_PARSING
+
+    def test_sets_recoverable_based_on_error_type(self):
+        """Sets recoverable based on error_type."""
+        with tempfile.TemporaryDirectory() as tmpdir:
+            output_path = Path(tmpdir) / "validation.json"
+            v1_data = [
+                {
+                    "group_index": 0,
+                    "status": "validation_failed",
+                    "reason": "Parsing issue",
+                    "confidence": 0.0,
+                }
+            ]
+            with open(output_path, 'w', encoding="utf-8") as f:
+                json.dump(v1_data, f)
+
+            results = load_validation_results(output_path)
+
+            # parsing_error is recoverable
+            assert results[0]["recoverable"] is True
+
+    def test_sets_revalidated_false_for_migrated_items(self):
+        """Sets revalidated=False for migrated items."""
+        with tempfile.TemporaryDirectory() as tmpdir:
+            output_path = Path(tmpdir) / "validation.json"
+            v1_data = [
+                {
+                    "group_index": 0,
+                    "status": "valid",
+                    "reason": "Good",
+                    "confidence": 0.9,
+                }
+            ]
+            with open(output_path, 'w', encoding="utf-8") as f:
+                json.dump(v1_data, f)
+
+            results = load_validation_results(output_path)
+
+            assert results[0]["revalidated"] is False
+
+    def test_detects_ambiguity_in_reason_text(self):
+        """Detects ambiguity in reason text for error_type."""
+        with tempfile.TemporaryDirectory() as tmpdir:
+            output_path = Path(tmpdir) / "validation.json"
+            v1_data = [
+                {
+                    "group_index": 0,
+                    "status": "needs-human-decision",
+                    "reason": "This is ambiguous and requires judgment",
+                    "confidence": 0.5,
+                }
+            ]
+            with open(output_path, 'w', encoding="utf-8") as f:
+                json.dump(v1_data, f)
+
+            results = load_validation_results(output_path)
+
+            # Should detect "ambiguous" and "judgment" keywords
+            assert results[0]["error_type"] == ERROR_TYPE_AMBIGUOUS
+
+    def test_detects_unclear_in_reason_text(self):
+        """Detects 'unclear' keyword in reason text for error_type."""
+        with tempfile.TemporaryDirectory() as tmpdir:
+            output_path = Path(tmpdir) / "validation.json"
+            v1_data = [
+                {
+                    "group_index": 0,
+                    "status": "needs-human-decision",
+                    "reason": "The intent is unclear",
+                    "confidence": 0.5,
+                }
+            ]
+            with open(output_path, 'w', encoding="utf-8") as f:
+                json.dump(v1_data, f)
+
+            results = load_validation_results(output_path)
+
+            assert results[0]["error_type"] == ERROR_TYPE_AMBIGUOUS

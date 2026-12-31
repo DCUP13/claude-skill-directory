@@ -1,0 +1,6 @@
+{
+  "text": "[\n  {\"id\": \"S001\", \"title\": \"Bound the retry ladder\", \"severity\": \"high\"},\n  {\"id\": \"S002\", \"title\": \"Strip the vendor token\", \"severity\": \"medium\"}\n]\n",
+  "stopReason": "end_turn",
+  "sessionId": "01a11af1-d1c8-7b73-b5e9-2d06071b42ba",
+  "requestId": "3839de61-22c3-4a08-a270-309c91f804f4"
+}

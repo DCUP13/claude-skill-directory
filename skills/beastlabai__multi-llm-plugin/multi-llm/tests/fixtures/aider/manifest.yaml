@@ -1,0 +1,429 @@
+# The §6.2 fixture manifest for aider. Graded by tests/test_provider_fixture_rows.py,
+# which owns the format (its module docstring is the spec).
+#
+# Every byte under this directory is raw aider stdout/stderr as the CLI wrote it,
+# except the two rows marked `synthesized: true` (`incident-400`,
+# `incident-400-array`), whose `provenance:` says what was built and from what.
+# Where a real row's ANSWER text came from the stub rather than a real model, the
+# bytes on disk are still aider's own rendering of it, and `notes:` says so.
+#
+# `expect.error_contains` on the failure rows is D4.1's error
+# (plans/ask-answer-recovery-and-false-success.md): an exit-0 failure on a
+# diagnostic line wins before any JSON is extracted, and the error is that line,
+# or the context-overflow sentence.
+schema_version: 1
+provider: aider
+cli_version: "0.86.2"
+captured: "2026-08-19"
+method: >-
+  §6 step 5, in the committed image mllm-e2e:local with `--network none`, the rig
+  mounted read-only at /rig, and NO credential (OPENAI_API_KEY is the literal
+  string `stub-key-not-a-credential`, which litellm requires to be non-empty
+  before it will dispatch at all). The probe container runs the servers itself:
+  `python3 /rig/stub_server.py --port 8080 --scenario <inline answers>` for the
+  three answering rows, and `python3 /rig/failserver.py --port 8080 --mode <mode>`
+  for the seven failure rows. argv is `AiderProvider.build_command`'s output
+  verbatim (`--model openai/stub-model`, `--message "/ask …"`, `--no-pretty`,
+  `--no-stream`, …), env is `get_env`'s (`BROWSER=true`, `COLUMNS=10000`) plus
+  `OPENAI_API_BASE=http://127.0.0.1:8080/v1` — redirect.yaml's declared mechanism
+  for this row. Never wrapped in `timeout(1)`: the zero-byte-hang artifact.
+notes: >-
+  Two facts hold across EVERY row and are load-bearing rather than incidental.
+  (1) aider exits **0** on all eleven measured outcomes, success and failure
+  alike, and (2) stderr is **0 bytes** on all eleven: the whole diagnosis rides
+  stdout. (3) Under `--network none` litellm's import-time fetch of
+  model_prices_and_context_window.json fails and aider prints that failure — with
+  the words "Temporary failure in name resolution", a literal member of
+  base.CONNECTION_ERROR_MARKERS — as the first line of every capture. That line is
+  exactly what `AiderProvider._TOLERATED_STDOUT_LINES` exists to excise, so each
+  row below declares the classification the ADAPTER produces; a plain
+  `base.classify_streams` on the same bytes answers `connection_error` for eight
+  of the ten rows, which is the defect the excision fixes.
+
+rows:
+  success:
+    stdout: success.stdout.txt
+    stderr: success.stderr.txt
+    exit_code: 0
+    wall_s: 3.07
+    requests: 1
+    notes: >-
+      The plain, non-reasoning shape: aider prints the reply bare, with NO
+      `► **ANSWER**` marker at all, so parse_output's no-marker fallback
+      (extract_json_from_text over the whole of stdout) is the path a normal run
+      takes — not the marker path the unit tests exercise.
+    expect:
+      lane_status: {lane_a: ok, lane_b: ok}
+      success: true
+      data:
+        - {id: "S001", title: "Bound the retry ladder", severity: "high"}
+        - {id: "S002", title: "Strip the vendor token", severity: "medium"}
+      raw_contains:
+        # The tolerated-line excision is keyed on this FILENAME; if upstream
+        # renames the fetch, `classify_failure: null` below silently becomes
+        # connection_error on every successful offline run.
+        - "model_prices_and_context_window.json"
+        - "Temporary failure in name resolution"
+      classify_failure: null
+      salvage: answer
+
+  truncated:
+    stdout: truncated.stdout.txt
+    stderr: truncated.stderr.txt
+    exit_code: 0
+    wall_s: 78.26
+    requests: 27
+    notes: >-
+      failserver `--mode trunc --trunc-bytes 60`: 200 headers promising a full
+      Content-Length, then 60 bytes of the body, then the socket closes. The
+      openai client reports it as `Connection error.`, aider retries 9 times
+      (0.2 s → 32 s, three HTTP attempts per aider attempt = 27 requests) and
+      gives up at 78 s, still exiting 0. **Byte-identical** to the zero-byte
+      response (failserver `--mode empty`), which is why that shape is not a
+      second committed file — see README. This row and `exit-zero-failure` are
+      the two C7 pins: both captures still carry aider's "down or overloaded"
+      gloss (asserted below), and both classify on litellm's words instead of
+      on it.
+    expect:
+      lane_status: {lane_a: null, lane_b: unparseable_result, by_design: "not EXIT0_CLASSIFIABLE: aider's diagnostics are plain lines in the stream that carries the answer, and an answer can quote them verbatim; the fan-out stops on it, the executor keeps its one parse-failure retry"}
+      success: false
+      # D4.1: the litellm line itself, not "No JSON found".
+      error_contains: ["litellm.InternalServerError: InternalServerError: OpenAIException - Connection error."]
+      raw_contains:
+        - "litellm.InternalServerError"
+        - "Connection error."
+        # The gloss is still IN the bytes — the C7 fix is an excision at
+        # classification time, not an edited capture. Drop this needle and the
+        # row stops testing the excision at all.
+        - "The API provider's servers are down or overloaded."
+      # `connection_error` since C7, `rate_limited` before it: `overloaded`, in
+      # aider's own gloss for a 5xx, is a base.rate_limit_patterns member and the
+      # rate table is consulted before the connection table.
+      # `AiderProvider._ADAPTER_GLOSS_LINES` excises that one runner-written line
+      # before the rule runs, leaving litellm's own "Connection error." to
+      # answer. Removing the excision puts this cell straight back on
+      # rate_limited, which is what makes the row a pin rather than a record.
+      classify_failure: "connection_error"
+      salvage: none
+
+  ephemeral-only:
+    stdout: ephemeral-only.stdout.txt
+    stderr: ephemeral-only.stderr.txt
+    exit_code: 0
+    wall_s: 3.08
+    requests: 1
+    notes: >-
+      An all-noise run. The answer carried a reasoning block and nothing else, so
+      aider's own renderer emitted the THINKING/ANSWER frame with an EMPTY answer
+      after it and then the `Tokens:` accounting line — and `Tokens:` is precisely
+      what parse_output strips. Everything on disk is what the parser filters, so
+      the run must be a failure rather than an empty-string success. The reasoning
+      block reached aider inside its own `<thinking-content-7bbeb8e1…>` tag (the
+      literal `reasoning_tags.REASONING_TAG` constant aider wraps a response's
+      `reasoning_content` in), because stub_server.py serves no `reasoning_content`
+      field; the marker bytes are still aider's, from `replace_reasoning_tags`.
+    expect:
+      lane_status: {lane_a: null, lane_b: unparseable_result, by_design: "not EXIT0_CLASSIFIABLE: aider's diagnostics are plain lines in the stream that carries the answer, and an answer can quote them verbatim; the fan-out stops on it, the executor keeps its one parse-failure retry"}
+      success: false
+      error_contains: ["Empty answer after ANSWER marker"]
+      raw_contains: ["► **THINKING**", "► **ANSWER**", "Tokens: 1 sent"]
+      classify_failure: null
+      salvage: none
+
+  multi-assistant:
+    stdout: multi-assistant.stdout.txt
+    stderr: multi-assistant.stderr.txt
+    exit_code: 0
+    wall_s: 3.05
+    requests: 1
+    notes: >-
+      Two THINKING/ANSWER segments in one run, each with its own JSON array. The
+      first says `FIRST ANSWER (must NOT be selected)`. LAST-wins is the rule the
+      adapter documents (rsplit on the last marker), and this is what would catch
+      first-wins or silent concatenation — the muse trap. Same tag mechanism as
+      `ephemeral-only`; the markers are aider's rendering, not text pasted here.
+    expect:
+      lane_status: {lane_a: ok, lane_b: ok}
+      success: true
+      data:
+        - {id: "S001", title: "Bound the retry ladder", severity: "high"}
+        - {id: "S002", title: "Strip the vendor token", severity: "medium"}
+      raw_contains: ["FIRST ANSWER (must NOT be selected)"]
+      classify_failure: null
+      salvage: answer
+
+  error-envelope:
+    stdout: error-envelope.stdout.txt
+    stderr: error-envelope.stderr.txt
+    exit_code: 0
+    wall_s: 66.97
+    requests: 9
+    notes: >-
+      failserver `--mode errbody`: HTTP **200** whose body is a provider error
+      object. The measured result is worse than "the error text is served as the
+      answer" — the text is LOST: litellm renders it as
+      `litellm.APIError: APIError: OpenAIException - ` with an empty message, so
+      nothing from the provider reaches any pattern table. The only thing that
+      says this run failed at all is aider's own `litellm.*Error` prefix, which is
+      `exit_zero_failure_markers`. **This is the one row where that table is
+      load-bearing**, and it is consulted last by construction (§7.2 step 6).
+    expect:
+      lane_status: {lane_a: null, lane_b: unparseable_result, by_design: "not EXIT0_CLASSIFIABLE: aider's diagnostics are plain lines in the stream that carries the answer, and an answer can quote them verbatim; the fan-out stops on it, the executor keeps its one parse-failure retry"}
+      success: false
+      error_contains: ["litellm.APIError: APIError: OpenAIException -"]
+      raw_contains: ["litellm.APIError: APIError: OpenAIException - "]
+      classify_failure: "runner_error"
+      salvage: none
+
+  exit-zero-failure:
+    stdout: exit-zero-failure.stdout.txt
+    stderr: exit-zero-failure.stderr.txt
+    exit_code: 0
+    wall_s: 78.82
+    requests: 27
+    notes: >-
+      failserver `--mode 500`, fail-forever. Exit **0** on a run that produced no
+      answer at all — the shape §6.2 names — and the whole §6.1.1 envelope in one
+      capture: 27 HTTP requests (9 aider attempts × litellm's own 3), exponential
+      backoff 0.2 → 32 s, 78.8 s wall. It classified `rate_limited` until C7 —
+      aider's gloss for a 5xx contains `overloaded`, a base rate-limit pattern,
+      and the auth/rate step precedes both the server table and the exit-0
+      markers. `AiderProvider._ADAPTER_GLOSS_LINES` now excises that one gloss
+      line before the rule runs. litellm's class name `InternalServerError`
+      matches no server row (they spell the phrase with separators) and the run
+      carries no bare `500`, but it quotes OpenAI's 500 sentence, which the
+      shared server table carries, so the verdict is `server_error`, ahead of the
+      exit-0 marker `litellm.*Error` (consulted last). Lane A puts `server_error`
+      and `runner_error` on the same rung 4, and an exit 0 of this adapter is
+      not classified there at all, so the ladder is unmoved.
+    expect:
+      lane_status: {lane_a: null, lane_b: unparseable_result, by_design: "not EXIT0_CLASSIFIABLE: aider's diagnostics are plain lines in the stream that carries the answer, and an answer can quote them verbatim; the fan-out stops on it, the executor keeps its one parse-failure retry"}
+      success: false
+      error_contains: ["litellm.InternalServerError: InternalServerError: OpenAIException - The server had an error"]
+      raw_contains:
+        - "litellm.InternalServerError"
+        - "The server had an error while processing your request."
+        - "Retrying in 32.0 seconds..."
+        # Still in the bytes, as in `truncated`: C7 excises the gloss at
+        # classification time and never touches a capture.
+        - "The API provider's servers are down or overloaded."
+      classify_failure: "server_error"
+      salvage: none
+
+  stdout-error:
+    not_applicable: >-
+      Measured, not assumed: aider exits **0** on every failure mode reachable
+      from the rig — 401, 404, 400 context-length, 500-forever, 429-forever, a
+      truncated body, a zero-byte response and a 200 carrying an error object —
+      so the "nonzero exit" half of this row has no producer at aider 0.86.2. The
+      half that IS the trap (diagnosis on stdout with stderr empty) is pinned by
+      all seven failure rows here, each of which commits a 0-byte
+      `<row>.stderr.txt` beside its stdout to record it.
+
+  empty:
+    not_applicable: >-
+      Unreachable while aider runs at all: the banner block (litellm's cost-map
+      failure, `Aider v0.86.2`, `Model:`, `Git repo:`, `Repo-map:`) is written
+      before the first HTTP request, so the smallest capture in this set is
+      **594 bytes** on stdout and none is smaller than that. Zero bytes on both
+      channels would mean the process was killed before it wrote a line, which is
+      a harness artifact rather than a CLI behaviour — and manufacturing one with
+      `timeout(1)` is the known zero-byte-hang trap §6 step 3 forbids.
+      parse_output's empty branch is still covered, by unit assertion in
+      test_provider_aider.py::TestAiderProvider.
+
+  auth-error:
+    stdout: auth-error.stdout.txt
+    stderr: auth-error.stderr.txt
+    exit_code: 0
+    wall_s: 3.08
+    requests: 1
+    notes: >-
+      failserver `--mode 401`. **One** request — no retry, terminal. The words
+      that classify it are aider's own gloss, `The API provider is not able to
+      authenticate you.`; not one of base.auth_error_patterns' ten entries
+      appears anywhere in this capture, which is what the adapter's two added
+      patterns are for.
+    expect:
+      lane_status: {lane_a: null, lane_b: unparseable_result, by_design: "not EXIT0_CLASSIFIABLE: aider's diagnostics are plain lines in the stream that carries the answer, and an answer can quote them verbatim; the fan-out stops on it, the executor keeps its one parse-failure retry"}
+      success: false
+      error_contains: ["litellm.AuthenticationError: AuthenticationError: OpenAIException - Incorrect API key provided"]
+      raw_contains:
+        - "litellm.AuthenticationError"
+        - "not able to authenticate"
+      classify_failure: "auth_failed"
+      salvage: none
+
+  rate-limit:
+    stdout: rate-limit.stdout.txt
+    stderr: rate-limit.stderr.txt
+    exit_code: 0
+    wall_s: 78.65
+    requests: 27
+    notes: >-
+      failserver `--mode 429`, fail-forever. aider **does** retry 429s
+      internally — 27 requests over 78.7 s, the same envelope as the 5xx row — so
+      an executor-level re-dispatch of a rate-limited aider slot doubles a wait
+      that already ran for a minute and a quarter (§7.6(b)'s rule 6b).
+    expect:
+      lane_status: {lane_a: null, lane_b: unparseable_result, by_design: "not EXIT0_CLASSIFIABLE: aider's diagnostics are plain lines in the stream that carries the answer, and an answer can quote them verbatim; the fan-out stops on it, the executor keeps its one parse-failure retry"}
+      success: false
+      error_contains: ["litellm.RateLimitError: RateLimitError: OpenAIException - Rate limit reached"]
+      raw_contains:
+        - "litellm.RateLimitError"
+        - "has rate limited you"
+      classify_failure: "rate_limited"
+      salvage: none
+
+  invalid-model:
+    stdout: invalid-model.stdout.txt
+    stderr: invalid-model.stderr.txt
+    exit_code: 0
+    wall_s: 3.02
+    requests: 1
+    notes: >-
+      failserver `--mode 404`. One request, terminal. The failure NAMES the model
+      — and names it as `stub-model`, NOT as the `openai/stub-model` spec that
+      was passed to `--model`, because litellm strips the provider prefix before
+      dispatch. That asymmetry is what makes a stray `:effort` suffix findable at
+      all, and it is why the assertion below is on the bare slug.
+    expect:
+      lane_status: {lane_a: null, lane_b: unparseable_result, by_design: "not EXIT0_CLASSIFIABLE: aider's diagnostics are plain lines in the stream that carries the answer, and an answer can quote them verbatim; the fan-out stops on it, the executor keeps its one parse-failure retry"}
+      success: false
+      error_contains: ["litellm.NotFoundError: OpenAIException - The model `stub-model` does not exist"]
+      raw_contains:
+        - "litellm.NotFoundError"
+        - "The model `stub-model` does not exist or you do not have access to it."
+      classify_failure: "invalid_model"
+      salvage: none
+
+  context-overflow:
+    stdout: context-overflow.stdout.txt
+    stderr: context-overflow.stderr.txt
+    exit_code: 0
+    wall_s: 3.07
+    requests: 1
+    notes: >-
+      failserver `--mode ctx` (400, `context_length_exceeded`, the verbatim
+      OpenAI wording). aider SWALLOWS the upstream text: it catches litellm's
+      ContextWindowExceededError and prints its own token-limit help instead, so
+      the string `maximum context length` — and every other member of
+      base.CONTEXT_OVERFLOW_MARKERS as they stood before this capture — is absent
+      from the bytes. When first captured the row classified as **null**, i.e.
+      transport-shaped, i.e. the executor spent its whole bounded-retry budget on
+      the one condition §7.2 says must be terminal. THIS FIXTURE IS WHAT FOUND
+      THAT, and the fix landed the same day: `hit a token limit` and
+      `exhausted context window` are now members of CONTEXT_OVERFLOW_MARKERS,
+      carrying this capture as their recorded evidence. The bytes are unchanged;
+      only the expectation moved, and it moved because the product did.
+    expect:
+      lane_status: {lane_a: null, lane_b: unparseable_result, by_design: "not EXIT0_CLASSIFIABLE: aider's diagnostics are plain lines in the stream that carries the answer, and an answer can quote them verbatim; the fan-out stops on it, the executor keeps its one parse-failure retry"}
+      success: false
+      # D4.1's fallback wording, exactly: aider's own block states no counts,
+      # and its `~103 of 0` lines are approximate, so neither number is used.
+      error_contains: ["aider: prompt exceeds the model's context window (token count not reported)"]
+      raw_contains:
+        - "has hit a token limit!"
+        - "possibly exhausted context window"
+      classify_failure: context_length_exceeded
+      salvage: none
+
+
+  incident-400:
+    stdout: incident-400.stdout.txt
+    stderr: incident-400.stderr.txt
+    exit_code: 0
+    synthesized: true
+    provenance: >-
+      SYNTHETIC, built for plans/ask-answer-recovery-and-false-success.md T4.1
+      from the 2026-09-26 `--ask` incident (aider on
+      openrouter/minimax/minimax-m3:xhigh, rc 0 in 16 s, logged `Success: True`).
+      Only the incident's last 20 lines survived its bounded log, so the head is
+      reconstructed: the online banner (no litellm cost-map line) in 0.86.2's own
+      format — `get_announcements` prints the two large-repo lines above 1,000
+      tracked files — and `Added plans/audit.md … (read-only)` for the plan the
+      adapter passes by `--read`. The tail is the incident's own shape and
+      wording: the path list `--yes-always` printed as confirm subjects (paths
+      renamed to neutral ones), `Initial repo scan …`, the context warning
+      (1,159,634 > 1,048,576) with its help lines, and the verbatim
+      `litellm.BadRequestError: OpenrouterException - {"error":{…"code":400…}}`
+      line whose body states a DIFFERENT count (1,083,501 > 1,048,576). stderr is
+      0 bytes, as on every aider capture.
+    notes: >-
+      The row that parsed `success: True`: the body is JSON, so the old no-marker
+      fallback extracted it as the answer. D4.1 fails it on the diagnostic lines
+      first, and the error carries the BODY's counts — the count the endpoint
+      rejected — not aider's own estimate. No `Tokens:` line: the request never
+      completed, so every line is scanned.
+    expect:
+      lane_status: {lane_a: null, lane_b: unparseable_result, by_design: "not EXIT0_CLASSIFIABLE: aider's diagnostics are plain lines in the stream that carries the answer, and an answer can quote them verbatim; the fan-out stops on it, the executor keeps its one parse-failure retry"}
+      success: false
+      error_contains:
+        - "aider: prompt exceeds the model's context window (1,083,501 > 1,048,576 tokens)"
+      raw_contains:
+        - "Your estimated chat context of 1,159,634 tokens exceeds the 1,048,576 token limit"
+        - 'litellm.BadRequestError: OpenrouterException - {"error":{"message":"This endpoint''s maximum context length is 1048576 tokens.'
+      classify_failure: context_length_exceeded
+      salvage: none
+
+  incident-400-array:
+    stdout: incident-400-array.stdout.txt
+    stderr: incident-400-array.stderr.txt
+    exit_code: 0
+    synthesized: true
+    provenance: >-
+      SYNTHETIC: `incident-400` byte for byte, except that the 400 body's
+      `metadata` is `{"providers":["a"]}` in place of `{"provider_name":null}` —
+      the fixture survey's Task 6 variant (2026-09-29). Built for T4.1.
+    notes: >-
+      The review-plan `[]` case. A body carrying ANY array passed
+      `extract_json_array` in `save_model_result`, every element then failed
+      `validate_suggestion`, and `[]` was written as a clean review. It is also
+      the aider row whose RAW stdout passes the salvage gate (the array), so the
+      `none` label is what shows the hook moved it.
+    expect:
+      lane_status: {lane_a: null, lane_b: unparseable_result, by_design: "not EXIT0_CLASSIFIABLE: aider's diagnostics are plain lines in the stream that carries the answer, and an answer can quote them verbatim; the fan-out stops on it, the executor keeps its one parse-failure retry"}
+      success: false
+      error_contains:
+        - "aider: prompt exceeds the model's context window (1,083,501 > 1,048,576 tokens)"
+      raw_contains:
+        - '"metadata":{"providers":["a"]}'
+      classify_failure: context_length_exceeded
+      salvage: none
+
+  declined-mentions:
+    stdout: declined-mentions.stdout.txt
+    stderr: declined-mentions.stderr.txt
+    exit_code: 0
+    wall_s: 3.0
+    requests: 1
+    notes: >-
+      A REAL capture against a stub, the same kind as the rows above, but on the
+      host (aider 0.86.2 at ~/.local/bin/aider, the investigation's localhost stub
+      on 127.0.0.1:18765, online, so no cost-map line) rather than in the image.
+      Provenance: plans/ask-answer-recovery-and-false-success/investigation/
+      captures/aider/e5_noyes_s_abs_pathsbig.{argv.json,requests.jsonl,stdout,stderr}
+      (T4.2's `s` re-probe, 2026-09-29; the write-up is
+      investigation/aider-mention-autoadd-2026-09-29.md). argv is
+      `build_command`'s with no `--yes-always` (plus `--openai-api-base` and
+      `--env-file /dev/null`), stdin is exactly `"s\n" * 64` — the D4.2 decline
+      supply — the plan reaches aider only by `--read`, and the stub reply names
+      10 repo paths including a 2.9 MB `uv.lock`. Two mention scans: the
+      prompt's (2 files) and the reply's (8 files). Each group's first prompt
+      reads one `s`; every later file prints its prompt with `skip` appended and
+      reads nothing — 10 prompt lines, 2 lines read, against a bound of 11. One
+      request of 3,207 bytes, and nothing added but the plan `(read-only)`:
+      with `--yes-always` the same reply re-sent 3.05 MB. The answer is prose,
+      so the parse is the ordinary no-JSON failure and the gate cannot grade it
+      (`none`); tests/test_aider_provider.py pins that the hook returns the
+      answer whole with no prompt text.
+    expect:
+      lane_status: {lane_a: null, lane_b: unparseable_result, by_design: "not EXIT0_CLASSIFIABLE: aider's diagnostics are plain lines in the stream that carries the answer, and an answer can quote them verbatim; the fan-out stops on it, the executor keeps its one parse-failure retry"}
+      success: false
+      error_contains: ["No JSON found in aider output", "Relevant files:"]
+      raw_contains:
+        - "Add file to the chat? (Y)es/(N)o/(A)ll/(S)kip all/(D)on't ask again [Yes]: skip"
+        - "Added plans/myplan.md to the chat (read-only)."
+        - "Tokens: 801 sent, 20 received."
+      classify_failure: null
+      salvage: none
