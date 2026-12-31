@@ -1,0 +1,4 @@
+interface:
+  display_name: "Embedded Firmware Tutor"
+  short_description: "Progressive embedded firmware teaching and guided changes"
+  default_prompt: "Use $teach-embedded-firmware to guide this firmware change step by step, explaining what to do, why it is needed, how to implement it, and how to verify it."

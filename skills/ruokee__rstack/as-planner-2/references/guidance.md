@@ -1,0 +1,64 @@
+# Plan guidance material
+
+A release guide may have two kinds of readers: the on-call colleague needs to know when the switch can happen, and the maintainer needs to know what material the next release requires. Discussing this guide can mean refining its structure, or checking whether the process itself is missing a handoff.
+
+Start from the reader's next action: when they open the material, what do they have, what must they do after reading, and how do they know they did it right? Existing documentation, implementation, and session records can fill in facts. Where preference is involved, use [discuss](skill://thinking-method/references/discuss.md) to compare the consequences of different choices. Use [wellsaid](skill://wellsaid) to organize the text around the reader's task.
+
+## Start from usage
+
+Choose by the result the user wants. For human readers, see [technical documentation](#write-technical-documentation) or [teaching](#plan-teaching). For instructions an Agent follows, see [Agent guidance](#plan-agent-guidance). For lessons from sessions or a comparison of versions, see [the improvement loop](#improvement-loop).
+
+## Write technical documentation
+
+Use [tech-writing](skill://tech-writing) to choose the form from the reader's task, revise the prose, or write user-facing error messages. A tutorial takes someone through practice to gain a skill; a how-to guide helps someone with relevant background finish a task; reference lets someone look up exact details such as a default, parameter, or error meaning; explanation helps someone understand a mechanism or decision. A proposal's readers need to compare constraints, options, evidence, and recommendations. A README, design document, or report can serve several tasks at once, so keep each section to one purpose. Put prerequisites and conditions before the actions they govern, keep failure branches beside the action they affect, and use one term per concept.
+
+When the document's decisions go to an implementer, [write a Spec](../write-spec/spec.md) that states the agreed behavior and acceptance criteria and links to the full design rationale.
+
+Walk the path a reader will take through the existing documentation. For example, the person approving a migration opens the exit plan and first needs to see which readers the switch affects and which old entry points stay. The maintainer who later performs the same migration is the one who needs the concrete steps. Choose the material to work on from this request: writing, local editing, translation, or review.
+
+Every fact that shapes a reader's action or judgment needs a source: preconditions, names, parameters, types, defaults, units, inputs and outputs, limits, errors, and side effects. Distinguish implementation behavior, proposal, explanation, and recommendation, and keep the object, version, state, and conditions. When sources conflict or depend on an external version, use [research](skill://research) to check primary material. Put facts not yet settled beside the content they affect, with the actual impact and the source needed, rather than replacing them with vague wording.
+
+A review can deliver specific questions, affected readers, and suggested edits; a local edit can fix that reading path directly. Use [wellsaid](skill://wellsaid) to put facts where they help. "In version 2.1, the last seven days are kept by default" helps a reader decide better than "note that versions differ".
+
+Hand the Builder the task readers must finish, the document form to use, the sources to verify, and the observable result. If the document describes a real deployment, check command accuracy against versions and interfaces first, and perform the actual deployment under the authorization at hand.
+
+## Plan teaching
+
+When the goal is learning, identify what the learner already knows and what they should understand or be able to do afterwards. Use [teach](skill://teach) to plan the explanation and respond to the learner. For example, a newcomer may know the rollback command and need to learn when to use it.
+
+A single answer can stay in the conversation. If the request includes a handout, tutorial, or record for a later session, specify its audience, learning goal, and authorized location.
+
+## Plan Agent guidance
+
+Identify what the Agent should do and under what conditions. Use [agent-instructions](skill://agent-instructions) to choose the method for the requested result:
+
+- **Recommendation.** Explain the proposed change, when it applies, and which decisions remain open. If the user asked only for discussion, stop there.
+- **Diagnosis.** Use the session record to explain why the Agent missed a step or deviated from the expected behavior. If the problem lies in a tool or its environment, use [diagnose](skill://diagnose) to trace the affected operation.
+- **Audit.** Recommend which instructions to keep, merge, or remove. Give the evidence for each recommendation.
+- **Draft or revision.** Deliver text the Agent can follow. Preserve the conditions that still apply when revising existing guidance.
+- **Implementation handoff.** Name the next owner and provide the intended behavior, applicable conditions, acceptance criteria, and an example that distinguishes the expected result from a plausible mistake.
+
+When planning a workflow, separate reusable rules from decisions for one task. A playbook or its agreed design should identify the maintainer, the steps that require human approval, and the conditions for stopping. Keep details such as this release's version and schedule in the [task plan](../plan-task/plan.md).
+
+## Improvement loop
+
+- To extract reusable lessons from work sessions, use [reflect](skill://reflect). Hand over the evidence-backed suggestions, where each applies, and where it belongs. If the request ends at review, wait for the user to choose before applying a suggestion.
+- To judge a selected change against an existing version, use [improve](skill://improve). Hand over the baseline, the comparison evidence, and the decision to keep, withdraw, or defer the change. Keep decisions outside the current authorization with the user.
+
+When review leads to an authorized change, carry the evidence, applicable conditions, and behavior to preserve into the relevant method. Return to discussion if the goal or the choice of change is still open.
+
+## Attribute the problem first
+
+For an exception, regression, unexpected result, or conflicting observation, attribute first, then decide what to change. [diagnose](skill://diagnose) handles a specific problem: gather evidence, compare explanations, and run discriminating checks. [improve](skill://improve) handles an object with a clear goal, comparing before and after to judge whether a candidate is better. Both may start with "this is wrong": attribution answers why this result appeared, improvement answers whether the new version is better.
+
+First tie the observation to a promise. Take the same history record with an explicit `null` and compare baseline and candidate: the original agreement required keeping old results, but the baseline skipped it and the candidate returns it to the querying caller, which is an implementation deviation. When the cause is still unclear, use diagnose to pick evidence that separates causes; for an intermittent case, start from records left at the time.
+
+Then check whether the agreement itself conflicts. In one verification round, both baseline and candidate return 200 and JSON `null` on disconnect, while the Spec requires both preserving the protocol and returning an empty body. That needs the agreement changed; sending it back to the Builder will not solve it. Diagnose's evidence helps assign ownership, but changing the agreement still belongs to planning or a product decision.
+
+One verification round may need an implementation fix, an agreement change, and an added observation at the same time. A failure the user reports is the starting point. When tests are all green but the actual result departs from the agreement, compare the case's input and the observation moment; if the test missed the difference, return to [choose acceptance observations](./delivery.md#choose-acceptance-observations) to revise the acceptance condition or scenario, and let the Evaluator decide whether a different verification method can observe the critical moment. What the next owner receives is the specific finding, the record that supports it, and the work that can continue.
+
+## Permission to act
+
+Reading a method does not authorize the next action. Draft when the user asks for a draft. Deliver the requested text at that point. Editing a live instruction, running the workflow, or installing or enabling a Skill follows the project rules and the authorization for this task. Work already delegated continues under that authorization.
+
+When planning training or a guide, [discussion tradeoffs](./discovery.md#ask-the-user-to-choose) helps clarify complex needs, and [state semantics](./design.md#state-semantics) helps explain the order of operations. Both sections describe the case where an experimental package is installed. Ordinary discussion and a transition table can also serve directly as teaching material.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "DigCrawl"
+  short_description: "Read, extract, and summarize local content"
+  default_prompt: "Use $digcrawl to read, extract, or summarize this link with local DigCrawl."

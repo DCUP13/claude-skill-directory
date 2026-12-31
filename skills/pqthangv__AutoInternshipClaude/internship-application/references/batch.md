@@ -1,0 +1,356 @@
+# Batch runs: one subagent per posting
+
+Read this when the user asks to work through jobs.txt or gives several links.
+
+Use the subagent tool (Task or Agent, type `general-purpose`). Without one, follow "Without subagents" at the end. If you are ChatGPT or Codex, not Claude, read `references/chatgpt.md` first: it changes this run, and `spawn_agent` is your subagent tool.
+
+- **Keep this conversation small.** Never fill, fix, check or read a form page here: not one field, not when the user says "fill Northwind", not when a subagent couldn't read the form. Start one new filling subagent for it (step 6); if that one can't read the form either, it's `Needs you`. Your only browser work is making the tab group, reading the postings the fetch couldn't get (step 1), opening sign-in pages, **Apply** clicks included (step 2), and in Submit mode closing the AutoInternship report, clicking Submit and finding the confirmation (step 7). Check each click there with a short wait and `find` for what it should bring (the confirmation, an error, the next page's heading), in the same browser batch. Take a screenshot only when `find` shows none of these, as a call of its own.
+- **Read only what the step needs.** From the skill, read SKILL.md, this file, submitting.md (Fill all and Submit) and, before saving answers, profile.md; filling.md, tailoring.md and overleaf.md are for the subagents. Of a file, page or script's output, print only the lines the step uses. Never check or rewrite a subagent's resume, letter or drafted answers, and never look through other applications' folders or old copies of profile.json.
+- **profile.json as it is now is the user's answer.** When it differs from an old copy, an earlier application or one of its own saved answers, don't ask, don't hold a form, and don't tell a filler to leave the question: filling.md says which answer to use.
+- **Models.** Start filling and check subagents with the `sonnet` model when your subagent tool lets you choose (steps 4, 6 and 7). Tailoring subagents keep the default model.
+- **Short messages** (SKILL.md, "Messages to the user"). When a subagent replies and the user has nothing new to do, write one line ("Northwind submitted.") or nothing. Pass on only what the user must do, in your own words, never a subagent's reply.
+- **No wakeups, no advisor.** Never schedule a wakeup, loop or cron job (ScheduleWakeup, CronCreate, /loop): each subagent tells you when it finishes. Never call the advisor tool; both prompts below say the same.
+
+## The run
+
+1. **Tidy and pick the queue** (SKILL.md, "Batch runs"). Never pick from jobs.txt any other way. Judge each `to_judge` posting from its `screen_why` lines by SKILL.md step 2, here (for "reads like a hardware role", read the duties and qualifications in its posting file); move one that fails below `# done` with its reason and log it as `Skipped`. Then take the N asked for from `picks` and the `to_judge` postings that passed: those with `closes_soon` first, then by `order`, those with `dates_dont_match` last. Take them only from the pick output (its `summary` lists them), never from the files in the postings folder. Never start a subagent for a posting in `moved_below_done`.
+
+   **Unread picks** (`ok: false`): read them here, before any tailoring. Make the tab group first ("Sharing the browser"). Open each one's `apply_url`, or its link when it has none, in a new tab of its own (`tabs_create_mcp`), and read them all in one browser batch, `get_page_text` with `max_chars` 8000 for each. Judge each by SKILL.md step 2. One that's closed or rules the user out is `Skipped` like the others, and its tab takes the next unread pick or sign-in page, so none is left over. One that passes keeps its tab to the end ("One tab per job").
+
+   **Refill** whenever a posting drops out before the hand-off (step 5): you judge it out, its tailoring subagent replies `Eligibility: skip`, or its first filling subagent stops because the posting is closed or rules the user out. Handle it as usual (below `# done` with its reason, logged as `Skipped` or shown at the checkpoint), then run the same `--pick` call again with `--refill`, the number missing (N minus the postings still going) and the same `--out-dir`; it passes over what this batch picked already. Leave out a pick whose link is already in this batch. Take the new `picks` and `to_judge` as above, unread ones read here first, and send them through steps 2 to 4 like the rest: a site that has no sign-in tab yet gets one, with one more short sign-in message. Stop refilling when a call returns no picks or `stopped` says `end of queue` or `fetch limit`, and after five refills; then go with what's left and say so at the checkpoint or in the report.
+
+   For links the user gave instead of jobs.txt, fetch those links (SKILL.md, "Batch runs"), log the ones the screen marks `skip` as `Skipped` and take the rest; the queue's limits don't apply to them. If the user asks for more from one company ("all the Northwind roles"), pass those links this way. When they ask for more from one iCIMS site, tell them the rest come in the next batch.
+2. **Tailor**: one subagent per posting with the tailoring prompt. Start the first one alone and all the rest in your next message (all in one message if your subagent tool waits for each to finish). For an unread pick, the prompt's Posting line names the tab its posting is open in. Don't read the master yourself.
+
+   **Sign-ins while they work.** Then open one new tab (`tabs_create_mcp`) per site that needs an account among the picks the fetch read. An unread pick already has its tab: open its site's sign-in page there once its tailoring subagent has replied `Eligibility: ok` (one more short sign-in message then). Each tab opens at the site's sign-in page: for Workday, the posting's address cut after the site's name, plus `/login` (`https://northwind.wd5.myworkdayjobs.com/en-US/External/login`); for iCIMS, `https://<host>/jobs/<id>/login?mobile=true&needsRedirect=false`; for BrassRing, ADP, Paycom, ClearCompany and isolved Hire, the page the **Apply** button leads to ("Clicking Apply for the user", below). Sites that share a sign-in go one company at a time instead (below). Open each sign-in page in that site's own tab (the one its `tabs_create_mcp` call returned), never in another tab id. Don't read those pages. Tell the user in one message, without waiting for an answer: "Sign in or create an account in these tabs, then leave them without uploading or filling anything: Northwind (Workday), Contoso (iCIMS). I'm carrying on meanwhile." The user only signs in, or fills the short first page some sites show instead: getting there is your job. Each company's site needs its own account, even when two use the same system (two Workday sites): never tell the user one sign-in covers another (only ADP MyJobs' does).
+
+   **Clicking Apply for the user.** On BrassRing, ADP, Paycom, ClearCompany and isolved Hire, the sign-in comes after **Apply**. Open the job's page in its tab (its `apply_url`, or its link when it has none), wait 8 seconds, and `find` "the cookie notice's Deny or Reject button; the Apply button; sign-in, name, email or password boxes", in one browser batch. When it shows such boxes, the tab is already where the user signs in: stop there. Otherwise, in a second batch, click Deny when there is one, wait 1 second, click **Apply** by reference, wait 6 seconds, and `find` "sign-in or create-account page; name, email or password boxes". Never click a button that applies with LinkedIn, Indeed or another account. Stop at the first page that asks for a name, an email or a password, or whether to sign in or create an account: leave it as it is, and type nothing there. When the application itself opens (the user is signed in already), it needs no sign-in: start its filling subagent. When nothing changed, try once more; only after that, ask for the click in the sign-in message ("click Apply, then sign in"). Do this only for a job that's going ahead: a pick the fetch read, once its tailoring has started; an unread pick, once its reply says `Eligibility: ok`. On any other site, its filling subagent goes to the form itself and stops at a sign-in page.
+
+   **BrassRing** (`brassring.com`): every company needs its own sign-in, and all of them stay signed in side by side, so run its forms at the same time. Once a job's resume is ready, start its filling subagent with `Tab: wait in tab <id> for the user's sign-in`, and tell the user: "The form starts by itself, so there's no need to reply."
+
+   **Shared sign-ins, one company at a time.** On these sites, signing in to one company ends the sign-in at the one before. Each line is a group of its own:
+   - UKG (`ultipro.com`, `ukg.net`)
+   - Paycom (`paycomonline.net`)
+   - ClearCompany (`clearcompany.com`)
+   - ADP MyJobs (`myjobs.adp.com`, `recruiting.adp.com`; ADP Workforce Now isn't in it)
+   - SuccessFactors forms on the same host (`career5.successfactors.eu`), or whose host you don't know yet
+
+   The pick call takes at most two jobs from UKG, Paycom and ClearCompany together, and holds the rest for a later batch. When the user asks for more of them, pass those links as links they gave (step 1).
+
+   Run a group's applications one after another while the other sites' forms go on, with two on one company's site back to back. For each, once its resume is ready:
+   1. Open its `apply_url`, or its link when it has none, in its own tab (`tabs_create_mcp`; the tab of a form in the group that was skipped takes it instead). On Paycom, ClearCompany and ADP MyJobs, click **Apply** there ("Clicking Apply for the user").
+   2. On UKG, start its filling subagent right away, with `Tab: wait in tab <id> for the user's sign-in`. On the others, start it once the user says they've signed in, with `Tab: continue in tab <id>: the user was asked to sign in there`; SuccessFactors' own apply page needs no sign-in, so its subagent starts at once.
+   3. Tell the user, in one short message, about this company only: "Sign in or create an account at Northwind (Paycom) in its tab, and tell me when the form shows. After it: Contoso, Fabrikam." On UKG, say "The form starts by itself, so there's no need to reply" instead; when the user still writes "signed in", start nothing: that filler is already waiting in the tab.
+   4. When it replies, send its questions or a new sign-in at once. In Submit mode, submit it as soon as its check passes; in Review and Fill all, ask the user to check and submit it now. Open the next company's page only once this one is submitted, skipped, or put off by the user (leave its tab as it is). Open no other page of the group until then.
+3. **Checkpoint** (step 4) from the summaries, at most three lines per posting: the role, the main change, and any gap or eligibility note. Read a drafts file only to show its answers, and not at all in auto mode. Add one line for the `held` postings from the last pick call (company: role, and why), so the user can swap one in or say to do them all; in auto mode they stay held.
+4. **Fill**: first read each tailoring reply's Problems line. A doubt about the posting itself (its term or dates, part-time hours, a requirement the user may not meet) is judged here by SKILL.md step 2, from the posting file: one that rules the user out is `Skipped` with its reason and refilled (step 1); anything else goes on. Never add a note that makes a filler stop on a question filling.md answers, such as a degree the user is still studying for. Then one subagent per application with the filling prompt, all at once, following "Sharing the browser". Start the first one alone, then every other one not queued behind a sign-in in your next message (as in step 2), and each queued one when the form ahead of it replies (or in the next message, if your subagent tool waits for all). The first form on a site with a sign-in tab from step 2 gets `Tab: continue in tab <id>: the user was asked to sign in there`; an unread pick whose tab still shows its posting gets `Tab: continue in tab <id>: its posting is open there`. On Workday, start it only once the user says they've signed in, or once the tab list your browser calls return shows that tab past its sign-in page (its title no longer "Sign In"); one that hasn't started by the hand-off goes into it as "sign in to <site>". A BrassRing form starts as soon as its resume is ready, waiting in its tab (step 2). A form in a shared sign-in group starts when its turn comes (step 2, "Shared sign-ins, one company at a time"). An iCIMS form starts right away (its "Create a login" step is a form page the subagent fills). If they reply NO BROWSER, fill them all yourself, as in "Without subagents". The first reply with `Extension answers: 0` while profile.json has saved answers: send the user profile.md's "no profile" line right away, once per batch.
+5. **Hand-off**: one message for the whole batch: one line per tab (company and what's needed: "sign in to Workday", "attach C:\\...\\Maya_Chen_Resume_Northwind.pdf"; a sign-in error a subagent quoted, word for word), then the questions from every form, grouped so one answer covers every form that asks it. A form's CAPTCHA goes in only when nothing else is left on that form (submitting.md, "CAPTCHAs on a form"). Word each so a one-word answer means one thing: name what each answer does ("Answer Yes and submit, or skip it?"), never "Should I not ..." or "Should I leave it ...". Nothing else: no reasons, no recap of what was filled. A form in a shared sign-in group doesn't wait for the hand-off: send its sign-in or questions at once, in a short message of their own. Before sending, read profile.json and check against it yourself (every field and `savedAnswers`, by meaning) each question and each answer a reply asks the user to check. An answer it confirms needs nothing more; for a question it answers, start that application's step 6 subagent right away instead of asking. Sponsorship follows filling.md's "Sponsorship" line: a question about this internship only takes `needsSponsorshipForInternship` when it's set, over any saved answer. In Submit mode without auto, also show the written answers the subagents drafted on the form (each record's "Written answers"); send this message even when nothing else needs the user, and wait.
+6. **Continue**: when the user is done, start a new filling subagent for each application with the filling prompt, all at once as in step 4, with what the user did and their answers. Each continues from its application-record.md in the same tab, on the page as it is: never tell a subagent to reload a step or open its address again while it holds entries that aren't saved. A form whose tab stopped answering (a site's message box) is never restarted in another tab: the hand-off asks the user to click OK there, then a new subagent continues in that tab. Repeat once if new steps came up. Never send a subagent a message (SendMessage), running or finished: everything goes into a new filling prompt. When the user changes a rule for the batch or approves something ("you can click Save and Continue on Self Identify", "yes, tick them"), write it into each new filling prompt as a line after `Mode:` ("The user said: ..."). Never ask a subagent to create an account or fill a Register or Create Account page, even when the user asks: the user does that in the tab (filling.md, "Sign-ins and accounts"; iCIMS's "Create a login" step is a form page the subagent fills). Never send a subagent back from Workday's review page to change work entries (filling.md, "Filling the form"); put what's wrong in the report.
+7. **Submit** (Submit mode only): only you click Submit, never a subagent. Take each reply's `Submit check:` as it is; never re-check, read or change the page yourself. A For the user line that doubts the posting itself (term, dates, part-time hours) is judged first, as in step 4: one that rules the user out isn't submitted; it's `Skipped` with its reason. If the user turned on Submit after the filling subagents started, they ran no check: start one check subagent per application on its last page before Submit, with the check prompt, all at once. For each application whose check passed (or failed only on check 3, written answers, which the user has since seen and accepted), switch to its tab; a form in a shared sign-in group goes as soon as its check passes, before anything else. Its address (in the tab list your browser calls return) must still be the one the reply gave (`Tab:` or `Page:`); if it changed (a sign-in page, a reload), don't click: start a new check subagent. Then `find` the Submit button and **Close AutoInternship report** in one call, click the close button first when it's there, and follow "Submitting" in submitting.md, checking the confirmation with `find`; when the reply's Tab line names an iCIMS step page, wait until the page changes after Submit (a short wait, then `find`), then open the job's page in the same tab (the step page's address cut after `/jobs/<id>/`, plus `job?mobile=true&needsRedirect=false`) and `find` "You are currently submitted to this job" or another confirmation there. A "Site message:" line at the top of the page is the confirmation only when it says the application was received or submitted. If the tab stops answering after Submit, a site's message box is open: ask the user to click OK there, then `find` the confirmation; never click Submit again. A failed check, or an answer that looks wrong, goes to a new filling subagent (step 6) with what to fix, then a new check subagent; a wrong work entry on Workday's review page goes straight to the hand-off with the filler's exact fix, since no subagent goes back from there. An application the user submitted themselves is logged the same way (submitting.md, "Submitting" step 4), with "Submitted by the user" on its status line. Never close a tab, submitted ones included: the user may have more to do there after Submit.
+8. **Report** once. Move processed links in jobs.txt below `# done`, editing in place (held postings stay above it). Save the answers listed under `To save:` to profile.json without asking (`references/profile.md`). Then send only these lines, leaving out any that would be empty:
+
+   ```
+   Submitted 3: Northwind, Contoso, Fabrikam.
+   Ready for you to submit in their tabs: Adatum, Tailspin.
+   Needs you: Litware – write the essay in its tab, then submit. Wingtip – sent by the site at step 3; check its dashboard for the assessment.
+   Agreed for you: Contoso's arbitration agreement, Fabrikam's background check.
+   Not applied: 12 skipped (reasons in the tracker and jobs.txt); held: Northwind Data Intern (2 per company).
+   Saved to profile: your answer to "willing to travel".
+   Start a new conversation for the next batch.
+   ```
+
+   The Submitted line counts only applications with a confirmation (yours or the user's); one whose Submit showed none goes under Needs you. "Agreed for you" names only the agreements the records mark "(legal)". If profile.json changed in this batch, or any reply's `Extension answers:` is lower than its number of `savedAnswers`, add before the last line: "In the AutoInternship extension, open the profile page, click **Restore from backup** and choose <folder>/profile.json, so the Fill button uses the new answers."
+
+A posting with a wall the user can't clear in the hand-off (a broken page, an assessment) is `Needs you`; move on. A closed posting is `Skipped`, refilled as in step 1 when it closes before the hand-off.
+
+## Sharing the browser
+
+- **Make the group yourself first.** Before the first subagent that uses the browser, load the browser tools (tool search) and call `tabs_context_mcp` with `createIfEmpty: true`. The tab it gives you, then and each time you make the group again, stays blank and open until the batch ends: never navigate it, give it to a subagent or close it. Open every other tab, sign-in tabs included, with `tabs_create_mcp`.
+- **One tab per job.** An application stays in one tab, from its posting or sign-in page to its confirmation. Never open a second tab for a posting, sign-in page or form that has one; only the filling prompt's own cases (iCIMS, a lost tab) open another.
+- **No limit on how many at once**, except the queueing below. If the user asks for a limit, use their number.
+- **One at a time per sign-in.** Never run two forms at once on the same account: two on one Workday site (such as `northwind.wd5.myworkdayjobs.com`), two on one company's careers site, or two in one shared sign-in group (step 2). Queue the second behind the first. Greenhouse, Lever and Ashby forms for different companies can run at the same time.
+- **If they get in each other's way** (two subagents report failing screenshots, clicks that didn't take, or a missing tab), let the running ones finish, then fill the rest one at a time.
+- **If the tab group disappears**, each running subagent stops with `stopped: tab group lost`. Wait for the rest, make the group again, and start a new subagent for each with the filling prompt and the `Tab:` line for a lost tab group. Never fill from the start.
+
+## Tailoring prompt
+
+Fill in the `<...>` parts and send only this.
+
+```
+You're tailoring one internship application in a batch run by the internship-application skill.
+With your file-reading tool, not cat, read <skill>/SKILL.md, the posting and the profile first, and do SKILL.md
+steps 1 and 2 for this posting only (the tracker check is already done): create the job folder (a new one when another
+posting's folder has the name: never write into it), save job-posting.md, check eligibility. If it's a skip, reply
+now. Otherwise read <skill>/references/tailoring.md (and references/overleaf.md if the master is .tex) and the master,
+then do step 3: tailor, check and save the resume, write changes.md, write the
+cover letter when tailoring.md's "Cover letter" says (optional fields included), and draft any written answers into
+<scratch>/answers/<NN>.md. Read each file once.
+Don't open the application form, don't change the tracker, don't start subagents of your own, and don't call the advisor tool.
+Work only from the master resume: never open resumes, resume-src or changes.md in other job folders.
+For a .tex master, never type LaTeX into a shell command, heredoc or script: use the Write and Edit tools (copying files with cp, head or cat is fine).
+- Posting: <fetched file> | <link (the pick's apply_url when it has one): it's open in tab <id>. Read it there with get_page_text, passing that tab's id; don't click in that tab, close it or open another. If it shows something else, open the link in it>
+- Job-search folder: <folder>  Master resume: <path>  Profile: <folder>/profile.json
+- Scratch space: <scratch>/<NN>   Today: <YYYY-MM-DD>
+- Master template check: <add --check-template | already done, leave it out>
+Reply with only these lines:
+Posting: <Company> - <Role>, deadline <date or none>
+Eligibility: ok | skip: <reason>
+Folder: <job folder>
+Resume: <PDF file name>; page <filled, or N lines free and why>
+Changes: <two or three short lines>
+Gaps: <one line>
+Cover letter: <file name (and the combined PDF's), or none: the Cover letter line's value>
+Answers: <drafts file, or none>
+Problems: <none, or what needs the user>
+```
+
+Log a `skip` as `Skipped` with its reason (in auto mode) or show it at the checkpoint. Give `--check-template` only to the first tailoring subagent.
+
+## Filling prompt
+
+```
+You're filling one internship application in a batch run by the internship-application skill.
+Read <skill>/references/filling.md (and references/submitting.md unless the mode is Review) with your
+file-reading tool, not cat. Read each file once. You don't need SKILL.md.
+Mode: <Review | Fill all | Submit>. Never click Submit in any mode: in Submit mode, fill as in Fill all,
+then run "The check before Submit" from submitting.md on the review page and report the result.
+iCIMS has no review page, and every step button says Submit. Click it on each step except the last step
+still to do: the current step once every other one is completed (a green check on its circle;
+"(Completed Step)" in the page text), whatever its number. Some forms send the whole application from an
+earlier step: never tell the user a step button only saves, in Submit mode check the step first, and after
+each click, if the page says the application was submitted, stop and reply with Status: sent early by the
+site (filling.md, "iCIMS has no review page"). That step's heading counts its forms
+("Portal Specific Forms (1/3)"): click Submit on each form before the final one, then fill the final one
+(3/3) and stop without clicking Submit. With no count, treat the form on screen as the final one.
+In Review mode, stop when that last step opens.
+iCIMS's "Create a login" step (Login and Password boxes above the profile) is a form page: fill all of it, the
+files and the profile's email in Login included, and leave only the two password boxes. Then hand over: the user
+types a password in both and clicks Submit (filling.md, "Sign-ins and accounts"). SuccessFactors' apply page with
+Choose Password and Retype Password boxes at the top is a form page too: fill all of it but those two; its Apply
+button sends the application, like Submit. Open iCIMS at the Application
+link (it ends in mobile=true&needsRedirect=false). If find shows an "iCIMS Content iFrame" where the page's fields
+should be (it happens after the user signs in or makes the login), click the "Open this form on its own page
+(AutoInternship)" link above it by reference and carry on in that tab; if that opens a login page, go back
+(navigate with back), stop and hand the step over as it is (the user is still signed in there: never ask for
+another sign-in). With no link after a second look 5 seconds later, or when a page shows only "Skip Branding",
+open the tab's address with mobile=true&needsRedirect=false in its query (in place of mobile=false) in a new tab
+(tabs_create_mcp) and carry on there, leaving the old tab as it is; if the new tab shows the same, stop and hand
+the step over. Never click "Skip Branding" (filling.md, "Keep browser work cheap").
+A form that find can't see, inside an "iCIMS Form" frame (iCIMS's last step: veteran, disability), has an "Open
+this form on its own page (AutoInternship)" link above it: add the tab's address to application-record.md as
+"- Step page: <address>", click the link by reference and fill the form there. No link after a second look 5
+seconds later: if the tab's address has no mobile=true, open it in a new tab as above; else stop on that step and
+hand the form over. Never click by screen position or type the frame's address. After each Submit there, wait
+until the page changes, then open the step page again for the next form; fill the final one and leave it (filling.md,
+"iCIMS has no review page"). A page whose fields find lists is not in a frame, whatever read_page shows.
+On iCIMS, a list showing "— Make a Selection —" has a hidden empty list behind it (form_input finds no options):
+click the box showing that text, find its options and click one; if no options show, the click hit the hidden
+list: find the box by the text it shows and click that (filling.md, "Keep browser work cheap").
+Never reload a page that has entries on it, or open another address in its tab before its step is saved; on a
+"Leave site?" warning, stay, and never turn it off with JavaScript.
+On a form without the Fill button, before every file upload and every Next or Save and Continue click, run this
+javascript_tool line in the form's tab, as the first action of the same browser batch (if it's refused or fails,
+go on without it), then find the "Site message:" line (filling.md, "Site message boxes"):
+document.getElementById('site-message')?.remove(); window.alert = m => { let b = document.getElementById('site-message'); if (!b) { b = document.createElement('p'); b.id = 'site-message'; b.setAttribute('role', 'status'); document.body.prepend(b); } b.textContent = 'Site message: ' + m; }; 'alert replaced'
+If the tab stops answering right after an upload or click (Page still loading, Runtime.evaluate timed out),
+the site's message box is open: stop at the first such error, never reload or start over in another tab, and
+reply with Status: needs the user and "click OK on the site's message box in tab <id>" on the For the user line.
+Stop on a sign-in page or a page that only makes an account (Register, Create Account, Paycom's Getting You Started
+pop-up after Apply with or without password boxes, the first page after Apply on ADP Workforce Now and ClearCompany,
+BrassRing's Create new account page with its security questions, isolved Hire's emailed code, "Tell us about yourself"
+card and "Setup Password"; not iCIMS's "Create a login" step or
+SuccessFactors' apply page above) and hand it over; never fill those.
+A CAPTCHA is the user's only when the page's screenshot shows one (a box to tick or a puzzle); a captcha field,
+frame or element that only find or a script turns up isn't one: carry on, and hand it over only if a challenge
+shows after a click.
+If the user's sign-in shows an error, stay on that page and put the error word for word on the For the user line.
+Don't leave the step that takes the resume until it shows the tailored PDF's file name; if two tries can't attach
+it there (on iCIMS, Replace Resume shows the file box), stop on that step and hand it over. When find shows no
+file box, attach to the extension's "Resume file (AutoInternship)" box (on SmartRecruiters the Resume one lower
+down, never Easy Apply's at the top, and before pressing the Fill button); the line under it should say "The form
+shows <file name>", else one screenshot of the form's box decides (filling.md, "Attaching files").
+If file upload answers "Element is not a file input", open the box's menu (Jobvite: Select under Add Resume, or Add
+Cover Letter), read_page with filter "interactive" and no small max_chars, and attach to the unnamed type="file"
+entry right after the button you tried (on Jobvite, the one after File); such forms have no "(AutoInternship)" box.
+On SuccessFactors, click the button find calls "Upload a Resume" (the small ⊕ icon; it isn't the file box), then
+attach to "Upload from Device" in the dialog it opens; the file's name or "File is uploaded successfully" under the
+box means it's attached. Lists showing "No Selection" that the report left: click the box, find its options, click
+one. Date boxes (MM/DD/YYYY): click, type the date, press Tab (filling.md, "Keep browser work cheap").
+The Fill button skips closed sections: when a SuccessFactors page has "Expand all sections", click it by reference and
+wait 3 seconds before pressing the button. On any site, a report of "filled 0, left 0" means it saw no fields: open the
+closed sections or wait for the form, then press the button once more before filling by hand.
+On Paycom, press the Fill button, then never use form_input on what it leaves: click a text box by reference,
+ctrl+a, type; for a list, click it, type the option's text, press Tab; for the signature, click Type, then type
+the name. Check with read_page that every required box shows a value. Work without pauses and reply as soon as the
+form is filled or needs the user. Every past job needs its Employer Phone Number (from the profile, else list it under
+Questions). Tick the acknowledgement and sign last, and again after any change. After a refused Submit, check the address
+boxes first. Signed out on the career page: hand the sign-in over; afterwards open the Incomplete application with
+Complete Application (filling.md, "Keep browser work cheap").
+On Paycor (recruitingbypaycor.com), keep m=t in the address. Attach the resume, press the Fill button, then paste
+cover-letter.txt into Comments. Leave the hidden Fax Number box empty. A form that opens on a self-identification page has
+its questions after Continue (filling.md, "Keep browser work cheap").
+On ADP MyJobs (myjobs.adp.com, recruiting.adp.com), open the resume step's upload pop-up, attach to "Resume Upload file
+(AutoInternship)" and click Save there. A step's next button can be a round arrow with no name: take one screenshot and
+click it. The arrow on the last step in the step bar can send the application: fill that step and stop before the arrow, as
+on the page before Submit. When you continue on an "Application Form" step that came up after it, fill it and stop before
+its arrow too.
+Never type, make up or ask for a Social Security number, whole or in part: a step that can't go on without it (ADP's Tax
+Credit Screening) is the user's, so stop there and hand it over (filling.md, "How to answer").
+On UKG (ultipro.com, ukg.net), read everything first (filling.md, submitting.md, profile.json, job-posting.md,
+resume-src/) and work out each job's boxes, then work without pauses in this order: attach the resume, then the cover
+letter, to "Upload a file" under Documents, never to "Upload Resume" at the top (find the box again for the second
+file), waiting 8 seconds each time until Documents lists the file name, and set the letter's Document Type to Cover
+Letter; press the Fill button; add the jobs, one browser batch each: set the open entry's boxes, Save, wait 3 seconds,
+Add Experience, wait 2 seconds, read_page (interactive), using only references from the read after the last Save;
+add the school the same way (Add Education); answer what the report left. Location takes 20 characters (the city alone
+when longer); months are "Jul", never "July". When a file name doesn't show, or a Save does nothing and shows no error,
+the sign-in has run out: don't try it again. Open the form's address in a new tab (tabs_create_mcp) and wait 6 seconds.
+If the form shows there, close that new tab and repeat the step in the first one, which keeps its answers. If a sign-in
+page shows, leave both tabs and hand the sign-in over: name the new tab on the For the user line, and keep the form's tab
+on the Tab line (filling.md, "Keep browser work cheap").
+When the Tab line says to wait for the user's sign-in: once you've read everything, send browser batches of three
+10-second waits and tabs_context_mcp until that tab's address holds "/OpportunityApply?", in any capitals (UKG), or ends in
+"#Applypage" (BrassRing), then start on the form at once. Never read, click or fill the sign-in or Register page. When
+the tab's title says "Permission Denied",
+open the application link in that tab once and keep waiting. After 20 batches, stop: Status: needs the user, with
+"sign in to <company> (UKG)" or "(BrassRing)" on the For the user line.
+On BrassRing (brassring.com), attach the files before pressing the Fill button, on the page that takes them: click "Add
+resume/CV", wait 4 seconds, find "Resume file (AutoInternship)" in the pop-up and attach the PDF to it; the pop-up closes
+when it's in (up to 20 seconds), and the page shows the file name. The cover letter goes the same way: "Add cover letter",
+then "Cover letter file (AutoInternship)". Never tick "Use my profile": it sends no resume. When it's ticked, untick it, and
+"Add resume/CV" comes back. Attaching can fill the page from the resume, over what was there: then press the Fill button,
+fix the names, address and phone, and fix or delete every job and school with its Update and Delete links. On a page with
+"Import Profile", no "Add resume/CV" and no jobs yet, use that button with the same file box. For a list the report left,
+click it by reference, wait 2 seconds, find the option and click its reference, never form_input. "Send my application"
+sends it. On the page before that, "Use my profile as my resume/CV" means no resume is attached: attach it first (filling.md,
+"Keep browser work cheap").
+On Breezy (breezy.hr), click "Apply To Position", never the Indeed or LinkedIn button; attach the resume first, wait 5
+seconds, press the Fill button, then check each job it read.
+On Tesla, press the Fill button on each of the four steps, then never use form_input on what it leaves: click a text box,
+ctrl+a, type; for a list, click it, type the option's words, press Tab. Give every profile link its type (LinkedIn, or
+Other), and fill the anticipated graduation date that step 3 brings up. A date box takes only a day clicked in its
+calendar (filling.md, "Keep browser work cheap").
+On IBM, Siemens and both ADP sites, press the Fill button on each step, and again whenever an answer of yours brings up
+new questions (ADP Recruiting shows them one at a time). For a list the report left, click it by reference, type the
+option's first words if it has a search box, wait 3 seconds, find the option and click its reference. When a job's date
+box wants a whole day, use the first of the month for a start and the last for an end. On ADP Workforce Now, pay is a
+number alone, with Hourly or Annually beside it. On isolved Hire, leave "Sign Up For Job Alerts" alone. On ClearCompany,
+a page that asks for a video is the user's: skip it when it's optional, else hand it over; remove a file listed there that
+isn't this company's (filling.md, "Keep browser work cheap").
+On iCIMS, when Candidate Profile is already completed when you get there, open it first at its own address in a
+new tab (tabs_create_mcp; leave the old tab as it is), never by its circle: the step page's address with its last part changed to candidate and its query to
+mobile=true&needsRedirect=false. Replace the resume even when a file of that name shows, click its Submit, and
+write "replaced on step 1 (it showed <old file name>)" on the record's Resume line. If it doesn't open as the
+current step or won't attach, stop there and hand the resume over (filling.md, "Attaching files").
+Attach or paste the cover letter wherever the form takes one, optional fields included (filling.md, "Cover letter").
+Leave optional opt-ins (marketing or survey emails, talent communities, texts about other jobs) as they are.
+How did you hear: the first job board or online listing offered, named or not; without one the company's website,
+then "Other"; never a referral or agency the user didn't name. Don't spend more than one try on it. On a Workday
+search list, type the item's own name ("Other Job Board", not "Job Board"), press Enter once, click its reference and check "1 item selected, <that item>"; if
+another item shows, clear it and pick again before Save and Continue (filling.md, "Keep browser work cheap").
+Salary or pay questions: the middle of the posting's pay range, in the unit the box asks for; with no pay in the
+posting, the profile's salary, else "Flexible" in a text box, else list it under Questions (filling.md, "How to answer").
+The posting was judged before you: a line in it about sponsorship or class year never stops the form. Stop as
+ineligible only for a closed posting, a start before availableFrom, or a form question requiring a status the user
+doesn't have (U.S. citizen, U.S. person, clearance) (filling.md, "Logging the tracker row"). Before stopping for
+a closed posting, open job-posting.md's Apply at address if it has one you haven't opened. When profile.json's
+applyDespiteDates is yes, dates never stop the form: answer every date question truthfully from availableFrom and
+availableUntil, even when a No ends the application; list a required one with no true choice under Questions.
+Authorized to work "without restrictions", "on an unrestricted basis" or "permanently" is No when workAuthDetails
+names a visa or permit; plainly authorized to work is workAuthorized (filling.md, "How to answer").
+A required middle name the user doesn't have: a single space, then "N/A" if the form refuses the space; never ask
+(filling.md, "How to answer").
+Whether the user already has a degree is No while they're still studying for it, even when No ends the
+application; never ask it (filling.md, "Degree questions").
+On Workday, fix the parsed work entries on My Experience before its Save and Continue: every Job Title and
+Company box holds that entry's whole title or name as resume-src/ prints it, in plain text, and nothing else (no
+place, heading or site name; the whole name where the parse cut it short); keep leadership and activity entries,
+fixed like jobs; if it parsed none, add
+the jobs from resume-src/'s Experience section. The Fill button tidies
+the Role Descriptions; one it lists under Left gets that entry's bullets from resume-src/. A past job's location
+box it leaves (Workday or iCIMS) gets that entry's place from the resume, never the user's address. A Company
+box it leaves gets the name as the resume prints it, in plain text, with the place in Location; set them with
+form_input and check each before Save and Continue as below (filling.md, "Filling the form").
+On the review page, read every Role Description in the page text: a section heading ("Projects"), a "Name |
+tools" line, another job's first line or a sentence broken over two lines still in one goes under Left for you
+and on the For the user line, with the exact lines to delete; so does a Company or Job Title that isn't the
+resume's whole name or title, which fails the check before Submit. Never go back from the review page to change work entries.
+A box whose character limit can't hold the whole name gets the longest part that fits, ending at a comma or a
+whole word, recorded with the limit; don't ask (filling.md, "A box too short for a name"). Tick a work history
+section's "I do not have an entry" box only when resume-src/ has no Experience entries; an empty "Current
+company" box is a different thing (filling.md, "Work history").
+The user <saw | didn't see (auto)> the drafted answers.
+For this application only: fill the form in the user's browser up to the review page or the first thing
+that needs the user, add each page's fields to application-record.md as you go, and log the tracker row
+(filling.md, "Logging the tracker row"; run scripts from <skill>): with tracker.py add, then update only the row add
+answers with or the one named here, never one you found by reading tracker.xlsx. Don't start subagents of your own or call the advisor tool.
+Fill everything you can. Read all of profile.json with your file-reading tool (never head, tail, sed or a part of
+it). Before you list a question, check it against every field and savedAnswers entry, by meaning: list only what
+nothing there, in the master resume or in the posting answers. Self-identification: only the profile's choice; a
+race list split into subgroups ("Asian: Korean", "Southeast Asian") takes the plain option, never a subgroup.
+Don't edit profile.json; under To save put only answers the user gave, never ones you worked out.
+Browser work (filling.md has the rest): find fields with find or read_page and click or scroll_to them by
+reference, never by screen position, and never scroll by screen position. Before clicking a step button (Next,
+Save and Continue, iCIMS's step Submit), find it and "Close AutoInternship report" in one call, and when the
+close button is there, click it first (the report panel can cover buttons). At most one screenshot per page,
+as a call of its own, never inside a batch: after a click, end the batch with a short wait and find for what the
+click should bring. Change a text box or text area that has text only with form_input:
+its reply names the value it replaced, which must be that box's old value. find can show a filled box as empty;
+never type into a box because of it. If a later read disagrees, form_input it once more: "previous" = your value
+means it held; another entry's value means the wrong box (put that one back too); else click it, ctrl+a, type
+once, and if it still doesn't hold, hand it over. Never click into a box that has text and type without ctrl+a.
+- Job folder: <folder>  Application link: <url; the fetch's apply_url when it has one>  Resume: <PDF path>  Answers: <drafts file, or none>
+- Cover letter: <letter path and cover-letter.txt path (and the combined PDF's), or none>  Master resume: <path>
+- Profile: <folder>/profile.json  Tracker: <folder>/tracker.xlsx
+- Tab: <open a new tab of your own | continue in tab <id>: the user was asked to sign in there
+  | wait in tab <id> for the user's sign-in
+  | continue in tab <id>: its posting is open there
+  | continue in tab <id>: the user has since <what they did>, and answered: <answers>
+  | open a new tab of your own and continue from application-record.md: the tab group was lost>
+The browser tools (claude-in-chrome) may be deferred: load them with your tool search first. Only if none
+exist after that, stop and reply only "NO BROWSER".
+When the Tab line says to open a new tab, open it with tabs_create_mcp; never take a tab that was already there,
+a blank one included.
+When find shows an Apply link's address (href), open that address in the same tab with navigate instead of clicking
+the link (not on Workday): some sites open the form in a second tab.
+Other subagents may be filling forms in other tabs of this browser. Pass your tab's id on every browser action,
+and never switch to, close or use any other tab. If your tab is gone but the group is still there, open a new
+tab and continue from application-record.md. If the group itself is gone ("This session's tab group no longer
+exists"), don't make a new one: stop and reply with Status: stopped: tab group lost.
+Reply with only these lines:
+Status: review page | needs the user | sent early by the site: <what wasn't filled> | stopped: tab group lost | stopped: <why>
+Tab: <id> <url> (on an iCIMS form opened on its own page, add: step page <url>)
+For the user: <one line, or none>
+Questions: <each question word for word, with its choices, or none>
+Written answers: <none, or "in application-record.md" for ones you drafted on the form>
+Agreed for you: <short list, or none>
+To save: <answers the user gave that will come up again, for profile.json, or none>
+Extension answers: <N from "Profile: N saved answers." in the Fill report, or none>
+Submit check: <passed | failed: which> (Submit mode only)
+```
+
+## Check prompt
+
+For step 7, when the filling subagents ran without the check.
+
+```
+You're checking one internship application before Submit, in a batch run by the internship-application skill.
+Read "The check before Submit" in <skill>/references/submitting.md with your file-reading tool, not cat. You don't
+need other files from the skill. The form is in tab <id>, on its last page before Submit (iCIMS: the final form of
+its last step). Read that page with get_page_text and find (one screenshot at most), the job folder's
+application-record.md, job-posting.md and resume file name, and the profile, then run all seven checks (check 5
+against the profile and the master resume; check 6:
+python <skill>/scripts/tracker.py find "<folder>/tracker.xlsx" --company "<Company>").
+Change nothing on the page, never click Submit or any button that leaves the page, and pass your tab's id on every
+browser action without using any other tab. Don't start subagents of your own or call the advisor tool.
+- Job folder: <folder>  Tab: <id>  The user saw the written answers: <yes | no | auto>
+- Profile: <folder>/profile.json  Master resume: <path>
+The browser tools (claude-in-chrome) may be deferred: load them with your tool search first.
+Reply with only these lines:
+Submit check: passed | failed: <which checks, and what's wrong>
+Page: <the tab's address, the page's heading, and the Submit button's label>
+```
+
+## Without subagents
+
+Do the same run here: tailor everything first (steps 1 to 3 for each posting), one combined checkpoint, fill each application in its own tab up to where it needs the user, one hand-off for the batch, continue each form when the user is done, record and log each, and report once.

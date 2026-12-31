@@ -1,0 +1,132 @@
+{
+  "code": "en",
+  "name": "English",
+  "length_unit": "word",
+  "match": "word",
+  "has_case": true,
+  "detect_words": [
+    "the",
+    "and",
+    "is",
+    "are",
+    "of",
+    "to",
+    "in",
+    "that",
+    "it",
+    "was",
+    "for",
+    "on",
+    "with",
+    "this",
+    "be"
+  ],
+  "sentence_terminators": [
+    ".",
+    "!",
+    "?"
+  ],
+  "abbreviations": [
+    "e.g.",
+    "i.e.",
+    "etc.",
+    "vs.",
+    "Mr.",
+    "Mrs.",
+    "Ms.",
+    "Dr.",
+    "Prof.",
+    "Inc.",
+    "Ltd.",
+    "Jr.",
+    "Sr.",
+    "St.",
+    "No.",
+    "Fig.",
+    "al."
+  ],
+  "negation_markers": [
+    "not",
+    "no",
+    "never",
+    "none",
+    "nobody",
+    "nothing",
+    "nowhere",
+    "neither",
+    "nor",
+    "without",
+    "cannot",
+    "*n't"
+  ],
+  "hedge_markers": [
+    "may",
+    "might",
+    "could",
+    "possibly",
+    "perhaps",
+    "probably",
+    "likely",
+    "unlikely",
+    "apparently",
+    "seems",
+    "appears",
+    "suggests",
+    "approximately",
+    "roughly"
+  ],
+  "decimal_separator": ".",
+  "thousands_separator": ",",
+  "cliches": [
+    "delve into",
+    "in today's fast-paced world",
+    "it is worth noting that",
+    "a testament to",
+    "navigate the complexities",
+    "in the realm of",
+    "unlock the potential",
+    "plays a crucial role",
+    "tapestry"
+  ],
+  "connectors": [
+    "however",
+    "moreover",
+    "furthermore",
+    "additionally",
+    "in addition",
+    "therefore",
+    "thus",
+    "consequently",
+    "nevertheless",
+    "on the other hand",
+    "in conclusion",
+    "overall",
+    "notably",
+    "importantly",
+    "ultimately"
+  ],
+  "detect": {
+    "latin_fallback": true
+  },
+  "fixtures": {
+    "detect": [
+      "The quick brown fox jumps over the lazy dog.",
+      "Please review the attached report before the meeting."
+    ],
+    "sentences": [
+      {
+        "text": "Dr. Smith arrived at 5 p.m. He left early, e.g. before dinner. Did he?",
+        "count": 3
+      }
+    ],
+    "negation": [
+      "It does not work.",
+      "We can't go.",
+      "Nobody came."
+    ],
+    "hedge": [
+      "It may rain tomorrow.",
+      "The study suggests a link."
+    ]
+  }
+}

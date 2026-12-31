@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "id": "receipt-ticket",
+  "version": "1.0.0",
+  "label": "Receipt Ticket",
+  "traits": {
+    "medium": "thermal ticket still life",
+    "palette": [
+      "#FAF4DF",
+      "#242222",
+      "#FF4590"
+    ],
+    "texture": "Faint thermal banding, dot matrix marks, torn edges and a curled paper end",
+    "composition": "Center one narrow slip on a contrasting field. Stack a pictogram, short rules and one accent stamp vertically",
+    "lighting": "Diffuse tabletop light with a shallow shadow under the curl"
+  },
+  "avoid": [
+    "real account details, scannable codes or valid fares",
+    "brand marks",
+    "unrequested lettering"
+  ],
+  "review_checks": [
+    "Paper edges and print hierarchy remain distinct",
+    "The subject remains recognizable at the intended size",
+    "Check any requested text character by character"
+  ],
+  "limitations": [
+    "Decorative ephemera cannot serve as proof of payment or admission."
+  ]
+}

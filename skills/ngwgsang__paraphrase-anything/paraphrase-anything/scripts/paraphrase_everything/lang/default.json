@@ -1,0 +1,25 @@
+{
+  "code": "default",
+  "name": "Generic fallback",
+  "length_unit": "char",
+  "match": "substring",
+  "has_case": false,
+  "detect_words": [],
+  "sentence_terminators": [
+    ".",
+    "!",
+    "?",
+    "。",
+    "！",
+    "？"
+  ],
+  "abbreviations": [],
+  "negation_markers": [],
+  "hedge_markers": [],
+  "decimal_separator": ".",
+  "thousands_separator": ",",
+  "cliches": [],
+  "connectors": [],
+  "subtitle": {"max_line_chars": 42, "max_cps": 17},
+  "detect": {}
+}

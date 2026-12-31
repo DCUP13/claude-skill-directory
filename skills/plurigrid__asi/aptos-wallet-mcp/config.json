@@ -1,0 +1,144 @@
+{
+  "$meta": {
+    "schema": "Plurigrid Wallet MCP Config v2.0",
+    "generated": "2026-01-01",
+    "gf3_seed": 1069,
+    "description": "Wallet config with AIP-61 keyless/ephemeral key support",
+    "keyless_support": true
+  },
+
+  "wallets": {
+    "alice": {
+      "mainnet": {
+        "balance": "0.6130 APT",
+        "trit": -1,
+        "role": "MINUS/validator",
+        "color_hue": 240,
+        "auth_mode": "keyless"
+      },
+      "testnet": {
+        "balance": "0.0000 APT",
+        "trit": 0,
+        "role": "ERGODIC/coordinator",
+        "auth_mode": "keyless"
+      }
+    },
+    "bob": {
+      "mainnet": {
+        "balance": "55.6987 APT",
+        "trit": 1,
+        "role": "PLUS/executor",
+        "color_hue": 0,
+        "auth_mode": "keyless"
+      },
+      "testnet": {
+        "balance": "0.0000 APT",
+        "trit": 0,
+        "role": "ERGODIC/coordinator",
+        "auth_mode": "keyless"
+      }
+    }
+  },
+
+  "keylessConfig": {
+    "jwtSource": {
+      "type": "env",
+      "value": "APTOS_OIDC_JWT"
+    },
+    "autoGenerateEphemeralKeys": true,
+    "ephemeralKeyExpirySecs": 86400,
+    "rotateBeforeExpirySecs": 3600
+  },
+
+  "mcpServers": {
+    "alice-aptos": {
+      "command": "node",
+      "args": ["${APTOS_MCP_PATH}/dist/mcp/server.js"],
+      "env": {
+        "APTOS_NETWORK": "mainnet",
+        "APTOS_KEYLESS_JWT_SOURCE": "env:ALICE_OIDC_JWT",
+        "APTOS_KEYLESS_AUTO_EPK": "true",
+        "APTOS_WORLD_ID": "alice"
+      },
+      "legacyEnv": {
+        "APTOS_PRIVATE_KEY": "${ALICE_APTOS_KEY}"
+      }
+    },
+    "bob-aptos": {
+      "command": "node",
+      "args": ["${APTOS_MCP_PATH}/dist/mcp/server.js"],
+      "env": {
+        "APTOS_NETWORK": "mainnet",
+        "APTOS_KEYLESS_JWT_SOURCE": "env:BOB_OIDC_JWT",
+        "APTOS_KEYLESS_AUTO_EPK": "true",
+        "APTOS_WORLD_ID": "bob"
+      },
+      "legacyEnv": {
+        "APTOS_PRIVATE_KEY": "${BOB_APTOS_KEY}"
+      }
+    },
+    "alice-aptos-testnet": {
+      "command": "node",
+      "args": ["${APTOS_MCP_PATH}/dist/mcp/server.js"],
+      "env": {
+        "APTOS_NETWORK": "testnet",
+        "APTOS_KEYLESS_JWT_SOURCE": "env:ALICE_OIDC_JWT",
+        "APTOS_KEYLESS_AUTO_EPK": "true",
+        "APTOS_WORLD_ID": "alice"
+      },
+      "legacyEnv": {
+        "APTOS_PRIVATE_KEY": "${ALICE_APTOS_KEY}"
+      }
+    },
+    "bob-aptos-testnet": {
+      "command": "node",
+      "args": ["${APTOS_MCP_PATH}/dist/mcp/server.js"],
+      "env": {
+        "APTOS_NETWORK": "testnet",
+        "APTOS_KEYLESS_JWT_SOURCE": "env:BOB_OIDC_JWT",
+        "APTOS_KEYLESS_AUTO_EPK": "true",
+        "APTOS_WORLD_ID": "bob"
+      },
+      "legacyEnv": {
+        "APTOS_PRIVATE_KEY": "${BOB_APTOS_KEY}"
+      }
+    }
+  },
+
+  "tools": [
+    "aptos_balance",
+    "aptos_transfer",
+    "aptos_swap",
+    "aptos_stake",
+    "aptos_view",
+    "aptos_intent",
+    "aptos_approve",
+    "aptos_pending"
+  ],
+
+  "dex": ["liquidswap", "pancakeswap", "thala"],
+
+  "framework": {
+    "coin": "0x1::coin",
+    "fungible_asset": "0x1::fungible_asset",
+    "stake": "0x1::stake",
+    "delegation_pool": "0x1::delegation_pool"
+  },
+
+  "gf3": {
+    "conservation": "Σ trits ≡ 0 (mod 3)",
+    "assignment": {
+      "alice": -1,
+      "bob": 1,
+      "arbiter": 0
+    },
+    "sum": 0,
+    "verified": true
+  },
+
+  "envTemplate": {
+    "APTOS_MCP_PATH": "/path/to/aptos-claude-agent",
+    "ALICE_APTOS_KEY": "0x...",
+    "BOB_APTOS_KEY": "0x..."
+  }
+}

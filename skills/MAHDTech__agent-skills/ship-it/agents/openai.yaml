@@ -1,0 +1,7 @@
+interface:
+  display_name: "Ship It"
+  short_description: "Orchestrate commit, Draft PR, CI, bot review, and handoff"
+  default_prompt: "Use $ship-it to commit changes, push, gate Draft CI, handle review-bot findings, and notify me for review."
+
+policy:
+  allow_implicit_invocation: false

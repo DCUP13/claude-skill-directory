@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "id": "flashlight",
+  "version": "1.0.0",
+  "label": "Flashlight",
+  "traits": {
+    "medium": "blown-out night snapshot",
+    "palette": [
+      "#090C15",
+      "#223451",
+      "#FFFEF3",
+      "#F39B47"
+    ],
+    "texture": "Coarse night grain, hard clipped whites and distant bokeh",
+    "composition": "Use one bright foreground silhouette against a large dark field. Separate the outline from distant pin lights",
+    "lighting": "Abrupt direct flash falloff with a narrow white halo"
+  },
+  "avoid": [
+    "evenly exposed studio lighting",
+    "brand marks",
+    "unrequested lettering"
+  ],
+  "review_checks": [
+    "The silhouette reads despite clipped highlights",
+    "The subject remains recognizable at the intended size",
+    "Check any requested text character by character"
+  ],
+  "limitations": [
+    "Clipping deliberately sacrifices foreground detail."
+  ]
+}

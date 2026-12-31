@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "id": "editorial-puzzle",
+  "version": "1.0.0",
+  "label": "Editorial Puzzle",
+  "traits": {
+    "medium": "modular editorial collage",
+    "palette": [
+      "#87BED7",
+      "#F3B28D",
+      "#17191A",
+      "#F7F2E4"
+    ],
+    "texture": "Cut photo tiles, screen dots, checker accents and smooth blocks of ink",
+    "composition": "Carry a single shape through a staggered grid. Alternate close crops with empty cells or requested letterforms",
+    "lighting": "Even print light with distinct tonal steps between tiles"
+  },
+  "avoid": [
+    "randomly shuffled subjects",
+    "brand marks",
+    "unrequested lettering"
+  ],
+  "review_checks": [
+    "The main contour continues across adjacent tiles",
+    "The subject remains recognizable at the intended size",
+    "Check any requested text character by character"
+  ],
+  "limitations": [
+    "Grid geometry and letter placement may vary."
+  ]
+}

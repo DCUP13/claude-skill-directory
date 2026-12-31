@@ -1,0 +1,6 @@
+interface:
+  display_name: "戳漏洞"
+  short_description: "严审方案漏洞与反例，用最小代价修正"
+  default_prompt: "使用 $pokeholes-cn，严审上面的方案，用最小代价修正真漏洞。"
+policy:
+  allow_implicit_invocation: false

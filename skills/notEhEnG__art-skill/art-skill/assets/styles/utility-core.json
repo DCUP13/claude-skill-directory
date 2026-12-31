@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "id": "utility-core",
+  "version": "1.0.0",
+  "label": "Utility Core",
+  "traits": {
+    "medium": "industrial field manual poster",
+    "palette": [
+      "#FF601A",
+      "#151411",
+      "#F4EAD8",
+      "#335DEB"
+    ],
+    "texture": "Uneven toner, dry halftone shadows and fine registration crosses",
+    "composition": "Set one bold silhouette against a flat signal color. Align an inset and sparse measuring ticks to a strict grid",
+    "lighting": "Flat scanner light with hard ink contrast"
+  },
+  "avoid": [
+    "excess diagram clutter",
+    "brand marks",
+    "unrequested lettering"
+  ],
+  "review_checks": [
+    "The inset relates to the main object",
+    "The subject remains recognizable at the intended size",
+    "Check any requested text character by character"
+  ],
+  "limitations": [
+    "Decorative measurements have no technical accuracy."
+  ]
+}

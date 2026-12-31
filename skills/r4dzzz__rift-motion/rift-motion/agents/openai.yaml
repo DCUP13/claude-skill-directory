@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rift Motion"
+  short_description: "Kirim video referensi dan bahan, lalu buat animasinya"
+  default_prompt: "Gunakan $rift-motion. Ini referensi dan bahan saya. Cocokkan sendiri bagian yang perlu diganti, ikuti font dan gerakannya, lalu buat videonya."

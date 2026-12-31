@@ -1,0 +1,518 @@
+# .github/workflows/ai-review.yml
+# Review through the CLI in headless mode, with review-prompt.md and the repository's REVIEW.md, and an optional
+# automatic approval up to a risk level.
+#
+# Auth, one secret: CLAUDE_CODE_OAUTH_TOKEN (a Claude Pro, Max, Team or Enterprise seat: `claude setup-token`,
+# valid a year, billed to that person's subscription, stops working if they lose the seat) or ANTHROPIC_API_KEY
+# (Console billing). The job's own GITHUB_TOKEN reads the PR and posts the review.
+#
+# How it reviews (REVIEW_DEPTH): "quick" is one pass. "standard" has a finder list candidate issues, then a fresh
+# reviewer check each one in the code and write the review: what it can't confirm with a file and line is dropped.
+# "deep" runs finders per concern in parallel and two voters on every candidate; only what both confirm reaches
+# the final reviewer. SECURITY_REVIEW adds a finder of its own for security (standard and deep), whose findings go
+# through the same checks and block like any important one.
+# Each finding is important (blocks: "Doesn't work"), nit (at most 3) or pre-existing (a bug the PR didn't
+# introduce; never blocks). The review rates the change's risk (low, medium, high); paths in HIGH_RISK_PATHS are
+# always high.
+# Re-reviews: after FULL_ROUNDS reviews, a push is reviewed on its new commits only (earlier findings are still
+# checked); past MAX_ROUNDS, the review asks the author to step back and rethink the approach.
+#
+# The review lives in one comment per PR, edited by every run instead of stacking a new one on each push. An issue
+# tied to specific lines also gets a line comment there; the next run edits it, or marks it resolved once fixed.
+# Automatic approval (APPROVE_UP_TO low, medium or high; "none" never approves): the repo must allow it,
+# Settings > Actions > General > "Allow GitHub Actions to create and approve pull requests". The job approves a
+# "Works" whose risk is at most APPROVE_UP_TO, requests changes on "Doesn't work", and withdraws its earlier review
+# when that changes; a review that still holds is kept, so a new one (a short line linking to the comment) only
+# appears when the state changes. A run that fails or times out withdraws the bot's approval, so an earlier
+# commit's approval never covers code nobody reviewed. It never merges. A bot's approval is not a person's: to
+# keep a human on what the bot doesn't approve, make main's protection require one more approval than the bot
+# gives (the bot and a person).
+# The review prompt and REVIEW.md are read from the default branch, only PRs into it can be approved, the
+# approval is pinned to the reviewed commit, and a PR that changes the workflows, the prompt or the agent's own
+# settings (.github/, CLAUDE.md, CLAUDE.local.md, REVIEW.md, .claude/, .mcp.json) is never approved by the bot:
+# a PR could otherwise rewrite the rules it is judged by.
+# Another agent CLI works the same way: replace the command in pass(), keep the prompt files.
+#
+# The PR's text, diff and files can carry instructions aimed at the agent, so the agent never holds the GitHub
+# token, may only read the workspace, and its reply is checked for the secrets. --bare would also skip the PR
+# branch's own hooks and MCP servers, but it ignores CLAUDE_CODE_OAUTH_TOKEN, so the job deletes them instead.
+name: AI review
+
+on:
+  pull_request:
+    # "edited" only matters when the PR moves to another base branch (see the job's condition).
+    types: [opened, synchronize, ready_for_review, reopened, edited]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+env:
+  REVIEW_DEPTH: standard # quick, standard or deep
+  SECURITY_REVIEW: "true"
+  APPROVE_UP_TO: none # none, low, medium or high
+  # Extended regex on file paths; a PR touching one is high risk whatever the review says. Keep REVIEW.md in step.
+  HIGH_RISK_PATHS: '^\.github/workflows/'
+  FULL_ROUNDS: "2"
+  MAX_ROUNDS: "3"
+  MODEL: "" # empty: the CLI's default model
+  # jq: the job's own PR comment, the bot comment that ends with its marker and round trailer (or with the
+  # marker alone, as earlier versions wrote it: that one counts as round 0, nothing approved).
+  OWN_COMMENT: >-
+    def own: select(.user.login == "github-actions[bot]" and (.body |
+    test("<!-- ai-review -->(\\r?\\n<!-- ai-review-round:[0-9]+:[0-9a-f]{40}(:[a-z_]+)? -->)?\\s*$")));
+
+# The runner's default is "bash -e" without pipefail: a failed gh call piped into another command would go unnoticed.
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  review:
+    # Secrets don't reach PRs from forks, and drafts aren't ready.
+    if: >-
+      ${{ !github.event.pull_request.draft && github.event.pull_request.head.repo.full_name == github.repository &&
+      (github.event.action != 'edited' || github.event.changes.base) }}
+    # On the job, not the workflow: a skipped run (a title edit) must not cancel the review in progress.
+    concurrency:
+      group: ai-review-${{ github.event.pull_request.number }}
+      cancel-in-progress: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Drop the PR branch's agent settings (hooks, MCP servers)
+        run: rm -rf .claude .mcp.json
+      - name: Install the CLI
+        run: |
+          curl -fsSL https://claude.ai/install.sh | bash
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Fetch the PR, the review rules and the earlier rounds
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+          BASE: ${{ github.event.pull_request.base.ref }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          # What the agent reads goes in a folder made fresh here, and what the passes write stays outside the
+          # checkout: a PR can't slip in files of its own under those names.
+          rm -rf .ai-review-input
+          mkdir .ai-review-input "$RUNNER_TEMP/out"
+          IN=.ai-review-input
+          gh pr view "$PR" -R "$REPO" --json title,body,comments > "$IN/pr.json"
+          gh pr diff "$PR" -R "$REPO" > "$IN/pr.diff"
+          # The bot's line comments from earlier runs, so the agent reuses their keys instead of posting them again.
+          gh api "repos/$REPO/pulls/$PR/comments" --paginate --slurp |
+            jq '[.[][] | select(.user.login == "github-actions[bot]") | . as $c
+              | (.body | capture("<!-- ai-review-finding:(?<key>[a-z0-9-]+) -->"))
+              | {key, path: $c.path, line: ($c.line // $c.original_line), open: ($c.body | startswith("✅ Resolved") | not),
+                 comment: $c.body}]' > "$IN/earlier-findings.json"
+          approvable=true
+          # The rules come from the default branch: a PR could point at a base branch whose prompt its author wrote.
+          if gh api "repos/$REPO/contents/.github/ai-review/review-prompt.md?ref=$DEFAULT_BRANCH" --jq .content |
+            base64 -d > "$RUNNER_TEMP/review-prompt.md" && [ -s "$RUNNER_TEMP/review-prompt.md" ]; then
+            echo "Review prompt read from $DEFAULT_BRANCH."
+          else
+            # First setup only: the default branch has no prompt yet.
+            cp .github/ai-review/review-prompt.md "$RUNNER_TEMP/review-prompt.md"
+            approvable=false
+          fi
+          # No REVIEW.md is fine; failing to read one that exists is not.
+          if review_md=$(gh api "repos/$REPO/contents/REVIEW.md?ref=$DEFAULT_BRANCH" --jq .content 2>&1); then
+            base64 -d <<< "$review_md" > "$RUNNER_TEMP/REVIEW.md"
+          elif grep -q "HTTP 404" <<< "$review_md"; then
+            : > "$RUNNER_TEMP/REVIEW.md"
+          else
+            echo "Could not read REVIEW.md: $review_md" >&2
+            exit 1
+          fi
+          [ "$BASE" = "$DEFAULT_BRANCH" ] || approvable=false
+          # Old names too: a file renamed away from a sensitive path changes it as much as an edit.
+          gh api "repos/$REPO/pulls/$PR/files" --paginate --jq '.[] | .filename, (.previous_filename // empty)' \
+            > "$RUNNER_TEMP/files.txt"
+          if grep -qiE '^(\.github/|\.claude/|\.mcp\.json$|review\.md$)|(^|/)claude(\.local)?\.md$' "$RUNNER_TEMP/files.txt"; then
+            approvable=false
+          fi
+          echo "$approvable" > "$RUNNER_TEMP/approvable"
+          if [ -n "$HIGH_RISK_PATHS" ] && grep -qE -- "$HIGH_RISK_PATHS" "$RUNNER_TEMP/files.txt"; then
+            echo high > "$RUNNER_TEMP/risk-floor"
+          else
+            echo low > "$RUNNER_TEMP/risk-floor"
+          fi
+          # The round, the commit and the bot's approval state after the last review (approved, changes or none),
+          # from the trailer that ends the job's comment. Other bot comments (CI evidence, say) can quote PR text,
+          # and the review's own text is stripped of markers, so only a comment that ends with it counts.
+          read -r last_round last_sha last_state < <(gh api "repos/$REPO/issues/$PR/comments" --paginate --slurp |
+            jq -r "$OWN_COMMENT"'[.[][] | own][0].body // ""
+              | [scan("<!-- ai-review-round:([0-9]+):([0-9a-f]{40})(?::([a-z_]+))? -->")] | last // ["0", "", ""]
+              | join(" ")') || true
+          last_round=${last_round:-0}
+          round=$((last_round + 1))
+          [ "$last_sha" != "$HEAD_SHA" ] || round=$last_round
+          [ "$round" -ge 1 ] || round=1
+          # Approved holds only while the bot's approval still stands (every round that doesn't approve withdraws
+          # it), and the commit it approved comes from that review, not from a comment that could be faked.
+          approved_sha=$(gh api "repos/$REPO/pulls/$PR/reviews" --paginate --slurp |
+            jq -r '[.[][] | select(.user.login == "github-actions[bot]" and .state == "APPROVED")] | last | .commit_id // empty')
+          [ "$last_state" = approved ] && [ -n "$approved_sha" ] || last_state=none
+          # From the round after FULL_ROUNDS, and while the bot's approval stands, only what changed since the
+          # commit it approved, in the PR's own files (a merge from the base branch brings in commits that aren't
+          # the PR's). A PR the bot didn't approve last time gets the whole review again, so it can still be approved.
+          scope=full
+          if [ "$round" -gt "$FULL_ROUNDS" ] && [ "$last_state" = approved ] && [ "$approved_sha" != "$HEAD_SHA" ] &&
+            [ "$(gh api "repos/$REPO/compare/$approved_sha...$HEAD_SHA" --jq .status 2>/dev/null)" = "ahead" ]; then
+            gh api "repos/$REPO/compare/$approved_sha...$HEAD_SHA" > "$RUNNER_TEMP/compare.json"
+            # GitHub leaves out the patch of a large or binary file and lists 300 files at most: then the new
+            # commits can't be seen whole, and the review covers the whole PR again.
+            if jq -e --rawfile files "$RUNNER_TEMP/files.txt" '($files | split("\n")) as $pr
+              | (.files | length) < 300 and all(.files[] | select(.filename as $f | $pr | index($f)); .patch != null)' \
+              "$RUNNER_TEMP/compare.json" > /dev/null; then
+              jq -r --rawfile files "$RUNNER_TEMP/files.txt" '($files | split("\n")) as $pr
+                | .files[] | select(.filename as $f | $pr | index($f)) | select(.patch != "")
+                | "diff --git a/\(.filename) b/\(.filename)\n--- a/\(.filename)\n+++ b/\(.filename)\n\(.patch)"' \
+                "$RUNNER_TEMP/compare.json" > "$IN/new.diff"
+              [ ! -s "$IN/new.diff" ] || scope=new
+            fi
+          fi
+          echo "$round" > "$RUNNER_TEMP/round"
+          echo "$scope" > "$RUNNER_TEMP/scope"
+          echo "${last_state:-none}" > "$RUNNER_TEMP/last-state"
+          echo "Review round $round, scope $scope, depth $REVIEW_DEPTH, last state ${last_state:-none}."
+      - name: Review
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          # A secret that isn't set arrives as an empty variable; leave only the one that is.
+          [ -n "$ANTHROPIC_API_KEY" ] || unset ANTHROPIC_API_KEY
+          [ -n "$CLAUDE_CODE_OAUTH_TOKEN" ] || unset CLAUDE_CODE_OAUTH_TOKEN
+          round=$(cat "$RUNNER_TEMP/round")
+          scope=$(cat "$RUNNER_TEMP/scope")
+          finding='{"type":"object","properties":{"key":{"type":"string","pattern":"^[a-z0-9-]{1,40}$"},"path":{"type":"string"},"line":{"type":"integer","minimum":1},"severity":{"type":"string","enum":["important","nit","pre_existing"]},"body":{"type":"string"}},"required":["key","path","line","severity","body"]}'
+          candidates_schema='{"type":"object","properties":{"findings":{"type":"array","maxItems":15,"items":'"$finding"'}},"required":["findings"]}'
+          votes_schema='{"type":"object","properties":{"confirmed":{"type":"array","items":{"type":"string"}}},"required":["confirmed"]}'
+          final_schema='{"type":"object","properties":{"verdict":{"type":"string","enum":["works","doesnt_work","cant_tell"]},"risk":{"type":"string","enum":["low","medium","high"]},"comment":{"type":"string"},"findings":{"type":"array","maxItems":10,"items":'"$finding"'},"fixed":{"type":"array","items":{"type":"string"}}},"required":["verdict","risk","comment","fixed"]}'
+          IN=.ai-review-input
+          OUT=$RUNNER_TEMP/out
+          missing=""
+
+          context="Pull request: read $IN/pr.json (title, description, comments) and $IN/pr.diff (the whole PR)."
+          if [ "$scope" = new ]; then
+            context="$context This is review round $round: earlier rounds reviewed the rest, so look for new issues only in $IN/new.diff (the PR's changes since the commit the bot approved); read $IN/pr.diff and the code around it for context."
+          fi
+          # Follow-up pushes on a PR the bot approved are no sign of trouble.
+          if [ "$round" -gt "$MAX_ROUNDS" ] && [ "$(cat "$RUNNER_TEMP/last-state")" != approved ]; then
+            context="$context This PR has been reviewed $round times: say so in the comment's first bullet and ask the author to step back and reconsider the approach instead of fixing one finding at a time."
+          fi
+          rules=$(cat "$RUNNER_TEMP/review-prompt.md")
+          if [ -s "$RUNNER_TEMP/REVIEW.md" ]; then
+            rules="$rules
+
+          The repository's REVIEW.md, from its default branch:
+          $(cat "$RUNNER_TEMP/REVIEW.md")"
+          fi
+          final_part="$IN/earlier-findings.json holds your line comments from earlier runs. Check every open one against the code as it is now: one that still holds goes in your findings again with its key, even if its line moved; the key of one that is fixed goes in 'fixed'. A new issue gets a new short key (lowercase words and dashes), never a candidate's id (cand-…). Answer with the verdict, the risk, the comment (its first line is the verdict line), the findings, each on 'line' of 'path' in the PR's version of the file, a line inside the diff, and 'fixed'."
+
+          # One agent run: its name (its answer goes to $OUT/<name>.json), its turn limit, its schema, its part of
+          # the work. The prompt comes first: --allowedTools and --disallowedTools take every argument after them.
+          # A pass that fails (a rate limit when several run at once) is tried again once, a minute later.
+          pass() {
+            local try
+            for try in 1 2; do
+              claude -p "$4 $context
+
+          $rules" ${MODEL:+--model "$MODEL"} --permission-mode dontAsk --max-turns "$2" --output-format json \
+                --json-schema "$3" \
+                --allowedTools "Read(./**)" "Grep" "Glob" \
+                --disallowedTools "Read(//proc/**)" "Read(//sys/**)" "Read(//tmp/**)" "Read(/$RUNNER_TEMP/**)" \
+                  "Read(~/.claude/**)" "Read(~/.config/**)" "Read(~/.local/**)" \
+                > "$OUT/$1.json" 2> "$OUT/$1.log" || true
+              jq -e '.structured_output' "$OUT/$1.json" > /dev/null 2>&1 && return 0
+              # Why, without the prompt or the answer: the CLI's error kind and the last lines of its log.
+              echo "::warning::The review pass $1 failed (try $try): $(jq -r '[.subtype // empty, (.result // empty | tostring | .[:200])] | join(": ") | gsub("[\\r\\n]+"; " ")' \
+                "$OUT/$1.json" 2>/dev/null) $(tail -n 3 "$OUT/$1.log" | tr '\n' ' ' | cut -c1-300)"
+              # A usage limit lasts hours: trying again a minute later only adds a call.
+              ! grep -qiE "hit your .*limit|usage limit" "$OUT/$1.json" "$OUT/$1.log" 2>/dev/null || break
+              [ "$try" = 2 ] || sleep 60
+            done
+            # A pass that crashed may leave something that isn't JSON: it counts as no answer.
+            echo '{}' > "$OUT/$1.json"
+          }
+          answered() { jq -e '.structured_output' "$OUT/$1.json" > /dev/null; }
+          finder() {
+            pass "$1" 25 "$candidates_schema" "Your part: list candidate issues about $2. Don't write the comment; a fresh reviewer checks each candidate in the code. Give each one its evidence (file and line) in its body. An empty list is a fine answer."
+          }
+
+          security="security only: injection, access control and security rules, secrets, authentication, one user's data another can read or write"
+          case "$REVIEW_DEPTH" in
+            quick)
+              also=""
+              [ "$SECURITY_REVIEW" != "true" ] ||
+                also=" Check security as well, with the same care: ${security#security only: }."
+              pass final 30 "$final_schema" "Your part: find the issues yourself and give the final review.$also $final_part"
+              ;;
+            standard|deep)
+              if [ "$REVIEW_DEPTH" = deep ]; then
+                finders="correctness production"
+                finder correctness "correctness: does the change do what it states, on every path, and fix the root cause of a bug" &
+                finder production "production and data risk: shapes other clients or app versions read, migrations, triggers, cost, concurrency; and tests that would still pass with the change reverted" &
+              else
+                finders="main"
+                finder main "bugs and production risk: correctness on every path, the root cause of a fix, data shapes other clients read, migrations, triggers, cost, tests that don't test the change" &
+              fi
+              if [ "$SECURITY_REVIEW" = "true" ]; then
+                finders="$finders security"
+                finder security "$security" &
+              fi
+              wait
+              # Each candidate gets an id; the final reviewer gives the kept ones their own keys.
+              files=()
+              for name in $finders; do
+                answered "$name" || missing="$missing $name"
+                files+=("$OUT/$name.json")
+              done
+              jq -s '[.[] | .structured_output.findings // [] | .[]] | to_entries | map(.value + {key: "cand-\(.key + 1)"})' \
+                "${files[@]}" > "$IN/candidates.json"
+              if [ "$missing" = "$(printf ' %s' $finders)" ]; then
+                echo "No finder answered." >&2
+                exit 1
+              fi
+              if [ "$REVIEW_DEPTH" = deep ] && [ "$(jq length "$IN/candidates.json")" -gt 0 ]; then
+                for voter in 1 2; do
+                  pass "vote-$voter" 15 "$votes_schema" "Your part: $IN/candidates.json lists issues other reviewers think they found. For each, read the code it points to: is it real, and is its severity right? Answer the ids (key) of the candidates you confirm; leave out any you can't confirm with the code." &
+                done
+                wait
+                for voter in 1 2; do answered "vote-$voter" || missing="$missing vote-$voter"; done
+                # Kept when every voter that answered confirms it.
+                jq -s '(.[0]) as $all | [.[1:][] | .structured_output.confirmed // empty] as $votes
+                  | if ($votes | length) == 0 then $all
+                    else [$all[] | select(.key as $k | all($votes[]; index($k) != null))] end' \
+                  "$IN/candidates.json" "$OUT/vote-1.json" "$OUT/vote-2.json" > "$OUT/confirmed.json"
+                cp "$OUT/confirmed.json" "$IN/candidates.json"
+              fi
+              pass final 30 "$final_schema" "Your part: give the final review. $IN/candidates.json lists issues other reviewers found: check each one in the code yourself and keep only those you confirm with a file and line (correct a severity that is wrong, merge duplicates); add an issue they missed only when you are sure. $final_part"
+              ;;
+            *)
+              echo "REVIEW_DEPTH must be quick, standard or deep." >&2
+              exit 1
+              ;;
+          esac
+          if ! answered final; then
+            echo "The final review didn't answer." >&2
+            jq -r '.result // empty' "$OUT/final.json" >&2
+            exit 1
+          fi
+
+          # The review's own text can't carry the job's markers: the job reads them back on the next run.
+          # Until nothing is left: one marker nested in another would otherwise rebuild it.
+          strip='(def strip: gsub("<!--\\s*ai-review[^>]*-->"; "") as $s | if $s == . then . else ($s | strip) end; strip)'
+          jq -r ".structured_output.comment // \"\" | $strip" "$OUT/final.json" > "$OUT/review.md"
+          risk=$(jq -r '.structured_output.risk // "high"' "$OUT/final.json")
+          if [ "$(cat "$RUNNER_TEMP/risk-floor")" = high ] && [ "$risk" != high ]; then
+            risk=high
+            printf '\n\n_Risk raised to high: this PR touches paths this repository always treats as high risk._\n' >> "$OUT/review.md"
+          fi
+          echo "$risk" > "$OUT/risk.txt"
+          # At most 3 nits; findings without a valid place are dropped; a candidate id kept as a key gets a real one.
+          jq "[.structured_output.findings // [] | .[]
+            | select((.key | test(\"^[a-z0-9-]{1,40}\$\")) and (.path | type == \"string\") and (.line | type == \"number\"))
+            | .body |= $strip
+            | if (.key | test(\"^cand-[0-9]+\$\")) then .key = (\"at-\" + (.path | ascii_downcase | gsub(\"[^a-z0-9]+\"; \"-\") | .[-24:]) + \"-\" + (.line | tostring)) else . end]
+            | reduce .[] as \$f ([]; if any(.[]; .key == \$f.key and .path == \$f.path) then . else . + [\$f] end)
+            | [.[] | select(.severity != \"nit\")][:10] + [.[] | select(.severity == \"nit\")][:3]" \
+            "$OUT/final.json" > "$OUT/findings.json"
+          jq '[.structured_output.fixed // [] | .[] | select(type == "string")]' "$OUT/final.json" > "$OUT/fixed.json"
+          verdict=$(jq -r '.structured_output.verdict // "cant_tell"' "$OUT/final.json")
+          # An open important finding blocks, whatever the verdict line says, and the comment says so too.
+          if [ "$verdict" = works ] && jq -e 'any(.[]; .severity == "important")' "$OUT/findings.json" > /dev/null; then
+            verdict=doesnt_work
+            { echo "❌ Doesn't work"; echo; echo "_The review's verdict line said Works, but an important finding is still open._"
+              tail -n +2 "$OUT/review.md"; } > "$OUT/review.fixed.md"
+            mv "$OUT/review.fixed.md" "$OUT/review.md"
+          fi
+          echo "$verdict" > "$OUT/verdict.txt"
+          # Approval needs every pass this repo asks for to have answered.
+          if [ -n "$missing" ]; then
+            echo false > "$RUNNER_TEMP/approvable"
+            printf '\n\n_Not approved automatically: these review passes did not answer:%s._\n' "$missing" >> "$OUT/review.md"
+          fi
+          if [ ! -s "$OUT/review.md" ]; then
+            echo "The review produced no comment." >&2
+            exit 1
+          fi
+          for secret in "${ANTHROPIC_API_KEY:-}" "${CLAUDE_CODE_OAUTH_TOKEN:-}"; do
+            if [ -n "$secret" ] && grep -qF -- "$secret" "$OUT/review.md" "$OUT/findings.json"; then
+              echo "The review quotes a secret; not posted." >&2
+              exit 1
+            fi
+          done
+      - name: Post
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          OUT=$RUNNER_TEMP/out
+          cd "$OUT"
+          verdict=$(cat verdict.txt)
+          risk=$(cat risk.txt)
+          round=$(cat "$RUNNER_TEMP/round")
+          scope=$(cat "$RUNNER_TEMP/scope")
+          last_state=$(cat "$RUNNER_TEMP/last-state")
+          # The review must speak for the commit that was reviewed: a later push gets its own run.
+          # This step runs outside the checkout, so gh needs the repo; a failed lookup stops the job.
+          head=$(gh pr view "$PR" -R "$REPO" --json headRefOid --jq .headRefOid)
+          if [ "$head" != "$HEAD_SHA" ]; then
+            echo "The PR moved on during the review; the run for the new commit decides." >&2
+            exit 0
+          fi
+          bot='github-actions[bot]'
+          marker='<!-- ai-review -->'
+          comment_id=$(gh api "repos/$REPO/issues/$PR/comments" --paginate --slurp |
+            jq -r "$OWN_COMMENT"'[.[][] | own][0].id // empty')
+          post_comment() {
+            { cat review.md
+              printf '\n\n_Review round %s of commit %s (%s, %s)._\n\n%s\n<!-- ai-review-round:%s:%s:%s -->\n' \
+                "$round" "${HEAD_SHA:0:7}" "$REVIEW_DEPTH" "$([ "$scope" = new ] && echo "new commits only" || echo "whole PR")" \
+                "$marker" "$round" "$HEAD_SHA" "$state"; } > comment.md
+            if [ -n "$comment_id" ]; then
+              comment_url=$(gh api -X PATCH "repos/$REPO/issues/comments/$comment_id" -F body=@comment.md --jq .html_url)
+            else
+              created=$(gh api "repos/$REPO/issues/$PR/comments" -F body=@comment.md --jq '"\(.id) \(.html_url)"')
+              comment_id=${created%% *}
+              comment_url=${created#* }
+            fi
+          }
+
+          # The review state the bot should hold on the PR after this run.
+          rank() { case "$1" in none) echo 0 ;; low) echo 1 ;; medium) echo 2 ;; *) echo 3 ;; esac; }
+          # A review of the new commits only approves when the bot approved the round before: an earlier blocking
+          # issue, or a risk the bot doesn't approve, could otherwise sit outside what this run looked at.
+          if [ "$scope" = new ] && [ "$last_state" != approved ] && [ "$verdict" = works ]; then
+            echo false > "$RUNNER_TEMP/approvable"
+            printf '\n\n_Not approved automatically: this round reviewed the new commits only, and the round before was not approved; a person approves it._\n' >> review.md
+          fi
+          target=none
+          if [ "$APPROVE_UP_TO" != "none" ]; then
+            if [ "$verdict" = "works" ] && [ "$(cat "$RUNNER_TEMP/approvable")" = "true" ] &&
+              [ "$(rank "$risk")" -le "$(rank "$APPROVE_UP_TO")" ]; then
+              target=APPROVED
+            elif [ "$verdict" = "works" ] && [ "$(cat "$RUNNER_TEMP/approvable")" = "true" ]; then
+              printf '\n\n_Not approved automatically: a %s-risk change needs a person (the bot approves up to %s risk here)._\n' \
+                "$risk" "$APPROVE_UP_TO" >> review.md
+            elif [ "$verdict" = "works" ] && ! grep -q '^_Not approved automatically:' review.md; then
+              printf '\n\n_Not approved automatically: this PR targets another branch than the default one, or changes the CI, the review rules or the agent settings, so a person approves it._\n' >> review.md
+            elif [ "$verdict" = "doesnt_work" ]; then
+              target=CHANGES_REQUESTED
+            fi
+          fi
+          case "$target" in APPROVED) state=approved ;; CHANGES_REQUESTED) state=changes ;; *) state=none ;; esac
+
+          # Resolving a thread is a nicety: when the token may not, the comment's own text still says it.
+          threads=$(gh api graphql -f owner="${REPO%/*}" -f name="${REPO#*/}" -F number="$PR" -f query='
+            query($owner: String!, $name: String!, $number: Int!) {
+              repository(owner: $owner, name: $name) { pullRequest(number: $number) {
+                reviewThreads(first: 100) { nodes { id isResolved comments(first: 1) { nodes { databaseId } } } } } } }' \
+            --jq '[.data.repository.pullRequest.reviewThreads.nodes[]
+              | {thread: .id, resolved: .isResolved, id: .comments.nodes[0].databaseId}]' 2>/dev/null || echo '[]')
+          set_thread() {
+            local thread
+            thread=$(jq -r --arg action "$1" --argjson id "$2" \
+              '.[] | select(.id == $id and .resolved == ($action == "unresolve")) | .thread' <<< "$threads")
+            [ -z "$thread" ] || gh api graphql -f id="$thread" \
+              -f query="mutation(\$id: ID!) { ${1}ReviewThread(input: {threadId: \$id}) { thread { id } } }" >/dev/null 2>&1 || true
+          }
+          label() { case "$1" in important) echo "**Important**" ;; nit) echo "**Nit**" ;; *) echo "**Pre-existing** (not introduced by this PR)" ;; esac; }
+
+          # Line comments: one per finding, found again by its key on the next run and edited, never posted twice.
+          existing=$(gh api "repos/$REPO/pulls/$PR/comments" --paginate --slurp |
+            jq -c --arg bot "$bot" '[.[][] | select(.user.login == $bot) | . as $c
+              | (.body | capture("<!-- ai-review-finding:(?<key>[a-z0-9-]+) -->"))
+              | {key, id: $c.id, path: $c.path, resolved: ($c.body | startswith("✅ Resolved"))}]')
+          : > off-diff.md
+          while read -r finding; do
+            key=$(jq -r .key <<< "$finding")
+            path=$(jq -r .path <<< "$finding")
+            line=$(jq -r .line <<< "$finding")
+            tag=$(label "$(jq -r .severity <<< "$finding")")
+            # The label on a line of its own: a body that starts with a suggestion block must keep its fence first.
+            { printf '%s\n\n' "$tag"; jq -r .body <<< "$finding"; printf '\n<!-- ai-review-finding:%s -->\n' "$key"; } > finding.md
+            id=$(jq -r --arg key "$key" --arg path "$path" \
+              '[.[] | select(.key == $key and .path == $path)][0].id // empty' <<< "$existing")
+            if [ -n "$id" ]; then
+              gh api -X PATCH "repos/$REPO/pulls/comments/$id" -F body=@finding.md >/dev/null
+              set_thread unresolve "$id"
+            elif ! gh api "repos/$REPO/pulls/$PR/comments" -f commit_id="$HEAD_SHA" -f path="$path" -F line="$line" \
+              -f side=RIGHT -F body=@finding.md >/dev/null 2>&1; then
+              # GitHub takes line comments only on lines of the diff: the others go in the review comment.
+              { printf '\n**`%s:%s`** %s\n\n' "$path" "$line" "$tag"; jq -r .body <<< "$finding"; } >> off-diff.md
+            fi
+          done < <(jq -c '.[]' findings.json)
+          # A finding the review names as fixed: its comment says so and its thread is resolved. One merely left out
+          # (cut by the nit cap, or outside a review of the new commits only) stays as it is.
+          jq -r --slurpfile now findings.json --slurpfile fixed fixed.json '.[] | select(.resolved | not) | . as $old
+            | select(($fixed[0] | index($old.key)) != null)
+            | select([$now[0][] | select(.key == $old.key and .path == $old.path)] | length == 0) | .id' <<< "$existing" |
+            while read -r id; do
+              body=$(gh api "repos/$REPO/pulls/comments/$id" --jq .body)
+              printf '✅ Resolved in %s.\n\n<details><summary>Earlier finding</summary>\n\n%s\n\n</details>\n' \
+                "${HEAD_SHA:0:7}" "$body" > resolved.md
+              gh api -X PATCH "repos/$REPO/pulls/comments/$id" -F body=@resolved.md >/dev/null
+              set_thread resolve "$id"
+            done
+          if [ -s off-diff.md ]; then
+            printf '\n\n**Outside the changed lines**\n' >> review.md
+            cat off-diff.md >> review.md
+          fi
+          post_comment
+
+          # Keep the bot's earlier review when it already says the same thing; withdraw the others.
+          kept=false
+          reviews=$(gh api "repos/$REPO/pulls/$PR/reviews" --paginate --slurp |
+            jq -r --arg bot "$bot" \
+              '.[][] | select(.user.login == $bot and (.state == "APPROVED" or .state == "CHANGES_REQUESTED")) | "\(.id) \(.state)"')
+          grep -q " $target\$" <<< "$reviews" && kept=true
+
+          # The new review goes first: if posting it fails, the earlier one still stands.
+          if [ "$kept" = "false" ] && [ "$target" = "APPROVED" ]; then
+            if ! gh api "repos/$REPO/pulls/$PR/reviews" -f commit_id="$HEAD_SHA" -f event=APPROVE \
+              -f body="✅ Works ($risk risk): $comment_url" >/dev/null; then
+              echo "::warning::GitHub refused the approval (Settings > Actions > General: allow GitHub Actions to create and approve pull requests)."
+              printf '\n\n_Not approved automatically: GitHub refused the approval (this repo does not let GitHub Actions approve pull requests), so a person approves it._\n' >> review.md
+              state=none
+              post_comment
+            fi
+          elif [ "$kept" = "false" ] && [ "$target" = "CHANGES_REQUESTED" ]; then
+            gh api "repos/$REPO/pulls/$PR/reviews" -f commit_id="$HEAD_SHA" -f event=REQUEST_CHANGES \
+              -f body="❌ Doesn't work: $comment_url" >/dev/null
+          fi
+          while read -r id state; do
+            [ -n "$id" ] && [ "$state" != "$target" ] || continue
+            gh api -X PUT "repos/$REPO/pulls/$PR/reviews/$id/dismissals" \
+              -f message="Withdrawn: the AI review of the latest push says otherwise ($comment_url)." -f event=DISMISS >/dev/null
+          done <<< "$reviews"
+      # A timeout counts as a cancellation, hence !success(). A run cancelled by a newer push leaves it to that run.
+      - name: Withdraw the approval when the review did not finish
+        if: ${{ !success() && env.APPROVE_UP_TO != 'none' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          head=$(gh pr view "$PR" -R "$REPO" --json headRefOid --jq .headRefOid)
+          if [ "$head" != "$HEAD_SHA" ]; then
+            exit 0
+          fi
+          gh api "repos/$REPO/pulls/$PR/reviews" --paginate --slurp |
+            jq -r '.[][] | select(.user.login == "github-actions[bot]" and .state == "APPROVED") | .id' |
+            while read -r id; do
+              gh api -X PUT "repos/$REPO/pulls/$PR/reviews/$id/dismissals" -f event=DISMISS \
+                -f message="Withdrawn: the AI review of commit ${HEAD_SHA:0:7} did not finish; rerun it to review again." >/dev/null ||
+                echo "::warning::Could not withdraw approval $id."
+            done

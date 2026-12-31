@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "id": "datamosh",
+  "version": "1.0.0",
+  "label": "Datamosh",
+  "traits": {
+    "medium": "corrupted video still",
+    "palette": [
+      "#82B9DB",
+      "#E64242",
+      "#10212E",
+      "#90FBFA",
+      "#EEE8D6"
+    ],
+    "texture": "Broken macroblocks, color bleed and directional pixel smears",
+    "composition": "Anchor one clear edge of the subject and stretch only selected moving regions into horizontal bands",
+    "lighting": "Retain the scene's ambient light under sharp chroma splits"
+  },
+  "avoid": [
+    "uniform glitch filters",
+    "brand marks",
+    "unrequested lettering"
+  ],
+  "review_checks": [
+    "Compression trails have a consistent direction",
+    "The subject remains recognizable at the intended size",
+    "Check any requested text character by character"
+  ],
+  "limitations": [
+    "A still image only simulates codec errors."
+  ]
+}

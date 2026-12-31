@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en" data-duration="28" data-fps="30">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Count Up Hero Number Driven Ui Story Film</title>
+<!--
+  Composition engine (SkillLoom video kit).
+  - Stage: 1280x720. Safe area: 72px on every side.
+  - Layout anchor: center (the a-* class on .stage). It decides where the content
+    block sits and where the progress rail runs. Keep it: it is this skill's page geometry.
+  - Timeline: every scene is <section class="scene" data-start data-duration> and every animation is a
+    CSS animation whose delay is an absolute time on the film's clock. No JS timers, no network.
+  - <html data-duration> must equal the sum of scene durations. scripts/render.mjs reads it.
+  - Ease family: snap (cubic-bezier(.77,0,.18,1)). Scene transition: fade.
+  - Scene visibility (@keyframes sc*): a scene is on stage from its own first frame and exits only
+    after the next one has started, so a cut is an overlap and never a blank frame. Its animation
+    must stay fill-mode "forwards" — "both" would show every scene from the first frame of the film.
+-->
+<style>
+:root {
+  --bg: #FFFFFF; --surface: #F0F0F0; --fg: #080808; --muted: #4A4A4A;
+  --accent: #D9482B; --accent-2: #A83220; --rule: #080808;
+  --font-display: "Arial Narrow", "Roboto Condensed", "Helvetica Neue", ui-sans-serif, sans-serif; --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --display-weight: 900; --display-case: uppercase; --tracking: -0.02em;
+  --radius: 0px; --radius-ctl: 0px; --border: 2px solid #080808; --shadow: none;
+  --space: 1;
+  --type-scale: 1.3;
+}
+@property --n { syntax: "<integer>"; inherits: false; initial-value: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; background: #000; overflow: hidden; }
+body { display: grid; place-items: center; }
+.stage { position: relative; width: 1280px; height: 720px; overflow: hidden; background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); transform-origin: center; --amb: 10%; }
+.stage { background-image: repeating-linear-gradient(0deg, transparent 0 31px, #08080855 31px 32px); }
+.ambient { position: absolute; width: 760px; height: 760px; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--accent) var(--amb, 16%), transparent), transparent 62%);
+  left: -260px; top: -300px; animation: drift 28s linear 0s both; pointer-events: none; }
+.ambient.two { background: radial-gradient(circle, color-mix(in srgb, var(--accent-2) var(--amb, 16%), transparent), transparent 60%); left: auto; right: -320px; top: auto; bottom: -380px; animation-name: drift2; }
+@keyframes drift { from { transform: translate(0, 0); } to { transform: translate(71%, 140px); } }
+@keyframes drift2 { from { transform: translate(0, 0); } to { transform: translate(-260px, -120px); } }
+.progress { position: absolute; left: 72px; right: 72px; bottom: 34px; height: 3px; background: color-mix(in srgb, var(--fg) 12%, transparent); border-radius: 3px; overflow: hidden; }
+.progress i { display: block; height: 100%; background: var(--accent); transform-origin: left; animation: grow 28s linear 0s both; }
+.scene { position: absolute; inset: 0; padding: 72px; display: flex; align-items: center; justify-content: center; opacity: 0; will-change: opacity, transform; }
+/* Layout anchor axis. The stage carries one a-* class; it moves the content block inside the stage
+   without ever eating into the 72px safe area. Every anchor but a-center widens the padding
+   on one slack edge, leaving a 920px content column -- wider than the
+   widest fixed element on stage (the 900px device window). a-center is the historical centered box.
+   The two band anchors occupy the two corners the other anchors leave empty (top-band = the top-right
+   920px column, bottom-band = the bottom-left one): until this was done they only set
+   align-items, which is a no-op for the 4 scene kinds whose root is height:100%, so the anchor
+   changed nothing at all for a card-, bars- or fan-led film. */
+.a-top-left .scene { padding: 72px 288px 72px 72px; align-items: flex-start; justify-content: flex-start; }
+.a-left-column .scene { padding: 72px 288px 72px 72px; align-items: center; justify-content: flex-start; }
+.a-bottom-right .scene { padding: 72px 72px 72px 288px; align-items: flex-end; justify-content: flex-end; }
+.a-top-band .scene { padding: 72px 72px 72px 288px; align-items: flex-start; justify-content: flex-end; }
+.a-bottom-band .scene { padding: 72px 288px 72px 72px; align-items: flex-end; justify-content: flex-start; }
+/* The band anchors' vertical pin cannot reach a scene whose root is height:100%, so for those kinds
+   it is re-applied one level in, on the property that centres the block inside that root. The root
+   keeps its 576px height, so percentage-positioned satellites (the card's ghosts, the fan's
+   lanes, the bar labels) keep their geometry. Scoped to the two bands on purpose: the three side
+   anchors already change geometry through the column width and are left exactly as they were. */
+.a-top-band .scene > .k-card { align-items: flex-start; } .a-bottom-band .scene > .k-card { align-items: flex-end; }
+.a-top-band .scene > .k-fan { align-content: flex-start; } .a-bottom-band .scene > .k-fan { align-content: flex-end; }
+.a-top-band .scene > .k-trace { align-content: flex-start; } .a-bottom-band .scene > .k-trace { align-content: flex-end; }
+.a-top-band .scene > .k-bars { justify-content: flex-start; } .a-bottom-band .scene > .k-bars { justify-content: flex-end; }
+/* Scenes that lay themselves out in absolute pixels (every mechanism kind, computed off the
+   1136x576 safe box), bleed past the stage by design (marquee, layered) or carry a fixed
+   satellite larger than their own text box (counter's 520px ring) keep the canonical centred box
+   under every anchor -- re-anchoring them would crop their own geometry. */
+.stage .scene.s-grid, .stage .scene.s-quadrant, .stage .scene.s-columns, .stage .scene.s-funnel,
+.stage .scene.s-routing, .stage .scene.s-reveal, .stage .scene.s-scan, .stage .scene.s-marquee,
+.stage .scene.s-layered, .stage .scene.s-counter { padding: 72px; align-items: center; justify-content: center; }
+/* Stage chrome follows the anchor, so films made mostly of mechanism scenes still read differently. */
+.a-top-left .progress, .a-bottom-right .progress, .a-bottom-band .progress { top: 34px; bottom: auto; }
+.a-left-column .progress { left: auto; right: 34px; top: 72px; bottom: 72px; width: 3px; height: auto; }
+.a-left-column .progress i { transform-origin: top; animation-name: growY; }
+.a-top-left .ambient:not(.two) { left: -300px; top: auto; bottom: -340px; }
+.a-top-left .ambient.two { left: auto; right: -280px; top: -320px; bottom: auto; }
+.a-bottom-right .ambient:not(.two) { left: auto; right: -260px; top: -300px; bottom: auto; }
+.a-bottom-right .ambient.two { left: -320px; right: auto; top: auto; bottom: -380px; }
+.a-left-column .ambient:not(.two) { left: -220px; top: 110px; bottom: auto; }
+.a-left-column .ambient.two { left: auto; right: -340px; top: auto; bottom: 60px; }
+.a-top-band .ambient:not(.two) { left: -260px; top: auto; bottom: -340px; }
+.a-top-band .ambient.two { left: 300px; right: auto; top: -440px; bottom: auto; }
+.a-bottom-band .ambient:not(.two) { left: auto; right: -300px; top: -260px; bottom: auto; }
+.a-bottom-band .ambient.two { left: 240px; right: auto; top: auto; bottom: -440px; }
+.display { font-family: var(--font-display); font-weight: var(--display-weight); text-transform: var(--display-case); letter-spacing: var(--tracking); line-height: 1.02; }
+.big { font-size: calc(96px * var(--type-scale)); max-width: 15ch; overflow-wrap: anywhere; }
+.mid { font-size: calc(54px * var(--type-scale)); max-width: 20ch; overflow-wrap: anywhere; }
+.sub { font-size: 30px; color: var(--muted); margin-top: calc(26px * var(--space)); max-width: 34ch; }
+.w { display: inline-block; opacity: 0; animation: rise .7s cubic-bezier(.77,0,.18,1) both; }
+.rise { opacity: 0; animation: rise .7s cubic-bezier(.77,0,.18,1) both; }
+.pop { opacity: 0; animation: pop .8s cubic-bezier(.77,0,.18,1) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(34px); } to { opacity: 1; transform: none; } }
+@keyframes pop { from { opacity: 0; transform: translateY(60px) scale(.94); } to { opacity: 1; transform: none; } }
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes growY { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+/* title */
+.k-title { width: 100%; }
+.eyebrow-bar { width: 120px; height: 10px; background: var(--accent); border-radius: var(--radius); margin-bottom: calc(34px * var(--space)); transform-origin: left; animation: grow .7s cubic-bezier(.77,0,.18,1) both; }
+.sweep { margin-top: calc(40px * var(--space)); height: 2px; width: 62%; background: linear-gradient(90deg, var(--accent), var(--accent-2), transparent); transform-origin: left; animation: grow 1.1s cubic-bezier(.77,0,.18,1) both; }
+/* words */
+.k-words { width: 100%; display: flex; flex-direction: column; gap: calc(6px * var(--space)); }
+.word { font-family: var(--font-display); font-weight: var(--display-weight); text-transform: var(--display-case); letter-spacing: var(--tracking);
+  font-size: var(--wsize, 120px); line-height: 1; color: var(--fg); opacity: 0; animation: slideIn .6s cubic-bezier(.77,0,.18,1) both; }
+.word.last { color: var(--accent); }
+@keyframes slideIn { from { opacity: 0; transform: translateY(70%); } to { opacity: 1; transform: none; } }
+/* card */
+.k-card { position: relative; width: 100%; height: 100%; display: grid; place-items: center; }
+.card { position: relative; z-index: 2; width: 720px; background: var(--surface); border: var(--border); border-radius: var(--radius); box-shadow: var(--shadow), 0 40px 80px -40px rgba(0,0,0,.35);
+  padding: calc(40px * var(--space)) calc(48px * var(--space)); }
+.card-top { display: flex; align-items: center; gap: 8px; margin-bottom: calc(26px * var(--space)); }
+.dot { width: 12px; height: 12px; border-radius: 50%; background: color-mix(in srgb, var(--fg) 18%, transparent); }
+.chip { margin-left: auto; font-size: 18px; padding: 6px 14px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); letter-spacing: .04em; text-transform: uppercase; }
+.line { display: flex; align-items: center; gap: 14px; font-size: 26px; color: var(--muted); margin-top: calc(16px * var(--space)); }
+.tick { width: 14px; height: 14px; border-radius: 4px; background: var(--accent-2); flex: none; }
+.metric { margin-top: calc(26px * var(--space)); font-family: var(--font-display); font-weight: var(--display-weight); font-size: 64px; color: var(--accent); letter-spacing: var(--tracking); }
+.ghost-card { position: absolute; width: 640px; height: 360px; border-radius: var(--radius); border: 1px solid var(--rule); background: color-mix(in srgb, var(--surface) 70%, transparent); z-index: 1; }
+.ghost-a { transform: rotate(-4deg); left: 18%; top: 22%; } .ghost-b { right: 14%; bottom: 16%; }
+/* The ghosts are positioned against .k-card, which keeps its full height under a band anchor, so
+   they do not follow the card the band pins to an edge -- measured, the card moved up to 146px while
+   both ghosts moved 0, leaving the stack dangling in open space. Re-anchor them to the edge the card
+   is pinned to. These offsets are the smallest that keep the rotated 640x360 outlines, whose bounding
+   box grows to 425px, clear of the 72px safe margin at either end. */
+.a-top-band .k-card .ghost-a { top: 60px; bottom: auto; }
+.a-top-band .k-card .ghost-b { top: 28px; bottom: auto; }
+.a-bottom-band .k-card .ghost-a { top: auto; bottom: 60px; }
+.a-bottom-band .k-card .ghost-b { top: auto; bottom: 28px; }
+.k-card .ghost-a.pop { animation-name: popTiltA; } .k-card .ghost-b.pop { animation-name: popTiltB; }
+@keyframes popTiltA { from { opacity: 0; transform: translateY(60px) rotate(-4deg); } to { opacity: .7; transform: rotate(-6deg); } }
+@keyframes popTiltB { from { opacity: 0; transform: translateY(60px) rotate(3deg); } to { opacity: .5; transform: rotate(5deg); } }
+/* counter */
+.k-counter { position: relative; display: grid; place-items: center; text-align: center; }
+.ring { position: absolute; width: 520px; height: 520px; transform: rotate(-90deg); }
+.ring circle { fill: none; stroke-width: 6; }
+.ring-track { stroke: color-mix(in srgb, var(--fg) 10%, transparent); }
+.ring-fill { stroke: var(--accent); stroke-linecap: round; stroke-dasharray: 553; stroke-dashoffset: 553; }
+@keyframes ring { to { stroke-dashoffset: 60; } }
+.count { position: relative; font-size: calc(150px * var(--type-scale)); color: var(--fg); animation-name: count; counter-reset: n var(--n); }
+.count::before { content: counter(n); }
+.count .suffix { color: var(--accent); }
+@keyframes count { from { --n: var(--from); } to { --n: var(--to); } }
+.label { position: relative; font-size: 30px; color: var(--muted); margin-top: 12px; max-width: 24ch; }
+/* bars */
+.k-bars { width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; }
+.bars { display: flex; align-items: flex-end; gap: calc(40px * var(--space)); height: 290px; margin-top: 78px; margin-bottom: 44px; border-bottom: 2px solid var(--rule); }
+.bar-col { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; }
+.bar { position: relative; background: color-mix(in srgb, var(--fg) 16%, var(--surface)); border-radius: var(--radius) var(--radius) 0 0; transform-origin: bottom; animation: growY .9s cubic-bezier(.77,0,.18,1) both; }
+.bar.max { background: var(--accent); }
+.val { position: absolute; top: -46px; left: 0; right: 0; text-align: center; font-size: 28px; font-weight: 600; }
+.bar-label { position: absolute; left: 0; right: 0; bottom: -44px; text-align: center; font-size: 22px; color: var(--muted); }
+.bar-col { position: relative; }
+/* checklist */
+.k-check { width: auto; min-width: 640px; max-width: 980px; padding: calc(44px * var(--space)) calc(52px * var(--space)); background: color-mix(in srgb, var(--surface) 80%, transparent);
+  border: var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+.k-check ul { list-style: none; margin-top: calc(34px * var(--space)); display: grid; gap: calc(24px * var(--space)); }
+.k-check li { display: flex; align-items: center; gap: 24px; font-size: 42px; font-family: var(--font-display); font-weight: 500; }
+.k-check svg { width: 54px; height: 54px; flex: none; }
+.k-check circle { fill: color-mix(in srgb, var(--accent) 14%, transparent); stroke: var(--accent); stroke-width: 2; }
+.k-check path { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 24; stroke-dashoffset: 24; animation: draw .5s cubic-bezier(.77,0,.18,1) both; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+/* quote */
+.k-quote { width: 100%; max-width: 1000px; }
+.qmark { font-family: var(--font-display); font-size: 220px; line-height: .6; color: var(--accent); height: 110px; }
+.k-quote blockquote { font-size: calc(52px * var(--type-scale)); line-height: 1.15; text-transform: none; }
+.k-quote cite { display: block; margin-top: calc(30px * var(--space)); font-style: normal; font-size: 26px; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+/* marquee */
+.k-marquee { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: calc(26px * var(--space)); transform: rotate(-4deg) scale(1.1); }
+.mq-row { display: flex; gap: 22px; white-space: nowrap; width: max-content; }
+.pill { font-family: var(--font-display); font-weight: var(--display-weight); text-transform: var(--display-case); font-size: 46px; padding: 18px 36px; border-radius: var(--radius-ctl); border: 2px solid var(--rule); background: var(--surface); }
+.pill.hot { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+@keyframes mq-l { from { transform: translateX(0); } to { transform: translateX(-34%); } }
+@keyframes mq-r { from { transform: translateX(-34%); } to { transform: translateX(0); } }
+/* device */
+.k-device { width: 100%; display: grid; place-items: center; }
+.window { position: relative; width: 900px; height: 500px; background: var(--surface); border: var(--border); border-radius: var(--radius); box-shadow: var(--shadow), 0 50px 90px -50px rgba(0,0,0,.45); overflow: hidden; }
+.win-bar { display: flex; align-items: center; gap: 8px; padding: 16px 20px; border-bottom: 1px solid var(--rule); }
+.win-title { margin-left: 18px; font-size: 22px; font-weight: 600; }
+.win-body { display: grid; grid-template-columns: 170px 1fr; height: calc(100% - 56px); }
+.win-body aside { border-right: 1px solid var(--rule); padding: 22px 18px; display: grid; gap: 14px; align-content: start; }
+.win-body aside span { height: 14px; border-radius: 7px; background: color-mix(in srgb, var(--fg) 12%, transparent); }
+.win-body aside span.on { background: var(--accent); width: 80%; }
+.rows { padding: 22px 26px; display: grid; gap: 14px; align-content: start; }
+.row { display: flex; align-items: center; gap: 16px; padding: 16px 18px; border-radius: calc(var(--radius) * .6); border: 1px solid var(--rule); font-size: 24px; }
+.row.sel { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.av { width: 34px; height: 34px; border-radius: 50%; background: var(--accent-2); flex: none; }
+.rt { flex: 1; }
+.badge { width: 70px; height: 22px; border-radius: 11px; background: color-mix(in srgb, var(--accent) 22%, transparent); }
+.cursor { position: absolute; width: 26px; height: 26px; border-radius: 50%; border: 3px solid var(--fg); background: color-mix(in srgb, var(--bg) 60%, transparent); left: 70%; top: 80%; animation: cursor 2s cubic-bezier(.77,0,.18,1) both; }
+@keyframes cursor { from { left: 80%; top: 90%; opacity: 0; } 30% { opacity: 1; } to { left: 46%; top: 28%; opacity: 1; } }
+/* end */
+/* icons + gradient sweep */
+.k-icons { width: 100%; }
+.icon-row { position: relative; display: flex; gap: calc(28px * var(--space)); margin-top: calc(40px * var(--space)); overflow: hidden; padding: 18px 0; }
+.icon-item { display: grid; justify-items: center; gap: 14px; flex: 1; }
+.icon-item .icon-tile { width: 112px; height: 112px; display: grid; place-items: center; border-radius: calc(var(--radius) + 6px); background: var(--surface); border: var(--border); color: var(--accent); }
+.icon-item b { font-size: 26px; letter-spacing: var(--tracking); }
+.icon-sweep { position: absolute; inset: 0 auto 0 0; width: 34%; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 40%, transparent), color-mix(in srgb, var(--accent-2) 55%, transparent), transparent); mix-blend-mode: multiply; animation-name: sweepX; animation-timing-function: linear; animation-fill-mode: both; }
+@keyframes sweepX { from { transform: translateX(-100%); } to { transform: translateX(300%); } }
+/* fan-out */
+.k-fan { width: 100%; height: 100%; display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 28px; }
+.fan-source, .fan-step, .fan-out { background: var(--surface); border: var(--border); border-radius: var(--radius); padding: 18px 22px; font-size: 26px; font-weight: 700; white-space: nowrap; }
+.fan-source { background: var(--accent); color: var(--bg); }
+.fan-chain { display: flex; align-items: center; gap: 12px; }
+.fan-arrow { width: 28px; height: 3px; background: var(--fg); opacity: .5; }
+.fan-split { position: relative; height: 560px; }
+.fan-split svg { position: absolute; inset: 0 auto 0 0; width: 45%; height: 100%; }
+.lane { fill: none; stroke: var(--accent); stroke-width: 4; stroke-dasharray: 600; stroke-dashoffset: 600; animation: draw .9s cubic-bezier(.77,0,.18,1) both; }
+.fan-out { position: absolute; left: 47%; transform: translateY(-50%); }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+/* region map */
+.k-map { width: 100%; }
+.map-body { display: grid; grid-template-columns: 1.5fr 1fr; gap: 36px; align-items: center; margin-top: calc(28px * var(--space)); }
+.region { display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: 12px; padding: 22px; border: 3px solid var(--fg); border-radius: calc(var(--radius) + 10px); background: var(--surface); }
+.zone { position: relative; padding: 22px 16px 18px 40px; border: 1px dashed color-mix(in srgb, var(--fg) 40%, transparent); border-radius: var(--radius); font-size: 22px; font-weight: 600; }
+.zone .hub { position: absolute; left: 14px; top: 50%; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: var(--muted); }
+.zone.hot { background: color-mix(in srgb, var(--accent) 22%, var(--surface)); border-style: solid; border-color: var(--accent); }
+.zone.hot .hub { background: var(--accent); box-shadow: 0 0 0 8px color-mix(in srgb, var(--accent) 25%, transparent); }
+.callout { display: flex; align-items: center; gap: 0; }
+.callout-line { display: block; width: 90px; height: 3px; background: var(--accent); transform-origin: left; animation: grow .6s both; }
+.callout-box { border: 3px solid var(--accent); border-radius: var(--radius); padding: 18px 22px; display: grid; gap: 6px; background: var(--bg); }
+.callout-box small { font-size: 20px; color: var(--muted); }
+.callout-box strong { font-size: 44px; font-family: var(--font-display); }
+/* trace */
+.k-trace { width: 100%; height: 100%; display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; align-items: center; }
+.trace-svg { width: 100%; max-height: 520px; }
+.trace-ghost { fill: none; stroke: color-mix(in srgb, var(--fg) 14%, transparent); stroke-width: 6; stroke-dasharray: 8 10; }
+.trace-line { fill: none; stroke: var(--accent); stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 100; stroke-dashoffset: 100; animation-name: traceDraw, traceHide, traceDraw; animation-timing-function: ease-in-out, ease-in-out, ease-in-out; animation-fill-mode: forwards, forwards, forwards; }
+@keyframes traceDraw { from { stroke-dashoffset: 100; opacity: 1; } to { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes traceHide { from { opacity: 1; } to { opacity: .12; stroke-dashoffset: 0; } }
+.trace-steps { margin: 24px 0 0; padding-left: 34px; display: grid; gap: 14px; font-size: 28px; }
+/* layered title behind subject */
+.k-layered { position: relative; width: 100%; height: 100%; display: grid; place-items: center; }
+.layer-title { position: absolute; top: 50%; left: 0; right: 0; transform: translateY(-58%); text-align: center; font-size: 200px; line-height: .9; white-space: nowrap; color: var(--fg); animation-name: passBehind; animation-timing-function: linear; animation-fill-mode: both; z-index: 1; }
+@keyframes passBehind { from { transform: translate(18%, -58%); } to { transform: translate(-18%, -58%); } }
+.layer-subject { position: relative; z-index: 2; width: 380px; height: 380px; }
+.layer-caption { position: absolute; bottom: 40px; left: 0; right: 0; margin: 0 auto; max-width: 80%; text-align: center; z-index: 3; }
+.k-end { text-align: center; display: grid; justify-items: center; }
+.mark { width: 110px; height: 110px; border-radius: var(--radius); background: var(--accent); display: grid; place-items: center; margin-bottom: calc(34px * var(--space)); box-shadow: var(--shadow); }
+.mark span { width: 40px; height: 40px; border-radius: 50%; background: var(--bg); }
+.brand { font-size: calc(92px * var(--type-scale)); }
+.k-end .sub { margin-left: auto; margin-right: auto; }
+@keyframes sc0 { 0% { opacity:1;transform:none;clip-path:inset(0 0 0 0) } 90.361% { opacity:1;transform:none;clip-path:inset(0 0 0 0) } 100% { opacity:0 } }
+@keyframes sc1 { 0% { opacity:1;transform:none;clip-path:inset(0 0 0 0) } 92.593% { opacity:1;transform:none;clip-path:inset(0 0 0 0) } 100% { opacity:0 } }
+@keyframes sc2 { 0% { opacity:1;transform:none;clip-path:inset(0 0 0 0) } 90.361% { opacity:1;transform:none;clip-path:inset(0 0 0 0) } 100% { opacity:0 } }
+@keyframes sc3 { 0% { opacity:1;transform:none;clip-path:inset(0 0 0 0) } 93.361% { opacity:1;transform:none;clip-path:inset(0 0 0 0) } 100% { opacity:0 } }
+@keyframes sc4 { 0% { opacity:1;transform:none;clip-path:inset(0 0 0 0) } 92.92% { opacity:1;transform:none;clip-path:inset(0 0 0 0) } 100% { opacity:0 } }
+@keyframes sc5 { 0% { opacity:1;transform:none;clip-path:inset(0 0 0 0) } 90.361% { opacity:1;transform:none;clip-path:inset(0 0 0 0) } 100% { opacity:0 } }
+@keyframes sc6 { 0% { opacity:1;transform:none;clip-path:inset(0 0 0 0) } 91.16% { opacity:1;transform:none;clip-path:inset(0 0 0 0) } 100% { opacity:0 } }
+@keyframes sc7 { 0% { opacity:1;transform:none;clip-path:inset(0 0 0 0) } 100% { opacity:1;transform:none;clip-path:inset(0 0 0 0) } }
+</style>
+</head>
+<body>
+<div class="stage a-center" id="stage">
+  <div class="ambient"></div><div class="ambient two"></div>
+
+  <section class="scene s-title" data-kind="title" data-start="0" data-duration="3" style="animation:sc0 3.32s linear 0s forwards">
+  <div class="k-title">
+    <div class="eyebrow-bar" style="animation-delay:0.05s"></div>
+    <h1 class="display big"><span class="w" style="animation-delay:0.12s">From</span> <span class="w" style="animation-delay:0.21s">rough</span> <span class="w" style="animation-delay:0.3s">to</span> <span class="w" style="animation-delay:0.39s">ready.</span></h1>
+    <p class="sub rise" style="animation-delay:0.55s">One brief. Three clear decisions.</p>
+    <div class="sweep" style="animation-delay:0.4s"></div>
+  </div>
+  </section>
+
+  <section class="scene s-counter" data-kind="counter" data-start="3" data-duration="4" style="animation:sc1 4.32s linear 3s forwards">
+  <div class="k-counter">
+    <svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="88" class="ring-track"/><circle cx="100" cy="100" r="88" class="ring-fill" style="animation:ring 3.1s cubic-bezier(.77,0,.18,1) 3.2s both"/></svg>
+    <div class="count display" style="--from:0;--to:3;animation:count 3.1s cubic-bezier(.77,0,.18,1) 3.2s both"><span class="suffix"></span></div>
+    <p class="label rise" style="animation-delay:3.45s">clear decisions in one brief</p>
+  </div>
+  </section>
+
+  <section class="scene s-words" data-kind="words" data-start="7" data-duration="3" style="animation:sc2 3.32s linear 7s forwards">
+  <div class="k-words" style="--wsize:95px"><div class="word" style="animation-delay:7.1s">A rough ask</div><div class="word" style="animation-delay:7.52s">gets shaped</div><div class="word last" style="animation-delay:7.94s">into one clear brief</div></div>
+  </section>
+
+  <section class="scene s-device" data-kind="device" data-start="10" data-duration="4.5" style="animation:sc3 4.82s linear 10s forwards">
+  <div class="k-device">
+    <div class="window pop" style="animation-delay:10.05s">
+      <div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="win-title">Shape the signal</span></div>
+      <div class="win-body">
+        <aside><span></span><span class="on"></span><span></span><span></span></aside>
+        <div class="rows"><div class="row rise sel" style="animation-delay:10.35s"><span class="av"></span><span class="rt">Choose the audience</span><span class="badge"></span></div><div class="row rise" style="animation-delay:10.51s"><span class="av"></span><span class="rt">Name the outcome</span><span class="badge"></span></div><div class="row rise" style="animation-delay:10.67s"><span class="av"></span><span class="rt">Attach the proof</span><span class="badge"></span></div></div>
+      </div>
+      <div class="cursor" style="animation-delay:10.4s;animation-duration:3.9s"></div>
+    </div>
+  </div>
+  </section>
+
+  <section class="scene s-checklist" data-kind="checklist" data-start="14.5" data-duration="4.2" style="animation:sc4 4.52s linear 14.5s forwards">
+  <div class="k-check">
+    <h2 class="display mid rise" style="animation-delay:14.55s">One clear pass</h2>
+    <ul><li class="rise" style="animation-delay:14.8s"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14"/><path d="m9 16.5 4.5 4.5L23 11" style="animation-delay:14.95s"/></svg><span>Audience is specific</span></li><li class="rise" style="animation-delay:15.1s"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14"/><path d="m9 16.5 4.5 4.5L23 11" style="animation-delay:15.25s"/></svg><span>Outcome is measurable</span></li><li class="rise" style="animation-delay:15.4s"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14"/><path d="m9 16.5 4.5 4.5L23 11" style="animation-delay:15.55s"/></svg><span>Fewer clarification loops</span></li></ul>
+  </div>
+  </section>
+
+  <section class="scene s-marquee" data-kind="marquee" data-start="18.7" data-duration="3" style="animation:sc5 3.32s linear 18.7s forwards">
+  <div class="k-marquee"><div class="mq-row mq-l" style="animation:mq-l 3.6s linear 18.4s both"><span class="pill">Audience</span><span class="pill hot">Outcome</span><span class="pill">Proof</span><span class="pill">Ready to send</span><span class="pill hot">Audience</span><span class="pill">Outcome</span><span class="pill">Proof</span><span class="pill hot">Ready to send</span><span class="pill">Audience</span><span class="pill">Outcome</span><span class="pill hot">Proof</span><span class="pill">Ready to send</span></div><div class="mq-row mq-r" style="animation:mq-r 3.6s linear 18.4s both"><span class="pill">Audience</span><span class="pill hot">Outcome</span><span class="pill">Proof</span><span class="pill">Ready to send</span><span class="pill hot">Audience</span><span class="pill">Outcome</span><span class="pill">Proof</span><span class="pill hot">Ready to send</span><span class="pill">Audience</span><span class="pill">Outcome</span><span class="pill hot">Proof</span><span class="pill">Ready to send</span></div><div class="mq-row mq-l" style="animation:mq-l 3.6s linear 18.4s both"><span class="pill">Audience</span><span class="pill hot">Outcome</span><span class="pill">Proof</span><span class="pill">Ready to send</span><span class="pill hot">Audience</span><span class="pill">Outcome</span><span class="pill">Proof</span><span class="pill hot">Ready to send</span><span class="pill">Audience</span><span class="pill">Outcome</span><span class="pill hot">Proof</span><span class="pill">Ready to send</span></div></div>
+  </section>
+
+  <section class="scene s-quote" data-kind="quote" data-start="21.7" data-duration="3.3" style="animation:sc6 3.62s linear 21.7s forwards">
+  <div class="k-quote">
+    <div class="qmark pop" style="animation-delay:21.75s">&ldquo;</div>
+    <blockquote class="display"><span class="w" style="animation-delay:21.9s">Three</span> <span class="w" style="animation-delay:21.96s">clear</span> <span class="w" style="animation-delay:22.02s">decisions,</span> <span class="w" style="animation-delay:22.08s">and</span> <span class="w" style="animation-delay:22.14s">we</span> <span class="w" style="animation-delay:22.2s">stop</span> <span class="w" style="animation-delay:22.26s">circling.</span></blockquote>
+    <cite class="rise" style="animation-delay:22.8s">Mara, product lead</cite>
+  </div>
+  </section>
+
+  <section class="scene s-end" data-kind="end" data-start="25" data-duration="3" style="animation:sc7 3s linear 25s forwards">
+  <div class="k-end">
+    <div class="mark pop" style="animation-delay:25.05s"><span></span></div>
+    <div class="brand display"><span class="w" style="animation-delay:25.2s">Briefline</span></div>
+    <p class="sub rise" style="animation-delay:25.55s">Turn the ask into the next clear move.</p>
+  </div>
+  </section>
+  <div class="progress"><i></i></div>
+</div>
+<script>
+  // Fit the fixed stage into the window (no timers; resize only). Rendering uses the exact stage size.
+  (function () {
+    var st = document.getElementById("stage");
+    function fit() { st.style.transform = "scale(" + Math.min(innerWidth / 1280, innerHeight / 720) + ")"; }
+    addEventListener("resize", fit); fit();
+  })();
+</script>
+</body>
+</html>

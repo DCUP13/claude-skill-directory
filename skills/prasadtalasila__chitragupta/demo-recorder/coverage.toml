@@ -1,0 +1,44 @@
+# Every CLI verb in core/policy/rows.py is either run by scripts/tour.sh or
+# scripts/private_tour.sh, or listed here with why not. The private tour
+# attempts every verb not listed here. A verb in neither
+# fails tests/test_demo_recorder_coverage.py, so a new command reaches a tour
+# or gets a reason; a verb a tour now runs must be deleted from this list.
+# The webapp needs no list: scripts/tour_features.ts reads the Corpus views and
+# the draft steps from the sources the webapp is built from.
+
+[excluded]
+"corpus pdf" = "prints a path on the recording host; tests and the webapp run it"
+"draft actions list" = "no tour selects text to rewrite yet; tests and the webapp run it"
+"draft actions save" = "no tour selects text to rewrite yet; tests and the webapp run it"
+"draft actions delete" = "no tour selects text to rewrite yet; tests and the webapp run it"
+"draft preferences list" = "the tour project has too few style choices to propose one; tests run it"
+"draft preferences accept" = "the tour project has too few style choices to propose one; tests run it"
+"draft preferences decline" = "the tour project has too few style choices to propose one; tests run it"
+"draft preferences remove" = "the tour project has too few style choices to propose one; tests run it"
+"draft query run" = "no tour shows the Query page yet; tests and the webapp run it"
+"draft query list" = "no tour shows the Query page yet; tests and the webapp run it"
+"draft query show" = "no tour shows the Query page yet; tests and the webapp run it"
+"draft query summary" = "no tour shows the Query page yet; tests and the webapp run it"
+"draft query send" = "no tour shows the Query page yet; tests and the webapp run it"
+"draft query delete" = "no tour shows the Query page yet; tests and the webapp run it"
+"draft dossier declare-author" = "a person says who wrote unrecorded text; the tour project has none"
+"review feedback" = "only an agent's handoff file feeds it, and a tour runs no agent"
+"review reader" = "only an agent's handoff file feeds it, and a tour runs no agent"
+"review verbatim-cards" = "no tour shows the Verbatim cards yet; tests and the webapp run it"
+"review results" = "the webapp tour shows what it gives, on Checks"
+"draft dossier upkeep" = "no tour shows the Upkeep page yet; tests run it"
+"figure list" = "no tour shows the Figures page yet; tests run it"
+"draft dossier backups" = "no tour lists its backup files yet; tests run it"
+"draft dossier points" = "no tour writes a skeleton yet; tests run it"
+"draft dossier stage" = "no tour writes a skeleton yet; tests run it"
+"draft dossier rename-heading" = "no tour renames a heading yet; tests run it"
+"draft dossier drop-pick" = "a person's edit to outline.md, and no tour makes one yet; tests run it"
+"profile card list" = "no tour shows the Profiles screen yet; tests run it"
+"profile card show" = "no tour shows the Profiles screen yet; tests run it"
+"profile card check" = "no tour shows the Profiles screen yet; tests run it"
+"profile card copy" = "no tour shows the Profiles screen yet; tests run it"
+"profile card delete" = "no tour shows the Profiles screen yet; tests run it"
+"config list" = "it reads or rewrites config.toml, which no tour changes; tests run it"
+"config get" = "it reads or rewrites config.toml, which no tour changes; tests run it"
+"config set" = "it reads or rewrites config.toml, which no tour changes; tests run it"
+"config wizard" = "it reads or rewrites config.toml, which no tour changes; tests run it"

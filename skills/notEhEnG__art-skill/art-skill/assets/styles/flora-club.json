@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "id": "flora-club",
+  "version": "1.0.0",
+  "label": "Flora Club",
+  "traits": {
+    "medium": "botanical club print",
+    "palette": [
+      "#63692E",
+      "#B0A835",
+      "#E4D690",
+      "#FFF5D7",
+      "#333620"
+    ],
+    "texture": "Translucent petals, fibrous paper and a thin veil of olive ink",
+    "composition": "Frame a distant subject with one oversized bloom and a sweeping stem. Leave a quiet opening for optional italic type",
+    "lighting": "Warm light through thin leaves with a soft amber haze"
+  },
+  "avoid": [
+    "repeated wallpaper motifs",
+    "brand marks",
+    "unrequested lettering"
+  ],
+  "review_checks": [
+    "Veins stay visible against the darker field",
+    "The subject remains recognizable at the intended size",
+    "Check any requested text character by character"
+  ],
+  "limitations": [
+    "Botanical details are interpretive."
+  ]
+}

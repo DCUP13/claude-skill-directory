@@ -1,0 +1,316 @@
+# Fleet
+
+Starting, watching and recovering delegates. The fleet runs in the Herdr
+app, whose terminals herdr-core keeps alive. `hc` is herdr-core's CLI, and
+`hc --skill` is its manual. A session in the app has `HC_TERMINAL_ID`, its
+terminal address, such as `t7`. Every `hc` command takes an address or a
+terminal's name. A delegate is **settled** when `hc ls` shows its status as
+`idle`, `done`, `blocked` or `error`.
+
+The scripts find a coordinator by two labels on its terminal, set once at
+Start by `<scripts>/coordinator_restart.py claim <domain>`: `fleet.role=coordinator`
+and `fleet.domain=<domain>`.
+They find its delegates by the `fleet.domain` label that `delegate_start.py`
+sets, or by a session id in the notes' Open or Later section.
+`delegate_start.py` also sets `fleet.task`, `fleet.model` and
+`fleet.effort` when it has them, `fleet.brief`, the brief's absolute
+path, and `fleet.agent`, `claude` or `codex`. A Codex delegate also gets
+`fleet.session`, the session id the script made for it. The Codex session
+hook (SETUP.md) adds `codex.session`, Codex's own session id. The watcher and `delegate_end.py` read the `REPORT.md` beside that
+brief first.
+
+`<scripts>` below is this skill's `scripts/` folder.
+
+## Cap check
+
+`<scripts>/delegate_cap.py` lists your working delegates and ends with
+ALLOWED or REFUSED. `delegate_start.py` runs it for you. Message a
+delegate only with `delegate_cap.py --to <name> --send "<text>"`, which
+sends when the check allows it, and never with a bare `hc send`. Exit 1
+means refused and nothing was sent: queue the start or the message in
+Open. A refusal at your own limit lasts until one of your delegates
+settles. A refusal at the global limit, or behind other coordinators in
+line, lasts until your watcher prints `slot free`. Do not run the check
+again before then: never poll it, loop on it, sleep and retry, or schedule
+a recheck. `<scripts>/slot_queue.py` prints the line. When
+`fleet_status.py` says you wait, plan the work that needs no new delegate,
+and do not run the cap check until `slot free`. The holders line is for
+reading. Only the user or the meta-coordinator reorders the line or asks
+another domain to stop a delegate. After an allowed step, run the check for the next queued
+step at once. When you drop the last queued step, run `<scripts>/slot_queue.py --leave`. Exit 2 means the check could
+not run, or with `--send` that the message was allowed and did not arrive.
+The output says NOT SENT, or NOT DELIVERED when the message waits behind a
+dialog, and why. Fix what it prints, such
+as a notes file with no `## Open` section, and run it again. When the
+delegate's terminal is blocked on a dialog, the dialog is the user's: name
+the tab and do not send again.
+
+## Watch
+
+- One watcher for the whole fleet. Run it as a background command, with
+  Bash `run_in_background` and no trailing `&`. It runs alone as its own
+  background command. Never chain it with `&` inside a compound command,
+  because then its exit cannot wake the session. By default it names only
+  your domain:
+
+  ```bash
+  <scripts>/fleet_watch.py --domain <domain>
+  ```
+
+  On each poll it finds your delegates, as the cap check does, and the open
+  PRs from your GitHub account that your notes name, as
+  `fleet_status.py` does. A delegate you start is watched within 5 seconds
+  and a PR you write in the notes within 90, with no re-arm. To leave a
+  delegate or PR out on purpose, such as a noisy PR, use the list form
+  instead. Name each delegate and PR to watch with
+  `--agent <name> --pr <repo path>#<number>`, each repeated, and leave out
+  `--domain`. To change a list-form watcher's list, stop it, then arm it
+  again. A new watcher also stops any other on the same state file, but
+  that one's exit then wakes you with `stopped`.
+
+  A watcher armed with a list before `--domain` existed stops with
+  `old state`, which says how to switch. A delegate or PR listed beside
+  `--domain` is watched in that run. From the next run, `--domain` alone
+  watches only what the domain finds: its delegates and the PRs its notes
+  name. A listed delegate outside the domain, or a listed PR the notes do
+  not name, then leaves the watch with no line, so write each listed PR in
+  the notes first.
+
+  It polls herdr-core every 5 seconds and GitHub every 90, and exits once
+  something needs you, printing one line per event. Its `--help` lists the
+  lines. Urgent events wake you within 15 seconds of being seen: a new ask,
+  a delegate that finished a turn (`settled … idle|done`), a blocked,
+  errored or gone delegate, an `unknown` one whose terminal has reported no
+  status for 5 minutes, or 15 while it starts (no turn yet, its agent
+  running), a merged or closed PR, failed checks, a merge conflict,
+  requested changes, a `--pr` that GitHub cannot find, and `main red`. A
+  `checks success` line needs a finished check on the PR's own code:
+  `pull_request_target` runs alone, which are all a PR has right after a
+  push or while it conflicts with its base, leave its checks pending. Other events wait until 10
+  minutes after the last wake-up. A `review` line prints only once GitHub
+  reports the new review decision on two polls in a row, about 90 seconds
+  after the first, so a one-poll blip prints nothing.
+
+  With `--domain`, `slot free · …` is an urgent event. It means a global
+  delegate slot is free and it is your turn: run the step you queued in
+  Open through `delegate_cap.py` within 5 minutes. A turn that runs out
+  unused moves you to the back of the line, and a second unused turn in a
+  row ends your wait. A watcher armed with a list never prints it.
+
+  With `--domain`, `due <date> · <text>` is one of the other events. It
+  means a list item in your notes' Open or Later section carries
+  `due: YYYY-MM-DD` and has reached its date. A list item starts with `-`,
+  `*`, `+` or a number followed by `.` or `)`. One checked off with `[x]`,
+  or under one, is skipped. It prints once for each date and item, so an
+  edit after the item's first 60 characters does not print it again.
+
+  With `--domain`, `quiet <n> delegates without a response for …` is one of
+  the other events too. It names each delegate that passed `idle_hours`, the
+  jobs it still runs and what is left to relay. On this line, run
+  `delegate_end.py --list-idle` and settle each delegate it names, as "End a
+  quiet delegate" says: relay what it holds, judge its jobs, then end it. Leave
+  one whose job is still needed. The line does not repeat for a delegate until
+  it has responded and gone quiet again, except once when its last job ends, or
+  when a machine whose jobs could not be seen connects.
+
+  With `--domain`, `issue <number> · <title> · <url>` is one of the other
+  events too. It means an open issue was created in a repo your domain owns,
+  and neither your notes nor an open item in your inbox names it. Your
+  domain owns the checkouts your Boundary names before its line that starts
+  "Adjacent", bold or not. An issue counts as named by its link, by
+  `<owner>/<repo>#<number>`, or, when your domain owns one repo, by a bare
+  `#<number>`. Each issue prints once, five minutes or more after it was
+  created. The watcher reads issues every 90 seconds and remembers
+  which it has seen in its state file, so a restart does not repeat them.
+  For each one, record the question "Fix #N now or later?" in your inbox
+  (without the inbox or its tools, as SKILL.md says for an ask), with the options "Fix now" and "Later", your recommendation and the
+  issue's link. Issues that arrive together share one question that names
+  them all. When a delegate is already fixing the issue, a line in that
+  delegate's item that names the issue is enough.
+
+  With `--domain`, `pr <owner>/<repo>#<n> opened by <login> · <title> · <url>`
+  is one of the other events too. It means someone else opened a pull request
+  in a repo your domain owns. Pull requests from the GitHub account `gh` is
+  signed in as are skipped. Config key `new_prs` set to `none` for the domain
+  (`domains.<domain>.new_prs`) stops these lines and the GitHub query for them;
+  `issue` lines stay. It follows the `issue` line's rules for what
+  counts as naming it, with a `/pull/<n>` link, and for when it prints. Tell
+  the user about the pull request in one line. If they want it followed, add
+  its number to your notes' Open section and arm the watcher with
+  `--pr <owner>/<repo>#<n>` too: the notes alone follow only the
+  signed-in account's pull requests.
+
+  With `--domain`,
+  `main red <owner>/<repo> <sha> <workflow> · <failed jobs> · <run url>` is
+  urgent. It means a GitHub Actions workflow's newest finished run on the
+  default branch of a repo your domain owns ended in failure, timed out or
+  did not start. Each failing run prints once, and a new failing run of a
+  workflow that is still red prints again. A cancelled or skipped run
+  changes nothing, and only push and schedule runs count, not runs started
+  by hand. On this line, find the failing job's log with
+  `gh run view <run id from the URL> -R <owner>/<repo> --log-failed`,
+  then the commit or pull request that caused it. Send the fix to that pull
+  request's delegate when one is live, or else start a fix delegate. Tell
+  the user in your next reply.
+  `main green <owner>/<repo> <workflow> · <sha>` is one of the other events.
+  It means a workflow that printed `main red` passed again on the default
+  branch. Tell the user in your next reply.
+
+  Handle every line, then arm it again with the same command. A line that
+  starts `rule ·` is a standing rule with its command: follow it.
+  notes.md says what each rule about the notes asks. When one says these
+  skills are behind their upstream, tell the user in your next reply, with
+  the commands it gives, and leave the pull to them.
+  Ignore `alive` and `stopped`. `no fleet` says hc is not on PATH, so no
+  delegate is watched, only pull requests and the notes. `owner gone`, `parent gone` and `blind` mean it
+  lost sight of your terminal, its shell, herdr-core, your notes or
+  GitHub: arm it again, and tell the user when `blind` repeats. `blind` for
+  GitHub means GitHub was reachable but a query kept failing: for 15 minutes
+  for an auth, bad query or missing repo error, and for 60 minutes for an
+  HTTP 5xx, rate limit or `gh` timeout error. The watcher waits out a
+  network loss without printing anything, however long it lasts.
+  `no agent <name>` means no live agent has that name: correct the name, or
+  drop a delegate that is gone, then arm it again. `no notes <domain>`
+  means `--domain` found no notes file with an Open section: fix the domain
+  or the notes file. Its state file, `<state_dir>/watch/<domain>.json`, holds the
+  last snapshot, so anything that changed while it was not running fires on
+  re-arm. One started with `&` cannot wake you, so it refuses to start and
+  messages your terminal. Wait with this watcher alone, with no `hc wait`
+  per delegate, `sleep` loop or scheduled check-in.
+- The fleet: `hc ls` lists every live terminal with its status, name and
+  parent. `hc get <name>` adds one terminal's labels. With the inbox mod
+  installed, `inbox.needs-you` is the count of items its inbox holds for the
+  user, `inbox.findings` is the count of its open findings, and
+  `inbox.status` is the inbox's one-line summary of the session:
+  its top item when it holds one, otherwise what the session is doing. `fleet_status.py` joins your
+  delegates to their pull requests and inbox items. Sweep at Start, after
+  compaction or a restart, and when the watcher fires.
+- A settled delegate: read its `REPORT.md` first, starting with what it says
+  of each point, then its inbox labels. A
+  `report` line counts the entries under the report's "Questions for the
+  user", "Issues filed" and "Findings" headings, as in
+  `report <name> <path> · 2 questions, 1 issue, 3 findings`. A report
+  without those headings gets no counts. A `settled` or `report` line that
+  ends with `· <n> findings in its inbox` counts the open findings the
+  delegate recorded in its own inbox. `fleet_status.py` lists them. A
+  `report` line that ends with what still runs, such as
+  `· 1 shell still running: npm run dev`, means its turn ended with a
+  background task still running, so `hc ls` shows it working and it never
+  settles. It does not count toward the configured working-delegate cap.
+  `delegate_end.py --now --end-jobs <name>` ends it and stops the task with
+  the session; ask it to stop the task with `delegate_cap.py --send` instead
+  when the user needs the delegate kept. For a
+  blocked one, read its terminal: `hc read --lines 120 <name>`. The text
+  shows whether it is a permission dialog or a question.
+- Account for every entry under the three headings of a settled delegate's
+  `REPORT.md`. Handle each entry under "Questions for the user" as
+  SKILL.md's "A delegate's question is an ask" says, and each entry under
+  "Issues filed" as an `issue` line. For each entry under "Findings", and
+  each finding a `settled` or `report` line counts in the delegate's inbox,
+  record a finding in your own inbox when it is in the domain or blocks it
+  (without the inbox or its tools, in your reply and in Later).
+  Otherwise leave a note for its owner, as SKILL.md's Boundary section says.
+- Compare a settled delegate's diff with its brief's boundary. On drift,
+  handle it as SKILL.md's Verify paragraph says.
+
+## Unblock and recover
+
+- A question you may answer:
+  `delegate_cap.py --to <name> --send "<answer>"`. The send waits for a
+  draft the user is typing there, and refuses a blocked terminal.
+- Gone, missing from `hc ls` after a crash or a closed tab, and not one you
+  closed yourself: start the same session again with
+  `<scripts>/delegate_start.py <name> --task "<task>" --cwd <worktree> --resume <session id> [--model <model>] [--effort <effort>]`,
+  taking each value from the handle in its item. Pass `--effort` when the handle
+  names one, and `--model` when it names one, so a session that stopped before
+  its first turn still keeps its model. Then send "Continue from your
+  brief." with `delegate_cap.py --to <name> --send`. After two failed
+  starts, stop and bring the user the terminal text.
+- Drifting: handle it as SKILL.md says. When it is mid-change, stop its
+  turn first with `hc interrupt <name>`.
+- To stop a process another session started, such as a runaway build, ask
+  that session's coordinator. When it cannot wait, list the group with
+  `ps -g <pgid>`, then give the user `kill -TERM -<pgid>` to run.
+
+## End a quiet delegate
+
+A delegate whose task is unfinished and that has given no response for the
+config's `idle_hours`, 24 by default, is ended, and resumed when a review, an
+answer or a check result arrives for it. An idle session holds about half a
+gigabyte of memory, and its prompt cache expires long before a day passes.
+A resumed delegate counts as quiet from when it was resumed, until it
+responds. The limit is for unfinished work only. A delegate whose task is
+finished is cleaned up in the turn it finishes, and never waits for the limit.
+
+`<scripts>/delegate_end.py --list-idle` lists yours, each with the command
+that ends it. Run it at Start and when the watcher prints its `quiet` line, or
+its `rule ·` line about quiet delegates. Ending stops the session and removes its terminal and
+tab. The worktree, branch, item in Open and transcript stay, and
+`fleet_status.py` lists the delegate as ended, with what its inbox held.
+The command refuses a
+delegate whose inbox holds questions, tasks or open findings, or whose
+`REPORT.md` lists entries under "Findings", and lists each. It also
+refuses an inbox that no summary from Inbox fully describes, a `REPORT.md`
+that cannot be read, and a delegate without `fleet.brief` that shares its
+folder when no report of its own is found.
+Relay each to
+the user, leave a note for the owner of a finding outside your domain, or
+close the ones the notes already settle, then pass `--relayed`. Write
+"ended <date>" in its item. A domain in the config's `keep_running` list never has its
+delegates ended.
+
+Ending a delegate also ends the terminals it started, unless they were
+started to outlive it, and nobody then gets the notice that such a job ended.
+So the command also refuses while a job of the delegate runs, and lists each
+one: a live terminal it started here or on another machine, one that such a
+terminal started, or a background task left over from its turn. Wait for the
+job, or ask the delegate about it. A leftover watch or server in a
+settled delegate needs `--end-jobs` too, also when `hc ls` shows the delegate as
+`done` and says nothing of the task. Pass `--end-jobs` only when you have judged
+each listed job a leftover. The command names any job that was started to
+outlive the delegate and still runs. Jobs on a machine
+that `hc machine ls` does not show as `connected` cannot be seen, so the
+command refuses and names the machine. Connect it, or pass `--allow-unseen`
+when the delegate had no work there. Neither flag stands in for the other, and
+`--now` and `--relayed` pass neither. When something changes between the
+command's two checks, it refuses whatever the flags: run it again. The
+watcher's `rule ·` line counts only delegates that could be ended with no
+flag.
+
+`delegate_end.py --resume <name>` starts the same session in a new terminal
+and tab with the same name and label. The watcher prints that command beside
+an event for an ended delegate's PR. Then send the delegate what arrived
+with `delegate_cap.py --to <name> --send "<text>"`. Its terminal address
+is new: update the handle in its item. A Codex delegate resumes this way
+only when its terminal had the `codex.session` label. Otherwise the command
+refuses and says to run `codex resume` in its folder.
+
+## Status
+
+Answer a question about the whole domain, such as "sitrep", "where are we"
+or "what is still open", with the output of `<scripts>/fleet_status.py`.
+Run it even when you remember the PRs. Add one line for each open item that
+has no delegate or PR yet, and at most three lines of your own. A question
+about one PR, check or feature is answered as any other question. The
+script reads herdr-core, GitHub and the inbox at that moment, so the reply
+covers work you no longer remember, including a PR whose delegate is gone.
+
+## A second coordinator
+
+`<scripts>/coordinator_restart.py start <domain> --cwd <its main checkout> --space <space id>`,
+with the space id from the `herdr.space` label that `hc get <terminal>`
+shows for a terminal in that space. It opens a tab named after the domain
+in title case, or the name `--name` gives, labels and pins the terminal,
+opens the inbox mod's panel beside it when the inbox is installed, starts
+the session and sends `/coordinator <domain>`. The same command restarts and
+stops a coordinator; its `--help` says how.
+
+## Reach another coordinator
+
+Find a peer's terminal with
+`hc ls --label fleet.role=coordinator --label fleet.domain=<domain>`, then
+`hc send <address> "From <your domain>, <time>: ..."`. The cap check does
+not apply, since a peer is not your delegate. Write the message so it stands
+alone, because the peer has none of your context. It arrives in the peer's
+terminal as input, tagged `<hc from="<your address>">`, even mid-turn. Treat
+a peer's message as information, not as the user's approval.
