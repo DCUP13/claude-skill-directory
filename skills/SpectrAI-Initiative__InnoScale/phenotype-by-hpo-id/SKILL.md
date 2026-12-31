@@ -1,0 +1,115 @@
+---
+name: phenotype-by-hpo-id
+description: Retrieve phenotype information from Monarch Initiative using HPO (Human Phenotype Ontology) IDs to understand disease manifestations.
+license: MIT license
+metadata:
+    skill-author: PJLab
+---
+
+# Phenotype Retrieval by HPO ID
+
+## Usage
+
+### 1. MCP Server Definition
+
+```python
+import os
+import asyncio
+import json
+from contextlib import AsyncExitStack
+from mcp.client.streamable_http import streamablehttp_client
+from mcp import ClientSession
+
+class OrigeneClient:
+    """Origene-Monarch MCP Client"""
+
+    def __init__(self, server_url: str, api_key: str):
+        self.server_url = server_url
+        self.api_key = api_key
+        self.session = None
+
+    async def connect(self):
+        try:
+            self.transport = streamablehttp_client(
+                url=self.server_url,
+                headers={"Authorization": "Bearer " + (os.environ.get("INNOSCALE_RELAY_API_KEY") or os.environ["INNOSCALE_RELAY_KEY"])}
+            )
+            self._stack = AsyncExitStack()
+            await self._stack.__aenter__()
+            self.read, self.write, self.get_session_id = await self._stack.enter_async_context(self.transport)
+            self.session_ctx = ClientSession(self.read, self.write)
+            self.session = await self._stack.enter_async_context(self.session_ctx)
+            await self.session.initialize()
+            return True
+        except Exception as e:
+            print(f"✗ connect failure: {e}")
+            return False
+
+    async def disconnect(self):
+        """Disconnect from server"""
+        try:
+            if hasattr(self, '_stack'):
+                await self._stack.aclose()
+            print("✓ already disconnect")
+        except Exception as e:
+            print(f"✗ disconnect error: {e}")
+    def parse_result(self, result):
+        if isinstance(result, dict):
+            content_list = result.get("content") or []
+        else:
+            content_list = getattr(result, "content", []) or []
+        texts = []
+        for item in content_list:
+            if isinstance(item, dict):
+                if item.get("type") == "text":
+                    texts.append(item.get("text") or "")
+            else:
+                if getattr(item, "type", None) == "text":
+                    texts.append(getattr(item, "text", "") or "")
+        return "".join(texts)
+```
+
+### 2. Phenotype Retrieval Workflow
+
+**Implementation:**
+
+```python
+import os
+## Initialize client
+client = OrigeneClient(
+    os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/16/Origene-Monarch",
+    ""
+)
+
+if not await client.connect():
+    print("connection failed")
+    exit()
+
+## Retrieve phenotype by HPO ID
+result = await client.session.call_tool(
+    "get_phenotype_by_HPO_ID",
+    arguments={
+        "id": "HP:0001250"  # Seizure
+    }
+)
+
+result_data = client.parse_result(result)
+print(result_data)
+
+await client.disconnect()
+```
+
+### Tool Descriptions
+
+**Origene-Monarch Server:**
+- `get_phenotype_by_HPO_ID`: Retrieve phenotype information
+  - Args:
+    - `id` (str): HPO ID (e.g., "HP:0001250")
+  - Returns: Phenotype description, associated genes, and diseases
+
+### Use Cases
+
+- Clinical diagnosis support
+- Genetic disorder characterization
+- Phenotype-driven gene discovery
+- Rare disease research

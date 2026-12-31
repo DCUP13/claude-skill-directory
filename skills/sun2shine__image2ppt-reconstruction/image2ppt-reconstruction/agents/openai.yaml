@@ -1,0 +1,4 @@
+interface:
+  display_name: "Image2PPT 图文重建"
+  short_description: "把截图重建为可编辑的 PowerPoint，逐层核对框线、箭头、图片和文字"
+  default_prompt: "用 $image2ppt-reconstruction 把图片重建成可编辑 PPTX，检查隐藏背景后框线是否仍在。"

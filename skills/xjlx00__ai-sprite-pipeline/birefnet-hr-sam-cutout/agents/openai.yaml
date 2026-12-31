@@ -1,0 +1,4 @@
+interface:
+  display_name: "BiRefNet-HR + SAM 身体补全（实验）"
+  short_description: "HR 漏抠身体时用 SAM 和原片描边补回，局部 Closed-Form 精修，另存对照"
+  default_prompt: "使用 $birefnet-hr-sam-cutout 处理默认抠图漏掉身体的原片，记录补回了什么、还缺什么，另存为试验版本给我比较。"

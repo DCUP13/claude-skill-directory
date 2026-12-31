@@ -1,0 +1,294 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "裁定ページの入力(その回の項目の表)",
+  "description": "build.sh --data に渡す JSON。テンプレートの差し込み点 DATA にそのまま入る。ページの形式(テンプレートと保存先)が変わったら format_version を上げる(FORMAT.md)。items[].id の一意性と items[].key の一意性は、JSON Schema では書けないので build.sh が検査する。保存先の形は verdicts.schema.json。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format_version",
+    "run_label",
+    "items"
+  ],
+  "properties": {
+    "format_version": {
+      "description": "ページ形式の版。テンプレートと verdicts.schema.json が実装している版と一致していること。",
+      "const": 9
+    },
+    "run_label": {
+      "description": "その回の呼び名。ページの冒頭に「<run_label>の一括処理」と出る。",
+      "type": "string",
+      "minLength": 1
+    },
+    "run_no": {
+      "description": "回の番号(任意)。紙に刷った番号と同じ値を持つ。ページは、キー入力を受ける前に、本人が打った番号とこの値が一致するかを照合する(保存先には書かない)。省くと、照合なしでキー入力を受ける。",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,32}$"
+    },
+    "alert": {
+      "description": "ページ上部の注意。省くと出ない。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "body"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "body": {
+          "type": "string"
+        }
+      }
+    },
+    "items": {
+      "description": "判断の表。表示順に並べる。",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/item"
+      }
+    },
+    "drafts": {
+      "description": "Gmail の外の媒体の返信の下書き。省くと下書きの節が出ない。",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/draft"
+      }
+    },
+    "excluded": {
+      "description": "規則ありと判定して一覧から外した候補。根拠(どの規則か)つきで、ページの末尾に畳んで出す。本人が、外した判断に誤りがないかを確かめられるようにする。省くと出ない。",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "rule"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rule": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "key": {
+      "description": "<媒体>:<スレッド>/<受信>。媒体は gmail|linkedin|lapras|gh|none。スレッドと受信は [A-Za-z0-9_=-]+。保存先の文書 id は、この鍵の : と / を . に換えたもの。媒体 gh は GitHub の項目(`owner/repo#N`)で、スレッドが `owner/repo` の可逆な符号(`=` を escape に使い、`/` は `=2f`、`.` は `=2e`、`=` は `=3d`)、受信が番号 N。符号の往復は fixtures/gh-keys.json と build.sh --selftest が検査する。",
+      "type": "string",
+      "pattern": "^(gmail|linkedin|lapras|gh|none):[A-Za-z0-9_=-]+/[A-Za-z0-9_=-]+$"
+    },
+    "item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "key",
+        "kind",
+        "when",
+        "title",
+        "from",
+        "rec",
+        "why"
+      ],
+      "properties": {
+        "id": {
+          "description": "ページ内で項目を指す短い名前(DOM の id に使う)。items 内で一意。",
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+$"
+        },
+        "key": {
+          "$ref": "#/$defs/key"
+        },
+        "kind": {
+          "description": "項目の種類。reply=返信を出す、notice=通知を確かめる(サインイン・漏えいの案内など)、task=期限のある作業、fact=事実の確認(本人しか知らない事実を、はい・いいえで答える。title は「はい」が答えとして読める問いの形に書く)、report=本人の手作業が済んだかの報告(済んだ・やめた・まだ)。fact・report は、メールの項目でなくてもよく、鍵の媒体は none を使う。同じ種類の項目は 1 つの枠(pane)にまとまり、押せる選択肢(ボタンの語、verdict、owner、押した後の分担)は options.json の、この種類の表から決まる。 sender=差出人の扱い(規則のない差出人を、受信箱に残す・読み物にする・既読で保管・捨てる、のどれにするか。選択肢の答えは option の id で表し、保存先の形は変わらない。鍵の媒体は none を使う)。 choice=選択肢を項目が持つ判断(監査の一括レビューの GO・修正・除外、代行送信の確認の承認・差し戻し、その場の候補の採否など、毎回その場で HTML を書いていた裁定。選ぶのは「答え」で、decide・pass は、やる・やらないではなく選んだ答えを表す。選択肢は、項目の choices で与える(省くと、採用する・採用しないの 2 つ)。保存先の形は変わらず、選んだ選択肢は option の id で表す。鍵の媒体は none を使う)。",
+          "enum": [
+            "reply",
+            "notice",
+            "task",
+            "fact",
+            "report",
+            "sender",
+            "pr",
+            "gh-notice",
+            "shelf",
+            "exam",
+            "property",
+            "choice"
+          ]
+        },
+        "rev": {
+          "description": "項目の版(任意。紙に刷った版の印。短い 16 進)。ページは項目の枠に小さく出す。",
+          "type": "string",
+          "pattern": "^[0-9a-f]{4,16}$"
+        },
+        "stale": {
+          "description": "紙に刷った版から変わった項目(任意。生成器が、同じ回の紙を刷ったときの版と今の版を比べて付ける)。ページは、この項目だけに「紙の版と違います」の印を付ける。束ごとは刷り直さない。",
+          "type": "boolean"
+        },
+        "source": {
+          "description": "原文の出典(任意)。ref は保存済みの原本の鍵、sha256 はその原本の hash。text は、紙と機体ローカルの PDF の生成器がコードで差し込む原文の全文で、HTML の裁定ページには載せない(build.sh が DATA を作る前に text を除外する)。",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["ref", "sha256"],
+          "properties": {
+            "ref": { "type": "string", "minLength": 1 },
+            "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+            "text": { "type": "string" }
+          }
+        },
+        "choices": {
+          "description": "kind が choice の項目だけが持つ、内容の選択肢(2〜5 個)。省くと、既定の 2 つ(adopt=採用する・skip=採用しない)。「あとで」(later)と「その他」(other)は、どの項目にも自動で付く(ここに書かない)。decide は、本人が選んだ答え(owner は me)、pass は、見送る答え。選んだ選択肢は、保存先の option の id になる(読む側が、答えとして読む)。",
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "label",
+              "verdict",
+              "you",
+              "agent"
+            ],
+            "properties": {
+              "id": {
+                "description": "選択肢の id(項目の中で一意。later・other は使えない)。保存先の option になる。",
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$"
+              },
+              "label": {
+                "description": "ボタンの語。",
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40
+              },
+              "verdict": {
+                "description": "decide=選んだ(答えとして読む)、pass=見送る。",
+                "enum": [
+                  "decide",
+                  "pass"
+                ]
+              },
+              "you": {
+                "description": "押した後の「あなた」の分担。",
+                "type": "string",
+                "minLength": 1
+              },
+              "agent": {
+                "description": "押した後の「私」の分担。",
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "rec_option": {
+          "description": "推奨の選択肢の id(options.json の、この項目の kind の選択肢)。ボタンに「推奨」の印が付き、推奨の行に選択肢の語が出る。選択肢にない id は build.sh が除外する。省くと印は付かない。",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "when": {
+          "description": "期限や急ぎ度の表示文字列。",
+          "type": "string",
+          "minLength": 1
+        },
+        "when_class": {
+          "description": "when の見た目の区分。urgent=赤、near=橙、空または省略=目立たせない。",
+          "enum": [
+            "urgent",
+            "near",
+            ""
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "from": {
+          "description": "差出人の種類や組織名(アドレスは書かない)。",
+          "type": "string"
+        },
+        "rec": {
+          "description": "推奨の理由。推奨の選択肢の語は、rec_option から画面が補う。",
+          "type": "string"
+        },
+        "why": {
+          "description": "根拠(スレッドの日付と要旨)。改行はそのまま表示される。",
+          "type": "string"
+        }
+      }
+    },
+    "draft": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "note",
+        "key",
+        "thread",
+        "asks",
+        "text"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string"
+        },
+        "key": {
+          "$ref": "#/$defs/key"
+        },
+        "thread": {
+          "description": "返信先の会話の id(`<媒体>:<会話の印>`。reply-coverage の `check` に渡したものと同じ)。生成器が `reply-coverage verify` で、この下書きの最終稿が検査に合格しているかを照会する。",
+          "type": "string",
+          "pattern": "^[a-z]+:.+$"
+        },
+        "asks": {
+          "description": "検査の報告にある、相手の依頼と処分の一覧。本人が、答え漏れがないかを画面で確かめる。依頼がない会話は空の配列。",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "quote",
+              "status"
+            ],
+            "properties": {
+              "quote": {
+                "description": "会話からの逐語の引用。",
+                "type": "string",
+                "minLength": 1
+              },
+              "status": {
+                "description": "処分。未回答(unanswered)は検査に合格しないので、ここには出ない。",
+                "type": "string",
+                "enum": [
+                  "answered",
+                  "declined",
+                  "deferred",
+                  "answered_before",
+                  "retracted"
+                ]
+              }
+            }
+          }
+        },
+        "text": {
+          "description": "下書き本文。ページ上で本人が直せる。",
+          "type": "string"
+        }
+      }
+    }
+  }
+}

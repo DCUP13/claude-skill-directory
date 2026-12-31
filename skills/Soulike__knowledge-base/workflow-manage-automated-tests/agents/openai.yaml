@@ -1,0 +1,4 @@
+interface:
+  display_name: "Manage Automated Tests"
+  short_description: "Plan, write, review, and diagnose automated tests"
+  default_prompt: "Use $workflow-manage-automated-tests to decide what automated tests are owed, plan tests or test seams, write effective protection, or review and diagnose existing or proposed tests and execution."

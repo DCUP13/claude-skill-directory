@@ -1,0 +1,4 @@
+interface:
+  display_name: "Research Mentor · 科研导师"
+  short_description: "Study design, engineering evidence audits, papers and figures"
+  default_prompt: "Use $research-mentor to check my study plan or audit the evidence behind an engineering result."

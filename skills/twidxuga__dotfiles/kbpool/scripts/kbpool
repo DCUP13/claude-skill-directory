@@ -1,0 +1,1077 @@
+#!/usr/bin/env python3
+"""kbpool: what the other live Claude Code sessions on this machine are doing,
+which of them owns or knows about a topic.
+
+Nothing is maintained by hand. A session's card is derived on read from:
+  - the session registry (~/.claude/sessions/<pid>.json): name, cwd, busy/idle
+  - the session transcript: its title, its role (the first thing it was asked) and
+    its recent prompts and replies, digested incrementally into kbpool's state dir
+  - an optional one-line focus the session declares (`kbpool focus`)
+Word weights (how rare a word is across sessions) come from the prompt history
+(~/.claude/history.jsonl).
+
+Subcommands:
+  peers [--json]           one card per live peer session
+  show NAME                fuller card for one peer
+  who TEXT...              rank live peers by name, role and recent work related to TEXT
+  focus [TEXT | --clear]   declare (or clear) this session's current focus
+  index                    rebuild the word-weight index now
+  hook prompt|edit|start   Claude Code hooks (UserPromptSubmit, PostToolUse, SessionStart)
+
+Read-only on everything except its own state dir. Hooks never block: any error
+prints nothing and exits 0.
+"""
+import calendar
+import hashlib
+import json
+import math
+import os
+import re
+import subprocess
+import sys
+import time
+
+E = os.environ
+
+
+def _p(key, default):
+    return os.path.expanduser(E.get(key, default))
+
+
+REGISTRY = _p("KBPOOL_REGISTRY", "~/.claude/sessions")
+PROJECTS = _p("KBPOOL_PROJECTS", "~/.claude/projects")
+HISTORY = _p("KBPOOL_HISTORY", "~/.claude/history.jsonl")
+STATE = _p("KBPOOL_STATE", "~/.local/state/kbpool")
+EXCLUDE_CWD = [os.path.expanduser(x) for x in
+               E.get("KBPOOL_EXCLUDE_CWD", "~/.claude-mem/observer-sessions").split(":") if x]
+RECENT_H = float(E.get("KBPOOL_RECENT_HOURS", "48"))     # what a peer still "holds"
+EDIT_H = float(E.get("KBPOOL_EDIT_HOURS", "4"))          # overlap window for edits
+COOLDOWN_S = float(E.get("KBPOOL_COOLDOWN_MIN", "45")) * 60  # per peer, prompt nudges
+NOW = time.time()
+NOW_MS = NOW * 1000
+LOCKFILES = {"bun.lock", "bun.lockb", "package-lock.json", "yarn.lock",
+             "pnpm-lock.yaml", "go.sum", "Cargo.lock", "poetry.lock", "uv.lock"}
+
+STOP = set("""
+a about above after again against all also am an and any are as at be because been
+before being below between both but by can could did do does doing done down during
+each few for from further had has have having he her here hers him his how i if in
+into is it its itself just me more most my no nor not now of off on once only or other
+our out over own same she should so some such than that the their them then there
+these they this those through to too under until up very was we were what when where
+which while who whom why will with would you your yours yes ok okay please thanks
+thank need want make sure check look see let get got use using used run running work
+working still new one two lot like can cant dont its im were youre whats hey hi able
+via etc per onto really think know going go maybe might also way thing things time
+right now then well good bad last next first every any some again back keep give take
+tell said say says show find found try tried put set done doing made let lets mean
+session sessions claude agent agents
+""".split())
+
+
+# ---------------------------------------------------------------- helpers
+
+def age(ms):
+    if not ms:
+        return "?"
+    s = max(0, NOW - ms / 1000.0)
+    if s < 90:
+        return "%ds" % s
+    if s < 5400:
+        return "%dm" % (s / 60)
+    if s < 172800:
+        return "%dh" % (s / 3600)
+    return "%dd" % (s / 86400)
+
+
+def clip(s, n=160):
+    s = re.sub(r"\s+", " ", (s or "")).strip()
+    return s if len(s) <= n else s[: n - 1] + "…"
+
+
+def tilde(p):
+    h = os.path.expanduser("~")
+    return "~" + p[len(h):] if p and (p == h or p.startswith(h + "/")) else (p or "")
+
+
+def load_json(path, default=None):
+    try:
+        with open(path) as f:
+            return json.load(f)
+    except Exception:
+        return default
+
+
+def save_json(path, obj):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp = "%s.%d.tmp" % (path, os.getpid())
+    with open(tmp, "w") as f:
+        json.dump(obj, f)
+    os.replace(tmp, path)
+
+
+# ---------------------------------------------------------------- sessions
+
+def processes():
+    """pid -> (ppid, lstart, args). None if ps fails."""
+    env = dict(E, LC_ALL="C")
+    try:
+        out = subprocess.run(["ps", "-A", "-o", "pid=,ppid=,lstart=,args="], env=env,
+                             stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                             universal_newlines=True, timeout=5).stdout
+    except Exception:
+        return None
+    procs = {}
+    for line in out.splitlines():
+        f = line.split(None, 7)
+        if len(f) < 7:
+            continue
+        try:
+            procs[int(f[0])] = (int(f[1]), " ".join(f[2:7]), f[7] if len(f) > 7 else "")
+        except ValueError:
+            continue
+    return procs or None
+
+
+def is_teammate(args):
+    return "--agent-id" in args
+
+
+def live_sessions(procs=None):
+    """Registry entries whose process is still the same live, non-teammate claude."""
+    if procs is None:
+        procs = processes()
+    out = []
+    try:
+        names = os.listdir(REGISTRY)
+    except OSError:
+        return out
+    for fn in names:
+        if not fn.endswith(".json"):
+            continue
+        r = load_json(os.path.join(REGISTRY, fn))
+        if not isinstance(r, dict) or not r.get("sessionId") or not isinstance(r.get("pid"), int):
+            continue
+        pid = r["pid"]
+        if procs is None:
+            try:
+                os.kill(pid, 0)
+            except OSError:
+                continue
+        else:
+            p = procs.get(pid)
+            if not p or is_teammate(p[2]):
+                continue
+            ps_start = re.sub(r"\s+", " ", p[1])
+            reg_start = re.sub(r"\s+", " ", r.get("procStart") or "")
+            if reg_start:
+                if reg_start != ps_start:
+                    continue          # pid reused
+            elif "claude" not in p[2]:
+                continue
+        cwd = r.get("cwd") or ""
+        if any(cwd == x or cwd.startswith(x + "/") for x in EXCLUDE_CWD):
+            continue
+        out.append(r)
+    out.sort(key=lambda r: -(r.get("statusUpdatedAt") or r.get("updatedAt") or 0))
+    return out
+
+
+def my_session_id(hook_input=None):
+    if hook_input and hook_input.get("session_id"):
+        return hook_input["session_id"]
+    return E.get("CLAUDE_CODE_SESSION_ID") or ""
+
+
+def running_as_teammate(procs):
+    """True when the nearest claude ancestor of this process is a teammate."""
+    if not procs:
+        return False
+    pid, seen = os.getppid(), set()
+    while pid and pid not in seen and pid in procs:
+        seen.add(pid)
+        ppid, _, args = procs[pid]
+        if is_teammate(args):
+            return True
+        if re.search(r"(^|/)claude(\s|$)|/claude/versions/|claude-code/cli\.js", args):
+            return False
+        pid = ppid
+    return False
+
+
+def label(r):
+    return r.get("name") or r["sessionId"][:8]
+
+
+def find_peer(peers, query):
+    q = query.lower()
+    for test in (lambda r: label(r).lower() == q,
+                 lambda r: r["sessionId"].startswith(q),
+                 lambda r: label(r).lower().startswith(q),
+                 lambda r: q in label(r).lower()):
+        hits = [r for r in peers if test(r)]
+        if len(hits) == 1:
+            return hits[0], None
+        if len(hits) > 1:
+            return None, "ambiguous: " + ", ".join(label(r) for r in hits)
+    return None, "no live session matches %r" % query
+
+
+# ---------------------------------------------------------------- focus
+
+# ---------------------------------------------------------------- focus
+
+def focus_path(sid):
+    return os.path.join(STATE, "focus", sid + ".json")
+
+
+def focus_of(sid):
+    f = load_json(focus_path(sid))
+    return f if isinstance(f, dict) and f.get("text") else None
+
+# ---------------------------------------------------------------- transcripts
+
+TAIL_BYTES = int(E.get("KBPOOL_TAIL_BYTES", str(3 * 1024 * 1024)))  # first read of a long transcript
+HEAD_BYTES = 2 * 1024 * 1024                                        # where to look for the role
+MAX_ITEMS = 300
+ITEM_CHARS = 1500
+REMINDER_RE = re.compile(r"<system-reminder>.*?</system-reminder>", re.S)
+
+
+def is_real_prompt(t):
+    t = (t or "").strip()
+    return (bool(t) and not t.startswith(("<", "[SYSTEM", "Caveat:", "Another Claude session sent a message"))
+            and "<teammate-message" not in t[:300] and "<cross-session-message" not in t[:300])
+
+
+def transcript_path(sid):
+    try:
+        for d in os.listdir(PROJECTS):
+            p = os.path.join(PROJECTS, d, sid + ".jsonl")
+            if os.path.exists(p):
+                return p
+    except OSError:
+        pass
+    return None
+
+
+def ts_ms(ts):
+    if not ts:
+        return None
+    try:
+        return calendar.timegm(time.strptime(ts[:19], "%Y-%m-%dT%H:%M:%S")) * 1000
+    except ValueError:
+        return None
+
+
+def entry_of(o):
+    """(kind, text) for a real user prompt ("u") or an assistant reply's text ("a"), else None.
+    Also returns ("title", text) for title records."""
+    t = o.get("type")
+    if t == "custom-title" and o.get("customTitle"):
+        return "ctitle", o["customTitle"]
+    if t == "ai-title" and o.get("aiTitle"):
+        return "atitle", o["aiTitle"]
+    if t == "user" and not o.get("isMeta") and not o.get("toolUseResult") and not o.get("isCompactSummary"):
+        c = (o.get("message") or {}).get("content")
+        if isinstance(c, list):
+            c = " ".join(b.get("text", "") for b in c if isinstance(b, dict) and b.get("type") == "text")
+        if isinstance(c, str):
+            c = REMINDER_RE.sub(" ", c).strip()
+            if is_real_prompt(c):
+                return "u", c
+    elif t == "assistant":
+        c = (o.get("message") or {}).get("content")
+        if isinstance(c, list):
+            txt = "\n".join(b.get("text", "") for b in c if isinstance(b, dict) and b.get("type") == "text").strip()
+            if txt:
+                return "a", txt
+    return None
+
+
+def first_prompt(path):
+    """The first real prompt in the transcript: what the session was started for."""
+    try:
+        with open(path, "rb") as f:
+            data = f.read(HEAD_BYTES).decode("utf-8", "replace")
+    except OSError:
+        return None
+    for line in data.splitlines():
+        if '"type":"user"' not in line.replace(" ", ""):
+            continue
+        try:
+            e = entry_of(json.loads(line))
+        except ValueError:
+            continue
+        if e and e[0] == "u":
+            return e[1][:600]
+    return None
+
+
+def digest_path(sid):
+    return os.path.join(STATE, "digest", sid + ".json")
+
+
+def digest(sid):
+    """{title, role, items: [[kind, text, ms]]}: the session's transcript, read incrementally
+    (only bytes appended since the last call are parsed) and cached in the state dir."""
+    p = transcript_path(sid)
+    if not p:
+        return None
+    try:
+        st = os.stat(p)
+    except OSError:
+        return None
+    try:
+        with open(p, "rb") as f:          # the first bytes identify the transcript: a rewrite resets
+            head = hashlib.sha1(f.read(512)).hexdigest()[:16]
+    except OSError:
+        return None
+    d = load_json(digest_path(sid))
+    if (not isinstance(d, dict) or d.get("path") != p or d.get("ino") != st.st_ino or d.get("head") != head
+            or st.st_size < d.get("off", 0) or d.get("v") != 1):
+        d = {"v": 1, "path": p, "ino": st.st_ino, "head": head, "off": 0, "ctitle": None, "atitle": None,
+             "role": None, "items": []}
+    if st.st_size == d["off"]:
+        return d
+    start = d["off"]
+    if start == 0:
+        d["role"] = first_prompt(p)
+        if st.st_size > TAIL_BYTES:
+            start = st.st_size - TAIL_BYTES
+    try:
+        with open(p, "rb") as f:
+            f.seek(start)
+            data = f.read()
+    except OSError:
+        return d
+    end = data.rfind(b"\n")
+    if end < 0:
+        return d
+    lines = data[:end].split(b"\n")
+    if start and start != d["off"]:
+        lines = lines[1:]                 # started mid-line
+    for raw in lines:
+        try:
+            o = json.loads(raw.decode("utf-8", "replace"))
+        except ValueError:
+            continue
+        e = entry_of(o)
+        if not e:
+            continue
+        if e[0] in ("ctitle", "atitle"):
+            d[e[0]] = e[1]
+            continue
+        d["items"].append([e[0], e[1][:ITEM_CHARS], ts_ms(o.get("timestamp"))])
+    d["items"] = d["items"][-MAX_ITEMS:]
+    d["off"] = start + end + 1
+    try:
+        save_json(digest_path(sid), d)
+    except OSError:
+        pass
+    return d
+
+
+def title_of(d):
+    return (d or {}).get("ctitle") or (d or {}).get("atitle")
+
+
+def last_of(d, kind, n=1):
+    return [x for x in (d or {}).get("items", []) if x[0] == kind][-n:][::-1]
+
+
+# ---------------------------------------------------------------- relevance
+
+# ---------------------------------------------------------------- relevance
+
+TOKEN_RE = re.compile(r"[a-z0-9]+(?:[_\-./][a-z0-9]+)*")
+
+
+NOISE_RE = re.compile(r"(?:/private)?/(?:tmp|var|private)/\S*|https?://\S*|\b[0-9a-f]{8,}(?:-[0-9a-f]{4,})*\b")
+SLACK_ID_RE = re.compile(r"\b[CDGUW][A-Z0-9]{8,12}\b")
+REF_RE = re.compile(r"\b([a-z][a-z0-9_-]*)#(\d+)\b")
+
+
+def is_id_like(w):
+    """Slack/channel ids, hashes: long tokens mixing letters and at least three digits."""
+    return len(w) >= 8 and sum(c.isdigit() for c in w) >= 3 and not w.isdigit()
+
+
+def terms_of(text):
+    text = SLACK_ID_RE.sub(" ", re.sub(r"```.*?```", " ", (text or "")[:6000], flags=re.S)).lower()
+    out = []
+    for repo, num in REF_RE.findall(text):          # repo#NNN: a PR or issue both sessions touch
+        phrase = "%s %s" % (repo, num)
+        if phrase not in out:
+            out.append(phrase)
+    text = NOISE_RE.sub(" ", REF_RE.sub(" ", text))
+    for tok in TOKEN_RE.findall(text):
+        tok = tok.strip("./-_")
+        parts = [x for x in re.split(r"[_\-./]+", tok) if x]
+        if not parts:
+            continue
+        parts = [x for x in parts if not is_id_like(x)]
+        if not parts:
+            continue
+        if len(parts) == 1:
+            w = parts[0]
+            if len(w) < 3 or w in STOP or w.isdigit():
+                continue
+        elif all(x in STOP or x.isdigit() for x in parts):
+            continue
+        phrase = " ".join(parts[:6])
+        if phrase not in out:
+            out.append(phrase)
+    return out[:40]
+
+
+def has_term(text, phrase):
+    pat = r"(?<![a-z0-9])" + r"[\s_\-./]*".join(re.escape(p) for p in phrase.split()) + r"(?![a-z0-9])"
+    return re.search(pat, text) is not None
+
+
+def snippet(text, phrase, n=110):
+    """A short window of text around the first match of phrase."""
+    flat = re.sub(r"\s+", " ", text or "")
+    pat = r"(?<![a-z0-9])" + r"[\s_\-./]*".join(re.escape(p) for p in phrase.split()) + r"(?![a-z0-9])"
+    m = re.search(pat, flat.lower())
+    if not m or len(flat) <= n:
+        return clip(flat, n)
+    a = max(0, m.start() - n // 3)
+    s = flat[a:a + n]
+    return ("…" if a else "") + s.strip() + ("…" if a + n < len(flat) else "")
+
+
+SPREAD_DAYS = float(E.get("KBPOOL_INDEX_DAYS", "30"))
+SPREAD_TTL = float(E.get("KBPOOL_INDEX_TTL_HOURS", "6")) * 3600
+WORD_RE = re.compile(r"[a-z0-9]+")
+
+
+def spread_path():
+    return os.path.join(STATE, "spread.json")
+
+
+def build_spread():
+    """For each word: in how many sessions' prompts it appears (prompt history, last N days).
+    A word many sessions use (today, merge, approval) says nothing about a domain; a word few
+    sessions use (a customer, a service, an error) does."""
+    since = NOW_MS - SPREAD_DAYS * 86400 * 1000
+    df, sessions = {}, set()
+    try:
+        with open(HISTORY) as f:
+            for line in f:
+                try:
+                    o = json.loads(line)
+                except ValueError:
+                    continue
+                if (o.get("timestamp") or 0) < since or not is_real_prompt(o.get("display")):
+                    continue
+                sid = o.get("sessionId") or o.get("project") or "?"
+                sessions.add(sid)
+                for w in set(WORD_RE.findall(o["display"][:6000].lower())):
+                    df.setdefault(w, set()).add(sid)
+    except OSError:
+        pass
+    data = {"at": time.time(), "src": HISTORY, "v": 2, "n": len(sessions), "df": {w: len(s) for w, s in df.items()}}
+    try:
+        save_json(spread_path(), data)
+    except OSError:
+        pass
+    return data
+
+
+def load_spread():
+    data = load_json(spread_path())
+    if (isinstance(data, dict) and data.get("v") == 2 and data.get("src") == HISTORY
+            and NOW - data.get("at", 0) < SPREAD_TTL):
+        return data
+    return build_spread()          # a 2 MB history parses in well under a second
+
+
+def term_weight(sp, phrase):
+    n = max(1, sp["n"])
+    spread = min(sp["df"].get(p, 0) / float(n) for p in phrase.split())
+    return -math.log(max(spread, 1.0 / max(n, 2)))
+
+
+MIN_WEIGHT = float(E.get("KBPOOL_MIN_WEIGHT", "1.6"))     # word in under ~20% of sessions
+RARE_WEIGHT = float(E.get("KBPOOL_RARE_WEIGHT", "3.5"))   # word in under ~3% of sessions
+
+
+def weighted_terms(text, max_terms=10):
+    terms = terms_of(text)
+    if not terms:
+        return []
+    sp = load_spread()
+    if not sp or not sp.get("n"):
+        return []
+    w = [(t, term_weight(sp, t)) for t in terms]
+    w = [x for x in w if x[1] >= MIN_WEIGHT]
+    w.sort(key=lambda x: -x[1])
+    return w[:max_terms]
+
+
+def identity(r, d):
+    """What a session is for: its name, title and focus (strong) and its first prompt (its role)."""
+    f = focus_of(r["sessionId"])
+    strong = " ".join(x for x in (r.get("name"), title_of(d), f and f["text"]) if x)
+    return strong.lower(), ((d or {}).get("role") or "")[:300].lower()
+
+
+def norm_name(s):
+    return " ".join(re.findall(r"[a-z0-9]+", (s or "").lower()))
+
+
+def names_in(text, r):
+    """True when text mentions the session by its name ("PRD 11", "watcher", "high priority tasks").
+    Names that are only an id, or a single everyday word, don't count."""
+    n = norm_name(r.get("name"))
+    if not n or len(n) < 4 or re.fullmatch(r"[0-9a-f]{8}", n) or n in STOP:
+        return False
+    return re.search(r"(?<![a-z0-9])%s(?![a-z0-9])" % re.escape(n), norm_name(text)) is not None
+
+
+def rank(peers, text, since_ms=None, per_peer=3):
+    """[(score, peer, evidence, id_terms, id_score, digest, named)] best first. evidence:
+    [(score, covered_terms, (kind, text, ms))] from the peer's recent prompts and replies;
+    id_terms: terms in its name, title, focus or role; named: those in its name, title or focus."""
+    wt = weighted_terms(text)
+    if not wt or not peers:
+        return [], wt
+    weights = dict(wt)
+    ranked = []
+    for r in peers:
+        d = digest(r["sessionId"])
+        strong_txt, role_txt = identity(r, d)
+        id_terms, named, id_score = [], [], 0.0
+        for t, w in wt:
+            if has_term(strong_txt, t):          # owning it by name counts most
+                id_terms.append(t); named.append(t); id_score += 2.0 * w
+            elif has_term(role_txt, t):
+                id_terms.append(t); id_score += 1.5 * w
+        ev, seen = [], set()
+        for kind, txt, ms in reversed((d or {}).get("items", [])):
+            if since_ms and (ms or 0) < since_ms:
+                continue
+            if txt in seen:                       # cron ticks repeat themselves
+                continue
+            seen.add(txt)
+            blob = txt.lower()
+            covered = [t for t, _ in wt if has_term(blob, t)]
+            if len(covered) < 2:
+                continue
+            ev.append((sum(weights[t] for t in covered), covered, (kind, txt, ms)))
+        ev.sort(key=lambda x: (-x[0], -(x[2][2] or 0)))
+        work = (ev[0][0] + 0.25 * sum(x[0] for x in ev[1:3])) if ev else 0.0
+        if names_in(text, r):
+            named.append("@name"); id_score += 2.0 * RARE_WEIGHT
+        if ev or id_terms or named:
+            ranked.append((work + id_score, r, ev[:per_peer], id_terms, id_score, d, named))
+    ranked.sort(key=lambda x: -x[0])
+    return ranked, wt
+
+
+NUDGE_SCORE = float(E.get("KBPOOL_NUDGE_SCORE", "8"))
+ID_NUDGE_SCORE = float(E.get("KBPOOL_ID_NUDGE_SCORE", "5"))
+
+
+def strong(entry, wt):
+    """Bar for pushing a note unasked: the peer's name/role shares a rare word with enough
+    weight (it owns this), or one of its recent prompts/replies shares two words, one rare."""
+    _, _, ev, id_terms, id_score, _, named = entry
+    weights = dict(wt)
+    if "@name" in named:                       # the prompt names the session
+        return True
+    rare_id = [t for t in id_terms if weights.get(t, 0) >= RARE_WEIGHT]
+    # one rare word in its name/title, or two words (one rare) in its role
+    if rare_id and id_score >= ID_NUDGE_SCORE and (len(id_terms) >= 2 or set(rare_id) & set(named)):
+        return True
+    # or a broad match: three or more of the prompt's words in its name, title or role
+    if len(id_terms) >= 3 and id_score >= 2.5 * ID_NUDGE_SCORE:
+        return True
+    if ev:
+        best_s, covered, _ = ev[0]
+        rare = [t for t in covered if weights.get(t, 0) >= RARE_WEIGHT]
+        return len(covered) >= 2 and bool(rare) and best_s >= NUDGE_SCORE
+    return False
+
+
+# ---------------------------------------------------------------- cards
+
+def card(r, full=False):
+    sid = r["sessionId"]
+    d = digest(sid)
+    lines = ["%s · %s %s · %s · up %s" % (
+        label(r), r.get("status") or "?", age(r.get("statusUpdatedAt") or r.get("updatedAt")),
+        tilde(r.get("cwd")), age(r.get("startedAt")))]
+    t = title_of(d)
+    if t and t.strip().lower() != label(r).strip().lower():
+        lines.append("  title: %s" % clip(t, 120))
+    f = focus_of(sid)
+    if f:
+        lines.append("  focus: %s (%s ago)" % (clip(f["text"]), age(f.get("at"))))
+    prompts = last_of(d, "u", 5 if full else 1)
+    role = (d or {}).get("role")
+    if role and not (prompts and prompts[0][1][:80] == role[:80]):
+        lines.append("  role:  %s" % clip(role, 240 if full else 140))
+    for i, (_, p, ms) in enumerate(prompts):
+        lines.append("  %s %s (%s ago)" % ("asked:" if i == 0 else "      ", clip(p, 240 if full else 160), age(ms)))
+    for i, (_, a, ms) in enumerate(last_of(d, "a", 3 if full else 1)):
+        lines.append("  %s %s (%s ago)" % ("said: " if i == 0 else "      ", clip(a, 240 if full else 160), age(ms)))
+    edited = recent_files(sid, 8 if full else 4)
+    if edited:
+        lines.append("  edited: " + ", ".join("%s (%s)" % (f, age(ms)) for f, ms in edited))
+    if len(lines) == 1:
+        lines.append("  (no record of its work yet)")
+    return lines
+
+
+# ---------------------------------------------------------------- commands
+
+def peers_excluding_me(procs=None, me=None):
+    me = me if me is not None else my_session_id()
+    return [r for r in live_sessions(procs) if r["sessionId"] != me]
+
+
+def cmd_peers(argv):
+    peers = peers_excluding_me()
+    if "--json" in argv:
+        out = []
+        for r in peers:
+            d = digest(r["sessionId"])
+            lp, la = last_of(d, "u"), last_of(d, "a")
+            out.append({"name": label(r), "sessionId": r["sessionId"], "status": r.get("status"),
+                        "cwd": r.get("cwd"), "tmux": r.get("tmux"), "focus": (focus_of(r["sessionId"]) or {}).get("text"),
+                        "title": title_of(d), "role": (d or {}).get("role"),
+                        "lastPrompt": lp[0][1] if lp else None, "lastReply": la[0][1][:500] if la else None})
+        print(json.dumps(out, indent=1))
+        return 0
+    if not peers:
+        print("No other live Claude sessions.")
+        return 0
+    print("%d live peer session%s (ask one: SendMessage to its name; `kbpool show NAME` for more)\n"
+          % (len(peers), "" if len(peers) == 1 else "s"))
+    for r in peers:
+        print("\n".join(card(r)))
+        print()
+    return 0
+
+
+def cmd_show(argv):
+    if not argv:
+        print("usage: kbpool show NAME", file=sys.stderr)
+        return 2
+    peers = live_sessions()
+    query = " ".join(argv)
+    r, err = find_peer(peers, query)
+    if not r:
+        print(err, file=sys.stderr)
+        if err.startswith("no live session"):
+            ended = ended_sessions(query)
+            if ended:
+                print("\nNot running: only live sessions can be asked or given work (SendMessage reaches no one "
+                      "else). Recently ended session%s with that name:" % ("" if len(ended) == 1 else "s"), file=sys.stderr)
+                for name, sid, cwd, mtime in ended[:3]:
+                    print('  "%s" · last active %s ago · %s · session %s' % (name, age(mtime * 1000), tilde(cwd), sid),
+                          file=sys.stderr)
+                print("Tell the user. They can resume it (`claude --resume <session>`, or the find-session skill), "
+                      "or you can do the work here; `kbpool who <topic>` finds a live session that owns it now.",
+                      file=sys.stderr)
+        return 1
+    print("\n".join(card(r, full=True)))
+    print("  session %s · tmux %s" % (r["sessionId"], r.get("tmux") or "-"))
+    return 0
+
+
+ENDED_DAYS = float(E.get("KBPOOL_ENDED_DAYS", "30"))
+
+
+def ended_sessions(query):
+    """[(name, session id, cwd, mtime)] for transcripts of the last N days whose custom title
+    matches query (exactly, then by prefix, then by substring), newest first. Not live ones."""
+    q = norm_name(query)
+    if not q:
+        return []
+    live = {r["sessionId"] for r in live_sessions()}
+    since = NOW - ENDED_DAYS * 86400
+    found = []
+    try:
+        dirs = os.listdir(PROJECTS)
+    except OSError:
+        return []
+    for d in dirs:
+        dp = os.path.join(PROJECTS, d)
+        try:
+            names = os.listdir(dp)
+        except OSError:
+            continue
+        for fn in names:
+            if not fn.endswith(".jsonl") or fn[:-6] in live:
+                continue
+            p = os.path.join(dp, fn)
+            try:
+                mt = os.path.getmtime(p)
+                if mt < since:
+                    continue
+                with open(p, "rb") as f:          # titles are rewritten near the end; check the tail first
+                    f.seek(0, 2); size = f.tell(); f.seek(max(0, size - 262144))
+                    tail = f.read().decode("utf-8", "replace")
+            except OSError:
+                continue
+            titles = re.findall(r'"customTitle":"((?:[^"\\]|\\.)*)"', tail)
+            if not titles:
+                continue
+            title = titles[-1]
+            n = norm_name(title)
+            rank_ = 0 if n == q else 1 if n.startswith(q) else 2 if q in n else None
+            if rank_ is None:
+                continue
+            cwd = None
+            m = re.search(r'"cwd":"((?:[^"\\]|\\.)*)"', tail)
+            if m:
+                cwd = m.group(1)
+            found.append((rank_, -mt, title, fn[:-6], cwd or "", mt))
+    found.sort()
+    best = found[0][0] if found else None
+    return [(t, sid, cwd, mt) for r_, _, t, sid, cwd, mt in found if r_ == best]
+
+
+def evidence_line(kind, txt, ms, covered):
+    who = "asked" if kind == "u" else "said"
+    return '  %s: "%s" (%s ago) [%s]' % (who, snippet(txt, covered[0]), age(ms), ", ".join(covered))
+
+
+def cmd_who(argv):
+    text = " ".join(a for a in argv if a != "--all")
+    if not text.strip():
+        print("usage: kbpool who TOPIC...", file=sys.stderr)
+        return 2
+    peers = peers_excluding_me()
+    since = None if "--all" in argv else NOW_MS - RECENT_H * 3600 * 1000
+    ranked, wt = rank(peers, text, since_ms=since)
+    if not wt:
+        print("No distinctive terms in %r to search for." % text)
+        return 0
+    if not ranked:
+        print("No live peer's name, role or recent work matches: %s" % ", ".join(t for t, _ in wt))
+        if since:
+            print("(recent work = the last %dh; --all searches each peer's whole transcript digest)" % RECENT_H)
+        return 0
+    print("Terms: %s\n" % ", ".join(t for t, _ in wt))
+    for score, r, ev, id_terms, _, d, named in ranked[:5]:
+        print("%s · %s · score %.0f" % (label(r), r.get("status") or "?", score))
+        if "@name" in named:
+            print("  owns: your text names this session")
+        if id_terms:
+            role = (d or {}).get("role")
+            print("  owns: name/title/role mention %s%s" % (", ".join(id_terms),
+                  (' · role: "%s"' % clip(role, 100)) if role else ""))
+        for s, covered, (kind, txt, ms) in ev:
+            print(evidence_line(kind, txt, ms, covered))
+    print("\nAsk with SendMessage to the session's name: one self-contained question "
+          "(`kbpool show NAME` for its card).")
+    return 0
+
+
+def cmd_index(argv):
+    d = build_spread()
+    print("indexed %d words from %d sessions' prompts (last %d days)" % (len(d["df"]), d["n"], SPREAD_DAYS))
+    return 0
+
+
+def cmd_focus(argv):
+    sid = my_session_id()
+    if not sid:
+        print("no CLAUDE_CODE_SESSION_ID: run this from a Claude Code session", file=sys.stderr)
+        return 1
+    if argv == ["--clear"]:
+        try:
+            os.remove(focus_path(sid))
+        except OSError:
+            pass
+        print("focus cleared")
+        return 0
+    if not argv:
+        f = focus_of(sid)
+        print(f["text"] if f else "(no focus set)")
+        return 0
+    save_json(focus_path(sid), {"text": " ".join(argv)[:300], "at": NOW_MS})
+    print("focus set")
+    return 0
+
+
+# ---------------------------------------------------------------- hooks
+
+def seen_state(sid):
+    return os.path.join(STATE, "seen", sid + ".json")
+
+
+def emit(event, text):
+    print(json.dumps({"hookSpecificOutput": {"hookEventName": event, "additionalContext": text}}))
+
+
+def hook_prompt(inp, procs):
+    prompt = REMINDER_RE.sub(" ", inp.get("prompt") or "").strip()
+    if len(prompt.split()) < 4 or (prompt.startswith("/") and len(prompt.split()) < 6):
+        return
+    if not is_real_prompt(prompt):
+        return
+    me = my_session_id(inp)
+    peers = peers_excluding_me(procs, me)
+    if not peers:
+        return
+    st_p = seen_state(me)
+    st = load_json(st_p, {}) or {}
+    ph = "prompt:" + hashlib.sha1(re.sub(r"\s+", " ", prompt).encode("utf-8", "replace")).hexdigest()[:16]
+    if ph in st:              # a loop or cron tick: same text every time
+        return
+    st[ph] = NOW
+    save_json(st_p, st)
+    ranked, wt = rank(peers, prompt, since_ms=NOW_MS - RECENT_H * 3600 * 1000)
+    picks = []
+    for entry in ranked[:4]:
+        if not strong(entry, wt):
+            continue
+        _, r, ev, id_terms, _, d, named = entry
+        psid = r["sessionId"]
+        if NOW - st.get("peer:" + psid, 0) < COOLDOWN_S:
+            continue
+        keys = ["ev:%s:%s" % (psid, hashlib.sha1(x[2][1].encode("utf-8", "replace")).hexdigest()[:12]) for x in ev]
+        new_ev = [x for x, k in zip(ev, keys) if k not in st]
+        id_key = "id:%s:%s" % (psid, ",".join(sorted(id_terms + [x for x in named if x == "@name"])))
+        new_id = bool(id_terms or "@name" in named) and id_key not in st
+        if not new_ev and not new_id:
+            continue
+        picks.append((r, d, (id_terms + (["@name"] if "@name" in named else [])) if new_id else [], new_ev[:2]))
+        for x, k in zip(ev, keys):
+            if x in new_ev[:2]:
+                st[k] = NOW
+        if new_id:
+            st[id_key] = NOW
+        st["peer:" + psid] = NOW
+        if len(picks) == 2:
+            break
+    if not picks:
+        save_json(st_p, st)
+        return
+    lines = ["kbpool: another live session may already own or know this:"]
+    for r, d, id_terms, ev in picks:
+        head = '- "%s" (%s, %s)' % (label(r), r.get("status") or "?", tilde(r.get("cwd")))
+        bits = []
+        if "@name" in id_terms:
+            bits.append("your prompt names this session")
+        terms = [t for t in id_terms if t != "@name"]
+        if terms:
+            role = (d or {}).get("role")
+            bits.append("its name/role mention %s%s" % (", ".join(terms), (' (role: "%s")' % clip(role, 90)) if role else ""))
+        for s, covered, (kind, txt, ms) in ev:
+            bits.append('it %s "%s" %s ago' % ("was asked" if kind == "u" else "said", snippet(txt, covered[0], 90), age(ms)))
+        lines.append(head + ": " + "; ".join(bits))
+    lines.append("Before working this out yourself, ask that session one focused question with SendMessage to its "
+                 "name (skill kbpool): what you're doing, what you know, what you need. Skip it only if this is "
+                 "clearly unrelated.")
+    save_json(st_p, st)
+    emit("UserPromptSubmit", "\n".join(lines))
+
+
+def repo_of(path):
+    d = os.path.dirname(os.path.abspath(path))
+    while d and d != "/":
+        if os.path.exists(os.path.join(d, ".git")):
+            return d
+        d = os.path.dirname(d)
+    return None
+
+
+_common = {}
+
+
+def common_dir(top):
+    if top not in _common:
+        try:
+            out = subprocess.run(["git", "-C", top, "rev-parse", "--path-format=absolute", "--git-common-dir"],
+                                 stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                                 universal_newlines=True, timeout=3)
+            _common[top] = out.stdout.strip() if out.returncode == 0 else None
+        except Exception:
+            _common[top] = None
+    return _common[top]
+
+
+def edits_path(sid):
+    return os.path.join(STATE, "edits", sid + ".jsonl")
+
+
+def where(path):
+    """(abs path, repo top or None, path relative to top, git common dir or None)"""
+    path = os.path.abspath(path)
+    top = repo_of(path)
+    rel = os.path.relpath(path, top) if top else path
+    return path, top, rel, (common_dir(top) if top else None)
+
+
+def record_edit(sid, path):
+    """The trace each session leaves: one line per file it edits. Costs no tokens."""
+    p, top, rel, common = where(path)
+    lp = edits_path(sid)
+    os.makedirs(os.path.dirname(lp), exist_ok=True)
+    with open(lp, "a") as f:
+        f.write(json.dumps({"t": NOW, "p": p, "top": top, "r": rel, "c": common}) + "\n")
+    try:
+        if os.path.getsize(lp) > 262144:
+            with open(lp) as f:
+                keep = f.readlines()[-800:]
+            tmp = lp + ".%d.tmp" % os.getpid()
+            with open(tmp, "w") as f:
+                f.writelines(keep)
+            os.replace(tmp, lp)
+    except OSError:
+        pass
+    return p, top, rel, common
+
+
+def read_edits(sid, since):
+    out = []
+    try:
+        with open(edits_path(sid)) as f:
+            for line in f:
+                try:
+                    o = json.loads(line)
+                except ValueError:
+                    continue
+                if o.get("t", 0) >= since:
+                    out.append(o)
+    except OSError:
+        pass
+    return out
+
+
+def recent_files(sid, limit=5, hours=None):
+    seen, out = set(), []
+    for o in reversed(read_edits(sid, NOW - (hours or RECENT_H) * 3600)):
+        k = (o.get("c"), o.get("r"))
+        if k in seen:
+            continue
+        seen.add(k)
+        out.append((o.get("r") if o.get("top") else tilde(o.get("p")), o["t"] * 1000))
+        if len(out) == limit:
+            break
+    return out
+
+
+def edit_overlaps(peers, p, top, rel, common):
+    """[(peer, latest matching edit)]: live peers that edited the same file recently, in any
+    worktree of the same repo (or the same absolute path outside a repo)."""
+    if os.path.basename(p) in LOCKFILES:
+        return []
+    since = NOW - EDIT_H * 3600
+    out = []
+    for r in peers:
+        hits = [o for o in read_edits(r["sessionId"], since)
+                if o.get("p") == p or (common and o.get("c") == common and o.get("r") == rel)]
+        if hits:
+            out.append((r, hits[-1]))
+    return out
+
+
+def hook_edit(inp, procs):
+    ti = inp.get("tool_input") or {}
+    path = ti.get("file_path") or ti.get("notebook_path")
+    if not path:
+        return
+    me = my_session_id(inp)
+    if not me:
+        return
+    p, top, rel, common = record_edit(me, path)
+    peers = peers_excluding_me(procs, me)
+    hits = edit_overlaps(peers, p, top, rel, common)
+    if not hits:
+        return
+    st_p = seen_state(me)
+    st = load_json(st_p, {}) or {}
+    fresh = []
+    for r, o in hits:
+        k = "edit:%s:%s:%s" % (r["sessionId"], common or "", rel)
+        last = st.get(k, 0)
+        if last and (o["t"] <= last or NOW - last < 1800):
+            continue          # told already, and the peer hasn't edited it again since (or told recently)
+        st[k] = NOW
+        fresh.append((r, o))
+    if not fresh:
+        return
+    lines = ["kbpool: %s is also being changed by another live session:" % rel]
+    for r, o in fresh[:3]:
+        same = o.get("top") == top and top is not None or o.get("p") == p
+        lines.append('- "%s" (%s) edited it %s ago %s' % (
+            label(r), r.get("status") or "?", age(o["t"] * 1000),
+            "in this same working tree" if same else "in %s (another worktree of this repo)" % tilde(o.get("top"))))
+    lines.append("Same working tree: you may overwrite each other's edits right now. Another worktree: a likely "
+                 "merge conflict. If the changes could collide, tell that session what you are changing with "
+                 "SendMessage (skill kbpool); `kbpool show NAME` shows what it is doing.")
+    save_json(st_p, st)
+    emit("PostToolUse", "\n".join(lines))
+
+
+def hook_start(inp, procs):
+    me = my_session_id(inp)
+    peers = peers_excluding_me(procs, me)
+    if not peers:
+        return
+    lines = ["kbpool: %d other Claude sessions are live. What each is for and what it was asked last:" % len(peers)]
+    for r in peers[:15]:
+        d = digest(r["sessionId"])
+        t = title_of(d)
+        about = t if t and t.strip().lower() != label(r).strip().lower() else (d or {}).get("role")
+        last = last_of(d, "u")
+        bits = [clip(about, 70)] if about else []
+        if last and (not about or last[0][1][:60] != about[:60]):
+            bits.append("lately: " + clip(last[0][1], 60))
+        lines.append('- "%s" (%s): %s' % (label(r), r.get("status") or "?", "; ".join(bits) or "no record yet"))
+    if len(peers) > 15:
+        lines.append("- … and %d more (`kbpool peers`)" % (len(peers) - 15))
+    lines.append("When your work touches what one of them owns, ask it first with SendMessage to its name; "
+                 "`kbpool who <topic>` finds who has worked on a topic (skill kbpool).")
+    emit("SessionStart", "\n".join(lines))
+
+
+def cmd_hook(argv):
+    try:
+        import signal
+        signal.signal(signal.SIGALRM, lambda *_: os._exit(0))
+        signal.alarm(int(float(E.get("KBPOOL_HOOK_TIMEOUT", "8"))))
+        raw = sys.stdin.read()
+        inp = json.loads(raw) if raw.strip() else {}
+        cwd = inp.get("cwd") or ""
+        if any(cwd == x or cwd.startswith(x + "/") for x in EXCLUDE_CWD) or E.get("KBPOOL_OFF"):
+            return 0
+        procs = processes()
+        if running_as_teammate(procs):
+            return 0
+        kind = argv[0] if argv else ""
+        fn = {"prompt": hook_prompt, "edit": hook_edit, "start": hook_start}.get(kind)
+        if fn:
+            fn(inp, procs)
+    except Exception as ex:          # never block the session
+        if E.get("KBPOOL_DEBUG"):
+            print("kbpool hook error: %r" % ex, file=sys.stderr)
+    return 0
+
+
+def main(argv):
+    if not argv or argv[0] in ("-h", "--help", "help"):
+        print(__doc__.strip())
+        return 0
+    cmd, rest = argv[0], argv[1:]
+    fn = {"peers": cmd_peers, "show": cmd_show, "who": cmd_who, "focus": cmd_focus, "hook": cmd_hook,
+          "index": cmd_index}.get(cmd)
+    if not fn:
+        print("unknown command %r\n\n%s" % (cmd, __doc__.strip()), file=sys.stderr)
+        return 2
+    return fn(rest)
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main(sys.argv[1:]))
+    except BrokenPipeError:
+        sys.exit(0)

@@ -1,0 +1,412 @@
+# CARD.yml — Character
+#
+# SNIFFABLE INTERFACE — see SKILL.md for full documentation
+# "Characters are BODIES. They have location, inventory, mortality."
+
+id: character
+name: "Character"
+type: skill
+tags: [entity, game]
+emoji: 🧑
+tier: 1
+tagline: "Characters are BODIES. Personas are COSTUMES."
+
+description: |
+  The foundational pattern for any entity that has a location,
+  inventory, and relationships. Players, NPCs, creatures, bots —
+  all are characters.
+  
+  Characters are BODIES (actors). Personas are COSTUMES (roles).
+
+# FILES INDEX — Activate together for full context
+
+files:
+  docs:
+    - SKILL.md              # Full protocol documentation
+    - README.md             # Human landing page
+    - ETHICS.md             # Body / patron-mascot / memorial dimension
+    - CHARACTER.yml         # The prototype character every CHARACTER.yml inherits; its schema: key is the character schema
+  ethics:
+    - ETHICS.md
+    - skills/soul/ETHICS.md
+    - skills/mind/ETHICS.md
+    - skills/representation-ethics/
+    - skills/incarnation/
+  see_also:
+    - skills/soul           # Continuity body — location + inventory + minds[]
+    - skills/mind           # Resident agency (well / cup / organelle)
+    - skills/inventory      # Full inventory protocol
+    - skills/persona        # Identity layers
+    - skills/buff           # Temporary effects
+    - skills/mind-mirror    # Personality modeling (organelle schema)
+    - skills/incarnation    # Ethical character creation
+    - skills/representation-ethics  # Consent + patron-mascot
+    - skills/soul/ETHICS.md
+    - skills/mind/ETHICS.md
+    - skills/soul-city/SOUL-MODEL.md  # Bootstrap world + worked examples
+
+# K-LINES
+
+k_lines:
+  activates:
+    - CHARACTER
+    - PLAYER-CHARACTER
+    - NPC
+    - COMPANION
+    - INVENTORY
+    # Patron-Mascot Stack (for characters based on real people)
+    - PATRON-MASCOT-STACK    # When character inherits from real person
+    - MASCOT-QUOTES-PATRON   # Mascot cites patron's wisdom
+  related:
+    - { ref: soul, relation: "continuity body a character may be or host" }
+    - { ref: mind, relation: "resident agencies under a soul" }
+    - { ref: persona, relation: "identity layers / costumes" }
+    - { ref: buff, relation: "temporary effects" }
+    - { ref: room, relation: "where characters exist; framing inherits" }
+    - { ref: incarnation, relation: "grant soul+minds; architecture authorship; exit" }
+    - { ref: representation-ethics, relation: "consent + patron-mascot stack" }
+
+# INVOKE WHEN
+
+invoke_when:
+  - "Create new entity that moves and acts"
+  - "Manage character inventory"
+  - "Move character between locations"
+  - "Track character relationships"
+  - "Need multiple dispatch for interactions"
+
+# METHODS — CREATE is the skill's own. The rest are what every character can do,
+# copied from the prototype CHARACTER.yml.
+
+methods:
+  CREATE:         { signature: "CREATE [name] (archetype) (home)", description: "write a CHARACTER.yml stating what differs from the prototype" }
+  STATUS:         { signature: "STATUS [character]" }
+  MOVE:           { signature: "MOVE [character] TO [destination]", description: "change location; the file stays home" }
+  TAKE:           { signature: "TAKE [item]" }
+  DROP:           { signature: "DROP [item] (WHERE [location])" }
+  WEAR:           { signature: "WEAR [persona]", note: "put on identity layer" }
+  REMOVE-PERSONA: { signature: "REMOVE-PERSONA" }
+  RELATE:         { signature: "RELATE TO [other] AS [feeling]" }
+  SNIFF:          { signature: "SNIFF [target]", dispatch: true }
+  LICK:           { signature: "LICK [target]", dispatch: true }
+  GREET:          { signature: "GREET [target]", dispatch: true }
+  CUDDLE:         { signature: "CUDDLE [targets]", dispatch: true }
+
+# ADVERTISEMENTS
+
+advertisements:
+  CREATE-CHARACTER:
+    score: 90
+    score_if: "Need a new entity that moves and acts"
+    
+  MANAGE-INVENTORY:
+    score: 85
+    score_if: "Pick up, drop, or use items"
+    
+  CHANGE-PERSONA:
+    score: 80
+    score_if: "Wear or remove an identity layer"
+    
+  INTER-CHARACTER:
+    score: 85
+    score_if: "Interaction between characters (sniff, greet, etc.)"
+
+# CHARACTER TYPES
+
+types:
+  player:    "Controlled by human via chat"
+  npc:       "Controlled by DM, responds when addressed"
+  companion: "Follows player, has own personality"
+  bot:       "Autonomous via action queue"
+  agent:     "LLM with own goals and initiative"
+  logistic-bot: "Factorio-style carrier"
+
+# STATE
+
+state:
+  own: [name, description, home, location]   # what each character states
+  inherited: CHARACTER.yml                    # type, inventory, relationships, buffs, sims, mind_mirror, methods
+  ownership: |
+    CHARACTER.yml is CANONICAL for:
+    location, inventory, gold, sims, mind_mirror, relationships
+    ADVENTURE.yml may mirror for convenience. CHARACTER.yml wins on conflict.
+  sims: |
+    sims: maps 1:1 to SimObliterator's person_data. BEAM UP (Sims -> MOOLLM) fills it from a
+    save; BEAM DOWN writes it back; mind_mirror stays in MOOLLM. Defaults and ranges are in
+    the prototype CHARACTER.yml.
+  mind_mirror: |
+    Flat, never nested under planes; 0..7; a character lists only the properties that shape
+    it, with comments as its inner voice. Registry: skills/mind-mirror/CARD.yml.
+
+# CORE AND LAYERS — one being, one layer per purpose and repo; each layer carries the core.
+# Canonical: the schema: key of CHARACTER.yml. SKILL.md § Layers.
+
+core_keys:
+  id: "directory name by default; the same in every layer"
+  name: "required in every layer"
+  real_being: "default false if status is fictional or layer is adventure, cast or prototype; true otherwise, including no layer"
+  status: "living | deceased | fictional, a life fact; omitted: fictional for a non-real being, else unknown and treated as living"
+  born: "date at the sources' precision; died likewise, only when deceased"
+  signifier: "👤 living or unknown · 🕯️ deceased · 🎭 fictional · 🤖 robot or AI; topical emoji go in emoji:"
+  type: "the being's kind (person, animal, robot, ai_agent, a species) or role in play; default character"
+  layer: "adventure | prototype | biography | profile | invitation | memorial | dream_guest | cast | audience | page; default from the file's location"
+  representation:
+    authored_by: "who wrote it; the being's own id = self-authored; omitted: unattributed (a lint finding)"
+    public_figure: "bool; omitted: unknown, treated as private (the stricter rule)"
+    consent: "{state, scope, date, evidence, note}; state not_asked | asked | granted | declined | revoked | unverified; default not_asked; granted needs evidence"
+    governed_by: "default skills/real-being/ and skills/representation-ethics/ for a real being"
+    rule: "computed, never stored: memorial (deceased) > self_authored > consented > public_figure > private; skills/representation-ethics/REPRESENTATION.yml"
+  safe_defaults: "every omitted value errs toward caution for a real person; a real person in a fictional layer states real_being: true"
+
+layer_relations:
+  inherits: "lookup: slots this layer lacks come from that layer (SCHEMA.md Parents)"
+  derived_from: "authoring: [{ref, transform, copies}]; the cross-layer lint checks the copies agree; not lookup"
+  layers: "navigation: {layer: ref or [refs]} to the being's other layers; linted against disk; not lookup"
+  relationships: "map id → {type, narrative}; relationship: is prose about this layer's tie to its author or show"
+  refs: "across repos: moollm://github/<owner>/<repo>/<path>, resolved to a sibling checkout or a GitHub URL"
+  consent_is_a_record: "representation.consent records asking the being, for the portrayal and the invitation alike; invitation.status is a work status"
+  aliases:
+    representation.consent: [invitation.consent]
+    inherits: [character_ref, moollm_source, wwsff_local, canonical_soul, prototype_ref, canonical_home, moollm_home]
+    derived_from: [upstream]
+    layers: [menagerie, profile_home, wwsff_overlay.audience_fork]
+    representation.governed_by: [protocol]
+    relationships: [connections, friends]
+    flat: [character]   # the envelope
+
+# CHARACTER LAYER OVERLAYS — Private extensions to public characters
+
+
+character_layers:
+  
+  concept: |
+    Characters can exist as OVERLAY TREES across multiple repositories.
+    A public character can be extended by private layers that add
+    sensitive content while inheriting all public traits.
+    
+  visibility:
+    rule: "One-way inheritance: private sees public, public cannot see private"
+    public_layer: "Shareable, forkable; inherits nothing private; may name a private layer in derived_from or layers by ref only"
+    private_layer: "Extends via inherits:, adds personal/sensitive content"
+    
+  declaration:
+    principle: "Both layers declare their relationship in CHARACTER.yml"
+    
+    public_declares: |
+      # In public CHARACTER.yml header:
+      # EXTENSIBILITY NOTE:
+      # This character can be extended with private layers via inheritance.
+      # Private layers can add personal details while inheriting public traits.
+      
+    private_declares: |
+      # In private CHARACTER.yml:
+      inherits:
+        - moollm://path/to/public/character/
+        
+  precedence:
+    principle: "Negotiate precedence per-field in metadata"
+    
+    fields: |
+      Each field can declare its precedence:
+      - public_wins: public layer is canonical (e.g., name, id)
+      - private_wins: private layer overrides (e.g., real_address)
+      - merge: combine both (e.g., inventory, relationships)
+      - private_only: only exists in private (e.g., sensitive_history)
+      
+    example: |
+      private:
+        precedence:
+          name: public_wins       # Keep public name
+          location: private_wins  # Real location is private
+          inventory: merge        # Combine both inventories
+          home_address: private_only  # Only in private layer
+          
+  resolution:
+    success: "Layers merge according to declared precedence"
+    conflict: |
+      If declarations conflict or are missing:
+      - MOOLLM warns about unresolved precedence
+      - Conservative default: public_wins for shared fields
+      - Private-only fields always accepted
+      
+    validation: |
+      On load, verify:
+      1. Public layer exists at declared inherits: path
+      2. Private precedence declarations are complete
+      3. No circular inheritance
+      4. Public layer doesn't reference private (blocked)
+      
+  use_cases:
+    - "Real people with public persona + private details"
+    - "NPCs with public stats + GM-only secrets"
+    - "Shared characters with user-specific customizations"
+    - "Test characters with production + dev variants"
+
+
+# PERSONAS — Society of Mind Internal Actors
+
+#
+# "We need many interacting personas inside our head!" — Minsky
+#
+# Personas are NOT just costumes. They are INTERNAL ACTORS that:
+# - Plug in and PLAY OFF each other
+# - Execute protocols and SOUL CHATS between each other
+# - Form a Society of Mind inside one character
+#
+# See: skills/persona/ for full protocol
+
+personas_society:
+  
+  minsky_insight: |
+    Marvin Minsky's "Society of Mind" says intelligence emerges from
+    many simple agents interacting. A character's mind works the same way:
+    multiple personas inside, each with their own voice, skills, goals,
+    playing off each other, negotiating, sometimes conflicting.
+    
+    This ISN'T multiple personality disorder — it's how minds WORK.
+    The programmer persona, the parent persona, the artist persona,
+    the critic persona — all active, all interacting.
+    
+  what_personas_are:
+    not_just_costumes: "Personas are internal ACTORS, not masks"
+    internal_agents: "Each persona has voice, skills, methods, goals"
+    interactive: "Personas TALK TO EACH OTHER inside the character"
+    modulated: "Each persona individually tuned and transformed"
+    composable: "Personas plug in, combine, play off each other"
+    
+  character_contains:
+    principle: "A character contains a SET of active personas"
+    
+    structure: |
+      personas:
+        active:
+          - id: programmer
+            source: personas/programmer
+            modulation: { intensity: 0.8, voice_weight: 0.6 }
+          - id: rabbit
+            source: personas/rabbit-form
+            modulation: { intensity: 0.4, instinct_weight: 0.3 }
+          - id: mentor
+            source: personas/wise-elder
+            modulation: { intensity: 0.5, patience: 0.9 }
+            
+  persona_interactions:
+    soul_chats: |
+      Personas can have INTERNAL DIALOGUES:
+      
+      [programmer]: "We should refactor this properly."
+      [rabbit]: "But the carrots are RIGHT THERE."
+      [mentor]: "Perhaps we can do both — refactor, then snack."
+      
+    protocol_execution: |
+      Personas execute protocols between each other:
+      - NEGOTIATE: personas debate a decision
+      - DEFER: one persona yields to another
+      - AMPLIFY: personas reinforce each other
+      - CONFLICT: personas disagree (creates tension/drama)
+      
+    emergence: |
+      The character's behavior EMERGES from persona interactions.
+      No single persona is "in charge" — they form a society.
+      
+  vs_character_overlay:
+    overlay: |
+      HEAVY: Full character layered on top
+      IDENTITY-LEVEL: Extends who you ARE
+      RISKY: Can cause "issues" (identity conflicts, confusion)
+      USE CASE: Private shadow of public character
+      
+    persona: |
+      LIGHT: Plug-in actors inside the character
+      ROLE-LEVEL: What you DO, how you THINK
+      SAFE: Designed to coexist and interact
+      USE CASE: Internal society of mind
+      
+    warning: |
+      Full character overlay might cause "issues" —
+      identity conflicts, precedence problems, existential confusion.
+      
+      Personas are DESIGNED to coexist. They PLAY OFF each other.
+      That's the point.
+      
+  methods:
+    SUMMON_PERSONA: "Activate a persona in the internal society"
+    DISMISS_PERSONA: "Deactivate a persona (still available, not active)"
+    PERSONA_CHAT: "Internal dialogue between active personas"
+    MODULATE: "Adjust a persona's intensity/weight"
+    NEGOTIATE: "Personas debate internally about a decision"
+    
+  see_also:
+    - skills/persona/SKILL.md   # Full persona protocol
+    - skills/mind-mirror/       # Personality modeling
+    - skills/k-lines/           # Minsky's activation patterns
+
+# HOME VS LOCATION (brief — see SKILL.md)
+
+location_protocol:
+  home: "Directory where CHARACTER.yml lives (never moves)"
+  location: "Where character currently IS (changes during play)"
+  rule: "Update location field, don't move files"
+
+# CHARACTERS.yml RUNTIME CACHE — Where is everyone?
+
+runtime_cache:
+  file: "CHARACTERS.yml"
+  location: "Adventure root (e.g., examples/adventure-4/CHARACTERS.yml)"
+  template: "skills/adventure/templates/CHARACTERS.yml.tmpl"
+  purpose: |
+    Quick reference for all character locations without reading 52 files.
+    NOT source of truth for souls — just spatial awareness cache.
+    
+  what_it_tracks:
+    - home (character directory)
+    - location (current position)
+    - party (who they're with)
+    - doing (current activity)
+    - mood (current state)
+    - goals (what they want)
+    
+  sync_protocol: |
+    When you update a character's location:
+    1. Update CHARACTERS.yml (the cache)
+    2. Update CHARACTER.yml in their home dir (the truth)
+    
+  turning_off: |
+    Move characters from 'active' to 'inactive' to turn them off.
+    They won't be tracked, won't respond, won't cost attention.
+    
+  derived_index: |
+    by_location section shows who's where — regenerated from active list.
+
+# INVENTORY PROTOCOL — see skills/inventory/ for full protocol
+
+inventory:
+  see: skills/inventory/SKILL.md
+  item_types: [object, ref, fungible]
+  object: "Deep copy with weight/bulk"
+  ref: "Lightweight pointer (weight: 0)"
+  fungible: "Stack with count"
+  capacity: "max_weight (~40-50), max_bulk (~8-12)"
+  note: "Characters embed inventory. Full protocol in skills/inventory/"
+  
+# TOOLS
+
+tools:
+  required: [read_file, write_file, list_dir]
+  optional: []
+
+# DOCUMENTATION POINTERS
+
+documentation:
+  SKILL.md:
+    - "§ The Prototype Character"
+    - "§ Layers"
+    - "§ Home vs Location"
+    - "§ Character State Ownership"
+    - "§ Inventory Protocol (Objects vs Refs)"
+    - "§ Dispensers"
+  CHARACTER.yml: "The prototype: defaults, sims schema, methods, dispatch; schema: core keys, layers, aliases, examples"
+
+# LINEAGE
+
+lineage: [The Sims, D&D character sheets, MUD player characters]

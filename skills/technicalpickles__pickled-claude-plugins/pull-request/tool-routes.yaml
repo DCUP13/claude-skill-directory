@@ -1,0 +1,32 @@
+routes:
+  # GitHub PRs - use gh CLI instead of scraping
+  github-pr:
+    tool: WebFetch
+    pattern: "github\\.com/[^/]+/[^/]+/pull/\\d+"
+    message: |
+      Use `gh pr view <number>` for GitHub PRs.
+
+      This works for both public and private PRs and
+      provides better formatting than HTML scraping.
+
+      Consider using the git:pull-request skill for PR workflows.
+    tests:
+      - desc: "PR URL should block"
+        input:
+          tool_name: WebFetch
+          tool_input:
+            url: "https://github.com/foo/bar/pull/123"
+        expect: block
+        contains: "gh pr view"
+      - desc: "repo URL should allow"
+        input:
+          tool_name: WebFetch
+          tool_input:
+            url: "https://github.com/foo/bar"
+        expect: allow
+      - desc: "issues URL should allow"
+        input:
+          tool_name: WebFetch
+          tool_input:
+            url: "https://github.com/foo/bar/issues/123"
+        expect: allow

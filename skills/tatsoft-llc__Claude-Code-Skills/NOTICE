@@ -1,0 +1,31 @@
+Claude Code Skills
+Copyright 2026 Tatsoft LLC
+Authored by Marc Taccolini.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this work except in compliance with the License.
+You may obtain a copy of the License in the LICENSE file or at:
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+This repository is a set of Claude Code skills: instruction files that
+shape how a session runs. They carry no dependency on any particular
+codebase, language, or toolchain.
+
+Credit: version 1.0.0 of this repository included a `shared-mental-model`
+skill inspired by Matt Pocock's `grill-me` skill
+(https://github.com/mattpocock/skills), which is licensed under the MIT
+License. The mechanism was our own; the idea of having the model
+interrogate a plan before building is his. That skill was retired in
+1.1.0 and remains in the git history at tag v1.0.0, where its
+"metadata.inspired-by" credit must be retained in any redistribution of
+it.
+
+Attribution: this NOTICE file, and the per-file "metadata.author"
+credit in the skill files under skills/, must be retained in
+redistributions and derivative works, per Section 4 of the License.
+
+Every skill follows the Agent Skills specification
+(https://agentskills.io) and declares "license: Apache-2.0" in its own
+frontmatter, so a skill copied out of this repository carries its
+license with it.

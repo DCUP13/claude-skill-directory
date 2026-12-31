@@ -1,0 +1,4 @@
+interface:
+  display_name: "去染绿"
+  short_description: "参考正常帧去掉背景色污染，整帧可用直接用，否则只拼修复局部，保留时长与标记"
+  default_prompt: "使用 $meowa-green-spill-repair 修复指定动画的染绿帧：参考正常相邻帧去掉背景色污染，生成整帧可用就直接用，否则只拼修复局部，保留时长与标记，另存为待确认版本给我看。"

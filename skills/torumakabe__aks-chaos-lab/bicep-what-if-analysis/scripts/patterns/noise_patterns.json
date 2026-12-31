@@ -1,0 +1,378 @@
+{
+    "common": {
+        "readonly_patterns": [
+            "^properties\\.provisioningState$",
+            "^etag$",
+            "^id$",
+            "^name$",
+            "^type$",
+            "^systemData\\."
+        ],
+        "arm_reference_patterns": [
+            "\\[reference\\(",
+            "\\[resourceId\\(",
+            "\\[subscription\\(\\)",
+            "\\[resourceGroup\\(\\)"
+        ],
+        "custom_patterns": [
+            {
+                "pattern": "^tags\\.",
+                "description": "カスタムタグは運用ポリシーに依存するため要確認"
+            }
+        ],
+        "auto_managed_patterns": [],
+        "known_defaults": [],
+        "create_false_positive_patterns": [
+            {
+                "pattern": "^Microsoft\\.Chaos/experiments$",
+                "description": "Chaos experiments は CLI what-if で毎回 Create と報告される既知制限"
+            }
+        ]
+    },
+    "resource_types": {
+        "Microsoft.ContainerService/managedClusters": {
+            "readonly_patterns": [
+                "^powerState$",
+                "^currentKubernetesVersion$",
+                "^networkProfile\\.loadBalancerProfile\\.effectiveOutboundIPs$",
+                "^status$",
+                "^agentPoolProfiles\\.\\d+\\.status$"
+            ],
+            "auto_managed_patterns": [
+                {"pattern": "^aadProfile\\.tenantID$", "description": "Azure AD テナント ID は自動設定"},
+                {"pattern": "^identityProfile$", "description": "マネージド ID 情報は自動生成"},
+                {"pattern": "^servicePrincipalProfile$", "description": "サービスプリンシパル情報は自動設定"},
+                {"pattern": "^agentPoolProfiles\\.\\d+\\.powerState$", "description": "ノードプール電源状態は自動管理"},
+                {"pattern": "^agentPoolProfiles\\.\\d+\\.osDiskType$", "description": "OS ディスクタイプは VM サイズに基づき Azure が自動選択"},
+                {"pattern": "^agentPoolProfiles\\.\\d+\\.osDiskSizeGB$", "description": "OS ディスクサイズはエフェメラルディスク使用時に Azure が自動計算"},
+                {"pattern": "^agentPoolProfiles\\.\\d+\\.osSKU$", "description": "OS SKU は Base モードで Ubuntu がデフォルト"},
+                {"pattern": "^agentPoolProfiles\\.\\d+\\.securityProfile$", "description": "ノードセキュリティプロファイルは Azure が自動設定"},
+                {"pattern": "^agentPoolProfiles\\.\\d+\\.upgradeSettings$", "description": "アップグレード設定は Azure がデフォルト値を自動設定"},
+                {"pattern": "^agentPoolProfiles\\.\\d+\\.count$", "description": "ノード数はオートスケーラーにより動的変更"},
+                {"pattern": "^controlPlanePluginProfiles$", "description": "コントロールプレーンプラグインは自動管理"},
+                {"pattern": "^nodeProvisioningProfile$", "description": "ノードプロビジョニングは自動管理"},
+                {"pattern": "^ingressProfile\\.webAppRouting\\.nginx$", "description": "Web App Routing Nginx 設定は自動管理"},
+                {"pattern": "^ingressProfile\\.webAppRouting\\.nginx\\.mode$", "description": "Web App Routing Nginx の動作状態は Azure が自動管理"},
+                {"pattern": "^networkProfile\\.podCidrs$", "description": "Pod CIDR は Azure CNI Overlay で自動設定"},
+                {"pattern": "^networkProfile\\.serviceCidrs$", "description": "Service CIDR は自動設定"},
+                {"pattern": "^networkProfile\\.advancedNetworking\\.security\\.transitEncryption$", "description": "トランジット暗号化は自動管理"},
+                {"pattern": "^autoScalerProfile\\.skip-nodes-with-local-storage$", "description": "オートスケーラー設定は Azure が自動設定"},
+                {"pattern": "^agentPoolProfiles\\.\\d+\\.upgradeStrategy$", "description": "BlueGreen アップグレード戦略はプレビュー API 機能のため what-if が差分をノイズ出力"},
+                {"pattern": "^agentPoolProfiles\\.\\d+\\.upgradeSettingsBlueGreen$", "description": "BlueGreen アップグレード設定はプレビュー API 機能のため what-if が差分をノイズ出力"},
+                {"pattern": "^ingressProfile\\.webAppRouting\\.defaultDomain$", "description": "Web App Routing のデフォルトドメインは Azure が自動生成"},
+                {"pattern": "^networkProfile\\.advancedNetworking\\.performance$", "description": "Advanced Networking の performance 設定は advancedNetworking 有効時に Azure が自動追加"},
+                {"pattern": "^addonProfiles$", "description": "アドオンは Bicep の containerInsights 設定に基づき Azure が自動構成"},
+                {"pattern": "^securityProfile\\.defender$", "description": "Defender は Azure のデフォルトで自動有効化"},
+                {"pattern": "^securityProfile\\.imageCleaner$", "description": "イメージクリーナーは Azure のデフォルト設定"},
+                {"pattern": "^windowsProfile$", "description": "Windows プロファイルは Linux クラスターでも Azure がデフォルト設定"},
+                {"pattern": "^storageProfile$", "description": "ストレージプロファイル（CSI ドライバー）は Azure が自動設定"},
+                {"pattern": "^serviceMeshProfile$", "description": "サービスメッシュプロファイルは Bicep 未定義時に Azure が Disabled をデフォルト設定"},
+                {"pattern": "^azureMonitorProfile\\.metrics\\.controlPlane$", "description": "Managed Prometheus 有効時に Azure がコントロールプレーン scrape 設定を自動付与"},
+                {"pattern": "^healthMonitorProfile$", "description": "Health monitor profile は preview 機能で Azure が自動有効化"},
+                {"pattern": "^nodeDisruptionProfile$", "description": "Node disruption profile は Azure が自動構成"},
+                {"pattern": "^addonProfiles\\.omsagent$", "description": "omsagent アドオン設定は Container Insights 有効時に Azure が自動構成"},
+                {"pattern": "^addonProfiles\\.extensionManager$", "description": "extensionManager アドオンは AKS 拡張機能利用時に Azure が自動有効化"},
+                {"pattern": "^hostedSystemProfile$", "description": "Hosted system profile は preview API のシステムプロファイルで Azure が自動付与"}
+            ],
+            "custom_patterns": [
+                {"pattern": "^kubernetesVersion$", "description": "K8s バージョン差分。Bicep 指定の粒度（major.minor またはパッチ）と Azure が返す実際の版を比較して確認"},
+                {"pattern": "^agentPoolProfiles\\.\\d+\\.orchestratorVersion$", "description": "K8s バージョン差分。Bicep 指定の粒度（major.minor またはパッチ）と Azure が返す実際の版を比較して確認"},
+                {"pattern": "^agentPoolProfiles\\[\\d+\\]\\.orchestratorVersion$", "description": "K8s バージョン差分。Bicep 指定の粒度（major.minor またはパッチ）と Azure が返す実際の版を比較して確認"}
+            ],
+            "known_defaults": [
+                {"path": "enableRBAC", "value": true, "description": "RBAC 有効化は AKS デフォルト"},
+                {"path": "supportPlan", "value": "KubernetesOfficial", "description": "サポートプランのデフォルト値"},
+                {"path": "networkProfile.loadBalancerSku", "value": "standard", "description": "Load Balancer SKU のデフォルト"},
+                {"path": "networkProfile.ipFamilies", "value": ["IPv4"], "description": "IP ファミリーのデフォルト"},
+                {"path": "networkProfile.podLinkLocalAccess", "value": "IMDS", "description": "Pod Link Local Access のデフォルト"},
+                {"path": "autoScalerProfile.balance-similar-node-groups", "value": "false", "description": "オートスケーラーのデフォルト"},
+                {"path": "agentPoolProfiles.0.enableFIPS", "value": false, "description": "FIPS のデフォルト"},
+                {"path": "agentPoolProfiles.0.enableNodePublicIP", "value": false, "description": "ノード Public IP のデフォルト"},
+                {"path": "agentPoolProfiles.0.kubeletDiskType", "value": "OS", "description": "Kubelet ディスクタイプのデフォルト"},
+                {"path": "agentPoolProfiles.0.scaleDownMode", "value": "Delete", "description": "スケールダウンモードのデフォルト"},
+                {"path": "agentPoolProfiles.0.type", "value": "VirtualMachineScaleSets", "description": "エージェントプールタイプのデフォルト"},
+                {"path": "agentPoolProfiles.0.maxPods", "value": 250, "description": "maxPods のデフォルト（Azure CNI Overlay）"}
+            ]
+        },
+        "Microsoft.Insights/components": {
+            "readonly_patterns": [],
+            "auto_managed_patterns": [],
+            "custom_patterns": [],
+            "known_defaults": [
+                {"path": "Flow_Type", "value": "Bluefield", "description": "API 既定値として Bluefield が設定される"},
+                {"path": "Request_Source", "value": "rest", "description": "API 既定値として rest が設定される"}
+            ]
+        },
+        "Microsoft.Network/publicIPAddresses": {
+            "readonly_patterns": [
+                "^ipConfiguration$",
+                "^resourceGuid$"
+            ],
+            "auto_managed_patterns": [
+                {"pattern": "^ddosSettings$", "description": "DDoS 設定は Azure 自動管理"},
+                {"pattern": "^ipTags$", "description": "IP タグは Bicep 未指定時に Azure が空配列を設定"}
+            ],
+            "custom_patterns": [],
+            "known_defaults": [
+                {"path": "sku.tier", "value": "Regional", "description": "SKU tier のデフォルト"}
+            ]
+        },
+        "Microsoft.Network/virtualNetworks": {
+            "readonly_patterns": [
+                "^resourceGuid$"
+            ],
+            "auto_managed_patterns": [
+                {"pattern": "^privateEndpointVNetPolicies$", "description": "Private Endpoint ポリシーは Azure のデフォルト設定"}
+            ],
+            "custom_patterns": [
+                {"pattern": "^subnets\\..*\\.properties\\.networkSecurityGroup$", "description": "Subnet の NSG は Bicep 定義と照合が必要（ドリフトの可能性）"}
+            ],
+            "known_defaults": []
+        },
+        "Microsoft.Cache/redisEnterprise": {
+            "readonly_patterns": [
+                "^redundancyMode$"
+            ],
+            "auto_managed_patterns": [],
+            "custom_patterns": [],
+            "known_defaults": []
+        },
+        "Microsoft.ContainerRegistry/registries": {
+            "readonly_patterns": [],
+            "auto_managed_patterns": [
+                {"pattern": "^roleAssignmentMode$", "description": "ロール割り当てモードは Azure が自動設定（LegacyRegistryPermissions）"},
+                {"pattern": "^networkRuleBypassAllowedForTasks$", "description": "ACR タスクのネットワークバイパス設定は Azure 内部管理（Bicep スキーマ外）"}
+            ],
+            "custom_patterns": [],
+            "known_defaults": []
+        },
+        "Microsoft.Chaos/experiments": {
+            "readonly_patterns": [],
+            "auto_managed_patterns": [
+                {"pattern": "^identity\\.principalId$", "description": "SystemAssigned ID のプリンシパル ID は Azure が自動生成"},
+                {"pattern": "^identity\\.tenantId$", "description": "SystemAssigned ID のテナント ID は Azure が自動設定"},
+                {"pattern": "^tags$", "description": "Chaos experiments のタグは azd/Azure Policy による自動付与でノイズ出力される"},
+                {"pattern": "^steps\\.\\d+\\.branches\\.\\d+\\.actions\\.\\d+\\.parameters\\.\\d+\\.value$", "description": "Chaos Mesh JSON スペックは string() シリアライゼーション差異（キー順序・空白）でノイズ出力"}
+            ],
+            "custom_patterns": [],
+            "known_defaults": []
+        },
+        "Microsoft.Network/virtualNetworks/subnets/providers/roleAssignments": {
+            "readonly_patterns": [],
+            "auto_managed_patterns": [
+                {"pattern": "^principalId$", "description": "マネージド ID の principalId は reference() 解決時に what-if がノイズ検出"},
+                {"pattern": "^principalType$", "description": "principalType は ARM what-if が null と指定値の差分をノイズ検出"}
+            ],
+            "custom_patterns": [],
+            "known_defaults": []
+        },
+        "Microsoft.Management/serviceGroups/providers/slis": {
+            "readonly_patterns": [
+                "^destinationMetrics$",
+                "^executionState$",
+                "^streamingRuleId$",
+                "^streamingRuleLastUpdatedTimestamp$"
+            ],
+            "auto_managed_patterns": [],
+            "custom_patterns": [
+                {"pattern": "^sliProperties\\.(goodSignals|totalSignals)\\.signalSources\\.\\d+\\.temporalAggregation\\.windowSizeMinutes$", "description": "SLI の集計ウィンドウは Resource Provider の GET 応答で省略されるため要確認"}
+            ],
+            "known_defaults": []
+        },
+        "Microsoft.Cache/redisEnterprise/providers/serviceGroupMember": {
+            "readonly_patterns": ["^metadata$", "^originInformation$", "^sourceId$"],
+            "auto_managed_patterns": [], "custom_patterns": [], "known_defaults": []
+        },
+        "Microsoft.ContainerRegistry/registries/providers/serviceGroupMember": {
+            "readonly_patterns": ["^metadata$", "^originInformation$", "^sourceId$"],
+            "auto_managed_patterns": [], "custom_patterns": [], "known_defaults": []
+        },
+        "Microsoft.ContainerService/managedClusters/providers/serviceGroupMember": {
+            "readonly_patterns": ["^metadata$", "^originInformation$", "^sourceId$"],
+            "auto_managed_patterns": [], "custom_patterns": [], "known_defaults": []
+        },
+        "Microsoft.ContainerService/managedClusters/providers/extensions": {
+            "readonly_patterns": [],
+            "auto_managed_patterns": [
+                {"pattern": "^aksAssignedIdentity$", "description": "AKS 拡張機能の割り当て ID は Azure が自動管理"},
+                {"pattern": "^extensionState$", "description": "AKS 拡張機能の状態は Azure が自動管理"},
+                {"pattern": "^managementDetails$", "description": "AKS 拡張機能の管理メタデータは Azure が自動設定"}
+            ],
+            "custom_patterns": [
+                {"pattern": "^autoUpgradeMode$", "description": "AKS 拡張機能の自動アップグレードモードは設定値の確認が必要"},
+                {"pattern": "^scope$", "description": "AKS 拡張機能のスコープは既定値との照合が必要"}
+            ],
+            "known_defaults": []
+        },
+        "Microsoft.Insights/components/providers/serviceGroupMember": {
+            "readonly_patterns": ["^metadata$", "^originInformation$", "^sourceId$"],
+            "auto_managed_patterns": [], "custom_patterns": [], "known_defaults": []
+        },
+        "Microsoft.Monitor/accounts/providers/serviceGroupMember": {
+            "readonly_patterns": ["^metadata$", "^originInformation$", "^sourceId$"],
+            "auto_managed_patterns": [], "custom_patterns": [], "known_defaults": []
+        },
+        "Microsoft.OperationalInsights/workspaces/providers/serviceGroupMember": {
+            "readonly_patterns": ["^metadata$", "^originInformation$", "^sourceId$"],
+            "auto_managed_patterns": [], "custom_patterns": [], "known_defaults": []
+        },
+        "Microsoft.Cache/redisEnterprise/databases": {
+            "readonly_patterns": [],
+            "auto_managed_patterns": [
+                {"pattern": "^redisVersion$", "description": "Redis エンジンバージョンは Azure が自動採用する最新マイナーで上書きされる"}
+            ],
+            "custom_patterns": [], "known_defaults": []
+        },
+        "Microsoft.ContainerService/fleets": {
+            "readonly_patterns": [],
+            "auto_managed_patterns": [], "custom_patterns": [], "known_defaults": []
+        },
+        "Microsoft.ContainerService/fleets/autoUpgradeProfiles": {
+            "readonly_patterns": ["^autoUpgradeProfileStatus$"],
+            "auto_managed_patterns": [
+                {"pattern": "^longTermSupport$", "description": "longTermSupport は Bicep 未指定時に Azure が false をデフォルト設定"}
+            ],
+            "custom_patterns": [], "known_defaults": []
+        },
+        "Microsoft.ContainerService/fleets/members": {
+            "readonly_patterns": ["^status$"],
+            "auto_managed_patterns": [
+                {"pattern": "^labels$", "description": "Fleet member labels は Bicep 未指定時に Azure が null を設定"}
+            ],
+            "custom_patterns": [], "known_defaults": []
+        },
+        "Microsoft.ContainerService/fleets/updateStrategies": {
+            "readonly_patterns": [],
+            "auto_managed_patterns": [
+                {"pattern": "^strategy\\.stages\\.\\d+\\.afterStageWaitInSeconds$", "description": "afterStageWaitInSeconds は Bicep 未指定時に Azure が 0 をデフォルト設定"}
+            ],
+            "custom_patterns": [], "known_defaults": []
+        },
+        "Microsoft.ManagedIdentity/userAssignedIdentities": {
+            "readonly_patterns": [],
+            "auto_managed_patterns": [], "custom_patterns": [], "known_defaults": []
+        },
+        "Microsoft.Monitor/accounts": {
+            "readonly_patterns": [],
+            "auto_managed_patterns": [], "custom_patterns": [], "known_defaults": []
+        },
+        "Microsoft.Insights/dataCollectionEndpoints": {
+            "readonly_patterns": [],
+            "auto_managed_patterns": [], "custom_patterns": [], "known_defaults": []
+        },
+        "Microsoft.Network/privateDnsZones/virtualNetworkLinks": {
+            "readonly_patterns": [],
+            "auto_managed_patterns": [
+                {"pattern": "^resolutionPolicy$", "description": "resolutionPolicy は Bicep 未指定時に Azure が Default を自動設定"}
+            ],
+            "custom_patterns": [], "known_defaults": []
+        },
+        "Microsoft.Network/privateEndpoints/privateDnsZoneGroups": {
+            "readonly_patterns": [],
+            "auto_managed_patterns": [], "custom_patterns": [], "known_defaults": []
+        },
+        "Microsoft.OperationalInsights/workspaces/tables": {
+            "readonly_patterns": [],
+            "auto_managed_patterns": [
+                {"pattern": "^retentionInDays$", "description": "テーブル retention は workspace の既定値を Azure が自動継承"},
+                {"pattern": "^totalRetentionInDays$", "description": "総 retention は workspace の既定値を Azure が自動継承"}
+            ],
+            "custom_patterns": [], "known_defaults": []
+        },
+        "Microsoft.Authorization/roleAssignments": {
+            "readonly_patterns": [],
+            "auto_managed_patterns": [
+                {"pattern": "^principalId$", "description": "マネージド ID の principalId は reference() 解決時に what-if がノイズ検出"},
+                {"pattern": "^principalType$", "description": "principalType は ARM what-if が null と指定値の差分をノイズ検出"}
+            ],
+            "custom_patterns": [], "known_defaults": []
+        },
+        "Microsoft.Insights/diagnosticSettings": {
+            "readonly_patterns": [],
+            "auto_managed_patterns": [
+                {"pattern": "^logs\\.\\d+$", "description": "AKS 旧スキーマで Azure が自動付与した追加 category (kube-audit/fleet-member-*/karpenter-events 等) は enabled=false 状態でノイズ"},
+                {"pattern": "^logs\\.\\d+\\.retentionPolicy\\.days$", "description": "retentionPolicy.days は deprecated フィールドで Azure が 0 を自動付与"},
+                {"pattern": "^metrics$", "description": "Bicep 未指定の metrics ブロックは Azure が AllMetrics(enabled=false) を自動付与"}
+            ],
+            "custom_patterns": [], "known_defaults": []
+        },
+        "Microsoft.ContainerService/managedClusters/providers/diagnosticSettings": {
+            "readonly_patterns": [],
+            "auto_managed_patterns": [
+                {"pattern": "^logs\\.\\d+$", "description": "AKS 旧スキーマで Azure が自動付与した追加 category (kube-audit/fleet-member-*/karpenter-events 等) は enabled=false 状態でノイズ"},
+                {"pattern": "^logs\\.\\d+\\.retentionPolicy\\.days$", "description": "retentionPolicy.days は deprecated フィールドで Azure が 0 を自動付与"},
+                {"pattern": "^metrics$", "description": "Bicep 未指定の metrics ブロックは Azure が AllMetrics(enabled=false) を自動付与"}
+            ],
+            "custom_patterns": [], "known_defaults": []
+        },
+        "Microsoft.Insights/scheduledQueryRules": {
+            "readonly_patterns": [],
+            "auto_managed_patterns": [
+                {"pattern": "^windowSize$", "description": "ISO8601 (PT60M) と TimeSpan (01:00:00) の表記差で what-if がノイズ検出（値は等価）"}
+            ],
+            "custom_patterns": [], "known_defaults": []
+        },
+        "Microsoft.Insights/dataCollectionRuleAssociations": {
+            "readonly_patterns": [],
+            "auto_managed_patterns": [
+                {"pattern": "^dataCollectionRuleId$", "description": "App Insights managed DCR ID は reference() 解決時に what-if がノイズ検出（要 drift 照合）"}
+            ],
+            "custom_patterns": [], "known_defaults": []
+        },
+        "Microsoft.ContainerService/managedClusters/providers/dataCollectionRuleAssociations": {
+            "readonly_patterns": [],
+            "auto_managed_patterns": [
+                {"pattern": "^dataCollectionRuleId$", "description": "App Insights managed DCR ID は reference() 解決時に what-if がノイズ検出（要 drift 照合）"}
+            ],
+            "custom_patterns": [], "known_defaults": []
+        },
+        "Microsoft.Insights/dataCollectionRules/providers/roleAssignments": {
+            "readonly_patterns": [],
+            "auto_managed_patterns": [
+                {"pattern": "^principalId$", "description": "マネージド ID の principalId は reference() 解決時に what-if がノイズ検出"},
+                {"pattern": "^principalType$", "description": "principalType は ARM what-if が null と指定値の差分をノイズ検出"}
+            ],
+            "custom_patterns": [], "known_defaults": []
+        },
+        "Microsoft.Monitor/accounts/providers/roleAssignments": {
+            "readonly_patterns": [],
+            "auto_managed_patterns": [
+                {"pattern": "^principalId$", "description": "マネージド ID の principalId は reference() 解決時に what-if がノイズ検出"},
+                {"pattern": "^principalType$", "description": "principalType は ARM what-if が null と指定値の差分をノイズ検出"}
+            ],
+            "custom_patterns": [], "known_defaults": []
+        },
+        "Microsoft.Storage/storageAccounts/providers/roleAssignments": {
+            "readonly_patterns": [],
+            "auto_managed_patterns": [
+                {"pattern": "^principalId$", "description": "マネージド ID の principalId は reference() 解決時に what-if がノイズ検出"},
+                {"pattern": "^principalType$", "description": "principalType は ARM what-if が null と指定値の差分をノイズ検出"}
+            ],
+            "custom_patterns": [], "known_defaults": []
+        },
+        "Microsoft.Storage/storageAccounts/blobServices": {
+            "readonly_patterns": [],
+            "auto_managed_patterns": [
+                {"pattern": "^properties$", "description": "Blob service の properties（deleteRetentionPolicy 等）は Bicep 未指定時に Azure が既定値を自動設定"}
+            ],
+            "custom_patterns": [], "known_defaults": []
+        },
+        "Microsoft.Storage/storageAccounts/blobServices/containers": {
+            "readonly_patterns": [],
+            "auto_managed_patterns": [
+                {"pattern": "^defaultEncryptionScope$", "description": "コンテナーの既定暗号化スコープは Bicep 未指定時に Azure がアカウント暗号化キーを自動設定"},
+                {"pattern": "^denyEncryptionScopeOverride$", "description": "暗号化スコープ上書き拒否は Bicep 未指定時に Azure が false をデフォルト設定"}
+            ],
+            "custom_patterns": [], "known_defaults": []
+        },
+        "Microsoft.Web/sites": {
+            "readonly_patterns": [],
+            "auto_managed_patterns": [],
+            "custom_patterns": [],
+            "known_defaults": [
+                {"path": "siteConfig.localMySqlEnabled", "value": false, "description": "ローカル MySQL は App Service API のデフォルトで無効"},
+                {"path": "siteConfig.netFrameworkVersion", "value": "v4.6", "description": ".NET Framework バージョンは App Service API のデフォルト値"}
+            ]
+        }
+    }
+}

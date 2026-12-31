@@ -1,0 +1,16 @@
+---
+name: critique-rounds
+description: Refine a made piece in rounds, fixing the worst faults first.
+---
+
+1. Use **inspect-off-default** skill on the whole thing.
+2. Name the worst three problems. Fix only those this round.
+3. A problem that survives two tries: stop tuning it. Name the mechanism that is missing, and build that instead.
+4. Each round, reach the whole piece before polishing any part.
+5. The owner calls it done. Stop when a full round finds nothing that blocks shipping, and hand it to the owner.
+
+One check, with no rounds to run → use **inspect-off-default** skill.
+
+## Check
+
+Each round lists its three problems and their fixes. The last round lists none that block shipping.

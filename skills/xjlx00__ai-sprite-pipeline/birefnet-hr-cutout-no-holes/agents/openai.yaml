@@ -1,0 +1,4 @@
+interface:
+  display_name: "BiRefNet-HR 抠图（内部不补扣）"
+  short_description: "外侧背景照常清理，不自动补扣身体内部封闭区域，用于和默认抠图对照"
+  default_prompt: "使用 $birefnet-hr-cutout-no-holes 处理指定原片，作为默认抠图的对照，另存为单独版本给我比较。"

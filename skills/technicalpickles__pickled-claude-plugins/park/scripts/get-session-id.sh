@@ -1,0 +1,2 @@
+#!/bin/sh
+echo "${CLAUDE_CODE_SESSION_ID:-$CLAUDE_SESSION_ID}"

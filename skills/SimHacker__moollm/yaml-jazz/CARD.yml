@@ -1,0 +1,94 @@
+# CARD.yml — YAML Jazz
+#
+# Comments as semantic data — structure for LLMs, not just machines.
+# "The comments ARE the data."
+
+id: yaml-jazz
+name: "YAML Jazz"
+type: skill
+tags: [meta, design]
+emoji: 🎷
+rarity: uncommon
+
+description: |
+  Semantic YAML where comments are first-class data (Comment Oriented Programming, COP).
+  The LLM reads and interprets comments. Structure is
+  for humans AND machines AND LLMs.
+
+tools:
+  required: []
+tier: 0
+
+methods:
+  IMPROVISE:
+    description: "Create YAML Jazz structure"
+    parameters: { content: "What to structure" }
+    output: chat (YAML)
+    invoked_by: [player]
+    
+  INTERPRET:
+    description: "Read YAML Jazz semantically"
+    parameters: { yaml: "Content to interpret" }
+    output: chat (understanding)
+    invoked_by: [any]
+
+state: {}
+
+principles:
+  three-axis-accessibility: "Maximize/balance human + LLM + program access (constitution §3)"
+  comments-matter: "# Comments are semantic data — respect, round-trip, generate"
+  structure-guides: "Hierarchy implies relationship"
+  flexibility: "Accept variations, emit consistency (Postel)"
+  human-readable: "Optimize for understanding, not parsing"
+  entropy-preservation: "YAML preserves generation entropy; JSON causes collapse"
+  directories-as-advertisements: "Directory listings ARE the advertisement index"
+  big-endian-naming: "Most significant first: 2026-01-24-description.yml"
+
+constitutional:
+  principle: THREE-AXIS-ACCESSIBILITY
+  location: kernel/constitution-core.md §3
+  why_yaml_jazz: "House format — high accessibility on all three axes; comments are the shared channel"
+
+# YAML JAZZ vs JSON
+# JSON gives you data. YAML Jazz gives you data + meaning + context.
+
+yaml_vs_json:
+  what_yaml_adds:
+    - "Comments as semantic data — the WHY travels with the WHAT"
+    - "Multiline prose — formatted, readable explanations"
+    - "Git-friendly diffs — semantic changes, not character shuffles"
+  empirical: |
+    Sunil Kumar (Groundlight AI, 2025): YAML for tool calling
+    "massively improved generation entropy stability" vs JSON.
+
+example: |
+  # A character's inner conflict
+  # The LLM reads this and understands the dramatic tension
+  conflict:
+    surface: "Wants to be brave"
+    hidden: "Terrified of failure"
+    # The tension between these drives the story
+
+advertisements:
+  AMBIENT:
+    score: 85
+    scope: session
+    resolution: card-only
+    rationale: "Comments are semantic data — shapes how every YAML file is read and written in MOOLLM"
+
+  SEMANTIC-YAML:
+    score: 90
+    score_if: "Need YAML that LLMs understand deeply"
+  DESIGN-STRUCTURE:
+    score: 85
+    score_if: "Creating human+machine+LLM readable format"
+
+see_also:
+  - skills/postel        # Core — robustness principle applies
+  - skills/protocol      # Core — yaml-jazz is a protocol style
+  - skills/schema        # Schemapedia — normative layers alongside Jazz
+  - kernel/NAMING.yml    # Naming as K-lines — implicit structure
+
+examples:
+  - examples/lens-intent.yml
+  - examples/lens-validation.yml

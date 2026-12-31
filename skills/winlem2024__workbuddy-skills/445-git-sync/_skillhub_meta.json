@@ -1,0 +1,14 @@
+{
+  "slug": "git-sync",
+  "name": "git-sync",
+  "version": "2.32.0",
+  "description_zh": "全平台统一发布工具。支持 skills 和 agents 的 Gitee/GitHub/ClawHub/SkillHub/PyPI 同步与 Release 创建，LLM 驱动的文件过滤与脱敏。",
+  "category": "dev-programming",
+  "source": "community",
+  "downloads": 537,
+  "requires_api_key": false,
+  "official_url": "https://skillhub.cn/skills/git-sync",
+  "screenshot_rank": 94,
+  "sha256": "72520d8ac39a547accd98597c971b5f6def5ae5c26bc6f6111810892a4266318",
+  "imported_at": "2026-07-22"
+}

@@ -1,0 +1,933 @@
+{
+  "version": 1,
+  "generated_by": "featuremap (claude-core) - regenerate with `featuremap generate --write`; do not edit by hand",
+  "checks": [
+    {
+      "id": "check:typecheck",
+      "kind": "typecheck",
+      "run": "pnpm typecheck",
+      "script": "pnpm -r typecheck"
+    },
+    {
+      "id": "check:lint",
+      "kind": "lint",
+      "run": "pnpm lint",
+      "script": "biome check . && node tools/check-text.ts"
+    },
+    {
+      "id": "check:test",
+      "kind": "test",
+      "run": "pnpm test",
+      "script": "pnpm -r test"
+    },
+    {
+      "id": "check:build",
+      "kind": "build",
+      "run": "pnpm build",
+      "script": "pnpm --filter @cohold/web build"
+    },
+    {
+      "id": "check:verify",
+      "kind": "verify",
+      "run": "pnpm verify",
+      "script": "node verify/cli.ts"
+    }
+  ],
+  "launch": [
+    {
+      "id": "launch:dev",
+      "run": "pnpm dev",
+      "script": "pnpm --filter @cohold/web dev"
+    },
+    {
+      "id": "launch:dev:web",
+      "run": "cd web && pnpm dev",
+      "script": "next dev --port 4710"
+    }
+  ],
+  "features": [
+    {
+      "id": "api:DELETE /api/me",
+      "kind": "api",
+      "entry": "web/app/api/me/route.ts",
+      "reach": "DELETE http://localhost:$PORT/api/me",
+      "area": "me",
+      "tests": [
+        "web/scripts/mcp-smoke.ts",
+        "web/scripts/smoke.ts"
+      ]
+    },
+    {
+      "id": "api:DELETE /mcp",
+      "kind": "api",
+      "entry": "web/app/mcp/route.ts",
+      "reach": "DELETE http://localhost:$PORT/mcp",
+      "area": "mcp",
+      "tests": [
+        "web/scripts/mcp-smoke.ts",
+        "web/test/mcp-rules.test.ts",
+        "web/test/mcp.test.ts"
+      ]
+    },
+    {
+      "id": "api:GET /.well-known/oauth-authorization-server",
+      "kind": "api",
+      "entry": "web/app/.well-known/oauth-authorization-server/route.ts",
+      "reach": "GET http://localhost:$PORT/.well-known/oauth-authorization-server",
+      "area": "root",
+      "tests": [
+        "web/scripts/mcp-smoke.ts"
+      ]
+    },
+    {
+      "id": "api:GET /.well-known/oauth-protected-resource",
+      "kind": "api",
+      "entry": "web/app/.well-known/oauth-protected-resource/route.ts",
+      "reach": "GET http://localhost:$PORT/.well-known/oauth-protected-resource",
+      "area": "root",
+      "tests": [
+        "web/scripts/mcp-smoke.ts"
+      ]
+    },
+    {
+      "id": "api:GET /.well-known/oauth-protected-resource/mcp",
+      "kind": "api",
+      "entry": "web/app/.well-known/oauth-protected-resource/mcp/route.ts",
+      "reach": "GET http://localhost:$PORT/.well-known/oauth-protected-resource/mcp",
+      "area": "root",
+      "tests": [
+        "web/scripts/mcp-smoke.ts"
+      ]
+    },
+    {
+      "id": "api:GET /api/backings/[id]",
+      "kind": "api",
+      "entry": "web/app/api/backings/[id]/route.ts",
+      "reach": "GET http://localhost:$PORT/api/backings/[id]",
+      "area": "backings",
+      "tests": [
+        "web/scripts/smoke.ts"
+      ]
+    },
+    {
+      "id": "api:GET /api/cron/anchors",
+      "kind": "api",
+      "entry": "web/app/api/cron/anchors/route.ts",
+      "reach": "GET http://localhost:$PORT/api/cron/anchors",
+      "area": "cron",
+      "tests": [
+        "web/scripts/smoke.ts"
+      ]
+    },
+    {
+      "id": "api:GET /api/drafts/[id]",
+      "kind": "api",
+      "entry": "web/app/api/drafts/[id]/route.ts",
+      "reach": "GET http://localhost:$PORT/api/drafts/[id]",
+      "area": "drafts",
+      "tests": [
+        "web/scripts/smoke.ts"
+      ]
+    },
+    {
+      "id": "api:GET /api/health",
+      "kind": "api",
+      "entry": "web/app/api/health/route.ts",
+      "reach": "GET http://localhost:$PORT/api/health",
+      "area": "health",
+      "tests": [
+        "web/test/canonical.test.ts"
+      ]
+    },
+    {
+      "id": "api:GET /api/owner",
+      "kind": "api",
+      "entry": "web/app/api/owner/route.ts",
+      "reach": "GET http://localhost:$PORT/api/owner",
+      "area": "owner",
+      "tests": [
+        "web/test/ops.test.ts"
+      ]
+    },
+    {
+      "id": "api:GET /api/records/[id]",
+      "kind": "api",
+      "entry": "web/app/api/records/[id]/route.ts",
+      "reach": "GET http://localhost:$PORT/api/records/[id]",
+      "area": "records",
+      "tests": [
+        "web/scripts/mcp-smoke.ts",
+        "web/scripts/smoke.ts"
+      ]
+    },
+    {
+      "id": "api:GET /api/witness",
+      "kind": "api",
+      "entry": "web/app/api/witness/route.ts",
+      "reach": "GET http://localhost:$PORT/api/witness",
+      "area": "witness",
+      "tests": [
+        "web/scripts/smoke.ts"
+      ]
+    },
+    {
+      "id": "api:GET /apple-icon",
+      "kind": "api",
+      "entry": "web/app/apple-icon.tsx",
+      "reach": "GET http://localhost:$PORT/apple-icon",
+      "area": "apple-icon",
+      "tests": []
+    },
+    {
+      "id": "api:GET /manifest.webmanifest",
+      "kind": "api",
+      "entry": "web/app/manifest.ts",
+      "reach": "GET http://localhost:$PORT/manifest.webmanifest",
+      "area": "manifest",
+      "tests": []
+    },
+    {
+      "id": "api:GET /mcp",
+      "kind": "api",
+      "entry": "web/app/mcp/route.ts",
+      "reach": "GET http://localhost:$PORT/mcp",
+      "area": "mcp",
+      "tests": [
+        "web/scripts/mcp-smoke.ts",
+        "web/test/mcp-rules.test.ts",
+        "web/test/mcp.test.ts"
+      ]
+    },
+    {
+      "id": "api:GET /opengraph-image",
+      "kind": "api",
+      "entry": "web/app/opengraph-image.tsx",
+      "reach": "GET http://localhost:$PORT/opengraph-image",
+      "area": "opengraph-image",
+      "tests": []
+    },
+    {
+      "id": "api:GET /robots.txt",
+      "kind": "api",
+      "entry": "web/app/robots.ts",
+      "reach": "GET http://localhost:$PORT/robots.txt",
+      "area": "robots",
+      "tests": []
+    },
+    {
+      "id": "api:GET /sitemap.xml",
+      "kind": "api",
+      "entry": "web/app/sitemap.ts",
+      "reach": "GET http://localhost:$PORT/sitemap.xml",
+      "area": "sitemap",
+      "tests": [
+        "tools/site/shots.ts"
+      ]
+    },
+    {
+      "id": "api:GET /v/[slug]/badge.svg",
+      "kind": "api",
+      "entry": "web/app/v/[slug]/badge.svg/route.ts",
+      "reach": "GET http://localhost:$PORT/v/[slug]/badge.svg",
+      "area": "v",
+      "tests": []
+    },
+    {
+      "id": "api:GET /v/[slug]/bundle.json",
+      "kind": "api",
+      "entry": "web/app/v/[slug]/bundle.json/route.ts",
+      "reach": "GET http://localhost:$PORT/v/[slug]/bundle.json",
+      "area": "v",
+      "tests": []
+    },
+    {
+      "id": "api:GET /v/[slug]/opengraph-image",
+      "kind": "api",
+      "entry": "web/app/v/[slug]/opengraph-image.tsx",
+      "reach": "GET http://localhost:$PORT/v/[slug]/opengraph-image",
+      "area": "v",
+      "tests": []
+    },
+    {
+      "id": "api:OPTIONS /.well-known/oauth-authorization-server",
+      "kind": "api",
+      "entry": "web/app/.well-known/oauth-authorization-server/route.ts",
+      "reach": "OPTIONS http://localhost:$PORT/.well-known/oauth-authorization-server",
+      "area": "root",
+      "tests": [
+        "web/scripts/mcp-smoke.ts"
+      ]
+    },
+    {
+      "id": "api:OPTIONS /.well-known/oauth-protected-resource",
+      "kind": "api",
+      "entry": "web/app/.well-known/oauth-protected-resource/route.ts",
+      "reach": "OPTIONS http://localhost:$PORT/.well-known/oauth-protected-resource",
+      "area": "root",
+      "tests": [
+        "web/scripts/mcp-smoke.ts"
+      ]
+    },
+    {
+      "id": "api:OPTIONS /.well-known/oauth-protected-resource/mcp",
+      "kind": "api",
+      "entry": "web/app/.well-known/oauth-protected-resource/mcp/route.ts",
+      "reach": "OPTIONS http://localhost:$PORT/.well-known/oauth-protected-resource/mcp",
+      "area": "root",
+      "tests": [
+        "web/scripts/mcp-smoke.ts"
+      ]
+    },
+    {
+      "id": "api:OPTIONS /mcp",
+      "kind": "api",
+      "entry": "web/app/mcp/route.ts",
+      "reach": "OPTIONS http://localhost:$PORT/mcp",
+      "area": "mcp",
+      "tests": [
+        "web/scripts/mcp-smoke.ts",
+        "web/test/mcp-rules.test.ts",
+        "web/test/mcp.test.ts"
+      ]
+    },
+    {
+      "id": "api:OPTIONS /oauth/register",
+      "kind": "api",
+      "entry": "web/app/oauth/register/route.ts",
+      "reach": "OPTIONS http://localhost:$PORT/oauth/register",
+      "area": "oauth",
+      "tests": [
+        "web/scripts/mcp-smoke.ts"
+      ]
+    },
+    {
+      "id": "api:OPTIONS /oauth/revoke",
+      "kind": "api",
+      "entry": "web/app/oauth/revoke/route.ts",
+      "reach": "OPTIONS http://localhost:$PORT/oauth/revoke",
+      "area": "oauth",
+      "tests": [
+        "web/scripts/mcp-smoke.ts"
+      ]
+    },
+    {
+      "id": "api:OPTIONS /oauth/token",
+      "kind": "api",
+      "entry": "web/app/oauth/token/route.ts",
+      "reach": "OPTIONS http://localhost:$PORT/oauth/token",
+      "area": "oauth",
+      "tests": [
+        "web/scripts/mcp-smoke.ts",
+        "web/test/mcp.test.ts"
+      ]
+    },
+    {
+      "id": "api:POST /api/admin",
+      "kind": "api",
+      "entry": "web/app/api/admin/route.ts",
+      "reach": "POST http://localhost:$PORT/api/admin",
+      "area": "admin",
+      "tests": [
+        "web/scripts/mcp-smoke.ts"
+      ]
+    },
+    {
+      "id": "api:POST /api/auth/challenge",
+      "kind": "api",
+      "entry": "web/app/api/auth/challenge/route.ts",
+      "reach": "POST http://localhost:$PORT/api/auth/challenge",
+      "area": "auth",
+      "tests": [
+        "web/scripts/smoke.ts"
+      ]
+    },
+    {
+      "id": "api:POST /api/auth/code",
+      "kind": "api",
+      "entry": "web/app/api/auth/code/route.ts",
+      "reach": "POST http://localhost:$PORT/api/auth/code",
+      "area": "auth",
+      "tests": [
+        "web/scripts/mcp-smoke.ts"
+      ]
+    },
+    {
+      "id": "api:POST /api/auth/key",
+      "kind": "api",
+      "entry": "web/app/api/auth/key/route.ts",
+      "reach": "POST http://localhost:$PORT/api/auth/key",
+      "area": "auth",
+      "tests": [
+        "web/scripts/smoke.ts"
+      ]
+    },
+    {
+      "id": "api:POST /api/auth/oc",
+      "kind": "api",
+      "entry": "web/app/api/auth/oc/route.ts",
+      "reach": "POST http://localhost:$PORT/api/auth/oc",
+      "area": "auth",
+      "tests": []
+    },
+    {
+      "id": "api:POST /api/auth/oc/claim",
+      "kind": "api",
+      "entry": "web/app/api/auth/oc/claim/route.ts",
+      "reach": "POST http://localhost:$PORT/api/auth/oc/claim",
+      "area": "auth",
+      "tests": []
+    },
+    {
+      "id": "api:POST /api/auth/oc/kept",
+      "kind": "api",
+      "entry": "web/app/api/auth/oc/kept/route.ts",
+      "reach": "POST http://localhost:$PORT/api/auth/oc/kept",
+      "area": "auth",
+      "tests": []
+    },
+    {
+      "id": "api:POST /api/auth/oc/unlink",
+      "kind": "api",
+      "entry": "web/app/api/auth/oc/unlink/route.ts",
+      "reach": "POST http://localhost:$PORT/api/auth/oc/unlink",
+      "area": "auth",
+      "tests": []
+    },
+    {
+      "id": "api:POST /api/auth/signout",
+      "kind": "api",
+      "entry": "web/app/api/auth/signout/route.ts",
+      "reach": "POST http://localhost:$PORT/api/auth/signout",
+      "area": "auth",
+      "tests": []
+    },
+    {
+      "id": "api:POST /api/auth/verify",
+      "kind": "api",
+      "entry": "web/app/api/auth/verify/route.ts",
+      "reach": "POST http://localhost:$PORT/api/auth/verify",
+      "area": "auth",
+      "tests": [
+        "web/scripts/mcp-smoke.ts",
+        "web/test/quiet.test.ts"
+      ]
+    },
+    {
+      "id": "api:POST /api/backings/[id]/received",
+      "kind": "api",
+      "entry": "web/app/api/backings/[id]/received/route.ts",
+      "reach": "POST http://localhost:$PORT/api/backings/[id]/received",
+      "area": "backings",
+      "tests": []
+    },
+    {
+      "id": "api:POST /api/drafts",
+      "kind": "api",
+      "entry": "web/app/api/drafts/route.ts",
+      "reach": "POST http://localhost:$PORT/api/drafts",
+      "area": "drafts",
+      "tests": [
+        "web/scripts/smoke.ts"
+      ]
+    },
+    {
+      "id": "api:POST /api/drafts/[id]/freeze",
+      "kind": "api",
+      "entry": "web/app/api/drafts/[id]/freeze/route.ts",
+      "reach": "POST http://localhost:$PORT/api/drafts/[id]/freeze",
+      "area": "drafts",
+      "tests": []
+    },
+    {
+      "id": "api:POST /api/drafts/[id]/invite",
+      "kind": "api",
+      "entry": "web/app/api/drafts/[id]/invite/route.ts",
+      "reach": "POST http://localhost:$PORT/api/drafts/[id]/invite",
+      "area": "drafts",
+      "tests": []
+    },
+    {
+      "id": "api:POST /api/invites/accept",
+      "kind": "api",
+      "entry": "web/app/api/invites/accept/route.ts",
+      "reach": "POST http://localhost:$PORT/api/invites/accept",
+      "area": "invites",
+      "tests": [
+        "web/scripts/mcp-smoke.ts",
+        "web/scripts/smoke.ts"
+      ]
+    },
+    {
+      "id": "api:POST /api/keys",
+      "kind": "api",
+      "entry": "web/app/api/keys/route.ts",
+      "reach": "POST http://localhost:$PORT/api/keys",
+      "area": "keys",
+      "tests": [
+        "web/scripts/mcp-smoke.ts",
+        "web/scripts/smoke.ts"
+      ]
+    },
+    {
+      "id": "api:POST /api/keys/challenge",
+      "kind": "api",
+      "entry": "web/app/api/keys/challenge/route.ts",
+      "reach": "POST http://localhost:$PORT/api/keys/challenge",
+      "area": "keys",
+      "tests": [
+        "web/scripts/mcp-smoke.ts",
+        "web/scripts/smoke.ts"
+      ]
+    },
+    {
+      "id": "api:POST /api/me",
+      "kind": "api",
+      "entry": "web/app/api/me/route.ts",
+      "reach": "POST http://localhost:$PORT/api/me",
+      "area": "me",
+      "tests": [
+        "web/scripts/mcp-smoke.ts",
+        "web/scripts/smoke.ts"
+      ]
+    },
+    {
+      "id": "api:POST /api/oauth/consent",
+      "kind": "api",
+      "entry": "web/app/api/oauth/consent/route.ts",
+      "reach": "POST http://localhost:$PORT/api/oauth/consent",
+      "area": "oauth",
+      "tests": [
+        "web/scripts/mcp-smoke.ts"
+      ]
+    },
+    {
+      "id": "api:POST /api/oauth/disconnect",
+      "kind": "api",
+      "entry": "web/app/api/oauth/disconnect/route.ts",
+      "reach": "POST http://localhost:$PORT/api/oauth/disconnect",
+      "area": "oauth",
+      "tests": [
+        "web/scripts/mcp-smoke.ts"
+      ]
+    },
+    {
+      "id": "api:POST /api/owner",
+      "kind": "api",
+      "entry": "web/app/api/owner/route.ts",
+      "reach": "POST http://localhost:$PORT/api/owner",
+      "area": "owner",
+      "tests": [
+        "web/test/ops.test.ts"
+      ]
+    },
+    {
+      "id": "api:POST /api/records",
+      "kind": "api",
+      "entry": "web/app/api/records/route.ts",
+      "reach": "POST http://localhost:$PORT/api/records",
+      "area": "records",
+      "tests": [
+        "web/scripts/mcp-smoke.ts",
+        "web/scripts/smoke.ts"
+      ]
+    },
+    {
+      "id": "api:POST /api/records/[id]/stamps",
+      "kind": "api",
+      "entry": "web/app/api/records/[id]/stamps/route.ts",
+      "reach": "POST http://localhost:$PORT/api/records/[id]/stamps",
+      "area": "records",
+      "tests": []
+    },
+    {
+      "id": "api:POST /api/ventures/[slug]/backings",
+      "kind": "api",
+      "entry": "web/app/api/ventures/[slug]/backings/route.ts",
+      "reach": "POST http://localhost:$PORT/api/ventures/[slug]/backings",
+      "area": "ventures",
+      "tests": []
+    },
+    {
+      "id": "api:POST /api/ventures/[slug]/cosign",
+      "kind": "api",
+      "entry": "web/app/api/ventures/[slug]/cosign/route.ts",
+      "reach": "POST http://localhost:$PORT/api/ventures/[slug]/cosign",
+      "area": "ventures",
+      "tests": []
+    },
+    {
+      "id": "api:POST /mcp",
+      "kind": "api",
+      "entry": "web/app/mcp/route.ts",
+      "reach": "POST http://localhost:$PORT/mcp",
+      "area": "mcp",
+      "tests": [
+        "web/scripts/mcp-smoke.ts",
+        "web/test/mcp-rules.test.ts",
+        "web/test/mcp.test.ts"
+      ]
+    },
+    {
+      "id": "api:POST /oauth/register",
+      "kind": "api",
+      "entry": "web/app/oauth/register/route.ts",
+      "reach": "POST http://localhost:$PORT/oauth/register",
+      "area": "oauth",
+      "tests": [
+        "web/scripts/mcp-smoke.ts"
+      ]
+    },
+    {
+      "id": "api:POST /oauth/revoke",
+      "kind": "api",
+      "entry": "web/app/oauth/revoke/route.ts",
+      "reach": "POST http://localhost:$PORT/oauth/revoke",
+      "area": "oauth",
+      "tests": [
+        "web/scripts/mcp-smoke.ts"
+      ]
+    },
+    {
+      "id": "api:POST /oauth/token",
+      "kind": "api",
+      "entry": "web/app/oauth/token/route.ts",
+      "reach": "POST http://localhost:$PORT/oauth/token",
+      "area": "oauth",
+      "tests": [
+        "web/scripts/mcp-smoke.ts",
+        "web/test/mcp.test.ts"
+      ]
+    },
+    {
+      "id": "api:PUT /api/drafts/[id]",
+      "kind": "api",
+      "entry": "web/app/api/drafts/[id]/route.ts",
+      "reach": "PUT http://localhost:$PORT/api/drafts/[id]",
+      "area": "drafts",
+      "tests": [
+        "web/scripts/smoke.ts"
+      ]
+    },
+    {
+      "id": "api:PUT /api/ventures/[slug]/lightning",
+      "kind": "api",
+      "entry": "web/app/api/ventures/[slug]/lightning/route.ts",
+      "reach": "PUT http://localhost:$PORT/api/ventures/[slug]/lightning",
+      "area": "ventures",
+      "tests": []
+    },
+    {
+      "id": "cli:cohold-verify",
+      "kind": "cli",
+      "entry": "verify/cli.ts",
+      "reach": "cohold-verify --help",
+      "area": "cli",
+      "tests": []
+    },
+    {
+      "id": "export:@cohold/protocol",
+      "kind": "export",
+      "entry": "protocol/src/index.ts",
+      "reach": "import from '@cohold/protocol'",
+      "area": "exports",
+      "tests": []
+    },
+    {
+      "id": "job:deploy",
+      "kind": "job",
+      "entry": "tools/site/deploy.sh",
+      "reach": "VERCEL_TOKEN=... tools/site/deploy.sh",
+      "area": "ops",
+      "tests": []
+    },
+    {
+      "id": "job:flow",
+      "kind": "job",
+      "entry": "tools/site/flow.ts",
+      "reach": "node tools/site/flow.ts --url http://localhost:$PORT [--out DIR]",
+      "area": "ops",
+      "tests": []
+    },
+    {
+      "id": "job:mcp-smoke",
+      "kind": "job",
+      "entry": "web/scripts/mcp-smoke.ts",
+      "reach": "cd web && MAIL_DIR=$MAIL node scripts/mcp-smoke.ts http://localhost:$PORT \"Smoke Test MCP\"",
+      "area": "ops",
+      "tests": [
+        "web/scripts/mcp-smoke.ts"
+      ]
+    },
+    {
+      "id": "job:migrate",
+      "kind": "job",
+      "entry": "web/scripts/migrate.ts",
+      "reach": "pnpm --filter @cohold/web migrate",
+      "area": "ops",
+      "tests": []
+    },
+    {
+      "id": "job:shots",
+      "kind": "job",
+      "entry": "tools/site/shots.ts",
+      "reach": "~/.claude/claude-core/bin/heavy node tools/site/shots.ts <origin>",
+      "area": "ops",
+      "tests": []
+    },
+    {
+      "id": "job:smoke",
+      "kind": "job",
+      "entry": "web/scripts/smoke.ts",
+      "reach": "cd web && node --env-file=../.env scripts/smoke.ts http://localhost:$PORT \"Smoke Test <name>\"",
+      "area": "ops",
+      "tests": []
+    },
+    {
+      "id": "page:/",
+      "kind": "page",
+      "entry": "web/app/page.tsx",
+      "reach": "http://localhost:$PORT/",
+      "area": "home",
+      "tests": []
+    },
+    {
+      "id": "page:/admin",
+      "kind": "page",
+      "entry": "web/app/admin/page.tsx",
+      "reach": "http://localhost:$PORT/admin",
+      "area": "admin",
+      "tests": [
+        "web/scripts/mcp-smoke.ts",
+        "web/test/ops.test.ts"
+      ]
+    },
+    {
+      "id": "page:/admin/activity",
+      "kind": "page",
+      "entry": "web/app/admin/activity/page.tsx",
+      "reach": "http://localhost:$PORT/admin/activity",
+      "area": "admin",
+      "tests": []
+    },
+    {
+      "id": "page:/admin/people",
+      "kind": "page",
+      "entry": "web/app/admin/people/page.tsx",
+      "reach": "http://localhost:$PORT/admin/people",
+      "area": "admin",
+      "tests": [
+        "web/scripts/mcp-smoke.ts"
+      ]
+    },
+    {
+      "id": "page:/admin/people/[id]",
+      "kind": "page",
+      "entry": "web/app/admin/people/[id]/page.tsx",
+      "reach": "http://localhost:$PORT/admin/people/[id]",
+      "area": "admin",
+      "tests": [
+        "web/scripts/mcp-smoke.ts"
+      ]
+    },
+    {
+      "id": "page:/admin/register",
+      "kind": "page",
+      "entry": "web/app/admin/register/page.tsx",
+      "reach": "http://localhost:$PORT/admin/register",
+      "area": "admin",
+      "tests": [
+        "web/test/ops.test.ts"
+      ]
+    },
+    {
+      "id": "page:/admin/system",
+      "kind": "page",
+      "entry": "web/app/admin/system/page.tsx",
+      "reach": "http://localhost:$PORT/admin/system",
+      "area": "admin",
+      "tests": []
+    },
+    {
+      "id": "page:/admin/ventures",
+      "kind": "page",
+      "entry": "web/app/admin/ventures/page.tsx",
+      "reach": "http://localhost:$PORT/admin/ventures",
+      "area": "admin",
+      "tests": []
+    },
+    {
+      "id": "page:/connect",
+      "kind": "page",
+      "entry": "web/app/connect/page.tsx",
+      "reach": "http://localhost:$PORT/connect",
+      "area": "connect",
+      "tests": []
+    },
+    {
+      "id": "page:/drafts/[id]",
+      "kind": "page",
+      "entry": "web/app/drafts/[id]/page.tsx",
+      "reach": "http://localhost:$PORT/drafts/[id]",
+      "area": "drafts",
+      "tests": [
+        "web/scripts/smoke.ts"
+      ]
+    },
+    {
+      "id": "page:/home",
+      "kind": "page",
+      "entry": "web/app/home/page.tsx",
+      "reach": "http://localhost:$PORT/home",
+      "area": "home",
+      "tests": [
+        "web/scripts/mcp-smoke.ts",
+        "tools/site/flow.ts"
+      ]
+    },
+    {
+      "id": "page:/how",
+      "kind": "page",
+      "entry": "web/app/how/page.tsx",
+      "reach": "http://localhost:$PORT/how",
+      "area": "how",
+      "tests": []
+    },
+    {
+      "id": "page:/invite/[token]",
+      "kind": "page",
+      "entry": "web/app/invite/[token]/page.tsx",
+      "reach": "http://localhost:$PORT/invite/[token]",
+      "area": "invite",
+      "tests": [
+        "web/scripts/mcp-smoke.ts",
+        "web/scripts/smoke.ts",
+        "web/test/mail.test.ts"
+      ]
+    },
+    {
+      "id": "page:/key",
+      "kind": "page",
+      "entry": "web/app/key/page.tsx",
+      "reach": "http://localhost:$PORT/key",
+      "area": "key",
+      "tests": [
+        "web/scripts/mcp-smoke.ts",
+        "web/scripts/smoke.ts",
+        "web/test/canonical.test.ts",
+        "tools/site/flow.ts"
+      ]
+    },
+    {
+      "id": "page:/oauth/authorize",
+      "kind": "page",
+      "entry": "web/app/oauth/authorize/page.tsx",
+      "reach": "http://localhost:$PORT/oauth/authorize",
+      "area": "oauth",
+      "tests": [
+        "web/scripts/mcp-smoke.ts",
+        "web/test/mcp.test.ts"
+      ]
+    },
+    {
+      "id": "page:/pricing",
+      "kind": "page",
+      "entry": "web/app/pricing/page.tsx",
+      "reach": "http://localhost:$PORT/pricing",
+      "area": "pricing",
+      "tests": []
+    },
+    {
+      "id": "page:/privacy",
+      "kind": "page",
+      "entry": "web/app/privacy/page.tsx",
+      "reach": "http://localhost:$PORT/privacy",
+      "area": "privacy",
+      "tests": []
+    },
+    {
+      "id": "page:/r/[id]",
+      "kind": "page",
+      "entry": "web/app/r/[id]/page.tsx",
+      "reach": "http://localhost:$PORT/r/[id]",
+      "area": "r",
+      "tests": []
+    },
+    {
+      "id": "page:/signin",
+      "kind": "page",
+      "entry": "web/app/signin/page.tsx",
+      "reach": "http://localhost:$PORT/signin",
+      "area": "signin",
+      "tests": [
+        "web/scripts/mcp-smoke.ts",
+        "web/test/canonical.test.ts",
+        "web/test/mcp.test.ts",
+        "web/test/tracker.test.ts",
+        "tools/site/flow.ts",
+        "tools/site/shots.ts"
+      ]
+    },
+    {
+      "id": "page:/terms",
+      "kind": "page",
+      "entry": "web/app/terms/page.tsx",
+      "reach": "http://localhost:$PORT/terms",
+      "area": "terms",
+      "tests": []
+    },
+    {
+      "id": "page:/v/[slug]",
+      "kind": "page",
+      "entry": "web/app/v/[slug]/page.tsx",
+      "reach": "http://localhost:$PORT/v/[slug]",
+      "area": "v",
+      "tests": []
+    },
+    {
+      "id": "page:/v/[slug]/act",
+      "kind": "page",
+      "entry": "web/app/v/[slug]/act/page.tsx",
+      "reach": "http://localhost:$PORT/v/[slug]/act",
+      "area": "v",
+      "tests": []
+    },
+    {
+      "id": "page:/v/[slug]/p/[pid]",
+      "kind": "page",
+      "entry": "web/app/v/[slug]/p/[pid]/page.tsx",
+      "reach": "http://localhost:$PORT/v/[slug]/p/[pid]",
+      "area": "v",
+      "tests": []
+    },
+    {
+      "id": "page:/v/[slug]/propose",
+      "kind": "page",
+      "entry": "web/app/v/[slug]/propose/page.tsx",
+      "reach": "http://localhost:$PORT/v/[slug]/propose",
+      "area": "v",
+      "tests": []
+    },
+    {
+      "id": "page:/ventures",
+      "kind": "page",
+      "entry": "web/app/ventures/page.tsx",
+      "reach": "http://localhost:$PORT/ventures",
+      "area": "ventures",
+      "tests": [
+        "web/scripts/smoke.ts"
+      ]
+    },
+    {
+      "id": "page:/verify",
+      "kind": "page",
+      "entry": "web/app/verify/page.tsx",
+      "reach": "http://localhost:$PORT/verify",
+      "area": "verify",
+      "tests": [
+        "web/scripts/mcp-smoke.ts",
+        "web/test/quiet.test.ts",
+        "tools/site/flow.ts"
+      ]
+    }
+  ]
+}

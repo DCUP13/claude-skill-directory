@@ -1,0 +1,85 @@
+"""XScrapy 配置模板"""
+
+# 电商模板
+ECOMMERCE_TEMPLATE = {
+    "name": "ecommerce",
+    "description": "电商产品详情页",
+    "spider_type": "universal",
+    "page_type": "product",
+    "render_mode": "auto",
+    "suggested_fields": [
+        "title", "price", "currency", "brand", "category",
+        "rating", "review_count", "in_stock", "images", "specs",
+        "seller", "sku", "url", "domain", "description"
+    ],
+}
+
+# 新闻模板
+NEWS_TEMPLATE = {
+    "name": "news",
+    "description": "新闻/博客文章",
+    "spider_type": "universal",
+    "page_type": "article",
+    "render_mode": "auto",
+    "suggested_fields": [
+        "title", "author", "published_date", "article_body",
+        "tags", "word_count", "language", "images", "category",
+        "url", "domain", "keywords", "description"
+    ],
+}
+
+# 社交媒体模板
+SOCIAL_TEMPLATE = {
+    "name": "social",
+    "description": "社交媒体帖子/动态",
+    "spider_type": "universal",
+    "page_type": "unknown",
+    "render_mode": "auto",
+    "suggested_fields": [
+        "title", "author", "published_date", "body_text",
+        "likes", "shares", "comments_count", "images",
+        "url", "domain", "description"
+    ],
+}
+
+# 论坛模板
+FORUM_TEMPLATE = {
+    "name": "forum",
+    "description": "论坛/BBS帖子及回复",
+    "spider_type": "detail",
+    "page_type": "forum",
+    "render_mode": "auto",
+    "suggested_fields": [
+        "title", "author", "published_date", "body_text",
+        "comments", "related_items", "breadcrumbs",
+        "url", "domain", "description"
+    ],
+}
+
+# 文档模板
+DOCS_TEMPLATE = {
+    "name": "docs",
+    "description": "技术文档/API文档",
+    "spider_type": "universal",
+    "page_type": "document",
+    "render_mode": "auto",
+    "suggested_fields": [
+        "title", "body_text", "sections", "code_blocks",
+        "internal_links", "last_updated", "version",
+        "url", "domain", "description"
+    ],
+}
+
+# 列表模板
+LISTING_TEMPLATE = {
+    "name": "listing",
+    "description": "搜索结果/列表页",
+    "spider_type": "list",
+    "page_type": "listing",
+    "render_mode": "auto",
+    "list_selector": None,  # 自动检测
+    "suggested_fields": [
+        "items_preview", "total_results", "url", "domain",
+        "description"
+    ],
+}

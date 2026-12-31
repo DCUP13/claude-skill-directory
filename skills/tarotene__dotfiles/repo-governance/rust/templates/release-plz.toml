@@ -1,0 +1,56 @@
+[workspace]
+# crates.io への publish は opt-in。播いた直後は false のままにする。
+#
+# Trusted Publishing は crate が既に crates.io に存在することを要求するので
+# (reference/manual-steps.md「First publish (bootstrap — one time per
+# crate)」)、まだ存在しない crate を publish 可能なまま播くと、release job が
+# 毎回失敗し続ける。CI job が緑だとこの失敗は一覧で埋もれる
+# (tarotene/dotfiles#659 の実例: 失敗に気づくまで 2 日)。
+#
+# ADJUST: crates.io で配布するリポジトリでは、(1) manual-steps.md の bootstrap
+# publish を済ませ、(2) Trusted Publishing を登録してから、この行を消す
+# (既定の true に戻る)。publish しないリポジトリではこの行をそのまま残す —
+# release-plz は publish = false でも git tag と GitHub Release を作る
+# (release-plz docs "Configuration" https://release-plz.dev/docs/config、
+# 取得 2026-10-01)。
+publish = false
+git_release_enable = false
+git_tag_enable = false
+git_release_name = "v{{ version }}"
+# CHANGELOG.md は release-plz ではなく git-cliff(cliff.toml)が、release PR の
+# job で書く。release-plz は共有の CHANGELOG にパッケージごとの節を書き(同じ版の
+# 節が複数並ぶと、release 時に parse できず GitHub Release の本文が空になる)、
+# workspace の外の crate(tools/__CLI_CRATE__)の変更も拾えない
+# (tarotene/telepath#273、reference/releasing.md「Changelog and release notes」)。
+# GitHub Release の本文は、公開の時点で CHANGELOG の節から入れる。
+changelog_update = false
+pr_labels = ["release"]
+dependencies_update = false
+release_commits = "^(feat|fix|perf|refactor)"
+
+# Single-tag pattern: __CANONICAL_CRATE__ is the canonical tag owner.
+# One vX.Y.Z tag and one GitHub Release cover the whole repository (unified versioning).
+# git_release_draft = true: the release is created as a draft so that release-binaries
+# (called from release-plz.yml) can attach binaries, checksums and attestations before
+# publishing it — with immutable releases, assets cannot be added after publication.
+[[package]]
+name = "__CANONICAL_CRATE__"
+git_release_enable = true
+git_tag_enable = true
+git_tag_name = "v{{ version }}"
+git_release_draft = true
+
+# ADJUST: A workspace member that must never be released (a binary example, an
+# integration-test harness): `release = false` makes release-plz ignore it entirely —
+# no git-only release, no registry lookup (an unpublished, untagged member otherwise
+# logs `Package … not found` and drags its whole history into release-plz's view).
+# Its version still follows [workspace.package]. Delete the block if there is none.
+[[package]]
+name = "host-pty-server"
+release = false
+
+# ADJUST: Add one [[package]] block per additional publishable workspace crate.
+# Minimal entry — release-plz handles versioning automatically:
+#
+# [[package]]
+# name = "my-other-crate"

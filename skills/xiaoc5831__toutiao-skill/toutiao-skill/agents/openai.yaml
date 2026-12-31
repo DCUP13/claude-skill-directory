@@ -1,0 +1,4 @@
+interface:
+  display_name: "头条文章写作"
+  short_description: "七类头条文章的选题、资料核实、标题开头、查重审稿与真实配图"
+  default_prompt: "使用 $toutiao-skill 写一篇有证据、有看点的头条文章，先查旧稿，交付干净正文与可用配图。"

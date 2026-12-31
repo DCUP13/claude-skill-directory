@@ -1,0 +1,91 @@
+# Standard Operating Procedure (SOP)
+
+# **SOP Title:**
+
+Summarise All Working Hours
+
+# **SOP Number:**
+
+F.4.E
+
+# **Department:**
+
+Finance
+
+# **Effective Date:**
+
+29/07/2025
+
+# **Last Updated:**
+
+29/07/2025
+
+# **Version:**
+
+V1.0
+
+# **1\. Purpose**
+
+The purpose of this SOP is to provide a guide on how to summarise and format all the working hours and paid leave.
+
+# **2\. Scope**
+
+This SOP only applies to the finance department. 
+
+# **3\. Responsibility**
+
+Finance-Finance Assistant
+
+# **4\. Definitions**
+
+**New Starter** \- A person that has commenced employment with the company
+
+**Leaver** \- A person has  ceased employment with the company
+
+**WorkSmarter** \- The online HR system we use to log employees’ hours, holidays and absences.
+
+**A4G Payroll Template** \- This is the excel file that we use to send to A4G with all the payroll data for the payroll period we are running. 
+
+# **5\. Procedure**
+
+Step-by-step instructions for completing the task.
+
+## **Step 1:**
+
+Once all the reports from WorkSmarter have been downloaded we can collate them onto one sheet. We will have the approved hours, holidays and absences.
+
+## **Step 2:**
+
+Once all the reports are on one sheet. We put all the information on a separate tab. One column for the hours and one for the holidays. As there is was no absences we wont need to add this on the sheet. We need to create a total column which includes the worked hours and the holidays. 
+
+## **Step 3:**
+
+Now we can add this data to the A4G Payroll template. We can open the previous weeks template and overwrite the data. You can find this by going to the IDL Finance folder, Payroll and then latest A4G Payroll template. 
+
+We can overwrite this template and input the payroll data we have collected ensuring the total figures from the report match the total figures on the template. 
+
+We need to ensure that the hours are inputted in the ‘Hours worked in pay period’ column. We can check the totals on the summary sheet to confirm the total hours worked is correct. Once all the figures have been checked this can now been sent for review by your line manager. 
+
+![A screenshot of a calculatorAI-generated content may be incorrect.][image1]
+
+# **6\. Health and Safety Considerations**
+
+Include any safety procedures or health considerations that must be followed.
+
+# **7\. Tools and Equipment Required**
+
+List any tools, equipment, or software required to complete the procedure.
+
+# **8\. References**
+
+Include links or references to other SOPs, guidelines, or manuals.
+
+# **9\. Review and Approval**
+
+Include review dates and approval signatures if necessary.
+
+# **10\. Appendices**
+
+Include any additional documents, checklists, or flowcharts in the appendices. Where relevant please include a video of the task being performed. 
+
+[image1]: <data:image/png;base64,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IEIERIiACBEQIQIiRECECIgQIYpIP4jRQYkYDyJEQIQIiBABESIgQgREiIAIERAhAiJEQIQIiBABESIgQgREiIAIERAhAiJEQIQIiBABESIgQgREiBBFpB/E6KBEjAcRIiBCBESIgAgRECECIkSQEfH23/10MEXcX55/t+f79WveLs8/7i73/71Vcz7eH+ftNOcPQEzE4+W1mjNRzLsmcjOBKdnVcnH6/fT77+fLfWuZAfwdIq7JyyUjY0tLm9fLY5XkxjQrZiBiIpaqxyfLJz2cyY/v5bSSRtJTCSjWSyXHr31rZER44oH9TOXjmkCf9CqhFQ0RKemIOMDrz1AyclX1Zn6fqBJagYgvYaqq+teBux/Pl/VLbENEmlaL4BrRJTQ9+8l+29HSaYmYmrRzlReWCiXvuh+/9q2REfG4u+qZkllMuZaeWkxLxAfN1y3imRoOJoWvkuw8L6gScU2wXb56T3yggx6IEAERIiBCBESIgAgRUiuubOoRg4ISMR5EiIAIERAhAiJEQIQIiBABESIgQgREiIAIERAhAiJEQIQIiBABESIgQgREiIAIERAhAiJEQIQIiBAhikg/iNFBiRgPIkRAhAiIEAERIiBCBESIgAgRECECIkRAhAiIEAERIiBCBESIgAgRECECIkRAhAiIEAERIiBCBESIEEWkH8TooESMBxEiIEIERIiACBEQIQIiRECECIgQAREiIEIERIiACBEQIQIiRECECIgQAREiIEIERIiACBEQIQIiRIgi0g9idFAixoMIERAhAiJEQIQIiBABESIgQgREiIAIERAhAiJEQIQIiBABESIgQgREiIAIERAhAiJEQIQIiBABESJEEekHMTooEeNBhAiIEAERIiBCBESIgAgRZES8/Xc/HUwR95fn38VSl+cfd5f7/96q9S2vP8vtVMu/P/bnDUJMxOPltZpjSAlcT97r5fG6Hb9O+fp++v338+V+c3u34e8SEZN8NHFTKZrWaKxvxQxETMRKdRJpJHKDabtlCXh8N0v4EjMIGRGeeGA/ffnYLyKUgmobKemIOMB0wfVV1X4RMzbRiDhOrlLKVtMfiLhM25qETuvXIrhGdIlVy4/ndJHN/JmIULqmNaYLt62uYsm77sevc2tkRIQmp62Gqiok0hYRzvh5WjjDTWJzI2BemubrOvPFNUVZJX3EhNn5NnmFiCRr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>

@@ -1,0 +1,87 @@
+# Evidence for ci-cache
+
+We checked the first table on 23 and 27 Nov 2026. Each later section
+gives its own date. The numbers come from the sources linked here.
+
+Grades: **A** measured, first person, named repository or company; **B**
+measured, first person, unnamed; **C** vendor or company figures without a
+measured CI result; **D** opinion, a prompt or a restatement.
+
+| Source | What it reports | Grade |
+|---|---|---|
+| [Owen Gretzinger (@owengretzinger), Boardy, 30 Oct 2026](https://x.com/owengretzinger/status/2116291924219060319) | An agent's audit of the last 150 runs found pull-request caches had missed all year because nothing seeded them from main. Its node_modules cache restores in 13 s and replaces a 33 s install. | A |
+| [Sean Ireton (@sireton_builds), Sidelab, 4 Nov 2026](https://x.com/sireton_builds/status/2117864723404451924) | Compile cache hit 0% for two weeks after the sccache version changed and the key didn't include it, and main never saved a new cache (main skipped the suite for commits that had already passed); hits went to 88–100% once both were fixed and the cache saved even when a test failed. | A |
+| [CloudX engineering blog, 16 Sep 2026](https://www.cloudx.ai/posts/setup-go) | Parallel lint and test jobs shared setup-go's default cache key; test jobs regressed from a 76 s to a 180 s median, and a per-job cache brought the median job runtime to 41 s; the post says the restored cache also let Go reuse test results and run only changed packages' tests. | A |
+| [RemitAid on Zenn (in Japanese), 21 Aug 2026](https://zenn.dev/remitaid/articles/fa94cb567f5d1d) | The same shared setup-go key bug, fixed with per-job keys within a wider redesign (separate jobs, per-commit keys, fallback restores); the test job's total (ジョブ合計) on a pull-request run that restored the previous commit's cache went from about 8 minutes to 2 minutes 55 seconds. | A |
+| [Linear engineering blog, 21 Sep 2026](https://linear.app/now/ci-bottleneck-reworked) | A node_modules cache took about 28 s to restore against about 7.5 s for a filtered install. | A |
+| [Hugo van Kemenade, python/blurb, 2 Nov 2024](https://hugovk.dev/blog/2024/speed-up-ci-with-uv/) | python/blurb's lint and test workflows moved to uv-based tools (the `setup-cached-uv` and `action-pre-commit-uv` actions, the `tox-uv` plugin) on GitHub Actions, the runs linked from the post (his `hugovk/blurb` fork, for python/blurb#32): lint with no cache 60s → 37s, with a cache 11s → 11s; test with no cache 2m 0s → 1m 26s, with a cache 1m 58s → 1m 22s; "around 1.5 times as fast". The post doesn't say whether the installed versions matched. | A |
+| [Acecore (Gui), 17 Nov 2026](https://systems.acecore.net/en/insights/gradle-cache-ci-measurement/) | The DaysChat Android Gradle job on one commit "took 16 minutes 20 seconds on the initial run and 6 minutes 16 seconds on the rerun", the restore taking 62 seconds; "It reused 194 Gradle tasks"; "This 1 pair of runs was measured using a PR-specific cache." The measuring paragraph doesn't name the CI. "In the final configuration, only main saves the shared cache, and PRs restore it in read-only mode", not measured. | A |
+| [Picnic (Oksana Evseeva), 24 Jul 2024](https://jobs.picnic.app/blogs/improving-maven-build-times) | The Maven build cache extension on TeamCity: "Instead of 10 minutes 4 seconds, the build that was fully cached took only 1 minute 22 seconds", a case the post calls "quite a rare case"; the cache is off "for builds on default branches supporting continuous deployments, and in release builds". | A |
+| [Slack engineering blog (David Reed), 6 Nov 2025](https://slack.engineering/build-better-software-to-build-software-better/) | "every single Python change, alters the cache key for the frontend", and "our cache hit rate was zero". "builds took 60 minutes"; after the backend and frontend builds were decoupled, "if the frontend was cached, we could build the whole application in as little as 25 minutes". | A |
+
+## Docker sources checked on 12 Dec 2026
+
+| Source | What it reports | Grade |
+|---|---|---|
+| [@kr4chinin, 2 Dec 2026](https://x.com/kr4chinin/status/2128106970179858563) | Docker build and push time across 24 services fell from 76.8 to 18.1 minutes after Dockerfile changes. The post gives no PR wait or separate result for any one change. | B |
+
+- [Docker's GitHub Actions cache backend](https://docs.docker.com/build/cache/backends/gha/) describes the default `buildkit` scope and how one export can overwrite another.
+- [Docker's cache guide](https://docs.docker.com/build/cache/optimize/) and [invalidation rules](https://docs.docker.com/build/cache/invalidation/) explain how the order and inputs of a copy affect later layers.
+- [Docker's cache backend guide](https://docs.docker.com/build/cache/backends/) explains what `mode=max` exports, including intermediate stages.
+
+## How the platform behaves, from its own docs
+
+Not results: what the vendor documents, re-read on 23 Nov 2026 (entries
+added on 27 Nov 2026: read that day). A claim
+marked "GitHub docs" or "Go's docs" in `SKILL.md` rests on one of these.
+
+- [GitHub Docs: dependency caching](https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching): a pull request's run can restore caches from its own branch, the default branch and its base branch, and saves to `refs/pull/N/merge`; a saved cache can't be changed; runs from `pull_request_target`, `issue_comment` and `workflow_run` can restore but not create caches by default; a cache unused for 7 days is removed; 10 GB per repository unless raised, then the least recently used caches are deleted first; the action tries an exact key, then a prefix of the key, then `restore-keys`, and restores the newest partial match.
+- [actions/setup-go: parallel builds](https://github.com/actions/setup-go/blob/main/docs/advanced-usage.md#parallel-builds): caching is on by default, keyed on `go.mod`; "to avoid race conditions during parallel builds, either use distinct cache keys … or create the cache in only one build and restore it in the other builds."
+- [Go: `go test` caching](https://pkg.go.dev/cmd/go#hdr-Test_packages): Go caches successful test results and replays them as `(cached)` only for the same test binary and cacheable flags; "Tests that open files within the package's module or that consult environment variables only match future runs in which the files and environment variables are unchanged" (only what the test process itself opens is tracked, so a subprocess's reads are not); "the idiomatic way to disable test caching explicitly is to use -count=1".
+- [Docker Docs: cache with GitHub Actions](https://docs.docker.com/build/ci/github-actions/cache/): `cache-from: type=gha` and `cache-to: type=gha,mode=max` in `docker/build-push-action`.
+- [GitHub Docs: managing GitHub Actions settings](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository#configuring-cache-settings-for-your-repository): cache retention and size can be configured per repository (opt-in, on paid plans); the caching docs above give 7 days as the default.
+- [GitHub Docs: adding a job summary](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands#adding-a-job-summary) and [REST API: workflow jobs](https://docs.github.com/en/rest/actions/workflow-jobs), read 15 Dec 2026: a step's summary is "displayed on the summary page of a workflow run"; the job endpoints get or list jobs and download a job's or a step's logs, and none returns a job summary. [setup-gradle's docs](https://github.com/gradle/actions/blob/main/docs/setup-gradle.md#cache-debugging-and-analysis): "A report of all cache entries restored and saved is printed to the Job Summary at the end of the job."
+- [actions/setup-node: cache restore](https://github.com/actions/setup-node/blob/main/src/cache-restore.ts): sets `cache-hit` whenever a cache was restored, prefix matches included.
+- [actions/setup-python: advanced usage](https://github.com/actions/setup-python/blob/main/docs/advanced-usage.md#caching-packages): `cache-hit` reports a hit on the primary key.
+- [actions/cache: exact key match](https://github.com/actions/cache/blob/main/src/utils/actionUtils.ts): `isExactKeyMatch` compares with `localeCompare(..., { sensitivity: "accent" })`, which ignores case.
+- [uv: GitHub Actions](https://docs.astral.sh/uv/guides/integration/github/): recommends `astral-sh/setup-uv`; with `actions/cache`, key on `uv.lock`, or on `requirements.txt` when using `uv pip`; "`uv cache prune --ci` … is optimized for CI. Its effect on performance is dependent on the packages being installed."
+- [uv: compatibility with pip](https://docs.astral.sh/uv/pip/compatibility/): "in some cases, `pip` and uv will yield different resolutions"; uv doesn't read `pip.conf` or `PIP_*` variables and has its own settings; with several indexes it limits a package to "the first index that contains the package" by default; it treats `Requires-Python` upper bounds differently from pip.
+- [setup-python v5 cache save](https://github.com/actions/setup-python/blob/v5/src/cache-save.ts): with caching enabled, this version fails if the cache directory is missing.
+- [uv venv seed packages](https://docs.astral.sh/uv/reference/cli/#uv-venv--seed): `--seed` requests seed packages when creating an environment.
+- [uv: Python environments](https://docs.astral.sh/uv/pip/environments/): "uv requires using a virtual environment by default"; `--python` names the interpreter to install into.
+- [astral-sh/setup-uv: caching](https://github.com/astral-sh/setup-uv/blob/main/docs/caching.md): saves the whole uv cache, keyed on the runner, Python version and files matching `cache-dependency-glob` (requirements, constraints, `pyproject.toml`, lock files by default); `enable-cache: auto` is "enabled on GitHub-hosted runners except for release, tag push, pull_request_target, and workflow_run events" in the current version; no pruning by default, and pruning removes pre-built wheels but keeps "any wheels that were built from source".
+- [astral-sh/setup-uv: install a required-version or latest](https://github.com/astral-sh/setup-uv#install-a-required-version-or-latest-default): with no `version` input it looks for a `required-version` in the repository root's `uv.toml` or `pyproject.toml`; "If none is found, the latest version will be installed."
+- [uv: hash checking](https://docs.astral.sh/uv/reference/settings/#verify-hashes) and [pip: secure installs](https://pip.pypa.io/en/stable/topics/secure-installs/): for pip, "Specifying `--hash` against *any* requirement will activate this mode globally"; uv checks the hashes given and requires one for every requirement only with `--require-hashes`.
+- [gradle/actions: setup-gradle](https://github.com/gradle/actions/blob/main/docs/setup-gradle.md) and [its distribution notes](https://github.com/gradle/actions/blob/main/DISTRIBUTION.md): "Caching is enabled by default"; writes the cache only from jobs on the default branch unless `cache-read-only` says otherwise; "Avoid using `actions/cache` configured to cache the Gradle User Home" and `setup-java`'s `cache: gradle`, which "may interfere"; `cache-provider: basic` is "A fully open-source (MIT) caching implementation" and "free for all repositories (public and private)"; the default, Enhanced Caching, is proprietary, "currently available as a Free Preview for private repositories", and "We plan to introduce usage-based pricing for large-scale commercial organizations in the future."
+- [actions/setup-java: caching](https://github.com/actions/setup-java#caching): `cache: maven` stores `~/.m2/repository`, keyed on a hash of the build files.
+- [actions/setup-java: caching JDK installations](https://github.com/actions/setup-java#caching-jdk-installations) documents the separate JDK cache in v6. The `cache` input enables it by default. Use `cache-jdk` to control it independently.
+- [Maven build cache extension: overview](https://maven.apache.org/extensions/maven-build-cache-extension/concepts.html): "calculates a key from module inputs, stores outputs in the cache, and transparently restores them later".
+- [Gradle: debugging the build cache](https://docs.gradle.org/current/userguide/build_cache_debugging.html): `-Dorg.gradle.caching.debug=true` prints the cache key and each input property's hash, "To find the actual differences between two builds you need to resort to matching up and comparing those hashes yourself"; non-relocatable tasks "are usually a result of absolute paths being present among the task's inputs".
+- [Bazel: remote caching, debugging hits](https://bazel.build/remote/cache-remote): "An action whose result came from a remote cache is displayed as `remote cache hit`"; compare two runs' execution logs (the compact format recommended) to find actions that differ; look for "properties from the host environment leaking into either of the builds".
+- [Turborepo: `run` reference](https://turborepo.dev/docs/reference/run) and [caching](https://turborepo.dev/docs/crafting-your-repository/caching): `--summarize` writes a JSON file in `.turbo/runs` with each task's hashes; "Comparing two summaries will show why two task's hashes are different."
+- [Nx's static summary for multiple tasks](https://github.com/nrwl/nx/blob/e9ca555e934d5cc6907a89b5f168bd6278896faf/packages/nx/src/tasks-runner/life-cycles/static-run-many-terminal-output-life-cycle.ts#L104) reports the cached task count and the total together.
+- [Nx: troubleshoot cache misses](https://nx.dev/docs/kb/troubleshoot-cache-misses): how Nx decides a task is cacheable and which files a task's hash takes in.
+
+## Sources checked on 30 Dec 2026
+
+These are the authors' results. We did not reproduce them.
+
+| Source | What it reports | Grade |
+|---|---|---|
+| [Dictus Desktop #154](https://github.com/getdictus/dictus-desktop/pull/154) | An exact match left 519 crates compiling on Windows x64. After fixing the directory, three warm trials compiled five crates each. The branch matrix was smaller. | A |
+
+### How to check the result
+
+- [Actions cache inputs and versions](https://github.com/actions/cache) — A lookup can skip the download. Compression and paths affect version compatibility.
+- [Actions restore implementation](https://github.com/actions/cache/blob/main/src/restoreImpl.ts) — The action can set the exact-match output on a lookup.
+- [Actions save implementation](https://github.com/actions/cache/blob/main/src/saveImpl.ts) — An exact-match message can come from the saved lookup state.
+- [Actions cache client](https://github.com/actions/toolkit/blob/main/packages/cache/src/cache.ts) — A matched key can precede a failed download or extraction.
+- [GitHub cache inventory](https://docs.github.com/en/rest/actions/cache#list-github-actions-caches-for-a-repository) — Each entry includes a ref, key, version and last access time.
+- [GitHub file hashes](https://docs.github.com/en/actions/reference/workflows-and-actions/expressions#hashfiles) — A pattern with no matching files gives an empty string.
+- [GitHub cache access](https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching#restrictions-for-accessing-a-cache) — A fork PR can access caches from its base branch.
+- [Cargo home](https://doc.rust-lang.org/cargo/guide/cargo-home.html) — The home directory can hold credentials and both compressed and extracted dependencies.
+- [npm clean install](https://docs.npmjs.com/cli/v11/commands/npm-ci/) — An existing `node_modules` is removed before installation.
+- [setup-node caching](https://github.com/actions/setup-node#caching-global-packages-data) — The action can enable npm download caching from package metadata.
+- [Docker build context](https://github.com/docker/build-push-action#git-context) — Default Git context ignores earlier workspace changes.
+- [Docker cache mounts](https://docs.docker.com/build/ci/github-actions/cache/#cache-mounts) — The GitHub Actions backend omits mount contents by default.
+- [Go build and test caches](https://pkg.go.dev/cmd/go#hdr-Build_and_test_caching) — `-count=1` forces fresh tests. The build cache can miss external C library changes.

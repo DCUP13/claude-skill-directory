@@ -1,0 +1,66 @@
+# factory-intent architecture-lane entry (thin single-lane workflow;
+# dual-executor: LLM executor drives these steps via `workflow state` helpers
+# with the gate inline; headless `adlc-cli workflow run` executes this file
+# directly).
+#
+# Prompt-driven lane activation: when the brief needs architecture work only,
+# run this entry instead of `workflow.yml` (both lanes). Mirrors the removed
+# factory-architect twin's step shape up to the gate (specify → clarify →
+# gate-decisions); intent ends at gate approval (records-only — no build
+# stage). The gate keeps the scope-pinned contract (ADR drafts
+# dir only, records/since/link).
+#
+# Route input (`route`) is resolved by the adaptive (LLM) executor at
+# dispatch (init vs specify vs analyze-first). The steps below encode the
+# greenfield default for headless runs.
+#
+# Worktree isolation (architecture-lane scoped): head step
+# `isolate-worktree` FIRST (`run_id = intent-<repo>-<iid>` from
+# `ADLC_ISSUE_REF`, reuse under `ADLC_RUN_ID`, clone-path guard); tail step
+# `tail-merge-reindex` AFTER the gate (fetch→merge→regen 4 indexes
+# incl. ADR drafts `.adlc/drafts/adr/*.md` →commit→publish sequence (draft MR); renumber loser).
+#
+# Records-only end state: the lane stops at gate approval. A stale derived
+# `AD.md` is refreshed outside this workflow by its explicit implement call
+# (see factory-init); record promotion never regenerates it.
+schema_version: "1.0"
+workflow:
+  id: factory-intent-architecture
+  name: Intent Architecture Lane
+  version: "1.0.0"
+inputs:
+  route:
+    type: string
+    enum: ["", greenfield, brownfield, refresh]
+    default: greenfield
+  verdict:
+    type: string
+    enum: ["", approve, reject]
+  mr_url:
+    type: string
+    default: ""
+steps:
+  - id: isolate-worktree
+    type: command
+    command: isolate-worktree
+  - id: specify
+    type: command
+    command: architect-specify
+  - id: clarify
+    type: command
+    command: architect-clarify
+  - id: gate-decisions
+    type: gate
+    message: |-
+      Approve ADRs?
+      AD.md is refreshed separately by an explicit implement call.
+    options: [approve, reject]
+    on_reject: retry
+    verdict_input: verdict
+    context:
+      records: [".adlc/drafts/adr/*.md"]
+      since: "last_approved"
+      link: "{{ inputs.mr_url }}"
+  - id: tail-merge-reindex
+    type: command
+    command: tail-merge-reindex

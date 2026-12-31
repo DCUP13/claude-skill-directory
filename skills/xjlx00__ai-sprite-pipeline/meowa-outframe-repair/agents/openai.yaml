@@ -1,0 +1,4 @@
+interface:
+  display_name: "补画布外帧"
+  short_description: "参考相邻帧补全被画布截断的部位，整帧可用直接用，否则拼接并统一画布"
+  default_prompt: "使用 $meowa-outframe-repair 补全指定动画被画布截断的部位：参考相邻完整帧，生成整帧可用就直接用，否则局部拼接，整段统一扩边，保留时长与标记，另存为待确认版本给我看。"

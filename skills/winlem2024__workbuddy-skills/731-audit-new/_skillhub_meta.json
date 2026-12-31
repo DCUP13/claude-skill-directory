@@ -1,0 +1,14 @@
+{
+  "slug": "audit-new",
+  "name": "合同审查Pro",
+  "version": "1.0.0",
+  "description_zh": "合同风险识别与条款分析 - 智能合同审查工具，自动识别风险条款、补充缺失条款、对比差异条款",
+  "category": "professional",
+  "source": "community",
+  "downloads": 7841,
+  "requires_api_key": false,
+  "official_url": "https://skillhub.cn/skills/audit-new",
+  "screenshot_rank": 7,
+  "sha256": "07528444eb7f680410dfee33ed6ca99fd7aaf3efb2440bd98be812bb66aae42c",
+  "imported_at": "2026-07-22"
+}

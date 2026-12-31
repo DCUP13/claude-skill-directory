@@ -1,0 +1,111 @@
+---
+name: substance_toxicology
+description: "Substance Toxicology Report - Toxicology report: PubChem substance data, FDA toxicology, carcinogenicity data, and environmental warnings. Use this skill for toxicology tasks involving get substance by name get nonclinical toxicology info by drug name get carcinogenic mutagenic fertility impairment info by drug name get environmental warning by drug name. Combines 4 tools from 2 SCP server(s)."
+---
+
+# Substance Toxicology Report
+
+**Discipline**: Toxicology | **Tools Used**: 4 | **Servers**: 2
+
+## Description
+
+Toxicology report: PubChem substance data, FDA toxicology, carcinogenicity data, and environmental warnings.
+
+## Tools Used
+
+- **`get_substance_by_name`** from `pubchem-server` (streamable-http) - `SCP 8/Origene-PubChem`
+- **`get_nonclinical_toxicology_info_by_drug_name`** from `fda-drug-server` (streamable-http) - `SCP 14/Origene-FDADrug`
+- **`get_carcinogenic_mutagenic_fertility_impairment_info_by_drug_name`** from `fda-drug-server` (streamable-http) - `SCP 14/Origene-FDADrug`
+- **`get_environmental_warning_by_drug_name`** from `fda-drug-server` (streamable-http) - `SCP 14/Origene-FDADrug`
+
+## Workflow
+
+1. Get PubChem substance data
+2. Get FDA nonclinical toxicology
+3. Get carcinogenicity data
+4. Get environmental warnings
+
+## Test Case
+
+### Input
+```json
+{
+    "substance": "benzene",
+    "drug_name": "benzene"
+}
+```
+
+### Expected Steps
+1. Get PubChem substance data
+2. Get FDA nonclinical toxicology
+3. Get carcinogenicity data
+4. Get environmental warnings
+
+## Usage Example
+
+```python
+import asyncio
+import os
+import json
+from contextlib import AsyncExitStack
+from mcp import ClientSession
+from mcp.client.streamable_http import streamablehttp_client
+from mcp.client.sse import sse_client
+
+SERVERS = {
+    "pubchem-server": os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/8/Origene-PubChem",
+    "fda-drug-server": os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/14/Origene-FDADrug"
+}
+
+async def connect(url, stack):
+    transport = streamablehttp_client(url=url, headers={"Authorization": "Bearer " + (os.environ.get("INNOSCALE_RELAY_API_KEY") or os.environ["INNOSCALE_RELAY_KEY"])})
+    read, write, _ = await stack.enter_async_context(transport)
+    ctx = ClientSession(read, write)
+    session = await stack.enter_async_context(ctx)
+    await session.initialize()
+    return session
+
+def parse(result):
+    try:
+        if hasattr(result, 'content') and result.content:
+            c = result.content[0]
+            if hasattr(c, 'text'):
+                try: return json.loads(c.text)
+                except: return c.text
+        return str(result)
+    except: return str(result)
+
+async def main():
+    async with AsyncExitStack() as stack:
+        # Connect to required servers
+        sessions = {}
+        sessions["pubchem-server"] = await connect(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/8/Origene-PubChem", stack)
+        sessions["fda-drug-server"] = await connect(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/14/Origene-FDADrug", stack)
+
+        # Execute workflow steps
+        # Step 1: Get PubChem substance data
+        result_1 = await sessions["pubchem-server"].call_tool("get_substance_by_name", arguments={})
+        data_1 = parse(result_1)
+        print(f"Step 1 result: {json.dumps(data_1, indent=2, ensure_ascii=False)[:500]}")
+
+        # Step 2: Get FDA nonclinical toxicology
+        result_2 = await sessions["fda-drug-server"].call_tool("get_nonclinical_toxicology_info_by_drug_name", arguments={})
+        data_2 = parse(result_2)
+        print(f"Step 2 result: {json.dumps(data_2, indent=2, ensure_ascii=False)[:500]}")
+
+        # Step 3: Get carcinogenicity data
+        result_3 = await sessions["fda-drug-server"].call_tool("get_carcinogenic_mutagenic_fertility_impairment_info_by_drug_name", arguments={})
+        data_3 = parse(result_3)
+        print(f"Step 3 result: {json.dumps(data_3, indent=2, ensure_ascii=False)[:500]}")
+
+        # Step 4: Get environmental warnings
+        result_4 = await sessions["fda-drug-server"].call_tool("get_environmental_warning_by_drug_name", arguments={})
+        data_4 = parse(result_4)
+        print(f"Step 4 result: {json.dumps(data_4, indent=2, ensure_ascii=False)[:500]}")
+
+        # Cleanup
+        print("Workflow complete!")
+
+if __name__ == "__main__":
+    asyncio.run(main())
+```

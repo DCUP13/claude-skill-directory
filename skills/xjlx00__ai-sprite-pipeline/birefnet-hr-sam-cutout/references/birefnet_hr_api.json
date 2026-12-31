@@ -1,0 +1,9 @@
+{
+  "1": {"class_type": "LoadImage", "inputs": {"image": "input_frame.png"}},
+  "2": {"class_type": "BiRefNetRMBG", "inputs": {
+    "image": ["1", 0], "model": "BiRefNet-HR", "sensitivity": 1.0,
+    "mask_blur": 0, "mask_offset": -1, "invert_output": false,
+    "refine_foreground": false, "background": "Alpha", "background_color": "#222222"
+  }},
+  "9": {"class_type": "SaveImage", "inputs": {"images": ["2", 0], "filename_prefix": "cutout_tool/birefnet_hr"}}
+}

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Super Animation"
+  short_description: "Revamp UI/UX with a light theme and smooth motion"
+  default_prompt: "Use $super-animation to revamp this UI/UX with the workspace demo’s smooth motion and Light theme by default. Keep the existing workflows intact."
+policy:
+  allow_implicit_invocation: false

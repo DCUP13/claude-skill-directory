@@ -1,0 +1,86 @@
+---
+name: content-new-vendor
+description: Add a CMS vendor to @joinery/content — a ContentProvider subclass, its options type, configProblems(), one registry line and a spec. Use when adding or changing a content vendor such as Contentful, Sanity, Strapi or another WordPress-like API.
+---
+
+# Adding a content vendor
+
+The steps are in the [Vendors section](../../../packages/content/README.md#vendors) of the package README. Follow
+them; this file is what the prose can't enforce. Read
+[`wordpress/`](../../../packages/content/src/core/adapters/providers/wordpress) and
+[`imagekit/`](../../../packages/content/src/core/adapters/providers/imagekit) first. Both are the
+pattern: `<Name>Provider.ts` makes the requests, `<Name>Api.ts` holds the wire contract (paths,
+limits, response types) and `<Name>Mappers.ts` maps it to the domain.
+
+## The six things that go wrong
+
+1. **One `<Name>`, four places.** `contentful` → `contentful/` → `ContentfulProvider.ts` →
+   `class ContentfulProvider` → `contentful:` in the registry. The registry key is what appears in
+   `nuxt.config.ts`, so a mismatch is a config that can't be typed.
+
+2. **The provider is a default export.** `createProvider` reads `module.default`, and the
+   `options` type is read off the instance (`ProviderOf<N>["options"]`). That derivation is what
+   makes `options` **required** in config for a vendor that has them and **forbidden** for one that
+   doesn't:
+
+   ```ts
+   export interface ContentfulProviderOptions {
+       accessToken: string;
+   }
+
+   class ContentfulProvider extends ContentProvider<ContentfulProviderOptions> {
+       readonly resources = [...ENTRY_RESOURCES, ...TERM_RESOURCES];
+       …
+   }
+
+   export default ContentfulProvider;
+   ```
+
+   `baseURL` is on the base class for every vendor; don't re-declare it. **`options` is credentials
+   only**, because it is left out of the cache key: anything that picks the document (a space, an
+   environment, a dataset) goes in `baseURL` as the path or host segment the vendor's API already
+   uses (`https://cdn.contentful.com/spaces/<space>/environments/<env>`). An identity field in
+   `options` makes two spaces share cache entries. The shape is `@joinery/i18n`'s too, so change
+   both packages or neither.
+
+3. **`configProblems()` covers `options` only, and is optional.** `baseURL` is already checked in
+   the base for every vendor, so a vendor with no options overrides nothing. It runs from the base
+   constructor, so an override may only read `this.options` — the subclass's own field initialisers
+   have not run yet, so a `private readonly apiPath = …` referenced from it is `undefined`.
+   `core/ports/ContentProvider.spec.ts` pins this; meet it there rather than in production. Return
+   *every* problem as a string, never throw: one `MisconfiguredVendorError` listing all of them
+   beats one restart per missing env var.
+
+4. **List what the vendor serves in `resources`, and override exactly those reads.** Every read has
+   a default in `ContentProvider` that answers a 404 naming `resources`, so never override one only
+   to throw. Entries and terms come in pairs: a vendor with no single-document endpoint gets one as
+   a one-item list by slug, as `WordpressProvider.getEntry` does.
+
+5. **The registry import stays lazy.** One line, `() => import("#core/…")`. A static import ships
+   every vendor to every deployment.
+
+6. **Imports are `#core/*`, siblings included.** Plain Node loads the provider through the
+   `testing` entry and can't resolve an extensionless `./X`; lint rejects one outside specs.
+
+## Boundaries
+
+The package [`CLAUDE.md`](../../../packages/content/CLAUDE.md) holds the invariants a provider
+keeps: vendor shapes stay in the adapter, ids are strings, an unservable query axis is a 400, URLs
+are relative. On top of those:
+
+- All I/O goes through the injected `HttpClient`; a provider that imports `ofetch` directly has
+  bound itself to a transport.
+- A resource family the domain doesn't have is a change to `core/domain/content.ts`, where
+  `Resource` is a closed union. Raise it with the user before opening it up.
+
+## Finish
+
+A `<Name>Provider.spec.ts` beside it, covering the URL contract and a misconfigured construction,
+and a `<Name>Mappers.spec.ts` for the mapping. Add its config to `CONFIGS` in
+`core/registry.spec.ts`, which checks it overrides a read for every resource it lists. Then:
+
+```sh
+pnpm exec nx run-many -t lint typecheck test --projects @joinery/content
+```
+
+Nothing else. Config typing, lazy loading and the Nuxt routes follow from the registry line.
