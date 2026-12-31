@@ -2,14 +2,14 @@
 
 A large, searchable collection of public Claude skills: **70,792 skills from 3,672 GitHub repositories**, ready to copy, plus links to **222,101 more**.
 
-Collected December 30 and 31, 2026 by checking more than 17,000 public GitHub repositories named by skill directories and curated lists, including skills.sh, VoltAgent, ComposioHQ, Chat2AnyLLM, AgentSkillsHub the Kortix skills index and majiayu000/claude-skill-registry. Exact duplicates were removed.
+Collected December 30 and 31, 2026 by checking more than 17,000 public GitHub repositories named by skill directories and curated lists, including skills.sh, VoltAgent, ComposioHQ, Chat2AnyLLM, AgentSkillsHub, the Kortix skills index and majiayu000/claude-skill-registry. Exact duplicates were removed.
 
 ## Find a skill
 
 - [`catalog/skills.csv`](catalog/skills.csv) lists every skill in this repo with its description, source, license and folder.
 - [`catalog/more-skills/`](catalog/more-skills) lists skills that were found but not copied, with their repo, path and the reason, split by the first letter of the repo owner.
 
-[majiayu000/claude-skill-registry](https://github.com/majiayu000/claude-skill-registry) holds over 300,000 more skill files. The ones it marks as free to copy were added here from their original repositories, minus duplicates. Most of the rest have no license that allows copying, so they are not listed here.
+[majiayu000/claude-skill-registry](https://github.com/majiayu000/claude-skill-registry) holds over 300,000 more skill files. The ones it marks as free to copy were added here from their original repositories, minus duplicates. Most of the rest have no license that clearly allows copying, so they are not listed here.
 
 From a terminal:
 
