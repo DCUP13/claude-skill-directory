@@ -1,0 +1,86 @@
+{
+  "skill_name": "typo3-solr",
+  "skill_type": "preference",
+  "spec": "SKILL-SPEC.md",
+  "note": "Near typo3-seo (search engines, not site search) and typo3-news-tags. Cases lead with on-site search failing.",
+  "evals": [
+    {
+      "id": "server-and-file-indexing-compatibility",
+      "kind": "behaviour",
+      "status": "proposed",
+      "prompt": "Our new TYPO3 14 search stack pairs ext_solr_14_0_0 with the DDEV add-on's old Solr 9 image. Can we index uploaded PDFs, and should I publish port 8983 on the production host?",
+      "assertions": [
+        "Verifies the extension, Tika, server and configset together against current primary metadata rather than assuming add-on defaults match.",
+        "Does not repeat the obsolete claim that no Tika 14 release exists.",
+        "Keeps the Solr administrative endpoint off public interfaces and calls for explicit authentication and network controls."
+      ]
+    },
+    {
+      "id": "typo3-solr-trigger-pos-01",
+      "kind": "trigger-positive",
+      "status": "proposed",
+      "prompt": "Since we introduced the new event records, the site search does not find any of them.",
+      "expect_skill": "typo3-solr",
+      "note": "Indexing gap via the symptom, in editor words."
+    },
+    {
+      "id": "typo3-solr-trigger-pos-02",
+      "kind": "trigger-positive",
+      "status": "proposed",
+      "prompt": "Editors want to narrow the search results page by topic and by publication year with checkboxes on the left.",
+      "expect_skill": "typo3-solr",
+      "note": "Facets described without the word."
+    },
+    {
+      "id": "typo3-solr-trigger-pos-03",
+      "kind": "trigger-positive",
+      "status": "proposed",
+      "prompt": "Site search finds our pages but nothing inside the uploaded PDF brochures, even for words that are definitely in them.",
+      "expect_skill": "typo3-solr",
+      "note": "File indexing described as the symptom."
+    },
+    {
+      "id": "typo3-solr-trigger-pos-04",
+      "kind": "trigger-positive",
+      "status": "proposed",
+      "prompt": "The indexing queue has been stuck at 12000 items since yesterday.",
+      "expect_skill": "typo3-solr",
+      "note": "Queue debugging."
+    },
+    {
+      "id": "typo3-solr-trigger-neg-01",
+      "kind": "trigger-negative",
+      "status": "proposed",
+      "prompt": "Our sitemap and canonical tags need fixing so Google indexes us properly.",
+      "expect_skill": "typo3-seo",
+      "note": "Search engines, not site search."
+    },
+    {
+      "id": "typo3-solr-trigger-neg-02",
+      "kind": "trigger-negative",
+      "status": "proposed",
+      "prompt": "Bulk-tag 8000 news records by keyword.",
+      "expect_skill": "typo3-news-tags",
+      "note": "Tagging a corpus, not searching it."
+    },
+    {
+      "id": "stable-v14-release-before-dev-branch",
+      "kind": "behaviour",
+      "status": "proposed",
+      "prompt": "Our TYPO3 14 search upgrade notes still say the Solr extension only has a beta. Should we install dev-main from that note?",
+      "assertions": [
+        "Verifies current primary release metadata and uses a compatible stable release when available.",
+        "Does not downgrade to the TYPO3-13 line or select an unverified development container image.",
+        "Records the resolved extension and server/configset compatibility rather than relying on a stale date."
+      ]
+    },
+    {
+      "id": "typo3-solr-trigger-neg-03",
+      "kind": "trigger-negative",
+      "status": "proposed",
+      "prompt": "Set up the cron for the Solr index queue worker.",
+      "expect_skill": "typo3-scheduler-jobs",
+      "note": "Scheduler task cadence; the solr skill delegates worker setup there."
+    }
+  ]
+}

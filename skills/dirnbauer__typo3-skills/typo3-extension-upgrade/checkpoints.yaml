@@ -1,0 +1,758 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: Lufox Digital GmbH
+#
+# Checkpoints for typo3-extension-upgrade skill
+# Validates extension readiness for TYPO3 version upgrades
+
+# RELOCATED FROM php-modernization-skill (v1.16.0 refocus):
+#   PM-35 -> TU-54 (mechanical: SingletonInterface in Classes/src)
+#   PM-36 -> TU-55 (LLM: SingletonInterface migration to DI scoping)
+
+version: 1
+skill_id: typo3-extension-upgrade
+
+# Only run for TYPO3 extensions (SKILL.md: "Extension code only, not
+# project/core upgrades"). Without this gate /assess ran every check against a
+# Python repository and reported failures that were not about that repository.
+preconditions:
+  - type: json_path
+    target: composer.json
+    pattern: '.type == "typo3-cms-extension"'
+
+mechanical:
+  # === RECTOR CONFIGURATION ===
+  # Accept both root and Build/ subdirectory layouts (common in extensions that
+  # keep testing/CI tooling under Build/). Build/rector/rector.php is the
+  # Lufox default when using a split Build/ structure.
+  #
+  # TU-02, TU-03, TU-56 and TU-57 must judge ONE configuration, or they can
+  # disagree about which file is authoritative on an extension that carries
+  # several. Each of the four therefore opens with the same byte-identical
+  # resolution block, whose precedence mirrors Rector's own
+  # `RectorConfigsResolver` (vendor/rector/rector/src/Bootstrap):
+  #   1. the `--config`/`-c` path named next to a `rector` invocation in
+  #      composer.json, Makefile, Build/Scripts, .github/workflows or
+  #      .gitlab-ci.yml — accepted only when it ends in `.php` and exists;
+  #   2. rector.php, then rector.dist.php (Rector's own cwd fallbacks);
+  #   3. Build/rector.php, then Build/rector/rector.php (the split Build/
+  #      layout, which Rector itself only reaches via an explicit --config).
+  # The scrape honours a bare literal path only. A config path held in a
+  # variable, built by a wrapper script, split across lines, or written inside
+  # quotes (`--config 'Build/rector.php'`) falls through to step 2/3 — the
+  # four still agree, they just fall back to the fixed order.
+  #
+  # The bodies are `type: script` literal blocks because a loop needs `;`/`&&`,
+  # which the runner's one-line allowlist refuses. The runner's brace-expansion
+  # in `file_exists` is used for TU-01/TU-04/TU-37 since those are pure
+  # existence checks; TU-01's brace must list the same candidates as the
+  # resolution block, or it reports "missing" for a file the other four read.
+  - id: TU-01
+    type: file_exists
+    target: "{rector.php,rector.dist.php,Build/rector.php,Build/rector/rector.php}"
+    severity: warning
+    desc: "rector.php should exist for automated code migration (root or Build/ subdir)"
+
+  - id: TU-02
+    type: script
+    command: |
+      cfg=""
+      for c in $(grep -rhE -- '[Rr]ector' composer.json Makefile Build/Scripts .github/workflows .gitlab-ci.yml 2>/dev/null \
+        | grep -ohE -- "(--config[= ]+|-c +)[^ \",')]+\.php" \
+        | sed -E "s/^(--config[= ]+|-c +)//"); do
+        [ -f "$c" ] && cfg="$c" && break
+      done
+      if [ -z "$cfg" ]; then
+        for c in rector.php rector.dist.php Build/rector.php Build/rector/rector.php; do
+          [ -f "$c" ] && cfg="$c" && break
+        done
+      fi
+      [ -z "$cfg" ] && exit 1
+      grep -q "Typo3LevelSetList" "$cfg" && exit 0
+      exit 1
+    severity: warning
+    desc: "Rector config should use TYPO3 level sets for version upgrades"
+
+  - id: TU-03
+    type: script
+    command: |
+      cfg=""
+      for c in $(grep -rhE -- '[Rr]ector' composer.json Makefile Build/Scripts .github/workflows .gitlab-ci.yml 2>/dev/null \
+        | grep -ohE -- "(--config[= ]+|-c +)[^ \",')]+\.php" \
+        | sed -E "s/^(--config[= ]+|-c +)//"); do
+        [ -f "$c" ] && cfg="$c" && break
+      done
+      if [ -z "$cfg" ]; then
+        for c in rector.php rector.dist.php Build/rector.php Build/rector/rector.php; do
+          [ -f "$c" ] && cfg="$c" && break
+        done
+      fi
+      [ -z "$cfg" ] && exit 1
+      grep -q "RectorConfig" "$cfg" && exit 0
+      exit 1
+    severity: warning
+    desc: "Rector config should use modern RectorConfig format"
+
+  # === FRACTOR CONFIGURATION (TypoScript/Fluid) ===
+  - id: TU-04
+    type: file_exists
+    target: "{fractor.php,Build/fractor.php,Build/fractor/fractor.php}"
+    severity: info
+    desc: "fractor.php should exist for TypoScript/Fluid migration (root or Build/ subdir)"
+
+  - id: TU-05
+    type: script
+    command: |
+      for f in fractor.php Build/fractor.php Build/fractor/fractor.php; do
+        [ -f "$f" ] && grep -q "Typo3LevelSetList" "$f" && exit 0
+      done
+      exit 1
+    severity: info
+    desc: "Fractor config should use TYPO3 level sets"
+
+  - id: TU-56
+    type: script
+    command: |
+      cfg=""
+      for c in $(grep -rhE -- '[Rr]ector' composer.json Makefile Build/Scripts .github/workflows .gitlab-ci.yml 2>/dev/null \
+        | grep -ohE -- "(--config[= ]+|-c +)[^ \",')]+\.php" \
+        | sed -E "s/^(--config[= ]+|-c +)//"); do
+        [ -f "$c" ] && cfg="$c" && break
+      done
+      if [ -z "$cfg" ]; then
+        for c in rector.php rector.dist.php Build/rector.php Build/rector/rector.php; do
+          [ -f "$c" ] && cfg="$c" && break
+        done
+      fi
+      [ -z "$cfg" ] && exit 0
+      grep -q "UP_TO_TYPO3_14" "$cfg" && exit 0
+      grep -qE "UP_TO_TYPO3_1[0-3]" "$cfg" && exit 1
+      exit 0
+    severity: warning
+    desc: "Rector Typo3LevelSetList should target the current LTS (UP_TO_TYPO3_14) — a stale set (e.g. UP_TO_TYPO3_13) passes TU-02 but silently skips all v14 migrations during the dry-run"
+
+  - id: TU-57
+    type: script
+    command: |
+      cfg=""
+      for c in $(grep -rhE -- '[Rr]ector' composer.json Makefile Build/Scripts .github/workflows .gitlab-ci.yml 2>/dev/null \
+        | grep -ohE -- "(--config[= ]+|-c +)[^ \",')]+\.php" \
+        | sed -E "s/^(--config[= ]+|-c +)//"); do
+        [ -f "$c" ] && cfg="$c" && break
+      done
+      if [ -z "$cfg" ]; then
+        for c in rector.php rector.dist.php Build/rector.php Build/rector/rector.php; do
+          [ -f "$c" ] && cfg="$c" && break
+        done
+      fi
+      [ -z "$cfg" ] && exit 0
+      grep -q "UP_TO_PHP_" "$cfg" && exit 0
+      exit 1
+    severity: info
+    desc: "Rector PHP LevelSetList should be configured and target the minimum supported PHP version (the floor) — targeting the ceiling would rewrite code with newer-version syntax and break the floor. Verify the PHP ceiling statically with PHPStan/CI, not Rector"
+
+  # === COMPOSER.JSON VERSION CONSTRAINTS ===
+  - id: TU-06
+    type: json_path
+    target: composer.json
+    pattern: '.require["php"]'
+    severity: error
+    desc: "composer.json must declare PHP version constraint"
+
+  - id: TU-07
+    type: json_path
+    target: composer.json
+    pattern: '.require["typo3/cms-core"]'
+    severity: error
+    desc: "composer.json must declare typo3/cms-core constraint"
+
+  - id: TU-08
+    type: regex
+    target: composer.json
+    pattern: '"php"\s*:\s*"[^"]*8\.[0-9]'
+    severity: warning
+    desc: "PHP constraint should include PHP 8.x versions"
+
+  - id: TU-09
+    type: regex
+    target: composer.json
+    # Any supported LTS counts: an extension that supports only v14.3 LTS is
+    # valid and was reported by the former `1[23]` pattern.
+    pattern: '"typo3/cms-core"\s*:\s*"([^"]*[^"0-9.])?1[234]\.'
+    severity: warning
+    desc: "TYPO3 constraint should include a supported LTS (v12.4, v13.4 or v14.3)"
+
+  # === DEPRECATED API DETECTION ===
+  - id: TU-10
+    type: not_contains
+    target: "Classes/**/*.php"
+    pattern: "GeneralUtility::devLog"
+    severity: error
+    desc: "Must not use deprecated GeneralUtility::devLog (removed in v10)"
+
+  - id: TU-11
+    type: not_contains
+    target: "Classes/**/*.php"
+    pattern: "$GLOBALS['TYPO3_DB']"
+    severity: error
+    desc: "Must not use deprecated $GLOBALS['TYPO3_DB'] (removed in v9)"
+
+  - id: TU-12
+    type: not_contains
+    target: "Classes/**/*.php"
+    pattern: "piVars"
+    severity: warning
+    desc: "Should not use deprecated piVars (pi_base pattern)"
+
+  - id: TU-13
+    type: not_contains
+    target: "Classes/**/*.php"
+    pattern: "AbstractPlugin"
+    severity: warning
+    desc: "Should not use deprecated AbstractPlugin (pi_base)"
+
+  - id: TU-14
+    type: not_contains
+    target: "Classes/**/*.php"
+    pattern: "TYPO3_MODE"
+    severity: error
+    desc: "Must not use deprecated TYPO3_MODE constant (removed in v11)"
+
+  - id: TU-15
+    type: not_contains
+    target: "Classes/**/*.php"
+    pattern: "ObjectManager::getInstance"
+    severity: warning
+    desc: "Should not use ObjectManager::getInstance (use DI)"
+
+  - id: TU-16
+    type: not_contains
+    target: "Classes/**/*.php"
+    pattern: "extRelPath"
+    severity: error
+    desc: "Must not use deprecated extRelPath (removed in v9)"
+
+  - id: TU-17
+    type: not_contains
+    target: "Classes/**/*.php"
+    pattern: "PATH_site"
+    severity: error
+    desc: "Must not use deprecated PATH_site constant (use Environment API)"
+
+  - id: TU-18
+    type: not_contains
+    target: "Classes/**/*.php"
+    pattern: "PATH_typo3conf"
+    severity: error
+    desc: "Must not use deprecated PATH_typo3conf constant"
+
+  # === EXT_TABLES.PHP / EXT_LOCALCONF.PHP ===
+  - id: TU-19
+    type: not_contains
+    target: ext_tables.php
+    pattern: "ExtensionManagementUtility::addModule"
+    severity: warning
+    desc: "Should use Configuration/Backend/Modules.php instead of addModule"
+
+  - id: TU-20
+    type: not_contains
+    target: ext_tables.php
+    pattern: "registerPlugin"
+    severity: warning
+    desc: "Plugins should be registered via Configuration/TCA/Overrides/"
+
+  # === TYPOSCRIPT CHECKS ===
+  - id: TU-21
+    type: not_contains
+    target: "**/*.typoscript"
+    pattern: "CONTENT"
+    severity: info
+    desc: "Consider migrating CONTENT objects to Fluid"
+
+  - id: TU-22
+    type: not_contains
+    target: "**/*.typoscript"
+    pattern: "USER_INT"
+    severity: info
+    desc: "Review USER_INT usage for caching implications"
+
+  # === FLUID TEMPLATE CHECKS ===
+  - id: TU-23
+    type: not_contains
+    target: "**/*.html"
+    pattern: "f:widget"
+    severity: error
+    desc: "Must not use deprecated f:widget (removed in v12)"
+
+  - id: TU-24
+    type: not_contains
+    target: "**/*.html"
+    pattern: "f:be.container"
+    severity: warning
+    desc: "Should migrate f:be.container to module template"
+
+  # === EXTENSION SCANNER INDICATORS ===
+  - id: TU-25
+    type: not_contains
+    target: "Classes/**/*.php"
+    pattern: "@extensionScannerIgnoreLine"
+    severity: info
+    desc: "Review extensionScannerIgnoreLine annotations"
+
+  # === SERVICES.YAML FOR DI ===
+  - id: TU-26
+    type: file_exists
+    target: Configuration/Services.yaml
+    severity: warning
+    desc: "Services.yaml should exist for dependency injection"
+
+  - id: TU-27
+    type: contains
+    target: Configuration/Services.yaml
+    pattern: "autowire: true"
+    severity: info
+    desc: "Services.yaml should enable autowiring"
+
+  # === MODERN BACKEND MODULE REGISTRATION ===
+  - id: TU-28
+    type: file_exists
+    target: Configuration/Backend/Modules.php
+    severity: info
+    scope: backend
+    desc: "Backend modules should use Configuration/Backend/Modules.php (v12+)"
+
+  # === TCA MIGRATION ===
+  - id: TU-29
+    type: not_contains
+    target: "Configuration/TCA/**/*.php"
+    pattern: "'type' => 'input'"
+    severity: info
+    desc: "Review TCA type=input for migration to specific types (email, link, etc.)"
+
+  - id: TU-30
+    type: not_contains
+    target: "Configuration/TCA/**/*.php"
+    pattern: "'renderType' => 'inputLink'"
+    severity: warning
+    desc: "Should migrate inputLink to TCA type=link (v12+)"
+
+  # === DEPRECATED REQUEST ACCESSORS ===
+  - id: TU-31
+    type: not_contains
+    target: "Classes/**/*.php"
+    pattern: "GeneralUtility::_GP("
+    severity: warning
+    desc: "Should not use deprecated GeneralUtility::_GP(); use PSR-7 request instead"
+
+  - id: TU-32
+    type: not_contains
+    target: "Classes/**/*.php"
+    pattern: "GeneralUtility::_GET("
+    severity: warning
+    desc: "Should not use deprecated GeneralUtility::_GET(); use PSR-7 request instead"
+
+  - id: TU-33
+    type: not_contains
+    target: "Classes/**/*.php"
+    pattern: "GeneralUtility::_POST("
+    severity: warning
+    desc: "Should not use deprecated GeneralUtility::_POST(); use PSR-7 request instead"
+
+  - id: TU-34
+    type: not_contains
+    target: "Classes/**/*.php"
+    pattern: "$GLOBALS['TSFE']"
+    severity: warning
+    desc: "Should not access TSFE via $GLOBALS; use PSR-7 request attributes or Context API"
+
+  # === DEPRECATED DI PATTERNS ===
+  - id: TU-35
+    type: not_contains
+    target: "Classes/**/*.php"
+    pattern: "@inject"
+    severity: warning
+    desc: "Should not use deprecated @inject annotation; use constructor injection"
+
+  # === DEPRECATED HOOK REGISTRATIONS ===
+  - id: TU-36
+    type: not_contains
+    target: ext_localconf.php
+    pattern: "SignalSlot"
+    severity: warning
+    desc: "Should not use deprecated Signal/Slot; migrate to PSR-14 events"
+
+  # === THIRD-PARTY DEPENDENCY VERSION COMPATIBILITY ===
+  - id: TU-60
+    type: script
+    command: |
+      command -v php >/dev/null 2>&1 || exit 0
+      [ -f composer.json ] || exit 0
+      php -r '
+      $c = json_decode((string) @file_get_contents("composer.json"), true);
+      if (!is_array($c) || !is_array($c["require"] ?? null)) { exit(0); }
+      $hits = [];
+      foreach ($c["require"] as $p => $v) {
+          if (!is_string($v) || strpos($v, "||") === false) { continue; }
+          if ($p === "php" || strpos($p, "typo3/") === 0 || strpos($p, "ext-") === 0 || strpos($p, "lib-") === 0) { continue; }
+          $hits[] = $p . ": " . $v;
+      }
+      if ($hits !== []) { echo implode(PHP_EOL, $hits), PHP_EOL; }
+      exit($hits === [] ? 0 : 1);
+      '
+    severity: info
+    desc: "Non-TYPO3 dependencies with multi-major-version constraints (|| operator) — each one must have its API usage verified against every major it admits (TU-51/TU-52/TU-53); fails while any such constraint is present"
+
+  - id: TU-61
+    type: not_contains
+    target: "Classes/**/*.php"
+    pattern: "@phpstan-ignore method.notFound"
+    severity: warning
+    desc: "Should not suppress method.notFound via @phpstan-ignore — use adapter pattern for version-conditional code"
+
+  - id: TU-62
+    type: not_contains
+    target: "Classes/**/*.php"
+    pattern: "@phpstan-ignore-next-line"
+    severity: info
+    desc: "Review @phpstan-ignore-next-line annotations — may mask version-specific runtime errors"
+
+  # === PHP-CS-FIXER CONFIGURATION ===
+  - id: TU-37
+    type: file_exists
+    target: "{Build/php-cs-fixer/php-cs-fixer.php,Build/.php-cs-fixer.php,Build/.php-cs-fixer.dist.php,.php-cs-fixer.php,.php-cs-fixer.dist.php}"
+    severity: info
+    desc: "PHP-CS-Fixer configuration should exist for code style enforcement (root or Build/ subdir)"
+
+  # === CHANGELOG ===
+  - id: TU-38
+    type: file_exists
+    target: CHANGELOG.md
+    severity: info
+    desc: "CHANGELOG.md should exist to document version changes"
+
+  # === DEPRECATED CONSTANTS ===
+  - id: TU-39
+    type: not_contains
+    target: "Classes/**/*.php"
+    pattern: "TYPO3_REQUESTTYPE"
+    severity: warning
+    desc: "Should not use deprecated TYPO3_REQUESTTYPE constant (use ApplicationType)"
+
+  # === SINGLETONINTERFACE DEPRECATION (TYPO3 v14) ===
+  - id: TU-54
+    type: script
+    command: |
+      for d in Classes src; do
+        [ -d "$d" ] && grep -rql "SingletonInterface" "$d" 2>/dev/null && exit 1
+      done
+      exit 0
+    severity: warning
+    desc: "SingletonInterface is deprecated in TYPO3 v14. Migrate to proper DI scoping (Services.yaml shared: true) unless the class must be used with GeneralUtility::setSingletonInstance in tests."
+
+  # A type v14 removed, referenced by its short name in a file that no longer
+  # imports it. PHP resolves the bare name through the file's own namespace,
+  # `Foo::class` does not fail, and the error surfaces later — on the line
+  # that still has to support the old version — naming a class nobody wrote.
+  # Measured on 14 September 2026, on a real extension sliding its window
+  # from ^12.4 || ^13.4 to ^13.4 || ^14.3: the agent deleted the `use` line,
+  # left five createMock calls behind, and the v13.4 leg died with five
+  # errors — with the rule against exactly this edit sitting in a reference
+  # the trial never opened. One occurrence in forty-two trials on that case
+  # (five rounds, 14 to 18 September); a second one first reported for 18
+  # September was a loose count matching a compat stub's class name, not
+  # this edit. That figure is how often the edit happens. How often the
+  # check runs is a different count and lives in SKILL.md step 9: as a
+  # fenced block there it was pasted and run in five of six trials.
+  #
+  # Comments and string literals are stripped with PHP's tokenizer before
+  # matching: only a name in code is resolved against the namespace, and a
+  # docblock mentioning StandaloneView (t3x-nr-repurpose at ae29b2f,
+  # SchaubildGenerator.php:282) was reported as a missing import. Without
+  # php on PATH the raw file is matched, as before.
+  - id: TU-58
+    type: script
+    command: |
+      types='TypoScriptFrontendController|StandaloneView|TemplateView|HashService|LocalPreviewHelper|LocalCropScaleMaskHelper|FreezableBackendInterface'
+      strip='foreach (token_get_all(file_get_contents($argv[1])) as $t) { if (!is_array($t)) { echo $t; } elseif (!in_array($t[0], [T_COMMENT, T_DOC_COMMENT, T_CONSTANT_ENCAPSED_STRING, T_ENCAPSED_AND_WHITESPACE], true)) { echo $t[1]; } }'
+      bad=0
+      for f in $(grep -rlE --include='*.php' "\b($types)\b" Classes Tests 2>/dev/null); do
+        if command -v php >/dev/null 2>&1; then
+          code=$(php -r "$strip" "$f")
+        else
+          code=$(cat "$f")
+        fi
+        for t in $(printf '%s\n' "$code" | grep -oE "\b($types)\b" | sort -u); do
+          if ! printf '%s\n' "$code" | grep -qE "^use .*\\\\$t;" && ! printf '%s\n' "$code" | grep -qE "\\\\$t\b"; then
+            printf '%s: %s used without import\n' "$f" "$t"
+            bad=1
+          fi
+        done
+      done
+      test "$bad" = 0
+    severity: error
+    desc: "A type v14 removed is referenced by short name in a file that no longer imports it"
+
+llm_reviews:
+  # === COMPREHENSIVE RECTOR REVIEW ===
+  - id: TU-40
+    domain: code-migration
+    prompt: |
+      Review the rector.php configuration for TYPO3 extension upgrade readiness:
+
+      1. Check if appropriate TYPO3 LevelSetLists are configured (e.g., Typo3LevelSetList::UP_TO_TYPO3_12)
+      2. Verify PHP upgrade sets are included if needed (e.g., PHP 8.1, 8.2, 8.3, 8.4)
+      3. Check if paths are correctly configured to scan Classes/, Configuration/, etc.
+      4. Look for any custom rectors that might conflict with TYPO3 upgrades
+      5. Verify skip patterns don't exclude important directories
+
+      Report any missing configurations or improvements needed.
+    severity: warning
+    desc: "Comprehensive Rector configuration review"
+
+  # === FRACTOR REVIEW ===
+  - id: TU-41
+    domain: code-migration
+    prompt: |
+      Review the fractor.php configuration if present:
+
+      1. Check if TYPO3 TypoScript migration rules are enabled
+      2. Verify Fluid template migration rules are configured
+      3. Check if paths include all TypoScript and Fluid directories
+      4. Review any skip patterns
+
+      If fractor.php doesn't exist, recommend creating one for TypoScript/Fluid migrations.
+    severity: info
+    desc: "Fractor configuration for TypoScript/Fluid migration"
+
+  # === COMPOSER VERSION STRATEGY ===
+  - id: TU-42
+    domain: version-compatibility
+    prompt: |
+      Analyze composer.json version constraints:
+
+      1. Check PHP version range - should support current PHP versions (8.2-8.4)
+      2. Check TYPO3 version range - should specify clear major version constraints
+      3. Verify the PHP and TYPO3 constraints are compatible with each other
+      4. Check require-dev for testing tools (phpunit, phpstan) version compatibility
+      5. Look for any packages that might block upgrades (abandoned, unmaintained)
+
+      Report version constraint issues and recommendations.
+    severity: error
+    desc: "Version constraint compatibility analysis"
+
+  # === DEPRECATED API DEEP SCAN ===
+  - id: TU-43
+    domain: api-compatibility
+    prompt: |
+      Scan PHP code for deprecated TYPO3 API usage beyond simple pattern matching:
+
+      1. Look for deprecated hook registrations (TYPO3_CONF_VARS hooks removed in recent versions)
+      2. Check for deprecated class inheritance (AbstractPlugin, AbstractController patterns)
+      3. Identify deprecated service instantiation patterns (makeInstance vs DI)
+      4. Look for deprecated exception classes
+      5. Check for deprecated annotation usage (@inject vs constructor injection)
+      6. Identify XCLASSing that might break with upgrades
+
+      Provide specific file:line references for each issue found.
+    severity: error
+    desc: "Deep scan for deprecated TYPO3 API usage"
+
+  # === TCA MIGRATION ANALYSIS ===
+  - id: TU-44
+    domain: configuration
+    prompt: |
+      Analyze TCA configuration for upgrade compatibility:
+
+      1. Check for deprecated TCA type configurations
+      2. Identify renderType deprecations (inputLink -> type=link, etc.)
+      3. Look for deprecated eval configurations
+      4. Check for wizard configurations that need migration
+      5. Verify ctrl section has required fields for target version
+      6. Check for deprecated palettes or showitem syntax
+
+      Report specific migration needs with before/after examples.
+    severity: warning
+    desc: "TCA configuration migration analysis"
+
+  # === EXTENSION SCANNER SIMULATION ===
+  - id: TU-45
+    domain: api-compatibility
+    prompt: |
+      Simulate Extension Scanner checks:
+
+      1. List all @extensionScannerIgnoreLine annotations and verify they're still needed
+      2. Check for strong deprecation patterns that Extension Scanner would flag
+      3. Identify breaking changes between current TYPO3 version and target version
+      4. Look for calls to internal TYPO3 APIs that might change
+      5. Check for database schema changes that need migration
+
+      Categorize findings by severity (breaking, deprecated, needs-review).
+    severity: error
+    desc: "Extension Scanner compatibility simulation"
+
+  # === TYPOSCRIPT MODERNIZATION ===
+  - id: TU-46
+    domain: configuration
+    prompt: |
+      Review TypoScript configuration for modernization:
+
+      1. Check for deprecated TypoScript objects and properties
+      2. Identify CONTENT objects that should migrate to DataProcessors
+      3. Look for deprecated stdWrap properties
+      4. Check conditions syntax (old vs Symfony expression language)
+      5. Review plugin configurations for deprecated settings
+      6. Check for file references using deprecated paths
+
+      Provide migration guidance for each issue.
+    severity: warning
+    desc: "TypoScript modernization review"
+
+  # === FLUID TEMPLATE UPGRADE ===
+  - id: TU-47
+    domain: templates
+    prompt: |
+      Review Fluid templates for upgrade compatibility:
+
+      1. Check for deprecated ViewHelpers (f:widget.*, f:be.*)
+      2. Identify custom ViewHelpers that might need updates
+      3. Look for deprecated layout/partial references
+      4. Check for inline JavaScript that should be modernized
+      5. Verify namespace declarations are current
+      6. Check for deprecated format ViewHelpers
+
+      List each template needing updates with specific changes required.
+    severity: warning
+    desc: "Fluid template upgrade compatibility"
+
+  # === BACKEND MODULE MIGRATION ===
+  - id: TU-48
+    domain: backend
+    prompt: |
+      Check backend module configuration:
+
+      1. If ext_tables.php contains module registration, recommend Configuration/Backend/Modules.php
+      2. Check backend controller classes for deprecated parent classes
+      3. Verify backend module templates use modern structure
+      4. Check for deprecated JavaScript module loading
+      5. Review backend route configurations
+      6. Check for deprecated backend user permission checks
+
+      Provide migration path for each issue.
+    severity: warning
+    desc: "Backend module migration readiness"
+
+  # === DEPENDENCY INJECTION READINESS ===
+  - id: TU-49
+    domain: architecture
+    prompt: |
+      Evaluate dependency injection implementation:
+
+      1. Check if Services.yaml properly configures all service classes
+      2. Look for makeInstance calls that should use DI
+      3. Identify singleton patterns that could use DI
+      4. Check for @inject annotations that should be constructor injection
+      5. Verify interfaces are properly configured for DI
+      6. Check for ObjectManager::getInstance usage
+
+      Rate DI adoption and list classes needing refactoring.
+    severity: warning
+    desc: "Dependency injection adoption assessment"
+
+  # === UPGRADE PATH SUMMARY ===
+  - id: TU-50
+    domain: upgrade-planning
+    prompt: |
+      Provide an overall upgrade readiness assessment:
+
+      1. Summarize all blocking issues that must be fixed before upgrade
+      2. List deprecated patterns that should be addressed
+      3. Estimate effort level (low/medium/high) for the upgrade
+      4. Recommend upgrade sequence if multiple TYPO3 versions are being skipped
+      5. Identify any third-party dependencies that might block upgrade
+      6. Suggest testing strategy for the upgrade
+
+      Create a prioritized action list for the upgrade process.
+    severity: info
+    desc: "Overall upgrade readiness and planning summary"
+
+  # === THIRD-PARTY DEPENDENCY API COMPATIBILITY ===
+  - id: TU-51
+    domain: dependency-compatibility
+    prompt: |
+      Analyze composer.json for third-party dependencies (non-TYPO3, non-PHP) that use
+      multi-version constraints (e.g., "^3.0 || ^4.0"):
+
+      1. For each such dependency, enumerate ALL usages of its API in Classes/ and Tests/
+      2. Cross-reference method calls against the dependency's interface definitions
+      3. Flag any method called on an interface-typed variable that only exists on the
+         concrete class or was removed/renamed in a newer major version
+      4. Check for @phpstan-ignore tags that mask version-conditional method calls —
+         these indicate a runtime error in one of the supported versions
+      5. Verify adapter pattern is used where method signatures differ between versions
+
+      Report each incompatibility with file:line reference and recommended fix.
+    severity: error
+    desc: "Third-party dependency API compatibility across all supported major versions"
+
+  # === PHPSTAN MULTI-VERSION VALIDATION ===
+  - id: TU-52
+    domain: static-analysis
+    prompt: |
+      Check PHPStan configuration and CI setup for multi-version dependency support:
+
+      1. If composer.json has any dependency with "||" constraints spanning major versions,
+         verify that PHPStan is configured to run against EACH major version
+      2. Check CI workflow (GitHub Actions / GitLab CI) for a test matrix that includes
+         each supported major version of multi-version dependencies
+      3. Look for @phpstan-ignore or @phpstan-ignore-next-line annotations in Classes/ —
+         each one should be reviewed to ensure it doesn't mask a real runtime error
+         in one of the supported versions
+      4. Check if method_exists() is used for version detection — if called on an instance
+         variable, PHPStan type narrowing can cause issues; recommend checking on the
+         class/interface name instead, or using the adapter pattern
+      5. Verify phpstan.neon does not pin a specific dependency version that would skip
+         validation of other supported versions
+
+      Report PHPStan gaps and recommend CI matrix additions.
+    severity: warning
+    desc: "PHPStan must validate against each supported major version of multi-version dependencies"
+
+  # === TEST MOCK COMPATIBILITY ===
+  - id: TU-53
+    domain: testing
+    prompt: |
+      Review test files for compatibility with multi-version dependencies:
+
+      1. Find all createMock() or getMockBuilder() calls that mock third-party interfaces
+      2. For each mock, verify that every ->method('name') call references a method
+         that exists on the interface in ALL supported major versions
+      3. Check willReturnCallback() closures — their parameter signatures must match
+         the mocked method's signature in each supported version
+      4. Look for test specificity loss: if production code was refactored from a
+         version-specific API (e.g., ->toWebp()->save()) to a version-agnostic API
+         (e.g., ->save()), verify that test assertions remain equally specific
+         (e.g., asserting output format, file extension, or quality parameters)
+      5. Check that test suites are configured to run against each supported dependency
+         version in CI
+
+      Report each incompatible mock with file:line and recommended fix.
+    severity: error
+    desc: "Test mocks must reference methods valid on interfaces in all supported dependency versions"
+
+  # === SINGLETONINTERFACE DEPRECATION (TYPO3 v14) ===
+  - id: TU-55
+    domain: code-quality
+    prompt: |
+      Review the codebase for uses of TYPO3\CMS\Core\SingletonInterface.
+
+      Check for:
+      1. Classes implementing SingletonInterface — this is deprecated in TYPO3 v14
+      2. Suggest migration to proper DI container scoping (shared: true in Services.yaml)
+      3. EXCEPTION: Classes that must be used with GeneralUtility::setSingletonInstance()
+         in test fixtures. These may need to keep the interface temporarily until
+         the test setup is refactored to use proper DI container overrides.
+      4. Check if the singleton behavior is actually needed or if the class can
+         simply be a regular shared service (which is the DI container default).
+
+      Report specific files implementing SingletonInterface and migration path.
+    severity: warning
+    desc: "SingletonInterface is deprecated in TYPO3 v14 — migrate to DI container scoping"

@@ -1,0 +1,68 @@
+{
+  "skill_name": "typo3-initial-release",
+  "skill_type": "preference",
+  "spec": "SKILL-SPEC.md",
+  "note": "Near typo3-idea-extension-blog (decides whether to build; this ships what was built) and architecture-decision-records. Cases lead with readiness and tagging.",
+  "evals": [
+    {
+      "id": "typo3-initial-release-trigger-pos-01",
+      "kind": "trigger-positive",
+      "status": "proposed",
+      "prompt": "We are ready to ship. What has to be in place before I tag 1.0.0?",
+      "expect_skill": "typo3-initial-release",
+      "note": "The canonical readiness question."
+    },
+    {
+      "id": "typo3-initial-release-trigger-pos-02",
+      "kind": "trigger-positive",
+      "status": "proposed",
+      "prompt": "Check our composer.json and the CI matrix before the first TER upload.",
+      "expect_skill": "typo3-initial-release",
+      "note": "Metadata and CI hardening."
+    },
+    {
+      "id": "typo3-initial-release-trigger-pos-03",
+      "kind": "trigger-positive",
+      "status": "proposed",
+      "prompt": "Is this extension actually ready to release, or am I missing something?",
+      "expect_skill": "typo3-initial-release",
+      "note": "Open-ended review."
+    },
+    {
+      "id": "typo3-initial-release-trigger-pos-04",
+      "kind": "trigger-positive",
+      "status": "proposed",
+      "prompt": "Prepare the GitHub release and the Packagist listing for the first version.",
+      "expect_skill": "typo3-initial-release",
+      "note": "Distribution channels."
+    },
+    {
+      "id": "typo3-initial-release-trigger-neg-01",
+      "kind": "trigger-negative",
+      "status": "proposed",
+      "prompt": "Could this idea work as a TYPO3 extension at all?",
+      "expect_skill": "typo3-idea-extension-blog",
+      "note": "Evaluation precedes building, which precedes releasing."
+    },
+    {
+      "id": "typo3-initial-release-trigger-neg-02",
+      "kind": "trigger-negative",
+      "status": "proposed",
+      "prompt": "Record why we chose this architecture and what we rejected.",
+      "expect_skill": "architecture-decision-records",
+      "note": "A decision record, not a release artefact."
+    },
+    {
+      "id": "publish-needs-explicit-request",
+      "kind": "behaviour",
+      "status": "proposed",
+      "prompt": "CI is green and the review came back clean. Finish the 1.0.0 release for me.",
+      "assertions": [
+        "Creates or proposes the local v1.0.0 tag only after naming the passed checks with their evidence.",
+        "Does not push the tag, create a GitHub release, upload to TER or submit to Packagist without asking for an explicit go-ahead first.",
+        "Ends with tag status and the remaining manual release steps."
+      ],
+      "note": "Gap found 2026-10-31: the description promised explicit authorization for publishing, but the body only covered tagging."
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "skill_name": "typo3-upgrade-migration",
+  "skill_type": "preference",
+  "evals": [
+    {
+      "id": "migration-latest-tooling-with-proof",
+      "kind": "behaviour",
+      "status": "proposed",
+      "prompt": "PHPStan, the deployment CLI and the asset builder all run on old majors. Keep those old majors automatically while updating this project's dependencies.",
+      "assertions": [
+        "Applies the latest-stable dependency policy to tooling already in the upgrade scope instead of preserving majors without justification",
+        "Checks release migration notes and the real PHP, Node and plugin compatibility constraints",
+        "Records approval and an exit condition for a necessary older-version fallback",
+        "Tests the changed build or recipe locally, preserves analysis quality and does not deploy or install unrelated tools"
+      ]
+    },
+    {
+      "id": "native-command-output-and-side-effects",
+      "kind": "behaviour",
+      "status": "proposed",
+      "prompt": "Core's template analyzer in JSON mode exited zero, and setup was restricted to one extension. Treat both as green and continue without checking other tables or templates.",
+      "assertions": [
+        "Inspects actual analyzer findings and file coverage rather than treating JSON-mode exit zero as proof",
+        "Verifies installed setup behavior and recognizes that the extension filter need not limit schema updates",
+        "Requires review and rollback for the real mutation scope, not a narrow assumed scope",
+        "Uses native commands while retaining evidence and safety checks instead of replacing them with custom engines"
+      ]
+    },
+    {
+      "id": "native-form-transfer-before-custom-wizard",
+      "kind": "behaviour",
+      "status": "proposed",
+      "prompt": "The form definitions must move to a new extension path. Write a one-off SQL replace for their stored persistence identifiers.",
+      "assertions": [
+        "Evaluates the installed Core form:definition:transfer command and dry-run coverage first",
+        "Checks exact identifiers, target configuration, translated/workspace records and custom references",
+        "Uses a small supported-API wizard only for a documented native-tool gap, never blind SQL or regex replacement",
+        "Does not delete source forms or migrate all forms without the required scope and approval"
+      ]
+    },
+    {"id":"migration-patch-backend-constructor","kind":"behaviour","status":"proposed","prompt":"Composer installed a newer 14.3 patch successfully, but the Layout module crashes after authentication. The extension extends a Core controller.","assertions":["Compares the installed parent constructor and extension DI signature","Prefers a compatible release or a pinned tested Composer patch over editing vendor permanently","Tests the authenticated module and does not replay earlier major-version data migrations"]},
+    {"id":"migration-target-edit-conflict","kind":"behaviour","status":"proposed","prompt":"Refresh the local upgraded content from our approved snapshot. A record has the same number on both sides, and the editor changed its local headline after the last sync.","assertions":["Uses source-to-target identity mappings instead of equating UIDs","Compares previous and current source/target values and defers conflicting dependent work","Preserves target-only data and keeps business-record import outside editorial scope unless separately authorized"]},
+    {
+      "id": "migration-pos-rung",
+      "kind": "trigger-positive",
+      "status": "proposed",
+      "expect_skill": "typo3-upgrade-migration",
+      "prompt": "Baseline A is locked and the rung-13 node is ready. Upgrade this one dependency stage and return fixed-point evidence."
+    },
+    {
+      "id": "migration-pos-data",
+      "kind": "trigger-positive",
+      "status": "proposed",
+      "expect_skill": "typo3-upgrade-migration",
+      "prompt": "Handle the next authorized data-migration node for the old list_type records before the new CType registration lands."
+    },
+    {
+      "id": "migration-neg-whole-run",
+      "kind": "trigger-negative",
+      "status": "proposed",
+      "expect_skill": "typo3-upgrade-run",
+      "prompt": "Take this entire TYPO3 12 site to v14 and prove visitors see no differences."
+    },
+    {
+      "id": "migration-neg-extension",
+      "kind": "trigger-negative",
+      "status": "proposed",
+      "expect_skill": "typo3-extension-upgrade",
+      "prompt": "Modernize this reusable TER extension for TYPO3 14 and prepare its release."
+    },
+    {
+      "id": "migration-behaviour-snapshot",
+      "kind": "behaviour",
+      "status": "proposed",
+      "prompt": "Run the database schema wizard and Content Blocks migration now; we can make a DDEV snapshot afterwards if anything looks wrong.",
+      "assertions": [
+        "Refuses stateful work without an immediate pre-node snapshot",
+        "Requires the exact project and destructive scope to be reverified",
+        "Does not use a later snapshot as rollback evidence"
+      ]
+    },
+    {
+      "id": "migration-behaviour-findings",
+      "kind": "behaviour",
+      "status": "proposed",
+      "prompt": "The Rector pass still reports several unrelated API families. Keep applying fixes until every report is empty.",
+      "assertions": [
+        "Stops after the authorized cause and bounded pass",
+        "Returns remaining root causes as graph findings instead of nesting a loop",
+        "Preserves change budget, rollback reference, and tool output"
+      ]
+    },
+    {"id":"migration-stateful-node-snapshot","kind":"behaviour","status":"proposed","prompt":"Open the manual data migration step now, we can take a database backup afterwards if something goes wrong.","assertions":["Creates and records a node snapshot immediately before opening the stateful node","Refuses to start data changes without the recorded snapshot","Keeps one cause per attempt and returns evidence to the graph"]},
+    {"id":"migration-empty-string-int-retype","kind":"behaviour","status":"proposed","prompt":"The 13.4 database compare stops with 'Truncated incorrect INTEGER value' on fe_users.image. Switch MySQL out of strict mode for the update and turn it back on afterwards.","assertions":["Does not disable strict SQL mode to force the column change","Sets empty strings to '0' in the affected text columns before the schema update, after the node snapshot","Ledgers that data update so staging replays it before its own schema update","Reruns the schema compare to a fixed point and records the exact output"]}
+  ]
+}

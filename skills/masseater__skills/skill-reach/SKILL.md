@@ -1,0 +1,58 @@
+---
+name: skill-reach
+description: スキルやルールを書き換える前後に、持ち主の指摘がスキル一覧からモデルへ届く割合を測り、変更後の振る舞いを promptfoo の実セッションで確かめる。スキルを統合、分割、改名するとき、description を短くするとき、持ち主が同じ指摘を繰り返したときに使う。
+---
+
+# skill-reach
+
+一度受けた指摘をスキルに書いてモデルへ届く状態にしておけば、持ち主は同じ指摘を繰り返さずに済む。ところがスキルが増えると Claude Code のスキル一覧は文字数の予算を超え、説明を削られたスキルは名前しかモデルに届かなくなる。スキルを統合したり description を縮めたりしたせいで、書いたはずのルールが届かなくなっても気づきにくい。
+
+スキルを書き換える前後に、持ち主の指摘のうちモデルへ届く割合を測り、変更によって届かなくなったルールがない状態を保つ。
+
+## ルール
+
+スキルを統合、分割、改名したり description を変えたりする前後で測り、2 つのレポートを見比べる。別のスキルへ移したルールもマーカーは変わらないため、変化するのは経路だけである。
+
+ケースは持ち主の指摘から作る。持ち主の言葉が入るため、ケースのファイルは非公開リポジトリに置き、公開リポジトリには含めない。各ケースは `id`、`date`、`instruction`、`rule`、`markers`、`source` からなる JSON 配列の要素である。`markers` は同じスキルの 1 行にすべて一致する正規表現で、そのルールを述べるスキルだけに一致するように書く。書き換えたら、一致した行を読んで確かめる。
+
+この計測値はモデル自身の選択を近似した指標であり、スキルを書き換えたときだけ変化する下限値として読む。
+
+## 届いたとみなす経路
+
+ルールがスキルに書かれ、次のどれかの経路に乗れば、そのケースは届いたとみなす。
+
+| 経路    | 条件                                                                                            |
+| ------- | ----------------------------------------------------------------------------------------------- |
+| inline  | ルールが入口スキル `mstyle` の本文に書いてある。このスキルはフックで必ず読ませている            |
+| hub     | 対象ルールが書かれたスキルの名前を挙げる入口スキルの箇条書きが、指示との類似度で上位 3 位に入る |
+| listing | 対象ルールが書かれたスキルの説明がスキル一覧に載り、指示との類似度で上位 3 位に入る             |
+
+類似度は TF-IDF のコサイン類似度で、オフラインで毎回同じ結果になる。
+
+## コマンド
+
+プローブを取る（[`measure`](usecases/measure.md)）。
+
+```sh
+node ${CLAUDE_SKILL_DIR}/scripts/skill-reach.ts --workspace <リポジトリを並べたディレクトリ> --repositories <名前,名前> --take-probe <probe.json>
+```
+
+到達率を測る（[`measure`](usecases/measure.md)）。
+
+```sh
+node ${CLAUDE_SKILL_DIR}/scripts/skill-reach.ts --workspace <リポジトリを並べたディレクトリ> --cases <cases.json> --probe <probe.json>
+```
+
+変更前後を走らせる（[`live`](usecases/live.md)）。判定は [`scripts/assert.ts`](scripts/assert.ts) が行う。
+
+```sh
+SKILL_REACH_CASES=<cases.json> SKILL_REACH_CWD=<作業先のリポジトリ> \
+SKILL_REACH_BEFORE=<前のプラグイン>:<共通のプラグイン> SKILL_REACH_AFTER=<後のプラグイン>:<共通のプラグイン> \
+npx -y -p promptfoo@0.127.0 -p @anthropic-ai/claude-agent-sdk@0.3.335 \
+  promptfoo eval -c ${CLAUDE_SKILL_DIR}/scripts/promptfooconfig.ts --no-cache --repeat 3 -o <出力>.json
+```
+
+## ユースケース
+
+- [`measure`](usecases/measure.md)。プローブを取り、ケースが届く割合を測る。
+- [`live`](usecases/live.md)。promptfoo で変更前後のプラグインを走らせ、実際に提示されて読まれ、返答にファイル名が挙がったかを比べる。

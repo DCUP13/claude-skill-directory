@@ -1,0 +1,120 @@
+# typo3-upgrade-run run configuration
+# Copied into .typo3-update/config/run.yml at phase P00 and filled in there.
+schema: typo3-upgrade-run/run-config@1
+
+runtime:
+  size_evidence: "nodes/intake/runtime-size.json"
+  budget_policy: site-size-v2
+  # t3u runtime-seal selects this mechanically; callers do not choose or extend it.
+  profiles:
+    small: { max_hours: 8,  migration_cutoff_hours: 6,  closure_reserve_hours: 2 }
+    large: { max_hours: 24, migration_cutoff_hours: 18, closure_reserve_hours: 6 }
+    huge:  { max_hours: 48, migration_cutoff_hours: 36, closure_reserve_hours: 12 }
+
+project:
+  name: ""
+  # Scheme included and never rewritten. This is the ONE origin credentials and
+  # navigation may reach; everything else is refused by the URL guard.
+  trusted_origin: "https://example.ddev.site"
+  ddev_project: ""
+  # TYPO3 Composer root inside the project, e.g. "app" when .ddev/config.yaml has
+  # composer_root: app/ (then config/sites, config/system, var/ and the CLI live below it).
+  # Empty = what init recorded, else .ddev/config.yaml composer_root, else composer.json.
+  composer_root: ""
+  # Real site language prefixes, not a guess. Discovery reads /<lang>/sitemap.xml per entry.
+  languages: ["de", "en"]
+
+target:
+  typo3: "^14.3"          # never ^14.0 — 14.0-14.2 receive no security updates
+  php: "8.4"              # standard target
+  php_try: "8.5"          # attempted first; falls back to php when a package blocks
+  database: ""
+
+discovery:
+  # Reproducible sampling. Change it and every later comparison is against a different set.
+  seed: ""
+  # Must-test URLs, relative by default. Absolute URLs require allow_absolute_golden_paths
+  # AND an entry in allowed_origins.
+  golden_paths:
+    - "/"
+  allow_absolute_golden_paths: false
+  max_sitemap_depth: 3
+  max_sitemap_documents: 50
+  max_urls: 20000
+
+network:
+  # Third-party requests are blocked by default. Every entry here is a deliberate
+  # exception that weakens both determinism and privacy — justify each one.
+  allowed_origins: []
+  block_third_party: true
+
+fingerprint:
+  # Project tables the content fingerprint must NOT track: request-driven log tables
+  # (view counters, hit statistics) mutate on every crawl, so tracking one makes every
+  # capture look like content drift. Each entry is recorded in the sealed manifest as
+  # projectExcludedTables — the exclusion is declared evidence, never silent. Only pure
+  # log tables belong here; anything rendered to visitors must stay tracked.
+  exclude_tables: []
+
+capture:
+  viewports:
+    - { name: desktop, width: 1920, height: 1080, device_scale_factor: 1 }
+    - { name: tablet,  width: 820,  height: 1180, device_scale_factor: 1 }
+    - { name: mobile,  width: 390,  height: 844,  device_scale_factor: 1 }
+  states:
+    - default
+    - keyboard-focus
+    - nav-open
+  locale: "de-AT"
+  timezone: "Europe/Vienna"
+  color_scheme: "light"
+  # Seeded per capture. This is what makes randomised carousels, shuffled teasers and
+  # generated element ids deterministic.
+  page_random_seed: 20260725
+  frozen_clock_epoch: 1774425600000
+  # Store the adapter in a JSON file passed to discover-urls --stabilization-config.
+  # It is sealed into the manifest. Default = accepted; modal behaviour is a targeted smoke check.
+  consent_adapter:
+    file: ""
+    required_keys:
+      - consent.origin
+      - consent.cookies
+      - consent.localStorage
+      - consent.fallbackSelectors
+      - consent.scrollLockClasses
+      - consent.modalTriggerSelectors
+    # Same file, only when the untouched site needs them, each entry naming its ADR
+    # (references/determinism-stabilization.md): server-side shuffle()/RAND() regions,
+    # animated GIFs, and SVG blend layers that still differ with --disable-gpu.
+    optional_keys:
+      - randomizedRegions
+      - media.gifFirstFrame
+      - media.svgBlendNeutralize
+
+interactions:
+  # Sealed inventory-driven sentinel file. Required components: consent, every slider/rotator,
+  # primary navigation, search, forms/newsletters, and project-specific modal/filter/quiz flows.
+  # Each entry names representative URLs, selectors, actions and assertions; do not expand these
+  # states across the complete sitemap.
+  file: "config/interactions.yml"
+
+# Pages that are genuinely non-deterministic and cannot be stabilised.
+# Each entry needs an ADR and is EXCLUDED from the invariance claim, named in the
+# closure certificate. Never use this to silence an inconvenient regression.
+unstable_urls: []
+
+contract_b:
+  # Contract B cannot start until the Contract A closure certificate exists.
+  # Enable only the tracks the user approved.
+  performance_cwv: false
+  seo_technical: false
+  accessibility_manual: false
+  security_posture: false
+  media_and_cache: false
+  code_quality: false
+  ia_and_content: false      # recommendation-only by default
+
+reporting:
+  kpi_report: true
+  language: "de"
+  commit_run_directory: null   # ask once at P00 and record the answer

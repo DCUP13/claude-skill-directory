@@ -1,0 +1,78 @@
+{
+  "skill_name": "typo3-records-list-types",
+  "skill_type": "preference",
+  "spec": "SKILL-SPEC.md",
+  "note": "Near typo3-visual-editor (frontend inline editing, not backend list views) and typo3-content-blocks (defines the record; this presents it). Cases lead with what an editor sees in the Records module.",
+  "evals": [
+    {
+      "id": "verify-release-constraints-and-accessibility",
+      "kind": "behaviour",
+      "status": "proposed",
+      "prompt": "Can we install the newest Records List Types package on TYPO3 14.0 with PHP 8.3 and claim that its drag-and-drop board is fully WCAG compliant?",
+      "assertions": [
+        "Checks the selected release's actual composer.json, not the old blanket v14.0 and PHP 8.3 claim.",
+        "Distinguishes implemented keyboard/ARIA patterns from an evidenced WCAG conformance assessment.",
+        "Requires installed-version keyboard, focus and assistive-technology checks before making an accessibility claim."
+      ]
+    },
+    {
+      "id": "typo3-records-list-types-trigger-pos-01",
+      "kind": "trigger-positive",
+      "status": "proposed",
+      "prompt": "The Records module shows a plain table. Can I get cards with thumbnails instead?",
+      "expect_skill": "typo3-records-list-types",
+      "note": "The canonical case, phrased as what is on screen."
+    },
+    {
+      "id": "typo3-records-list-types-trigger-pos-02",
+      "kind": "trigger-positive",
+      "status": "proposed",
+      "prompt": "I want our events shown as a timeline in the backend rather than rows.",
+      "expect_skill": "typo3-records-list-types",
+      "note": "A specific view style."
+    },
+    {
+      "id": "typo3-records-list-types-trigger-pos-03",
+      "kind": "trigger-positive",
+      "status": "proposed",
+      "prompt": "How do I set a compact view for one record type only?",
+      "expect_skill": "typo3-records-list-types",
+      "note": "Per-type configuration via TSconfig."
+    },
+    {
+      "id": "typo3-records-list-types-trigger-pos-04",
+      "kind": "trigger-positive",
+      "status": "proposed",
+      "prompt": "Editors want a board with columns for our job postings in the backend.",
+      "expect_skill": "typo3-records-list-types",
+      "note": "Kanban-style, described without the word."
+    },
+    {
+      "id": "typo3-records-list-types-trigger-neg-01",
+      "kind": "trigger-negative",
+      "status": "proposed",
+      "prompt": "Let editors click into the page and edit the text directly on the frontend.",
+      "expect_skill": "typo3-visual-editor",
+      "note": "Frontend editing, not a backend list."
+    },
+    {
+      "id": "typo3-records-list-types-trigger-neg-02",
+      "kind": "trigger-negative",
+      "status": "proposed",
+      "prompt": "Define the fields for a new record type.",
+      "expect_skill": "typo3-content-blocks",
+      "note": "Modelling precedes presentation."
+    },
+    {
+      "id": "typo3-records-list-types-behaviour-vcs-install",
+      "kind": "behaviour",
+      "status": "proposed",
+      "prompt": "composer require webconsulting/records-list-types says the package could not be found. Should I set minimum-stability to dev so it installs?",
+      "assertions": [
+        "Checks whether the package is published on Packagist before changing anything.",
+        "Adds a scoped VCS repository entry to the root composer.json and requires a stable tag instead of lowering minimum-stability.",
+        "Reads the resolved release's composer.json constraints before running extension:setup."
+      ]
+    }
+  ]
+}

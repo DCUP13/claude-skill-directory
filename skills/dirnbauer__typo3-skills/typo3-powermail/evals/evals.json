@@ -1,0 +1,145 @@
+{
+  "skill_name": "typo3-powermail",
+  "skill_type": "preference",
+  "spec": "SKILL-SPEC.md",
+  "note": "Near typo3-accessibility (accessible form markup, not powermail behaviour) and typo3-webcomponents (backend form editor JS). Cases lead with form behaviour that is wrong.",
+  "evals": [
+    {
+      "id": "typo3-powermail-trigger-pos-01",
+      "kind": "trigger-positive",
+      "status": "proposed",
+      "prompt": "The confirmation mail from our contact form never arrives. Where do I start?",
+      "expect_skill": "typo3-powermail",
+      "note": "Mail delivery, the most common report."
+    },
+    {
+      "id": "typo3-powermail-trigger-pos-02",
+      "kind": "trigger-positive",
+      "status": "proposed",
+      "prompt": "I need a field that only appears when another field is set to yes.",
+      "expect_skill": "typo3-powermail",
+      "note": "Conditional visibility."
+    },
+    {
+      "id": "typo3-powermail-trigger-pos-03",
+      "kind": "trigger-positive",
+      "status": "proposed",
+      "prompt": "How do I add a custom finisher that posts the submission to our CRM?",
+      "expect_skill": "typo3-powermail",
+      "note": "Finishers and extension points."
+    },
+    {
+      "id": "typo3-powermail-trigger-pos-04",
+      "kind": "trigger-positive",
+      "status": "proposed",
+      "prompt": "We are getting spam through the form even with the honeypot on.",
+      "expect_skill": "typo3-powermail",
+      "note": "Spam protection."
+    },
+    {
+      "id": "typo3-powermail-trigger-neg-01",
+      "kind": "trigger-negative",
+      "status": "proposed",
+      "prompt": "The form error messages are never announced by the screen reader.",
+      "expect_skill": "typo3-accessibility",
+      "note": "Accessible markup, whatever built the form."
+    },
+    {
+      "id": "typo3-powermail-trigger-neg-02",
+      "kind": "trigger-negative",
+      "status": "proposed",
+      "prompt": "Build a Lit component for the backend form editor.",
+      "expect_skill": "typo3-webcomponents",
+      "note": "Backend JavaScript."
+    },
+    {
+      "id": "typo3-powermail-behaviour-fork-verification",
+      "kind": "behaviour",
+      "status": "proposed",
+      "prompt": "Our Powermail v14 fork resolves in Composer but Scanner reports aliases and the form submit path is untested. Verify the fork properly.",
+      "expected_output": "Treats Composer and Scanner output as diagnostic claims, audits removed v14 TCA keys and compatibility aliases against installed code, then proves every used form through render, validation, submit, finishers and outgoing mail.",
+      "assertions": [
+        "Does not equate Composer resolution with runtime compatibility",
+        "Checks removed ctrl.searchFields declarations",
+        "Does not delete required aliases solely from Scanner output",
+        "Locks any fork patch to an exact commit with a removal condition",
+        "Exercises form submission, finishers and mail delivery"
+      ],
+      "files": []
+    },
+    {
+      "id": "typo3-powermail-trigger-negative-jev",
+      "kind": "trigger-negative",
+      "status": "proposed",
+      "prompt": "Use typo3_jev to judge what this request means and offer a callback when appropriate.",
+      "expect_skill": "typo3-jev",
+      "note": "Semantic Jev decision and probability gate; underlying form setup remains here."
+    },
+    {
+      "id": "typo3-powermail-behaviour-condition-direction",
+      "kind": "behaviour",
+      "status": "proposed",
+      "prompt": "Selecting Other makes the extra details input disappear; switching away shows it. Correct the condition.",
+      "assertions": [
+        "Uses unhide action 1 when exact comparison operator 4 matches other",
+        "Explains that a nonmatching condition applies the opposite action",
+        "Tests empty, matching and nonmatching selections"
+      ],
+      "expected_output": "Configures unhide action 1 with exact operator 4 on the value other, explains that a nonmatching rule applies the opposite action, and tests the empty, matching and nonmatching selections.",
+      "files": []
+    },
+    {
+      "id": "typo3-powermail-behaviour-comparison-semantics",
+      "kind": "behaviour",
+      "status": "proposed",
+      "prompt": "Our repeated email field accepts a longer address containing the first one. Can operator 8 prove equality?",
+      "assertions": [
+        "Explains substring or membership behavior, not equality",
+        "Uses exact server-side validation for email equality",
+        "Identifies the direction of contains: equal field contains start-field value"
+      ],
+      "expected_output": "Explains that operator 8 checks whether the equal field contains the start-field value as a substring or array member, so it cannot prove equality, and recommends exact server-side validation instead.",
+      "files": []
+    },
+    {
+      "id": "typo3-powermail-behaviour-workspace-claim",
+      "kind": "behaviour",
+      "status": "proposed",
+      "prompt": "Can we publish the conditional enquiry form and its rules together from a workspace?",
+      "assertions": [
+        "Inspects both installed packages' TCA versioningWS",
+        "Identifies powermail_cond versioningWS false in the reviewed fork",
+        "Does not fabricate workspace SQL or promise atomic publication"
+      ],
+      "expected_output": "Inspects versioningWS in both installed packages, reports that the reviewed powermail_cond fork sets it to false, and declines to promise atomic workspace publication or invent workspace SQL.",
+      "files": []
+    },
+    {
+      "id": "typo3-powermail-behaviour-version-forks",
+      "kind": "behaviour",
+      "status": "proposed",
+      "prompt": "Install our conditions addon with the current tagged Powermail release on TYPO3 14.3.",
+      "assertions": [
+        "Checks official public upstream separately from dirnbauer forks",
+        "Configures both VCS repositories at root because dependency repository entries are ignored",
+        "Uses compatible released tags for both forks (conditions 14.0.0 or newer) rather than a moving development branch",
+        "Reports source checks separately from runtime compatibility"
+      ],
+      "expected_output": "Checks public upstream and the dirnbauer forks separately, registers both VCS repositories in the root composer.json, requires released tags (conditions 14.0.0 or newer) instead of a development branch, and reports source checks apart from runtime compatibility.",
+      "files": []
+    },
+    {
+      "id": "typo3-powermail-behaviour-multistep-conflict",
+      "kind": "behaviour",
+      "status": "proposed",
+      "prompt": "Give me a production-ready four-step shopping form using the conditions extension.",
+      "assertions": [
+        "Identifies shared upstream and fork multistep handling and the stale blanket README warning",
+        "Checks consecutive hidden-step navigation and distinguishes unit probes from project runtime proof",
+        "Avoids raw SQL fixture inserts and generic legal compliance claims"
+      ],
+      "expected_output": "Explains shared multistep capability, tests the actual hidden-step edge cases, and avoids raw SQL fixture inserts or generic legal compliance claims",
+      "files": []
+    }
+  ]
+}

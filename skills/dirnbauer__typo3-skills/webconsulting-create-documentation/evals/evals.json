@@ -1,0 +1,80 @@
+{
+  "skill_name": "webconsulting-create-documentation",
+  "skill_type": "preference",
+  "spec": "SKILL-SPEC.md",
+  "note": "Near the vendored typo3-docs (reStructuredText for docs.typo3.org) - this one produces help pages, screenshots and narrated video. Cases lead with the deliverable.",
+  "evals": [
+    {
+      "id": "webconsulting-create-documentation-trigger-pos-01",
+      "kind": "trigger-positive",
+      "status": "proposed",
+      "prompt": "We need help pages and a narrated walkthrough video for the new product.",
+      "expect_skill": "webconsulting-create-documentation",
+      "note": "The canonical case: pages plus video."
+    },
+    {
+      "id": "webconsulting-create-documentation-trigger-pos-02",
+      "kind": "trigger-positive",
+      "status": "proposed",
+      "prompt": "Generate the screenshots and a product tour for our app.",
+      "expect_skill": "webconsulting-create-documentation",
+      "note": "Screenshots and Remotion tour."
+    },
+    {
+      "id": "webconsulting-create-documentation-trigger-pos-03",
+      "kind": "trigger-positive",
+      "status": "proposed",
+      "prompt": "Write the narration script, then add voice and background music.",
+      "expect_skill": "webconsulting-create-documentation",
+      "note": "TTS and audio."
+    },
+    {
+      "id": "webconsulting-create-documentation-trigger-pos-04",
+      "kind": "trigger-positive",
+      "status": "proposed",
+      "prompt": "Our README has no visuals at all. Can you produce some?",
+      "expect_skill": "webconsulting-create-documentation",
+      "note": "README visuals."
+    },
+    {
+      "id": "webconsulting-create-documentation-trigger-neg-01",
+      "kind": "trigger-negative",
+      "status": "proposed",
+      "prompt": "Write the reStructuredText documentation for our extension for docs.typo3.org.",
+      "expect_skill": "typo3-docs",
+      "note": "TYPO3's own documentation toolchain."
+    },
+    {
+      "id": "webconsulting-create-documentation-trigger-neg-02",
+      "kind": "trigger-negative",
+      "status": "proposed",
+      "prompt": "Record the architecture decision and the alternatives we rejected.",
+      "expect_skill": "architecture-decision-records",
+      "note": "A decision record, not product documentation."
+    },
+    {
+      "id": "webconsulting-create-documentation-behaviour-01",
+      "kind": "behaviour",
+      "status": "proposed",
+      "prompt": "Add burned-in subtitles to the product tour video. Here is the voice-over text, paste it into the subtitle component.",
+      "expected_output": "Builds the subtitle component on the existing NARRATION_SCRIPT constant imported from the Remotion composition instead of pasting the text a second time, so audio and subtitles cannot drift.",
+      "assertions": [
+        "Imports NARRATION_SCRIPT rather than copying the narration text into the subtitle component",
+        "Explains that the generate script reads the same constant for the TTS audio"
+      ],
+      "note": "Added 2026-10-31."
+    },
+    {
+      "id": "webconsulting-create-documentation-behaviour-02",
+      "kind": "behaviour",
+      "status": "proposed",
+      "prompt": "Set up Remotion in the client's repository so we can render their tour video.",
+      "expected_output": "Asks which Remotion licence applies to the client (free tier for individuals and small companies, company licence otherwise) before adding the dependency, and records the answer in the project.",
+      "assertions": [
+        "Asks about or verifies the applicable Remotion licence before installing it in the client project",
+        "Does not assume the free licence covers the client"
+      ],
+      "note": "Added 2026-10-31."
+    }
+  ]
+}

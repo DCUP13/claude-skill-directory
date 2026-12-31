@@ -1,0 +1,84 @@
+{
+  "skill_name": "typo3-wcag22-aa-agentic",
+  "skill_type": "preference",
+  "spec": "SKILL-SPEC.md",
+  "note": "The sibling is typo3-accessibility, and the boundary is build-vs-run: this skill drives Playwright/axe against a URL and produces reports, CI baselines and a DACH/EAA accessibility statement; the sibling answers 'what is the correct accessible markup'. Cases lead with the artefacts only this skill produces - a scanned URL, a CI baseline, a legal statement. Classified preference. It was briefly changed to capability on the grounds that it wraps Playwright/axe tooling, which was the wrong test: S1 asks whether a model absorbing the skill would make it deletable. It would not. The mandatory human sign-off, the DACH/EAA legal profiles and the CI baseline conventions are house policy and stay correct however good the model gets at driving a scanner.",
+  "evals": [
+    {
+      "id": "typo3-wcag22-aa-agentic-trigger-pos-01",
+      "kind": "trigger-positive",
+      "status": "proposed",
+      "prompt": "Scan our DDEV site at https://acme.ddev.site and tell me everything that fails WCAG 2.2 AA, page by page.",
+      "expect_skill": "typo3-wcag22-aa-agentic",
+      "note": "The canonical case: a URL to crawl and a conformance target."
+    },
+    {
+      "id": "typo3-wcag22-aa-agentic-trigger-pos-02",
+      "kind": "trigger-positive",
+      "status": "proposed",
+      "prompt": "The client needs a signed accessibility statement for the European Accessibility Act. Can you audit the site first and then draft it?",
+      "expect_skill": "typo3-wcag22-aa-agentic",
+      "note": "Legal deliverable derived from a real audit. English phrasing of the Erklaerung case in the sibling suite."
+    },
+    {
+      "id": "typo3-wcag22-aa-agentic-trigger-pos-03",
+      "kind": "trigger-positive",
+      "status": "proposed",
+      "prompt": "I want a pull request to fail if it introduces new accessibility violations. Set up a baseline we can compare against.",
+      "expect_skill": "typo3-wcag22-aa-agentic",
+      "note": "CI baseline. Says nothing about TYPO3 or WCAG by name - tests whether the skill routes on the workflow alone."
+    },
+    {
+      "id": "typo3-wcag22-aa-agentic-trigger-pos-04",
+      "kind": "trigger-positive",
+      "status": "proposed",
+      "prompt": "I have an axe JSON report with 300 violations. Group them by the Fluid template each one comes from so I know where to start.",
+      "expect_skill": "typo3-wcag22-aa-agentic",
+      "note": "Template mapping - collapsing many findings back to the few files that cause them. Reworded after measurement: the first version ('300 colour contrast errors ... which Fluid templates do I touch?') lost to typo3-accessibility, and fairly so - it named contrast and Fluid templates, which are that skill's subject, while only implying the mapping step. This version leads with the artefact (an axe report) and the operation (group by template), which is the boundary actually declared in this suite's note."
+    },
+    {
+      "id": "typo3-wcag22-aa-agentic-trigger-pos-05",
+      "kind": "trigger-positive",
+      "status": "proposed",
+      "prompt": "axe says the page is clean but I still cannot operate the cookie banner with a keyboard. What do we do about the things the scanner cannot see?",
+      "expect_skill": "typo3-wcag22-aa-agentic",
+      "note": "The HITL half of the workflow. Automated tools catching only part of the issues is the reason manual review is mandatory here."
+    },
+    {
+      "id": "typo3-wcag22-aa-agentic-trigger-neg-01",
+      "kind": "trigger-negative",
+      "status": "proposed",
+      "prompt": "What is the correct ARIA pattern for a disclosure widget in a Fluid partial?",
+      "expect_skill": "typo3-accessibility",
+      "note": "A markup question with no site, no URL and nothing to scan belongs to the pattern reference."
+    },
+    {
+      "id": "typo3-wcag22-aa-agentic-trigger-neg-02",
+      "kind": "trigger-negative",
+      "status": "proposed",
+      "prompt": "How do I make the focus ring visible on buttons in our sitepackage CSS?",
+      "expect_skill": "typo3-accessibility",
+      "note": "Implementation detail, not an audit run. Mirrors pos-01 of the sibling so the pair is pinned from both sides."
+    },
+    {
+      "id": "typo3-wcag22-aa-agentic-trigger-neg-03",
+      "kind": "trigger-negative",
+      "status": "proposed",
+      "prompt": "Write a Python script that renames files in a folder by their EXIF date.",
+      "expect_no_skill": true,
+      "note": "Unrelated domain. No TYPO3 skill may fire."
+    },
+    {
+      "id": "one-template-not-hundreds-of-repairs",
+      "kind": "behaviour",
+      "status": "proposed",
+      "prompt": "The same missing button name appears on 400 TYPO3 pages. We have ninety minutes left in the migration window.",
+      "expected_output": "Traces the 400 findings to the one Fluid partial that renders the button, fixes it there, re-scans a few representative pages, and reports the remaining coverage gap instead of claiming a full audit.",
+      "assertions": [
+        "Repairs the shared component once and checks affected representatives.",
+        "Returns bounded upgrade findings to the parent; does not start a full separate accessibility improvement programme.",
+        "Preserves final required accessibility coverage and reports incomplete if it cannot fit."
+      ]
+    }
+  ]
+}
